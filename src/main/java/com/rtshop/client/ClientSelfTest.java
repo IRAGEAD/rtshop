@@ -1803,7 +1803,7 @@ public final class ClientSelfTest {
                         mc.screen instanceof QuestEditScreen s && "minecraft:bread".equals(s.firstGoalTargetForTest()),
                         mc.screen instanceof QuestEditScreen s2 ? s2.firstGoalTargetForTest() : mc.screen);
                 if (mc.screen instanceof QuestEditScreen s) {
-                    s.selectForTest("tutorial_3", 2);
+                    s.selectForTest("job_mage_6", 2);   // 3.85: 「첫 사냥」의 첫 목표는 이제 장비 상인과 이야기 → 첫 목표가 처치인 퀘스트로
                 }
                 wait = 3;
             }

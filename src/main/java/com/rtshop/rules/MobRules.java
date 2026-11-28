@@ -382,6 +382,23 @@ public final class MobRules {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onDrops(LivingDropsEvent event) {
+        net.minecraft.world.entity.item.ItemEntity scroll = null;
+        try {
+            LivingEntity e0 = event.getEntity();
+            if (!e0.level().isClientSide() && !(e0 instanceof Player) && !com.rtshop.shop.NpcGuard.isNpc(e0)) {
+                // 3.85 (사용자 11-29 M-60 → 추천): 주문 쓰는 몹은 낮은 확률로 낮은 등급 주문서 (아래 드롭 정리 뒤에 더한다)
+                scroll = com.rtshop.shop.MagicShop.casterDrop(e0, event.getSource().getEntity());
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            dropsCleanup(event);
+        } finally {
+            if (scroll != null) event.getDrops().add(scroll);
+        }
+    }
+
+    private static void dropsCleanup(LivingDropsEvent event) {
         try {
             LivingEntity e = event.getEntity();
             if (e.level().isClientSide() || e instanceof Player || com.rtshop.shop.NpcGuard.isNpc(e)) return;

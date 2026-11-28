@@ -124,6 +124,11 @@ public final class QuestDef {
     public final List<Choice> choices = new ArrayList<>();
     /** 목록 정렬용 (작을수록 위). */
     public int order;
+    /**
+     * 3.85: 판이 바뀌며 목표 목록의 맨 앞에 끼워 넣은 목표 수 (예: 「첫 수확」 앞의 '농작물 상인과 이야기'). 이 퀘스트를 하던 중인 사람의
+     * 옛 진행 배열(짧은 것)은 뒤로 이만큼 밀어 맞춘다 (QuestManager.fitProgress). 0 = 뒤에만 덧붙였다.
+     */
+    public int prepended;
     /** 받을 때 / 끝낼 때 보여 줄 연출 (StoryPacket CINEMA 형식). 없으면 null. */
     public JsonObject sceneAccept, sceneDone;
     /** 이 퀘스트를 끝낸 뒤 침대에서 잠들 때 보이는 꿈 장면 (sceneDone 과 따로 둔다). */
@@ -178,6 +183,9 @@ public final class QuestDef {
         putText(o, "chain", chain);
         if (order != 0) {
             o.addProperty("order", order);
+        }
+        if (prepended > 0) {
+            o.addProperty("prepended", prepended);
         }
         o.addProperty("title", title);
         o.addProperty("giver", giver);
@@ -264,6 +272,7 @@ public final class QuestDef {
         q.giver = str(o, "giver", "").trim();
         q.turnIn = str(o, "turnIn", "").trim();
         q.order = o.has("order") ? o.get("order").getAsInt() : 0;
+        q.prepended = o.has("prepended") ? Math.max(0, o.get("prepended").getAsInt()) : 0;
         q.mod = str(o, "mod", "").trim();
         if (o.has("sceneAccept") && o.get("sceneAccept").isJsonObject()) q.sceneAccept = o.getAsJsonObject("sceneAccept");
         if (o.has("sceneDone") && o.get("sceneDone").isJsonObject()) q.sceneDone = o.getAsJsonObject("sceneDone");

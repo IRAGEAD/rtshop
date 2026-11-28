@@ -2848,6 +2848,82 @@ final class ClientSelfTest2 {
             mc.setScreen(null);
             waitTicks(5);
         });
+        // ---- 3.85 (11-29 요청: 퀘스트 쪽 · 엘리스의 마법 상점)
+        add(mc -> {
+            // M-5: 퀘스트 HUD 가 가리키는 자리를 지도 모드의 「퀘스트」 폴더에 (출석 알림 같은 것은 빼고, 바뀐 것만 보내고, 끝나면 뺀다)
+            List<com.rtshop.net.QuestHudPacket.Entry> real = ClientQuestHud.entries;
+            List<com.rtshop.net.QuestHudPacket.Entry> one = List.of(
+                    new com.rtshop.net.QuestHudPacket.Entry("t385_q", "시험 퀘스트", false, "", List.of(), "minecraft:overworld;10;64;20"),
+                    new com.rtshop.net.QuestHudPacket.Entry(com.rtshop.quest.QuestManager.ATTEND_ID, "출석", false, "", List.of(), "minecraft:overworld;1;64;1"));
+            boolean was = ClientConfig.get().questMapMarks;
+            int m1, s1, s2, g3, off;
+            String folder;
+            try {
+                ClientConfig.get().questMapMarks = true;
+                QuestMapMarks.reset();
+                QuestMapMarks.update(one);
+                m1 = QuestMapMarks.lastMarksForTest;
+                s1 = QuestMapMarks.lastSentForTest;
+                folder = QuestMapMarks.lastFolderForTest;
+                QuestMapMarks.update(one);
+                s2 = QuestMapMarks.lastSentForTest;
+                QuestMapMarks.update(List.of());
+                g3 = QuestMapMarks.lastGoneForTest;
+                ClientConfig.get().questMapMarks = false;
+                QuestMapMarks.update(one);
+                off = QuestMapMarks.lastMarksForTest;
+            } finally {
+                ClientConfig.get().questMapMarks = was;
+                QuestMapMarks.update(List.of());
+                QuestMapMarks.reset();
+                QuestMapMarks.update(real);
+            }
+            check("3.85 M-5 quest places go to the map's Quests folder: one mark per quest (not for the attendance notice), sent once, taken away when the quest is gone, none when turned off",
+                    m1 == 1 && s1 == 1 && s2 == 0 && g3 == 1 && off == 0
+                            && folder.equals(net.minecraft.network.chat.Component.translatable("rtshop.mapmark.quest_folder").getString())
+                            && folder.equals(MapMarkClient.questFolder),
+                    m1 + " " + s1 + " " + s2 + " " + g3 + " " + off + " " + folder);
+            if (!net.minecraftforge.fml.ModList.get().isLoaded("irons_spellbooks")) {
+                waitTicks(2);
+                return;
+            }
+            // M-46 · M-48: 엘리스의 마법 상점 — 마법사가 아니면 마법서 · 주문서 칸이 잠겨 보인다
+            onServer(mc, sp -> {
+                com.rtshop.job.Jobs.force(sp, "combat", "");
+                com.rtshop.shop.ShopServer.openShop(sp, com.rtshop.shop.MagicShop.ID, -1);
+            });
+            waitTicks(20);
+        });
+        add(mc -> {
+            if (!net.minecraftforge.fml.ModList.get().isLoaded("irons_spellbooks")) {
+                waitTicks(1);
+                return;
+            }
+            ShopScreen s = mc.screen instanceof ShopScreen x ? x : null;
+            check("3.85 M-46 the magic shop opens, and for a non-mage its spell books and scrolls are shown locked (inks are not)",
+                    s != null && s.jobLockedRowsForTest() > 0 && s.rowsForTest() > s.jobLockedRowsForTest(),
+                    s == null ? String.valueOf(mc.screen) : s.jobLockedRowsForTest() + " locked of " + s.rowsForTest());
+            shot(mc, "385_magic_shop_locked");
+            mc.setScreen(null);
+            onServer(mc, sp -> {
+                com.rtshop.job.Jobs.force(sp, "combat", "mage");
+                com.rtshop.shop.ShopServer.openShop(sp, com.rtshop.shop.MagicShop.ID, -1);
+            });
+            waitTicks(20);
+        });
+        add(mc -> {
+            if (!net.minecraftforge.fml.ModList.get().isLoaded("irons_spellbooks")) {
+                waitTicks(1);
+                return;
+            }
+            ShopScreen s = mc.screen instanceof ShopScreen x ? x : null;
+            check("3.85 M-46 for a mage nothing in the magic shop is locked", s != null && s.jobLockedRowsForTest() == 0 && s.rowsForTest() > 10,
+                    s == null ? String.valueOf(mc.screen) : s.jobLockedRowsForTest() + " locked of " + s.rowsForTest());
+            shot(mc, "385_magic_shop_mage");
+            mc.setScreen(null);
+            onServer(mc, sp -> com.rtshop.job.Jobs.force(sp, "combat", ""));
+            waitTicks(5);
+        });
     }
 
     /** Epic Fight 가 이 아이템에 쓰는 렌더러 (Avalon mesh_item 이면 메쉬가 실제로 읽혔는지도). */

@@ -115,6 +115,11 @@ public final class ShopLoader {
         public boolean handMade;
         /** 요리사 판매 보너스 대상: 손으로 만드는 요리 중 화로에 바로 넣어 만드는 길이 아예 없는 것. */
         public boolean cookable;
+        /**
+         * 3.85 (사용자 11-29 M-46 "조금 비싼 값에" → "자동 값의 1.5배"): 0 보다 크면 이 품목의 사는 값 = 자동 값(레시피 원가의 2배, 장비 값 올리기 포함) × 이 배수.
+         * 원가를 모르면 상점 파일의 price 가 자동 값을 대신한다. 상점 파일 items 의 "autoMarkup".
+         */
+        public double autoMarkup;
     }
 
     private static final class Ref {
@@ -136,6 +141,8 @@ public final class ShopLoader {
         final Set<String> excludeNamespaces = new HashSet<>();
         /** 3.74.0 (사용자 W-15): 이 상점들이 다루는 품목은 이 상점에 올리지 않는다 (식품 상인 ← 농작물 상인). */
         final List<String> skipItemsOf = new ArrayList<>();
+        /** 3.85 (M-46): 구분 ID → 그 구분을 살 수 있는 직업 (categories 의 "job"). */
+        final Map<String, String> catJobs = new LinkedHashMap<>();
     }
 
     public static final class Loaded {
@@ -197,7 +204,8 @@ public final class ShopLoader {
     }
 
     /** 나중 버전에서 새로 생긴 기본 상점 (기존 상점 파일은 건드리지 않고, 한 번만 설치한다). */
-    public static final String[] ADDED = {"attendance_shop", "gacha_shop", "raid"};
+    public static final String[] ADDED = {"attendance_shop", "gacha_shop", "raid",
+            "magic"};   // 3.85 (M-18 · M-46 · M-48 · M-60): 대마법사 엘리스의 마법 상점 (잉크 · 기본 마법서 · 낮은 등급 주문서)
     /** 기본 내용이 크게 바뀐 상점: "이름@판" 이 기록에 없으면 기존 파일을 backup 으로 옮기고 새 기본 파일로 바꾼다 (한 번만). */
     public static final String[] UPGRADED = {"gacha_shop@2"};
     /** 기존 상점 파일에 품목을 덧붙임: "상점+조각파일@판" (조각의 categories/items 중 없는 것만 추가, 한 번만). */
@@ -542,6 +550,11 @@ public final class ShopLoader {
         } catch (Throwable t) {
             RtShop.LOGGER.error("[rtshop] 광석의 돌 변형을 상점에 올리는 중 오류", t);
         }
+        try {
+            addScrolls(raws, prices, out.notes);   // 3.85 (M-60): 엘리스의 마법 상점에 낮은 등급 주문서
+        } catch (Throwable t) {
+            RtShop.LOGGER.error("[rtshop] 주문서를 마법 상점에 올리는 중 오류", t);
+        }
         if (scan != null && pc.autoListFoodIngredients) {
             try {
                 addMissingFoodIngredients(raws, prices, scan, pc, out.notes);
@@ -578,6 +591,17 @@ public final class ShopLoader {
                 out.notes.add("레시피 원가 계산 실패: " + t);
             }
         }
+        // 3.85 (M-46): "자동 값 × 배수" 품목 (마법서) — 자동 값 = 레시피 원가의 2배 (원가를 모르면 상점 파일의 값), 장비 값 올리기는 아래에서 그대로
+        for (Price p : prices.values()) {
+            if (p.autoMarkup <= 0) continue;
+            Double c = out.solved == null ? null : out.solved.cost.get(itemId(p.stack));
+            if (c != null && c >= 0.005) {
+                p.cost = c;
+                p.price = Math.max(1, Pricing.nice(buyPrice(c, 1.0 / (pc.sellRatio > 0 ? pc.sellRatio : 0.5))));
+                p.basis = String.valueOf(out.solved.costRecipe.get(itemId(p.stack)));
+                if (p.sellUnit < 0 || !p.fixedSell) p.sellUnit = Math.min(c, p.price * pc.sellRatio);
+            }
+        }
         for (Price p : prices.values()) {
             if (p.sellUnit < 0) {
                 p.sellUnit = p.price * pc.sellRatio;
@@ -606,6 +630,15 @@ public final class ShopLoader {
                     raised[0] + raised[1] + raised[2], Pricing.trim(ip.gearRaiseLow), raised[0], Pricing.trim(ip.gearRaiseMid), raised[1], Pricing.trim(ip.gearRaiseHigh), raised[2]));
         }
         lastGearRaisedForTest = raised.clone();
+        // 3.85 (M-46): 자동 값(장비 값 올리기까지) × 배수
+        List<String> marked = new ArrayList<>();
+        for (Price p : prices.values()) {
+            if (p.autoMarkup <= 0) continue;
+            int before = p.price;
+            p.price = Math.max(1, Pricing.nice(p.price * p.autoMarkup));
+            marked.add(itemId(p.stack) + " " + before + "→" + p.price);
+        }
+        if (!marked.isEmpty()) out.notes.add("자동 값 × autoMarkup 품목 " + marked.size() + "종: " + String.join(", ", marked));
 
         FarmConfig fc = FarmConfig.get();
         for (Raw r : raws) {
@@ -633,10 +666,12 @@ public final class ShopLoader {
                 }
                 if (!kept.isEmpty() || !r.skipItemsOf.isEmpty()) cats = kept;
             }
-            out.shops.put(r.id, new ShopData(r.id, versionCounter, str(o, "title", r.id), str(o, "npcName", r.id),
+            ShopData built = new ShopData(r.id, versionCounter, str(o, "title", r.id), str(o, "npcName", r.id),
                     str(o, "profession", ""), cats, entries,
                     fc.starMultipliers.clone(), pc.fishBaseMultiplier, pc.fishWeightBonus, pc.fishGoldenMultiplier,
-                    pc.fishNoInfoMultiplier));
+                    pc.fishNoInfoMultiplier);
+            built.catJobs.putAll(r.catJobs);
+            out.shops.put(r.id, built);
             RtShop.LOGGER.info("[rtshop] 상점 '{}' 로드: 품목 {}개", r.id, entries.size());
         }
         try {
@@ -798,6 +833,51 @@ public final class ShopLoader {
         if (!added.isEmpty()) {
             RtShop.LOGGER.info("[rtshop] 팔 곳이 없던 광석의 돌 변형 {}종을 바닐라 광석과 같은 값의 매입 품목으로 올렸습니다: {}", added.size(), added);
             notes.add("팔 곳이 없던 광석의 돌 변형 " + added.size() + "종을 바닐라 광석과 같은 값의 매입 품목으로 올렸습니다: " + String.join(", ", added));
+        }
+    }
+
+    /**
+     * 3.85 (사용자 11-29 M-60 "주문서를 얻는 경로 추가" → 추천: 대마법사 엘리스의 상점에서 낮은 등급 주문서): 상점 파일의 "scrolls" 설정
+     * {rarity(0 일반), price, category, mods, sell, casterDropChance} 대로 Iron's Spells 의 주문서를 그 상점에 올린다 (MagicShop.scrolls).
+     */
+    private static void addScrolls(List<Raw> raws, Map<String, Price> prices, List<String> notes) {
+        for (Raw r : raws) {
+            if (!r.json.has("scrolls") || !r.json.get("scrolls").isJsonObject()) continue;
+            JsonObject sc = r.json.getAsJsonObject("scrolls");
+            int rarity = sc.has("rarity") ? sc.get("rarity").getAsInt() : 0;
+            int price = sc.has("price") ? Math.max(1, sc.get("price").getAsInt()) : 2000;
+            String cat = str(sc, "category", "scroll");
+            boolean sell = bool(sc, "sell", false);
+            if (sc.has("casterDropChance")) MagicShop.casterDropChance = Math.max(0, Math.min(1, sc.get("casterDropChance").getAsDouble()));
+            List<ItemStack> list = MagicShop.scrolls(rarity, strings(sc, "mod", "mods"));
+            int n = 0;
+            for (ItemStack st : list) {
+                if (com.rtshop.rules.ItemPolicy.shopBanned(st)) continue;
+                String key = key(st);
+                if (!r.keys.add(key)) continue;
+                Price p = prices.get(key);
+                if (p == null) {
+                    p = new Price();
+                    p.stack = st;
+                    p.price = price;
+                    p.explicitPrice = true;
+                    p.fixedSell = true;
+                    p.sellUnit = sell ? price * 0.5 : 0;
+                    prices.put(key, p);
+                }
+                Ref ref = new Ref();
+                ref.key = key;
+                ref.category = cat;
+                ref.buy = true;
+                ref.sell = sell;
+                r.refs.add(ref);
+                n++;
+            }
+            MagicShop.remember(list);
+            if (n > 0) {
+                notes.add("상점 '" + r.id + "' 에 낮은 등급 주문서 " + n + "종을 " + price + " G 에 올렸습니다 (scrolls 설정, 주문 쓰는 몹의 드롭 "
+                        + Math.round(MagicShop.casterDropChance * 1000) / 10.0 + "%)");
+            }
         }
     }
 
@@ -2010,6 +2090,8 @@ public final class ShopLoader {
                 Item icon = findItem(str(o, "icon", "minecraft:chest"));
                 r.categories.add(new ShopData.Category(id, str(o, "name", id),
                         new ItemStack(icon == null ? Items.CHEST : icon)));
+                String job = str(o, "job", "").trim();
+                if (!job.isEmpty()) r.catJobs.put(id, job);   // 3.85 (M-46): 이 직업만 이 구분을 산다
             }
         }
         if (root.has("exclude")) {
@@ -2121,6 +2203,7 @@ public final class ShopLoader {
                     }
                     p.dynamicFood = bool(o, "dynamic", false) && isPlain(stack) && !p.fixedSell;
                     p.anchor = isPlain(stack) && !p.dynamicFood && (str(o, "category", "").equals("mineral") || oreProduct(stack));
+                    if (o.has("autoMarkup") && o.get("autoMarkup").isJsonPrimitive()) p.autoMarkup = Math.max(0, o.get("autoMarkup").getAsDouble());
                     prices.put(key, p);
                 } else if (o.has("price") && p.price != price) {
                     notes.add(String.format("%s: 상점 '%s'의 가격 %d 대신 먼저 정해진 가격 %d 을(를) 씁니다 (가격은 전 상점 공통)", id, r.id, price, p.price));

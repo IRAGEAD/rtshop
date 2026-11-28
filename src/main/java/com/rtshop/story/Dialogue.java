@@ -486,6 +486,8 @@ public final class Dialogue {
     public static String mainAction(String npcKey) {
         if (npcKey == null) return null;
         if (npcKey.startsWith("shop_")) return "rtshop.talk.main.shop";
+        // 3.85 (사용자 11-29 M-48 "마법서는 대마법사가 판매하도록"): 대마법사 엘리스는 마법 상점을 연다 (상점에 품목이 있을 때)
+        if (questShop(npcKey) != null) return "rtshop.talk.main.magic";
         return switch (npcKey) {
             case "bank" -> "rtshop.talk.main.bank";
             case "job" -> "rtshop.talk.main.job";
@@ -510,11 +512,22 @@ public final class Dialogue {
     /** 이 사람은 지금 NPC 의 본래 기능으로 바로 간다 (대화 상자에서 고른 것). */
     private static final java.util.Set<java.util.UUID> BYPASS = new java.util.HashSet<>();
 
+    /** 3.85: 상점을 맡은 퀘스트 NPC → 상점 ID (대마법사 엘리스 → 마법 상점). 상점이 없거나 비어 있으면 null. */
+    public static String questShop(String npcKey) {
+        if (!"quest_archmage".equals(npcKey)) return null;
+        return com.rtshop.shop.ShopServer.ready(com.rtshop.shop.MagicShop.ID) ? com.rtshop.shop.MagicShop.ID : null;
+    }
+
     /** 대화 상자에서 [상점] 등을 골랐다: 그 NPC 를 우클릭한 것처럼 본래 창을 연다. */
     public static boolean main(ServerPlayer p, int entityId) {
         Entity e = p.level().getEntity(entityId);
         String key = e == null ? null : QuestManager.npcKey(e);
         if (key == null || !near(p, e) || mainAction(key) == null) return false;
+        String shop = questShop(key);
+        if (shop != null) {
+            com.rtshop.shop.ShopServer.openShop(p, shop, entityId);   // 3.85: 상점 꼬리표가 없는 NPC 는 여기서 바로 연다
+            return true;
+        }
         BYPASS.add(p.getUUID());
         try {
             PlayerInteractEvent.EntityInteract ev = new PlayerInteractEvent.EntityInteract(p, InteractionHand.MAIN_HAND, e);

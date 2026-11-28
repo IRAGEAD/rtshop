@@ -2050,6 +2050,10 @@ NEW = {
  # ---- 3.85: 퀘스트 표시 (M-5 · M-6 · M-14 · M-40 · M-41)
  "rtshop.mapmark.quest_folder": ("퀘스트", "Quests"),
  "rtshop.mapmark.quest_next": ("다음 퀘스트: %s", "Next quest: %s"),
+ # ---- 3.85: 대마법사 엘리스의 마법 상점 (M-18 · M-46 · M-48 · M-60)
+ "rtshop.talk.main.magic": ("마법 상점 보기", "Browse the magic shop"),
+ "rtshop.shop.job_only": ("%s만 살 수 있습니다.", "Only a %s can buy this."),
+ "rtshop.ui.job_lock_short": ("%s 전용", "%s only"),
 }
 ko = dict(ko_old); en = dict(en_old)
 for k, (a, b) in NEW.items():

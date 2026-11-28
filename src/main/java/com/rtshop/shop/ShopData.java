@@ -8,7 +8,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /** 상점 한 개의 전체 데이터(서버가 로드하고, 열 때 클라이언트로 전송). 가격 단위는 Gold(G). */
 public final class ShopData {
@@ -114,6 +116,14 @@ public final class ShopData {
     public String sellLockNote = "";
     /** 판매 탭의 아이템 설명에 덧붙일 한 줄 ("lang 키|인수"). */
     public String sellNote = "";
+    /**
+     * 3.85 (사용자 11-29 M-46 "마법사를 제외한 모든 직업들은 구매하지 못하도록"): 구분 ID → 그 구분을 살 수 있는 직업 (상점 파일 categories 의 "job").
+     * 서버만 쓴다 (클라이언트에는 아래 buyLock* 로 보는 사람에 맞춰 보낸다).
+     */
+    public final Map<String, String> catJobs = new LinkedHashMap<>();
+    /** 3.85: 이 사람이 살 수 없는 구분 (직업이 맞지 않는다)과 그 까닭 ("lang 키|인수"). 보는 사람마다 다르다 (ShopServer.openShop). */
+    public final List<String> buyLockCats = new ArrayList<>();
+    public String buyLockNote = "";
 
     public ShopData(String id, int version, String title, String npcName, String profession,
                     List<Category> categories, List<Entry> entries,
@@ -130,6 +140,23 @@ public final class ShopData {
         this.fishBonus = fishBonus;
         this.fishGolden = fishGolden;
         this.fishNoInfo = fishNoInfo;
+    }
+
+    /** 3.85: 보는 사람에 맞춰 고칠 사본 (구분 · 품목은 그대로 함께 쓴다). */
+    public ShopData copyView() {
+        ShopData v = new ShopData(id, version, title, npcName, profession, categories, entries, starMult, fishBase, fishBonus, fishGolden, fishNoInfo);
+        v.emptyNote = emptyNote;
+        v.sellLockNote = sellLockNote;
+        v.sellNote = sellNote;
+        v.catJobs.putAll(catJobs);
+        v.buyLockCats.addAll(buyLockCats);
+        v.buyLockNote = buyLockNote;
+        return v;
+    }
+
+    /** 3.85: 이 구분은 이 사람에게 잠겨 있는가 (클라이언트: 서버가 보낸 buyLockCats). */
+    public boolean buyLocked(String category) {
+        return category != null && buyLockCats.contains(category);
     }
 
     /** 이 아이템을 팔 수 있는 품목의 번호. 없으면 -1. NBT 가 정확히 같은 품목이 우선. */
@@ -239,6 +266,9 @@ public final class ShopData {
         buf.writeUtf(emptyNote);
         buf.writeUtf(sellLockNote);
         buf.writeUtf(sellNote);
+        buf.writeUtf(buyLockNote);
+        buf.writeVarInt(buyLockCats.size());
+        for (String c : buyLockCats) buf.writeUtf(c);
     }
 
     public static ShopData read(FriendlyByteBuf buf) {
@@ -291,6 +321,9 @@ public final class ShopData {
         d.emptyNote = buf.readUtf();
         d.sellLockNote = buf.readUtf();
         d.sellNote = buf.readUtf();
+        d.buyLockNote = buf.readUtf();
+        int ln = buf.readVarInt();
+        for (int i = 0; i < ln; i++) d.buyLockCats.add(buf.readUtf());
         return d;
     }
 }

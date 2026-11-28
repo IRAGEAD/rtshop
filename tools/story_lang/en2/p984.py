@@ -1,0 +1,35 @@
+START = 984
+EN = [
+    # 984-987 3.85 처음 안내: 「첫 수확」 · 「첫 사냥」 앞에 상인을 찾아가는 목표 (M-32 · M-33)
+    "Next is farming. First, go and find the Crop Merchant. I'll mark where the merchant is on the quest notice in the corner of your screen and on your map. Buy wheat seeds from the merchant, plant them in a field, then harvest the grown wheat and bring it to me. Mind that only seeds bought at the shop can be planted.",
+    "Buy wheat seeds from the Crop Merchant, grow them and bring 8 wheat. The quest notice and your map show where the merchant is.",
+    "Monsters come out at night. First, stop by the Equipment Merchant and get yourself a weapon. I'll mark where the merchant is on the quest notice in the corner of your screen and on your map. Then defeat 5 monsters and come back. Don't push yourself. There's no shame in running when it's dangerous.",
+    "Stop by the Equipment Merchant for a weapon, then defeat 5 monsters. Any kind will do.",
+    # 988-1007 3.85 직업 선행 퀘스트: 막아 둔 조합법을 알려 주던 글 → 상인에게서 산다 (M-7), 요리사: 식당의 조리 도구 (M-43)
+    "A swordsman must be able to provide his own sword. Get a sword and bring it to me. I'll see for myself whether the edge is true.\n[epicfight] The Equipment Merchant sells iron tachi. Longswords, greatswords, spears: each weapon uses different skills, so try holding all sorts.",
+    "Get the sword named in the objective and bring it.\n[epicfight] The Equipment Merchant sells iron tachi. Longswords, greatswords, spears: each weapon uses different skills, so try holding all sorts.",
+    "A hefty axe suits a warrior! Get an axe and bring it.\n[rogues] You can buy an iron double axe from the Equipment Merchant. A hefty weapon that suits a warrior perfectly!",
+    "Get the axe named in the objective and bring it.\n[rogues] You can buy an iron double axe from the Equipment Merchant. A hefty weapon that suits a warrior perfectly!",
+    "A guardian begins with a shield. Get a shield and bring it.\n[paladins] The Equipment Merchant sells iron kite shields. A heavy shield used by paladins.",
+    "Get the shield named in the objective and bring it.\n[paladins] The Equipment Merchant sells iron kite shields. A heavy shield used by paladins.",
+    "To an archer the bow is part of the body. Get a bow and 32 arrows ready and show me.\n[archers] The Equipment Merchant sells composite longbows. It takes time to draw fully, but it flies that much farther and harder.",
+    "Bring the bow named in the objective and 32 arrows.\n[archers] The Equipment Merchant sells composite longbows. It takes time to draw fully, but it flies that much farther and harder.",
+    "This is the last. Make a crossbow and take down 10 more skeletons. Then you're an Archer too.\n[archers] I'll give you an archer's hood, too. Get the rest of the archer's outfit from the Equipment Merchant and try it on.",
+    "Bring 1 crossbow and defeat 10 skeletons.\n[archers] I'll give you an archer's hood, too. Get the rest of the archer's outfit from the Equipment Merchant and try it on.",
+    "An enderman is a mass of mana that passes between dimensions. Bring down 3 endermen and bring 4 ender pearls. Take care not to meet their eyes.\n[wizards] The Equipment Merchant sells novice wands, dear. Make a spell book at the spell binding table and fill it with spells, then hold a wand or staff to use them.",
+    "Defeat 3 endermen and bring 4 ender pearls.\n[wizards] The Equipment Merchant sells novice wands, dear. Make a spell book at the spell binding table and fill it with spells, then hold a wand or staff to use them.",
+    "A farmer doesn't raise crops alone. Bring 32 sugar cane and 8 eggs.\n[kaleidoscope_cookery] Stand a scarecrow beside your field and it guards the farmland around it. It can be made from a straw hat, a straw bale, a pumpkin and sticks. The Equipment Merchant sells straw hats.",
+    "Bring 32 sugar cane and 8 eggs.\n[kaleidoscope_cookery] Stand a scarecrow beside your field and it guards the farmland around it. It can be made from a straw hat, a straw bale, a pumpkin and sticks. The Equipment Merchant sells straw hats.",
+    "Bread is the basis of cooking. Make 8 bread and bring it. You may buy the wheat from me.\nIf you have no cooking tools yet, go to the town restaurant. Anyone may use the crafting table, furnace, smoker, stove and pots where the Restaurant Owner stands.",
+    "Bring 8 bread. Anyone may use the cooking tools at the town restaurant (where the Restaurant Owner stands).",
+    "Meat must be cooked through. Make 8 steaks and 8 cooked porkchops.\n[kaleidoscope_cookery] Make a stove from 8 cobblestone and a campfire, and a frying pan from 7 iron ingots, and set the pan on the stove. The stove is lit with flint and steel.\n[kaleidoscope_cookery] Oil the pan, put in the ingredients, stir them a few times with a spatula (I sell those) and serve into a bowl, and you have a dish. Oil comes from butchering a pig with a kitchen cleaver, so when you finish I'll give you a cleaver.",
+    "Bring 8 steaks and 8 cooked porkchops.\n[kaleidoscope_cookery] Make a stove from 8 cobblestone and a campfire, and a frying pan from 7 iron ingots, and set the pan on the stove. The stove is lit with flint and steel.\n[kaleidoscope_cookery] Oil the pan, put in the ingredients, stir them a few times with a spatula (I sell those) and serve into a bowl, and you have a dish. Oil comes from butchering a pig with a kitchen cleaver, so when you finish I'll give you a cleaver.",
+    "Make 4 pumpkin pies and 16 baked potatoes. It's for the autumn feast.\n[kaleidoscope_cookery] A pot is made from 2 bricks and 5 iron ingots, and you buy its lid from me. Set it over a fire, pour in water, add ingredients and put on the lid, and it starts to boil. Bones alone make a bone broth.",
+    "Bring 4 pumpkin pies and 16 baked potatoes.\n[kaleidoscope_cookery] A pot is made from 2 bricks and 5 iron ingots, and you buy its lid from me. Set it over a fire, pour in water, add ingredients and put on the lid, and it starts to boil. Bones alone make a bone broth.",
+    # 1008-1012 3.85 대마법사 엘리스의 마법 상점 (제목 · 상인 · 분류)
+    "Magic Shop",
+    "Elise the Archmage",
+    "Inks",
+    "Spell Books",
+    "Scrolls",
+]

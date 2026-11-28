@@ -247,6 +247,10 @@ public class LootRules extends LootModifier {
             } else {
                 loot.removeIf(ItemPolicy::blockDropBanned);   // 캐서 얻는 길도 막아 둔 것 (Create)
             }
+            try {
+                com.rtshop.story.SherdPity.apply(loot, ctx);   // 3.85 (M-52): 도기 조각 퀘스트 중이면 고고학 털기가 늦어도 넷째에는 도기 조각
+            } catch (Throwable ignored) {
+            }
             Rules r = get();
             if (r.tables.isEmpty()) return loot;
             List<Table> ts = r.matching(ctx.getQueriedLootTableId().toString());

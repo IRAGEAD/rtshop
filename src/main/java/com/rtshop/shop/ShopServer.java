@@ -711,7 +711,41 @@ public final class ShopServer {
         }
         Economy.sync(player);
         SESSIONS.put(player.getUUID(), new Session(false, d.id, npcId));
-        ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new OpenShopPacket(localized(player, Restaurant.is(d) ? Restaurant.viewFor(player, d) : d)));
+        ShopData view = localized(player, Restaurant.is(d) ? Restaurant.viewFor(player, d) : d);
+        ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new OpenShopPacket(jobView(player, d, view)));
+    }
+
+    /** 3.85: 이 상점이 지금 열 수 있고 품목이 하나라도 있는가 (대마법사의 [마법 상점] 처럼 따로 서는 상인이 없는 상점). */
+    public static boolean ready(String shopId) {
+        ShopData d = loaded == null || shopId == null ? null : loaded.shops.get(shopId);
+        return d != null && !d.entries.isEmpty();
+    }
+
+    /** 3.85 (사용자 11-29 M-46 "마법사를 제외한 모든 직업들은 구매하지 못하도록"): 이 사람이 살 수 없는 구분 (구분의 직업 → 없으면 빈 목록). */
+    public static List<String> lockedCategories(ServerPlayer p, ShopData d) {
+        List<String> out = new ArrayList<>();
+        if (d == null || d.catJobs.isEmpty()) return out;
+        for (java.util.Map.Entry<String, String> e : d.catJobs.entrySet()) {
+            if (!com.rtshop.job.Jobs.has(p, e.getValue())) out.add(e.getKey());
+        }
+        return out;
+    }
+
+    /** 직업 이름 (보는 사람의 언어로). */
+    static String jobName(ServerPlayer p, String jobId) {
+        com.rtshop.job.JobConfig.JobDef def = com.rtshop.job.JobConfig.get().job(jobId);
+        return def == null ? jobId : com.rtshop.story.StoryText.t(p, def.name);
+    }
+
+    /** 보는 사람에 맞춰 직업으로 잠긴 구분을 적은 사본 (잠긴 것이 없으면 그대로). */
+    static ShopData jobView(ServerPlayer p, ShopData d, ShopData view) {
+        List<String> locked = lockedCategories(p, d);
+        if (locked.isEmpty()) return view;
+        ShopData v = view.copyView();
+        v.buyLockCats.clear();
+        v.buyLockCats.addAll(locked);
+        v.buyLockNote = "rtshop.shop.job_only|" + jobName(p, d.catJobs.get(locked.get(0)));
+        return v;
     }
 
     /**
@@ -871,6 +905,13 @@ public final class ShopServer {
     private static void buy(ServerPlayer player, String shopId, ShopData.Entry entry, int amount) {
         if (!entry.buyable) {
             sendResult(player, Component.translatable("rtshop.msg.not_buyable"), false);
+            return;
+        }
+        // 3.85 (M-46 · M-60): 직업이 정해진 구분 (마법 상점의 마법서 · 주문서는 마법사만)
+        ShopData shop = loaded.shops.get(shopId);
+        String needJob = shop == null ? null : shop.catJobs.get(entry.category);
+        if (needJob != null && !com.rtshop.job.Jobs.has(player, needJob)) {
+            sendResult(player, Component.translatable("rtshop.shop.job_only", jobName(player, needJob)), false);
             return;
         }
         String lock = com.rtshop.story.StoryGates.lockedChapter(player, entry.stack);

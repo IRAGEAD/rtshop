@@ -112,6 +112,8 @@ public class ShopScreen extends Screen implements NpcButtons.Host {
         boolean sellable = true;
         /** 구매 탭: 이야기 장을 마쳐야 살 수 있으면 "1장"/"2장" (아니면 null). */
         String storyLock;
+        /** 3.85 (M-46): 구매 탭: 이 직업만 살 수 있는 구분이면 서버가 보낸 까닭 ("lang 키|직업 이름", 아니면 null). */
+        String jobLock;
 
         Row(int index, ShopData.Entry entry, ItemStack shown, String name) {
             this.index = index;
@@ -429,6 +431,7 @@ public class ShopScreen extends Screen implements NpcButtons.Host {
                 r.affordable = money >= e.price;
                 r.fits = InvUtil.capacity(inv, e.stack) >= 1;
                 r.storyLock = StoryClient.lockedChapter(e.stack);
+                r.jobLock = data.buyLocked(e.category) ? data.buyLockNote : null;
                 rows.add(r);
             }
         }
@@ -862,11 +865,12 @@ public class ShopScreen extends Screen implements NpcButtons.Host {
         int pw = priceWidth(txt);
         drawPrice(g, txt, x + (CELL - pw) / 2, y + CELL - 11, priceColor(r));
 
-        boolean blocked = sellMode ? !r.sellable : !r.fits || r.storyLock != null;
+        boolean blocked = sellMode ? !r.sellable : !r.fits || r.storyLock != null || r.jobLock != null;
         if (blocked) {
             dim(g, x + 1, y + 1, CELL - 2, CELL - 2, 0x99403020);
             if (!sellMode) {
-                Component full = r.storyLock != null ? Component.translatable("rtshop.ui.story_lock_short", com.rtshop.story.StoryGates.chapterName(r.storyLock)) : Component.translatable("rtshop.ui.full");
+                Component full = r.jobLock != null ? jobShort(r.jobLock)
+                        : r.storyLock != null ? Component.translatable("rtshop.ui.story_lock_short", com.rtshop.story.StoryGates.chapterName(r.storyLock)) : Component.translatable("rtshop.ui.full");
                 // 3.74.0 (사용자 W-30): "1장 이후" 같은 글이 칸(36)보다 넓으면 줄여서 칸 안에
                 overTextFit(g, full.getString(), x + CELL / 2.0F, y + 12, CELL - 4, 0xFFFFC0B0);
             }
@@ -889,14 +893,28 @@ public class ShopScreen extends Screen implements NpcButtons.Host {
 
         drawPrice(g, txt, x + w - 5 - pw, y + (LIST_H - 8) / 2, priceColor(r));
 
-        boolean blocked = sellMode ? !r.sellable : !r.fits || r.storyLock != null;
+        boolean blocked = sellMode ? !r.sellable : !r.fits || r.storyLock != null || r.jobLock != null;
         if (blocked) {
             dim(g, x + 1, y + 1, w - 2, LIST_H - 2, 0x99403020);
             if (!sellMode) {
-                Component full = r.storyLock != null ? Component.translatable("rtshop.ui.story_lock_short", com.rtshop.story.StoryGates.chapterName(r.storyLock)) : Component.translatable("rtshop.ui.full");
+                Component full = r.jobLock != null ? jobShort(r.jobLock)
+                        : r.storyLock != null ? Component.translatable("rtshop.ui.story_lock_short", com.rtshop.story.StoryGates.chapterName(r.storyLock)) : Component.translatable("rtshop.ui.full");
                 overText(g, full.getString(), x + w - 8 - this.font.width(full) - pw, y + 7, 0xFFFFC0B0);
             }
         }
+    }
+
+    /** 3.85: 칸에 겹쳐 쓰는 짧은 잠금 글 ("마법사 전용"). */
+    private static Component jobShort(String note) {
+        String[] n = note.split("\\|", 2);
+        return Component.translatable("rtshop.ui.job_lock_short", n.length > 1 ? n[1] : "");
+    }
+
+    /** 점검용: 지금 보이는 구매 줄 가운데 직업으로 잠긴 줄의 수. */
+    public int jobLockedRowsForTest() {
+        int n = 0;
+        for (Row r : rows) if (r.jobLock != null) n++;
+        return n;
     }
 
     private String categoryName(String id) {
@@ -964,6 +982,10 @@ public class ShopScreen extends Screen implements NpcButtons.Host {
             }
             if (r.storyLock != null) {
                 tip.add(Component.translatable("rtshop.msg.story_locked", com.rtshop.story.StoryGates.chapterName(r.storyLock)).withStyle(ChatFormatting.LIGHT_PURPLE));
+            }
+            if (r.jobLock != null) {
+                String[] note = r.jobLock.split("\\|", 2);
+                tip.add(Component.translatable(note[0], note.length > 1 ? note[1] : "").withStyle(ChatFormatting.LIGHT_PURPLE));
             }
             appendRecipe(tip, r.entry);
             tip.add(Component.translatable("rtshop.ui.hint_buy").withStyle(ChatFormatting.DARK_GRAY));
@@ -1372,8 +1394,8 @@ public class ShopScreen extends Screen implements NpcButtons.Host {
     }
 
     private void clickRow(Row r, int button) {
-        if (!sellMode && r.storyLock != null) {
-            return; // 이야기 장을 마쳐야 살 수 있다 (툴팁에 이유)
+        if (!sellMode && (r.storyLock != null || r.jobLock != null)) {
+            return; // 이야기 장을 마쳐야 · 그 직업이어야 살 수 있다 (툴팁에 이유)
         }
         if (button == 0 && !hasShiftDown()) {
             openDialog(r); // 좌클릭: 수량을 직접 입력

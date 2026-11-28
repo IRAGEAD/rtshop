@@ -1644,6 +1644,11 @@ public final class SelfTest {
             crash("3.84", t);
         }
         try {
+            Test385.run(server, level, a, b, gx, y, gz);
+        } catch (Throwable t) {
+            crash("3.85", t);
+        }
+        try {
             cleanup(server, level, a, b, gx, y, gz);
         } catch (Throwable t) {
             RtShop.LOGGER.warn("[rtshop-selftest] cleanup failed", t);
@@ -4751,11 +4756,16 @@ public final class SelfTest {
         a.getInventory().add(new ItemStack(Items.WHEAT, 7));
         check("7 of 8 items are not enough", !QuestManager.turnIn(a, "tutorial_2", "quest_guide", -1));
         a.getInventory().add(new ItemStack(Items.WHEAT, 1));
+        // 3.85 (사용자 11-29 M-32): 「첫 수확」은 먼저 농작물 상인과 이야기해야 한다 (그 자리가 퀘스트 알림 · 지도에 나온다)
+        check("3.85: the first harvest also asks to visit the crop merchant first: 8 wheat alone is not enough",
+                !QuestManager.turnIn(a, "tutorial_2", "quest_guide", -1) && count(a, s -> s.is(Items.WHEAT)) == 8);
+        QuestManager.onTalk(a, "shop_farmer");
         check("8 items complete the delivery, are taken, and pay the reward",
                 QuestManager.turnIn(a, "tutorial_2", "quest_guide", -1) && count(a, s -> s.is(Items.WHEAT)) == 0
                         && Economy.wallet(a) == 1800, Economy.wallet(a));
 
         check("kill quest is accepted", QuestManager.accept(a, "tutorial_3", "quest_guide"));
+        QuestManager.onTalk(a, "shop_blacksmith");   // 3.85 (M-33): 먼저 장비 상인에게 들러 무기를 챙긴다
         QuestManager.onKill(a, EntityType.COW.create(level));
         for (int i = 0; i < 4; i++) {
             QuestManager.onKill(a, EntityType.ZOMBIE.create(level));

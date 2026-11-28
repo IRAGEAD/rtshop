@@ -2181,5 +2181,8 @@
   "rtshop.spell.tip_non_mage": "Not a mage: spell power %s%% · cast time and cooldown ×%s",
   "rtshop.spell.tip_mage": "Other jobs: spell power %s%% · cast time and cooldown ×%s",
   "rtshop.mapmark.quest_folder": "Quests",
-  "rtshop.mapmark.quest_next": "Next quest: %s"
+  "rtshop.mapmark.quest_next": "Next quest: %s",
+  "rtshop.talk.main.magic": "Browse the magic shop",
+  "rtshop.shop.job_only": "Only a %s can buy this.",
+  "rtshop.ui.job_lock_short": "%s only"
 }

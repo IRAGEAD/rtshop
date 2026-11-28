@@ -932,7 +932,12 @@ public final class QuestManager {
         for (Map.Entry<String, int[]> e : new ArrayList<>(pr.active.entrySet())) {
             QuestDef q = loaded.quests.get(e.getKey());
             if (q == null || e.getValue() == null || e.getValue().length >= q.objectives.size()) continue;
-            pr.active.put(e.getKey(), java.util.Arrays.copyOf(e.getValue(), q.objectives.size()));
+            int[] old = e.getValue();
+            int[] fit = new int[q.objectives.size()];
+            // 3.85: 앞에 끼워 넣은 목표가 있는 퀘스트의 옛 진행은 그만큼 뒤로 민다 (옛 목표의 진행이 새 목표로 옮겨 붙지 않게)
+            int shift = q.prepended > 0 && old.length + q.prepended <= fit.length ? q.prepended : 0;
+            System.arraycopy(old, 0, fit, shift, Math.min(old.length, fit.length - shift));
+            pr.active.put(e.getKey(), fit);
             n++;
         }
         if (n > 0) QuestData.get(p.server).dirty();
