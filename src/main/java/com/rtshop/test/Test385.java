@@ -321,6 +321,7 @@ final class Test385 {
         FakePlayer p = fresh(level, "t385_magic");
         check("3.85 M-46: a non-mage sees the book and scroll tabs locked", ShopServer.lockedCategories(p, d).equals(List.of("book", "scroll")), ShopServer.lockedCategories(p, d));
         if (idxBook >= 0 && idxInk >= 0) {
+            final net.minecraft.world.item.Item bookItem = d.entries.get(idxBook).stack.getItem();
             Economy.setWallet(p, 10_000_000);
             ShopServer.openShop(p, MagicShop.ID, -1);
             ShopServer.handleTransaction(p, MagicShop.ID, d.version, idxBook, false, 1, 0);
@@ -328,12 +329,12 @@ final class Test385 {
             ShopServer.handleTransaction(p, MagicShop.ID, d.version, idxInk, false, 1, 0);
             check("3.85 M-46: a non-mage cannot buy a spell book (no money taken), but can buy ink",
                     afterBook == 10_000_000 && Economy.wallet(p) == 10_000_000 - d.entries.get(idxInk).price
-                            && SelfTestHelper.count(p, s -> s.is(d.entries.get(idxBook).stack.getItem())) == 0, afterBook + " / " + Economy.wallet(p));
+                            && SelfTestHelper.count(p, s -> s.is(bookItem)) == 0, afterBook + " / " + Economy.wallet(p));
             com.rtshop.job.Jobs.force(p, "combat", "mage");
             check("3.85 M-46: a mage has nothing locked", ShopServer.lockedCategories(p, d).isEmpty());
             long before = Economy.wallet(p);
             ShopServer.handleTransaction(p, MagicShop.ID, d.version, idxBook, false, 1, 0);
-            boolean bookOk = before - Economy.wallet(p) == d.entries.get(idxBook).price && SelfTestHelper.count(p, s -> s.is(d.entries.get(idxBook).stack.getItem())) == 1;
+            boolean bookOk = before - Economy.wallet(p) == d.entries.get(idxBook).price && SelfTestHelper.count(p, s -> s.is(bookItem)) == 1;
             boolean scrollOk = true;
             if (idxScroll >= 0) {
                 before = Economy.wallet(p);
