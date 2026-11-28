@@ -2047,6 +2047,9 @@ NEW = {
  "rtshop.spell.tip_locked": ("마법사만 주문을 쓸 수 있습니다", "Only mages can cast spells"),
  "rtshop.spell.tip_non_mage": ("마법사가 아니라서: 주문 위력 %s%% · 시전 · 재사용 시간 %s배", "Not a mage: spell power %s%% · cast time and cooldown ×%s"),
  "rtshop.spell.tip_mage": ("마법사가 아닌 직업은 주문 위력 %s%% · 시전 · 재사용 시간 %s배", "Other jobs: spell power %s%% · cast time and cooldown ×%s"),
+ # ---- 3.85: 퀘스트 표시 (M-5 · M-6 · M-14 · M-40 · M-41)
+ "rtshop.mapmark.quest_folder": ("퀘스트", "Quests"),
+ "rtshop.mapmark.quest_next": ("다음 퀘스트: %s", "Next quest: %s"),
 }
 ko = dict(ko_old); en = dict(en_old)
 for k, (a, b) in NEW.items():

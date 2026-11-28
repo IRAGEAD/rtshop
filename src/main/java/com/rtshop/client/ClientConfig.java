@@ -65,6 +65,8 @@ public final class ClientConfig {
     public boolean bossesRiseKeyCleared = false;
     /** Spiral Abyss 의 일지 창(` 키로 열리던 창)을 열지 않는다 (3.84, 사용자 11-29 "spiral abyss의 `단축키를 눌렀을 때 나오는 창 기능을 삭제"). */
     public boolean noAbyssJournal = true;
+    /** 3.85 (M-5): 퀘스트 HUD 가 가리키는 자리를 지도 모드(Diorama)의 「퀘스트」 폴더에 넣는다. */
+    public boolean questMapMarks = true;
     /** 그 키(`)를 이미 한 번 풀었다. */
     public boolean abyssKeyCleared = false;
     /** 바닐라의 튜토리얼 안내(화면 오른쪽 위: 움직이기 · 나무 캐기 · 가방 열기 …)를 띄우지 않는다 (3.84, 사용자 11-29). */
@@ -279,6 +281,7 @@ public final class ClientConfig {
             o.addProperty("hideBossesRiseRoll", hideBossesRiseRoll);
             o.addProperty("bossesRiseKeyCleared", bossesRiseKeyCleared);
             o.addProperty("noAbyssJournal", noAbyssJournal);
+            o.addProperty("questMapMarks", questMapMarks);
             o.addProperty("abyssKeyCleared", abyssKeyCleared);
             o.addProperty("hideVanillaTutorial", hideVanillaTutorial);
             o.addProperty("bossCamera", bossCamera);
@@ -361,6 +364,7 @@ public final class ClientConfig {
                 if (o.has("hideBossesRiseRoll")) c.hideBossesRiseRoll = o.get("hideBossesRiseRoll").getAsBoolean();
                 if (o.has("bossesRiseKeyCleared")) c.bossesRiseKeyCleared = o.get("bossesRiseKeyCleared").getAsBoolean();
                 if (o.has("noAbyssJournal")) c.noAbyssJournal = o.get("noAbyssJournal").getAsBoolean();
+                if (o.has("questMapMarks")) c.questMapMarks = o.get("questMapMarks").getAsBoolean();
                 if (o.has("abyssKeyCleared")) c.abyssKeyCleared = o.get("abyssKeyCleared").getAsBoolean();
                 if (o.has("hideVanillaTutorial")) c.hideVanillaTutorial = o.get("hideVanillaTutorial").getAsBoolean();
                 if (o.has("bossCamera")) c.bossCamera = o.get("bossCamera").getAsBoolean();

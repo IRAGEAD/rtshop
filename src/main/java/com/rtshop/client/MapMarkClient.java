@@ -49,6 +49,8 @@ public final class MapMarkClient {
     private static volatile String townFolder = "베스탈리아";
     /** 서버 설정(map_marks.json 의 showInWorld)이 켜져 있으면 세계 안에도 그대로 둔다. */
     private static volatile boolean showInWorld;
+    /** 3.85 (M-5): 퀘스트 위치를 넣는 폴더 (QuestMapMarks). 마을 폴더와 같이 세계 안에는 그리지 않는다 (showInWorld 면 그린다). */
+    static volatile String questFolder = "";
     /** 점검용: 세계 안 표시에서 뺀 횟수 (그릴 때마다 는다). */
     public static volatile int hiddenInWorldForTest;
 
@@ -107,10 +109,22 @@ public final class MapMarkClient {
     /** Diorama 의 세계 안 웨이포인트 표시가 이 폴더의 것을 그리려 할 때: 감출 것이면 true (DioramaWorldPinsMixin 이 부른다). */
     public static boolean hideInWorld(String folder) {
         if (showInWorld || folder == null) return false;
-        String mine = townFolder;
-        if (mine.isEmpty() || !mine.equalsIgnoreCase(folder.trim())) return false;
+        String f = folder.trim(), mine = townFolder, quest = questFolder;
+        boolean ours = !mine.isEmpty() && mine.equalsIgnoreCase(f) || !quest.isEmpty() && quest.equalsIgnoreCase(f);
+        if (!ours) return false;
         hiddenInWorldForTest++;
         return true;
+    }
+
+    /** 3.85: 이 표시 묶음을 지도에 넣는다 (서버의 마을 폴더 설정은 건드리지 않는다 — QuestMapMarks 가 쓴다). */
+    static void queue(JsonObject o) {
+        if (!available()) return;
+        synchronized (PENDING) {
+            PENDING.add(o);
+            if (PENDING.size() > 64) PENDING.removeFirst();
+        }
+        tries = 0;
+        wait = 0;
     }
 
     public static void receive(JsonObject o) {

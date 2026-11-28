@@ -1141,11 +1141,40 @@ public final class QuestManager {
                 }
                 boolean ready = allDone(p, q, pg) && q.turnInNpc().equals(npcKey);
                 out.add(view(p, q, ready ? QuestView.READY : QuestView.ACTIVE, pg));
-            } else if (q.giver.equals(npcKey) && isAvailable(p, q)) {
+            } else if (q.giver.equals(npcKey) && isAvailable(p, q) && !jobQuestSettled(p, q)) {
+                // 3.85 (사용자 11-29 M-41 "직업 선행 퀘스트를 선택하면 다른 직업의 선행 퀘스트는 표시되지 않도록", M-6): 받을 수 없는 다른 직업의 선행 퀘스트는 목록에 보이지 않는다
                 out.add(view(p, q, QuestView.AVAILABLE, null));
             }
         }
+        sortViews(out);
         return out;
+    }
+
+    /**
+     * 3.85 (사용자 11-29 M-14 · M-40 "퀘스트 우선순위에 따라 다음 퀘스트와 진행중인 퀘스트 표시"): 메인 이야기 → 처음 안내 → 직업 선행 → 그 밖 → 숨은 이야기,
+     * 같은 갈래 안에서는 이야기의 차례(order) 순.
+     */
+    public static int priorityClass(QuestDef q) {
+        if (q == null) return 9;
+        if (q.id.startsWith("story_")) return 0;
+        if (q.id.startsWith("tutorial")) return 1;
+        if (q.id.startsWith("job_")) return 2;
+        if (q.id.startsWith("hidden")) return 4;
+        return 3;
+    }
+
+    public static final java.util.Comparator<QuestDef> PRIORITY = java.util.Comparator.comparingInt(QuestManager::priorityClass).thenComparingInt(q -> q.order);
+
+    /** 같은 상태(진행 중 · 받을 수 있음 …)끼리 우선순위대로 (상태의 순서는 그대로). */
+    private static void sortViews(List<QuestView> views) {
+        java.util.List<QuestView> copy = new ArrayList<>(views);
+        copy.sort(java.util.Comparator.comparingInt((QuestView v) -> stateRank(v.state())).thenComparing(v -> loaded.quests.get(v.id()), java.util.Comparator.nullsLast(PRIORITY)));
+        views.clear();
+        views.addAll(copy);
+    }
+
+    private static int stateRank(int state) {
+        return state == QuestView.READY ? 0 : state == QuestView.ACTIVE ? 1 : state == QuestView.AVAILABLE ? 2 : 3;
     }
 
     /** 클라이언트에서 번역할 글: \u0001키\u0002인자\u0002인자... (전용 서버에는 모드 번역이 없다). */
@@ -1210,14 +1239,18 @@ public final class QuestManager {
     public static List<QuestView> journalViews(ServerPlayer p) {
         QuestData.Progress pr = prog(p);
         List<QuestView> out = new ArrayList<>();
-        for (QuestDef q : loaded.quests.values()) {
+        // 3.85 (M-14 · M-40): 진행 중인 것과 받을 수 있는 것은 우선순위대로 (메인 이야기 먼저)
+        List<QuestDef> sorted = new ArrayList<>(loaded.quests.values());
+        sorted.sort(PRIORITY);
+        for (QuestDef q : sorted) {
             int[] pg = pr.active.get(q.id);
             if (pg != null) {
                 out.add(view(p, q, allDone(p, q, pg) ? QuestView.READY : QuestView.ACTIVE, pg));
             }
         }
-        for (QuestDef q : loaded.quests.values()) {
-            if (!pr.active.containsKey(q.id) && !q.giver.isEmpty() && isAvailable(p, q)) {
+        for (QuestDef q : sorted) {
+            // 3.85 (M-41 · M-6): 받을 수 없는 다른 직업의 선행 퀘스트는 수첩의 '받을 수 있음'에도 보이지 않는다
+            if (!pr.active.containsKey(q.id) && !q.giver.isEmpty() && isAvailable(p, q) && !jobQuestSettled(p, q)) {
                 out.add(view(p, q, QuestView.AVAILABLE, null));
             }
         }
@@ -1982,7 +2015,10 @@ public final class QuestManager {
     public static List<com.rtshop.net.QuestHudPacket.Entry> hudEntries(ServerPlayer p) {
         QuestData.Progress pr = prog(p);
         List<com.rtshop.net.QuestHudPacket.Entry> out = new ArrayList<>();
-        for (Map.Entry<String, int[]> e : pr.active.entrySet()) {
+        // 3.85 (사용자 11-29 M-14 · M-40): 진행 중인 퀘스트는 받은 순서가 아니라 우선순위대로 (메인 이야기 → 처음 안내 → 직업 선행 → 그 밖)
+        List<Map.Entry<String, int[]>> act = new ArrayList<>(pr.active.entrySet());
+        act.sort(java.util.Comparator.comparing((Map.Entry<String, int[]> en) -> loaded.quests.get(en.getKey()), java.util.Comparator.nullsLast(PRIORITY)));
+        for (Map.Entry<String, int[]> e : act) {
             QuestDef q = loaded.quests.get(e.getKey());
             if (q == null) {
                 continue;
@@ -2001,6 +2037,16 @@ public final class QuestManager {
                 }
             }
             String whereNow = NpcPlaces.where(p.server, goTo);
+            // 3.85 (사용자 11-29 M-5 "퀘스트 위치가 맵에 뜨도록"): 말을 걸 사람이 없고 찾아갈 곳(VISIT)이 남아 있으면 그 자리
+            if (!ready && goTo.isEmpty()) {
+                for (int i = 0; i < q.objectives.size(); i++) {
+                    QuestDef.Objective ob = q.objectives.get(i);
+                    if (ob.type != QuestDef.Type.VISIT || (i < e.getValue().length && e.getValue()[i] >= Math.max(1, ob.count))) continue;
+                    if (ob.x == 0 && ob.y == 0 && ob.z == 0) continue;
+                    whereNow = (ob.target == null || ob.target.isEmpty() ? "minecraft:overworld" : ob.target) + ";" + ob.x + ";" + ob.y + ";" + ob.z;
+                    break;
+                }
+            }
             // 말을 걸 사람이 없고 살펴볼 흔적이 이미 나타나 있으면 그 흔적의 자리를 알려 준다 (멀리 와 버린 사람이 되찾아가게)
             if (!ready && goTo.isEmpty()) {
                 for (int i = 0; i < q.objectives.size() && i < e.getValue().length; i++) {

@@ -2179,5 +2179,7 @@
   "rtshop.spell.tip_no_staff": "Without a staff in hand, spell power is %s%%",
   "rtshop.spell.tip_locked": "Only mages can cast spells",
   "rtshop.spell.tip_non_mage": "Not a mage: spell power %s%% · cast time and cooldown ×%s",
-  "rtshop.spell.tip_mage": "Other jobs: spell power %s%% · cast time and cooldown ×%s"
+  "rtshop.spell.tip_mage": "Other jobs: spell power %s%% · cast time and cooldown ×%s",
+  "rtshop.mapmark.quest_folder": "Quests",
+  "rtshop.mapmark.quest_next": "Next quest: %s"
 }

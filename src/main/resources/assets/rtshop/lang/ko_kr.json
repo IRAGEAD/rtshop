@@ -2179,5 +2179,7 @@
   "rtshop.spell.tip_no_staff": "지팡이 없이 쓰면 주문 위력 %s%% (지팡이를 들면 제 위력)",
   "rtshop.spell.tip_locked": "마법사만 주문을 쓸 수 있습니다",
   "rtshop.spell.tip_non_mage": "마법사가 아니라서: 주문 위력 %s%% · 시전 · 재사용 시간 %s배",
-  "rtshop.spell.tip_mage": "마법사가 아닌 직업은 주문 위력 %s%% · 시전 · 재사용 시간 %s배"
+  "rtshop.spell.tip_mage": "마법사가 아닌 직업은 주문 위력 %s%% · 시전 · 재사용 시간 %s배",
+  "rtshop.mapmark.quest_folder": "퀘스트",
+  "rtshop.mapmark.quest_next": "다음 퀘스트: %s"
 }

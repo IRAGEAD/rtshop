@@ -14,9 +14,14 @@ public final class ClientQuestHud {
 
     public static void set(List<QuestHudPacket.Entry> list) {
         entries = List.copyOf(new ArrayList<>(list));
+        try {
+            QuestMapMarks.update(entries);   // 3.85 (M-5): 퀘스트 위치를 지도에
+        } catch (Throwable ignored) {
+        }
     }
 
     public static void clear() {
         entries = List.of();
+        QuestMapMarks.reset();
     }
 }
