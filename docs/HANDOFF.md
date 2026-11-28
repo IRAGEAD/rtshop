@@ -59,6 +59,16 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(11-29) 3.85.0 — 11-29 요청 목록 2단계: 퀘스트 쪽 M-5 · 6 · 7 · 14 · 32 · 33 · 40 · 41 · 43 · 52 + 엘리스의 마법 상점 M-18 · 46 · 48 · 60** (worklist 의 「3.85.0 에서 한 것」).
+  남은 것: 3.86+ = 20 나머지 · 21 · 22 · 23/65 · 24/61 · 27 · 31 · 36 · 44 · 49 · 50/57 · 53 · 58 · 63. **M-67 의 답(① 돈 구멍 · ② 귀가권 · ③ 비마법사 주문 위력)은 아직 — 오면 다음 판에.**
+  새 클래스: shop/MagicShop (주문서 만들기 · 주문 쓰는 몹 드롭, Iron's 는 리플렉션) · story/SherdPity (도기 조각 보장) · client/QuestMapMarks (퀘스트 자리 → 지도 모드) · test/Test385.
+  새 기본 상점 magic.json (ShopLoader.ADDED): categories 의 "job" = 그 직업만 산다 (ShopData.catJobs → 보는 사람마다 buyLockCats · buyLockNote, ShopServer.buy 가 다시 막음),
+  items 의 "autoMarkup" = 자동 값(레시피 원가 × 2, 장비 값 올리기 포함) × 배수, "scrolls" = Iron's 주문서 자동 (rarity · price · mods · casterDropChance).
+  엘리스(quest_archmage)는 Dialogue.questShop 으로 [마법 상점 보기] → ShopServer.openShop 을 바로 (상점 꼬리표가 없는 NPC).
+  QuestDef.prepended: 목표를 맨 앞에 끼워 넣은 판 → 하던 사람의 옛 진행 배열을 그만큼 뒤로 밀어 맞춤 (fitProgress).
+  - 함정: 퀘스트 HUD 의 진행 중 목록은 이제 받은 순서가 아니라 QuestManager.PRIORITY 순 (화면 점검도 그렇게 고침).
+  - 함정: MobRules.onDrops 는 모드 아이템을 몹 드롭에서 지운다 → 주문서처럼 일부러 더하는 것은 정리 뒤(finally)에 붙인다.
+
 - **(11-29 06:00) 3.84.0 올림 · 보냄 — 11-29 요청 목록(docs/requests_261129.txt, worklist 「요청 (11-29 02:54)」 M-1 ~ M-66) 1단계** (main = c3a464b, 배포 run 46187978749,
   마지막 시험 run 46185059883: 모드팩 서버 1011 · 화면 370 · 셰이더 8 모두 통과, 빌드 서버 943 · 화면 늘 그런 5건).
   worklist 의 ✔ 줄 31개. 남은 것: 3.85 = 퀘스트 쪽 5 · 6 · 7 · 14 · 32 · 33 · 40 · 41 · 43 · 52 + 엘리스 상점(18 · 46 · 48 · 60), 3.86+ = 20 나머지 · 21 · 22 · 23/65 · 24/61 · 27 · 31 · 36 · 44 · 49 · 50/57 · 53 · 58 · 63.

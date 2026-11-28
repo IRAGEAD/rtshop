@@ -1295,8 +1295,9 @@ public final class ClientSelfTest {
                 var nextQ = hudAll.stream().filter(x -> x.id().startsWith("_next:")).findFirst().orElse(null);
                 check("the quest HUD also tells which NPC has the next quest to take", nextQ != null && !nextQ.turnIn().isEmpty() && !nextQ.title().isEmpty(),
                         nextQ == null ? "none" : nextQ.turnIn() + " / " + nextQ.title());
-                check("the quest HUD receives the active quests in the order they were taken", hud.size() == 3
-                        && hud.get(0).id().equals("job_swordsman_3") && hud.get(2).id().equals("job_cook_2"),
+                // 3.85 (사용자 11-29 M-14 · M-40): 받은 순서가 아니라 우선순위대로 — 처음 안내가 직업 선행 퀘스트보다 먼저, 같은 갈래는 이야기 차례대로
+                check("the quest HUD receives the active quests by priority (tutorial before job quests), not in the order they were taken", hud.size() == 3
+                        && hud.get(0).id().equals("tutorial_1") && hud.get(1).id().equals("job_swordsman_3") && hud.get(2).id().equals("job_cook_2"),
                         hud.stream().map(com.rtshop.net.QuestHudPacket.Entry::id).toList());
                 check("the quest HUD shows a finished quest as ready to hand in", hud.size() == 3 && hud.get(2).ready() && !hud.get(0).ready());
                 shot(mc, "01_hud");
