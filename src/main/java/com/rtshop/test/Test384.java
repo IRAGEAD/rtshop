@@ -717,6 +717,38 @@ final class Test384 {
         }
     }
 
+    // ------------------------------------------------------------------ M-67 (경제 검토): 빵 · 반죽 · 다른 두 단계 조리 길
+
+    /** 검토용 기록 (점검 아님): 상점 재료로 만드는 가장 싼 길과 상점이 사 주는 값을 몇 가지 음식에 대해 적는다. */
+    private static void bread(MinecraftServer server) {
+        try {
+            com.rtshop.shop.ShopLoader.Loaded l = ShopServer.loaded();
+            java.util.Map<String, com.rtshop.shop.ShopLoader.BuyRoute> routes = com.rtshop.shop.ShopLoader.buyRoutes(l);
+            for (String id : List.of("minecraft:bread", "farmersdelight:wheat_dough", "minecraft:cake", "minecraft:pumpkin_pie", "minecraft:cookie", "minecraft:baked_potato")) {
+                double sell = -1, buy = -1;
+                for (ShopData sd : ShopServer.shops().values()) {
+                    for (ShopData.Entry e : sd.entries) {
+                        ResourceLocation rid = ForgeRegistries.ITEMS.getKey(e.stack.getItem());
+                        if (rid == null || !rid.toString().equals(id) || e.stack.hasTag()) continue;
+                        if (e.sellable) sell = Math.max(sell, e.sellUnit);
+                        if (e.buyable && (buy < 0 || e.price < buy)) buy = e.price;
+                    }
+                }
+                com.rtshop.shop.ShopLoader.BuyRoute br = routes.get(id);
+                StringBuilder picks = new StringBuilder();
+                if (br != null) for (var pk : br.picks()) picks.append(picks.length() == 0 ? "" : ", ").append(pk.count).append(' ').append(pk.item);
+                info("M-67 " + id + ": shop sells at " + buy + ", buys at " + sell + "; cheapest shop-material route " + (br == null ? "none" : br.cost() + " via " + br.recipe() + " [" + picks + "]"));
+            }
+            for (String rid : List.of("farmersdelight:wheat_dough_from_egg", "farmersdelight:wheat_dough_from_water", "farmersdelight:bread_from_smelting", "farmersdelight:bread_from_smoking")) {
+                var r = server.getRecipeManager().byKey(new ResourceLocation(rid));
+                info("M-67 recipe " + rid + ": " + r.map(x -> "present, makes " + x.getResultItem(server.registryAccess()).getCount() + " " + ForgeRegistries.ITEMS.getKey(x.getResultItem(server.registryAccess()).getItem())
+                        + " from " + x.getIngredients().size() + " ingredients" + (com.rtshop.rules.WorldRules.recipeBlocked(x.getId(), ForgeRegistries.ITEMS.getKey(x.getResultItem(server.registryAccess()).getItem())) ? " (blocked)" : "")).orElse("absent"));
+            }
+        } catch (Throwable t) {
+            info("M-67 bread route note failed: " + t);
+        }
+    }
+
     // ------------------------------------------------------------------ M-1 · M-9: 잡화점의 표 · 배
 
     private static void shops(MinecraftServer server) {
@@ -734,6 +766,7 @@ final class Test384 {
         }
         check("3.84 the general merchant sells the castle pass (300 G) and the home ticket (5,000 G), cheaper than return tickets (10,000 / 30,000 G)",
                 pass == 300 && home == 5000, pass + " / " + home);
+        bread(server);
         if (ModList.get().isLoaded("smallships")) {
             check("3.84 the general merchant sells Small Ships ships at a very high price (cog 60,000 G) under a 'ship' tab", cog >= 60000 && shipCat, cog + " " + shipCat);
         } else {
