@@ -59,6 +59,17 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(11-29 06:00) 3.84.0 올림 · 보냄 — 11-29 요청 목록(docs/requests_261129.txt, worklist 「요청 (11-29 02:54)」 M-1 ~ M-66) 1단계** (main = c3a464b, 배포 run 46187978749,
+  마지막 시험 run 46185059883: 모드팩 서버 1011 · 화면 370 · 셰이더 8 모두 통과, 빌드 서버 943 · 화면 늘 그런 5건).
+  worklist 의 ✔ 줄 31개. 남은 것: 3.85 = 퀘스트 쪽 5 · 6 · 7 · 14 · 32 · 33 · 40 · 41 · 43 · 52 + 엘리스 상점(18 · 46 · 48 · 60), 3.86+ = 20 나머지 · 21 · 22 · 23/65 · 24/61 · 27 · 31 · 36 · 44 · 49 · 50/57 · 53 · 58 · 63.
+  **M-67: 3.84 뒤 경제 · 장비 검토 → 고치기 전에 사용자에게 보여 주고 고르게 (숫자는 고른 것만).**
+  새 클래스: compat/{SpMovesetsKitOff, HungerVanilla, SpellEngineTweaks, SmallShipsBoats} · client/QuietClient · land/{ZoneUse, ZoneCreatures, HarvestGuard} ·
+  rules/{FoodScale, WelcomeGift} · item/TravelTicketItem · job/SpellItems · mixin/ItemFoodMixin (Item 에 Forge 의 getFoodProperties(stack, entity) 를 더해 음식 설명 = 실제) · test/Test384.
+  - 함정: 서버 시작 때 다른 모드 설정을 바꾸는 것(ServerStartedEvent)은 자체 점검(ShopServer 의 ServerStartedEvent)보다 늦게 돌 수 있다 → 점검에서 apply() 를 먼저 부른다.
+  - 함정: 점검에서 먼 청크에 막 둔 생물은 그 틱에는 level.getEntity / getAllEntities 에 없다 (청크 상태가 다음 틱에 바뀜) → 스폰 청크(gx, gz)를 쓰거나 목록을 직접 건넨다.
+  - 함정: RT Shop 자체 우클릭 수확(FarmEvents, HIGHEST)이 HarvestGuard 보다 먼저 받는다 → 권한 검사는 둘 다 HarvestGuard.mayHarvest(guardAt: 마을 공용 구역 포함).
+  - 함정: weaponType 은 바닐라 무기면 VANILLA (설명 · 분류 화면은 baseWeaponType). Nightfall Enhance 는 제 아이템이 없다 (동작 · 모양 · 훈련용 허수아비).
+
 - **(11-28 23:29) 3.83.0 올림 · 보냄** (main = bbb51fc, 배포 run 46153956528, 마지막 시험 run 46150566494 = 팩 15: 모드팩 서버 963 · 화면 366 · 셰이더 8,
   빌드 서버 906 · 화면 늘 그런 5건, 통합 922). worklist L-3 (+ K-3 팩 15 CI). 오스카 · 브람 = 상점 NPC 하나 (QuestManager.STANDS_IN: 따로 세우지 않음 ·
   불러올 때 치움 · 배치에서 뺌 · 그 둘을 가리키는 퀘스트는 상점 NPC 로 · 동행 모습 NpcLooks.personKey). 이제 main 의 CI 도 팩 15.
