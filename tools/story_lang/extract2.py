@@ -27,7 +27,8 @@ for name in ('dialogue.json', 'readables.json', 'guide.json', 'quests/npcs.json'
         for qd in data.get('quests', []): walk(qd)
 # 3.69.0: 상점 창의 제목 · 상인 이름 · 분류 이름 (상점 파일의 품목 목록은 빼고). 다른 곳의 같은 낱말과 뜻이 갈리지 않게 "상점:" 을 붙여 따로 번역한다
 #   (서버 ShopServer.shopText 가 "상점:" + 글 → 그냥 글 순으로 찾는다). 식당의 제목 · 주인 이름은 코드(Restaurant)의 기본값.
-SHOPS = ('attendance_shop', 'blacksmith', 'blacksmith_enhance', 'farmer', 'fisher', 'food', 'gacha_shop', 'gacha_shop_magic', 'general', 'land', 'raid')
+SHOPS = ('attendance_shop', 'blacksmith', 'blacksmith_enhance', 'farmer', 'fisher', 'food', 'gacha_shop', 'gacha_shop_magic', 'general', 'land', 'raid',
+         'general_ships')   # 3.84: 잡화점에 덧붙이는 [배] 탭
 for name in SHOPS:
     data = json.load(open(os.path.join(R, name + '.json'), encoding='utf-8'))
     for k in ('title', 'npcName'):

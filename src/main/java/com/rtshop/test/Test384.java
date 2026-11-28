@@ -166,8 +166,9 @@ final class Test384 {
             if (ItemPolicy.recipeBanned(new ResourceLocation("efn_enhance", "x_" + id.getPath()), id) && ItemPolicy.recipeBanned(new ResourceLocation("minecraft", "x"), id)) efnRecipe++;
         }
         if (ModList.get().isLoaded("efn_enhance")) {
-            info("3.84 Nightfall Enhance (efn_enhance) items (" + efn.size() + "): " + String.join(", ", efn));
-            check("3.84 every Nightfall Enhance item is kept out of loot and block drops, and cannot be crafted", !efn.isEmpty() && efnLoot == efn.size() && efnRecipe == efn.size(),
+            info("3.84 Nightfall Enhance (efn_enhance) items (" + efn.size() + "): " + String.join(", ", efn)
+                    + (efn.isEmpty() ? " — it has no items of its own (moves, skins and a training dummy), the rule waits for any it may add" : ""));
+            check("3.84 every Nightfall Enhance item is kept out of loot and block drops, and cannot be crafted", efnLoot == efn.size() && efnRecipe == efn.size(),
                     efnLoot + " / " + efnRecipe + " of " + efn.size());
         }
         if (ModList.get().isLoaded("smallships")) {
@@ -248,7 +249,10 @@ final class Test384 {
         } else {
             check("3.84 without spmovesets nothing is marked", !com.rtshop.compat.SpMovesetsKitOff.marked(k));
         }
-        // 배고픔: Kaleidoscope 의 포만 보호막 · Spell Engine 의 배고픔 소모
+        // 배고픔: Kaleidoscope 의 포만 보호막 · Spell Engine 의 배고픔 소모. 서버가 다 켜진 뒤(ServerStartedEvent)에 바꾸는데 이 점검이 그보다 먼저 돌 수 있어 한 번 부른다
+        com.rtshop.compat.HungerVanilla.apply();
+        com.rtshop.compat.SpellEngineTweaks.itemCostOff();
+        String boats1 = com.rtshop.compat.SmallShipsBoats.apply(), boats2 = com.rtshop.compat.SmallShipsBoats.apply();
         if (ModList.get().isLoaded(com.rtshop.compat.HungerVanilla.COOKERY)) {
             String again = com.rtshop.compat.HungerVanilla.shieldOff();
             check("3.84 Kaleidoscope Cookery's satiated shield (damage turned into hunger) is off", "already off".equals(again) || "off".equals(again),
@@ -263,7 +267,8 @@ final class Test384 {
         }
         if (ModList.get().isLoaded(com.rtshop.compat.SmallShipsBoats.MOD)) {
             var v = com.rtshop.compat.SmallShipsBoats.slowdown();
-            check("3.84 Small Ships no longer slows vanilla boats", v != null && Boolean.FALSE.equals(v.get()), (v == null ? "no setting" : v.get()) + " / " + com.rtshop.compat.SmallShipsBoats.lastForTest);
+            check("3.84 Small Ships no longer slows vanilla boats (and it stays off)", v != null && Boolean.FALSE.equals(v.get()) && "already".equals(boats2),
+                    (v == null ? "no setting" : v.get()) + " / " + boats1 + " " + boats2);
         }
     }
 
