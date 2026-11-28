@@ -13,7 +13,8 @@ SHOTS = {
     'hud': '02_hud_edit', 'talk': '114_dialogue_choices', 'journal': '116_journal_available', 'bank': '12_bank', 'shop': '03_farmer_buy_grid',
     'pshop': '91_pshop_owner_stand', 'restaurant': '99d_restaurant_menu_one', 'jobs': '31_jobs', 'enhance': '81_enhance_ready', 'gacha': '45_gacha',
     'altar': '123b_orb_scene', 'attendance': '40_attendance', 'bounty': '117_bounty_board', 'land': '13_land_settings', 'plots': '84_plots_castle_map',
-    'raid': '100b_raid_entry', 'abyss': '102c_abyss_weekly_detail', 'pvp': '98_pvp_hud_on', 'manual': '123_weapon_manual',
+    'raid': '100g_raid_entry_guide',   # 3.86 (M-31): 보스가 그려지지 않은 예시 (전에는 100b_raid_entry = 이그니스)
+     'abyss': '102c_abyss_weekly_detail', 'pvp': '98_pvp_hud_on', 'manual': '123_weapon_manual',
 }
 os.makedirs(OUT, exist_ok=True)
 total = 0

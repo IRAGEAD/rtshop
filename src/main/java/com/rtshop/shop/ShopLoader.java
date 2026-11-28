@@ -205,7 +205,8 @@ public final class ShopLoader {
 
     /** 나중 버전에서 새로 생긴 기본 상점 (기존 상점 파일은 건드리지 않고, 한 번만 설치한다). */
     public static final String[] ADDED = {"attendance_shop", "gacha_shop", "raid",
-            "magic"};   // 3.85 (M-18 · M-46 · M-48 · M-60): 대마법사 엘리스의 마법 상점 (잉크 · 기본 마법서 · 낮은 등급 주문서)
+            "magic",    // 3.85 (M-18 · M-46 · M-48 · M-60): 대마법사 엘리스의 마법 상점 (잉크 · 기본 마법서 · 낮은 등급 주문서)
+            "casino_exchange"};   // 3.86 (M-57): 카지노 환전소 (칩 → Gold 900)
     /** 기본 내용이 크게 바뀐 상점: "이름@판" 이 기록에 없으면 기존 파일을 backup 으로 옮기고 새 기본 파일로 바꾼다 (한 번만). */
     public static final String[] UPGRADED = {"gacha_shop@2"};
     /** 기존 상점 파일에 품목을 덧붙임: "상점+조각파일@판" (조각의 categories/items 중 없는 것만 추가, 한 번만). */
@@ -213,7 +214,8 @@ public final class ShopLoader {
             "gacha_shop+gacha_shop_magic@1", "general+general_return@1", "general+general_books@1",
             "general+general_books@2",   // 3.75.0: 조사 수첩 (이미 있는 것은 건너뛰고 새 것만)
             "general+general_travel@1",  // 3.84: 성 이동권 · 귀가권
-            "general+general_ships@1"};  // 3.84: Small Ships 의 배 (만들기 · 전리품 금지, 잡화점에서만)
+            "general+general_ships@1",   // 3.84: Small Ships 의 배 (만들기 · 전리품 금지, 잡화점에서만)
+            "gacha_shop+gacha_shop_casino@1"};   // 3.86 (M-50): 티켓 판매원의 카지노 칩
 
     /** 한 번만 하는 상점 파일 고치기 (3.74.0 부터): 이름 → 할 일. 기록(added_shops.txt)에 이름이 없을 때 한 번. */
     public static final String[] MIGRATED = {"food-skip-farmer@1", "food-skip-fisher@1"};

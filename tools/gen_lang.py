@@ -2054,6 +2054,15 @@ NEW = {
  "rtshop.talk.main.magic": ("마법 상점 보기", "Browse the magic shop"),
  "rtshop.shop.job_only": ("%s만 살 수 있습니다.", "Only a %s can buy this."),
  "rtshop.ui.job_lock_short": ("%s 전용", "%s only"),
+ # ---- 3.86: 카지노 칩 (M-50 · M-57)
+ "item.rtshop.casino_chip": ("카지노 칩", "Casino Chip"),
+ "item.rtshop.casino_chip.tip1": ("카지노 게임에 거는 칩입니다. 티켓 판매원이 1,000 G 에 팝니다.", "A chip to bet in the casino games. The Ticket Seller sells them for 1,000 G."),
+ "item.rtshop.casino_chip.tip2": ("바꾸기: 티켓 판매원 · 카지노 환전소의 [판매]에서 900 G (수수료 10%)", "Cash out: sell to the Ticket Seller or the casino exchange for 900 G (10% fee)"),
+ # ---- 3.86: 펫 지키기 (M-63)
+ "rtshop.pet.protected": ("다른 사람의 펫은 공격할 수 없습니다 (둘 다 PvP 를 켜고 PvP 가 되는 곳에 있을 때만).", "You can't attack someone else's pet (only when you both have PvP on, in a PvP area)."),
+ "rtshop.pet.downed_hit": ("빈사 상태의 펫은 더 공격할 수 없습니다.", "A downed pet can't be attacked."),
+ "rtshop.pet.downed_attacker": ("%s 이(가) 쓰러졌습니다. 펫은 죽지 않고 빈사 상태가 됩니다.", "%s is knocked down. Pets don't die; they are only downed."),
+ "rtshop.pet.downed_owner": ("내 펫 %s 이(가) 쓰러져 빈사 상태가 되었습니다. %s초 뒤에 일어납니다.", "Your pet %s was knocked down. It gets up in %s seconds."),
 }
 ko = dict(ko_old); en = dict(en_old)
 for k, (a, b) in NEW.items():

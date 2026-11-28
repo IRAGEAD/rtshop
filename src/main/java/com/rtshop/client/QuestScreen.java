@@ -240,6 +240,14 @@ public class QuestScreen extends Screen {
 
     // ------------------------------------------------------------------ 글자 만들기
 
+    /** 3.86: 보상 이름 (NBT 가 붙은 것, 스킬북이면 스킬 이름까지). */
+    private static String rewardName(String spec) {
+        if (spec.indexOf('{') < 0) return itemName(spec);
+        ItemStack st = com.rtshop.quest.QuestDef.stackOf(spec, 1);
+        if (st.isEmpty()) return spec;
+        return net.minecraft.network.chat.Component.translatable(st.getDescriptionId()).getString() + com.rtshop.quest.QuestDef.skillSuffix(st);
+    }
+
     private static String itemName(String id) {
         if (id.startsWith("#")) {
             return id;
@@ -483,7 +491,7 @@ public class QuestScreen extends Screen {
                 yy += 12;
             }
             for (QuestView.RewardItem r : v.rewardItems()) {
-                g.drawString(this.font, Ui.clip(this.font, itemName(r.item()) + " x" + r.count(), w - 28), x + 12, yy, Ui.C_INK, false);
+                g.drawString(this.font, Ui.clip(this.font, rewardName(r.item()) + " x" + r.count(), w - 28), x + 12, yy, Ui.C_INK, false);
                 yy += 12;
             }
         }

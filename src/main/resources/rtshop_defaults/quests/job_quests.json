@@ -131,7 +131,10 @@
         }
       ],
       "reward": {
-        "gold": 200
+        "gold": 200,
+        "items": [
+          {"item": "epicfight:skillbook", "nbt": "{skill:\"epicfight:roll\"}", "count": 1, "mod": "epicfight", "late": true}
+        ]
       }
     },
     {
@@ -319,7 +322,10 @@
         }
       ],
       "reward": {
-        "gold": 200
+        "gold": 200,
+        "items": [
+          {"item": "epicfight:skillbook", "nbt": "{skill:\"epicfight:guard\"}", "count": 1, "mod": "epicfight", "late": true}
+        ]
       }
     },
     {
@@ -375,7 +381,10 @@
         }
       ],
       "reward": {
-        "gold": 300
+        "gold": 300,
+        "items": [
+          {"item": "epicfight:skillbook", "nbt": "{skill:\"epicfight:roll\"}", "count": 1, "mod": "epicfight", "late": true}
+        ]
       }
     },
     {
@@ -502,7 +511,10 @@
         }
       ],
       "reward": {
-        "gold": 200
+        "gold": 200,
+        "items": [
+          {"item": "epicfight:skillbook", "nbt": "{skill:\"epicfight:guard\"}", "count": 1, "mod": "epicfight", "late": true}
+        ]
       }
     },
     {

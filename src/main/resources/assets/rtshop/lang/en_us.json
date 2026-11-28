@@ -2184,5 +2184,12 @@
   "rtshop.mapmark.quest_next": "Next quest: %s",
   "rtshop.talk.main.magic": "Browse the magic shop",
   "rtshop.shop.job_only": "Only a %s can buy this.",
-  "rtshop.ui.job_lock_short": "%s only"
+  "rtshop.ui.job_lock_short": "%s only",
+  "rtshop.pet.protected": "You can't attack someone else's pet (only when you both have PvP on, in a PvP area).",
+  "rtshop.pet.downed_hit": "A downed pet can't be attacked.",
+  "rtshop.pet.downed_attacker": "%s is knocked down. Pets don't die; they are only downed.",
+  "rtshop.pet.downed_owner": "Your pet %s was knocked down. It gets up in %s seconds.",
+  "item.rtshop.casino_chip": "Casino Chip",
+  "item.rtshop.casino_chip.tip1": "A chip to bet in the casino games. The Ticket Seller sells them for 1,000 G.",
+  "item.rtshop.casino_chip.tip2": "Cash out: sell to the Ticket Seller or the casino exchange for 900 G (10% fee)"
 }

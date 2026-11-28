@@ -313,6 +313,7 @@ public final class Raid {
         o.add("texts", t);
         String why = cannotEnter(p);
         o.addProperty("boss", c.boss);
+        o.addProperty("art", c.artPath());   // 3.86 (M-31)
         o.addProperty("canEnter", why == null);
         o.addProperty("why", why == null ? "" : why);
         o.addProperty("kills", kills(p));

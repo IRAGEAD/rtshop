@@ -1,0 +1,20 @@
+{
+  "_설명": [
+    "3.86 (M-50 · M-57): 티켓 판매원의 [카지노 칩] — 1,000 G 에 팔고 900 G 에 사 준다 (환전, 수수료 10%). 기존 gacha_shop.json 에 한 번 덧붙인다."
+  ],
+  "categories": [
+    {
+      "id": "casino",
+      "name": "카지노 칩",
+      "icon": "rtshop:casino_chip"
+    }
+  ],
+  "items": [
+    {
+      "item": "rtshop:casino_chip",
+      "price": 1000,
+      "sellPrice": 900,
+      "category": "casino"
+    }
+  ]
+}

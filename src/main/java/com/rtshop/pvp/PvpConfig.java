@@ -54,6 +54,12 @@ public final class PvpConfig {
     public int switchSeconds = 2;
     /** 구역에 들어가고 나올 때 안내 문구를 보여 준다. */
     public boolean announceArea = true;
+    /**
+     * 3.86 (사용자 11-29 M-63 "다른 사람의 펫을 공격하지 못하도록(서로 pvp를 허용한 경우 제외), 서로 허용한 경우에도 펫이 죽지는 않도록, 빈사상태로 만들기"):
+     * 남의 펫(주인 있는 길들인 동물 · 탈것)은 때리는 사람과 주인이 둘 다 PvP 를 켰을 때만 맞고, 그때도 죽지 않고 petDownSeconds 초 동안 빈사 상태가 된다.
+     */
+    public boolean petGuard = true;
+    public int petDownSeconds = 60;
     public final List<Zone> zones = new ArrayList<>();
 
     private static PvpConfig instance;
@@ -96,6 +102,7 @@ public final class PvpConfig {
         help.add("outside: true(기본, 3.84) 면 마을 밖 어디서나 PvP 를 켤 수 있습니다 — 둘 다 켜야 서로 피해가 들어갑니다. false 면 PvP 가능 구역 안에서만. 게임 안에서는 /rtshop pvp outside on|off");
         help.add("zones: PvP 가능 구역(safe: false)·안전 구역(safe: true). 게임 안에서 /rtshop pvp pos1, pos2, zone add <이름> [safe] 로 만듭니다.");
         help.add("combatSeconds: PvP 로 때리거나 맞은 뒤 이 시간 동안은 PvP 를 끌 수 없습니다 · switchSeconds: 켜고 끄기 사이 최소 간격");
+        help.add("petGuard: 남의 펫은 때리는 사람과 주인이 둘 다 PvP 를 켰을 때만 맞고, 그때도 죽지 않고 petDownSeconds 초 동안 빈사 상태(움직이지 못하고 더 맞지 않음)가 됩니다 (3.86)");
         o.add("_설명", help);
         o.addProperty("version", version);
         o.addProperty("enabled", enabled);
@@ -105,6 +112,8 @@ public final class PvpConfig {
         o.addProperty("combatSeconds", combatSeconds);
         o.addProperty("switchSeconds", switchSeconds);
         o.addProperty("announceArea", announceArea);
+        o.addProperty("petGuard", petGuard);
+        o.addProperty("petDownSeconds", petDownSeconds);
         JsonArray zs = new JsonArray();
         for (Zone z : zones) {
             JsonObject j = new JsonObject();
@@ -140,6 +149,8 @@ public final class PvpConfig {
         if (o.has("combatSeconds")) c.combatSeconds = Math.max(0, Math.min(600, o.get("combatSeconds").getAsInt()));
         if (o.has("switchSeconds")) c.switchSeconds = Math.max(0, Math.min(60, o.get("switchSeconds").getAsInt()));
         if (o.has("announceArea")) c.announceArea = o.get("announceArea").getAsBoolean();
+        if (o.has("petGuard")) c.petGuard = o.get("petGuard").getAsBoolean();
+        if (o.has("petDownSeconds")) c.petDownSeconds = Math.max(5, Math.min(3600, o.get("petDownSeconds").getAsInt()));
         if (o.has("zones") && o.get("zones").isJsonArray()) {
             for (JsonElement e : o.getAsJsonArray("zones")) {
                 if (!e.isJsonObject()) continue;

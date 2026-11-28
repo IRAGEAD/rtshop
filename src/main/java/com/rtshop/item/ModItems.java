@@ -69,6 +69,14 @@ public final class ModItems {
     /** 3.84: 귀가권 — 내 침대 → 내 토지 → 분수 광장. */
     public static final RegistryObject<Item> HOME_TICKET = ITEMS.register("home_ticket",
             () -> new TravelTicketItem(new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.UNCOMMON), TravelTicketItem.Kind.HOME));
+    /**
+     * 3.86 (사용자 11-29 M-50 "티켓 판매원이 카지노 칩을 판매하도록" · M-57 "카지노의 환전소(카지노 칩 -> 골드)추가"): 카지노 칩.
+     * 티켓 판매원이 1,000 G 에 팔고, 티켓 판매원 · 카지노 환전소가 900 G 에 사 준다 (수수료 10%). 카지노 게임(MineVegas)은 이 칩만 베팅으로 받는다
+     * (data/roulettecasino/tags/items/bets · not_bets). 만들거나 줍는 길은 없다.
+     */
+    public static final RegistryObject<Item> CASINO_CHIP = ITEMS.register("casino_chip",
+            () -> new TooltipItem(new Item.Properties().stacksTo(64).rarity(net.minecraft.world.item.Rarity.UNCOMMON), false,
+                    "item.rtshop.casino_chip.tip1", "item.rtshop.casino_chip.tip2"));
 
     /** 이야기 물건: 서장에서 꿈속의 기사가 건네는 불씨 (버릴 수 있지만 끝까지 필요하다). */
     public static final RegistryObject<Item> UNDYING_EMBER = ITEMS.register("undying_ember",

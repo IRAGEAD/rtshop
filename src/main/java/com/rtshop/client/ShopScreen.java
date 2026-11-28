@@ -1,5 +1,6 @@
 package com.rtshop.client;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.rtshop.farm.SeedRules;
 import com.rtshop.net.ClosePacket;
@@ -838,6 +839,14 @@ public class ShopScreen extends Screen implements NpcButtons.Host {
 
     private void drawCell(GuiGraphics g, Row r, int x, int y, boolean hov) {
         bevel(g, x, y, CELL, CELL, hov ? C_PARCH_HI : C_PARCH_DARK, hov ? C_GOLD : C_PARCH_HI, hov ? C_GOLD_DARK : C_PARCH_SHADE);
+        if (mystery(r)) {
+            // 3.86 (사용자 11-29 M-53 "아직 해금되지 않은 품목은 어둡게 표시되고 ?표시가 뜨도록"): 그림자만 보이고 ? 와 열리는 장
+            dim(g, x + 1, y + 1, CELL - 2, CELL - 2, 0x66302418);
+            silhouette(g, r.shown, x + (CELL - 16) / 2, y + 3);
+            bigMark(g, "?", x + CELL / 2.0F, y + 4);
+            overTextFit(g, lockLabel(r).getString(), x + CELL / 2.0F, y + CELL - 11, CELL - 4, 0xFFFFC0B0);
+            return;
+        }
         g.renderItem(r.shown, x + (CELL - 16) / 2, y + 3);
         if (sellMode) {
             ItemStack counted = r.shown.copy();
@@ -879,6 +888,17 @@ public class ShopScreen extends Screen implements NpcButtons.Host {
 
     private void drawListRow(GuiGraphics g, Row r, int x, int y, int w, boolean hov) {
         bevel(g, x, y, w, LIST_H, hov ? C_PARCH_HI : C_PARCH_DARK, hov ? C_GOLD : C_PARCH_HI, hov ? C_GOLD_DARK : C_PARCH_SHADE);
+        if (mystery(r)) {
+            // 3.86 (M-53): 이름 대신 ??? , 그림은 그림자, 값 대신 열리는 장
+            dim(g, x + 1, y + 1, w - 2, LIST_H - 2, 0x66302418);
+            silhouette(g, r.shown, x + 4, y + 3);
+            bigMark(g, "?", x + 12.0F, y + 4);
+            g.drawString(this.font, "???", x + 25, y + 3, C_INK, false);
+            g.drawString(this.font, clip(categoryName(r.entry.category), w - 120), x + 25, y + 12, C_INK_SOFT, false);
+            Component label = lockLabel(r);
+            overText(g, label.getString(), x + w - 8 - this.font.width(label), y + 7, 0xFFFFC0B0);
+            return;
+        }
         g.renderItem(r.shown, x + 4, y + 3);
 
         String txt = Ui.num(r.unit);
@@ -902,6 +922,45 @@ public class ShopScreen extends Screen implements NpcButtons.Host {
                 overText(g, full.getString(), x + w - 8 - this.font.width(full) - pw, y + 7, 0xFFFFC0B0);
             }
         }
+    }
+
+    /** 3.86 (M-53): 이야기를 더 진행해야 열리는 품목 (구매 탭): 그림자 · ? 로만 보인다. */
+    private boolean mystery(Row r) {
+        return !sellMode && r.storyLock != null;
+    }
+
+    /** 잠긴 까닭의 짧은 글 ("1장 이후"). */
+    private static Component lockLabel(Row r) {
+        return Component.translatable("rtshop.ui.story_lock_short", com.rtshop.story.StoryGates.chapterName(r.storyLock));
+    }
+
+    /** 아이템을 까만 그림자로 그린다 (색을 거의 0 으로 곱해서). */
+    private static void silhouette(GuiGraphics g, ItemStack st, int x, int y) {
+        RenderSystem.setShaderColor(0.10F, 0.08F, 0.07F, 1.0F);
+        try {
+            g.renderItem(st, x, y);
+            g.flush();
+        } finally {
+            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        }
+    }
+
+    /** 그림 위에 크게 쓰는 금빛 ? . */
+    private void bigMark(GuiGraphics g, String text, float cx, int y) {
+        PoseStack ps = g.pose();
+        ps.pushPose();
+        float sc = 1.6F;
+        ps.translate(cx - this.font.width(text) * sc / 2F, y, 400.0F);
+        ps.scale(sc, sc, 1F);
+        g.drawString(this.font, text, 0, 0, 0xFFFFD24A, true);
+        ps.popPose();
+    }
+
+    /** 점검용: 지금 보이는 구매 줄 가운데 ? 로 가린 줄의 수. */
+    public int mysteryRowsForTest() {
+        int n = 0;
+        for (Row r : rows) if (mystery(r)) n++;
+        return n;
     }
 
     /** 3.85: 칸에 겹쳐 쓰는 짧은 잠금 글 ("마법사 전용"). */
@@ -950,6 +1009,14 @@ public class ShopScreen extends Screen implements NpcButtons.Host {
 
     private void drawRowTooltip(GuiGraphics g, Row r, int mx, int my) {
         Minecraft mc = Minecraft.getInstance();
+        if (mystery(r)) {
+            // 3.86 (M-53): 무엇인지 보이지 않는다 — 언제 열리는지만
+            List<Component> hidden = new ArrayList<>();
+            hidden.add(Component.literal("???").withStyle(ChatFormatting.GRAY));
+            hidden.add(Component.translatable("rtshop.msg.story_locked", com.rtshop.story.StoryGates.chapterName(r.storyLock)).withStyle(ChatFormatting.LIGHT_PURPLE));
+            g.renderComponentTooltip(this.font, hidden, mx, my);
+            return;
+        }
         TooltipFlag flag = mc.options.advancedItemTooltips ? TooltipFlag.Default.ADVANCED : TooltipFlag.Default.NORMAL;
         List<Component> tip = new ArrayList<>(r.shown.getTooltipLines(mc.player, flag));
         Component cur = Component.literal("G");

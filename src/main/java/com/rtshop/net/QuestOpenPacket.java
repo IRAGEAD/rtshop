@@ -52,7 +52,7 @@ public final class QuestOpenPacket {
             buf.writeVarLong(v.rewardGold());
             buf.writeVarInt(v.rewardItems().size());
             for (QuestView.RewardItem r : v.rewardItems()) {
-                buf.writeUtf(r.item(), 256);
+                buf.writeUtf(r.item(), 1024);   // 3.86: NBT 가 붙을 수 있다 (스킬북)
                 buf.writeVarInt(r.count());
             }
             buf.writeVarInt(v.choices().size());
@@ -87,7 +87,7 @@ public final class QuestOpenPacket {
             int rn = buf.readVarInt();
             List<QuestView.RewardItem> items = new ArrayList<>();
             for (int j = 0; j < rn; j++) {
-                items.add(new QuestView.RewardItem(buf.readUtf(256), buf.readVarInt()));
+                items.add(new QuestView.RewardItem(buf.readUtf(1024), buf.readVarInt()));
             }
             int cn = buf.readVarInt();
             List<String> choices = new ArrayList<>();

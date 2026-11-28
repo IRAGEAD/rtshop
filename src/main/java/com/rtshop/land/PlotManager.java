@@ -944,7 +944,7 @@ public final class PlotManager {
 
     /**
      * 구획(농경지)을 샀을 때: 토지 칸 안에서 땅 위에 있는 것(작물·울타리·허수아비·나무·건물)을 치운다.
-     * 땅(경작지·흙·물길)은 그대로 둔다. 땅을 찾지 못한 칸은 건드리지 않는다. 치운 블록은 world/rtshop/plot_backup 에 저장한다.
+     * 땅(경작지·흙)은 그대로 둔다. 3.86: 땅 높이의 물(물길 · 웅덩이)은 흙으로 메운다 (land.json plotFillWater). 땅을 찾지 못한 칸은 건드리지 않는다. 치운 블록은 world/rtshop/plot_backup 에 저장한다.
      * @return 치운 블록 수
      */
     public static int clearPlot(MinecraftServer server, Land land) {
@@ -953,6 +953,8 @@ public final class PlotManager {
         net.minecraft.nbt.ListTag removed = new net.minecraft.nbt.ListTag();
         int flags = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
         BlockState air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+        BlockState dirt = net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState();
+        boolean fillWater = LandConfig.get().plotFillWater;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         it.unimi.dsi.fastutil.longs.LongOpenHashSet gone = new it.unimi.dsi.fastutil.longs.LongOpenHashSet();
         for (Claim c : land.claims) {
@@ -992,9 +994,30 @@ public final class PlotManager {
                             removed.add(e);
                         }
                         level.removeBlockEntity(pos);
-                        level.setBlock(pos, st.getFluidState().isSource() ? net.minecraft.world.level.block.Blocks.WATER.defaultBlockState() : air, flags);
+                        level.setBlock(pos, st.getFluidState().isSource() && !fillWater ? net.minecraft.world.level.block.Blocks.WATER.defaultBlockState() : air, flags);
                         if (st.getFluidState().isEmpty()) gone.add(BlockPos.asLong(x, y, z));
                         n++;
+                    }
+                    // 3.86 (M-58): 땅 높이의 물(물길 · 웅덩이 · 그 속의 풀)을 아래로 16칸까지 흙으로 메운다
+                    if (fillWater) {
+                        for (int y = ground; y >= Math.max(c.y0, ground - 15); y--) {
+                            pos.set(x, y, z);
+                            BlockState st = level.getBlockState(pos);
+                            if (!st.getFluidState().is(net.minecraft.tags.FluidTags.WATER)) break;
+                            Claim at = data.claimAt(c.dim, x, y, z);
+                            if (at == null || at.landId != land.id) break;
+                            if (removed.size() < 300000) {
+                                net.minecraft.nbt.CompoundTag e = new net.minecraft.nbt.CompoundTag();
+                                e.putInt("x", x);
+                                e.putInt("y", y);
+                                e.putInt("z", z);
+                                e.put("s", net.minecraft.nbt.NbtUtils.writeBlockState(st));
+                                removed.add(e);
+                            }
+                            level.removeBlockEntity(pos);
+                            level.setBlock(pos, dirt, flags);
+                            n++;
+                        }
                     }
                 }
             }

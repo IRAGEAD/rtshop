@@ -952,7 +952,14 @@ public final class QuestManager {
 
     @SubscribeEvent
     public static void onLoginMigrate(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer lp) fitProgress(lp);
+        if (event.getEntity() instanceof ServerPlayer lp) {
+            fitProgress(lp);
+            try {
+                grantLateRewards(lp);   // 3.86 (M-21): 전에 끝낸 직업 퀘스트의 스킬북
+            } catch (Throwable t) {
+                RtShop.LOGGER.warn("[rtshop] 늦게 생긴 퀘스트 보상을 주지 못했습니다", t);
+            }
+        }
         if (event.getEntity() instanceof ServerPlayer p && loaded.quests.containsKey("story_1_01")) {
             migrateStory(p);
             migrateStory4(p);
@@ -1106,7 +1113,7 @@ public final class QuestManager {
         }
         List<QuestView.RewardItem> items = new ArrayList<>();
         for (QuestDef.ItemReward ir : q.rewardItems) {
-            items.add(new QuestView.RewardItem(ir.item, ir.count));
+            items.add(new QuestView.RewardItem(ir.spec(), ir.count));
         }
         List<String> choices = new ArrayList<>();
         for (QuestDef.Choice c : q.choices) {
@@ -1578,24 +1585,58 @@ public final class QuestManager {
             com.rtshop.stats.IncomeStats.add(p, "quest", gold);
             com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.quest.reward_gold", String.format("%,d", gold)));
         }
-        for (QuestDef.ItemReward ir : q.rewardItems) {
-            Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(ir.item));
-            if (item == null || item == net.minecraft.world.item.Items.AIR) {
-                continue;
-            }
-            int left = ir.count;
-            int max = Math.max(1, new ItemStack(item).getMaxStackSize());
-            while (left > 0) {
-                int n = Math.min(left, max);
-                ItemStack s = new ItemStack(item, n);
-                if (!p.getInventory().add(s)) {
-                    p.drop(s, false);
-                }
-                left -= n;
-            }
-            com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.quest.reward_item",
-                    new ItemStack(item).getHoverName(), ir.count));
+        for (int i = 0; i < q.rewardItems.size(); i++) {
+            QuestDef.ItemReward ir = q.rewardItems.get(i);
+            if (giveReward(p, ir) && ir.late) setFlag(p, lateFlag(q, i), true);   // 3.86: 늦게 생긴 보상은 이미 받은 것으로
         }
+    }
+
+    /** 보상 아이템 하나를 준다 (NBT 포함, 가방이 차면 발밑에). 없는 아이템이면 false. */
+    static boolean giveReward(ServerPlayer p, QuestDef.ItemReward ir) {
+        ItemStack one = QuestDef.stackOf(ir.spec(), 1);
+        if (one.isEmpty()) {
+            return false;
+        }
+        int left = ir.count;
+        int max = Math.max(1, one.getMaxStackSize());
+        while (left > 0) {
+            int n = Math.min(left, max);
+            ItemStack s = one.copy();
+            s.setCount(n);
+            if (!p.getInventory().add(s)) {
+                p.drop(s, false);
+            }
+            left -= n;
+        }
+        com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.quest.reward_item", one.getHoverName(), ir.count));
+        return true;
+    }
+
+    public static String lateFlag(QuestDef q, int index) {
+        return "late:" + q.id + ":" + index;
+    }
+
+    /**
+     * 3.86 (사용자 11-29 M-21 "전투 직업 npc들이 구르기, 가드와 같은 스킬북 기능을 알려줄 때 그 스킬북을 지급하도록"): 보상에 late 가 붙은 아이템은
+     * 그 보상이 생기기 전에 퀘스트를 끝낸 사람에게도 접속할 때 한 번 준다. 준 수를 돌려준다.
+     */
+    public static int grantLateRewards(ServerPlayer p) {
+        QuestData.Progress pr = prog(p);
+        int n = 0;
+        for (String id : new ArrayList<>(pr.completed)) {
+            QuestDef q = loaded.quests.get(id);
+            if (q == null) continue;
+            for (int i = 0; i < q.rewardItems.size(); i++) {
+                QuestDef.ItemReward ir = q.rewardItems.get(i);
+                if (!ir.late || pr.flags.contains(lateFlag(q, i))) continue;
+                if (giveReward(p, ir)) {
+                    pr.flags.add(lateFlag(q, i));
+                    n++;
+                }
+            }
+        }
+        if (n > 0) QuestData.get(p.server).dirty();
+        return n;
     }
 
     // ------------------------------------------------------------------ 진행 추적

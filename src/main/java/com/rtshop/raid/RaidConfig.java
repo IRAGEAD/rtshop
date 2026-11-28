@@ -27,6 +27,19 @@ public final class RaidConfig {
     public boolean enabled = true;
     /** 레이드 보스 (엔티티 ID). */
     public String boss = "cataclysm:ignis";
+    /**
+     * 3.86 (사용자 11-29 M-31 "가이드북의 레이드 안내에서 이그니스 사진을 다른 예시로 변경"): 입장 화면 왼쪽 그림 (텍스처 경로).
+     * 비우면 저절로: 보스가 이그니스면 불의 군주 그림, 다른 보스면 소환 제단 그림 (보스가 그려지지 않은 그림).
+     */
+    public String art = "";
+
+    public static final String ART_LORD = "rtshop:textures/gui/raid_lord.png", ART_ALTAR = "rtshop:textures/gui/raid_altar.png";
+
+    /** 입장 화면에 쓸 그림. */
+    public String artPath() {
+        if (art != null && !art.isBlank()) return art.trim();
+        return "cataclysm:ignis".equals(boss) ? ART_LORD : ART_ALTAR;
+    }
     /** 입장 조건: 이 몬스터를 requireKills 번 이상 처치 (레이드 보스는 세지 않음). 빈 값 = 조건 없음. */
     public String requireKill = "cataclysm:ignis";
     public int requireKills = 1;
@@ -314,6 +327,7 @@ public final class RaidConfig {
         help.add("주간 레이드: 레이드 상인(/rtshop npc raid)에게서 참가 티켓을 사고, 레이드 안내인(/rtshop npc raid_guide)에게 말을 걸어 들어갑니다.");
         help.add("게임 안에서 /rtshop raid edit 로 수치·문구·보상을 고칠 수 있습니다. 위치: /rtshop raid arena here (구역을 지금 서 있는 곳에 다시 지음) · /rtshop raid return here (돌아갈 곳)");
         help.add("boss: 레이드 보스 엔티티 ID (예: cataclysm:ignis, cataclysm:ender_guardian, cataclysm:netherite_monstrosity, cataclysm:the_harbinger, cataclysm:the_leviathan, cataclysm:ancient_remnant)");
+        help.add("art: 입장 화면 왼쪽 그림의 텍스처 (비우면 이그니스는 불의 군주 그림, 다른 보스는 소환 제단 그림 — 3.86)");
         help.add("requireKill / requireKills: 입장 조건 (이 몬스터를 몇 번 처치) · healthMultiplier / damageMultiplier: 일반 보스 대비 체력·공격력 배율");
         help.add("npcsAfterFirstBoss: true 면 레이드 안내인과 레이드 상점 NPC 는 보스(party.json 의 보스 목록)를 처음 쓰러뜨린 사람에게만 말을 받아 준다. 레이드 자체는 그 레이드의 보스(requireKill)를 쓰러뜨려야 열린다.");
         help.add("chanceFresh / chanceRepeat: 드랍 굴림 한 번에 각 등급이 나올 확률(%) [일반, 고급, 희귀, 영웅, 전설, ???]. Fresh = 이번 주 주간 보상을 아직 안 받은 사람, Repeat = 이미 받은 사람");
@@ -321,6 +335,7 @@ public final class RaidConfig {
         o.add("_설명", help);
         o.addProperty("enabled", enabled);
         o.addProperty("boss", boss);
+        o.addProperty("art", art);
         o.addProperty("requireKill", requireKill);
         o.addProperty("requireKills", requireKills);
         o.addProperty("npcsAfterFirstBoss", npcsAfterFirstBoss);
@@ -387,6 +402,7 @@ public final class RaidConfig {
         if (o.has("enabled")) c.enabled = o.get("enabled").getAsBoolean();
         if (o.has("boss")) c.boss = o.get("boss").getAsString();
         if (o.has("requireKill")) c.requireKill = o.get("requireKill").getAsString();
+        if (o.has("art")) c.art = o.get("art").getAsString();
         if (o.has("requireKills")) c.requireKills = Math.max(0, o.get("requireKills").getAsInt());
         if (o.has("npcsAfterFirstBoss")) c.npcsAfterFirstBoss = o.get("npcsAfterFirstBoss").getAsBoolean();
         if (o.has("healthMultiplier")) c.healthMultiplier = Math.max(0.1, Math.min(1000, o.get("healthMultiplier").getAsDouble()));

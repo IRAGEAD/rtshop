@@ -1649,6 +1649,11 @@ public final class SelfTest {
             crash("3.85", t);
         }
         try {
+            Test386.run(server, level, a, b, gx, y, gz);
+        } catch (Throwable t) {
+            crash("3.86", t);
+        }
+        try {
             cleanup(server, level, a, b, gx, y, gz);
         } catch (Throwable t) {
             RtShop.LOGGER.warn("[rtshop-selftest] cleanup failed", t);
@@ -2065,9 +2070,12 @@ public final class SelfTest {
                     bought + " " + level.getBlockState(new BlockPos(X + 1, Y + 1, Z + 1)) + " " + level.getBlockState(new BlockPos(X + 4, Y + 1, Z + 4))
                             + " " + level.getBlockState(new BlockPos(X + 4, Y + 3, Z + 4)) + " ground=" + level.getBlockState(new BlockPos(X + 1, Y, Z + 1))
                             + " surface=" + level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, X + 4, Z + 4) + " (Y=" + Y + ")");
-            check("...but keeps the farmland, the ground and the water channel",
+            // 3.86 (사용자 11-29 M-58 "물도 메워지게"): 물길은 흙으로 메운다
+            check("...but keeps the farmland and the ground, and fills the water channel with dirt (3.86)",
                     level.getBlockState(new BlockPos(X + 1, Y, Z + 1)).is(B[1]) && level.getBlockState(new BlockPos(X + 4, Y, Z + 4)).is(B[3])
-                            && level.getBlockState(new BlockPos(X + 2, Y, Z + 2)).is(B[5]) && level.getBlockState(new BlockPos(X + 1, Y - 1, Z + 1)).is(B[0]));
+                            && level.getBlockState(new BlockPos(X + 2, Y, Z + 2)).is(net.minecraft.world.level.block.Blocks.DIRT)
+                            && level.getBlockState(new BlockPos(X + 1, Y - 1, Z + 1)).is(B[0]),
+                    level.getBlockState(new BlockPos(X + 2, Y, Z + 2)));
             check("...and touches nothing outside the lot's own cells",
                     level.getBlockState(new BlockPos(X + 7, Y + 1, Z + 7)).is(B[6]) && level.getBlockState(new BlockPos(X - 1, Y + 1, Z + 3)).is(B[6])
                             && level.getBlockState(new BlockPos(X + 8, Y + 1, Z + 3)).is(B[6]),

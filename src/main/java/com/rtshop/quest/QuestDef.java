@@ -77,6 +77,48 @@ public final class QuestDef {
         public int count = 1;
         /** 모드 조건 (Objective.mod 와 같은 형식). */
         public String mod = "";
+        /** 3.86: 아이템에 붙는 NBT (SNBT, 예: Epic Fight 스킬북의 {skill:"epicfight:roll"}). "" = 없음. */
+        public String nbt = "";
+        /**
+         * 3.86 (사용자 11-29 M-21): true 면 이 보상이 생기기 전에 이 퀘스트를 끝낸 사람도 다음 접속 때 한 번 받는다
+         * (한 번 받으면 표식 late:<퀘스트>:<번호> 가 남는다).
+         */
+        public boolean late;
+
+        /** 화면 · 패킷에 쓰는 한 줄: 아이템 ID 뒤에 NBT. */
+        public String spec() {
+            return nbt == null || nbt.isEmpty() ? item : item + nbt;
+        }
+    }
+
+    /** "모드:아이템{NBT}" 한 줄을 아이템으로 (없는 아이템이면 빈 것). 서버 · 클라이언트 모두 쓴다. */
+    public static net.minecraft.world.item.ItemStack stackOf(String spec, int count) {
+        if (spec == null || spec.isEmpty() || spec.startsWith("#")) return net.minecraft.world.item.ItemStack.EMPTY;
+        int brace = spec.indexOf('{');
+        String id = brace < 0 ? spec : spec.substring(0, brace);
+        net.minecraft.resources.ResourceLocation rl = net.minecraft.resources.ResourceLocation.tryParse(id.trim());
+        net.minecraft.world.item.Item item = rl == null ? null : net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(rl);
+        if (item == null || item == net.minecraft.world.item.Items.AIR) return net.minecraft.world.item.ItemStack.EMPTY;
+        net.minecraft.world.item.ItemStack st = new net.minecraft.world.item.ItemStack(item, Math.max(1, count));
+        if (brace >= 0) {
+            try {
+                st.setTag(net.minecraft.nbt.TagParser.parseTag(spec.substring(brace)));
+            } catch (Exception ignored) {
+                // 잘못된 NBT 는 빼고 아이템만
+            }
+        }
+        return st;
+    }
+
+    /** 보상 이름에 덧붙일 것: Epic Fight 스킬북이면 그 스킬 이름 (" (구르기)"), 아니면 "". 클라이언트에서 부른다. */
+    public static String skillSuffix(net.minecraft.world.item.ItemStack st) {
+        if (st == null || st.isEmpty() || !st.hasTag() || !st.getTag().contains("skill")) return "";
+        String skill = st.getTag().getString("skill");
+        net.minecraft.resources.ResourceLocation rl = net.minecraft.resources.ResourceLocation.tryParse(skill);
+        if (rl == null) return "";
+        String key = "skill." + rl.getNamespace() + "." + rl.getPath();
+        String name = net.minecraft.network.chat.Component.translatable(key).getString();
+        return name.equals(key) ? "" : " (" + name + ")";
     }
 
     /** 모드 조건을 만족하는지 ("" = 항상, "x" = x 가 있을 때, "!x" = x 가 없을 때). */
@@ -238,6 +280,8 @@ public final class QuestDef {
                 jo.addProperty("item", ir.item);
                 jo.addProperty("count", ir.count);
                 putText(jo, "mod", ir.mod);
+                putText(jo, "nbt", ir.nbt);
+                if (ir.late) jo.addProperty("late", true);
                 items.add(jo);
             }
             r.add("items", items);
@@ -337,6 +381,8 @@ public final class QuestDef {
                     ir.item = str(jo, "item", "");
                     ir.count = Math.max(1, jo.has("count") ? jo.get("count").getAsInt() : 1);
                     ir.mod = str(jo, "mod", "").trim();
+                    ir.nbt = str(jo, "nbt", "").trim();
+                    ir.late = jo.has("late") && jo.get("late").getAsBoolean();
                     if (!ir.item.isEmpty()) {
                         q.rewardItems.add(ir);
                     }

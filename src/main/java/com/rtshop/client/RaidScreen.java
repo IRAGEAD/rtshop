@@ -39,6 +39,23 @@ public class RaidScreen extends Screen {
     private final List<Row> rows = new ArrayList<>();
     /** 입장 화면의 일러스트: 불꽃 후광을 등지고 불타는 대검을 짚고 선 화염의 군주 (이 모드의 창작 그림). */
     private static final net.minecraft.resources.ResourceLocation LORD = new net.minecraft.resources.ResourceLocation("rtshop", "textures/gui/raid_lord.png");
+
+    /** 3.86 (M-31): 서버가 정한 입장 화면 그림 (raid.json 의 art, 비우면 보스에 따라). 없는 그림이면 불의 군주. */
+    private net.minecraft.resources.ResourceLocation art() {
+        try {
+            if (data != null && data.has("art")) {
+                net.minecraft.resources.ResourceLocation rl = net.minecraft.resources.ResourceLocation.tryParse(data.get("art").getAsString());
+                if (rl != null && net.minecraft.client.Minecraft.getInstance().getResourceManager().getResource(rl).isPresent()) return rl;
+            }
+        } catch (Throwable ignored) {
+        }
+        return LORD;
+    }
+
+    /** 점검용: 지금 그리는 그림. */
+    public String artForTest() {
+        return art().toString();
+    }
     public RaidScreen(JsonObject data) {
         super(Component.literal("raid"));
         this.data = data;
@@ -199,7 +216,7 @@ public class RaidScreen extends Screen {
         int ax = x + ART_X, ay = y + ART_Y;
         com.mojang.blaze3d.systems.RenderSystem.enableBlend();
         g.fill(ax, ay, ax + ART_W, ay + ART_H, 0xFF0E0506);
-        g.blit(LORD, ax, ay, ART_W, ART_H, 0F, 0F, 512, 448, 512, 448);
+        g.blit(art(), ax, ay, ART_W, ART_H, 0F, 0F, 512, 448, 512, 448);
         g.enableScissor(ax, ay, ax + ART_W, ay + ART_H);
         RaidFx.embers(g, ax, ay + 10, ART_W, ART_H - 10, time * 1.2F + 5F, 18, false);
         Fx2D.begin(g, true);

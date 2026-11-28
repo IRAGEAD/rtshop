@@ -34,6 +34,8 @@ final class ClientSelfTest2 {
 
     /** 3.84: 내려놓기 점검에 세운 직업 안내인. */
     private static volatile int RESIGN_NPC_384 = -1;
+    /** 3.86: 레이드 그림 점검 동안 바꾼 설정 (art · requireKill · uiTitle). */
+    private static volatile String[] RAID_SAVE_386;
     private static final List<Step> STEPS = new ArrayList<>();
     private static final List<String> PORTRAIT_IDS = new ArrayList<>(), PORTRAIT_SHOW = new ArrayList<>(), PORTRAIT_OLD_BLANK = new ArrayList<>(),
             PORTRAIT_OLD_CLIPPED = new ArrayList<>(), PORTRAIT_ICON = new ArrayList<>(), PORTRAIT_ODD = new ArrayList<>(), PORTRAIT_BAD = new ArrayList<>();
@@ -2924,7 +2926,55 @@ final class ClientSelfTest2 {
             onServer(mc, sp -> com.rtshop.job.Jobs.force(sp, "combat", ""));
             waitTicks(5);
         });
+        // ---- 3.86 (11-29 요청: 상점 · 레이드 안내 그림)
+        add(mc -> {
+            // M-31: 가이드북의 레이드 그림 — 보스가 그려지지 않은 예시 (소환 제단 그림 · 이름 대신 「주간 레이드 보스」 · 처치 조건 없음)
+            onServer(mc, sp -> {
+                com.rtshop.raid.RaidConfig c = com.rtshop.raid.RaidConfig.get();
+                RAID_SAVE_386 = new String[]{c.art, c.requireKill, c.texts.get("uiTitle")};
+                c.art = com.rtshop.raid.RaidConfig.ART_ALTAR;
+                c.requireKill = "";
+                c.texts.put("uiTitle", "주간 레이드 보스");
+                com.rtshop.raid.Raid.open(sp, -1);
+            });
+            waitTicks(20);
+        });
+        add(mc -> {
+            if (mc.screen instanceof RaidScreen rs) rs.phaseForTest(3, false);
+            waitTicks(10);
+        });
+        add(mc -> {
+            RaidScreen rs = mc.screen instanceof RaidScreen x ? x : null;
+            check("3.86 M-31 the raid entry screen can show the boss-free altar picture (for the guidebook example) and the picture is in the mod",
+                    rs != null && rs.artForTest().endsWith("raid_altar.png") && mc.getResourceManager().getResource(
+                            new net.minecraft.resources.ResourceLocation("rtshop", "textures/gui/raid_altar.png")).isPresent(),
+                    rs == null ? String.valueOf(mc.screen) : rs.artForTest());
+            shot(mc, "100g_raid_entry_guide");
+            mc.setScreen(null);
+            onServer(mc, sp -> {
+                com.rtshop.raid.RaidConfig c = com.rtshop.raid.RaidConfig.get();
+                if (RAID_SAVE_386 != null) {
+                    c.art = RAID_SAVE_386[0];
+                    c.requireKill = RAID_SAVE_386[1];
+                    if (RAID_SAVE_386[2] == null) c.texts.remove("uiTitle");
+                    else c.texts.put("uiTitle", RAID_SAVE_386[2]);
+                }
+                // M-53: 장비 상점 — 이야기를 더 해야 열리는 장비는 그림자와 ? 로
+                ShopServer.openShop(sp, "blacksmith", -1);
+            });
+            waitTicks(20);
+        });
+        add(mc -> {
+            ShopScreen s = mc.screen instanceof ShopScreen x ? x : null;
+            boolean creative = mc.player != null && mc.player.isCreative();
+            check("3.86 M-53 items that open later in the story show as a dark shape with a ? (not their name or picture)",
+                    s != null && (creative || s.mysteryRowsForTest() > 0), s == null ? String.valueOf(mc.screen) : creative + " " + s.mysteryRowsForTest() + " of " + s.rowsForTest());
+            shot(mc, "386_shop_mystery");
+            mc.setScreen(null);
+            waitTicks(5);
+        });
     }
+
 
     /** Epic Fight 가 이 아이템에 쓰는 렌더러 (Avalon mesh_item 이면 메쉬가 실제로 읽혔는지도). */
     static String efRendererInfo(net.minecraft.world.item.ItemStack st) {
