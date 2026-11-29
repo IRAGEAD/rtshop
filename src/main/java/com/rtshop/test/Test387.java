@@ -533,7 +533,8 @@ final class Test387 {
             if (e.buyable) buyableFood++;
         }
         check("3.87 M-23 · M-65 the cook potions are in the food shop's Tonics section (bought from you only) and go on the restaurant menu once a cook sells one",
-                cat && inRest == 6 && inFood == 6 && buyableFood == 0 && price > 0, cat + " rest " + inRest + " food " + inFood + " buyable " + buyableFood + " max price " + price);
+                cat && inRest == CookPotions.all().size() && inFood == CookPotions.all().size() && buyableFood == 0 && price > 0,   // 3.88: 여덟 가지
+                cat + " rest " + inRest + " food " + inFood + " buyable " + buyableFood + " max price " + price);
         if (ModList.get().isLoaded("irons_spellbooks")) {
             ItemStack scroll = com.rtshop.shop.MagicShop.scrollOf("irons_spellbooks:firebolt");
             check("3.87 the mage quest's Firebolt scroll reward can be made", !scroll.isEmpty() && scroll.hasTag(), scroll + " " + scroll.getTag() + " " + com.rtshop.shop.MagicShop.errorForTest);
