@@ -30,6 +30,62 @@ final class Test388 {
         SelfTest.section("3.88 (11-29 14:20 requests: death penalty and revival remedy, economy A-D, potions)");
         step("death penalty", () -> deathPenalty(level));
         step("economy A-D", Test388::economy);
+        step("potions", () -> potions(server, level));
+    }
+
+    // ------------------------------------------------------------------ N-13 ~ N-16 물약 개편
+
+    private static void potions(MinecraftServer server, ServerLevel level) {
+        // 육수 냄비에서 뜬 물약: 요리사(또는 퀘스트)면 그대로, 아니면 이상한 물약
+        FakePlayer cook = Test386.fresh(level, "t388_brewer"), other = Test386.fresh(level, "t388_passerby"), quester = Test386.fresh(level, "t388_learner");
+        com.rtshop.job.JobData.get(server).clear(other.getUUID());
+        com.rtshop.job.JobData.get(server).clear(quester.getUUID());
+        com.rtshop.job.JobData.get(server).of(cook.getUUID()).set(com.rtshop.job.JobConfig.LIFE, "cook", 0);
+        com.rtshop.quest.QuestDef q = Test387.install("{\"id\":\"t388_brew\",\"title\":\"t\",\"giver\":\"quest_guide\",\"objectives\":[{\"type\":\"CRAFT\",\"target\":\"rtshop:cook_potion_swift\"}]}");
+        try {
+            com.rtshop.quest.QuestManager.accept(quester, q.id, null);
+            int spoiled0 = com.rtshop.job.PotionBrew.spoiledForTest;
+            String[] got = new String[3];
+            FakePlayer[] who = {cook, other, quester};
+            for (int i = 0; i < 3; i++) {
+                FakePlayer p = who[i];
+                p.getInventory().clearContent();
+                java.util.Map<net.minecraft.world.item.Item, Integer> before = com.rtshop.job.PotionBrew.counts(p);
+                p.getInventory().add(new ItemStack(com.rtshop.job.CookPotions.SWIFT_NOW.get()));
+                com.rtshop.job.PotionBrew.brewed(p, before, com.rtshop.job.PotionBrew.counts(p));
+                int tonic = Test386.count(p, st -> st.is(com.rtshop.job.CookPotions.SWIFT_NOW.get()));
+                int awkward = Test386.count(p, st -> st.is(Items.POTION)
+                        && net.minecraft.world.item.alchemy.PotionUtils.getPotion(st) == net.minecraft.world.item.alchemy.Potions.AWKWARD);
+                got[i] = tonic + "/" + awkward;
+            }
+            boolean questCounted = com.rtshop.quest.QuestManager.objectivesDone(quester, q.id);
+            check("3.88 N-13 a tonic scooped from the stockpot stays a tonic for a cook (or someone whose cook quest asks for it, which counts it); anyone else gets an Awkward Potion",
+                    got[0].equals("1/0") && got[1].equals("0/1") && got[2].equals("1/0") && com.rtshop.job.PotionBrew.spoiledForTest == spoiled0 + 1 && questCounted,
+                    java.util.Arrays.toString(got) + " quest=" + questCounted);
+        } finally {
+            com.rtshop.quest.QuestManager.loaded().quests.remove(q.id);
+            com.rtshop.quest.QuestManager.reset(quester);
+            com.rtshop.job.JobData.get(server).clear(cook.getUUID());
+        }
+        // 육수 냄비 블록 알아보기 (KC 가 있을 때)
+        if (net.minecraftforge.fml.ModList.get().isLoaded("kaleidoscope_cookery")) {
+            net.minecraft.world.level.block.Block pot = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation("kaleidoscope_cookery", "stockpot"));
+            check("3.88 N-13 Kaleidoscope Cookery's stockpot is the block the tonics are brewed in", pot != null && pot != net.minecraft.world.level.block.Blocks.AIR
+                    && com.rtshop.job.PotionBrew.brewBlock(pot.defaultBlockState()) && !com.rtshop.job.PotionBrew.brewBlock(net.minecraft.world.level.block.Blocks.FURNACE.defaultBlockState()),
+                    String.valueOf(pot));
+        }
+        // 식품 상인의 물약 구분에 여덟 가지, 값은 재료비로 (수 배 이상)
+        com.rtshop.shop.ShopData food = ShopServer.shops().get("food");
+        StringBuilder sb = new StringBuilder();
+        int n = 0;
+        double minSell = Double.MAX_VALUE;
+        if (food != null) for (com.rtshop.shop.ShopData.Entry e : food.entries) {
+            if (!com.rtshop.job.CookPotions.is(e.stack)) continue;
+            n++;
+            minSell = Math.min(minSell, e.sellUnit);
+            sb.append(com.rtshop.shop.ShopLoader.itemId(e.stack).replace("rtshop:cook_potion_", "")).append('=').append(Math.round(e.sellUnit)).append(' ');
+        }
+        check("3.88 N-13 · N-15 the food merchant's Tonics section has all eight, each bought back for a few hundred G or more (was 40–300 G)", n == 8 && minSell >= 250, sb.toString());
     }
 
     static void step(String name, Test386.Body body) {

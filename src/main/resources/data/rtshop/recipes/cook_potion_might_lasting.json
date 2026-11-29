@@ -1,5 +1,14 @@
 {
   "type": "rtshop:job_shapeless",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:mod_loaded",
+        "modid": "kaleidoscope_cookery"
+      }
+    }
+  ],
   "job": "cook",
   "category": "misc",
   "ingredients": [
@@ -7,16 +16,28 @@
       "item": "minecraft:glass_bottle"
     },
     {
-      "item": "minecraft:blaze_powder"
+      "item": "minecraft:blaze_rod"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:rabbit_foot"
     },
     {
       "item": "minecraft:cooked_beef"
     },
     {
-      "item": "minecraft:cocoa_beans"
-    },
-    {
-      "item": "minecraft:sugar"
+      "item": "minecraft:cooked_beef"
     }
   ],
   "result": {

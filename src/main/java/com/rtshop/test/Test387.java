@@ -307,15 +307,18 @@ final class Test387 {
             ResourceLocation id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(ro.get());
             if (id == null || !id.getNamespace().equals("rtshop")) reg.append(ro.getId()).append(' ');
         }
-        check("3.87 M-65 the six cook potions are in the game", reg.length() == 0 && CookPotions.all().size() == 6, reg.toString());
+        // 3.88 (N-13 ~ N-16): 여덟 가지 (신속 둘 더), 수치를 올림
+        check("3.87 · 3.88 the eight cook potions are in the game (health, mana, might, swiftness × quick and lasting)",
+                reg.length() == 0 && CookPotions.all().size() == 8, reg.toString());
         FakePlayer p = Test386.fresh(level, "t387_drink");
         p.removeAllEffects();
-        p.setHealth(10F);
+        p.setHealth(5F);
         CookPotions.drink(p, CookPotions.Kind.HEALTH, false);
         float h = p.getHealth();
         CookPotions.drink(p, CookPotions.Kind.HEALTH, true);
         MobEffectInstance mend = p.getEffect(CookPotions.MENDING.get());
-        check("3.87 M-65 healing tonic heals ♥2 at once; the lasting one heals over 20 seconds", Math.abs(h - 14F) < 0.01 && mend != null && mend.getDuration() == 400,
+        check("3.88 N-14 healing tonic heals ♥5 at once; the lasting one heals ♥15 over 30 seconds", Math.abs(h - 15F) < 0.01 && mend != null && mend.getDuration() == 600
+                        && Math.abs(CookPotions.HEAL_PER_SECOND * 30 - 30F) < 1e-6,
                 h + " " + (mend == null ? "none" : mend.getDuration()));
         p.removeAllEffects();
         double atk0 = p.getAttributeValue(Attributes.ATTACK_DAMAGE);
@@ -327,37 +330,62 @@ final class Test387 {
         double atk2 = p.getAttributeValue(Attributes.ATTACK_DAMAGE);
         MobEffectInstance m2 = p.getEffect(CookPotions.MIGHT.get());
         p.removeAllEffects();
-        check("3.87 M-65 tonic of might: attack +15% for 30 s; the lasting one +30% for 3 min",
-                Math.abs(atk1 - atk0 * 1.15) < 1e-6 && Math.abs(atk2 - atk0 * 1.30) < 1e-6 && m1 != null && m1.getDuration() == 600 && m2 != null && m2.getDuration() == 3600,
+        check("3.88 N-14 tonic of might: attack +20% for 1 min; the lasting one +30% for 5 min",
+                Math.abs(atk1 - atk0 * 1.20) < 1e-6 && Math.abs(atk2 - atk0 * 1.30) < 1e-6 && m1 != null && m1.getDuration() == 1200 && m2 != null && m2.getDuration() == 6000,
                 atk0 + " → " + atk1 + " / " + atk2);
+        double sp0 = p.getAttributeValue(Attributes.MOVEMENT_SPEED);
+        CookPotions.drink(p, CookPotions.Kind.SWIFT, false);
+        double sp1 = p.getAttributeValue(Attributes.MOVEMENT_SPEED);
+        MobEffectInstance s1 = p.getEffect(CookPotions.SWIFTNESS.get());
+        p.removeAllEffects();
+        CookPotions.drink(p, CookPotions.Kind.SWIFT, true);
+        double sp2 = p.getAttributeValue(Attributes.MOVEMENT_SPEED);
+        MobEffectInstance s2 = p.getEffect(CookPotions.SWIFTNESS.get());
+        p.removeAllEffects();
+        check("3.88 N-16 new tonic of swiftness: move speed +25% for 90 s; the lasting one +35% for 5 min",
+                Math.abs(sp1 - sp0 * 1.25) < 1e-6 && Math.abs(sp2 - sp0 * 1.35) < 1e-6 && s1 != null && s1.getDuration() == 1800 && s2 != null && s2.getDuration() == 6000,
+                sp0 + " → " + sp1 + " / " + sp2);
         if (ModList.get().isLoaded("irons_spellbooks")) {
             com.rtshop.compat.SpellMana.setManaForTest(p, 0F);
             CookPotions.drink(p, CookPotions.Kind.MANA, false);
             float mana = com.rtshop.compat.SpellMana.mana(p);
             CookPotions.drink(p, CookPotions.Kind.MANA, true);
             MobEffectInstance flow = p.getEffect(CookPotions.MANA_FLOW.get());
-            check("3.87 M-65 mana tonic gives 30 mana at once; the lasting one gives mana over 20 seconds", Math.abs(mana - 30F) < 0.01 && flow != null && flow.getDuration() == 400,
+            check("3.88 N-14 mana tonic gives 80 mana at once; the lasting one gives 300 mana over 30 seconds", Math.abs(mana - 80F) < 0.01 && flow != null && flow.getDuration() == 600,
                     mana + " " + (flow == null ? "none" : flow.getDuration()));
             p.removeAllEffects();
         } else {
             float r = com.rtshop.compat.SpellMana.restore(p, 30F);
             check("3.87 M-65 without Iron's Spells the mana tonic does nothing (no error)", r < 0, String.valueOf(r));
         }
-        // 조합법: 요리사만 (선행 퀘스트에서 만들라는 목표가 있으면 그때도)
-        var recipe = server.getRecipeManager().byKey(new ResourceLocation("rtshop", "cook_potion_health")).orElse(null);
-        check("3.87 M-65 the potion recipes are crafting recipes that only a job may use", recipe instanceof CookPotions.JobShapeless js && "cook".equals(js.job),
-                String.valueOf(recipe));
+        // 3.88 N-13: Kaleidoscope Cookery 가 있으면 육수 냄비 조리법(유리병으로 뜸)만, 없으면 요리사만 쓰는 조합대 조리법
+        boolean kc = ModList.get().isLoaded("kaleidoscope_cookery");
+        var table = server.getRecipeManager().byKey(new ResourceLocation("rtshop", "cook_potion_health")).orElse(null);
+        var pot = server.getRecipeManager().byKey(new ResourceLocation("rtshop", "cook_potion_health_stockpot")).orElse(null);
+        int pots = 0, tables = 0;
+        for (var ro : CookPotions.all()) {
+            String path = ro.getId().getPath();
+            if (server.getRecipeManager().byKey(new ResourceLocation("rtshop", path + "_stockpot")).isPresent()) pots++;
+            if (server.getRecipeManager().byKey(new ResourceLocation("rtshop", path)).isPresent()) tables++;
+        }
+        check("3.88 N-13 the potions are brewed in Kaleidoscope's stockpot when that mod is there (no crafting-table recipe then); without it, a crafting-table recipe only a cook may use",
+                kc ? pot != null && String.valueOf(net.minecraftforge.registries.ForgeRegistries.RECIPE_SERIALIZERS.getKey(pot.getSerializer())).startsWith("kaleidoscope_cookery:stockpot")
+                        && table == null && pots == 8 && tables == 0
+                        : table instanceof CookPotions.JobShapeless js && "cook".equals(js.job) && pot == null && tables == 8 && pots == 0,
+                "kc=" + kc + " pot=" + pot + " table=" + table + " pots=" + pots + " tables=" + tables);
+        if (kc) return;
         FakePlayer cook = Test386.fresh(level, "t387_brewer"), other = Test386.fresh(level, "t387_notcook");
         com.rtshop.job.JobData.get(server).clear(other.getUUID());
         setJob(server, cook, JobConfig.LIFE, "cook");
         BlockPos pos = new BlockPos(gx, y, gz);
         QuestDef q = install("{\"id\":\"t387_brew\",\"title\":\"t\",\"giver\":\"quest_guide\",\"objectives\":[{\"type\":\"CRAFT\",\"target\":\"rtshop:cook_potion_health\"}]}");
+        Item[] ings = {Items.GLASS_BOTTLE, Items.GLISTERING_MELON_SLICE, Items.APPLE, Items.SWEET_BERRIES, Items.SWEET_BERRIES, Items.HONEY_BOTTLE};
         try {
-            ItemStack byCook = craft(cook, level, pos, Items.GLASS_BOTTLE, Items.APPLE, Items.SWEET_BERRIES, Items.SWEET_BERRIES);
-            ItemStack byOther = craft(other, level, pos, Items.GLASS_BOTTLE, Items.APPLE, Items.SWEET_BERRIES, Items.SWEET_BERRIES);
+            ItemStack byCook = craft(cook, level, pos, ings);
+            ItemStack byOther = craft(other, level, pos, ings);
             QuestManager.accept(other, q.id, null);
-            ItemStack byQuest = craft(other, level, pos, Items.GLASS_BOTTLE, Items.APPLE, Items.SWEET_BERRIES, Items.SWEET_BERRIES);
-            check("3.87 M-65 only a cook can craft the potions (or someone whose cook quest asks for one)",
+            ItemStack byQuest = craft(other, level, pos, ings);
+            check("3.87 M-65 only a cook can craft the potions (or someone whose cook quest asks for one) — crafting table only without Kaleidoscope Cookery",
                     byCook.is(CookPotions.HEALTH.get()) && byOther.isEmpty() && byQuest.is(CookPotions.HEALTH.get()), byCook + " / " + byOther + " / " + byQuest);
         } finally {
             QuestManager.loaded().quests.remove(q.id);

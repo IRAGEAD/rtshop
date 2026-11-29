@@ -420,10 +420,10 @@ Q['job_cook_5'] = dict(
     objectives=[o("SELL", "*", 2, at="restaurant", text="요리")])
 Q['job_cook_6'] = dict(
     title="냄비와 물약",
-    intro="냄비에 오래 끓이는 요리도 해 봐야죠. 사골국을 한 그릇 끓이고, 요리사만 만드는 회복 물약도 하나 만들어 보세요. 유리병, 사과, 달콤한 열매 2개면 돼요.",
-    tips=["[kaleidoscope_cookery] 냄비는 벽돌 2개와 철 주괴 5개로 만들고, 뚜껑은 저한테서 사요. 불 위에 올리고 물을 부은 뒤 재료를 넣고 뚜껑을 덮으면 끓기 시작해요. 뼈만 넣어도 사골국이 돼요."],
+    intro="냄비에 오래 끓이는 요리도 해 봐야죠. 사골국을 한 그릇 끓이고, 요리사만 만드는 회복 물약도 하나 끓여 보세요. 반짝이는 수박 조각, 사과, 달콤한 열매 2개, 꿀병이 들어가요.",   # 3.88 (N-13)
+    tips=["[kaleidoscope_cookery] 냄비는 벽돌 2개와 철 주괴 5개로 만들고, 뚜껑은 저한테서 사요. 불 위에 올리고 물을 부은 뒤 재료를 넣고 뚜껑을 덮으면 끓기 시작해요. 뼈만 넣어도 사골국이 돼요. 물약은 다 끓으면 유리병으로 떠요."],
     progress="사골국 한 그릇과 회복 물약 하나를 만드세요.",
-    done="향긋하네요. 물약은 요리사가 되면 언제든 만들 수 있어요.",
+    done="향긋하네요. 물약은 요리사가 되면 언제든 끓일 수 있어요.",
     objectives=[o("CRAFT", "kaleidoscope_cookery:pork_bone_soup", 1, mod="kaleidoscope_cookery"),
                 o("CRAFT", "minecraft:beetroot_soup", 1, mod="!kaleidoscope_cookery"),
                 o("CRAFT", "rtshop:cook_potion_health", 1)])

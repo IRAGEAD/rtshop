@@ -47,13 +47,16 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * 3.87 (사용자 11-29 M-23 · M-65, 답 "추천 수치"): 요리사의 물약 여섯 가지 — 체력 · 마나 · 공격 × 즉시(낮은 수치) · 지속(높은 수치).
+ * 3.87 (사용자 11-29 M-23 · M-65): 요리사의 물약 — 체력 · 마나 · 공격 × 즉시 · 지속.
+ * 3.88 (사용자 11-29 12:27 · 12:30 N-13 ~ N-16 "kaleidoscope cookery 모드의 방식대로 · 재료비를 올려서 가격을 수 배 이상 · 이동 속도 증가 포션도"): 여덟 가지.
  * <ul>
- *   <li>회복 물약: 바로 ♥2 · 지속 회복 물약: 20초 동안 ♥6</li>
- *   <li>마나 물약: 바로 마나 30 · 지속 마나 물약: 20초 동안 마나 120 (Iron's Spells 마나)</li>
- *   <li>힘의 물약: 30초 동안 공격력 +15% · 지속 힘의 물약: 3분 동안 공격력 +30%</li>
+ *   <li>회복 물약: 바로 ♥5 · 지속 회복 물약: 30초 동안 ♥15</li>
+ *   <li>마나 물약: 바로 마나 80 · 지속 마나 물약: 30초 동안 마나 300 (Iron's Spells 마나)</li>
+ *   <li>힘의 물약: 1분 동안 공격력 +20% · 지속 힘의 물약: 5분 동안 공격력 +30%</li>
+ *   <li>신속의 물약: 90초 동안 이동 속도 +25% · 지속 신속의 물약: 5분 동안 이동 속도 +35% (새로)</li>
  * </ul>
- * 조합법(조합대, rtshop:job_shapeless)은 요리사만 쓸 수 있다 (요리사 선행 퀘스트에서 그 물약을 만들라는 목표가 있으면 그때도).
+ * 만드는 법: Kaleidoscope Cookery 의 육수 냄비에 물을 붓고 재료를 넣어 끓인 뒤(즉시형 30초 · 지속형 60초) 유리병으로 뜬다 (data/rtshop/recipes/cook_potion_*_stockpot.json).
+ * 요리사가 아니면 이상한 물약이 떠진다 (요리사 선행 퀘스트에서 그 물약을 만들라는 목표가 있으면 그때는 제대로). 그 모드가 없을 때만 조합대 조합법(rtshop:job_shapeless, 요리사만).
  * 식품 상인의 「물약」 구분에 들어가고, 요리사가 식당 주인에게 팔면 식당 메뉴에 오른다 (Restaurant).
  */
 public final class CookPotions {
@@ -66,17 +69,22 @@ public final class CookPotions {
 
     // ------------------------------------------------------------------ 수치 (사용자가 고른 값)
 
-    /** 회복 물약: 바로 채우는 체력 (4 = ♥2). */
-    public static final float HEAL_NOW = 4F;
-    /** 지속 회복 물약: 초마다 0.6 × 20초 = 12 (♥6). */
-    public static final float HEAL_PER_SECOND = 0.6F;
-    public static final int HEAL_TICKS = 20 * 20;
-    /** 마나 물약 30, 지속 마나 물약: 초마다 6 × 20초 = 120. */
-    public static final float MANA_NOW = 30F, MANA_PER_SECOND = 6F;
-    public static final int MANA_TICKS = 20 * 20;
-    /** 힘의 물약: 단계마다 공격력 +15% (MULTIPLY_TOTAL). 즉시형 30초 · 1단계, 지속형 3분 · 2단계(+30%). */
-    public static final double MIGHT_PER_LEVEL = 0.15;
-    public static final int MIGHT_NOW_TICKS = 30 * 20, MIGHT_LONG_TICKS = 180 * 20;
+    /** 회복 물약: 바로 채우는 체력 (10 = ♥5). */
+    public static final float HEAL_NOW = 10F;
+    /** 지속 회복 물약: 초마다 1 × 30초 = 30 (♥15). */
+    public static final float HEAL_PER_SECOND = 1.0F;
+    public static final int HEAL_TICKS = 30 * 20;
+    /** 마나 물약 80, 지속 마나 물약: 초마다 10 × 30초 = 300. */
+    public static final float MANA_NOW = 80F, MANA_PER_SECOND = 10F;
+    public static final int MANA_TICKS = 30 * 20;
+    /** 힘의 물약: 공격력 +20% (1분) · 지속 힘의 물약: +30% (5분). MULTIPLY_TOTAL, 단계(0 · 1)마다 따로 정한 값. */
+    public static final double MIGHT_NOW = 0.20, MIGHT_LONG = 0.30;
+    public static final int MIGHT_NOW_TICKS = 60 * 20, MIGHT_LONG_TICKS = 300 * 20;
+    /** 신속의 물약: 이동 속도 +25% (90초) · 지속 신속의 물약: +35% (5분). */
+    public static final double SWIFT_NOW = 0.25, SWIFT_LONG = 0.35;
+    public static final int SWIFT_NOW_TICKS = 90 * 20, SWIFT_LONG_TICKS = 300 * 20;
+    /** 육수 냄비에서 끓는 시간 (틱): 즉시형 30초 · 지속형 60초. */
+    public static final int BREW_NOW_TICKS = 30 * 20, BREW_LONG_TICKS = 60 * 20;
 
     // ------------------------------------------------------------------ 효과
 
@@ -114,21 +122,46 @@ public final class CookPotions {
         }
     }
 
-    /** 힘: 공격력 +15% × 단계. */
-    public static final class Might extends MobEffect {
+    /** 단계마다 따로 정한 값을 주는 효과 (0단계 = 즉시형 물약, 1단계 = 지속형): 힘 · 신속. */
+    public static class Tiered extends MobEffect {
+        private final double now, lasting;
+
+        public Tiered(int color, double now, double lasting) {
+            super(MobEffectCategory.BENEFICIAL, color);
+            this.now = now;
+            this.lasting = lasting;
+        }
+
+        @Override
+        public double getAttributeModifierValue(int amp, AttributeModifier mod) {
+            return amp <= 0 ? now : lasting;
+        }
+    }
+
+    /** 힘: 공격력 +20% (0단계) · +30% (1단계). */
+    public static final class Might extends Tiered {
         public Might() {
-            super(MobEffectCategory.BENEFICIAL, 0xE89A3C);
+            super(0xE89A3C, MIGHT_NOW, MIGHT_LONG);
+        }
+    }
+
+    /** 신속: 이동 속도 +25% (0단계) · +35% (1단계). */
+    public static final class Swiftness extends Tiered {
+        public Swiftness() {
+            super(0x3FC8A8, SWIFT_NOW, SWIFT_LONG);
         }
     }
 
     public static final RegistryObject<MobEffect> MENDING = EFFECTS.register("cook_mending", Mending::new);
     public static final RegistryObject<MobEffect> MANA_FLOW = EFFECTS.register("cook_mana_flow", ManaFlow::new);
     public static final RegistryObject<MobEffect> MIGHT = EFFECTS.register("cook_might", () -> new Might()
-            .addAttributeModifier(Attributes.ATTACK_DAMAGE, "6b1f4c2e-8a3d-4f6e-9c21-87d4e5a3b187", MIGHT_PER_LEVEL, AttributeModifier.Operation.MULTIPLY_TOTAL));
+            .addAttributeModifier(Attributes.ATTACK_DAMAGE, "6b1f4c2e-8a3d-4f6e-9c21-87d4e5a3b187", MIGHT_NOW, AttributeModifier.Operation.MULTIPLY_TOTAL));
+    public static final RegistryObject<MobEffect> SWIFTNESS = EFFECTS.register("cook_swiftness", () -> new Swiftness()
+            .addAttributeModifier(Attributes.MOVEMENT_SPEED, "a4c2e8f1-3b7d-4e9a-8c16-5d2f7b9e1a64", SWIFT_NOW, AttributeModifier.Operation.MULTIPLY_TOTAL));
 
     // ------------------------------------------------------------------ 물약 아이템
 
-    public enum Kind {HEALTH, MANA, MIGHT}
+    public enum Kind {HEALTH, MANA, MIGHT, SWIFT}
 
     public static final class PotionItem extends Item {
         public final Kind kind;
@@ -188,6 +221,7 @@ public final class CookPotions {
                 else if (e instanceof ServerPlayer sp) com.rtshop.compat.SpellMana.restore(sp, MANA_NOW);
             }
             case MIGHT -> e.addEffect(new MobEffectInstance(MIGHT.get(), lasting ? MIGHT_LONG_TICKS : MIGHT_NOW_TICKS, lasting ? 1 : 0));
+            case SWIFT -> e.addEffect(new MobEffectInstance(SWIFTNESS.get(), lasting ? SWIFT_LONG_TICKS : SWIFT_NOW_TICKS, lasting ? 1 : 0));
         }
     }
 
@@ -197,9 +231,16 @@ public final class CookPotions {
     public static final RegistryObject<Item> MANA_LASTING = ITEMS.register("cook_potion_mana_lasting", () -> new PotionItem(Kind.MANA, true));
     public static final RegistryObject<Item> MIGHT_NOW = ITEMS.register("cook_potion_might", () -> new PotionItem(Kind.MIGHT, false));
     public static final RegistryObject<Item> MIGHT_LASTING = ITEMS.register("cook_potion_might_lasting", () -> new PotionItem(Kind.MIGHT, true));
+    public static final RegistryObject<Item> SWIFT_NOW = ITEMS.register("cook_potion_swift", () -> new PotionItem(Kind.SWIFT, false));
+    public static final RegistryObject<Item> SWIFT_LASTING = ITEMS.register("cook_potion_swift_lasting", () -> new PotionItem(Kind.SWIFT, true));
 
     public static List<RegistryObject<Item>> all() {
-        return List.of(HEALTH, HEALTH_LASTING, MANA, MANA_LASTING, MIGHT_NOW, MIGHT_LASTING);
+        return List.of(HEALTH, HEALTH_LASTING, MANA, MANA_LASTING, MIGHT_NOW, MIGHT_LASTING, SWIFT_NOW, SWIFT_LASTING);
+    }
+
+    /** 요리사의 물약인가. */
+    public static boolean is(ItemStack s) {
+        return s != null && !s.isEmpty() && s.getItem() instanceof PotionItem;
     }
 
     // ------------------------------------------------------------------ 직업 조합법

@@ -1,5 +1,14 @@
 {
   "type": "rtshop:job_shapeless",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:mod_loaded",
+        "modid": "kaleidoscope_cookery"
+      }
+    }
+  ],
   "job": "cook",
   "category": "misc",
   "ingredients": [
@@ -13,7 +22,19 @@
       "item": "minecraft:lapis_lazuli"
     },
     {
-      "item": "minecraft:sugar"
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    },
+    {
+      "item": "minecraft:nether_wart"
     }
   ],
   "result": {

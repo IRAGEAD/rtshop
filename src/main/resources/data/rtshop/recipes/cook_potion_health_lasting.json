@@ -1,5 +1,14 @@
 {
   "type": "rtshop:job_shapeless",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:mod_loaded",
+        "modid": "kaleidoscope_cookery"
+      }
+    }
+  ],
   "job": "cook",
   "category": "misc",
   "ingredients": [
@@ -10,10 +19,22 @@
       "item": "minecraft:glistering_melon_slice"
     },
     {
-      "item": "minecraft:apple"
+      "item": "minecraft:glistering_melon_slice"
     },
     {
-      "item": "minecraft:honeycomb"
+      "item": "minecraft:glistering_melon_slice"
+    },
+    {
+      "item": "minecraft:golden_carrot"
+    },
+    {
+      "item": "minecraft:golden_carrot"
+    },
+    {
+      "item": "minecraft:rabbit_foot"
+    },
+    {
+      "item": "minecraft:honey_bottle"
     }
   ],
   "result": {

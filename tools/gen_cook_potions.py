@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""3.87 (M-23 · M-65): 요리사의 물약 그림 (16×16) 여섯 장과 효과 아이콘 (18×18) 세 장.
+"""3.87 (M-23 · M-65): 요리사의 물약 그림 (16×16) 여섯 장과 효과 아이콘 (18×18) 세 장. 3.88 (N-16): 신속의 물약 두 장 · 신속 아이콘.
 
 python3 tools/gen_cook_potions.py
 즉시형은 작은 둥근 병, 지속형은 목이 긴 큰 병에 금빛 띠. 색: 체력 = 빨강, 마나 = 파랑, 힘 = 주황.
@@ -25,6 +25,7 @@ COLORS = {
     'health': ((214, 48, 62, 255), (156, 24, 40, 255), (246, 120, 120, 255)),
     'mana': ((58, 106, 222, 255), (30, 58, 156, 255), (130, 176, 255, 255)),
     'might': ((236, 136, 40, 255), (176, 82, 20, 255), (255, 196, 110, 255)),
+    'swift': ((63, 200, 168, 255), (30, 140, 116, 255), (150, 240, 216, 255)),   # 3.88: 신속 (청록)
 }
 
 # 작은 둥근 병 (즉시형): . 빈칸, o 테두리, g 유리, c 마개, C 마개 그늘, L 물약, D 물약 그늘, H 물약 밝은 곳, w 반짝임
@@ -155,7 +156,29 @@ def icon(rows, main, dark, hi):
     return im
 
 
+# 3.88: 신속 — 깃털
+FEATHER = [
+    "..................",
+    "...........ooo....",
+    ".........ooOOOo...",
+    "........oOOHOOo...",
+    ".......oOOHOOOo...",
+    "......oOOHOOODo...",
+    ".....oOOHOOODo....",
+    "....oOOHOOODo.....",
+    "....oOHOOODo......",
+    "...oOHOOODo.......",
+    "...oHOOODo........",
+    "..oOOODDo.........",
+    "..oOODoo..........",
+    ".oDDoo............",
+    ".oo...............",
+    "o.................",
+    "..................",
+    "..................",
+]
 icon(HEART, *COLORS['health']).save(os.path.join(EFF, 'cook_mending.png'))
+icon(FEATHER, *COLORS['swift']).save(os.path.join(EFF, 'cook_swiftness.png'))
 icon(DROP, *COLORS['mana']).save(os.path.join(EFF, 'cook_mana_flow.png'))
 icon(FIST, *COLORS['might']).save(os.path.join(EFF, 'cook_might.png'))
 print('ok')
