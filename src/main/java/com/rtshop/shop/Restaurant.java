@@ -251,18 +251,29 @@ public final class Restaurant {
             if (!e.sellable || !c.categories.contains(e.category)) {
                 continue;
             }
-            double sell = e.sellUnit * (1 + c.bonus);
+            // 3.88 (경제 C 가): 식당 덧값(+5%)은 손으로 조리한 요리에만. 조합대로 바로 만드는 음식 · 화로에 바로 굽는 음식은 식품 상인과 같은 값
+            double up = bonusFor(out, e.stack, c);
+            double sell = e.sellUnit * up;
             long price = Math.max(Math.round(e.price * c.priceMultiplier), (long) Math.ceil(e.sellUnit * worst + 1.0e-6) + 1);
             price = Math.max(1, Math.min(2_000_000_000L, price));
             boolean onMenu = unlocked.containsKey(ShopLoader.key(e.stack)) || c.vanillaAlways && vanilla(e.stack);
             entries.add(new ShopData.Entry(e.stack, (int) price, sell, e.category, e.looseSell,
-                    onMenu, true, false, e.recipe, e.recipeOut).withFlex(e.flexUnit * (1 + c.bonus)));
+                    onMenu, true, false, e.recipe, e.recipeOut).withFlex(e.flexUnit * up));
         }
         ShopData d = new ShopData(ID, version, c.title, c.npcName, c.profession, cats, entries,
                 src.starMult, src.fishBase, src.fishBonus, src.fishGolden, src.fishNoInfo);
         d.emptyNote = EMPTY_NOTE;
         d.sellNote = "rtshop.restaurant.sell_note|" + Math.round(c.bonus * 100);
         return d;
+    }
+
+    /** 이 요리를 식당 주인이 사 주는 배율: 손으로 조리한 요리만 1 + bonus (3.88 경제 C 가), 그 밖은 1. */
+    public static double bonusFor(ShopLoader.Loaded out, net.minecraft.world.item.ItemStack stack, Config c) {
+        try {
+            return out != null && ShopLoader.handCooked(out, stack) ? 1 + c.bonus : 1.0;
+        } catch (Throwable t) {
+            return 1 + c.bonus;
+        }
     }
 
     /** 가격표를 읽은 직후: 식당 상점을 넣고, 설정에 따라 식품 상인의 요리 판매를 끈다. */

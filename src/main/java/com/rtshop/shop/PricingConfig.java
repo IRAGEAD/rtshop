@@ -60,6 +60,18 @@ public final class PricingConfig {
      * 상점 재료를 그대로 굽는 음식은 지금처럼 본전 (깔때기 자동화).
      */
     public double bakeMargin = 0.10;
+    /**
+     * 3.88 (사용자 11-29 14:20 경제 A "가"): 요리의 매입가 하한을 셀 때 손질한 재료(반죽 · 생선 조각 · 손질한 고기 등)는 상점에서 사는 값과
+     * 재료를 사서 직접 손질하는 값 가운데 싼 쪽으로 센다 (화로 길을 막으려고 올린 상점가 · 식당 메뉴 값으로 세면 그 재료를 쓰는 요리가 설계값보다 비쌌다).
+     */
+    public boolean trueIntermediateCost = true;
+    /** 3.88 (경제 B "나"): 요리사 손요리 판매 보너스(jobs.json 의 dishSell)는 한 개에 이 값(G)까지. 음수면 끝없음. */
+    public double dishBonusCap = 50;
+    /**
+     * 3.88 (경제 C "가"): 조합대로 바로 만드는 길이 가장 싼 음식(황금 당근 등)은 손요리 마진 · 요리사 보너스 · 식당 덧값 없이 재료비 그대로 산다
+     * (순식간에 사서 만들어 팔기를 끝없이 되풀이할 수 있어서). 시간이 걸리는 조리(냄비 · 육수 냄비 · 찜기 · 술통)는 그대로.
+     */
+    public boolean instantAtCost = true;
     /** 요리 재료인데 어느 상점에서도 팔지 않는 농산물·식재료를 식품 상인에 자동으로 올린다. */
     public boolean autoListFoodIngredients = true;
     /** 자동으로 올린 재료 중 값을 알 수 없는(먹을 수 없는) 것의 판매가. 먹을 수 있는 것은 포만감 공식 가격 × 2. */
@@ -81,8 +93,8 @@ public final class PricingConfig {
      * 3.67.0: 2.0(가격표 그대로) → 1.7(85%). 어부가 다른 생활 직업보다 크게 벌던 것을 맞춤 (pricing.json 의 version 2, 옛 기본값 2.0 그대로인 파일만 고침).
      */
     public double fishBaseMultiplier = 1.7;
-    /** pricing.json 의 판: 2 = 3.67.0 (물고기 매입가 85%). */
-    public static final int FILE_VERSION = 2;
+    /** pricing.json 의 판: 2 = 3.67.0 (물고기 매입가 85%). 3 = 3.88 (경제 A · B · C 설정을 파일에 적음). */
+    public static final int FILE_VERSION = 3;
     /** 물고기 무게 보정 폭: 가장 무거우면 +25%, 가장 가벼우면 -25% (기본값이면 가격표 가격의 75%~125%). */
     public double fishWeightBonus = 0.25;
     /** 황금 물고기의 배율 (기준 = 가격표 가격의 50%). 기본값 6.0 = 가격표 가격의 3배. */
@@ -97,6 +109,11 @@ public final class PricingConfig {
             instance = load();
         }
         return instance;
+    }
+
+    /** 3.88: 불러온 설정이 있으면 그 dishBonusCap, 없으면 기본값 50 (화면 쪽의 설명에서 설정 파일을 만들지 않게). */
+    public static synchronized double peekDishBonusCap() {
+        return instance != null ? instance.dishBonusCap : 50;
     }
 
     public static synchronized PricingConfig reload() {
@@ -224,6 +241,9 @@ public final class PricingConfig {
                 }
                 if (o.has("handCookedMargin")) c.handCookedMargin = Math.max(0, Math.min(1, o.get("handCookedMargin").getAsDouble()));
                 if (o.has("bakeMargin")) c.bakeMargin = Math.max(-1, Math.min(1, o.get("bakeMargin").getAsDouble()));
+                if (o.has("trueIntermediateCost")) c.trueIntermediateCost = o.get("trueIntermediateCost").getAsBoolean();
+                if (o.has("dishBonusCap")) c.dishBonusCap = o.get("dishBonusCap").getAsDouble();
+                if (o.has("instantAtCost")) c.instantAtCost = o.get("instantAtCost").getAsBoolean();
                 if (o.has("autoListFoodIngredients")) c.autoListFoodIngredients = o.get("autoListFoodIngredients").getAsBoolean();
                 if (o.has("autoIngredientPrice")) c.autoIngredientPrice = Math.max(1, o.get("autoIngredientPrice").getAsInt());
                 if (o.has("fishBaseMultiplier")) c.fishBaseMultiplier = Math.max(0, o.get("fishBaseMultiplier").getAsDouble());
@@ -233,10 +253,14 @@ public final class PricingConfig {
                 int fileVer = o.has("version") && o.get("version").isJsonPrimitive() ? o.get("version").getAsInt() : 1;
                 if (fileVer < FILE_VERSION) {
                     // 3.67.0: 물고기 매입가 100% → 85% — 옛 기본값(2.0) 그대로일 때만 바꾸고, 판 번호를 적어 한 번만
-                    if (o.has("fishBaseMultiplier") && Math.abs(c.fishBaseMultiplier - 2.0) < 1e-9) {
+                    if (fileVer < 2 && o.has("fishBaseMultiplier") && Math.abs(c.fishBaseMultiplier - 2.0) < 1e-9) {
                         c.fishBaseMultiplier = 1.7;
                         o.addProperty("fishBaseMultiplier", 1.7);
                     }
+                    // 3.88: 새 설정 (경제 A · B · C) 을 파일에 적어 둔다 (이미 있으면 그대로)
+                    if (!o.has("trueIntermediateCost")) o.addProperty("trueIntermediateCost", c.trueIntermediateCost);
+                    if (!o.has("dishBonusCap")) o.addProperty("dishBonusCap", c.dishBonusCap);
+                    if (!o.has("instantAtCost")) o.addProperty("instantAtCost", c.instantAtCost);
                     o.addProperty("version", FILE_VERSION);
                     Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(o), StandardCharsets.UTF_8);
                     RtShop.LOGGER.info("[rtshop] pricing.json 을 {}판으로 올렸습니다 (물고기 매입가 배율 {})", FILE_VERSION, c.fishBaseMultiplier);
@@ -274,6 +298,7 @@ public final class PricingConfig {
                 help.add("defaultIngredientValue: 가격표에 없는 재료의 추정가(낮게 유지 권장) · edibleEstimateFactor: 먹을 수 있는 재료의 추정가 배율");
                 help.add("handCookedMargin: 손으로 만든 요리를 팔 때 재료비 위로 더 받는 몫 (0.10 = 10%). 화로에 바로 구울 수 있는 음식은 자동화 때문에 본전");
                 help.add("bakeMargin (3.87): 손질(도마 · 반죽) 뒤 화로 · 훈연기 · 모닥불로 끝나는 음식은 상점 재료로 손질까지 한 가장 싼 값 × (1 + 이 값) 까지만 삽니다 (0.10 = 10%, 음수 = 끔)");
+                help.add("trueIntermediateCost (3.88): 요리의 매입가 하한에서 손질한 재료는 사는 값과 직접 손질하는 값 가운데 싼 쪽 · dishBonusCap: 요리사 판매 보너스의 한 개당 상한(G, 음수 = 끝없음) · instantAtCost: 조합대로 바로 만드는 음식은 재료비 그대로 (마진 · 요리사 보너스 · 식당 덧값 없음)");
                 help.add("purchaseFloor: 재료를 모두 상점에서 사서 만들어 팔아도 손해가 없도록 음식 매입가를 올림 · autoListFoodIngredients/autoIngredientPrice: 상점에 없는 요리 재료를 식품 상인에 자동으로 올림");
                 help.add("fluidCosts: 레시피에 쓰이는 액체 1회분을 '아이템ID*개수'로 환산 · typeExtras: 레시피 파일에 없지만 실제로 드는 재료");
                 help.add("물고기 매입가 = 기준 매입가(상점 판매가×sellRatio) × fishBaseMultiplier × (1 ± fishWeightBonus). 무거울수록 비쌈");
@@ -291,6 +316,9 @@ public final class PricingConfig {
             o.add("notForSaleMods", nfs);
                 o.addProperty("handCookedMargin", c.handCookedMargin);
                 o.addProperty("bakeMargin", c.bakeMargin);
+                o.addProperty("trueIntermediateCost", c.trueIntermediateCost);
+                o.addProperty("dishBonusCap", c.dishBonusCap);
+                o.addProperty("instantAtCost", c.instantAtCost);
                 o.addProperty("autoListFoodIngredients", c.autoListFoodIngredients);
                 o.addProperty("autoIngredientPrice", c.autoIngredientPrice);
                 o.addProperty("version", FILE_VERSION);

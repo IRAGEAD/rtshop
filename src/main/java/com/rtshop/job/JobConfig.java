@@ -259,6 +259,17 @@ public final class JobConfig {
         return (x == Math.rint(x) ? Long.toString(Math.round(x)) : String.format(Locale.ROOT, "%.1f", x)) + "%";
     }
 
+    /** 3.88 (경제 B 나): 요리사 판매 보너스의 한 개당 상한 (pricing.json 의 dishBonusCap). */
+    private static String capKo() {
+        double cap = com.rtshop.shop.PricingConfig.peekDishBonusCap();
+        return cap >= 0 ? ", 보너스는 한 개에 " + Math.round(cap) + " G 까지" : "";
+    }
+
+    private static String capEn() {
+        double cap = com.rtshop.shop.PricingConfig.peekDishBonusCap();
+        return cap >= 0 ? ", bonus up to " + Math.round(cap) + " G an item" : "";
+    }
+
     private static String signed(double v) {
         return (v >= 0 ? "+" : "-") + pct(v);
     }
@@ -299,7 +310,8 @@ public final class JobConfig {
             case "extraOre" -> pct(v) + " chance of an extra drop when mining ore";
             case "oreSell" -> "Mined ore, raw metal and gem sale price " + signed(v);
             case "foodBonus" -> "Hunger restored by cook-made food " + signed(v);   // 3.87: 요리사가 만든 음식에만
-            case "dishSell" -> "Hand-cooked dish sale price " + signed(v) + " (about " + Math.round((1 + handMargin) * (1 + v) * 100) + "% of the ingredient cost)";
+            case "dishSell" -> "Hand-cooked dish sale price " + signed(v) + " (about " + Math.round((1 + handMargin) * (1 + v) * 100) + "% of the ingredient cost"
+                    + capEn() + ")";
             case "forgeSkill" -> "Forged certificates look more genuine " + signed(v) + " (hold the forger's kit, the certificate to copy in the other hand)";
             case "forgeDaily" -> "Up to " + Math.round(v) + " forged certificates a day (paper, ink sac, honeycomb)";
             case "inspectSkill" -> "Chance to find a forged certificate's flaw " + signed(v) + " (hold the appraiser's loupe, the certificate in the other hand)";
@@ -331,7 +343,7 @@ public final class JobConfig {
             case "extraOre" -> "광석을 캘 때 " + pct(v) + " 확률로 추가 드롭";
             case "oreSell" -> "캐낸 광석 · 원석 · 보석 판매가 " + signed(v);
             case "foodBonus" -> "요리사가 만든 음식을 먹을 때 포만감 " + signed(v);   // 3.87 (M-24)
-            case "dishSell" -> "손으로 만든 요리 판매가 " + signed(v) + " (재료비의 약 " + Math.round((1 + handMargin) * (1 + v) * 100) + "%)";
+            case "dishSell" -> "손으로 만든 요리 판매가 " + signed(v) + " (재료비의 약 " + Math.round((1 + handMargin) * (1 + v) * 100) + "%" + capKo() + ")";
             case "forgeSkill" -> "위조 증서의 완성도 " + signed(v) + " (위조 도구를 들고, 다른 손에 본으로 삼을 증서)";
             case "forgeDaily" -> "하루에 위조 증서 " + Math.round(v) + "장까지 (종이 · 먹물 주머니 · 벌집 조각)";
             case "inspectSkill" -> "위조 증서의 흠을 찾을 확률 " + signed(v) + " (감정 돋보기를 들고, 다른 손에 증서)";

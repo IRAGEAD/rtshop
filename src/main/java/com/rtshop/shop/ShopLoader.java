@@ -115,6 +115,8 @@ public final class ShopLoader {
         public boolean handMade;
         /** 요리사 판매 보너스 대상: 손으로 만드는 요리 중 화로에 바로 넣어 만드는 길이 아예 없는 것. */
         public boolean cookable;
+        /** 3.88 (경제 C 가): 조합대로 바로 만드는 길이 가장 싼 음식 — 재료비 그대로, 손요리 마진 · 요리사 보너스 · 식당 덧값 없음. */
+        public boolean instant;
         /**
          * 3.85 (사용자 11-29 M-46 "조금 비싼 값에" → "자동 값의 1.5배"): 0 보다 크면 이 품목의 사는 값 = 자동 값(레시피 원가의 2배, 장비 값 올리기 포함) × 이 배수.
          * 원가를 모르면 상점 파일의 price 가 자동 값을 대신한다. 상점 파일 items 의 "autoMarkup".
@@ -1768,10 +1770,13 @@ public final class ShopLoader {
         int raised = 0;
         Set<String> raisedIds = new HashSet<>();
         Set<String> raisedInputs = new java.util.TreeSet<>();
+        java.util.function.Predicate<String> relax = trueCostItems(out);
         for (int round = 0; round < 8; round++) {
             RecipeSolver.setRefunds(refunds(out.prices, pc));
             Map<String, Double> sup = supply(out.prices);
             Map<String, Double> pcost = RecipeSolver.purchaseCosts(sup, usable, scan.env, cfg);
+            // 3.88 경제 A 가: 요리의 하한은 손질한 재료를 직접 손질하는 값으로 (사는 값이 더 비싸면). 화로 길 막기(아래 중간 재료 값 올리기)는 상점 값 그대로
+            Map<String, Double> pcostTrue = pc.trueIntermediateCost ? RecipeSolver.purchaseCostsMin(sup, usable, scan.env, cfg, relax) : pcost;
             boolean changed = false;
             for (Price p : out.prices.values()) {
                 if (!floorTarget(p, out.solved)) {
@@ -1818,25 +1823,46 @@ public final class ShopLoader {
                         }
                     }
                 }
-                p.purchaseNeed = n.value();
-                p.autoMin = n.autoMin();
+                Need nv = pcostTrue == pcost ? n : need(id, makers, pcostTrue, scan.env, cfg, pc, sup);
+                p.purchaseNeed = nv.value();
+                p.autoMin = n.autoMin();   // 자동화(상점에서 산 그대로 화로에)는 상점 값으로
                 // C-6: 자유 조리법(flex)으로 만든 요리는 그 조리법의 재료 한 벌 값을 기준으로 따로 산다 (정식 조리법 기준의 매입가는 그대로)
                 double flexCost = -1;
                 if (pc.flexDishPricing) {
-                    for (RecipeCost rc : n.costs()) {
+                    for (RecipeCost rc : nv.costs()) {
                         if (isFlexRecipe(rc.recipe())) flexCost = Math.max(flexCost, rc.cost());
                     }
                 }
                 p.flexUnit = flexCost > 0 ? flexCost * (1.0 + pc.handCookedMargin) : 0;
-                if (n.value() <= 0) {
+                if (nv.value() <= 0) {
                     continue;
+                }
+                // 3.88 경제 C 가: 조합대로 바로 만드는 길이 가장 싸면 재료비 그대로 (손요리 마진 · 요리사 보너스 없음, 더 비싼 조리법도 지켜 주지 않음)
+                double inst = pc.instantAtCost ? instantCost(nv, pc) : -1;
+                p.instant = inst > 0;
+                if (p.instant) {
+                    p.handMade = false;
+                    p.cookable = false;
+                    p.purchaseNeed = inst;
+                    double nowI = p.sellUnit >= 0 ? p.sellUnit : p.price * ratio;
+                    if (nowI > inst + 1.0e-6 && !p.fixedSell) {
+                        p.sellUnit = inst;   // 사서 조합대로 만들어 팔면 본전
+                        int buyI = buyPrice(inst, Math.max(pc.foodBuyMultiplier, 1.0 / ratio));
+                        if (!p.explicitPrice && buyI < p.price) {
+                            p.price = buyI;
+                        }
+                        changed = true;
+                        continue;
+                    }
                 }
                 // 손으로 만드는 요리는 재료비보다 조금(handCookedMargin) 더. 단 상점 재료를 화로에 바로 넣어 그보다 싸게 만들 수 있으면
                 // (화로 자동화로 돈을 찍어 낼 수 있으므로) 본전.
-                double handFloor = n.value() * (1.0 + pc.handCookedMargin);
-                p.handMade = n.autoMin() <= 0 || n.autoMin() + 1.0e-6 >= handFloor;
-                p.cookable = n.autoMin() <= 0;
-                double floorV = p.handMade ? handFloor : n.value();
+                double handFloor = nv.value() * (1.0 + pc.handCookedMargin);
+                if (!p.instant) {
+                    p.handMade = n.autoMin() <= 0 || n.autoMin() + 1.0e-6 >= handFloor;
+                    p.cookable = n.autoMin() <= 0;
+                }
+                double floorV = p.instant ? inst : p.handMade ? handFloor : nv.value();
                 double now = p.sellUnit >= 0 ? p.sellUnit : p.price * ratio;
                 if (now + 1.0e-6 >= floorV) {
                     continue;
@@ -1844,16 +1870,16 @@ public final class ShopLoader {
                 p.sellUnit = floorV;
                 p.price = Math.max(p.price, buyPrice(floorV, Math.max(pc.foodBuyMultiplier, 1.0 / ratio)));
                 p.finished = true;
-                p.basis = n.by().id;
+                p.basis = nv.by().id;
                 p.purchaseBasis = true;
                 List<ShopData.Part> parts = new ArrayList<>();
-                for (RecipeSolver.Pick pick : n.picks()) {
+                for (RecipeSolver.Pick pick : nv.picks()) {
                     Item item = findItem(pick.item);
                     if (item != null) {
                         parts.add(new ShopData.Part(item, (float) pick.count));
                     }
                 }
-                double cnt = RecipeSolver.outputCount(n.by(), id, scan.env);
+                double cnt = RecipeSolver.outputCount(nv.by(), id, scan.env);
                 if (!parts.isEmpty() && cnt > 0) {
                     p.parts = parts;
                     p.partsOut = (float) cnt;
@@ -1872,6 +1898,47 @@ public final class ShopLoader {
             out.notes.add("화로에 바로 넣어 싸게 만드는 길을 막으려고 판매가를 올린 중간 재료: " + String.join(", ", raisedInputs));
         }
         RtShop.LOGGER.info("[rtshop] {}", out.notes.get(out.notes.size() - 1));
+    }
+
+    /**
+     * 3.88 경제 A 가: 사는 값 대신 직접 만드는 값(더 싸면)으로 셀 품목 — 음식 · 조리 가공품 (상점이 원재료로 파는 것은 빼고).
+     */
+    static java.util.function.Predicate<String> trueCostItems(Loaded out) {
+        return trueCostItems(out.prices, out.solved);
+    }
+
+    static java.util.function.Predicate<String> trueCostItems(Map<String, Price> prices, RecipeSolver.Result solved) {
+        return id -> {
+            Price rp = prices.get(id);
+            if (rp == null) {
+                return solved != null && solved.processed.contains(id);
+            }
+            return !rp.rawStock && !rp.anchor && (rp.dynamicFood || rp.stack.isEdible() || (solved != null && solved.processed.contains(id)));
+        };
+    }
+
+    /** 조합대로 바로 만드는 조리법인가 (바닐라 조합대 · 요리사 조합법). 화로 · 냄비 · 도마 등은 아니다. */
+    static boolean instantRecipe(RecipeSolver.Recipe r) {
+        return r != null && r.type != null && (r.type.startsWith("minecraft:crafting") || r.type.equals("rtshop:job_shapeless"));
+    }
+
+    /**
+     * 3.88 경제 C 가: 조합대로 바로 만드는 길이 그 음식의 가장 싼 길이면 그 재료비 (아니면 -1).
+     * 자유 조리법(flex)은 따로 사므로 비교에서 뺀다.
+     */
+    static double instantCost(Need n, PricingConfig pc) {
+        double inst = -1, other = -1;
+        for (RecipeCost rc : n.costs()) {
+            if (rc.cost() <= 0 || (pc.flexDishPricing && isFlexRecipe(rc.recipe()))) {
+                continue;
+            }
+            if (instantRecipe(rc.recipe())) {
+                inst = inst < 0 ? rc.cost() : Math.min(inst, rc.cost());
+            } else {
+                other = other < 0 ? rc.cost() : Math.min(other, rc.cost());
+            }
+        }
+        return inst > 0 && (other < 0 || inst <= other + 1.0e-6) ? inst : -1;
     }
 
     /** 같은 음식의 조리법끼리 재료비가 30% 이상 차이 나는 경우 (싼 조리법으로 만들면 이익이 크게 남는 음식). */
@@ -1949,7 +2016,9 @@ public final class ShopLoader {
         RecipeSolver.setRefunds(refunds(prices, pc));
         Map<String, Double> sup = supply(prices);
         cheapSupplyIgnoring(sup, raised);
-        Map<String, Double> pcost = RecipeSolver.purchaseCosts(sup, usable, scan.env, cfg);
+        // 3.88 경제 A 가: 손질한 음식 재료는 사는 값과 직접 손질하는 값 가운데 싼 쪽
+        Map<String, Double> pcost = pc.trueIntermediateCost ? RecipeSolver.purchaseCostsMin(sup, usable, scan.env, cfg, trueCostItems(prices, scan.result))
+                : RecipeSolver.purchaseCosts(sup, usable, scan.env, cfg);
         for (Map.Entry<String, List<RecipeSolver.Recipe>> e : makers.entrySet()) {
             double best = -1;
             RecipeSolver.Recipe by = null;
@@ -1958,7 +2027,9 @@ public final class ShopLoader {
                     continue;
                 }
                 double c = RecipeSolver.purchaseRequirement(r, e.getKey(), pcost, scan.env, cfg, null);
-                if (c > 0 && (best < 0 || c < best)) {
+                // 3.88 경제 D: 값이 같으면 굽기(화로 · 훈연기 · 모닥불) 길을 고른다 — KC 양갈비 · 소 내장 · 고기 조각 구이가 냄비 길로 잡혀 굽기 상한을 피하던 것
+                boolean tieBake = by != null && Math.abs(c - best) <= 1.0e-6 && BAKE_TYPES.contains(r.type) && !BAKE_TYPES.contains(by.type);
+                if (c > 0 && (best < 0 || c < best - 1.0e-6 || tieBake)) {
                     best = c;
                     by = r;
                 }
@@ -2040,7 +2111,8 @@ public final class ShopLoader {
         RecipeSolver.setRefunds(refunds(out.prices, pc));
         Map<String, Double> sup = supply(out.prices);
         cheapSupplyIgnoring(sup, out.raisedIntermediates);   // 반죽 · 손질한 고기는 상점가(올려 둔 값) 대신 직접 만드는 값으로
-        Map<String, Double> pcost = RecipeSolver.purchaseCosts(sup, inGameRecipes(scan), scan.env, cfg);
+        Map<String, Double> pcost = pc.trueIntermediateCost ? RecipeSolver.purchaseCostsMin(sup, inGameRecipes(scan), scan.env, cfg, trueCostItems(out))
+                : RecipeSolver.purchaseCosts(sup, inGameRecipes(scan), scan.env, cfg);
         Map<String, BuyRoute> routes = buyRoutes(scan, out.prices, pc, out.raisedIntermediates);
         List<String> capped = new ArrayList<>();
         for (Price p : out.prices.values()) {
@@ -2098,6 +2170,8 @@ public final class ShopLoader {
         RecipeSolver.setRefunds(refunds(loaded.prices, pc));
         Map<String, Double> sup = supply(loaded.prices);
         Map<String, Double> pcost = RecipeSolver.purchaseCosts(sup, usable, loaded.scan.env, cfg);
+        // 3.88 경제 A 가: 손질한 재료는 직접 손질하는 값으로 (applyPurchaseFloor 와 같게)
+        Map<String, Double> pcostTrue = pc.trueIntermediateCost ? RecipeSolver.purchaseCostsMin(sup, usable, loaded.scan.env, cfg, trueCostItems(loaded)) : pcost;
         for (Price p : loaded.prices.values()) {
             if (!floorTarget(p, loaded.solved)) {
                 continue;
@@ -2107,14 +2181,15 @@ public final class ShopLoader {
             if (n.autoMin() > 0 && p.sellUnit > n.autoMin() + 1.0e-6) {
                 out.add(String.format(Locale.ROOT, "%s 화로 자동화로 이익: 매입가 %.2f > 상점 재료를 구워 만드는 값 %.2f", id, p.sellUnit, n.autoMin()));
             }
-            if (loaded.bakeCapped.contains(id)) {
-                continue; // 3.87: 굽기로 끝나는 가장 싼 길의 재료비(+10%)로 사는 음식 — 그보다 비싼 조리법은 지켜 주지 않는다 (사용자가 고른 15-1 가)
+            if (loaded.bakeCapped.contains(id) || p.instant) {
+                continue; // 3.87: 굽기로 끝나는 가장 싼 길의 재료비(+10%)로 사는 음식, 3.88: 조합대로 바로 만드는 음식 (재료비 그대로) — 더 비싼 조리법은 지켜 주지 않는다
             }
+            Need nv = pcostTrue == pcost ? n : need(id, makers, pcostTrue, loaded.scan.env, cfg, pc, sup);
             for (RecipeSolver.Recipe r : makers.getOrDefault(id, List.of())) {
-                if (n.skipped().contains(r)) {
+                if (nv.skipped().contains(r)) {
                     continue; // 더 싼 자동화 조리법이 있는 음식의 비싼 조리법 (보고서에 따로 적음)
                 }
-                double cost = RecipeSolver.purchaseRequirement(r, id, pcost, loaded.scan.env, cfg, null);
+                double cost = RecipeSolver.purchaseRequirement(r, id, pcostTrue, loaded.scan.env, cfg, null);
                 if (cost > 0 && p.sellUnit + 1.0e-6 < cost) {
                     out.add(String.format(Locale.ROOT, "%s 매입가 %.2f < 재료 구입비 %.2f (%s)", id, p.sellUnit, cost, r.id));
                 }
@@ -2129,8 +2204,8 @@ public final class ShopLoader {
      */
     public static boolean handCooked(Loaded loaded, ItemStack stack) {
         Price p = loaded.prices.get(key(stack));
-        if (p == null || loaded.solved == null || p.autoMin > 0) {
-            return false;
+        if (p == null || loaded.solved == null || p.autoMin > 0 || p.instant) {
+            return false;   // 3.88 경제 C 가: 조합대로 바로 만드는 음식은 요리사 보너스 없음
         }
         if (p.cookable) {
             return true;

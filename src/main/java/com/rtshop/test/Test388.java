@@ -29,6 +29,7 @@ final class Test388 {
     static void run(MinecraftServer server, ServerLevel level, FakePlayer a, FakePlayer b, int gx, int y, int gz) {
         SelfTest.section("3.88 (11-29 14:20 requests: death penalty and revival remedy, economy A-D, potions)");
         step("death penalty", () -> deathPenalty(level));
+        step("economy A-D", Test388::economy);
     }
 
     static void step(String name, Test386.Body body) {
@@ -38,6 +39,104 @@ final class Test388 {
             check("3.88 " + name + " ran without an error", false, t.toString());
             com.rtshop.RtShop.LOGGER.error("[rtshop-selftest] 3.88 {} crashed", name, t);
         }
+    }
+
+    // ------------------------------------------------------------------ 경제 A 가 · B 나 · C 가 · D (사용자 11-29 14:20)
+
+    private static void economy() {
+        com.rtshop.shop.PricingConfig pc = com.rtshop.shop.PricingConfig.get();
+        // A 가: 사는 값보다 직접 손질하는 값이 싸면 그 값으로 (가짜 조리법 셋: 밀 → 반죽, 반죽 2 + 달걀 → 파이)
+        com.rtshop.shop.RecipeSolver.Env env = new com.rtshop.shop.RecipeSolver.Env() {
+            public java.util.Collection<String> tagItems(String tag) {
+                return java.util.List.of();
+            }
+
+            public String remainder(String item) {
+                return null;
+            }
+
+            public boolean exists(String item) {
+                return true;
+            }
+
+            public double estimate(String item) {
+                return 1;
+            }
+        };
+        com.rtshop.shop.RecipeSolver.Recipe dough = recipe("t388:dough_r", "minecraft:crafting_shapeless", "t388:dough", 1, "t388:wheat", 1);
+        com.rtshop.shop.RecipeSolver.Recipe pie = recipe("t388:pie_r", "kaleidoscope_cookery:pot", "t388:pie", 1, "t388:dough", 2, "t388:egg", 1);
+        java.util.Map<String, Double> sup = new java.util.HashMap<>(java.util.Map.of("t388:wheat", 10.0, "t388:egg", 5.0, "t388:dough", 60.0));
+        com.rtshop.shop.RecipeSolver.Config cfg = new com.rtshop.shop.RecipeSolver.Config();
+        java.util.Map<String, Double> shop = com.rtshop.shop.RecipeSolver.purchaseCosts(sup, java.util.List.of(dough, pie), env, cfg);
+        java.util.Map<String, Double> real = com.rtshop.shop.RecipeSolver.purchaseCostsMin(sup, java.util.List.of(dough, pie), env, cfg,
+                id -> !id.equals("t388:wheat") && !id.equals("t388:egg"));
+        check("3.88 economy A: a dish is costed with prepared ingredients at what it costs to prepare them yourself, when that is cheaper than buying them (dough 60 → 10, pie 125 → 25)",
+                pc.trueIntermediateCost && Math.abs(shop.get("t388:dough") - 60) < 1e-6 && Math.abs(shop.get("t388:pie") - 125) < 1e-6
+                        && Math.abs(real.get("t388:dough") - 10) < 1e-6 && Math.abs(real.get("t388:pie") - 25) < 1e-6 && Math.abs(real.get("t388:wheat") - 10) < 1e-6,
+                "shop " + shop + " / real " + real);
+        // B 나: 요리사 보너스는 한 개에 50 G 까지
+        double was = pc.dishBonusCap;
+        double b1 = com.rtshop.shop.ShopServer.dishBonus(100, 0.2), b2 = com.rtshop.shop.ShopServer.dishBonus(1000, 0.2);
+        pc.dishBonusCap = -1;
+        double b3 = com.rtshop.shop.ShopServer.dishBonus(1000, 0.2);
+        pc.dishBonusCap = was;
+        check("3.88 economy B: the cook's +20% on hand-cooked dishes is at most 50 G an item (100 G dish +20 G, 1,000 G dish +50 G; a negative dishBonusCap removes the cap)",
+                Math.abs(was - 50) < 1e-9 && Math.abs(b1 - 20) < 1e-9 && Math.abs(b2 - 50) < 1e-9 && Math.abs(b3 - 200) < 1e-9, b1 + " " + b2 + " " + b3);
+        // C 가: 조합대로 바로 만드는 음식은 재료비 그대로 (마진 · 요리사 보너스 · 식당 덧값 없음)
+        com.rtshop.shop.ShopLoader.Loaded L = ShopServer.loaded();
+        com.rtshop.shop.ShopLoader.Price carrot = L.prices.get("minecraft:golden_carrot"), bread = L.prices.get("minecraft:bread");
+        com.rtshop.shop.Restaurant.Config rc = com.rtshop.shop.Restaurant.config();
+        StringBuilder why = new StringBuilder();
+        boolean ok = pc.instantAtCost;
+        for (com.rtshop.shop.ShopLoader.Price p : new com.rtshop.shop.ShopLoader.Price[]{carrot, bread}) {
+            if (p == null || !p.sellableSomewhere) continue;
+            String id = com.rtshop.shop.ShopLoader.itemId(p.stack);
+            boolean baked = L.bakeCapped.contains(id);
+            why.append(id).append(" instant=").append(p.instant).append(" sell=").append(p.sellUnit).append(" need=").append(p.purchaseNeed)
+                    .append(" hand=").append(com.rtshop.shop.ShopLoader.handCooked(L, p.stack)).append(" baked=").append(baked).append(" | ");
+            if (baked) continue;   // 반죽을 구울 수 있으면(요리 모드) 3.87 의 굽기 상한이 정한다
+            ok &= p.instant && !com.rtshop.shop.ShopLoader.handCooked(L, p.stack) && Math.abs(p.sellUnit - p.purchaseNeed) < 0.01
+                    && Math.abs(com.rtshop.shop.Restaurant.bonusFor(L, p.stack, rc) - 1.0) < 1e-9;
+        }
+        check("3.88 economy C: food crafted straight at a table (golden carrot, bread from 3 wheat) is bought back at its ingredient cost — no hand-made margin, no cook bonus, no restaurant extra",
+                ok && (carrot != null || bread != null), why.toString());
+        // D: KC 양갈비 · 소 내장 · 고기 조각 구이 — 같은 값이면 굽기 길이 잡혀 굽기 상한 (KC 가 있을 때만)
+        if (net.minecraftforge.fml.ModList.get().isLoaded("kaleidoscope_cookery")) {
+            java.util.Map<String, com.rtshop.shop.ShopLoader.BuyRoute> routes = com.rtshop.shop.ShopLoader.buyRoutes(L);
+            StringBuilder d = new StringBuilder();
+            boolean dOk = true;
+            for (String id : java.util.List.of("kaleidoscope_cookery:cooked_lamb_chops", "kaleidoscope_cookery:cooked_cow_offal", "kaleidoscope_cookery:cooked_cut_small_meats")) {
+                com.rtshop.shop.ShopLoader.Price p = L.prices.get(id);
+                com.rtshop.shop.ShopLoader.BuyRoute r = routes.get(id);
+                if (p == null || r == null) continue;
+                boolean bake = r.type().equals("minecraft:campfire_cooking") || r.type().equals("minecraft:smelting") || r.type().equals("minecraft:smoking");
+                dOk &= bake && p.sellUnit <= r.cost() * (1 + pc.bakeMargin) + 0.01;
+                d.append(id.substring(id.indexOf(':') + 1)).append(' ').append(Math.round(p.sellUnit * 100) / 100.0).append('/').append(Math.round(r.cost() * 100) / 100.0)
+                        .append(' ').append(r.type()).append(" | ");
+            }
+            check("3.88 economy D: Kaleidoscope's grilled lamb chops, cow offal and small meats are bought back for at most their cheapest grilling route +10% (they were 59 G against a 26.67 G cost)",
+                    dOk && d.length() > 0, d.toString());
+            // A 가 (모드팩): KC 미트볼 구이 — 날 미트볼의 식당 값(176)이 아니라 직접 빚는 값으로
+            com.rtshop.shop.ShopLoader.Price meat = L.prices.get("kaleidoscope_cookery:cooked_meatball");
+            if (meat != null) {
+                check("3.88 economy A: Kaleidoscope's cooked meatball is priced from making the raw meatball yourself (was 176 G from the raw meatball's menu price)",
+                        meat.sellUnit < 100, meat.sellUnit + " basis " + meat.basis);
+            }
+        }
+    }
+
+    private static com.rtshop.shop.RecipeSolver.Recipe recipe(String id, String type, String out, double n, Object... ings) {
+        com.rtshop.shop.RecipeSolver.Recipe r = new com.rtshop.shop.RecipeSolver.Recipe();
+        r.id = id;
+        r.type = type;
+        r.outputs.add(new com.rtshop.shop.RecipeSolver.Out(out, n));
+        for (int i = 0; i + 1 < ings.length; i += 2) {
+            com.rtshop.shop.RecipeSolver.Ing g = new com.rtshop.shop.RecipeSolver.Ing();
+            g.alts.add((String) ings[i]);
+            g.count = ((Number) ings[i + 1]).doubleValue();
+            r.ingredients.add(g);
+        }
+        return r;
     }
 
     // ------------------------------------------------------------------ N-17 데스 페널티 「다」

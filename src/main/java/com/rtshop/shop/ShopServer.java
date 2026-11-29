@@ -983,6 +983,31 @@ public final class ShopServer {
         return m;
     }
 
+    /**
+     * 3.88 (사용자 11-29 14:20 경제 B "나"): 직업 · 칭호 보너스를 붙인 한 개 값. 요리사 손요리 보너스(dishSell)는 한 개에 pricing.json 의 dishBonusCap(50 G)까지
+     * (비싼 재료 요리일수록 보너스가 끝없이 커지던 것). 어부 · 광부 보너스와 칭호 효과는 그대로.
+     */
+    public static double sellUnit(ServerPlayer player, ShopData.Entry entry, double unit) {
+        double add = 0;
+        if (entry.fish) {
+            add += unit * com.rtshop.job.Jobs.stat(player, "fishSell");
+        }
+        if (minedGood(entry.stack)) {
+            add += unit * com.rtshop.job.Jobs.stat(player, "oreSell");
+        }
+        if (ShopLoader.handCooked(loaded, entry.stack)) {
+            add += dishBonus(unit, com.rtshop.job.Jobs.stat(player, "dishSell"));
+        }
+        return (unit + add) * (1.0 + com.rtshop.rank.Ranks.effect(player, "sell_bonus") / 100.0);   // 칭호 효과: 장사 수완
+    }
+
+    /** 요리사 판매 보너스 한 개분: unit × rate, 많아야 dishBonusCap. */
+    public static double dishBonus(double unit, double rate) {
+        double b = unit * rate;
+        double cap = PricingConfig.get().dishBonusCap;
+        return cap >= 0 && b > cap ? cap : b;
+    }
+
     private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item>[] MINED = mined("forge:ores", "forge:raw_materials", "forge:gems", "forge:dusts/redstone");
 
     @SuppressWarnings("unchecked")
@@ -1034,7 +1059,7 @@ public final class ShopServer {
             return new long[]{0, 0};
         }
         long sellAmount = Math.min(amount, owned);
-        long revenue = ShopData.revenue(variantKey / 100.0 * jobSellMultiplier(player, entry), sellAmount);
+        long revenue = ShopData.revenue(sellUnit(player, entry, variantKey / 100.0), sellAmount);   // 3.88: 요리사 보너스는 한 개에 50 G 까지
         if (revenue <= 0) {
             return new long[]{owned, 0};
         }

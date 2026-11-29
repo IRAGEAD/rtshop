@@ -2853,13 +2853,14 @@ public final class SelfTest {
         List<String> bad = new ArrayList<>();
         for (ShopData.Entry e : rest.entries) {
             int fi = findEntry(food, f -> ItemStack.isSameItemSameTags(f.stack, e.stack));
-            if (fi < 0 || Math.abs(e.sellUnit - food.entries.get(fi).sellUnit * (1 + rc.bonus)) > 1e-6 || !e.sellable) {
+            // 3.88 (경제 C 가): 식당 덧값은 손으로 조리한 요리에만 (조합대 · 화로 음식은 식품 상인과 같은 값)
+            if (fi < 0 || Math.abs(e.sellUnit - food.entries.get(fi).sellUnit * com.rtshop.shop.Restaurant.bonusFor(ShopServer.loaded(), e.stack, rc)) > 1e-6 || !e.sellable) {
                 bad.add(ShopLoader.itemId(e.stack) + " sell");
             } else if (e.price <= food.entries.get(fi).sellUnit * worst) {
                 bad.add(ShopLoader.itemId(e.stack) + " price " + e.price);
             }
         }
-        check("every dish pays 5% more than the food merchant, and buying it back never pays (even for a cook)", bad.isEmpty(),
+        check("every hand-cooked dish pays 5% more than the food merchant (instant and furnace food the same), and buying it back never pays (even for a cook)", bad.isEmpty(),
                 bad.isEmpty() ? null : bad.subList(0, Math.min(5, bad.size())));
         // 팔 요리: 값이 1G 이상 나오는 것 (처음부터 메뉴에 있는 바닐라 음식은 빼고)
         int idx = findEntry(rest, e -> e.sellUnit >= 2 && e.stack.getMaxStackSize() >= 8);
@@ -2892,10 +2893,9 @@ public final class SelfTest {
             check("'sell all' is refused for non-cooks as well", Economy.wallet(a) == 0 && count(a, s -> s.is(dishF.stack.getItem())) == n);
             // 요리사: 식품 상인 값 × 1.05 × 요리사 보너스
             com.rtshop.job.Jobs.force(a, com.rtshop.job.JobConfig.LIFE, "cook");
-            double jobMult = ShopServer.jobSellMultiplier(a, dish);
-            long expect = ShopData.revenue(key / 100.0 * jobMult, n);
+            long expect = ShopData.revenue(ShopServer.sellUnit(a, dish, key / 100.0), n);   // 3.88: 요리사 보너스는 한 개에 50 G 까지
             int fi = findEntry(food, f -> ItemStack.isSameItemSameTags(f.stack, dishF.stack));
-            long atFood = ShopData.revenue(food.variantKey(food.entries.get(fi), dish.stack) / 100.0 * ShopServer.jobSellMultiplier(a, food.entries.get(fi)), n);
+            long atFood = ShopData.revenue(ShopServer.sellUnit(a, food.entries.get(fi), food.variantKey(food.entries.get(fi), dish.stack) / 100.0), n);
             ShopServer.openShop(a, com.rtshop.shop.Restaurant.ID, -1);
             ShopServer.handleTransaction(a, com.rtshop.shop.Restaurant.ID, rest.version, idx, true, n, key);
             check("a cook sells dishes for the food merchant's price +5%, on top of the cook bonus",
@@ -7584,8 +7584,8 @@ public final class SelfTest {
             int hand = 0;
             List<String> low = new ArrayList<>();
             for (ShopLoader.Price p : ShopServer.loaded().prices.values()) {
-                if (!p.handMade || p.purchaseNeed <= 0) {
-                    continue;
+                if (!p.handMade || p.purchaseNeed <= 0 || ShopServer.loaded().bakeCapped.contains(ShopLoader.itemId(p.stack))) {
+                    continue;   // 굽기로 끝나는 음식은 3.87 N-6 점검이 따로 본다
                 }
                 hand++;
                 if (p.sellUnit + 1e-6 < p.purchaseNeed * (1 + margin)) {
@@ -7605,9 +7605,14 @@ public final class SelfTest {
             ShopLoader.Price wheatP = ShopServer.loaded().prices.get("minecraft:wheat");
             // 3.87 (사용자가 고른 15-1 가): 반죽을 구울 수 있으면 가장 싼 길(밀 · 달걀 → 반죽 → 빵)의 재료비 +10% — 밀 3개로 만드는 조합대 빵은 지켜 주지 않는다
             boolean breadBaked = ShopServer.loaded().bakeCapped.contains("minecraft:bread");
-            check("bread pays at least 110% of its 3 wheat — unless dough can be baked (3.87: then the dough cost +10%, below 3 wheat)", bread != null && wheatP != null
-                    && (breadBaked ? bread.sellUnit < 3 * wheatP.price : bread.sellUnit + 1e-6 >= 3 * wheatP.price * (1 + margin)),
-                    bread == null ? null : bread.sellUnit + " baked " + breadBaked);
+            // 3.88 (경제 C 가): 조합대로 바로 만드는 빵(밀 3개)은 재료비 그대로 — 마진 없음
+            boolean breadInstant = bread != null && bread.instant;
+            check("bread pays at least 110% of its 3 wheat — unless dough can be baked (3.87: the dough cost +10%) or it is only crafted at a table (3.88 C: just the 3 wheat)",
+                    bread != null && wheatP != null
+                    && (breadBaked ? bread.sellUnit < 3 * wheatP.price
+                    : breadInstant ? Math.abs(bread.sellUnit - 3 * wheatP.price) < 1.0
+                    : bread.sellUnit + 1e-6 >= 3 * wheatP.price * (1 + margin)),
+                    bread == null ? null : bread.sellUnit + " baked " + breadBaked + " instant " + breadInstant + " wheat " + (wheatP == null ? -1 : wheatP.price));
             check("a cook gets the bonus on hand-made food but not on anything a furnace can make from shop goods",
                     ShopLoader.handCooked(ShopServer.loaded(), new ItemStack(Items.BREAD)) == (bread != null && bread.cookable));
 
@@ -8798,10 +8803,12 @@ public final class SelfTest {
             // 빵을 만드는 가장 싼 방법 기준. 바닐라만 있으면 밀 3개, 요리 모드가 있으면 더 싼 반죽 조리법이 기준이 된다
             boolean vanillaOnly = !ModList.get().isLoaded("farmersdelight") && !ModList.get().isLoaded("farm_and_charm");
             double hm = 1.0 + com.rtshop.shop.PricingConfig.get().handCookedMargin;
-            check("bread made from bought wheat sells for its ingredients plus the hand-made margin",
+            // 3.88 (경제 C 가): 조합대로 바로 만드는 빵(밀 3개)은 재료비 그대로 — 손요리 마진 없음
+            double breadWant = 3.0 * wheat.price * (bread.instant ? 1.0 : hm);
+            check("bread made from bought wheat sells for its ingredients (3.88: just the wheat when it is only crafted at a table, plus the hand-made margin when it is cooked)",
                     bread.sellUnit <= 3.0 * wheat.price * hm + 1.0e-6 && bread.sellUnit >= wheat.price * 0.9
-                            && (!vanillaOnly || Math.abs(bread.sellUnit - 3.0 * wheat.price * hm) < 1.0e-6),
-                    bread.sellUnit + " (wheat " + wheat.price + ", " + bread.basis + ")");
+                            && (!vanillaOnly || Math.abs(bread.sellUnit - breadWant) < 1.0e-6),
+                    bread.sellUnit + " (wheat " + wheat.price + ", " + bread.basis + ", instant " + bread.instant + ")");
             check("...and costs at least twice that to buy back", bread.price >= 2 * bread.sellUnit - 1.0e-6, bread.price);
         }
         if (beef != null && steak != null) {

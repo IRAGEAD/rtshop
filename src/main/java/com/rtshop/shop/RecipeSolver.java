@@ -849,6 +849,59 @@ public final class RecipeSolver {
     }
 
     /**
+     * 3.88 (사용자 11-29 14:20 경제 A "가"): purchaseCosts 와 같되, relax 가 허락한 품목(손질한 음식 재료 · 요리)은 상점에서 사는 값과 직접 만드는 값 가운데 싼 쪽.
+     * 화로 길을 막으려고 상점가를 올린 중간 재료(반죽 · 생선 조각 등)나 식당 메뉴 값(매입가의 2배)으로 사는 대신, 재료를 사서 직접 손질하는 값으로 요리의 값을 셈한다.
+     */
+    public static Map<String, Double> purchaseCostsMin(Map<String, Double> supply, List<Recipe> recipes, Env env, Config cfg,
+                                                       java.util.function.Predicate<String> relax) {
+        Map<String, Double> pc = purchaseCosts(supply, recipes, env, cfg);
+        Map<Recipe, Prepared> prepared = new java.util.IdentityHashMap<>();
+        List<Recipe> useful = new ArrayList<>();
+        for (Recipe r : recipes) {
+            Prepared p = prepare(r, env);
+            if (p.outSum <= 0) {
+                continue;
+            }
+            boolean any = false;
+            for (Out o : p.outs) {
+                if (relax.test(o.item)) {
+                    any = true;
+                    break;
+                }
+            }
+            if (any) {
+                prepared.put(r, p);
+                useful.add(r);
+            }
+        }
+        for (int round = 0; round < 12; round++) {
+            boolean changed = false;
+            for (Recipe r : useful) {
+                Prepared p = prepared.get(r);
+                double total = purchaseTotal(r, p, pc, env, cfg, null);
+                if (total >= INF || total <= 0.005) {
+                    continue;
+                }
+                for (Out o : p.outs) {
+                    if (!relax.test(o.item)) {
+                        continue;
+                    }
+                    double per = total / count(p, o.item);
+                    Double cur = pc.get(o.item);
+                    if (per > 0.005 && (cur == null || per < cur - 1.0e-9)) {
+                        pc.put(o.item, per);
+                        changed = true;
+                    }
+                }
+            }
+            if (!changed) {
+                break;
+            }
+        }
+        return pc;
+    }
+
+    /**
      * 이 레시피로 item 을 만들어 팔 때 최소한 받아야 하는 1개당 매입가:
      * (재료 구입비 + flatExtra) × (1 + margin) + labor 를 생산량으로 나눈 값. 재료를 살 수 없으면 -1.
      */
