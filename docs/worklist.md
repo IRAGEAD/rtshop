@@ -1315,3 +1315,6 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   이름이 시간 · 쿨타임 · 키 입력 · 대상 · 순간 상태인 칸은 뺌 (EfStacks.keeps). Weapons of Miracles 의 stack · power · lunar_eclipse_stack 등도 같은 규칙으로 남음. 죽거나 나가면 지움 (전과 같음).
   world_rules.json 의 keepSkillStacks 로 함께 켜고 끔. 조사: .github/scripts/inspect_3901.py (ci-inspect 가지 req3901.txt).
   시험: Test390 「weapon gauges kept …」(이름 규칙), 모드팩 화면 시험 — 진홍의 달을 들고 피의 힘을 37 로 → 곡괭이 → 다시 진홍의 달 → 값이 돌아옴.
+
+요청 (11-30 01:58): "rough emerald는 600gold, rough diamond는 800gold로 설정해줘."
+- P-15 · 강화 탭의 원석 에메랄드 2,500 → 600 G, 원석 다이아몬드 3,000 → 800 G (사용자가 정한 값), 3.90.1
