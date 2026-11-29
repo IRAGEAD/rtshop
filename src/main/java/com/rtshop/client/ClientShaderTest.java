@@ -324,7 +324,21 @@ final class ClientShaderTest {
                 com.rtshop.rank.LeaderboardBlock.place(sp.serverLevel(), board, net.minecraft.core.Direction.SOUTH, com.rtshop.enhance.ModEnhance.LEADERBOARD.get().defaultBlockState());
                 sp.connection.teleport(base.getX() + 0.5, base.getY(), base.getZ() + 0.5, 180F, -14F);
             });
-            waitTicks(120);
+            waitTicks(40);
+        });
+        // 3.90.3: 장면에서 나온 뒤 한 번 더 그 자리로 — 3.90.1 의 사진에는 비석이 화면 밖이었다 (장면이 끝나며 보는 쪽이 되돌아감)
+        add(mc -> {
+            onServer(mc, sp -> {
+                if (base != null) sp.connection.teleport(base.getX() + 0.5, base.getY(), base.getZ() + 1.5, 180F, -10F);
+            });
+            waitTicks(80);
+        });
+        add(mc -> {
+            if (board != null && mc.player != null) {
+                mc.player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES,
+                        new net.minecraft.world.phys.Vec3(board.getX() + 1.0, board.getY() + 1.6, board.getZ() + 0.5));
+            }
+            waitTicks(12);
         });
         add(mc -> {
             long sh = LeaderboardRenderer.shaderGlowForTest - boardSh, eyes = LeaderboardRenderer.eyesGlowForTest - boardEyes;

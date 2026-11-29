@@ -42,8 +42,8 @@ public final class PvpConfig {
     public boolean enabled = true;
     /** 마을·구역 밖에서도 PvP 를 켤 수 있는가. 3.84 (사용자 11-29 "pvp는 마을 영역 밖에서는 서로 pvp를 킨 경우에는 가능하도록"): 기본 true. */
     public boolean outside = true;
-    /** 파일의 판. 2 (3.84): outside 를 켠다. */
-    public int version = 2;
+    /** 파일의 판. 2 (3.84): outside 를 켠다. 3 (3.90.3): balance* 항목을 적어 다시 쓴다 (값은 기본값). */
+    public int version = 3;
     /** 성 영역(아모노스 맵의 성 안)을 안전 구역으로 고정한다. */
     public boolean castleSafe = true;
     /** server.properties 의 pvp=false 여도 이 시스템이 PvP 를 관리하도록 서버 PvP 를 켠다. */
@@ -60,6 +60,16 @@ public final class PvpConfig {
      */
     public boolean petGuard = true;
     public int petDownSeconds = 60;
+    /**
+     * 3.90.3 (P-19, 사용자 11-30 03:03 · 답 04:0x): 플레이어끼리의 피해만 따로 맞춘다 (pvp/PvpBalance) — 몹에게 주는 피해는 그대로.
+     * balanceGapExponent: 무기 힘의 배수 r (기준 = balanceReferenceAttack, 철 검의 공격력 속성 7) 에서 r^이 값만 인정 (0.5 → 최상급 +11 이 철 검의 약 2배, 1 = 압축 없음).
+     * balanceDamageScale: PvP 피해 전체 배율 (0.7 = 70%). balanceHitCapPct: 한 번의 피해가 맞는 사람 최대 체력의 이 % 를 넘지 않음 (0 = 상한 없음).
+     */
+    public boolean balance = true;
+    public double balanceGapExponent = 0.5;
+    public double balanceReferenceAttack = 7.0;
+    public double balanceDamageScale = 0.7;
+    public double balanceHitCapPct = 50;
     public final List<Zone> zones = new ArrayList<>();
 
     private static PvpConfig instance;
@@ -103,6 +113,9 @@ public final class PvpConfig {
         help.add("zones: PvP 가능 구역(safe: false)·안전 구역(safe: true). 게임 안에서 /rtshop pvp pos1, pos2, zone add <이름> [safe] 로 만듭니다.");
         help.add("combatSeconds: PvP 로 때리거나 맞은 뒤 이 시간 동안은 PvP 를 끌 수 없습니다 · switchSeconds: 켜고 끄기 사이 최소 간격");
         help.add("petGuard: 남의 펫은 때리는 사람과 주인이 둘 다 PvP 를 켰을 때만 맞고, 그때도 죽지 않고 petDownSeconds 초 동안 빈사 상태(움직이지 못하고 더 맞지 않음)가 됩니다 (3.86)");
+        help.add("balance (3.90.3): 플레이어끼리의 피해만 따로 맞춥니다 (몹에게 주는 피해는 그대로). balanceGapExponent: 무기 힘의 배수(철 검 = balanceReferenceAttack 7 기준)에서 "
+                + "이 지수만큼만 인정 (0.5 → 최상급 +11 무기가 철 검의 약 2배, 1 = 압축 없음) · balanceDamageScale: PvP 피해 전체 배율 (0.7 = 70%) · "
+                + "balanceHitCapPct: 한 번의 피해가 맞는 사람 최대 체력의 이 % 를 넘지 않음 (0 = 상한 없음). 근접 · 화살 · 주문 · 기술 모두.");
         o.add("_설명", help);
         o.addProperty("version", version);
         o.addProperty("enabled", enabled);
@@ -114,6 +127,11 @@ public final class PvpConfig {
         o.addProperty("announceArea", announceArea);
         o.addProperty("petGuard", petGuard);
         o.addProperty("petDownSeconds", petDownSeconds);
+        o.addProperty("balance", balance);
+        o.addProperty("balanceGapExponent", balanceGapExponent);
+        o.addProperty("balanceReferenceAttack", balanceReferenceAttack);
+        o.addProperty("balanceDamageScale", balanceDamageScale);
+        o.addProperty("balanceHitCapPct", balanceHitCapPct);
         JsonArray zs = new JsonArray();
         for (Zone z : zones) {
             JsonObject j = new JsonObject();
@@ -151,6 +169,11 @@ public final class PvpConfig {
         if (o.has("announceArea")) c.announceArea = o.get("announceArea").getAsBoolean();
         if (o.has("petGuard")) c.petGuard = o.get("petGuard").getAsBoolean();
         if (o.has("petDownSeconds")) c.petDownSeconds = Math.max(5, Math.min(3600, o.get("petDownSeconds").getAsInt()));
+        if (o.has("balance")) c.balance = o.get("balance").getAsBoolean();
+        if (o.has("balanceGapExponent")) c.balanceGapExponent = Math.max(0, Math.min(1, o.get("balanceGapExponent").getAsDouble()));
+        if (o.has("balanceReferenceAttack")) c.balanceReferenceAttack = Math.max(1, Math.min(100, o.get("balanceReferenceAttack").getAsDouble()));
+        if (o.has("balanceDamageScale")) c.balanceDamageScale = Math.max(0.05, Math.min(3, o.get("balanceDamageScale").getAsDouble()));
+        if (o.has("balanceHitCapPct")) c.balanceHitCapPct = Math.max(0, Math.min(100, o.get("balanceHitCapPct").getAsDouble()));
         if (o.has("zones") && o.get("zones").isJsonArray()) {
             for (JsonElement e : o.getAsJsonArray("zones")) {
                 if (!e.isJsonObject()) continue;
@@ -182,9 +205,13 @@ public final class PvpConfig {
                 int v = o.has("version") ? o.get("version").getAsInt() : 1;
                 if (v < 2) {   // 3.84: 마을 밖에서는 서로 켜면 PvP (예전 기본값 false 를 true 로; 다른 값은 그대로)
                     c.outside = true;
-                    c.version = 2;
-                    c.save();
                     RtShop.LOGGER.info("[rtshop] pvp.json 을 새 판으로 고쳤습니다: 마을 밖에서는 서로 PvP 를 켜면 싸울 수 있습니다 (outside).");
+                }
+                if (v < 3) {   // 3.90.3 (P-19): PvP 전용 피해 규칙(balance*)을 파일에 적는다
+                    c.version = 3;
+                    c.save();
+                    RtShop.LOGGER.info("[rtshop] pvp.json 을 새 판으로 고쳤습니다: PvP 피해 {}% · 격차 지수 {} · 한 방 상한 최대 체력의 {}%.",
+                            Math.round(c.balanceDamageScale * 100), c.balanceGapExponent, Math.round(c.balanceHitCapPct));
                 }
                 return c;
             }

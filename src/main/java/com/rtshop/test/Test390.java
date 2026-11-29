@@ -49,6 +49,7 @@ final class Test390 {
         Test389.step("weapon gauges kept across a weapon switch (names)", Test390::gaugeNames);
         Test389.step("enhanced gathering tools", () -> gatherTools(server));
         Test389.step("Nightfall: Yamato's ultimate with Nightfall Enhance", Test390::yamatoUltimate);
+        Test389.step("PvP damage rules", () -> pvpBalance(server));
     }
 
     // ------------------------------------------------------------------ P-8 납품 해금의 「직접 만들어야 하는 장비」는 만들 수 있어야 한다
@@ -107,6 +108,75 @@ final class Test390 {
                     "gated=" + live.size() + " opened=" + opened + " craftable=" + craftable + " stillBanned=" + stillBanned + " " + bad + " pack=" + pack);
         } finally {
             com.rtshop.shop.ShopUnlocks.setConfigForTest(null);
+        }
+    }
+
+    // ------------------------------------------------------------------ P-19 (3.90.3) PvP 전용 피해 규칙 (몹에게 주는 피해는 그대로)
+
+    private static FakePlayer fake(ServerLevel level, String name) {
+        return net.minecraftforge.common.util.FakePlayerFactory.get(level,
+                new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes(("rtshop:" + name).getBytes(java.nio.charset.StandardCharsets.UTF_8)), name));
+    }
+
+    /** 이 무기를 손에 든 것처럼 공격력 속성을 맞추고 f 를 돌린 뒤 되돌린다. */
+    private static float holding(FakePlayer a, net.minecraft.world.item.ItemStack weapon, java.util.function.Supplier<Float> f) {
+        net.minecraft.world.item.ItemStack was = a.getMainHandItem().copy();
+        com.google.common.collect.Multimap<net.minecraft.world.entity.ai.attributes.Attribute, net.minecraft.world.entity.ai.attributes.AttributeModifier> mods =
+                weapon.getAttributeModifiers(net.minecraft.world.entity.EquipmentSlot.MAINHAND);
+        a.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, weapon);
+        a.getAttributes().addTransientAttributeModifiers(mods);
+        try {
+            return f.get();
+        } finally {
+            a.getAttributes().removeAttributeModifiers(mods);
+            a.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, was);
+        }
+    }
+
+    private static void pvpBalance(MinecraftServer server) {
+        ServerLevel level = server.overworld();
+        com.rtshop.pvp.PvpConfig c = com.rtshop.pvp.PvpConfig.get();
+        com.rtshop.pvp.PvpConfig d = new com.rtshop.pvp.PvpConfig();
+        // 규칙의 셈: 철 검(r = 1) 70%, 최상급 +11 (공격력 속성 30, r ≈ 4.3) 은 철 검의 약 2배, 네더라이트 검 +0 (속성 9) 은 약 1.13배
+        double iron = com.rtshop.pvp.PvpBalance.factor(1.0, d) * 7.0, top = com.rtshop.pvp.PvpBalance.factor(30.0 / 7.0, d) * 30.0, neth = com.rtshop.pvp.PvpBalance.factor(9.0 / 7.0, d) * 9.0;
+        boolean math = d.balance && Math.abs(d.balanceGapExponent - 0.5) < 1e-9 && Math.abs(d.balanceDamageScale - 0.7) < 1e-9 && Math.abs(d.balanceHitCapPct - 50) < 1e-9
+                && Math.abs(iron - 4.9) < 1e-6 && top / iron > 1.9 && top / iron < 2.15 && neth / iron > 1.1 && neth / iron < 1.16
+                && com.rtshop.pvp.PvpBalance.capped(30F, 20F, d) == 10F && com.rtshop.pvp.PvpBalance.capped(5F, 20F, d) == 5F;
+        check("3.90.3 P-19 player-versus-player damage has its own rules: 70% overall, the gap between weapons is squeezed (the best weapon at +11 hits about twice an iron sword instead of four times, "
+                        + "a plain netherite sword about 1.13 times) and one hit never takes more than half of the target's maximum health",
+                math, "iron " + iron + " top " + top + " (x" + String.format(java.util.Locale.ROOT, "%.2f", top / iron) + ") netherite x" + String.format(java.util.Locale.ROOT, "%.3f", neth / iron));
+        // 실제 피해 길: 플레이어 → 플레이어만 바뀌고, 플레이어 → 몹은 그대로
+        FakePlayer a = fake(level, "rt_pvp3903a"), b = fake(level, "rt_pvp3903b");
+        net.minecraft.world.entity.monster.Zombie mob = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+        boolean was = c.balance, wasOn = c.enabled;
+        try {
+            c.balance = true;
+            c.enabled = true;
+            net.minecraft.world.damagesource.DamageSource src = level.damageSources().playerAttack(a);
+            net.minecraft.world.item.ItemStack ironSword = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD);
+            net.minecraft.world.item.ItemStack best = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.NETHERITE_SWORD);
+            com.rtshop.enhance.Enhance.setLevel(best, 11);
+            float pIron = holding(a, ironSword, () -> net.minecraftforge.common.ForgeHooks.onLivingHurt(b, src, 10F));
+            float pBest = holding(a, best, () -> net.minecraftforge.common.ForgeHooks.onLivingHurt(b, src, 10F));
+            float mIron = holding(a, ironSword, () -> net.minecraftforge.common.ForgeHooks.onLivingHurt(mob, src, 10F));
+            float mBest = holding(a, best, () -> net.minecraftforge.common.ForgeHooks.onLivingHurt(mob, src, 10F));
+            double rBest = holding(a, best, () -> (float) com.rtshop.pvp.PvpBalance.power(a, src, c));
+            double wantRatio = com.rtshop.pvp.PvpBalance.factor(rBest, c) / com.rtshop.pvp.PvpBalance.factor(1.0, c);
+            float capped = net.minecraftforge.common.ForgeHooks.onLivingDamage(b, src, 30F), mobHit = net.minecraftforge.common.ForgeHooks.onLivingDamage(mob, src, 30F);
+            c.balance = false;
+            float off = holding(a, best, () -> net.minecraftforge.common.ForgeHooks.onLivingHurt(b, src, 10F));
+            check("3.90.3 P-19 the rules only touch damage a player deals to a player (the same blow against a mob is unchanged, RPG damage stays as it was); "
+                            + "a +11 netherite sword's blow is cut more than an iron sword's, the cap holds at half the target's health, and pvp.json balance=false switches it all off",
+                    Math.abs(pIron - 7F) < 0.05F && pIron > 0 && Math.abs(pBest / pIron - wantRatio) < 0.02 && pBest < pIron && Math.abs(mIron - mBest) < 1e-4 && mIron >= 9.99F
+                            && capped <= b.getMaxHealth() * 0.5F + 1e-4 && mobHit >= 29.99F && Math.abs(off - mBest) < 1e-4,
+                    "pvp iron " + pIron + " best " + pBest + " (r " + rBest + ", want x" + wantRatio + ") | mob iron " + mIron + " best " + mBest + " | cap 30 → " + capped + " of " + b.getMaxHealth()
+                            + ", mob " + mobHit + " | off " + off);
+        } catch (Throwable t) {
+            check("3.90.3 P-19 the PvP damage check ran", false, t.toString());
+        } finally {
+            c.balance = was;
+            c.enabled = wasOn;
+            if (mob != null) mob.discard();
         }
     }
 
