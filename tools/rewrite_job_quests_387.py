@@ -11,8 +11,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = os.path.join(ROOT, 'src/main/resources/rtshop_defaults/quests/job_quests.json')
 
 
-# 최종 점검 (3.87): Starcatcher 물고기는 자기 태그에만 있을 수 있어 함께 센다
-FISHES = '#minecraft:fishes,#starcatcher:common_fishes,#starcatcher:uncommon_fishes,#starcatcher:rare_fishes,#starcatcher:epic_fishes,#starcatcher:legendary_fishes'
+# 최종 점검 (3.87): Starcatcher 는 자기 물고기를 #minecraft:fishes 에도 넣고(starcaught_fishable_fish), 잡을 때 ItemFishedEvent 를 부른다 → 이 태그 하나로 충분
+FISHES = '#minecraft:fishes'
 
 def o(type_, target, count=1, **kw):
     d = {"type": type_, "target": target, "count": count}

@@ -1262,7 +1262,7 @@
       "objectives": [
         {
           "type": "FISH",
-          "target": "#minecraft:fishes,#starcatcher:common_fishes,#starcatcher:uncommon_fishes,#starcatcher:rare_fishes,#starcatcher:epic_fishes,#starcatcher:legendary_fishes",
+          "target": "#minecraft:fishes",
           "count": 5,
           "text": "물고기"
         }
@@ -1286,7 +1286,7 @@
       "objectives": [
         {
           "type": "FISH",
-          "target": "#minecraft:fishes,#starcatcher:common_fishes,#starcatcher:uncommon_fishes,#starcatcher:rare_fishes,#starcatcher:epic_fishes,#starcatcher:legendary_fishes",
+          "target": "#minecraft:fishes",
           "count": 10,
           "text": "물고기"
         }
@@ -1360,13 +1360,13 @@
       "objectives": [
         {
           "type": "FISH",
-          "target": "#minecraft:fishes,#starcatcher:common_fishes,#starcatcher:uncommon_fishes,#starcatcher:rare_fishes,#starcatcher:epic_fishes,#starcatcher:legendary_fishes",
+          "target": "#minecraft:fishes",
           "count": 15,
           "text": "물고기"
         },
         {
           "type": "SELL",
-          "target": "#minecraft:fishes,#starcatcher:common_fishes,#starcatcher:uncommon_fishes,#starcatcher:rare_fishes,#starcatcher:epic_fishes,#starcatcher:legendary_fishes",
+          "target": "#minecraft:fishes",
           "count": 10,
           "at": "fisher",
           "text": "물고기"
@@ -1414,7 +1414,7 @@
       "objectives": [
         {
           "type": "FISH",
-          "target": "#minecraft:fishes,#starcatcher:common_fishes,#starcatcher:uncommon_fishes,#starcatcher:rare_fishes,#starcatcher:epic_fishes,#starcatcher:legendary_fishes",
+          "target": "#minecraft:fishes",
           "count": 20,
           "text": "물고기"
         },

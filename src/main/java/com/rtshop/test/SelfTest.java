@@ -7598,8 +7598,11 @@ public final class SelfTest {
                     low.isEmpty() ? null : low.subList(0, Math.min(6, low.size())));
             ShopLoader.Price bread = ShopServer.loaded().prices.get("minecraft:bread");
             ShopLoader.Price wheatP = ShopServer.loaded().prices.get("minecraft:wheat");
-            check("bread pays at least 110% of its 3 wheat (also when dough can be baked)", bread != null && wheatP != null
-                    && bread.sellUnit + 1e-6 >= 3 * wheatP.price * (1 + margin), bread == null ? null : bread.sellUnit);
+            // 3.87 (사용자가 고른 15-1 가): 반죽을 구울 수 있으면 가장 싼 길(밀 · 달걀 → 반죽 → 빵)의 재료비 +10% — 밀 3개로 만드는 조합대 빵은 지켜 주지 않는다
+            boolean breadBaked = ShopServer.loaded().bakeCapped.contains("minecraft:bread");
+            check("bread pays at least 110% of its 3 wheat — unless dough can be baked (3.87: then the dough cost +10%, below 3 wheat)", bread != null && wheatP != null
+                    && (breadBaked ? bread.sellUnit < 3 * wheatP.price : bread.sellUnit + 1e-6 >= 3 * wheatP.price * (1 + margin)),
+                    bread == null ? null : bread.sellUnit + " baked " + breadBaked);
             check("a cook gets the bonus on hand-made food but not on anything a furnace can make from shop goods",
                     ShopLoader.handCooked(ShopServer.loaded(), new ItemStack(Items.BREAD)) == (bread != null && bread.cookable));
 
