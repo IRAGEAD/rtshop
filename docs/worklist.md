@@ -1170,3 +1170,5 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - N-13 ~ N-16 ✔ 물약 여덟 가지: KC 육수 냄비로 끓여 유리병으로 뜸 (요리사가 아니면 이상한 물약, job/PotionBrew), KC 가 없을 때만 조합대 (요리사만),
   재료비 약 270 ~ 1,600 G, 회복 ♥5 / 30초 ♥15 · 마나 80 / 30초 300 · 힘 +20% 1분 / +30% 5분 · 신속(새로) +25% 90초 / +35% 5분
 - N-19 ✔ Arcane Vortex: CI 모드팩 덮어쓰기 목록 · 살펴보기 단계 · 성능 noav 측정 · 성능 고리 목록 · /fpscheck 줄에서 뺌
+요청 (11-29 15:42): "1장의 엔더 드래곤 보스전에 사용할 보스전 음악들인데, a star without a name은 마지막 페이즈인 3페이즈, the dragons sorrow는 첫 페이즈인 1페이즈에, the ancient unleashed는 중간 페이즈인 2장의 배경 음악으로 깔아줘. 음량이 너무 크지 않게 적당히 조절해서 넣어줘." (음악 파일 세 개 첨부)
+- N-20 · 1장 엔더 드래곤 보스전 음악: 1페이즈 = The Dragon's Sorrow, 2페이즈 = The Ancient Unleashed, 3페이즈(마지막) = A Star Without a Name (사용자가 준 곡), 음량은 너무 크지 않게 맞춤, 3.88
