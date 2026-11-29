@@ -1156,3 +1156,17 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - N-18 · 배경 음악: 아침(낮) = Welcome to Oakhaven, 밤 = Whispers of the Elderwood (사용자가 준 곡), 자연스럽게 반복 · 낮밤이 바뀔 때 천천히 넘어감, 기본 소리 작게, 끌 수 있게 (보스 음악이 나오면 쉼), 3.88
 - N-19 · Arcane Vortex 모드를 모드팩에서 뺄 예정 → CI 모드팩 목록에서 빼고, 그 모드를 전제로 한 점검을 정리, 3.88
 - 리더보드(아 · 불씨의 비석)는 3.89 로 (3.88 이 커져서)
+
+### 3.88.0 에서 한 것 (요청 11-29 12:27 · 12:30 · 13:08 · 14:20)
+- N-18 ✔ 배경 음악: 오버월드 낮 = Welcome to Oakhaven, 밤(13000 ~ 23000) = Whispers of the Elderwood (assets/rtshop/sounds/bgm, 끝에 3초 쉼 · 처음 1.5초 페이드),
+  낮밤이 바뀌면 8초 잦아듦 → 2초 쉼 → 5초 커짐, 기본 = '음악' 크기의 30%, 끄기 = 「음악 및 소리」 설정의 「배경 음악 (RT)」 슬라이더 · /bgm off,
+  보스 · 레이드 음악 · 다른 모드 음악 · 가까운 주크박스 동안 쉼, 흐르는 동안 게임 본래의 음악은 막음 (client/BgmClient, client.json bgmEnabled · bgmVolume)
+- N-17 ✔ 데스 페널티 다: 부활 후유증 5분 (최대 체력 −30% · 이동 속도 −20%, 우유로 안 나음, 이야기 보스전 · 엔드 귀환 제외) + 잡화점 부활 회복약 5,000 G
+  (귀가권 · 성 이동권과 같은 값 — 3,000 G 이면 '죽어서 돌아와 약 사 먹기'가 표보다 쌌음) (rules/DeathPenalty, economy.json revivalSickness · revivalSicknessSeconds)
+- N-11 경제 A ✔ 요리 하한은 손질한 재료를 직접 손질하는 값으로 (RecipeSolver.purchaseCostsMin, pricing.json trueIntermediateCost)
+- N-11 경제 B ✔ 요리사 판매 보너스 한 개 50 G 까지 (ShopServer.sellUnit · dishBonus, pricing.json dishBonusCap)
+- N-11 경제 C ✔ 조합대로 바로 만드는 음식은 재료비 그대로 · 요리사 보너스 · 식당 덧값 없음 (Price.instant, pricing.json instantAtCost)
+- N-11 경제 D ✔ 같은 값이면 굽기 길 (buyRoutes) → KC 양갈비 · 소 내장 · 고기 조각 구이 굽기 상한
+- N-13 ~ N-16 ✔ 물약 여덟 가지: KC 육수 냄비로 끓여 유리병으로 뜸 (요리사가 아니면 이상한 물약, job/PotionBrew), KC 가 없을 때만 조합대 (요리사만),
+  재료비 약 270 ~ 1,600 G, 회복 ♥5 / 30초 ♥15 · 마나 80 / 30초 300 · 힘 +20% 1분 / +30% 5분 · 신속(새로) +25% 90초 / +35% 5분
+- N-19 ✔ Arcane Vortex: CI 모드팩 덮어쓰기 목록 · 살펴보기 단계 · 성능 noav 측정 · 성능 고리 목록 · /fpscheck 줄에서 뺌

@@ -151,6 +151,8 @@ final class Test388 {
             why.append(id).append(" instant=").append(p.instant).append(" sell=").append(p.sellUnit).append(" need=").append(p.purchaseNeed)
                     .append(" hand=").append(com.rtshop.shop.ShopLoader.handCooked(L, p.stack)).append(" baked=").append(baked).append(" | ");
             if (baked) continue;   // 반죽을 구울 수 있으면(요리 모드) 3.87 의 굽기 상한이 정한다
+            com.rtshop.shop.ShopLoader.Price wheat = L.prices.get("minecraft:wheat");
+            if (p == bread && !p.instant && wheat != null && p.purchaseNeed > 0 && p.purchaseNeed + 1e-6 < 3 * wheat.price) continue;   // 반죽 길이 더 싸면 조합대 빵이 아니다 (경제 A)
             ok &= p.instant && !com.rtshop.shop.ShopLoader.handCooked(L, p.stack) && Math.abs(p.sellUnit - p.purchaseNeed) < 0.01
                     && Math.abs(com.rtshop.shop.Restaurant.bonusFor(L, p.stack, rc) - 1.0) < 1e-9;
         }

@@ -7611,8 +7611,10 @@ public final class SelfTest {
                     bread != null && wheatP != null
                     && (breadBaked ? bread.sellUnit < 3 * wheatP.price
                     : breadInstant ? Math.abs(bread.sellUnit - 3 * wheatP.price) < 1.0
+                    // 3.88 (경제 A 가): 반죽으로 굽는 길이 더 싸면(요리 모드) 그 길의 값 (+10%) — 밀 3개 조합대 빵은 지켜 주지 않는다
+                    : bread.purchaseNeed > 0 && bread.purchaseNeed + 1e-6 < 3 * wheatP.price ? bread.sellUnit < 3 * wheatP.price && bread.sellUnit + 1e-6 >= bread.purchaseNeed
                     : bread.sellUnit + 1e-6 >= 3 * wheatP.price * (1 + margin)),
-                    bread == null ? null : bread.sellUnit + " baked " + breadBaked + " instant " + breadInstant + " wheat " + (wheatP == null ? -1 : wheatP.price));
+                    bread == null ? null : bread.sellUnit + " baked " + breadBaked + " instant " + breadInstant + " need " + bread.purchaseNeed + " wheat " + (wheatP == null ? -1 : wheatP.price));
             check("a cook gets the bonus on hand-made food but not on anything a furnace can make from shop goods",
                     ShopLoader.handCooked(ShopServer.loaded(), new ItemStack(Items.BREAD)) == (bread != null && bread.cookable));
 
