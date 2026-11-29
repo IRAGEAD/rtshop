@@ -300,8 +300,13 @@ final class ClientShaderTest {
             boardEyes = LeaderboardRenderer.eyesGlowForTest;
             boardSh = LeaderboardRenderer.shaderGlowForTest;
             LeaderboardRenderer.phaseForTest = new float[]{0F, 1F, 0F, -1F};
+            try {
+                CinematicOrb.leaveForTest();   // 룬 제단 장면(고정된 카메라)에서 나온다 — 첫 실행의 사진에는 장면만 찍혔다
+            } catch (Throwable ignored) {
+            }
             onServer(mc, sp -> {
                 if (base == null) return;
+                if (orb != null) sp.serverLevel().setBlockAndUpdate(orb, Blocks.AIR.defaultBlockState());
                 String[] names = {"Steve", "Alex", "하늘빛", "Kai_07", "모리"};
                 long[] vals = {12_845_000L, 11_073_200L, 9_620_400L, 8_159_000L, 6_402_100L};
                 for (int i = 0; i < names.length; i++) {

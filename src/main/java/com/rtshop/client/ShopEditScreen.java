@@ -62,6 +62,29 @@ public class ShopEditScreen extends Screen {
         return file.getAsJsonArray("_auto");
     }
 
+    /** 3.90.1 (P-11): 화면을 열었을 때, 파일의 값과 상점에서 팔리는 값이 달랐던 직접 항목 (배수가 곱해지던 것). 한 번만 센다. */
+    private java.util.Set<String> raisedIds;
+
+    private java.util.Set<String> raised() {
+        if (raisedIds == null) {
+            raisedIds = new java.util.HashSet<>();
+            try {
+                if (file.has("_shown") && file.get("_shown").isJsonObject() && file.has("items")) {
+                    JsonObject shown = file.getAsJsonObject("_shown");
+                    for (com.google.gson.JsonElement el : file.getAsJsonArray("items")) {
+                        if (!el.isJsonObject()) continue;
+                        JsonObject it = el.getAsJsonObject();
+                        if (!it.has("item") || !it.has("price") || (it.has("exact") && it.get("exact").getAsBoolean())) continue;
+                        String sid = it.get("item").getAsString();
+                        if (shown.has(sid) && Math.abs(shown.get(sid).getAsDouble() - it.get("price").getAsDouble()) > 0.5) raisedIds.add(sid);
+                    }
+                }
+            } catch (RuntimeException ignored) {
+            }
+        }
+        return raisedIds;
+    }
+
     private static boolean isAuto(JsonObject o) {
         return o.has("_auto") && o.get("_auto").getAsBoolean();
     }
@@ -128,6 +151,7 @@ public class ShopEditScreen extends Screen {
         fx = (width - W) / 2;
         fy = (height - H) / 2;
         layoutColumns();
+        raised();   // 고치기 전에 한 번 세어 둔다
         filter();
         // 카테고리
         List<String> cats = new ArrayList<>();
@@ -191,6 +215,9 @@ public class ShopEditScreen extends Screen {
                 if (v.isEmpty()) return;
                 if (v.equals(fmt(o, "price"))) return;
                 o.addProperty("price", Double.parseDouble(v));
+                // 3.90.1 (P-11): 여기 적은 값이 곧 사는 값 — 화면은 올린 뒤의 값을 보여 주므로, 저장한 값에 무기 · 장비 값 올리기(2 ~ 5배)가 또 곱해지면 안 된다.
+                // 자동 상품과, 파일의 값에 배수가 곱해져 팔리던 직접 항목에만 붙인다 (화살 · 광물처럼 적힌 값 그대로 팔리는 것은 그대로).
+                if (isAuto(o) || raised().contains(o.get("item").getAsString())) o.addProperty("exact", true);
                 promote(o);
             });
             EditBox sell = num(xSell, y + 2, xBuy - 4 - xSell, fmt(o, "sellPrice"), v -> {
@@ -199,6 +226,17 @@ public class ShopEditScreen extends Screen {
                 else o.addProperty("sellPrice", Double.parseDouble(v));
                 promote(o);
             });
+            // 3.90.1 (P-11): 파일의 값과 상점에서 실제로 팔리는 값이 다른 직접 항목 (무기 · 장비 값 올리기 등이 곱해진 것) — 값 칸에 올려 두면 알려 준다
+            if (!isAuto(o) && o.has("price") && file.has("_shown") && file.get("_shown").isJsonObject()) {
+                JsonObject shown = file.getAsJsonObject("_shown");
+                String sid = o.get("item").getAsString();
+                boolean exact = o.has("exact") && o.get("exact").getAsBoolean();
+                if (shown.has(sid) && Math.abs(shown.get(sid).getAsDouble() - o.get("price").getAsDouble()) > 0.5 && (exact || raised().contains(sid))) {
+                    price.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable(
+                            exact && !raised().contains(sid) ? "rtshop.shopedit.floor" : "rtshop.shopedit.shown",
+                            String.format(java.util.Locale.ROOT, "%,d", shown.get(sid).getAsLong()))));
+                }
+            }
             rowWidgets.add(price);
             rowWidgets.add(sell);
             boolean buy = !o.has("buy") || o.get("buy").getAsBoolean();

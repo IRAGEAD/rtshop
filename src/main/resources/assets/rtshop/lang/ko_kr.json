@@ -2312,5 +2312,7 @@
   "rtshop.party.boss_scaled": "함께 싸우는 사람이 %1$s명이라 보스가 강해졌습니다: 체력 +%2$s%% · 공격력 +%3$s%%",
   "rtshop.boss.kas": "선장 카스",
   "key.rtshop.party": "파티 화면",
-  "key.rtshop.ping": "핑 (짧게: 여기로 · 꾹: 고르기)"
+  "key.rtshop.ping": "핑 (짧게: 여기로 · 꾹: 고르기)",
+  "rtshop.shopedit.shown": "상점에서는 %s G 에 팔립니다 (무기 · 장비 값 올리기 등이 곱해진 값). 여기서 값을 고치면 적은 값 그대로 팔립니다.",
+  "rtshop.shopedit.floor": "상점에서는 %s G 에 팔립니다 — 상점이 사 주는 값(매입가)보다 싸게는 팔 수 없습니다."
 }

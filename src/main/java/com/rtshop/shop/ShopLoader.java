@@ -94,6 +94,16 @@ public final class ShopLoader {
         public boolean staffFallback;
         /** 상점 파일에 값을 직접 적은 품목 (관리자가 정한 값: "만들면 훨씬 싼데 비싸게 파는" 규칙으로 내리지 않는다). */
         public boolean explicitPrice;
+        /**
+         * 3.90.1 (P-11): 상점 파일의 "exact": true — 적힌 값이 곧 사는 값이다 (무기 · 장비 값 올리기 · 묶음 배수 · autoMarkup 을 곱하지 않는다).
+         * 게임 안 상점 편집기에서 값을 고치면 붙는다: 편집기는 올린 뒤의 값을 보여 주므로, 거기에 적은 값이 한 번 더 2 ~ 5배가 되면 안 된다.
+         */
+        public boolean exact;
+        /**
+         * 3.90.1 (P-11): 0 보다 크면 — 자동 규칙으로 값이 매겨지는 물건(무기 등)을 편집기에서 값만 고친 것.
+         * 원가 · 매입가 · 다른 물건의 값은 자동 그대로 두고, 맨 끝에서 사는 값만 이 값으로 바꾼다 (매입가보다 싸게는 안 된다).
+         */
+        public int exactPrice;
         public String basis = "";
         public double cost = -1;
         /** 매입가를 계산한 조리법의 재료(가장 싼 것 기준)와 1회 생산량. */
@@ -139,6 +149,8 @@ public final class ShopLoader {
         final List<ShopData.Category> categories = new ArrayList<>();
         final List<Ref> refs = new ArrayList<>();
         final Set<String> keys = new HashSet<>();
+        /** 3.90.1 (P-11): "exact": true 인 직접 항목 중 이 상점의 자동 규칙이 올리는 물건 — 자동 규칙을 다 읽은 뒤에 사는 값만 덮는다. */
+        final Map<String, JsonObject> exactLater = new LinkedHashMap<>();
         final Set<String> excludeIds = new HashSet<>();
         final Set<String> excludeNamespaces = new HashSet<>();
         /** 3.74.0 (사용자 W-15): 이 상점들이 다루는 품목은 이 상점에 올리지 않는다 (식품 상인 ← 농작물 상인). */
@@ -583,13 +595,21 @@ public final class ShopLoader {
         // 1단계: 직접 적은 품목 (모든 상점)
         for (Raw r : raws) {
             parseHeader(r);
-            parseExplicit(r, prices, out.notes);
+            parseExplicit(r, prices, out.notes, outputTypes);
         }
         // 2단계: 자동 규칙
         List<Item> allItems = new ArrayList<>(ForgeRegistries.ITEMS.getValues());
         allItems.sort(Comparator.comparing(i -> String.valueOf(ForgeRegistries.ITEMS.getKey(i))));
         for (Raw r : raws) {
             parseAuto(r, prices, allItems, outputTypes);
+        }
+        // 3.90.1 (P-11): 편집기에서 값만 고친 자동 상품 — 자동 규칙대로 만든 뒤, 사는 값만 적은 값으로 (다른 계산은 고치기 전과 같다)
+        for (Raw r : raws) {
+            try {
+                applyExactLater(r, prices, out.notes, outputTypes);
+            } catch (Throwable t) {
+                RtShop.LOGGER.error("[rtshop] ({}) 편집기에서 정한 값을 적용하는 중 오류", r.id, t);
+            }
         }
         try {
             addMissingSeeds(raws, prices, allItems, out.notes);
@@ -667,6 +687,8 @@ public final class ShopLoader {
         // 3.80.0: 무기 · 장비 값 올리기 (item_policy.json 의 gearRaise*, 사용자 11-28 13:35 다안) — 묶음 배수와 겹치면 큰 쪽만. 이것도 사는 값만.
         int[] raised = new int[3];
         for (Price p : prices.values()) {
+            if (p.exact) continue;   // 3.90.1 (P-11): 편집기에서 정한 값은 그대로 사는 값
+            if (p.exactPrice > 0) continue;   // 자동 상품의 값만 고친 것 — 아래에서 덮는다
             double factor = com.rtshop.rules.ItemPolicy.priceFactor(p.stack);
             double gear = com.rtshop.rules.ItemPolicy.gearRaise(p.stack, p.price);
             if (gear > 1) {
@@ -689,12 +711,22 @@ public final class ShopLoader {
         // 3.85 (M-46): 자동 값(장비 값 올리기까지) × 배수
         List<String> marked = new ArrayList<>();
         for (Price p : prices.values()) {
-            if (p.autoMarkup <= 0) continue;
+            if (p.autoMarkup <= 0 || p.exact || p.exactPrice > 0) continue;
             int before = p.price;
             p.price = Math.max(1, Pricing.nice(p.price * p.autoMarkup));
             marked.add(itemId(p.stack) + " " + before + "→" + p.price);
         }
         if (!marked.isEmpty()) out.notes.add("자동 값 × autoMarkup 품목 " + marked.size() + "종: " + String.join(", ", marked));
+        // 3.90.1 (P-11): 편집기에서 값만 고친 자동 상품 — 사는 값 = 적은 값. 다만 상점이 사 주는 값(매입가)보다 싸게 팔면 사서 되파는 돈벌이가 되므로 그 아래로는 내리지 않는다.
+        List<String> exacts = new ArrayList<>();
+        for (Price p : prices.values()) {
+            if (p.exactPrice <= 0) continue;
+            int floor = (int) Math.max(1, Math.ceil(p.sellUnit));
+            int before = p.price;
+            p.price = Math.max(floor, p.exactPrice);
+            exacts.add(itemId(p.stack) + " " + before + "→" + p.price + (p.price != p.exactPrice ? " (적은 값 " + p.exactPrice + " 은 매입가보다 싸서 매입가로)" : ""));
+        }
+        if (!exacts.isEmpty()) out.notes.add("편집기에서 값을 정한 자동 상품 " + exacts.size() + "종 (\"exact\": true — 적은 값 그대로, 장비 값 올리기를 곱하지 않음): " + String.join(", ", exacts));
 
         FarmConfig fc = FarmConfig.get();
         for (Raw r : raws) {
@@ -2372,11 +2404,94 @@ public final class ShopLoader {
         return stack;
     }
 
-    private static void parseExplicit(Raw r, Map<String, Price> prices, List<String> notes) {
+    private static void parseExplicit(Raw r, Map<String, Price> prices, List<String> notes, Map<String, Set<String>> outputTypes) {
         if (!r.json.has("items")) {
             return;
         }
-        JsonArray arr = r.json.getAsJsonArray("items");
+        parseExplicit(r, r.json.getAsJsonArray("items"), prices, notes, outputTypes, true);
+    }
+
+    /** 3.90.1 (P-11): 이 상점의 자동 규칙(auto)이 이 물건을 올리는가 — parseAuto 와 같은 조건으로 본다. */
+    private static boolean autoWouldList(Raw r, ItemStack plain, Map<String, Set<String>> outputTypes) {
+        try {
+            if (!r.json.has("auto") || plain.isEmpty() || plain.hasTag()) return false;
+            ResourceLocation rl = ForgeRegistries.ITEMS.getKey(plain.getItem());
+            if (rl == null || rl.getNamespace().equals(RtShop.MODID)
+                    || r.excludeNamespaces.contains(rl.getNamespace()) || r.excludeIds.contains(rl.toString())) {
+                return false;
+            }
+            for (JsonElement el : r.json.getAsJsonArray("auto")) {
+                JsonObject rule = el.getAsJsonObject();
+                JsonObject match = rule.has("match") ? rule.getAsJsonObject("match") : new JsonObject();
+                List<String> mods = strings(match, "mod", "mods");
+                List<String> classes = strings(match, "class", "classes");
+                List<TagKey<Item>> tags = new ArrayList<>();
+                for (String t : strings(match, "tag", "tags")) {
+                    ResourceLocation trl = ResourceLocation.tryParse(t);
+                    if (trl != null) tags.add(ItemTags.create(trl));
+                }
+                List<TagKey<Item>> notTags = new ArrayList<>();
+                for (String t : strings(match, "notTag", "notTags")) {
+                    ResourceLocation trl = ResourceLocation.tryParse(t);
+                    if (trl != null) notTags.add(ItemTags.create(trl));
+                }
+                List<String> recipeTypes = strings(match, "recipeType", "recipeTypes");
+                if (mods.isEmpty() && classes.isEmpty() && tags.isEmpty() && recipeTypes.isEmpty()) continue;
+                if (!mods.isEmpty() && !mods.contains(rl.getNamespace())) continue;
+                if (!recipeTypes.isEmpty()) {
+                    Set<String> made = outputTypes == null ? null : outputTypes.get(rl.toString());
+                    boolean any = false;
+                    if (made != null) {
+                        for (String t : recipeTypes) any |= made.contains(t);
+                    }
+                    if (!any) continue;
+                }
+                if (!matches(plain, tags, notTags, classes)) continue;
+                int fixed = rule.has("price") ? rule.get("price").getAsInt() : -1;
+                if (computePrice(plain, str(rule, "formula", "fixed"), fixed, bool(rule, "rarityScale", false)) <= 0) continue;
+                return true;
+            }
+        } catch (Throwable t) {
+            return false;
+        }
+        return false;
+    }
+
+    /** 3.90.1 (P-11): 뒤로 미뤄 둔 "exact" 항목 — 자동 규칙이 올린 물건이면 사는 값(과 구분 · 사기/팔기)만 덮고, 아니면 직접 항목으로 읽는다. */
+    private static void applyExactLater(Raw r, Map<String, Price> prices, List<String> notes, Map<String, Set<String>> outputTypes) {
+        for (Map.Entry<String, JsonObject> e : r.exactLater.entrySet()) {
+            JsonObject o = e.getValue();
+            int typed = Math.max(1, o.get("price").getAsInt());
+            Ref ref = null;
+            for (Ref x : r.refs) {
+                if (x.key.equals(e.getKey())) {
+                    ref = x;
+                    break;
+                }
+            }
+            Price p = prices.get(e.getKey());
+            if (ref == null || p == null) {
+                JsonArray one = new JsonArray();
+                one.add(o);
+                parseExplicit(r, one, prices, notes, outputTypes, false);
+                Price q = prices.get(e.getKey());
+                if (q != null && !q.exact) q.exactPrice = typed;   // 다른 상점이 먼저 값을 매긴 물건
+                continue;
+            }
+            p.exactPrice = typed;
+            if (o.has("category")) ref.category = str(o, "category", ref.category);
+            if (o.has("buy")) ref.buy = bool(o, "buy", true);
+            if (o.has("sell")) ref.sell = bool(o, "sell", true);
+            if (o.has("looseSell")) ref.loose = o.get("looseSell").getAsBoolean();
+            if (o.has("sellPrice") && !o.get("sellPrice").isJsonNull()) {
+                p.sellUnit = Math.max(0, o.get("sellPrice").getAsDouble());
+                p.fixedSell = true;
+            }
+        }
+    }
+
+    private static void parseExplicit(Raw r, JsonArray arr, Map<String, Price> prices, List<String> notes, Map<String, Set<String>> outputTypes,
+                                      boolean mayDefer) {
         for (JsonElement el : arr) {
             try {
                 JsonObject o = el.getAsJsonObject();
@@ -2398,6 +2513,12 @@ public final class ShopLoader {
                 }
                 stack = prepare(stack, bool(o, "seed", false));
                 String key = key(stack);
+                // 3.90.1 (P-11): 편집기에서 값만 고친 자동 상품은 자동 규칙을 읽은 뒤에 다룬다 (applyExactLater)
+                if (mayDefer && o.has("price") && bool(o, "exact", false) && !r.keys.contains(key) && !r.exactLater.containsKey(key)
+                        && autoWouldList(r, stack, outputTypes)) {
+                    r.exactLater.put(key, o);
+                    continue;
+                }
                 if (!r.keys.add(key)) {
                     continue; // 같은 상점에 두 번 적힌 품목
                 }
@@ -2408,6 +2529,7 @@ public final class ShopLoader {
                     p.stack = stack;
                     p.price = price;
                     p.explicitPrice = o.has("price");
+                    p.exact = o.has("price") && bool(o, "exact", false);
                     if (o.has("sellPrice") && !o.get("sellPrice").isJsonNull()) {
                         p.sellUnit = Math.max(0, o.get("sellPrice").getAsDouble());
                         p.fixedSell = true;

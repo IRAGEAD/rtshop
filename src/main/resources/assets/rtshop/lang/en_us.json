@@ -2312,5 +2312,7 @@
   "rtshop.party.boss_scaled": "With %1$s fighters the boss grows stronger: health +%2$s%% · attack +%3$s%%",
   "rtshop.boss.kas": "Captain Kas",
   "key.rtshop.party": "Party window",
-  "key.rtshop.ping": "Ping (tap: here · hold: choose)"
+  "key.rtshop.ping": "Ping (tap: here · hold: choose)",
+  "rtshop.shopedit.shown": "Sold in the shop for %s G (after the weapon and gear mark-up and the like). A price you type here is sold exactly as typed.",
+  "rtshop.shopedit.floor": "Sold in the shop for %s G: the shop cannot sell below the price it buys the item back for."
 }

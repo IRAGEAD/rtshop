@@ -38,6 +38,7 @@ public final class ShopEditor {
             throw new IllegalArgumentException("items");
         }
         o.remove("_auto"); // 화면에서만 쓰는 자동 상품 목록
+        o.remove("_shown");
         Path f = file(id);
         Path bak = f.resolveSibling(id + ".json.bak");
         Files.copy(f, bak, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
@@ -63,11 +64,16 @@ public final class ShopEditor {
             if (d == null) return content;
             com.google.gson.JsonArray auto = new com.google.gson.JsonArray();
             java.util.Set<String> seen = new java.util.HashSet<>();
+            JsonObject shown = new JsonObject();   // 3.90.1: 직접 항목이 상점에서 실제로 팔리는 값 (파일의 값과 다르면 화면이 옆에 보여 준다)
             for (ShopData.Entry e : d.entries) {
                 net.minecraft.resources.ResourceLocation rl = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(e.stack.getItem());
                 if (rl == null) continue;
                 String item = rl.toString();
-                if (explicit.contains(item) || !seen.add(item)) continue;
+                if (explicit.contains(item)) {
+                    shown.addProperty(item, e.price);
+                    continue;
+                }
+                if (!seen.add(item)) continue;
                 JsonObject a = new JsonObject();
                 a.addProperty("item", item);
                 a.addProperty("price", e.price);
@@ -78,10 +84,16 @@ public final class ShopEditor {
                 auto.add(a);
             }
             o.add("_auto", auto);
+            o.add("_shown", shown);
             return o.toString();
         } catch (Exception ex) {
             return content;
         }
+    }
+
+    /** 점검용: 편집 화면이 받는 글 (상점 파일 + 자동 상품 + 실제로 팔리는 값). */
+    public static String withAutoForTest(String id) throws Exception {
+        return withAuto(id, Files.readString(file(id), StandardCharsets.UTF_8));
     }
 
     public static void handle(ServerPlayer p, int action, String id, String json) {

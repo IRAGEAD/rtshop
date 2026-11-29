@@ -44,6 +44,7 @@ final class Test390 {
         Test389.step("boss retry ticket", () -> retry(server, level, a, b, gx, y, gz));
         Test389.step("party window and pings", () -> party(server, level, a, b));
         Test389.step("gear you must craft can be crafted", () -> craftGate(server));
+        Test389.step("editing one price in the shop editor", () -> editorPrice(server));
     }
 
     // ------------------------------------------------------------------ P-8 납품 해금의 「직접 만들어야 하는 장비」는 만들 수 있어야 한다
@@ -102,6 +103,134 @@ final class Test390 {
                     "gated=" + live.size() + " opened=" + opened + " craftable=" + craftable + " stillBanned=" + stillBanned + " " + bad + " pack=" + pack);
         } finally {
             com.rtshop.shop.ShopUnlocks.setConfigForTest(null);
+        }
+    }
+
+    // ------------------------------------------------------------------ P-11 (3.90.1) 상점 편집기에서 값 하나를 고치면
+
+    /** 상점|아이템 → {사는 값, 매입가(1/100 G)} */
+    private static java.util.Map<String, long[]> allPrices() {
+        java.util.Map<String, long[]> out = new java.util.TreeMap<>();
+        for (com.rtshop.shop.ShopData d : com.rtshop.shop.ShopServer.shops().values()) {
+            for (com.rtshop.shop.ShopData.Entry e : d.entries) {
+                net.minecraft.resources.ResourceLocation id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(e.stack.getItem());
+                if (id != null && !e.stack.hasTag()) out.put(d.id + "|" + id, new long[]{e.price, Math.round(e.sellUnit * 100)});
+            }
+        }
+        return out;
+    }
+
+    /** 편집기가 보내는 것과 같은 글: 그 품목의 값을 바꾸고 (자동 상품이면 직접 항목으로 옮김), exact 를 붙이거나 안 붙인다. */
+    private static String edited(String shop, String item, int price, boolean exact) throws Exception {
+        String content = com.rtshop.shop.ShopEditor.withAutoForTest(shop);
+        com.google.gson.JsonObject o = com.google.gson.JsonParser.parseString(content).getAsJsonObject();
+        com.google.gson.JsonObject hit = null;
+        for (String arr : new String[]{"items", "_auto"}) {
+            if (!o.has(arr)) continue;
+            for (com.google.gson.JsonElement el : o.getAsJsonArray(arr)) {
+                if (el.isJsonObject() && item.equals(el.getAsJsonObject().get("item").getAsString())) hit = el.getAsJsonObject();
+            }
+            if (hit != null && arr.equals("_auto")) {
+                o.getAsJsonArray("_auto").remove(hit);
+                hit.remove("_auto");
+                o.getAsJsonArray("items").add(hit);
+            }
+            if (hit != null) break;
+        }
+        if (hit == null) return null;
+        hit.addProperty("price", (double) price);
+        if (exact) hit.addProperty("exact", true);
+        return o.toString();
+    }
+
+    /** 고친 품목 말고 달라진 것: {개수, 사는 값이 5배가 된 것의 개수} + 보기 몇 개. */
+    private static int[] diff(java.util.Map<String, long[]> before, java.util.Map<String, long[]> now, String skipItem, StringBuilder sample) {
+        int changed = 0, five = 0;
+        for (java.util.Map.Entry<String, long[]> e : before.entrySet()) {
+            if (e.getKey().endsWith("|" + skipItem)) continue;
+            long[] n = now.get(e.getKey());
+            if (n != null && n[0] == e.getValue()[0] && n[1] == e.getValue()[1]) continue;
+            changed++;
+            if (n != null && n[0] >= e.getValue()[0] * 4.5 && n[0] <= e.getValue()[0] * 5.5) five++;
+            if (sample.length() < 260) {
+                sample.append(e.getKey()).append(' ').append(e.getValue()[0]).append('/').append(e.getValue()[1] / 100.0)
+                        .append("→").append(n == null ? "없음" : n[0] + "/" + n[1] / 100.0).append("; ");
+            }
+        }
+        for (String k : now.keySet()) {
+            if (!before.containsKey(k)) changed++;
+        }
+        return new int[]{changed, five};
+    }
+
+    private static void editorPrice(MinecraftServer server) {
+        String shop = "blacksmith", item = "minecraft:diamond_sword";
+        if (!com.rtshop.shop.ShopServer.shops().containsKey(shop)) return;
+        java.nio.file.Path file = com.rtshop.shop.ShopLoader.dir().resolve(shop + ".json");
+        byte[] keep;
+        try {
+            keep = java.nio.file.Files.readAllBytes(file);
+        } catch (Exception e) {
+            check("3.90.1 P-11 the shop file can be read for the editor check", false, e.toString());
+            return;
+        }
+        try {
+            java.util.Map<String, long[]> before = allPrices();
+            long[] was = before.get(shop + "|" + item);
+            if (was == null) {
+                check("3.90.1 P-11 the Equipment Merchant sells a diamond sword (needed for the editor check)", false, "not sold");
+                return;
+            }
+            // 예전 방식 (exact 없이 저장) — 사용자가 본 일을 다시 해 본다: 화면에 보이던 값을 조금만 고쳐 저장하면 무엇이 얼마나 바뀌는가
+            StringBuilder old = new StringBuilder();
+            for (String probe : new String[]{item, "minecraft:iron_sword", "minecraft:netherite_sword"}) {
+                long[] w = before.get(shop + "|" + probe);
+                if (w == null) continue;
+                int typedOld = (int) w[0] + 100;
+                String oldWay = edited(shop, probe, typedOld, false);
+                if (oldWay == null) continue;
+                com.rtshop.shop.ShopEditor.save(server, shop, oldWay);
+                java.util.Map<String, long[]> mid = allPrices();
+                StringBuilder sm = new StringBuilder();
+                int[] df = diff(before, mid, probe, sm);
+                long[] got = mid.get(shop + "|" + probe);
+                old.append(probe).append(" shown ").append(w[0]).append(" typed ").append(typedOld).append(" → sold for ").append(got == null ? -1 : got[0])
+                        .append(" (x").append(String.format(java.util.Locale.ROOT, "%.2f", (got == null ? 0 : got[0]) / (double) typedOld)).append("), buy-back ")
+                        .append(w[1] / 100.0).append("→").append(got == null ? -1 : got[1] / 100.0)
+                        .append(", other items changed ").append(df[0]).append(" (x5: ").append(df[1]).append(") ").append(sm).append(" || ");
+                java.nio.file.Files.write(file, keep);
+                com.rtshop.shop.ShopServer.reload(server);
+            }
+            SelfTest.info("P-11 the old way (a price typed in the editor was saved without \"exact\"): " + old);
+            // 지금 방식 (편집기가 exact 를 붙임): 적은 값 그대로, 그 품목의 매입가도 다른 품목도 그대로
+            int typed = (int) was[0] + 1000;
+            com.rtshop.shop.ShopEditor.save(server, shop, edited(shop, item, typed, true));
+            java.util.Map<String, long[]> after = allPrices();
+            StringBuilder list = new StringBuilder();
+            int[] df = diff(before, after, item, list);
+            long[] got = after.get(shop + "|" + item);
+            check("3.90.1 P-11 a price typed in the in-game shop editor is the price the shop charges (saved as exact: the weapon and gear mark-up is not multiplied onto it again), "
+                            + "its buy-back price stays, and no other item's price moves",
+                    got != null && got[0] == typed && got[1] == was[1] && df[0] == 0,
+                    "diamond sword " + was[0] + " typed " + typed + " → " + (got == null ? "gone" : got[0] + " buy-back " + was[1] / 100.0 + "→" + got[1] / 100.0)
+                            + ", others changed " + df[0] + " " + list + "| the old way: " + old);
+            // 매입가보다 싸게 적으면: 매입가로 (사서 되파는 돈벌이가 되지 않게)
+            java.nio.file.Files.write(file, keep);
+            int low = Math.max(1, (int) (was[1] / 100) / 2);
+            com.rtshop.shop.ShopEditor.save(server, shop, edited(shop, item, low, true));
+            long[] cheap = allPrices().get(shop + "|" + item);
+            check("3.90.1 P-11 a typed price below what the shop pays for the item is raised to that buy-back price (no buy-and-sell-back profit)",
+                    cheap != null && cheap[0] >= Math.ceil(cheap[1] / 100.0) && cheap[0] < was[0],
+                    "typed " + low + " → " + (cheap == null ? "gone" : cheap[0] + ", buy-back " + cheap[1] / 100.0));
+        } catch (Exception e) {
+            check("3.90.1 P-11 the editor check ran", false, e.toString());
+        } finally {
+            try {
+                java.nio.file.Files.write(file, keep);
+                java.nio.file.Files.deleteIfExists(file.resolveSibling(shop + ".json.bak"));
+            } catch (Exception ignored) {
+            }
+            com.rtshop.shop.ShopServer.reload(server);
         }
     }
 
