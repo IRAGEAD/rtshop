@@ -10,7 +10,7 @@
 
 [먼저 읽을 것]
 1. docs/HANDOFF.md — 1절 약속, 2절 올리는 법(시험 · 배포 · jar 받기), 3절 글 생성기, 4절 지금 상태, 7절 함정
-2. docs/worklist.md — 요청 기록 (맨 아래가 최신, 「3.90.1 에서 한 것 (2)」까지 끝남)
+2. docs/worklist.md — 요청 기록 (맨 아래가 최신, 「3.90.2 에서 한 것」까지 끝남, 그 아래 P-19 는 아직)
 3. docs/review_checklist.md — 내가 직접 확인할 목록
 
 [약속]
@@ -24,8 +24,8 @@
 - 보조 에이전트는 쓰지 마. 칭호 패시브 수치 상향은 취소된 요청이야.
 
 [지금 상태]
-- 3.90.1 까지 배포했어 (3.90.1 = 불씨의 비석 셰이더 모양 · 상점 편집기에서 고친 값이 2 ~ 5배가 되던 것 · 양산 음식 포만감 절반). 3.90.0 은 (불씨의 비석 리더보드 · 파티 화면/HUD 세 모양/윤곽/핑 · 카스 = Bosses of Mass Destruction 의 밤의 망령 · 보스 재도전권 · 인원별 보스 보정 · 납품 해금 장비의 조합법 풀기 · 안내서/대사 정리).
-- main 에서 v5-next38 가지를 새로 만들어서 시작해 줘.
+- 3.90.2 까지 배포했어 (3.90.2 = BOMD 의 나머지 세 보스를 야생의 월드 보스로. 3.90.1 = 불씨의 비석 셰이더 모양 · 상점 편집기에서 고친 값이 2 ~ 5배가 되던 것 · 양산 음식 포만감 절반). 3.90.0 은 (불씨의 비석 리더보드 · 파티 화면/HUD 세 모양/윤곽/핑 · 카스 = Bosses of Mass Destruction 의 밤의 망령 · 보스 재도전권 · 인원별 보스 보정 · 납품 해금 장비의 조합법 풀기 · 안내서/대사 정리).
+- main 에서 v5-next39 가지를 새로 만들어서 시작해 줘.
 - 기본 시험의 화면 점검에서 늘 나오는 실패 5건(강화 룬 판 1건 · 마법 뽑기 4건)은 모드가 없는 환경이라 생기는 것이니 그대로 둬.
 
 [이번에 할 일]
@@ -51,7 +51,7 @@
 ## 2. 저장소와 올리는 법
 
 - 저장소: GitHub `IRAGEAD/rtshop` (Forge 1.20.1 모드 "RT Shop"). 배포 가지 **main** (v5 는 main 과 같게 맞춰 둠).
-- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.90.1 = v5-next37, 다음은 v5-next38).
+- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.90.2 = v5-next38, 다음은 v5-next39).
   시험이 다 통과하면 `git fetch origin main && git merge-base --is-ancestor FETCH_HEAD HEAD && git push origin HEAD:main` (main 이 조상인지 먼저 확인), 그다음 `git push origin HEAD:v5`.
 - 커밋 메시지 끝에는 그 세션이 알려 주는 귀속 줄(Co-Authored-By …, Claude-Session …)을 붙입니다.
 - **시험(CI)**: `.github/workflows/build.yml` — build(기본 서버·클라이언트 자체 점검, 약 12분) · integration · inspect · fullpack(모드팩 전체에서 점검 + 스크린샷, 약 30~40분).
@@ -94,7 +94,8 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 - **(11-30) 3.90.2 — P-18 BOMD 의 나머지 세 보스를 야생의 월드 보스로** (worklist 「3.90.2 에서 한 것」, 작업 가지 v5-next38).
   structures.json offVersion 3 (리치의 탑만 off, 세 세트 5배 간격) · bomd.json 2판 (noOtherBosses=false, reward*) · compat/BomdRules.onBossDeath → dropReward (한 벌, 플레이어가 잡았을 때만).
-  모드 아이템은 계속 막음. 안내서 「월드 보스」 쪽. 시험: RUN_3902
+  모드 아이템은 계속 막음. 안내서 「월드 보스」 쪽. 시험 run 46291902394 (0c00747): 모드팩 서버 1167 · 화면 395 · 셰이더 9 + Photon 9 모두 통과, 기본 서버 통과 · 화면 늘 그런 5건, integration 통과.
+  3.90.1 은 11-30 03:40 에 보냄 (main 9959691). 다음 일: **P-19 무기 RPG · PvP 균형** — 수치를 표로 뽑아 안 2 ~ 3개를 보여 준 뒤 사용자가 고른 것으로 (작업 가지 v5-next39).
 
 - **(11-30) 3.90.1 올림 · 보냄 — P-10 불씨의 비석이 셰이더(Photon)에서 까만 판으로 보이던 것 · P-11 상점 편집기에서 고친 값에 장비 값 올리기가 또 곱해지던 것** (worklist 의 「3.90.1 에서 한 것」 두 묶음).
   P-11 의 열쇠: 상점 파일 items 의 `"exact": true` (ShopLoader.applyExactLater — 자동 규칙이 올리는 물건이면 자동 그대로 값을 매긴 뒤 사는 값만 덮음, Price.exactPrice · 직접 항목이면 Price.exact 로 배수만 건너뜀).
