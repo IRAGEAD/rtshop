@@ -93,7 +93,7 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 ## 4. 지금 상태
 
 - **(11-30) 3.90.3 — P-19 PvP 전용 피해 규칙** (worklist 「3.90.3 에서 한 것」, 작업 가지 v5-next39, 수치 표 docs/balance_weapons_p19.md).
-  pvp/PvpBalance: 격차 지수 0.5 (기준 공격력 속성 7) · 전체 0.7 · 한 방 상한 최대 체력의 50% — pvp.json 3판 balance*. RPG(몹 상대)는 그대로. 무기별 수치는 손대지 않음.
+  pvp/PvpBalance: 격차 지수 0.5 (기준 공격력 속성 6 = 철 검) · 전체 0.7 · 한 방 상한 최대 체력의 50% — pvp.json 3판 balance*. RPG(몹 상대)는 그대로. 무기별 수치는 손대지 않음.
   시험: RUN_3903
 
 - **(11-30) 3.90.2 — P-18 BOMD 의 나머지 세 보스를 야생의 월드 보스로** (worklist 「3.90.2 에서 한 것」, 작업 가지 v5-next38).

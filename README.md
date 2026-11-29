@@ -186,7 +186,7 @@ NPC 를 없애려면 크리에이티브 모드에서 `/kill @e[type=villager,dis
 - PvP 가능한 곳을 벗어나거나 마을에 들어오면 **저절로 꺼집니다**. PvP 로 때리거나 맞은 뒤 10초(`combatSeconds`) 동안은 끌 수 없습니다 (도망치며 끄기 방지).
 - **PvP 표시(HUD)**: 켜짐(붉은 칼, "PvP ON") / 꺼짐(방패, "PvP OFF")과 지금 있는 곳(안전 구역 · PvP 가능 구역 · PvP 불가 지역)을 보여 줍니다. `/rtshop hud` 에서 Gold·퀘스트 표시처럼 위치·크기·글꼴·글자 크기·숨김을 바꿉니다 (Tab 으로 세 HUD 를 차례로 고름).
 - **(3.90.3) PvP 전용 피해**: 플레이어끼리의 피해만 따로 셉니다 (몹에게 주는 피해는 그대로). `pvp.json` 의 `balance`(기본 켜짐) —
-  `balanceGapExponent` 0.5: 무기 힘의 배수(철 검의 공격력 속성 `balanceReferenceAttack` 7 기준)를 이 지수만큼만 인정 → 최상급 무기 +11 이 철 검의 약 2배 (1 = 압축 없음),
+  `balanceGapExponent` 0.5: 무기 힘의 배수(철 검의 공격력 속성 `balanceReferenceAttack` 6 기준)를 이 지수만큼만 인정 → 최상급 무기 +11 이 철 검의 약 2배 (1 = 압축 없음),
   `balanceDamageScale` 0.7: 전체 피해 70%, `balanceHitCapPct` 50: 한 번의 피해는 맞는 사람 최대 체력의 50% 까지 (0 = 상한 없음). 근접 · 화살 · 주문 · 기술 · 소환수 모두.
 - **OP 설정** (`config/rtshop/pvp.json` 에 저장):
   - `/rtshop pvp` 상태 보기 · `/rtshop pvp outside on|off` 마을 밖 PvP 허용/불가

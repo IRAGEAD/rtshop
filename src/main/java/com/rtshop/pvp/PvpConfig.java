@@ -62,12 +62,12 @@ public final class PvpConfig {
     public int petDownSeconds = 60;
     /**
      * 3.90.3 (P-19, 사용자 11-30 03:03 · 답 04:0x): 플레이어끼리의 피해만 따로 맞춘다 (pvp/PvpBalance) — 몹에게 주는 피해는 그대로.
-     * balanceGapExponent: 무기 힘의 배수 r (기준 = balanceReferenceAttack, 철 검의 공격력 속성 7) 에서 r^이 값만 인정 (0.5 → 최상급 +11 이 철 검의 약 2배, 1 = 압축 없음).
+     * balanceGapExponent: 무기 힘의 배수 r (기준 = balanceReferenceAttack, 철 검의 공격력 속성 6 = 기본 1 + 무기 5) 에서 r^이 값만 인정 (0.5 → 최상급 +11 이 철 검의 약 2배, 1 = 압축 없음).
      * balanceDamageScale: PvP 피해 전체 배율 (0.7 = 70%). balanceHitCapPct: 한 번의 피해가 맞는 사람 최대 체력의 이 % 를 넘지 않음 (0 = 상한 없음).
      */
     public boolean balance = true;
     public double balanceGapExponent = 0.5;
-    public double balanceReferenceAttack = 7.0;
+    public double balanceReferenceAttack = 6.0;
     public double balanceDamageScale = 0.7;
     public double balanceHitCapPct = 50;
     public final List<Zone> zones = new ArrayList<>();
@@ -113,7 +113,7 @@ public final class PvpConfig {
         help.add("zones: PvP 가능 구역(safe: false)·안전 구역(safe: true). 게임 안에서 /rtshop pvp pos1, pos2, zone add <이름> [safe] 로 만듭니다.");
         help.add("combatSeconds: PvP 로 때리거나 맞은 뒤 이 시간 동안은 PvP 를 끌 수 없습니다 · switchSeconds: 켜고 끄기 사이 최소 간격");
         help.add("petGuard: 남의 펫은 때리는 사람과 주인이 둘 다 PvP 를 켰을 때만 맞고, 그때도 죽지 않고 petDownSeconds 초 동안 빈사 상태(움직이지 못하고 더 맞지 않음)가 됩니다 (3.86)");
-        help.add("balance (3.90.3): 플레이어끼리의 피해만 따로 맞춥니다 (몹에게 주는 피해는 그대로). balanceGapExponent: 무기 힘의 배수(철 검 = balanceReferenceAttack 7 기준)에서 "
+        help.add("balance (3.90.3): 플레이어끼리의 피해만 따로 맞춥니다 (몹에게 주는 피해는 그대로). balanceGapExponent: 무기 힘의 배수(철 검 = balanceReferenceAttack 6 기준)에서 "
                 + "이 지수만큼만 인정 (0.5 → 최상급 +11 무기가 철 검의 약 2배, 1 = 압축 없음) · balanceDamageScale: PvP 피해 전체 배율 (0.7 = 70%) · "
                 + "balanceHitCapPct: 한 번의 피해가 맞는 사람 최대 체력의 이 % 를 넘지 않음 (0 = 상한 없음). 근접 · 화살 · 주문 · 기술 모두.");
         o.add("_설명", help);

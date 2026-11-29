@@ -137,13 +137,13 @@ final class Test390 {
         ServerLevel level = server.overworld();
         com.rtshop.pvp.PvpConfig c = com.rtshop.pvp.PvpConfig.get();
         com.rtshop.pvp.PvpConfig d = new com.rtshop.pvp.PvpConfig();
-        // 규칙의 셈: 철 검(r = 1) 70%, 최상급 +11 (공격력 속성 30, r ≈ 4.3) 은 철 검의 약 2배, 네더라이트 검 +0 (속성 9) 은 약 1.13배
-        double iron = com.rtshop.pvp.PvpBalance.factor(1.0, d) * 7.0, top = com.rtshop.pvp.PvpBalance.factor(30.0 / 7.0, d) * 30.0, neth = com.rtshop.pvp.PvpBalance.factor(9.0 / 7.0, d) * 9.0;
+        // 규칙의 셈: 철 검(공격력 속성 6, r = 1) 70%, 최상급 +11 (속성 27, r = 4.5) 은 철 검의 약 2.1배, 네더라이트 검 +0 (속성 8) 은 약 1.15배
+        double iron = com.rtshop.pvp.PvpBalance.factor(1.0, d) * 6.0, top = com.rtshop.pvp.PvpBalance.factor(27.0 / 6.0, d) * 27.0, neth = com.rtshop.pvp.PvpBalance.factor(8.0 / 6.0, d) * 8.0;
         boolean math = d.balance && Math.abs(d.balanceGapExponent - 0.5) < 1e-9 && Math.abs(d.balanceDamageScale - 0.7) < 1e-9 && Math.abs(d.balanceHitCapPct - 50) < 1e-9
-                && Math.abs(iron - 4.9) < 1e-6 && top / iron > 1.9 && top / iron < 2.15 && neth / iron > 1.1 && neth / iron < 1.16
+                && Math.abs(d.balanceReferenceAttack - 6.0) < 1e-9 && Math.abs(iron - 4.2) < 1e-6 && top / iron > 1.9 && top / iron < 2.2 && neth / iron > 1.1 && neth / iron < 1.2
                 && com.rtshop.pvp.PvpBalance.capped(30F, 20F, d) == 10F && com.rtshop.pvp.PvpBalance.capped(5F, 20F, d) == 5F;
         check("3.90.3 P-19 player-versus-player damage has its own rules: 70% overall, the gap between weapons is squeezed (the best weapon at +11 hits about twice an iron sword instead of four times, "
-                        + "a plain netherite sword about 1.13 times) and one hit never takes more than half of the target's maximum health",
+                        + "a plain netherite sword about 1.15 times) and one hit never takes more than half of the target's maximum health",
                 math, "iron " + iron + " top " + top + " (x" + String.format(java.util.Locale.ROOT, "%.2f", top / iron) + ") netherite x" + String.format(java.util.Locale.ROOT, "%.3f", neth / iron));
         // 실제 피해 길: 플레이어 → 플레이어만 바뀌고, 플레이어 → 몹은 그대로
         FakePlayer a = fake(level, "rt_pvp3903a"), b = fake(level, "rt_pvp3903b");
