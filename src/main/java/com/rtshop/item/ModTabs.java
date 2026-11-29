@@ -27,6 +27,7 @@ public final class ModTabs {
                 for (RegistryObject<Item> ro : ModItems.ITEMS.getEntries()) out.accept(ro.get());
                 for (RegistryObject<Item> ro : com.rtshop.magic.MagicRegistry.ITEMS.getEntries()) out.accept(ro.get());
                 for (RegistryObject<Item> ro : com.rtshop.job.CookPotions.ITEMS.getEntries()) out.accept(ro.get());   // 3.87: 요리사의 물약
+                for (RegistryObject<Item> ro : com.rtshop.rules.DeathPenalty.ITEMS.getEntries()) out.accept(ro.get());   // 3.88: 부활 회복약
             })
             .build());
 
@@ -37,6 +38,6 @@ public final class ModTabs {
     /** 점검용: 탭에 들어가는 아이템 수. */
     public static int countForTest() {
         return ModItems.ITEMS.getEntries().size() + com.rtshop.magic.MagicRegistry.ITEMS.getEntries().size()
-                + com.rtshop.job.CookPotions.ITEMS.getEntries().size();
+                + com.rtshop.job.CookPotions.ITEMS.getEntries().size() + com.rtshop.rules.DeathPenalty.ITEMS.getEntries().size();
     }
 }

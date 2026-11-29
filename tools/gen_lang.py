@@ -732,7 +732,7 @@ NEW = {
  "rtshop.msg.story_locked": ("이 장비는 메인 스토리 %s을 마치면 살 수 있습니다.", "This gear unlocks once you are past %s of the main story."),
  "rtshop.gate.ch1": ("1장", "Chapter 1"),
  "rtshop.gate.ch1_mid": ("1장 중반", "mid-Chapter 1"),
- "rtshop.economy.death_story_boss": ("이야기 보스와의 싸움에서 쓰러졌습니다. 소지금은 잃지 않았습니다.", "You fell fighting a story boss. You kept your Gold."),
+ "rtshop.economy.death_story_boss": ("이야기 보스와의 싸움에서 쓰러졌습니다. 소지금은 잃지 않았고, 부활 후유증도 없습니다.", "You fell fighting a story boss. You kept your Gold, and there is no Revival Sickness."),
  "item.rtshop.scylla_clue": ("이상한 단서", "Strange Clue"),
  "item.rtshop.scylla_clue.desc1": ("어딘가 폭풍 냄새가 난다.", "It smells faintly of a storm."),
  "item.rtshop.scylla_clue.desc2": ("쓰기: 수첩에 기록 · 웅크리고 쓰기: 수첩 보기 · 들고 주민에게 말 걸기: 소문 묻기", "Use: record · Sneak+use: notebook · Hold and talk to a villager: ask"),
@@ -2141,6 +2141,17 @@ NEW = {
  "rtshop.bgm.status.on": ("배경 음악: 켜짐 (%s%%) · 낮 「Welcome to Oakhaven」 · 밤 「Whispers of the Elderwood」", "Background music: on (%s%%) · day \"Welcome to Oakhaven\" · night \"Whispers of the Elderwood\""),
  "rtshop.bgm.status.off": ("배경 음악: 꺼짐 (게임 본래의 음악이 흐릅니다)", "Background music: off (the game's own music plays)"),
  "rtshop.bgm.status.help": ("/bgm off 끄기 · /bgm on 켜기 · /bgm 0~100 소리 크기 · 게임의 '음악 및 소리' 설정 화면에서도 바꿀 수 있습니다", "/bgm off · /bgm on · /bgm 0-100 for the volume · also in the game's Music & Sounds settings"),
+ # ---- 3.88: 데스 페널티 · 부활 회복약 (사용자 11-29 N-17 "다")
+ "item.rtshop.revival_remedy": ("부활 회복약", "Revival Remedy"),
+ "item.rtshop.revival_remedy.tip": ("마시면 부활 후유증이 바로 낫습니다", "Cures Revival Sickness at once"),
+ "item.rtshop.revival_remedy.tip2": ("부활 후유증: 쓰러졌다 일어난 뒤 최대 체력 −%s%% · 이동 속도 −%s%%", "Revival Sickness: after falling, max health −%s%% and speed −%s%%"),
+ "effect.rtshop.revival_sickness": ("부활 후유증", "Revival Sickness"),
+ "rtshop.revival.sick": ("부활 후유증: %s 동안 최대 체력 −%s%% · 이동 속도 −%s%%. 잡화점의 「부활 회복약」을 마시면 바로 낫습니다.",
+                         "Revival Sickness: max health −%2$s%% and speed −%3$s%% for %1$s. A Revival Remedy from the general store cures it at once."),
+ "rtshop.revival.cured": ("부활 후유증이 나았습니다.", "Your Revival Sickness is cured."),
+ "rtshop.revival.not_sick": ("부활 후유증이 없어 마실 필요가 없습니다.", "You have no Revival Sickness to cure."),
+ "rtshop.revival.minutes": ("%s분", "%s min"),
+ "rtshop.revival.seconds": ("%s초", "%s s"),
 }
 ko = dict(ko_old); en = dict(en_old)
 for k, (a, b) in NEW.items():

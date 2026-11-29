@@ -32,6 +32,7 @@ public class RtShop {
         ModItems.ITEMS.register(bus);
         com.rtshop.magic.MagicRegistry.register(bus);
         com.rtshop.job.CookPotions.register(bus);   // 3.87: 요리사의 물약 · 효과 · 직업 조합법
+        com.rtshop.rules.DeathPenalty.register(bus);   // 3.88: 부활 후유증 · 부활 회복약
         com.rtshop.item.ModTabs.register(bus);
         com.rtshop.story.Companions.register(bus);
         com.rtshop.rules.LootRules.init();

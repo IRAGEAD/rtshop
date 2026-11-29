@@ -1136,7 +1136,7 @@
   "rtshop.quest.obj.structure": "찾아가기: %s",
   "rtshop.quest.obj.advancement": "이루기: %s",
   "rtshop.quest.obj.dimension": "들어가기: %s",
-  "rtshop.economy.death_story_boss": "이야기 보스와의 싸움에서 쓰러졌습니다. 소지금은 잃지 않았습니다.",
+  "rtshop.economy.death_story_boss": "이야기 보스와의 싸움에서 쓰러졌습니다. 소지금은 잃지 않았고, 부활 후유증도 없습니다.",
   "rtshop.msg.story_locked": "이 장비는 메인 스토리 %s을 마치면 살 수 있습니다.",
   "rtshop.qedit.type_structure": "구조물",
   "rtshop.qedit.type_advancement": "발전과제",
@@ -2262,5 +2262,14 @@
   "rtshop.bgm.slider.tip": "낮에는 「Welcome to Oakhaven」, 밤에는 「Whispers of the Elderwood」가 흐릅니다. 게임의 '음악' 소리 크기에 이 비율을 곱합니다. 맨 왼쪽(0)이면 꺼지고 게임 본래의 음악이 흐릅니다. /bgm 으로도 바꿀 수 있습니다.",
   "rtshop.bgm.status.on": "배경 음악: 켜짐 (%s%%) · 낮 「Welcome to Oakhaven」 · 밤 「Whispers of the Elderwood」",
   "rtshop.bgm.status.off": "배경 음악: 꺼짐 (게임 본래의 음악이 흐릅니다)",
-  "rtshop.bgm.status.help": "/bgm off 끄기 · /bgm on 켜기 · /bgm 0~100 소리 크기 · 게임의 '음악 및 소리' 설정 화면에서도 바꿀 수 있습니다"
+  "rtshop.bgm.status.help": "/bgm off 끄기 · /bgm on 켜기 · /bgm 0~100 소리 크기 · 게임의 '음악 및 소리' 설정 화면에서도 바꿀 수 있습니다",
+  "item.rtshop.revival_remedy": "부활 회복약",
+  "item.rtshop.revival_remedy.tip": "마시면 부활 후유증이 바로 낫습니다",
+  "item.rtshop.revival_remedy.tip2": "부활 후유증: 쓰러졌다 일어난 뒤 최대 체력 −%s%% · 이동 속도 −%s%%",
+  "effect.rtshop.revival_sickness": "부활 후유증",
+  "rtshop.revival.sick": "부활 후유증: %s 동안 최대 체력 −%s%% · 이동 속도 −%s%%. 잡화점의 「부활 회복약」을 마시면 바로 낫습니다.",
+  "rtshop.revival.cured": "부활 후유증이 나았습니다.",
+  "rtshop.revival.not_sick": "부활 후유증이 없어 마실 필요가 없습니다.",
+  "rtshop.revival.minutes": "%s분",
+  "rtshop.revival.seconds": "%s초"
 }
