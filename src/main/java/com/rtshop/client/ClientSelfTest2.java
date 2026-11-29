@@ -2967,8 +2967,15 @@ final class ClientSelfTest2 {
         add(mc -> {
             ShopScreen s = mc.screen instanceof ShopScreen x ? x : null;
             boolean creative = mc.player != null && mc.player.isCreative();
+            int locked = s == null ? -1 : s.storyLockedEntriesForTest();
             check("3.86 M-53 items that open later in the story show as a dark shape with a ? (not their name or picture)",
-                    s != null && (creative || s.mysteryRowsForTest() > 0), s == null ? String.valueOf(mc.screen) : creative + " " + s.mysteryRowsForTest() + " of " + s.rowsForTest());
+                    s != null && (creative || s.mysteryRowsForTest() == locked), s == null ? String.valueOf(mc.screen)
+                            : creative + " " + s.mysteryRowsForTest() + " of " + s.rowsForTest() + " rows, " + locked + " locked");
+            // 스크린샷에 ? 칸이 보이도록 첫 ? 줄까지 내린다 (없으면 그대로)
+            if (s != null) s.scrollToMysteryForTest();
+            waitTicks(5);
+        });
+        add(mc -> {
             shot(mc, "386_shop_mystery");
             mc.setScreen(null);
             waitTicks(5);

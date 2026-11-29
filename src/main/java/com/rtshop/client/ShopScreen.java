@@ -956,11 +956,29 @@ public class ShopScreen extends Screen implements NpcButtons.Host {
         ps.popPose();
     }
 
+    /** 점검용: 이 상점에서 이야기를 더 해야 살 수 있는 품목 수 (보이는 줄과 상관없이). */
+    public int storyLockedEntriesForTest() {
+        int n = 0;
+        for (ShopData.Entry e : data.entries) if (e.buyable && StoryClient.lockedChapter(e.stack) != null) n++;
+        return n;
+    }
+
     /** 점검용: 지금 보이는 구매 줄 가운데 ? 로 가린 줄의 수. */
     public int mysteryRowsForTest() {
         int n = 0;
         for (Row r : rows) if (mystery(r)) n++;
         return n;
+    }
+
+    /** 점검용 (스크린샷): ? 로 가린 첫 줄이 화면 위쪽에 오도록 내린다. 그런 줄이 없으면 false. */
+    public boolean scrollToMysteryForTest() {
+        for (int i = 0; i < rows.size(); i++) {
+            if (!mystery(rows.get(i))) continue;
+            int line = i / Math.max(1, cols());
+            scroll = Math.max(0, Math.min(maxScroll(), Math.max(0, line - 1) * rowStep()));
+            return true;
+        }
+        return false;
     }
 
     /** 3.85: 칸에 겹쳐 쓰는 짧은 잠금 글 ("마법사 전용"). */

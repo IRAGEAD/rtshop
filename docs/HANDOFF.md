@@ -59,6 +59,18 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(11-29) 3.86.0 올림 · 보냄 — 11-29 요청 목록 3단계: M-21 · 31 · 50/57 · 53 · 58 · 63** (worklist 의 「3.86.0 에서 한 것」).
+  main = (배포 뒤 채움), 마지막 시험 run (채움).
+  남은 것: 3.87 = 요리사 포션 23/65 · 요리사 음식 24/61 · 요리사 퀘스트 44 · 직업 퀘스트 다시 짜기 27/49, 3.88 = 파티 화면 · 윤곽 · 핑 36 (시안 먼저) · 20 나머지.
+  **기다리는 것: M-22 리더보드 블록 모양(가 게시판형 · 나 비석형 · 다 홀로그램형, 추천 가 — tools/gen_leaderboard_mock.py), M-67 의 답(① 돈 구멍 · ② 귀가권 · ③ 비마법사 주문 위력).**
+  새 아이템 rtshop:casino_chip (TooltipItem) · 새 기본 상점 casino_exchange (ShopLoader.ADDED) · 이어 붙이기 gacha_shop+gacha_shop_casino@1 (ShopLoader.APPENDED, 티켓 판매원에 칩 칸).
+  카지노 베팅: data/roulettecasino/tags/items/bets.json = 칩, not_bets.json = 바닐라 광물 18개 + forge 주괴 · 보석 · 블록 · 원석 · 조각 · 가루 (MineVegas 의 CasinoBets.accepts: not_bets → 아님, bets → 베팅, 저장 블록이 있는 모드 아이템 → 베팅).
+  새 클래스: pvp/PetGuard (남의 펫 — Pvp.denyReason 을 주인에게 대어 봄, 죽음은 막고 빈사 DOWN_TAG) · test/Test386 · test/Test386Casino.
+  QuestDef.ItemReward 에 nbt (`id{SNBT}` = stackOf) · late (전에 끝낸 사람에게도 접속 때 한 번: QuestManager.grantLateRewards, 받은 표시 lateFlag).
+  RaidConfig.art (비우면 이그니스 → 불의 군주 그림, 그 밖 → 보스 없는 제단 raid_altar.png, tools/gen_raid_art.py) · LandConfig.plotFillWater · PvpConfig.petGuard · petDownSeconds.
+  상점 화면: 이야기 잠금 품목(storyLock)은 구매 화면에서 그림자 + ? + 「n장 이후」(ShopScreen.mystery).
+  - 함정: 빌드 환경(모드 없음)에는 이야기 잠금 품목이 없다 → 화면 점검은 "? 줄 수 = 잠긴 품목 수" 로 본다 (0 = 0 도 통과).
+
 - **(11-29 08:15) 3.85.0 올림 · 보냄 — 11-29 요청 목록 2단계: 퀘스트 쪽 M-5 · 6 · 7 · 14 · 32 · 33 · 40 · 41 · 43 · 52 + 엘리스의 마법 상점 M-18 · 46 · 48 · 60** (worklist 의 「3.85.0 에서 한 것」).
   main = a4e6411, 배포 run 46199751572, 마지막 시험 run 46196750621: 모드팩 서버 1052 · 화면 373 · 셰이더 8 모두 통과, 빌드 서버 971 · 화면 늘 그런 5건.
   마법 상점 값 (모드팩): 잉크 1,500 · 4,000 · 12,000 · 60,000 · 300,000 G, 마법서 구리 435 · 철 3,300 · 금 7,200 · 다이아몬드 28,350 · 네더라이트 137,050 G
