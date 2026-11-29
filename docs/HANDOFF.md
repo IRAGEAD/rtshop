@@ -1,6 +1,39 @@
-# 이어받기 안내 (2026-11-27 아침, 3.65.0 올린 뒤)
+# 이어받기 안내 (2026-11-29 저녁, 3.89.0 올린 뒤)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
+
+## 0. 새 세션을 여는 글 (사용자가 붙여 넣는 지시문, 11-29 N-27)
+
+```
+마인크래프트 모드팩 「RT1 - 2」에 들어가는 RT Shop 모드(Forge 1.20.1) 작업을 이어서 해 줘.
+저장소는 GitHub IRAGEAD/rtshop 이야. 쓰기 권한으로 붙여 줘.
+
+[먼저 읽을 것]
+1. docs/HANDOFF.md — 1절 약속, 2절 올리는 법(시험 · 배포 · jar 받기), 3절 글 생성기, 4절 지금 상태, 7절 함정
+2. docs/worklist.md — 요청 기록 (맨 아래가 최신, 「3.89.0 에서 한 것」까지 끝남)
+3. docs/review_checklist.md — 내가 직접 확인할 목록
+
+[약속]
+- 답은 항상 한국어로 해 줘. 나는 코딩을 몰라서 빌드 · 시험 · 배포를 모두 맡길게.
+- 일을 시작하기 전에 예상 소요 시간을 먼저 알려 주고, 단계별로 요약해 줘.
+- 과정과 시험 결과에 문제가 없으면 허락을 묻지 말고 다음 단계로 계속 진행해 줘.
+- 배포할 때마다 jar 파일과 한국어 요약을 보내 줘. 여러 요청은 한 판으로 묶어 줘.
+- 새 요청은 받자마자 docs/worklist.md 에 적고 커밋해 줘.
+- 디자인은 그림 시안을 여러 개 보여 주고 내가 고르게 해 줘. 밸런스 수치는 내가 고른 뒤에만 바꿔 줘.
+- 게임 음악은 만들지 말고 내가 준 파일만 써 줘. 마을 이름은 베스탈리아야.
+- 보조 에이전트는 쓰지 마. 칭호 패시브 수치 상향은 취소된 요청이야.
+
+[지금 상태]
+- 3.89.0 까지 배포했어 (장비 상인 납품 해금 · 강화 모루와 룬 제단을 상점에서 빼기 · 플레이어 데이터 초기화 명령 /rtshop wipeplayers).
+- main 에서 v5-next36 가지를 새로 만들어서 시작해 줘.
+- 기본 시험의 화면 점검에서 늘 나오는 실패 5건(강화 룬 판 1건 · 마법 뽑기 4건)은 모드가 없는 환경이라 생기는 것이니 그대로 둬.
+
+[이번에 할 일]
+1. 리더보드 「아 · 불씨의 비석」 만들기 — 이미 고른 시안 tools/gen_leaderboard_mock6.py 그대로 (모양은 HANDOFF 4절 3.87 항목)
+2. M-36 파티 화면 · 윤곽 · 핑 — 시안 그림부터 보여 주고, 내가 고르면 만들기
+3. M-20 나머지
+4. 술집(Tavern) 칵테일이 남는 게 커 보이는 문제(3.88 보고)는 고칠지 먼저 나에게 물어봐 줘
+```
 
 ## 1. 사용자와의 약속 (꼭 지킬 것)
 
@@ -13,7 +46,8 @@
 - 여러 요청은 따로따로가 아니라 **한 판으로 묶어** jar 하나로 보냅니다.
 - **작업 중에 사용자의 추가 요청이 여러 번 옵니다** (3.64.0 때는 한 판 사이에 일곱 번). 받는 즉시 `docs/worklist.md` 에 적고, 한 일은 그때그때 커밋합니다 — 3.64.0 작업 중 진행 기록 일부를 놓쳐 "받은 적 없는 요청"이라고 잘못 답했다가 정정한 일이 있었습니다(칭호 수치). 답하기 전에 `git status` · `git diff` 로 작업 폴더를 먼저 봅니다.
 - **칭호 패시브(효과) 수치 상향은 사용자가 취소했습니다** (11-26 23:28). 다시 요청받기 전에는 `rank/Ranks.java` 의 수치를 올리지 않습니다.
-- 새 세션을 여는 글의 "이번에 할 일: (예: …)" 줄은 **예시일 뿐**입니다 (11-26: 사용자는 주식 · 히든 직업 · NPC 외형 가운데 아무것도 고르지 않았다고 분명히 함). 사용자가 직접 고른 말이 없으면 6절의 "기다리는 것"은 만들지 않습니다.
+- 옛 지시문의 "이번에 할 일: (예: …)" 줄은 **예시일 뿐**이었습니다 (11-26: 사용자는 주식 · 히든 직업 · NPC 외형 가운데 아무것도 고르지 않았다고 분명히 함). 사용자가 직접 고른 말이 없으면 6절의 "기다리는 것"은 만들지 않습니다.
+  0절의 지시문(11-29, N-27)의 「이번에 할 일」은 사용자가 이미 정한 일입니다 (리더보드는 11-29 10:39 에 「아」로 고름, 파티 화면은 시안부터).
 - 한도를 아끼려면: 긴 출력을 화면에 찍지 말고(`| tail`, `| cut -c1-200`), 스크린샷은 꼭 필요한 것만 잘라서 봅니다.
 
 ## 2. 저장소와 올리는 법
@@ -59,6 +93,21 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   - 용어: Surveyor(조사대원), Survey Corps, the Order (of the Embers), Memory Gate, First Flame, Undying Ember, the Chronicle, Ashen Band, Captain Roran, Archivist Isabel, Elder Erwin, Oscar the Fisher, Bram the Smith, Haru the Town Clerk, name tag(명패), Hors, Helvar, Sirok, Skor, Nerakyss, Malkuth, Geburah, Chesed, Belloc, Orel, Isle of Dawn, Underworld Arena, King of the Furnace, Ignited Revenant, tomb chamber, Island of the Scale. "[모드] …" 머리와 `{key:…}` 는 그대로 둡니다.
 
 ## 4. 지금 상태
+
+- **(11-29 17:40) 3.89.0 올림 · 보냄 — 11-29 요청 (15:52 · 16:04 · 16:24 · 16:25 · 16:29): N-22 ~ N-27** (worklist 의 「3.89.0 에서 한 것」, 점검 목록 3.89).
+  시험 run 46239092952 (7d8cf2b9): 모드팩 서버 1123 · 화면 384 · 셰이더 8 모두 통과, 기본 서버 1034 · 화면 늘 그런 5건, integration 1054.
+  그 뒤 작은 고침 두 번(410c7176 · 89bb8f46: 상인이 사 주지 않는 품목은 잠그지 않음 · 초기화가 다른 모드 기록도 옮김)은 기본 시험 run 46240368264 · 46241980558 로 확인.
+  - 납품 해금 N-23 · N-24: shop/ShopUnlocks (kind = NONE · STACK · CRAFT, 상점 blacksmith 만, 광물 · 강화 칸은 need() 개 (stackAmounts: 네더라이트 주괴 · 조각 16, 그 밖 한 묶음),
+    장비 무늬 craftItems = minecraft:* · epicfight:*@weapon,ranged · wizards/paladins 의 *staff* *wand* · irons_spellbooks 의 *staff* *wand* *cane* lightning_rod,
+    만들었는가 = 통계 Stats.ITEM_CRAFTED (가짜 플레이어는 통계가 오르지 않아 시험에서 setValue), 만들 수 있는가 = 조합대 · 대장장이 조합법의 결과물 (RecipeManager 가 바뀌면 다시 셈)).
+    납품 몫은 deliveryPay 0.25 (ShopServer.sellVariant 가 ShopUnlocks.delivering 만큼 나눠 셈, 0 G 납품도 판 것: long[] 세 칸), 기록 world/data/rtshop_shop_unlocks.dat.
+    화면: ShopData.entryLocks ("lang 키|인수…", 보는 사람마다 openShop 에서 copyView), ShopLocksPacket (팔 때마다), ShopScreen.Row.deliveryLock, ShopNet PROTOCOL 24.
+  - N-26: ItemPolicy.NEVER_IN_SHOP (WorldRules.ANVIL_KEY · ALTAR_KEY) — item_policy.json 이 꺼져 있어도 상점에 없음.
+  - N-25: rules/PlayerWipe — 표시 파일 <월드>/rtshop_wipe_pending.json, ServerAboutToStart 에서 옮기기 (PLAYER_DIRS 의 파일 · RT_FILES 17개 · DIORAMA_FILES · extraPaths),
+    <월드>/rtshop_world.json (wipeGeneration · mapId), ServerStarted 에서 LandData.wipePlayers, PlayerShopBlockEntity.onLoad 가 wipeGen 비교, 접속 · 차원 이동 · 부활 때
+    xaeroworldmap:main · xaerominimap:main 으로 레벨 ID (바이트 0 + int) — Diorama 0.12 는 멀티 서버에서 이것으로 지도 폴더를 고름 (싱글 · LAN 주인은 diorama-world-id.txt).
+    모드팩 세계 폴더 목록은 CI 결과 가지의 world-files.txt · world-files-client.txt.
+  **다음**: 0절의 「이번에 할 일」 (리더보드 「아 · 불씨의 비석」 · M-36 파티 화면 시안 · M-20 나머지 · 칵테일 이익 문의).
 
 - **(11-29 16:40) 3.88.0 올림 · 보냄 — 11-29 요청 (12:27 · 12:30 · 13:08 · 14:20 · 15:42 · 15:50): N-11 ~ N-21** (worklist 의 「3.88.0 에서 한 것」, 점검 목록 3.88).
   마지막 시험 run 46236125869: 모드팩 서버 1113 · 화면 381 · 셰이더 8 모두 통과, 기본 서버 1024 · 화면 늘 그런 5건, 모드 몇 개 서버(integration) 1044.

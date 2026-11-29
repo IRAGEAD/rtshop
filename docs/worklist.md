@@ -1203,3 +1203,4 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   player_wipe.json extraPaths 를 <월드>/rtshop_wipe_backup/<시각>/ 으로 옮김 (되돌릴 수 있음), 싱글 · LAN 주인의 level.dat Player 비움, 서버가 켜진 뒤 토지 정리
   (구획은 판매로 · 문서 땅은 없앰 · PIN · 첫 문서 · 초보 농지 기록), 진열대는 읽힐 때 비움, Diorama 에 새 지도 이름(Xaero 레벨 ID) — 결과 <월드>/rtshop_wipe_report.txt
 - 안내서 「장비 상인 납품」 (guide 22), README · 점검 목록 3.89
+- N-27 ✔ 새 세션을 여는 글 — HANDOFF 0절 (사용자에게도 보냄)
