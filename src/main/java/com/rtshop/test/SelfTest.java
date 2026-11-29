@@ -5013,6 +5013,11 @@ public final class SelfTest {
         return item == null || item == Items.AIR ? null : item;
     }
 
+    /** 3.87: 같은 목표인가 (퀘스트 파일을 다시 읽으면 목표 객체가 바뀌므로 종류 · 대상 · 수 · 조건으로 맞춘다). */
+    private static boolean sameGoal(QuestDef.Objective o, QuestDef.Objective ob) {
+        return o.type == ob.type && o.target.equals(ob.target) && o.count == ob.count && java.util.Objects.equals(o.at, ob.at) && java.util.Objects.equals(o.with, ob.with);
+    }
+
     private static void jobQuests(MinecraftServer server, ServerLevel level, FakePlayer a) {
         section("job quests");
         QuestManager.Loaded l = QuestManager.reload();
@@ -5163,7 +5168,7 @@ public final class SelfTest {
                             var type = EntityType.byString(ob.target);
                             if (!ob.with.isEmpty() || ob.target.equals("*")) {
                                 // 3.87: 무기 조건이 있는 처치 · 아무 몬스터 — 그 목표를 바로 채운다 (무기 조건 자체는 Test387 에서)
-                                QuestManager.bump(a, QuestDef.Type.KILL, o -> o == ob, ob.count);
+                                QuestManager.bump(a, QuestDef.Type.KILL, o -> sameGoal(o, ob), ob.count);
                             } else if (type.isPresent() && type.get().create(level) instanceof net.minecraft.world.entity.LivingEntity victim) {
                                 for (int k = 0; k < ob.count; k++) {
                                     QuestManager.onKill(a, victim);
@@ -5183,7 +5188,7 @@ public final class SelfTest {
                         }
                         case PAY -> Economy.setWallet(a, Economy.wallet(a) + ob.count);
                         // 3.87: 해 보는 목표(만들기 · 사기 · 팔기 · 거두기 · 캐기 · 낚기 · 주문 · 버티기)와 구조물 — 그 목표를 바로 채운다 (채우는 길은 Test387)
-                        default -> QuestManager.bump(a, ob.type, o -> o == ob, ob.count);
+                        default -> QuestManager.bump(a, ob.type, o -> sameGoal(o, ob), ob.count);
                     }
                 }
                 if (!QuestManager.turnIn(a, qid, q.turnInNpc(), -1)) {

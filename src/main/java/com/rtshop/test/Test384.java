@@ -666,9 +666,13 @@ final class Test384 {
                     com.rtshop.rules.FoodScale.mixed() && bread == 4 && cookie == 1 && steak == 8 && filled == 4,
                     com.rtshop.rules.FoodScale.mixed() + " bread " + bread + " cookie " + cookie + " steak " + steak + " ate " + filled);
             com.rtshop.job.Jobs.force(p, "life", "cook");
+            // 3.87 (M-24): 요리사 패시브(포만감 +20%)는 요리사가 만든 음식에만 — 그냥 빵은 4 그대로, 요리사의 빵은 더 찬다
             int cookBread = new ItemStack(Items.BREAD).getFoodProperties(p).getNutrition();
-            check("3.84 a cook's food bonus shows in the food value too (bread 4 + 20% -> 5)", cookBread == com.rtshop.rules.FoodScale.nutrition(5, true, 0.7, com.rtshop.job.Jobs.stat(p, "foodBonus")) && cookBread >= 5,
-                    cookBread + " bonus " + com.rtshop.job.Jobs.stat(p, "foodBonus"));
+            ItemStack chefBread = new ItemStack(Items.BREAD);
+            com.rtshop.job.CookMade.mark(chefBread, p.getGameProfile().getName());
+            int chefFill = chefBread.getFoodProperties(p).getNutrition();
+            check("3.84 · 3.87 a cook's food bonus shows in the food value too, and only on food a cook made (plain bread 4, a cook's bread more)",
+                    cookBread == 4 && chefFill >= 5, cookBread + " / chef " + chefFill + " bonus " + com.rtshop.job.Jobs.stat(p, "foodBonus"));
         } finally {
             com.rtshop.job.Jobs.force(p, "life", lifeWas == null ? "" : lifeWas);
             com.rtshop.rules.FoodRules.setForTest(null);
@@ -768,8 +772,8 @@ final class Test384 {
             }
             for (ShopData.Category c : g.categories) if (c.id.equals("ship")) shipCat = true;
         }
-        check("3.84 the general merchant sells the castle pass (300 G) and the home ticket (5,000 G), cheaper than return tickets (10,000 / 30,000 G)",
-                pass == 300 && home == 5000, pass + " / " + home);
+        check("3.84 · 3.87 the general merchant sells the castle pass and the home ticket (5,000 G each), cheaper than return tickets (10,000 / 30,000 G)",
+                pass == 5000 && home == 5000, pass + " / " + home);
         bread(server);
         if (ModList.get().isLoaded("smallships")) {
             check("3.84 the general merchant sells Small Ships ships at a very high price (cog 60,000 G) under a 'ship' tab", cog >= 60000 && shipCat, cog + " " + shipCat);
