@@ -476,6 +476,14 @@ final class Test387 {
         }
         boolean fd = ModList.get().isLoaded("farmersdelight");
         com.rtshop.RtShop.LOGGER.info("[rtshop-selftest] 3.87 bake cap: last {} capped, {} foods end in baking now: {}", com.rtshop.shop.ShopLoader.lastBakeCapForTest.size(), baked, sample);
+        if (fd) {
+            // 밀 3 + 달걀 1 (126 G) → 반죽 3 → 빵 3: 빵 한 개 재료비 42 G → 약 46 G (전에는 132 G). 반죽의 상점가를 올려 둔 것에 속지 않는지
+            com.rtshop.shop.ShopLoader.Price bp = L.prices.get("minecraft:bread");
+            double bs = bp == null ? -1 : (bp.sellUnit >= 0 ? bp.sellUnit : bp.price * ratio);
+            check("3.87 N-6 bread made from Farmer's Delight dough is bought back for its dough cost +10% (about 46 G, was 132 G) — a raised dough shop price does not hide the cheap way",
+                    bp != null && bs > 0 && bs <= 55,
+                    bs + " capped " + com.rtshop.shop.ShopLoader.lastBakeCapForTest.get("minecraft:bread") + " raised " + L.raisedIntermediates);
+        }
         check("3.87 N-6 food whose cheapest way ends in a furnace, smoker or campfire is bought back for at most that cost (+10% when prepared first, or what a protected recipe costs)",
                 bad.length() == 0 && over.isEmpty() && (!fd || baked > 0),
                 "baked=" + baked + " " + sample + " over=" + over.subList(0, Math.min(8, over.size())) + " " + bad);

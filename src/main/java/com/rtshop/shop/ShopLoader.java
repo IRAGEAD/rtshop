@@ -153,6 +153,8 @@ public final class ShopLoader {
         public RecipeScan.Scan scan;
         /** 3.87: 굽기로 끝나는 가장 싼 길의 재료비(+bakeMargin)로 값을 내린 음식 (아이템 ID). */
         public final Set<String> bakeCapped = new java.util.HashSet<>();
+        /** 3.87: applyPurchaseFloor 가 화로 길을 막으려고 상점가를 올린 중간 재료 (반죽 · 손질한 고기 등) — 실제로는 직접 만들어 쓰므로 '사서 만드는 값'에서는 만드는 값으로 센다. */
+        public final Set<String> raisedIntermediates = new java.util.HashSet<>();
         public long loadMillis;
         public long pricingMillis;
     }
@@ -1811,6 +1813,7 @@ public final class ShopLoader {
                             ip.price = newPrice;
                             changed = true;
                             raisedInputs.add(in.item + "=" + newPrice);
+                            out.raisedIntermediates.add(in.item);
                         }
                     }
                 }
@@ -1924,6 +1927,16 @@ public final class ShopLoader {
      * 사서 만들어 팔면 남는 길(돈 불리기)을 찾고 막는 데 쓴다. 만들 길이 없거나 재료를 살 수 없으면 맵에 없다.
      */
     private static Map<String, BuyRoute> buyRoutes(RecipeScan.Scan scan, Map<String, Price> prices, PricingConfig pc) {
+        return buyRoutes(scan, prices, pc, Set.of());
+    }
+
+    /** 3.87: 상점가를 일부러 올린 중간 재료(raised)는 상점에서 사는 대신 직접 만드는 값으로 센다 (밀 · 달걀 → 반죽 → 빵 처럼 실제로 가는 길). */
+    static Set<String> cheapSupplyIgnoring(Map<String, Double> sup, Set<String> raised) {
+        if (raised != null) sup.keySet().removeAll(raised);
+        return raised;
+    }
+
+    private static Map<String, BuyRoute> buyRoutes(RecipeScan.Scan scan, Map<String, Price> prices, PricingConfig pc, Set<String> raised) {
         Map<String, BuyRoute> res = new HashMap<>();
         if (scan == null || scan.env == null) {
             return res;
@@ -1934,6 +1947,7 @@ public final class ShopLoader {
         Map<String, List<RecipeSolver.Recipe>> makers = byOutput(scan, Set.of());
         RecipeSolver.setRefunds(refunds(prices, pc));
         Map<String, Double> sup = supply(prices);
+        cheapSupplyIgnoring(sup, raised);
         Map<String, Double> pcost = RecipeSolver.purchaseCosts(sup, usable, scan.env, cfg);
         for (Map.Entry<String, List<RecipeSolver.Recipe>> e : makers.entrySet()) {
             double best = -1;
@@ -1959,7 +1973,7 @@ public final class ShopLoader {
 
     /** 점검용(diag · 자체 점검): 지금 가격표로 본 buyRoutes. */
     public static Map<String, BuyRoute> buyRoutes(Loaded loaded) {
-        return buyRoutes(loaded.scan, loaded.prices, PricingConfig.get());
+        return buyRoutes(loaded.scan, loaded.prices, PricingConfig.get(), loaded.raisedIntermediates);
     }
 
     /** 음식이 아닌 물건인가 (음식은 손요리 마진 · 수고비 · 매입가 하한이 따로 있다). */
@@ -2024,8 +2038,9 @@ public final class ShopLoader {
         cfg.flatExtra.putAll(pc.flatExtra);
         RecipeSolver.setRefunds(refunds(out.prices, pc));
         Map<String, Double> sup = supply(out.prices);
+        cheapSupplyIgnoring(sup, out.raisedIntermediates);   // 반죽 · 손질한 고기는 상점가(올려 둔 값) 대신 직접 만드는 값으로
         Map<String, Double> pcost = RecipeSolver.purchaseCosts(sup, inGameRecipes(scan), scan.env, cfg);
-        Map<String, BuyRoute> routes = buyRoutes(scan, out.prices, pc);
+        Map<String, BuyRoute> routes = buyRoutes(scan, out.prices, pc, out.raisedIntermediates);
         List<String> capped = new ArrayList<>();
         for (Price p : out.prices.values()) {
             if (!floorTarget(p, out.solved) || p.fixedSell) {
