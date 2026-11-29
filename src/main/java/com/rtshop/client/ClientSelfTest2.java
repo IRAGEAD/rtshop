@@ -3033,7 +3033,7 @@ final class ClientSelfTest2 {
             boolean sel = q != null && q.selectForTest("job_cook_5");
             List<String> lines = q == null ? List.of() : q.goalLinesForTest();
             check("3.87 M-44 · M-27 the journal shows the cook quest's goal as selling dishes to the restaurant owner",
-                    COOK5_387 && sel && lines.size() == 1 && lines.get(0).contains("(") && lines.get(0).contains(")"), COOK5_387 + " " + sel + " " + lines);
+                    ClientSelfTest2.COOK5_387 && sel && lines.size() == 1 && lines.get(0).contains("(") && lines.get(0).contains(")"), ClientSelfTest2.COOK5_387 + " " + sel + " " + lines);
             waitTicks(5);
         });
         add(mc -> {
