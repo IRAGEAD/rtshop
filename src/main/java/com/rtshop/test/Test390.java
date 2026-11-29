@@ -114,7 +114,11 @@ final class Test390 {
         for (com.rtshop.shop.ShopData d : com.rtshop.shop.ShopServer.shops().values()) {
             for (com.rtshop.shop.ShopData.Entry e : d.entries) {
                 net.minecraft.resources.ResourceLocation id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(e.stack.getItem());
-                if (id != null && !e.stack.hasTag()) out.put(d.id + "|" + id, new long[]{e.price, Math.round(e.sellUnit * 100)});
+                if (id == null) continue;
+                // 내구도가 있는 물건은 꼬리표에 Damage 만 붙어 있다 — 그것은 보통 물건으로 본다
+                net.minecraft.nbt.CompoundTag tag = e.stack.getTag();
+                boolean plain = tag == null || tag.isEmpty() || (tag.size() == 1 && tag.contains("Damage"));
+                out.put(d.id + "|" + id + (plain ? "" : "|" + tag), new long[]{e.price, Math.round(e.sellUnit * 100)});
             }
         }
         return out;
@@ -147,7 +151,7 @@ final class Test390 {
     private static int[] diff(java.util.Map<String, long[]> before, java.util.Map<String, long[]> now, String skipItem, StringBuilder sample) {
         int changed = 0, five = 0;
         for (java.util.Map.Entry<String, long[]> e : before.entrySet()) {
-            if (e.getKey().endsWith("|" + skipItem)) continue;
+            if (e.getKey().endsWith("|" + skipItem) || e.getKey().contains("|" + skipItem + "|")) continue;
             long[] n = now.get(e.getKey());
             if (n != null && n[0] == e.getValue()[0] && n[1] == e.getValue()[1]) continue;
             changed++;
