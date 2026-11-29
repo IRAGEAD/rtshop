@@ -2395,20 +2395,20 @@ final class ClientSelfTest2 {
             PartyHud.holdForTest = true;
             ClientConfig.get().partyHudStyle = "plate";
             PartyClient.accept(partySample391(mc, false));
-            waitTicks(3);
+            waitTicks(16);   // 모드팩 화면 시험은 한 장을 그리는 데 여러 틱이 걸린다 (3틱으로는 HUD 가 아직 안 그려진 적이 있었다)
         });
         add(mc -> {
             check("3.90 M-36 party display, nameplate style: the four other members are listed (face, name, health, direction and distance)",
                     PartyHud.rowsForTest == 4 && PartyHud.styleForTest.equals("plate") && PartyClient.members.size() == 5, PartyHud.rowsForTest + " " + PartyHud.styleForTest);
             shot(mc, "391_party_hud_plate");
             ClientConfig.get().partyHudStyle = "slim";
-            waitTicks(3);
+            waitTicks(16);   // 모드팩 화면 시험은 한 장을 그리는 데 여러 틱이 걸린다 (3틱으로는 HUD 가 아직 안 그려진 적이 있었다)
         });
         add(mc -> {
             check("3.90 M-36 party display, slim style", PartyHud.rowsForTest == 4 && PartyHud.styleForTest.equals("slim"), PartyHud.styleForTest);
             shot(mc, "391b_party_hud_slim");
             ClientConfig.get().partyHudStyle = "medal";
-            waitTicks(3);
+            waitTicks(16);   // 모드팩 화면 시험은 한 장을 그리는 데 여러 틱이 걸린다 (3틱으로는 HUD 가 아직 안 그려진 적이 있었다)
         });
         add(mc -> {
             check("3.90 M-36 party display, medallion style; with 7 or more others the nameplate style narrows itself to slim",
@@ -2417,7 +2417,7 @@ final class ClientSelfTest2 {
             ClientConfig.get().partyHudStyle = PARTY_STYLE_391;
             PartyClient.accept(partySample391(mc, true));
             mc.setScreen(new PartyScreen());
-            waitTicks(4);
+            waitTicks(16);
         });
         add(mc -> {
             check("3.90 M-36 the party window opens with the roster on the left and the invite panel on the right (people to invite, the invitation I got), with buttons for all of it",
@@ -2470,7 +2470,7 @@ final class ClientSelfTest2 {
             PartyClient.lastOutlinedId = -1;
             PartyClient.PROBE_CALLERS.clear();
             PartyClient.probeId = PARTY_ZOMBIE_391;
-            waitTicks(6);
+            waitTicks(16);
         });
         add(mc -> {
             net.minecraft.world.entity.Entity z391 = PARTY_ZOMBIE_391 < 0 ? null : mc.level.getEntity(PARTY_ZOMBIE_391);

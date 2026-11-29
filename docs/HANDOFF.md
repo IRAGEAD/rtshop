@@ -51,7 +51,7 @@
 ## 2. 저장소와 올리는 법
 
 - 저장소: GitHub `IRAGEAD/rtshop` (Forge 1.20.1 모드 "RT Shop"). 배포 가지 **main** (v5 는 main 과 같게 맞춰 둠).
-- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.89 = v5-next35, 다음은 v5-next36).
+- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.90 = v5-next36, 다음은 v5-next37).
   시험이 다 통과하면 `git fetch origin main && git merge-base --is-ancestor FETCH_HEAD HEAD && git push origin HEAD:main` (main 이 조상인지 먼저 확인), 그다음 `git push origin HEAD:v5`.
 - 커밋 메시지 끝에는 그 세션이 알려 주는 귀속 줄(Co-Authored-By …, Claude-Session …)을 붙입니다.
 - **시험(CI)**: `.github/workflows/build.yml` — build(기본 서버·클라이언트 자체 점검, 약 12분) · integration · inspect · fullpack(모드팩 전체에서 점검 + 스크린샷, 약 30~40분).
@@ -92,8 +92,10 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
-- **(11-29 __TIME__) 3.90.0 올림 · 보냄 — 11-29 요청 (17:44 · 17:45 · 18:03 · 18:12 · 18:26 + 물음 18:5x): M-22 · M-36 · P-1 ~ P-8** (worklist 의 「3.90.0 에서 한 것」, 점검 목록 3.90, 점검 보고 docs/review_390.md).
-  시험 run __RUN__ (__SHA__): 모드팩 서버 __FPS__ · 화면 __FPC__ · 셰이더 8 모두 통과, 기본 서버 __BS__ · 화면 늘 그런 5건, integration 통과.
+- **(11-29 20:50) 3.90.0 올림 · 보냄 — 11-29 요청 (17:44 · 17:45 · 18:03 · 18:12 · 18:26 + 물음 18:5x): M-22 · M-36 · P-1 ~ P-8** (worklist 의 「3.90.0 에서 한 것」, 점검 목록 3.90, 점검 보고 docs/review_390.md).
+  시험 run 46255850747 (243df34): 모드팩 서버 1157 · 셰이더 8 모두 통과, 모드팩 화면 392 중 2건 실패(파티 HUD 가 3틱 안에 아직 안 그려짐 — 시험의 기다림이 짧았음, 같은 HUD 코드가
+  앞선 run 46251667518 에서는 통과) → 기다림을 16틱으로 늘림, 기본 서버 1064 · 화면 늘 그런 5건, integration 1084.
+  거쳐 온 run: 46248204673 (BOMD 가 든 모드팩 첫 통과: 서버 1152) · 46250640441 (P-8: 서버 1157, 가격표 변동 0) · 46251667518 (화면 391/392: 윤곽 점검만).
   - **CI 모드팩에 Bosses of Mass Destruction 1.1.2 (941573 / 5067728) + CerbonsAPI 1.1.0 (955605 / 5050080) 를 더함** (.github/scripts/pack_files.json).
     fullpack.py 는 파일 번호 자리에 "forge-1.20.1" 같은 글을 적으면 cfwidget 으로 가장 새 파일을 찾는다 (로그의 `RESOLVED <프로젝트> <파일> <이름>` 을 보고 번호로 고정할 것).
     **사용자의 모드팩에도 이 둘이 들어가야 카스가 밤의 망령으로 나온다** (없으면 소환사).
