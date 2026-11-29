@@ -39,5 +39,32 @@
         "stream": true
       }
     ]
+  },
+  "music.dragon_1": {
+    "sounds": [
+      {
+        "name": "rtshop:music/dragon_1",
+        "stream": true,
+        "volume": 0.5
+      }
+    ]
+  },
+  "music.dragon_2": {
+    "sounds": [
+      {
+        "name": "rtshop:music/dragon_2",
+        "stream": true,
+        "volume": 0.5
+      }
+    ]
+  },
+  "music.dragon_3": {
+    "sounds": [
+      {
+        "name": "rtshop:music/dragon_3",
+        "stream": true,
+        "volume": 0.5
+      }
+    ]
   }
 }

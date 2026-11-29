@@ -31,6 +31,40 @@ final class Test388 {
         step("death penalty", () -> deathPenalty(level));
         step("economy A-D", Test388::economy);
         step("potions", () -> potions(server, level));
+        step("dragon music", () -> dragonMusic(level));
+    }
+
+    // ------------------------------------------------------------------ N-20 1장 엔더 드래곤 보스전 음악 (사용자 11-29 15:42)
+
+    private static void dragonMusic(ServerLevel level) {
+        com.rtshop.story.BossMusic.Config c = com.rtshop.story.BossMusic.fresh();
+        String tracks = c.trackOf("minecraft:ender_dragon", 0) + "," + c.trackOf("minecraft:ender_dragon", 1) + "," + c.trackOf("minecraft:ender_dragon", 2)
+                + "," + c.trackOf("minecraft:ender_dragon", 7) + "," + c.trackOf("minecraft:zombie", 1);
+        net.minecraft.world.entity.monster.Zombie z = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+        StringBuilder ph = new StringBuilder();
+        if (z != null) {
+            float max = z.getMaxHealth();
+            for (float f : new float[]{1.0F, 0.7F, 0.6F, 0.34F, 0.3F, 1.0F}) {
+                z.setHealth(max * f);
+                ph.append(com.rtshop.story.BossMusic.phaseOf(z, c.phaseHealth));
+            }
+            com.rtshop.story.BossMusic.forgetForTest(z);
+            z.discard();
+        }
+        // 예전 boss_music.json (단계 곡이 없음): 기본 단계 곡(용)이 들어간다
+        com.google.gson.JsonObject old = com.google.gson.JsonParser.parseString("{\"tracks\":{\"*\":\"boss\"}}").getAsJsonObject();
+        com.rtshop.story.BossMusic.Config fromOld = com.rtshop.story.BossMusic.fromJsonForTest(old);
+        // 고친 파일 (단계 곡을 바꿈)
+        com.google.gson.JsonObject edited = com.google.gson.JsonParser.parseString(
+                "{\"phases\":{\"minecraft:ender_dragon\":[\"a\",\"b\"]},\"phaseHealth\":[0.25,0.5],\"dragonRange\":999}").getAsJsonObject();
+        com.rtshop.story.BossMusic.Config fromEdited = com.rtshop.story.BossMusic.fromJsonForTest(edited);
+        check("3.88 N-20 the chapter 1 Ender Dragon fight has a track per phase (1 The Dragon's Sorrow, 2 The Ancient Unleashed, 3 A Star Without a Name) by the dragon's health "
+                        + "(2/3 and 1/3), never going back a phase when crystals heal it; an older boss_music.json gets these phases, an edited one keeps its own",
+                tracks.equals("dragon_1,dragon_2,dragon_3,dragon_3,boss") && ph.toString().equals("001122")
+                        && fromOld.phases.get("minecraft:ender_dragon") != null && fromOld.phases.get("minecraft:ender_dragon").size() == 3
+                        && fromEdited.trackOf("minecraft:ender_dragon", 2).equals("b") && fromEdited.phaseHealth.get(0) == 0.5 && fromEdited.dragonRange == 256
+                        && c.dragonRange == 160,
+                tracks + " phases " + ph + " old " + fromOld.phases + " edited " + fromEdited.phases + " " + fromEdited.phaseHealth + " " + fromEdited.dragonRange);
     }
 
     // ------------------------------------------------------------------ N-13 ~ N-16 물약 개편

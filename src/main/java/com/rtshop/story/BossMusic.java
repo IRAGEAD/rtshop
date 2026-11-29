@@ -41,6 +41,9 @@ import java.util.UUID;
  * <li>tracks: 보스 ID → 곡 이름. "*" 는 따로 정하지 않은 모든 보스의 곡. 값이 "" 이면 그 보스는 음악 없음.</li>
  * </ul>
  * 서버는 어느 곡을 틀지만 알려 주고(StoryPacket.MUSIC), 소리는 클라이언트(BossMusicClient)가 낸다.
+ * 3.88 (N-20, 사용자 11-29 15:42): phases — 싸움의 단계마다 다른 곡 (보스의 체력으로 나눔, 한 번 넘어간 단계는 되돌아가지 않음).
+ * 1장의 엔더 드래곤: 1단계 The Dragon's Sorrow · 2단계 The Ancient Unleashed · 3단계 A Star Without a Name (곡 dragon_1 · 2 · 3).
+ * 용은 멀리 날아다니므로 엔드에서 용이 dragonRange 안에 살아 있는 동안은 때리지 않아도 흐른다.
  */
 @Mod.EventBusSubscriber(modid = RtShop.MODID)
 public final class BossMusic {
@@ -57,13 +60,19 @@ public final class BossMusic {
         public boolean muteOtherBossMusic = true;
         public String raid = "raid";
         public final Map<String, String> tracks = new LinkedHashMap<>();
+        /** 3.88 (N-20): 보스 ID → 단계마다의 곡 (1단계, 2단계, 3단계 …). 있으면 tracks 대신 쓴다. */
+        public final Map<String, List<String>> phases = new LinkedHashMap<>();
+        /** 단계가 바뀌는 체력 비율 (높은 것부터): 3분의 2 이하 = 2단계, 3분의 1 이하 = 3단계. */
+        public final List<Double> phaseHealth = new java.util.ArrayList<>(List.of(2.0 / 3.0, 1.0 / 3.0));
+        /** 엔더 드래곤: 엔드에서 이 거리(칸) 안에 살아 있는 동안 곡이 흐른다 (때리지 않아도, 멀리 날아가도). */
+        public int dragonRange = 160;
 
         public JsonObject toJson() {
             JsonObject o = new JsonObject();
             o.addProperty("_설명", "보스·레이드 음악. tracks: 보스 ID → 곡 이름 ('*' = 따로 정하지 않은 모든 보스, '' = 음악 없음). raid: 레이드 구역에서 보스가 깨어 있는 동안의 곡. "
                     + "곡 이름 x 는 소리 rtshop:music.x (모드 파일 안의 assets/rtshop/sounds/music/x.ogg) 를 가리킨다. 그 소리가 없으면 틀지 않는다. "
                     + "range: 이 거리 안의 보스와 싸우는 동안 흐른다. fadeSeconds: 잦아드는 시간. muteOtherBossMusic: 우리 곡이 흐르는 동안 다른 모드의 보스 음악을 막는다. 고친 뒤 /rtshop reload. "
-                    + "미리 듣기: /rtshop music play <곡 이름>, 멈추기: /rtshop music stop");
+                    + "미리 듣기: /rtshop music play <곡 이름>, 멈추기: /rtshop music stop. 3.88: 1장의 엔더 드래곤은 phases 의 세 곡 (dragon_1 · dragon_2 · dragon_3).");
             o.addProperty("enabled", enabled);
             o.addProperty("range", range);
             o.addProperty("fadeSeconds", fadeSeconds);
@@ -72,7 +81,30 @@ public final class BossMusic {
             JsonObject t = new JsonObject();
             tracks.forEach(t::addProperty);
             o.add("tracks", t);
+            o.addProperty("_phases", "phases: 보스 ID → 단계마다의 곡 [1단계, 2단계, 3단계 …] (있으면 tracks 대신). 단계는 체력으로 나눈다: phaseHealth 의 비율 이하로 떨어질 때마다 다음 단계 "
+                    + "(한 번 넘어간 단계는 체력이 다시 차도 그대로). dragonRange: 엔드에서 용이 이 거리 안에 살아 있으면 때리지 않아도 곡이 흐른다.");
+            JsonObject ph = new JsonObject();
+            phases.forEach((k, v) -> {
+                com.google.gson.JsonArray a = new com.google.gson.JsonArray();
+                v.forEach(a::add);
+                ph.add(k, a);
+            });
+            o.add("phases", ph);
+            com.google.gson.JsonArray hp = new com.google.gson.JsonArray();
+            phaseHealth.forEach(hp::add);
+            o.add("phaseHealth", hp);
+            o.addProperty("dragonRange", dragonRange);
             return o;
+        }
+
+        /** 이 보스의 이 단계(0 부터)의 곡. 단계 곡이 없으면 tracks 의 곡. */
+        public String trackOf(String bossId, int phase) {
+            List<String> l = phases.get(bossId);
+            if (l != null && !l.isEmpty()) {
+                String t = l.get(Math.max(0, Math.min(phase, l.size() - 1)));
+                return t == null ? "" : t.trim();
+            }
+            return trackOf(bossId);
         }
 
         /** 이 보스의 곡 이름 (없으면 ""). */
@@ -92,6 +124,8 @@ public final class BossMusic {
     public static Config fresh() {
         Config c = new Config();
         c.tracks.put("*", "boss");
+        // 3.88 (N-20): 1장의 엔더 드래곤 — 사용자가 준 세 곡 (1단계 The Dragon's Sorrow · 2단계 The Ancient Unleashed · 3단계 A Star Without a Name)
+        c.phases.put("minecraft:ender_dragon", List.of("dragon_1", "dragon_2", "dragon_3"));
         // 보스마다 다른 곡을 쓰려면 여기에 줄을 더한다 (곡 파일이 없으면 '*' 의 곡으로 넘어가지 않고 조용하다)
         return c;
     }
@@ -126,6 +160,11 @@ public final class BossMusic {
                     c.tracks.clear();
                     o.getAsJsonObject("tracks").entrySet().forEach(e -> c.tracks.put(e.getKey(), e.getValue().getAsString()));
                 }
+                readPhases(c, o);
+                if (!o.has("phases")) {
+                    // 3.88: 예전 파일에는 단계 곡이 없다 — 기본 단계 곡(용)을 넣어 다시 쓴다 (적어 둔 다른 값은 그대로)
+                    Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(c.toJson()), StandardCharsets.UTF_8);
+                }
             } else {
                 Files.createDirectories(p.getParent());
                 Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(c.toJson()), StandardCharsets.UTF_8);
@@ -134,6 +173,64 @@ public final class BossMusic {
             RtShop.LOGGER.error("[rtshop] boss_music.json 을 읽지 못했습니다: {}", e.getMessage());
         }
         return c;
+    }
+
+    /** 파일의 phases · phaseHealth · dragonRange 를 읽는다 (없는 것은 기본값 그대로). */
+    static void readPhases(Config c, JsonObject o) {
+        if (o.has("phases") && o.get("phases").isJsonObject()) {
+            c.phases.clear();
+            for (Map.Entry<String, com.google.gson.JsonElement> e : o.getAsJsonObject("phases").entrySet()) {
+                if (!e.getValue().isJsonArray()) continue;
+                List<String> l = new java.util.ArrayList<>();
+                e.getValue().getAsJsonArray().forEach(x -> l.add(x.getAsString()));
+                c.phases.put(e.getKey(), l);
+            }
+        }
+        if (o.has("phaseHealth") && o.get("phaseHealth").isJsonArray()) {
+            c.phaseHealth.clear();
+            o.getAsJsonArray("phaseHealth").forEach(x -> c.phaseHealth.add(Math.max(0.0, Math.min(1.0, x.getAsDouble()))));
+            c.phaseHealth.sort(java.util.Comparator.reverseOrder());
+        }
+        if (o.has("dragonRange")) c.dragonRange = Math.max(32, Math.min(256, o.get("dragonRange").getAsInt()));
+    }
+
+    /** 점검용: 파일 내용(JSON)으로 만든 설정. */
+    public static Config fromJsonForTest(JsonObject o) {
+        Config c = fresh();
+        if (o.has("tracks")) {
+            c.tracks.clear();
+            o.getAsJsonObject("tracks").entrySet().forEach(e -> c.tracks.put(e.getKey(), e.getValue().getAsString()));
+        }
+        readPhases(c, o);
+        return c;
+    }
+
+    // ------------------------------------------------------------------ 3.88: 싸움의 단계
+
+    /** 보스 → 지금까지 닿은 단계 (되돌아가지 않게: 엔드 수정이 용의 체력을 다시 채워도). */
+    private static final Map<UUID, Integer> REACHED = new HashMap<>();
+
+    /** 보스의 지금 단계 (0 = 1단계): 체력 비율이 phaseHealth 의 값 이하로 떨어질 때마다 하나씩, 한 번 넘어간 단계는 그대로. */
+    public static int phaseOf(LivingEntity boss, List<Double> at) {
+        float max = boss.getMaxHealth();
+        double frac = max <= 0 ? 1.0 : boss.getHealth() / max;
+        int ph = 0;
+        for (double t : at) if (frac <= t + 1.0e-6) ph++;
+        Integer was = REACHED.get(boss.getUUID());
+        if (was != null && was > ph) ph = was;
+        if (REACHED.size() > 256) REACHED.clear();
+        REACHED.put(boss.getUUID(), ph);
+        return ph;
+    }
+
+    /** 이 보스의 지금 곡 (단계 곡이 있으면 단계로). */
+    static String trackFor(Config c, LivingEntity boss) {
+        String id = BossCredit.id(boss);
+        return c.phases.containsKey(id) ? c.trackOf(id, phaseOf(boss, c.phaseHealth)) : c.trackOf(id);
+    }
+
+    public static void forgetForTest(LivingEntity boss) {
+        REACHED.remove(boss.getUUID());
     }
 
     // ------------------------------------------------------------------ 어느 곡을 틀까
@@ -156,6 +253,14 @@ public final class BossMusic {
         if (com.rtshop.raid.Raid.state() == com.rtshop.raid.Raid.ACTIVE && com.rtshop.raid.Raid.inArena(p) && !c.raid.isBlank()) {
             return new Object[]{c.raid.trim(), -1};
         }
+        // 3.88 (N-20): 엔드의 용 — 멀리 날아다니므로 dragonRange 안에 살아 있는 동안 계속 (화면 쪽에서 거리로 끊지 않게 엔티티 번호는 보내지 않는다)
+        if (p.level() instanceof net.minecraft.server.level.ServerLevel sl && sl.dimension() == net.minecraft.world.level.Level.END) {
+            for (net.minecraft.world.entity.boss.enderdragon.EnderDragon d : sl.getDragons()) {
+                if (!d.isAlive() || d.distanceToSqr(p) > (double) c.dragonRange * c.dragonRange) continue;
+                String t = trackFor(c, d);
+                if (!t.isEmpty()) return new Object[]{t, -1};
+            }
+        }
         return pick(p, p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(c.range)));
     }
 
@@ -167,14 +272,14 @@ public final class BossMusic {
         LivingEntity best = null;
         double bd = Double.MAX_VALUE;
         for (LivingEntity e : near) {
-            if (c.trackOf(BossCredit.id(e)).isEmpty()) continue;
+            if (c.trackOf(BossCredit.id(e)).isEmpty() && !c.phases.containsKey(BossCredit.id(e))) continue;
             double d = e.distanceToSqr(p);
             if (d < bd) {
                 bd = d;
                 best = e;
             }
         }
-        return best == null ? new Object[]{"", -1} : new Object[]{c.trackOf(BossCredit.id(best)), best.getId()};
+        return best == null ? new Object[]{"", -1} : new Object[]{trackFor(c, best), best.getId()};
     }
 
     private static void send(ServerPlayer p, String track, int entity) {

@@ -3075,14 +3075,15 @@ final class ClientSelfTest2 {
                     + BgmClient.classifyForTest("minecraft:entity.zombie.ambient", "HOSTILE", true);     // 음악이 아닌 소리
             boolean nights = !BgmClient.isNight(1000) && BgmClient.isNight(13000) && BgmClient.isNight(22999) && !BgmClient.isNight(23000)
                     && BgmClient.isNight(24000 + 14000) && !BgmClient.isNight(-1000);
-            boolean sounds = mc.getSoundManager().getSoundEvent(BgmClient.DAY) != null && mc.getSoundManager().getSoundEvent(BgmClient.NIGHT) != null;
+            boolean sounds = mc.getSoundManager().getSoundEvent(BgmClient.DAY) != null && mc.getSoundManager().getSoundEvent(BgmClient.NIGHT) != null
+                    && BossMusicClient.has("dragon_1") && BossMusicClient.has("dragon_2") && BossMusicClient.has("dragon_3");   // 3.88 N-20: 용 싸움 세 곡
             ClientConfig cc = ClientConfig.get();
             long t = mc.level == null ? 0 : mc.level.getDayTime();
             net.minecraft.resources.ResourceLocation want = BgmClient.wantedForTest();
             boolean over = mc.level != null && mc.level.dimension() == net.minecraft.world.level.Level.OVERWORLD;
             boolean live = !over || want != null && want.equals(BgmClient.isNight(t) ? BgmClient.NIGHT : BgmClient.DAY);
             check("3.88 N-18 background music: 'Welcome to Oakhaven' by day and 'Whispers of the Elderwood' by night in the overworld, quiet by default (30% of Music), "
-                            + "the game's own music gives way to it, other music and nearby jukeboxes make it rest",
+                            + "the game's own music gives way to it, other music and nearby jukeboxes make it rest (and N-20: the three dragon fight tracks are in)",
                     c388.equals("1020200") && nights && sounds && cc.bgmEnabled && Math.abs(cc.bgmVolume - BgmClient.DEFAULT_VOLUME) < 1e-6 && live,
                     c388 + " nights=" + nights + " sounds=" + sounds + " cfg=" + cc.bgmEnabled + "/" + cc.bgmVolume + " time=" + t + " over=" + over + " state=" + BgmClient.stateForTest());
             openSoundOptions388(mc);
