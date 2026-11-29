@@ -2467,11 +2467,21 @@ final class ClientSelfTest2 {
                 PartyClient.addPing(p391, false);
             }
             PartyClient.wheelForTest(true, 1);
+            PartyClient.lastOutlinedId = -1;
+            PartyClient.PROBE_CALLERS.clear();
+            PartyClient.probeId = PARTY_ZOMBIE_391;
             waitTicks(6);
         });
         add(mc -> {
             net.minecraft.world.entity.Entity z391 = PARTY_ZOMBIE_391 < 0 ? null : mc.level.getEntity(PARTY_ZOMBIE_391);
+            // 화면을 그리는 동안 연결(mixin)이 이 좀비에 핑의 색을 답했는가 (게임이 실제로 묻는 길)
+            boolean hooked391 = z391 != null && PartyClient.lastOutlinedId == z391.getId() && PartyClient.lastOutlinedColor == 0xFF5040
+                    && System.currentTimeMillis() - PartyClient.lastOutlinedAt < 3000L;
+            String callers391 = String.join(" | ", PartyClient.PROBE_CALLERS);
+            PartyClient.probeId = -1;
+            PartyClient.lastAskedId = -1;
             boolean glow391 = z391 != null && mc.shouldEntityAppearGlowing(z391);
+            int askedDirect391 = PartyClient.lastAskedId;
             int col391 = PartyClient.pendingOutline;
             int asked391 = PartyClient.outlineAskedForTest;
             int direct391 = z391 == null ? -2 : PartyClient.outlineColor(z391);   // 연결(mixin)을 거치지 않고 물어본 색
@@ -2482,8 +2492,9 @@ final class ClientSelfTest2 {
                 }
             }
             check("3.90 M-36 a creature with a ping on it (and so a party member) gets an outline in the ping's colour, only on this screen; pings show as markers with the name and distance",
-                    z391 != null && glow391 && col391 == 0xFF5040 && direct391 == 0xFF5040 && PartyClient.pingsShownForTest == 3 && PartyClient.outlineColor(mc.player) < 0,
+                    z391 != null && glow391 && hooked391 && direct391 == 0xFF5040 && PartyClient.pingsShownForTest == 3 && PartyClient.outlineColor(mc.player) < 0,
                     "zombie=" + (z391 != null) + " before=" + PARTY_GLOW_BEFORE_391 + " (another mod may already outline what you aim at) glow=" + glow391 + " colour=" + Integer.toHexString(col391)
+                            + " hooked=" + hooked391 + " askedDirect=" + (z391 != null && askedDirect391 == z391.getId()) + " callers=[" + callers391 + "]"
                             + " direct=" + Integer.toHexString(direct391) + " asked=" + asked391 + " pings=" + PartyClient.PINGS.size() + " tag=" + (z391 != null && z391.isCurrentlyGlowing()) + " shown=" + PartyClient.pingsShownForTest + " " + names391);
             shot(mc, "391e_party_pings");
             PartyClient.wheelForTest(false, -1);

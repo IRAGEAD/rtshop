@@ -200,6 +200,36 @@ public final class PartyClient {
         return -1;
     }
 
+    /** 점검용: 연결(mixin)이 마지막으로 물어본 생물 · 마지막으로 윤곽을 켠 생물과 색 · 그때. */
+    public static volatile int lastAskedId = -1, lastOutlinedId = -1, lastOutlinedColor = -1, probeId = -1;
+    public static volatile long lastOutlinedAt;
+    public static final List<String> PROBE_CALLERS = new CopyOnWriteArrayList<>();
+
+    /**
+     * mixin 이 부르는 곳: 이 생물의 윤곽 색을 정해 pendingOutline 에 적고 돌려준다 (없으면 -1).
+     * 게임은 생물마다 "윤곽을 그릴까 → 색 정하기"를 잇달아 하므로, 색을 정하는 쪽(PartyGlowColorMixin)이 이 값을 쓴다.
+     */
+    public static int hook(Entity e) {
+        int c = outlineColor(e);
+        pendingOutline = c;
+        if (e != null) {
+            lastAskedId = e.getId();
+            if (c >= 0) {
+                lastOutlinedId = e.getId();
+                lastOutlinedColor = c;
+                lastOutlinedAt = System.currentTimeMillis();
+            }
+            if (probeId == e.getId() && PROBE_CALLERS.size() < 4) {   // 점검용: 누가 물었는가 (모드팩에서 다른 모드와 엮이는 모습을 보려고)
+                StackTraceElement[] st = Thread.currentThread().getStackTrace();
+                StringBuilder sb = new StringBuilder();
+                for (int i = 2; i < Math.min(st.length, 7); i++) sb.append(st[i].getClassName().substring(st[i].getClassName().lastIndexOf('.') + 1)).append('.').append(st[i].getMethodName()).append(' ');
+                String line = sb.toString().trim();
+                if (!PROBE_CALLERS.contains(line)) PROBE_CALLERS.add(line);
+            }
+        }
+        return c;
+    }
+
     // ------------------------------------------------------------------ 핑
 
     static void addPing(JsonObject j) {
