@@ -45,6 +45,29 @@ if j:
         b = z.read(n)
         if b'ItemFishedEvent' in b or b'onItemFished' in b:
             P('  ', n)
+    P('== the classes that name ItemFishedEvent, in full (fire or listen?)')
+    for n in classes:
+        b = z.read(n)
+        if b'ItemFishedEvent' in b or b'onItemFished' in b or n.endswith('FishingBobEntity.class'):
+            try:
+                lines = javap(z, n)
+            except Exception as ex:
+                P('  !', n, ex)
+                continue
+            P('-- ' + n)
+            meth = None
+            for ln in lines:
+                st = ln.strip()
+                if (st.endswith(');') or st.endswith('{')) and '(' in st and not st[:1].isdigit():
+                    meth = st
+                if re.search(r'ItemFishedEvent|onItemFished|SubscribeEvent|post\(|EVENT_BUS|m_36054_|m_19983_|m_7967_|giveItem|addItem|FishCaught|fishCaught|award|m_36246_', st):
+                    P('   [' + (meth or '?')[:150] + ']', st[:200])
+    P('== tags: minecraft:fishes and starcatcher fish tags')
+    for t in ('data/minecraft/tags/items/fishes.json', 'data/starcatcher/tags/items/common_fishes.json', 'data/starcatcher/tags/items/rare_fishes.json'):
+        try:
+            P('-- ' + t, z.read(t).decode('utf-8')[:600])
+        except KeyError:
+            P('-- ' + t, '(none)')
     P('== fishing-looking classes')
     pick = [n for n in classes if re.search(r'(?i)bobber|hook|fishing|catch|minigame|reward|loot', n)]
     for n in pick[:80]:

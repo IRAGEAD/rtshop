@@ -11,6 +11,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = os.path.join(ROOT, 'src/main/resources/rtshop_defaults/quests/job_quests.json')
 
 
+# 최종 점검 (3.87): Starcatcher 물고기는 자기 태그에만 있을 수 있어 함께 센다
+FISHES = '#minecraft:fishes,#starcatcher:common_fishes,#starcatcher:uncommon_fishes,#starcatcher:rare_fishes,#starcatcher:epic_fishes,#starcatcher:legendary_fishes'
+
 def o(type_, target, count=1, **kw):
     d = {"type": type_, "target": target, "count": count}
     d.update(kw)
@@ -299,14 +302,14 @@ Q['job_fisher_2'] = dict(
     tips=[SC_GAME],
     progress="물고기 5마리를 낚으시오.",
     done="오, 손맛을 봤구려.",
-    objectives=[o("FISH", "#minecraft:fishes", 5, text="물고기")])
+    objectives=[o("FISH", FISHES, 5, text="물고기")])
 Q['job_fisher_3'] = dict(
     title="물때를 읽다",
     intro="물고기는 시간과 장소에 따라 달라지오. 이번엔 10마리를 낚아 보시오.",
     tips=["[starcatcher] 끝내면 낚시 안내서를 주겠소. 손에 들고 열거나 {key:key.starcatcher.open_guide} 키로 열면, 물고기마다 잡히는 곳·시간·날씨가 적혀 있소."],
     progress="물고기 10마리를 낚으시오.",
     done="꾸준하구려. 그게 어부의 덕목이오.",
-    objectives=[o("FISH", "#minecraft:fishes", 10, text="물고기")])
+    objectives=[o("FISH", FISHES, 10, text="물고기")])
 Q['job_fisher_4'] = dict(
     title="낚시 도구",
     intro="어부는 도구를 아껴야 하오. 낚싯바늘과 낚시찌를 직접 만들어 보시오. 만들면 스타캐쳐의 낚싯대로 만들어 주겠소.",
@@ -321,7 +324,7 @@ Q['job_fisher_5'] = dict(
     tips=[],
     progress="물고기 15마리를 낚고, 수산물 상인에게 물고기 10마리를 파시오.",
     done="만선이구려!",
-    objectives=[o("FISH", "#minecraft:fishes", 15, text="물고기"), o("SELL", "#minecraft:fishes", 10, at="fisher", text="물고기")])
+    objectives=[o("FISH", FISHES, 15, text="물고기"), o("SELL", FISHES, 10, at="fisher", text="물고기")])
 Q['job_fisher_6'] = dict(
     title="바다의 풀",
     intro="바다에는 물고기만 있는 게 아니오. 켈프를 따서 화로에 말려, 말린 켈프 16개를 만들어 보시오. 오래 바다에 나갈 때 든든하오.",
@@ -335,7 +338,7 @@ Q['job_fisher_7'] = dict(
     tips=["[starcatcher] 마지막으로 희귀한 물고기도 한 마리 낚아 보시오. 낚싯바늘·낚시찌·미끼를 바꿔 끼우면 까다로운 물고기도 훨씬 수월하오."],
     progress="물고기 20마리를 낚으시오.",
     done="대단하구려! 이제 어엿한 어부요. 직업 안내인에게 가서 어부를 고르시오.",
-    objectives=[o("FISH", "#minecraft:fishes", 20, text="물고기"), o("FISH", "#starcatcher:rare_fishes", 1, mod="starcatcher", text="희귀한 물고기")])
+    objectives=[o("FISH", FISHES, 20, text="물고기"), o("FISH", "#starcatcher:rare_fishes", 1, mod="starcatcher", text="희귀한 물고기")])
 
 # ---------------------------------------------------------------- 광부 (장비 상인)
 Q['job_miner_2'] = dict(
