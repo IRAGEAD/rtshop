@@ -76,8 +76,7 @@ public final class FpsCheckClient {
                     o.biomeBlendRadius().get()));
             head.add("셰이더: " + (ShaderState.on() ? "켜짐 (" + shaderPack(mc) + ")" : "꺼짐")
                     + " · Distant Horizons " + (net.minecraftforge.fml.ModList.get().isLoaded("distanthorizons") ? "있음" : "없음")
-                    + " · Farsight " + (net.minecraftforge.fml.ModList.get().isLoaded("farsight_view") ? "있음" : "없음")
-                    + " · Arcane Vortex " + (net.minecraftforge.fml.ModList.get().isLoaded("arcanevortex") ? "있음" : "없음"));
+                    + " · Farsight " + (net.minecraftforge.fml.ModList.get().isLoaded("farsight_view") ? "있음" : "없음"));
             if (mc.level != null && mc.player != null) {
                 head.add(String.format("자리 %s %d %d %d · 엔티티 %d · %s · %s", mc.level.dimension().location(), mc.player.getBlockX(), mc.player.getBlockY(), mc.player.getBlockZ(),
                         mc.level.getEntityCount(), mc.levelRenderer.getChunkStatistics(), mc.getSingleplayerServer() != null
@@ -114,7 +113,7 @@ public final class FpsCheckClient {
         say(mc, Component.translatable("rtshop.fpscheck.file", f.getFileName().toString()).withStyle(ChatFormatting.GRAY));
     }
 
-    /** jar 이름에서 버전 꼬리를 떼어 짧게 ("ArcaneVortex [Alpha]-0.7.10-1.20.1-Forge.jar" → "ArcaneVortex [Alpha]"). */
+    /** jar 이름에서 버전 꼬리를 떼어 짧게 ("Some Mod [Beta]-1.2.3-1.20.1-Forge.jar" → "Some Mod [Beta]"). */
     static String shortMod(String jar) {
         String s = jar.endsWith(".jar") ? jar.substring(0, jar.length() - 4) : jar;
         String[] parts = s.split("[-_](?=\\d|mc\\d|forge|Forge|neoforge)", 2);

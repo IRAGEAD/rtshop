@@ -46,7 +46,7 @@
 - 무기를 드는 것·기본 공격은 화면 점검에서 정상이었습니다(스크린샷 `119c_efn_yamato` 등). 다만 **위 스킬을 썼을 때 이펙트가 비거나 동작이 멈춘 듯 보일 수 있습니다.**
 - 야마토와 HF 무라사마는 무기 뽑기의 최고 등급이므로, 게임에서 한 번씩 스킬을 써 보시길 권합니다 (`docs/review_checklist.md` 에 적어 둠). 문제가 보이면 efn 과 Epic Fight 본체의 버전 짝이 맞는지부터 봐야 합니다 (efn 3.4.2 / epicfightx 1.2.1).
 
-### 2-2. arcanevortex (알파 0.7.10)
+### 2-2. arcanevortex (알파 0.7.10) — 3.88 에서 모드팩에서 빠짐 (사용자 11-29 14:20, 최적화 문제)
 
 - 블록 10종(`apocalypse_slab · stairs · wall`, `neon_frame_fence(_gate)`, `quantum_lattice_fence(_gate)`, `reinforced_ash_planks_fence(_gate)` 등)은 **캐도 아이템이 떨어지지 않습니다** (전리품 표가 없는 아이템을 가리킴).
 - 조합법 `little_wooden_sword` 1개가 깨져 있습니다.

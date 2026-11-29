@@ -275,30 +275,6 @@ jobs:
             if [ -n "$CK" ]; then rm -rf /tmp/ckj && mkdir -p /tmp/ckj && (cd /tmp/ckj && unzip -q -o "$GITHUB_WORKSPACE/$CK" && echo "== classes" && find . -name "*.class" | grep -iE "provider|forge|chunky\.class" | head -n 40; \
               for c in org/popcraft/chunky/ChunkyProvider $(find . -name "ChunkyForge*.class" | sed 's#^\./##; s#\.class$##' | head -n 3); do echo "######## $c"; javap -p -c "$c.class" 2>&1 | head -n 300; done); fi
           } > /tmp/inspect/dh-chunky.txt 2>&1 || true
-      - name: Inspect Arcane Vortex (3.70.0)
-        run: |
-          mkdir -p /tmp/inspect
-          # 성능 측정에서 내장 서버 틱의 약 10% (NativeAgent.MixinHooks · AttributeGuard): 무엇을 하고 언제 불리는지, 모드가 더하는 것(날개 등)
-          AV="$(ls packcache/*.jar | grep -i "arcanevortex" | head -n 1)"
-          if [ -n "$AV" ]; then
-            rm -rf /tmp/avj && mkdir -p /tmp/avj && (cd /tmp/avj && unzip -q -o "$GITHUB_WORKSPACE/$AV" 2>/dev/null || true)
-            {
-              echo "AV: $AV"; cat /tmp/avj/META-INF/MANIFEST.MF 2>/dev/null | head -n 30; grep -vE "^\s*#" /tmp/avj/META-INF/mods.toml 2>/dev/null | grep -v "^$" | head -n 40
-              echo "== packages"; (cd /tmp/avj && find . -name "*.class" | sed 's#^\./##; s#/[^/]*$##' | sort | uniq -c | sort -rn | head -n 80)
-              echo "== mixin configs"; (cd /tmp/avj && for f in $(ls *.json 2>/dev/null); do echo "-- $f"; head -c 4000 "$f"; echo; done)
-              echo "== items (en_us)"; (cd /tmp/avj && find . -path "*lang/en_us.json" | head -n 2 | xargs -r -I{} sh -c 'grep -oE "\"(item|block|entity|effect)\.arcanevortex\.[^\"]+\": *\"[^\"]*\"" {} | head -n 300')
-              for c in $(cd /tmp/avj && find . \( -name "*AttributeGuard*.class" -o -name "*MixinHooks*.class" -o -name "*NativeAgent*.class" \) | sed 's#^\./##; s#\.class$##' | head -n 12); do
-                echo "######## $c"; (cd /tmp/avj && javap -p -c "$c.class" 2>&1 | head -n 900)
-              done
-              echo "== who calls AttributeGuard / MixinHooks (and what they hook)"
-              for f in $(cd /tmp/avj && grep -rl --include=*.class -e "AttributeGuard" -e "PlayerProtection" . | head -n 14); do
-                echo "-- $f"; (cd /tmp/avj && javap -p -c "$f" 2>&1 | grep -E "^  (public|private|protected|static).*\(|AttributeGuard|PlayerProtection|RuntimeVisible|// String (net/minecraft|L?net/minecraft)" | head -n 40)
-                (cd /tmp/avj && javap -v "$f" 2>&1 | grep -E "RuntimeVisibleAnnotations|NativeMixin|Inject|At\b|target|method|value" | head -n 30)
-              done
-              echo "######## PlayerProtection"; (cd /tmp/avj && javap -p -c com/luoee/arcanevortex/Mixin/Protection/PlayerProtection.class 2>&1 | head -n 400)
-              echo "== NativeAgent mixin classes"; (cd /tmp/avj && ls com/luoee/arcanevortex/NativeAgent/Mixin/ | head -n 80)
-            } > /tmp/inspect/arcanevortex.txt 2>&1 || true
-          fi
       - name: Inspect Diorama waypoint icons
         run: |
           mkdir -p /tmp/inspect
@@ -862,10 +838,7 @@ jobs:
           mkdir -p offdh && mv client/mods/DistantHorizons*.jar offdh/ 2>/dev/null || true
           run_client nodh
           mv offdh/* client/mods/ 2>/dev/null || true
-          # noav: Arcane Vortex 만 뺌
-          mkdir -p offav && mv client/mods/ArcaneVortex*.jar offav/ 2>/dev/null || true
-          run_client noav
-          mv offav/* client/mods/ 2>/dev/null || true
+          # 3.88 (N-19, 사용자 11-29 14:20): Arcane Vortex 는 모드팩에서 빠져 noav 측정도 뺐다
           mv offclient/* client/mods/ 2>/dev/null || true
       - name: Distant Horizons near-chunk gap and far-view loading (dedicated server + client, twice)
         if: always()
@@ -931,7 +904,7 @@ jobs:
           cp server/dh-server-A.log server/dh-server-B.log /tmp/perf/ 2>/dev/null || true
           cp server/perf-server.log /tmp/perf/ 2>/dev/null || true
           cp client/screenshots/16*.png client/screenshots/17*.png /tmp/perf/ 2>/dev/null || true
-          for n in base old5 nodh noav; do grep -iE "rtshop-perf|exception|crash" client/logs/perf-$n.log 2>/dev/null | cut -c1-300 | head -n 80 > /tmp/perf/client-perf-$n-log.txt || true; done
+          for n in base old5 nodh; do grep -iE "rtshop-perf|exception|crash" client/logs/perf-$n.log 2>/dev/null | cut -c1-300 | head -n 80 > /tmp/perf/client-perf-$n-log.txt || true; done
           for r in A B; do grep -v "OpenGL debug message" client/logs/dh-$r.log 2>/dev/null | tail -n 200 > /tmp/perf/client-dh-$r-tail.log || true; done
           cd /tmp/perf
           git init -q -b ci-perf

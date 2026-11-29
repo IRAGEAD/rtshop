@@ -504,7 +504,7 @@ NPC 를 없애려면 크리에이티브 모드에서 `/kill @e[type=villager,dis
 3. **요리·농사 모드 점검**: Farmer's Delight, Kaleidoscope Cookery/Tavern, Hands-On Delight, Farm & Charm, Starcatcher, Better Farming++ 최신판과 함께 실제 포지 서버에서 1번을 다시 돌립니다.
 4. **모드팩 전체 점검 (서버)**: 모드팩 "RT1 - 2" 의 모드를 매니페스트 버전 그대로 받아 포지 47.4.28 서버에서 1번을 다시 돌립니다
    (전용 서버에서 켜지지 않는 클라이언트 전용 모드 Oculus, Forgematica, MaFgLib, Cubes Without Borders 와 셰이더·리소스팩은 제외).
-5. **모드팩 전체 점검 (클라이언트)**: 모드팩의 모든 모드와 Arcane Vortex 를 넣은 실제 클라이언트를 띄워 2번을 다시 돌립니다.
+5. **모드팩 전체 점검 (클라이언트)**: 모드팩의 모든 모드(덮어쓰기 폴더의 Dragon Bar 포함)를 넣은 실제 클라이언트를 띄워 2번을 다시 돌립니다. Arcane Vortex 는 3.88 에서 모드팩과 점검에서 빠졌습니다 (사용자 11-29, 최적화 문제).
 
 3~5번은 참고용이라 실패해도 배포는 진행됩니다 (Actions 화면에서 결과와 스크린샷을 볼 수 있습니다).
 

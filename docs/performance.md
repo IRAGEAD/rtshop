@@ -2,7 +2,7 @@
 
 ## 1. 재는 법 (CI 의 perf job, 테스트 가지에서만)
 
-- 모드팩 전체(`pack_files.json` + overrides 의 Arcane Vortex · Iron's Spells)로 **실제 지형의 새 세계**(perfworld, 씨앗 20261127)를 만든다.
+- (3.88: Arcane Vortex 는 사용자가 모드팩에서 뺐다 — 아래의 noav 측정은 그때의 기록) 모드팩 전체(`pack_files.json` + overrides 의 Arcane Vortex · Iron's Spells)로 **실제 지형의 새 세계**(perfworld, 씨앗 20261127)를 만든다.
   모드팩 overrides 의 다른 파일(dhcompat, 설정 파일)은 CI 에서 받을 수 없어 **각 모드의 기본 설정**으로 잰다.
 - 서버: `test/PerfTest` (-Drtshop.perftest=true) — 시작 지점에 RT Shop NPC 24 명 → 가만히 30초(idle) → 멀리 14×14 청크 생성(worldgen) → 몹 150 마리(mobs).
   결과 `rtshop-perf-server.txt` (단계별 MSPT 평균 · p95 · 최대, 청크 생성 속도, 메모리, Arcane Vortex 가 건 고리 목록).
