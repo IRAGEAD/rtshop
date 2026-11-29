@@ -2133,6 +2133,14 @@ NEW = {
  "item.rtshop.travel.tip_daily": ("하루에 %s장까지 살 수 있습니다.", "Up to %s can be bought a day."),
  # ---- 3.87: RPG 시리즈 주문은 룬 대신 마나 (N-5 · M-20)
  "rtshop.spell.tip_rpg_mana": ("RPG 시리즈 주문: 룬이 필요 없고, 쓸 때마다 Iron's Spells 마나를 씁니다", "RPG Series spells: no runes needed; each cast uses Iron's Spells mana"),
+ # ---- 3.88: 배경 음악 (사용자 11-29 14:20, N-18)
+ "rtshop.bgm.slider": ("배경 음악 (RT): %s%%", "Background Music (RT): %s%%"),
+ "rtshop.bgm.slider.off": ("배경 음악 (RT): 꺼짐", "Background Music (RT): Off"),
+ "rtshop.bgm.slider.tip": ("낮에는 「Welcome to Oakhaven」, 밤에는 「Whispers of the Elderwood」가 흐릅니다. 게임의 '음악' 소리 크기에 이 비율을 곱합니다. 맨 왼쪽(0)이면 꺼지고 게임 본래의 음악이 흐릅니다. /bgm 으로도 바꿀 수 있습니다.",
+                           "\"Welcome to Oakhaven\" plays by day and \"Whispers of the Elderwood\" by night, at this share of the game's Music volume. All the way left (0) turns it off and the game's own music returns. /bgm works too."),
+ "rtshop.bgm.status.on": ("배경 음악: 켜짐 (%s%%) · 낮 「Welcome to Oakhaven」 · 밤 「Whispers of the Elderwood」", "Background music: on (%s%%) · day \"Welcome to Oakhaven\" · night \"Whispers of the Elderwood\""),
+ "rtshop.bgm.status.off": ("배경 음악: 꺼짐 (게임 본래의 음악이 흐릅니다)", "Background music: off (the game's own music plays)"),
+ "rtshop.bgm.status.help": ("/bgm off 끄기 · /bgm on 켜기 · /bgm 0~100 소리 크기 · 게임의 '음악 및 소리' 설정 화면에서도 바꿀 수 있습니다", "/bgm off · /bgm on · /bgm 0-100 for the volume · also in the game's Music & Sounds settings"),
 }
 ko = dict(ko_old); en = dict(en_old)
 for k, (a, b) in NEW.items():

@@ -2256,5 +2256,11 @@
   "rtshop.cook.job_recipe": "Only a %s can craft this.",
   "rtshop.travel.walls_only": "%s works only inside the town walls.",
   "item.rtshop.travel.tip_daily": "Up to %s can be bought a day.",
-  "rtshop.spell.tip_rpg_mana": "RPG Series spells: no runes needed; each cast uses Iron's Spells mana"
+  "rtshop.spell.tip_rpg_mana": "RPG Series spells: no runes needed; each cast uses Iron's Spells mana",
+  "rtshop.bgm.slider": "Background Music (RT): %s%%",
+  "rtshop.bgm.slider.off": "Background Music (RT): Off",
+  "rtshop.bgm.slider.tip": "\"Welcome to Oakhaven\" plays by day and \"Whispers of the Elderwood\" by night, at this share of the game's Music volume. All the way left (0) turns it off and the game's own music returns. /bgm works too.",
+  "rtshop.bgm.status.on": "Background music: on (%s%%) · day \"Welcome to Oakhaven\" · night \"Whispers of the Elderwood\"",
+  "rtshop.bgm.status.off": "Background music: off (the game's own music plays)",
+  "rtshop.bgm.status.help": "/bgm off · /bgm on · /bgm 0-100 for the volume · also in the game's Music & Sounds settings"
 }

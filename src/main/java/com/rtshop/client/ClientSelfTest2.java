@@ -3063,6 +3063,76 @@ final class ClientSelfTest2 {
             }
             waitTicks(1);
         });
+        // ---------------------------------------------------------------- 3.88: 배경 음악 (낮 Welcome to Oakhaven · 밤 Whispers of the Elderwood)
+        add(mc -> {
+            // 0 그대로 · 1 막음 · 2 그동안 쉼
+            String c388 = "" + BgmClient.classifyForTest("minecraft:music.game", "MUSIC", true)          // 게임 본래의 배경 음악: 우리 곡이 흐를 때는 막는다
+                    + BgmClient.classifyForTest("minecraft:music.game", "MUSIC", false)                  // 배경 음악을 껐으면 그대로
+                    + BgmClient.classifyForTest("cataclysm:ignis_music", "MUSIC", true)                  // 다른 모드의 음악: 그동안 쉰다
+                    + BgmClient.classifyForTest("rtshop:music.raid", "MUSIC", true)                      // 우리 보스 음악은 BossMusicClient 로 안다
+                    + BgmClient.classifyForTest("minecraft:music_disc.cat", "RECORDS", true)             // 주크박스: 그동안 쉰다
+                    + BgmClient.classifyForTest("minecraft:block.note_block.harp", "RECORDS", true)      // 소리 블록 하나로는 쉬지 않는다
+                    + BgmClient.classifyForTest("minecraft:entity.zombie.ambient", "HOSTILE", true);     // 음악이 아닌 소리
+            boolean nights = !BgmClient.isNight(1000) && BgmClient.isNight(13000) && BgmClient.isNight(22999) && !BgmClient.isNight(23000)
+                    && BgmClient.isNight(24000 + 14000) && !BgmClient.isNight(-1000);
+            boolean sounds = mc.getSoundManager().getSoundEvent(BgmClient.DAY) != null && mc.getSoundManager().getSoundEvent(BgmClient.NIGHT) != null;
+            ClientConfig cc = ClientConfig.get();
+            long t = mc.level == null ? 0 : mc.level.getDayTime();
+            net.minecraft.resources.ResourceLocation want = BgmClient.wantedForTest();
+            boolean over = mc.level != null && mc.level.dimension() == net.minecraft.world.level.Level.OVERWORLD;
+            boolean live = !over || want != null && want.equals(BgmClient.isNight(t) ? BgmClient.NIGHT : BgmClient.DAY);
+            check("3.88 N-18 background music: 'Welcome to Oakhaven' by day and 'Whispers of the Elderwood' by night in the overworld, quiet by default (30% of Music), "
+                            + "the game's own music gives way to it, other music and nearby jukeboxes make it rest",
+                    c388.equals("1020200") && nights && sounds && cc.bgmEnabled && Math.abs(cc.bgmVolume - BgmClient.DEFAULT_VOLUME) < 1e-6 && live,
+                    c388 + " nights=" + nights + " sounds=" + sounds + " cfg=" + cc.bgmEnabled + "/" + cc.bgmVolume + " time=" + t + " over=" + over + " state=" + BgmClient.stateForTest());
+            openSoundOptions388(mc);
+            waitTicks(6);
+        });
+        add(mc -> {
+            BgmClient.Slider sl = slider388(mc);
+            BGM_FOUND_388 = sl != null && BgmClient.isSoundOptions(mc.screen) && BgmClient.sliderAddedForTest > 0;
+            BGM_MSG_388 = sl == null ? "" : sl.getMessage().getString();
+            shot(mc, "388_bgm_slider");
+            if (sl != null) sl.onClick(sl.getX() + 2, sl.getY() + 5);   // 맨 왼쪽 → 꺼짐
+            BGM_OFF_388 = !ClientConfig.get().bgmEnabled && BgmClient.volumeOf(ClientConfig.get()) == 0F && sl != null
+                    && sl.getMessage().getString().equals(net.minecraft.client.resources.language.I18n.get("rtshop.bgm.slider.off"));
+            waitTicks(3);
+        });
+        add(mc -> {
+            boolean vanillaBack = BgmClient.wantedForTest() == null;   // 끄면 게임 본래의 음악이 돌아온다
+            BgmClient.Slider sl = slider388(mc);
+            if (sl != null) sl.onClick(sl.getX() + 4 + 0.3 * (sl.getWidth() - 8), sl.getY() + 5);   // 다시 30%
+            double v = ClientConfig.get().bgmVolume;
+            check("3.88 N-18 the Music & Sounds settings have a 'Background Music (RT)' slider (30% by default); all the way left turns it off and lets the game's own music back, and it turns on again",
+                    BGM_FOUND_388 && BGM_MSG_388.contains("30") && BGM_OFF_388 && vanillaBack && ClientConfig.get().bgmEnabled && Math.abs(v - 0.3) < 0.02,
+                    BGM_FOUND_388 + " '" + BGM_MSG_388 + "' off=" + BGM_OFF_388 + " back=" + vanillaBack + " v=" + v + " screen=" + (mc.screen == null ? "-" : mc.screen.getClass().getName()));
+            mc.setScreen(null);
+            waitTicks(3);
+        });
+    }
+
+    private static boolean BGM_FOUND_388, BGM_OFF_388;
+    private static String BGM_MSG_388 = "";
+
+    /** 3.88 시험용: 게임의 '음악 및 소리' 설정 화면을 연다 (판마다 자리가 달라 이름으로 찾는다). */
+    static void openSoundOptions388(Minecraft mc) {
+        for (String n : new String[]{"net.minecraft.client.gui.screens.SoundOptionsScreen", "net.minecraft.client.gui.screens.options.SoundOptionsScreen"}) {
+            try {
+                Class<?> c = Class.forName(n);
+                mc.setScreen((net.minecraft.client.gui.screens.Screen) c.getConstructor(net.minecraft.client.gui.screens.Screen.class, net.minecraft.client.Options.class)
+                        .newInstance(null, mc.options));
+                return;
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    static BgmClient.Slider slider388(Minecraft mc) {
+        if (mc.screen == null) return null;
+        for (net.minecraft.client.gui.components.events.GuiEventListener l : mc.screen.children()) {
+            if (l instanceof BgmClient.Slider s) return s;
+        }
+        return null;
     }
 
     private static boolean COOK5_387;

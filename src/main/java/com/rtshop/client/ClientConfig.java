@@ -77,6 +77,10 @@ public final class ClientConfig {
     public boolean npcLooks = true;
     /** 보스 음악이 겹치지 않게 한다 (3.63): 다른 모드의 보스 음악은 한 번에 하나만 흐르고, 그동안 배경 음악은 쉰다. 끄면 다른 모드의 음악에 손대지 않는다. */
     public boolean oneBossMusic = true;
+    /** 3.88 배경 음악 (사용자 11-29 14:20): 오버월드에서 낮에는 Welcome to Oakhaven, 밤에는 Whispers of the Elderwood. 끄면 게임 본래의 음악이 흐른다. */
+    public boolean bgmEnabled = true;
+    /** 배경 음악의 소리 크기 0 ~ 1 (게임의 '음악' 소리 크기에 곱한다). 기본은 작게 0.3. 0 이면 끈다. '음악 및 소리' 설정 화면이나 /bgm 으로 바꾼다. */
+    public double bgmVolume = BgmClient.DEFAULT_VOLUME;
     /** RT Shop NPC 의 이름표를 이 거리(칸) 안에서만 그린다 (3.64, 프레임). 0 이면 예전처럼 멀리서도(64칸) 그린다. */
     public int npcNameDistance = 16;
     /** 룬 제단 가운데의 빛나는 구슬의 색 (3.64): ice(달빛 은백, 기본 — 3.64.1 에서 사용자가 고름) · blue(별빛 푸른색) · gold(황금빛) · violet(자수정 보라) · jade(비취 청록) · rose(장미빛). */
@@ -235,7 +239,7 @@ public final class ClientConfig {
     public synchronized void save() {
         try {
             JsonObject o = new JsonObject();
-            o.addProperty("_설명", "Gold 표시 박스·퀘스트 HUD·PvP 표시(pvpHud*)의 위치와 크기(화면 크기에 대한 비율 0~1). 게임 안에서 /rtshop hud 로 끌어서 옮길 수 있습니다. questHudScale 은 글자 배율, questHudMax 는 한 번에 보일 퀘스트 수, hudFont/questHudFont 는 글꼴(빈 값 = 기본), hudTextScale 은 Gold 글자 크기입니다. altarOrbColor 는 룬 제단 가운데 구슬의 색(ice 달빛 은백 · blue 별빛 푸른색 · gold 황금빛 · violet 자수정 보라 · jade 비취 청록 · rose 장미빛), 고친 뒤 게임을 다시 켜면 적용됩니다.");
+            o.addProperty("_설명", "Gold 표시 박스·퀘스트 HUD·PvP 표시(pvpHud*)의 위치와 크기(화면 크기에 대한 비율 0~1). 게임 안에서 /rtshop hud 로 끌어서 옮길 수 있습니다. questHudScale 은 글자 배율, questHudMax 는 한 번에 보일 퀘스트 수, hudFont/questHudFont 는 글꼴(빈 값 = 기본), hudTextScale 은 Gold 글자 크기입니다. altarOrbColor 는 룬 제단 가운데 구슬의 색(ice 달빛 은백 · blue 별빛 푸른색 · gold 황금빛 · violet 자수정 보라 · jade 비취 청록 · rose 장미빛), 고친 뒤 게임을 다시 켜면 적용됩니다. bgmEnabled · bgmVolume 은 배경 음악(낮 · 밤)을 켜고 끄기와 소리 크기(0 ~ 1, 게임의 '음악' 소리 크기에 곱함)입니다 — 게임의 '음악 및 소리' 설정 화면이나 /bgm 으로도 바꿉니다.");
             o.addProperty("configVersion", CONFIG_VERSION);
             o.addProperty("hudEnabled", hudEnabled);
             o.addProperty("hudX", hudX);
@@ -287,6 +291,8 @@ public final class ClientConfig {
             o.addProperty("bossCamera", bossCamera);
             o.addProperty("npcLooks", npcLooks);
             o.addProperty("oneBossMusic", oneBossMusic);
+            o.addProperty("bgmEnabled", bgmEnabled);
+            o.addProperty("bgmVolume", bgmVolume);
             o.addProperty("npcNameDistance", npcNameDistance);
             o.addProperty("altarOrbColor", altarOrbColor);
             o.addProperty("altarOrbColorVersion", ORB_COLOR_VERSION);
@@ -370,6 +376,8 @@ public final class ClientConfig {
                 if (o.has("bossCamera")) c.bossCamera = o.get("bossCamera").getAsBoolean();
                 if (o.has("npcLooks")) c.npcLooks = o.get("npcLooks").getAsBoolean();
                 if (o.has("oneBossMusic")) c.oneBossMusic = o.get("oneBossMusic").getAsBoolean();
+                if (o.has("bgmEnabled")) c.bgmEnabled = o.get("bgmEnabled").getAsBoolean();
+                if (o.has("bgmVolume")) c.bgmVolume = Math.max(0, Math.min(1, o.get("bgmVolume").getAsDouble()));
                 c.altarOrbColor = orbColorFrom(o);
                 boolean orbMoved = o.has("altarOrbColor") && !o.has("altarOrbColorVersion");   // 옛 파일: 판 번호를 적어 두어 다음부터는 적힌 그대로 읽게 한다
                 if (o.has("npcNameDistance")) c.npcNameDistance = Math.max(0, Math.min(64, o.get("npcNameDistance").getAsInt()));
@@ -383,7 +391,7 @@ public final class ClientConfig {
                 if (o.has("magicPanelLeft")) c.magicPanelLeft = o.get("magicPanelLeft").getAsBoolean();
                 c.clamp();
                 c.clampQuest();
-                if (!o.has("questHudEnabled") || orbMoved || !o.has("measuredMobPortraits")) {   // 3.79: 새 설정을 파일에 적어 둔다
+                if (!o.has("questHudEnabled") || orbMoved || !o.has("measuredMobPortraits") || !o.has("bgmVolume")) {   // 3.79: 새 설정을 파일에 적어 둔다 (3.88: 배경 음악)
                     c.save();
                 }
             } else {

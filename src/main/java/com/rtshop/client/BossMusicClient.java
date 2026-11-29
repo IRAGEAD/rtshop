@@ -59,6 +59,13 @@ public final class BossMusicClient {
     private static boolean muteOthers = true;
     private static float step = 0.02F;
 
+    /** 3.88: 우리 보스 · 레이드 곡이나 다른 모드의 보스 음악이 흐르는 중인가 (그동안 배경 음악 BgmClient 는 쉰다). */
+    public static boolean busy() {
+        if (current != null && !current.isStopped()) return true;
+        for (Other o : OTHERS) if (o.kind == BOSS) return true;
+        return false;
+    }
+
     public static String playingForTest() {
         return current == null || current.isStopped() ? "" : current.name;
     }

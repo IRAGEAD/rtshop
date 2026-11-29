@@ -23,5 +23,21 @@
         "name": "rtshop:gacha/legendary_pop"
       }
     ]
+  },
+  "bgm.day": {
+    "sounds": [
+      {
+        "name": "rtshop:bgm/welcome_to_oakhaven",
+        "stream": true
+      }
+    ]
+  },
+  "bgm.night": {
+    "sounds": [
+      {
+        "name": "rtshop:bgm/whispers_of_the_elderwood",
+        "stream": true
+      }
+    ]
   }
 }
