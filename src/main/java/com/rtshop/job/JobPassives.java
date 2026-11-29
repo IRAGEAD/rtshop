@@ -194,7 +194,12 @@ public final class JobPassives {
         }
         ItemStack used = event.getItem();
         FoodProperties food = used.getFoodProperties(sp);
-        double bonus = Jobs.stat(sp, "foodBonus");
+        // 3.87 (M-24): 요리사가 만든 음식에만 — 누구나 +chefBonus, 요리사면 패시브도
+        com.rtshop.rules.FoodRules.Config fr = com.rtshop.rules.FoodRules.get();
+        if (!fr.chefMark || !CookMade.is(used)) {
+            return;
+        }
+        double bonus = fr.chefBonus + Math.max(0, Jobs.stat(sp, "foodBonus"));
         if (food == null || bonus <= 0) {
             return;
         }

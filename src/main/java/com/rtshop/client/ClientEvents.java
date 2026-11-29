@@ -341,6 +341,11 @@ public final class ClientEvents {
         } catch (Throwable ignored) {
         }
         try {
+            // 3.87 (M-24 · M-61): 요리사가 만든 음식 — 누가 만들었는지와 보너스
+            com.rtshop.job.CookMade.tooltip(event.getItemStack(), event.getToolTip());
+        } catch (Throwable ignored) {
+        }
+        try {
             StoryClient.onTooltip(event);
         } catch (Throwable ignored) {
         }
@@ -351,6 +356,9 @@ public final class ClientEvents {
     }
 
     /** 주문 물건의 설명 줄 (지팡이 · 주문서 · 두루마리): 지팡이의 위력 규칙과 지금 직업으로 쓰면 어떤지. 넣은 줄 수를 돌려준다. */
+    /** 3.87: RPG 시리즈(Spell Engine) 주문을 내는 모드 — 그 주문은 룬 대신 Iron's Spells 마나를 쓴다 (compat/SpellMana · SpellEngineTweaks). */
+    static final java.util.Set<String> RPG_SPELL_MODS = java.util.Set.of("wizards", "paladins", "spell_engine", "arsenal", "spellbladenext");
+
     public static int spellLines(ItemStack stack, List<Component> tips, int at) {
         String kind = com.rtshop.job.SpellItems.kind(stack);
         if (kind == null) return 0;
@@ -361,6 +369,14 @@ public final class ClientEvents {
             tips.add(at + n++, Component.translatable("rtshop.spell.tip_staff", noStaff).withStyle(ChatFormatting.AQUA));
         } else if (com.rtshop.job.ClientJobCache.noStaffPower < 1) {
             tips.add(at + n++, Component.translatable("rtshop.spell.tip_no_staff", noStaff).withStyle(ChatFormatting.GRAY));
+        }
+        // 3.87 (사용자 11-29 09:51 "Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소모하게"): RPG 시리즈(Spell Engine) 주문 물건에는 룬 대신 마나라고
+        try {
+            net.minecraft.resources.ResourceLocation rid = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(stack.getItem());
+            if (rid != null && RPG_SPELL_MODS.contains(rid.getNamespace()) && net.minecraftforge.fml.ModList.get().isLoaded("irons_spellbooks")) {
+                tips.add(at + n++, Component.translatable("rtshop.spell.tip_rpg_mana").withStyle(ChatFormatting.BLUE));
+            }
+        } catch (Throwable ignored) {
         }
         String power = com.rtshop.job.SpellItems.pct(com.rtshop.job.ClientJobCache.nonMagePower);
         String slow = com.rtshop.job.SpellItems.times(com.rtshop.job.ClientJobCache.nonMageCastTime);

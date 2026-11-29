@@ -26,6 +26,16 @@ public final class JobSyncPacket {
     /** 3.84 (M-34 · M-47 · M-64): 주문 물건의 설명 — 마법사인가, 마법사가 아닌 직업의 위력 · 시간 배수, 지팡이 없이 쓰는 위력. */
     private final boolean mage;
     private final double nonMagePower, nonMageCastTime, noStaffPower;
+    /** 3.87 (M-24 · M-61): 요리사가 만든 음식 — 표시를 쓰는가, 배고픔 보너스, 효과 시간 배수. */
+    private boolean chefMark = true;
+    private double chefBonus = 0.15, chefTime = 1.5;
+
+    public JobSyncPacket chef(boolean mark, double bonus, double time) {
+        this.chefMark = mark;
+        this.chefBonus = bonus;
+        this.chefTime = time;
+        return this;
+    }
 
     public JobSyncPacket(double mineSpeed, String combat, List<String> combatDesc, String life, List<String> lifeDesc, boolean spellLocked) {
         this(mineSpeed, combat, combatDesc, life, lifeDesc, spellLocked, 0, true, 1, List.of());
@@ -82,6 +92,9 @@ public final class JobSyncPacket {
         buf.writeDouble(msg.nonMagePower);
         buf.writeDouble(msg.nonMageCastTime);
         buf.writeDouble(msg.noStaffPower);
+        buf.writeBoolean(msg.chefMark);
+        buf.writeDouble(msg.chefBonus);
+        buf.writeDouble(msg.chefTime);
     }
 
     public static JobSyncPacket decode(FriendlyByteBuf buf) {
@@ -95,7 +108,8 @@ public final class JobSyncPacket {
         boolean fe = buf.readBoolean();
         double ff = buf.readDouble();
         List<String> fi = read(buf);
-        return new JobSyncPacket(mine, c, cd, l, ld, locked, fb, fe, ff, fi, buf.readBoolean(), buf.readDouble(), buf.readDouble(), buf.readDouble());
+        JobSyncPacket m = new JobSyncPacket(mine, c, cd, l, ld, locked, fb, fe, ff, fi, buf.readBoolean(), buf.readDouble(), buf.readDouble(), buf.readDouble());
+        return m.chef(buf.readBoolean(), buf.readDouble(), buf.readDouble());
     }
 
     public static void handle(JobSyncPacket msg, Supplier<NetworkEvent.Context> ctx) {
@@ -114,6 +128,9 @@ public final class JobSyncPacket {
             com.rtshop.rules.FoodScale.clientEnabled = msg.foodEnabled;
             com.rtshop.rules.FoodScale.clientFactor = msg.foodFactor;
             com.rtshop.rules.FoodScale.clientItems = java.util.Set.copyOf(msg.foodItems);
+            com.rtshop.rules.FoodScale.clientChefMark = msg.chefMark;
+            com.rtshop.rules.FoodScale.clientChefBonus = msg.chefBonus;
+            com.rtshop.rules.FoodScale.clientChefTime = msg.chefTime;
             com.rtshop.rules.FoodScale.clientSynced = true;
         });
         ctx.get().setPacketHandled(true);

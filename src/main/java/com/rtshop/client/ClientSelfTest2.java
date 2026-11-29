@@ -2980,6 +2980,117 @@ final class ClientSelfTest2 {
             mc.setScreen(null);
             waitTicks(5);
         });
+        // ---------------------------------------------------------------- 3.87: 요리사의 물약 · 요리사가 만든 음식 · 해 보는 직업 퀘스트
+        add(mc -> {
+            ItemStack bread = new ItemStack(net.minecraft.world.item.Items.BREAD);
+            String me = mc.player == null ? "?" : mc.player.getGameProfile().getName();
+            com.rtshop.job.CookMade.mark(bread, me);
+            List<ItemStack> items = new ArrayList<>();
+            for (var ro : com.rtshop.job.CookPotions.all()) items.add(new ItemStack(ro.get()));
+            items.add(bread);
+            List<net.minecraft.network.chat.Component> tips = bread.getTooltipLines(mc.player, net.minecraft.world.item.TooltipFlag.Default.NORMAL);
+            String made = net.minecraft.client.resources.language.I18n.get("rtshop.chef.made_by", me);
+            boolean has = tips.stream().anyMatch(c -> c.getString().equals(made));
+            ItemStack tonic = items.get(0);
+            List<net.minecraft.network.chat.Component> ttips = tonic.getTooltipLines(mc.player, net.minecraft.world.item.TooltipFlag.Default.NORMAL);
+            boolean tonicTip = ttips.stream().anyMatch(c -> c.getString().equals(net.minecraft.client.resources.language.I18n.get("item.rtshop.cook_potion.health.now")));
+            check("3.87 M-24 cook-made food says who made it and its bonus in the description; the tonics say what they do",
+                    has && tonicTip, tips.stream().map(net.minecraft.network.chat.Component::getString).toList() + " / " + ttips.size());
+            mc.setScreen(new ItemTipScreen(items, bread));
+            waitTicks(5);
+        });
+        add(mc -> {
+            shot(mc, "387_cook_items");
+            mc.setScreen(null);
+            onServer(mc, sp -> {
+                // 요리사가 회복 물약을 판 것으로 — 식당 메뉴의 「물약」
+                com.rtshop.shop.Restaurant.unlock(sp.server, new ItemStack(com.rtshop.job.CookPotions.HEALTH.get()), "테스트", null);
+                com.rtshop.shop.ShopServer.openShop(sp, com.rtshop.shop.Restaurant.ID, -1);
+            });
+            waitTicks(20);
+        });
+        add(mc -> {
+            ShopScreen s = mc.screen instanceof ShopScreen x ? x : null;
+            boolean sel = s != null && s.selectCategoryForTest("potion");
+            check("3.87 M-23 · M-65 the restaurant has a Tonics section, and a tonic a cook sold is on its menu", sel && s.rowsForTest() >= 1,
+                    s == null ? String.valueOf(mc.screen) : sel + " rows " + s.rowsForTest());
+            waitTicks(5);
+        });
+        add(mc -> {
+            shot(mc, "387_restaurant_tonics");
+            mc.setScreen(null);
+            onServer(mc, sp -> {
+                com.rtshop.shop.Restaurant.lock(sp.server, new ItemStack(com.rtshop.job.CookPotions.HEALTH.get()));
+                // 요리사 선행 퀘스트 5단계 (식당 주인에게 팔기) 를 받은 수첩
+                for (int i = 1; i <= 4; i++) com.rtshop.quest.QuestManager.forceComplete(sp, "job_cook_" + i);
+                COOK5_387 = com.rtshop.quest.QuestManager.accept(sp, "job_cook_5", null);
+                com.rtshop.quest.QuestManager.openJournal(sp);
+            });
+            waitTicks(20);
+        });
+        add(mc -> {
+            QuestScreen q = mc.screen instanceof QuestScreen x ? x : null;
+            boolean sel = q != null && q.selectForTest("job_cook_5");
+            List<String> lines = q == null ? List.of() : q.goalLinesForTest();
+            check("3.87 M-44 · M-27 the journal shows the cook quest's goal as selling dishes to the restaurant owner",
+                    COOK5_387 && sel && lines.size() == 1 && lines.get(0).contains("(") && lines.get(0).contains(")"), COOK5_387 + " " + sel + " " + lines);
+            waitTicks(5);
+        });
+        add(mc -> {
+            shot(mc, "387_quest_goals");
+            mc.setScreen(null);
+            onServer(mc, sp -> com.rtshop.quest.QuestManager.abandon(sp, "job_cook_5"));
+            waitTicks(5);
+        });
+        add(mc -> {
+            // 3.87 N-5 (사용자 11-29 09:51): RPG 시리즈 주문 물건의 설명에 "룬 대신 Iron's Spells 마나" 줄 (그 모드가 있을 때만)
+            ItemStack found = ItemStack.EMPTY;
+            for (var e : net.minecraftforge.registries.ForgeRegistries.ITEMS.getEntries()) {
+                if (!ClientEvents.RPG_SPELL_MODS.contains(e.getKey().location().getNamespace())) continue;
+                ItemStack st = new ItemStack(e.getValue());
+                if (com.rtshop.job.SpellItems.kind(st) != null) {
+                    found = st;
+                    break;
+                }
+            }
+            if (!found.isEmpty() && net.minecraftforge.fml.ModList.get().isLoaded("irons_spellbooks")) {
+                List<net.minecraft.network.chat.Component> tips = new ArrayList<>();
+                ClientEvents.spellLines(found, tips, 0);
+                String want = net.minecraft.client.resources.language.I18n.get("rtshop.spell.tip_rpg_mana");
+                check("3.87 N-5 an RPG Series spell item says it needs no runes and uses Iron's Spells mana",
+                        tips.stream().anyMatch(c -> c.getString().equals(want)),
+                        found + " " + tips.stream().map(net.minecraft.network.chat.Component::getString).toList());
+            }
+            waitTicks(1);
+        });
+    }
+
+    private static boolean COOK5_387;
+
+    /** 3.87 시험용: 물건을 한 줄로 늘어놓고, 하나의 설명 창을 화면 가운데에 띄운다. */
+    static final class ItemTipScreen extends net.minecraft.client.gui.screens.Screen {
+        private final List<ItemStack> items;
+        private final ItemStack tip;
+
+        ItemTipScreen(List<ItemStack> items, ItemStack tip) {
+            super(net.minecraft.network.chat.Component.literal("items"));
+            this.items = items;
+            this.tip = tip;
+        }
+
+        @Override
+        public void render(net.minecraft.client.gui.GuiGraphics g, int mx, int my, float pt) {
+            renderBackground(g);
+            int x0 = width / 2 - items.size() * 12;
+            for (int i = 0; i < items.size(); i++) {
+                g.pose().pushPose();
+                g.pose().translate(x0 + i * 24, 24, 0);
+                g.pose().scale(1.25F, 1.25F, 1F);
+                g.renderItem(items.get(i), 0, 0);
+                g.pose().popPose();
+            }
+            g.renderTooltip(font, tip, width / 2 - 70, height / 2 - 10);
+        }
     }
 
 

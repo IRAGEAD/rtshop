@@ -54,6 +54,12 @@ public final class PricingConfig {
      * 요리사는 여기에 직업 보너스(jobs.json 의 dishSell)가 더 붙는다.
      */
     public double handCookedMargin = 0.10;
+    /**
+     * 3.87 (사용자 11-29 09:51 M-67 ① "가를 통해 해결, 굽기로만 끝나는 요리는 본전보다 살짝만 이득을 볼 수 있게"): 손질(도마 · 반죽) 뒤 화로 · 훈연기 · 모닥불로
+     * 끝나는 길이 가장 싼 음식은 그 길의 재료비 × (1 + bakeMargin) 보다 비싸게 사 주지 않는다 (0.10 = 10%). 음수면 끈다.
+     * 상점 재료를 그대로 굽는 음식은 지금처럼 본전 (깔때기 자동화).
+     */
+    public double bakeMargin = 0.10;
     /** 요리 재료인데 어느 상점에서도 팔지 않는 농산물·식재료를 식품 상인에 자동으로 올린다. */
     public boolean autoListFoodIngredients = true;
     /** 자동으로 올린 재료 중 값을 알 수 없는(먹을 수 없는) 것의 판매가. 먹을 수 있는 것은 포만감 공식 가격 × 2. */
@@ -217,6 +223,7 @@ public final class PricingConfig {
                     for (com.google.gson.JsonElement e : o.getAsJsonArray("notForSaleMods")) c.notForSaleMods.add(e.getAsString());
                 }
                 if (o.has("handCookedMargin")) c.handCookedMargin = Math.max(0, Math.min(1, o.get("handCookedMargin").getAsDouble()));
+                if (o.has("bakeMargin")) c.bakeMargin = Math.max(-1, Math.min(1, o.get("bakeMargin").getAsDouble()));
                 if (o.has("autoListFoodIngredients")) c.autoListFoodIngredients = o.get("autoListFoodIngredients").getAsBoolean();
                 if (o.has("autoIngredientPrice")) c.autoIngredientPrice = Math.max(1, o.get("autoIngredientPrice").getAsInt());
                 if (o.has("fishBaseMultiplier")) c.fishBaseMultiplier = Math.max(0, o.get("fishBaseMultiplier").getAsDouble());
@@ -266,6 +273,7 @@ public final class PricingConfig {
                 help.add("flexDishPricing: 자유 조리법(Kaleidoscope Cookery 의 flex 냄비, 품질 꼬리표가 붙는 요리)으로 만든 요리는 재료 한 벌 값 + 손 조리 이익으로 삽니다. 최상급(Superb)만 정식 조리법과 같은 값");
                 help.add("defaultIngredientValue: 가격표에 없는 재료의 추정가(낮게 유지 권장) · edibleEstimateFactor: 먹을 수 있는 재료의 추정가 배율");
                 help.add("handCookedMargin: 손으로 만든 요리를 팔 때 재료비 위로 더 받는 몫 (0.10 = 10%). 화로에 바로 구울 수 있는 음식은 자동화 때문에 본전");
+                help.add("bakeMargin (3.87): 손질(도마 · 반죽) 뒤 화로 · 훈연기 · 모닥불로 끝나는 음식은 상점 재료로 손질까지 한 가장 싼 값 × (1 + 이 값) 까지만 삽니다 (0.10 = 10%, 음수 = 끔)");
                 help.add("purchaseFloor: 재료를 모두 상점에서 사서 만들어 팔아도 손해가 없도록 음식 매입가를 올림 · autoListFoodIngredients/autoIngredientPrice: 상점에 없는 요리 재료를 식품 상인에 자동으로 올림");
                 help.add("fluidCosts: 레시피에 쓰이는 액체 1회분을 '아이템ID*개수'로 환산 · typeExtras: 레시피 파일에 없지만 실제로 드는 재료");
                 help.add("물고기 매입가 = 기준 매입가(상점 판매가×sellRatio) × fishBaseMultiplier × (1 ± fishWeightBonus). 무거울수록 비쌈");
@@ -282,6 +290,7 @@ public final class PricingConfig {
             for (String m : c.notForSaleMods) nfs.add(m);
             o.add("notForSaleMods", nfs);
                 o.addProperty("handCookedMargin", c.handCookedMargin);
+                o.addProperty("bakeMargin", c.bakeMargin);
                 o.addProperty("autoListFoodIngredients", c.autoListFoodIngredients);
                 o.addProperty("autoIngredientPrice", c.autoIngredientPrice);
                 o.addProperty("version", FILE_VERSION);

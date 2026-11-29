@@ -1654,6 +1654,11 @@ public final class SelfTest {
             crash("3.86", t);
         }
         try {
+            Test387.run(server, level, a, b, gx, y, gz);
+        } catch (Throwable t) {
+            crash("3.87", t);
+        }
+        try {
             cleanup(server, level, a, b, gx, y, gz);
         } catch (Throwable t) {
             RtShop.LOGGER.warn("[rtshop-selftest] cleanup failed", t);
@@ -5046,6 +5051,26 @@ public final class SelfTest {
                 if (ob.type == QuestDef.Type.KILL && !ob.target.equals("*") && EntityType.byString(ob.target).isEmpty()) {
                     missing.add(q.id + ":" + ob.target);
                 }
+                // 3.87: 만들기 · 사기 · 팔기 · 낚기의 아이템, 캐기 · 거두기의 블록도 이 게임에 있어야 한다 (* · weapon: 은 빼고)
+                boolean itemGoal = ob.type == QuestDef.Type.CRAFT || ob.type == QuestDef.Type.BUY || ob.type == QuestDef.Type.SELL || ob.type == QuestDef.Type.FISH;
+                if (itemGoal && !ob.target.equals("*") && !ob.target.startsWith("weapon:")) {
+                    for (String part : ob.target.split(",")) {
+                        if (deliverItem(part.trim()) == null) missing.add(q.id + ":" + part.trim());
+                    }
+                }
+                boolean blockGoal = ob.type == QuestDef.Type.MINE || ob.type == QuestDef.Type.HARVEST;
+                if (blockGoal && !ob.target.equals("*")) {
+                    if (ob.target.startsWith("#")) {
+                        var tags = ForgeRegistries.BLOCKS.tags();
+                        var tk = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, new ResourceLocation(ob.target.substring(1)));
+                        if (tags == null || tags.getTag(tk).isEmpty()) missing.add(q.id + ":" + ob.target);
+                    } else if (!ForgeRegistries.BLOCKS.containsKey(new ResourceLocation(ob.target))) {
+                        missing.add(q.id + ":" + ob.target);
+                    }
+                }
+                if ((ob.type == QuestDef.Type.BUY || ob.type == QuestDef.Type.SELL) && !ob.at.isEmpty() && !com.rtshop.shop.ShopServer.shops().containsKey(ob.at)) {
+                    missing.add(q.id + ":shop " + ob.at);
+                }
             }
         }
         check("every item and monster the job quests ask for exists in this game", missing.isEmpty(), missing);
@@ -5056,14 +5081,15 @@ public final class SelfTest {
         {
             QuestDef sw = l.quests.get("job_swordsman_2");
             boolean ef = net.minecraftforge.fml.ModList.get().isLoaded("epicfight");
-            String want = ef ? "epicfight:iron_tachi" : "minecraft:iron_sword";
-            check("the swordsman asks for the Epic Fight tachi only when Epic Fight is installed (else an iron sword)",
-                    sw != null && sw.objectives.size() == 1 && sw.objectives.get(0).target.equals(want),
-                    sw == null ? "missing" : sw.objectives.stream().map(o -> o.target).toList());
+            // 3.87 (M-27): 검을 가져오는 대신 장비 상인에게서 검 종류 무기를 하나 산다 (태도든 철검이든)
+            check("the swordsman's first test is buying a sword (any sword-type weapon) from the Equipment Merchant",
+                    sw != null && sw.objectives.size() == 1 && sw.objectives.get(0).type == QuestDef.Type.BUY && sw.objectives.get(0).target.equals("weapon:sword")
+                            && "blacksmith".equals(sw.objectives.get(0).at),
+                    sw == null ? "missing" : sw.objectives.stream().map(o -> o.type + " " + o.target + "@" + o.at).toList());
             QuestDef fi = l.quests.get("job_fisher_4");
             boolean sc = net.minecraftforge.fml.ModList.get().isLoaded("starcatcher");
-            check("the fisher's tool step follows Starcatcher (parts and a Starcatcher rod as reward, or a plain rod)",
-                    fi != null && fi.objectives.size() == (sc ? 3 : 2) && fi.rewardItems.size() == (sc ? 1 : 0),
+            check("the fisher's tool step follows Starcatcher (make a hook and a bobber, a Starcatcher rod as reward; or make a plain rod)",
+                    fi != null && fi.objectives.size() == (sc ? 2 : 1) && fi.rewardItems.size() == (sc ? 1 : 0),
                     fi == null ? "missing" : fi.objectives.stream().map(o -> o.target).toList() + " " + fi.rewardItems.size());
             List<String> modsUsed = new ArrayList<>();
             try (java.io.InputStream in = QuestManager.class.getResourceAsStream("/rtshop_defaults/quests/job_quests.json")) {
@@ -5135,7 +5161,10 @@ public final class SelfTest {
                         case TALK -> QuestManager.onTalk(a, ob.target);
                         case KILL -> {
                             var type = EntityType.byString(ob.target);
-                            if (type.isPresent() && type.get().create(level) instanceof net.minecraft.world.entity.LivingEntity victim) {
+                            if (!ob.with.isEmpty() || ob.target.equals("*")) {
+                                // 3.87: 무기 조건이 있는 처치 · 아무 몬스터 — 그 목표를 바로 채운다 (무기 조건 자체는 Test387 에서)
+                                QuestManager.bump(a, QuestDef.Type.KILL, o -> o == ob, ob.count);
+                            } else if (type.isPresent() && type.get().create(level) instanceof net.minecraft.world.entity.LivingEntity victim) {
                                 for (int k = 0; k < ob.count; k++) {
                                     QuestManager.onKill(a, victim);
                                 }
@@ -5153,8 +5182,8 @@ public final class SelfTest {
                             }
                         }
                         case PAY -> Economy.setWallet(a, Economy.wallet(a) + ob.count);
-                        default -> {
-                        }
+                        // 3.87: 해 보는 목표(만들기 · 사기 · 팔기 · 거두기 · 캐기 · 낚기 · 주문 · 버티기)와 구조물 — 그 목표를 바로 채운다 (채우는 길은 Test387)
+                        default -> QuestManager.bump(a, ob.type, o -> o == ob, ob.count);
                     }
                 }
                 if (!QuestManager.turnIn(a, qid, q.turnInNpc(), -1)) {
@@ -7413,8 +7442,9 @@ public final class SelfTest {
                     Math.abs(com.rtshop.job.JobPassives.outgoing(a, "sword") - 0.75) < 1e-6 && Math.abs(com.rtshop.job.JobPassives.outgoing(a, "bow") - 0.75) < 1e-6
                             && Math.abs(com.rtshop.job.JobPassives.outgoing(a, "magic") - 1.0) < 1e-6 && Math.abs(a.getMaxHealth() - 18.0F) < 1e-3);
             com.rtshop.job.Jobs.force(a, "combat", "swordsman");
-            check("swordsman: sword +10%, axe -15%, spells -15%", Math.abs(com.rtshop.job.JobPassives.outgoing(a, "sword") - 1.10) < 1e-6
-                    && Math.abs(com.rtshop.job.JobPassives.outgoing(a, "axe") - 0.85) < 1e-6 && Math.abs(com.rtshop.job.JobPassives.outgoing(a, "magic") - 0.85) < 1e-6);
+            // 3.87 (M-67 ③ 가): 전투 직업의 옛 주문 벌칙은 없다 — 마법사가 아닌 주문 위력은 nonMagePower(60%) 하나로
+            check("swordsman: sword +10%, axe -15%, no extra spell penalty (3.87)", Math.abs(com.rtshop.job.JobPassives.outgoing(a, "sword") - 1.10) < 1e-6
+                    && Math.abs(com.rtshop.job.JobPassives.outgoing(a, "axe") - 0.85) < 1e-6 && Math.abs(com.rtshop.job.JobPassives.outgoing(a, "magic") - 1.0) < 1e-6);
             com.rtshop.job.Jobs.force(a, "combat", "");
             check("without a combat job there is no weapon bonus or penalty", Math.abs(com.rtshop.job.JobPassives.outgoing(a, "axe") - 1.0) < 1e-6
                     && Math.abs(a.getMaxHealth() - 20.0F) < 1e-3);

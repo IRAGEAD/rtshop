@@ -134,6 +134,41 @@ public final class SpellMana {
         }
     }
 
+    /**
+     * 3.87 (M-23 · M-65 요리사의 마나 물약): 마나를 amount 만큼 채운다 (최대 마나를 넘지 않게). Iron's Spells 가 없으면 아무 일도 없음.
+     * @return 실제로 채운 양 (모르면 -1)
+     */
+    public static float restore(ServerPlayer p, float amount) {
+        try {
+            Object md = magic(p);
+            float now = ((Number) mMana.invoke(md)).floatValue();
+            float max = maxMana(p);
+            float next = max > 0 ? Math.min(max, now + amount) : now + amount;
+            if (next <= now) return 0;
+            mSetMana.invoke(md, next);
+            if (cSync == null) {
+                cSync = Class.forName("io.redspace.ironsspellbooks.network.SyncManaPacket").getConstructor(md.getClass());
+                mSend = Class.forName("io.redspace.ironsspellbooks.setup.PacketDistributor").getMethod("sendToPlayer", ServerPlayer.class, Object.class);
+            }
+            mSend.invoke(null, p, cSync.newInstance(md));
+            return next - now;
+        } catch (Throwable t) {
+            return -1;
+        }
+    }
+
+    /** 최대 마나 (Iron's Spells 의 irons_spellbooks:max_mana 속성). 모르면 -1. */
+    public static float maxMana(Player p) {
+        try {
+            net.minecraft.world.entity.ai.attributes.Attribute a = net.minecraftforge.registries.ForgeRegistries.ATTRIBUTES
+                    .getValue(new net.minecraft.resources.ResourceLocation("irons_spellbooks", "max_mana"));
+            if (a == null || p.getAttribute(a) == null) return -1;
+            return (float) p.getAttributeValue(a);
+        } catch (Throwable t) {
+            return -1;
+        }
+    }
+
     private static void spend(ServerPlayer p, float amount) {
         try {
             Object md = magic(p);
@@ -205,10 +240,19 @@ public final class SpellMana {
     /** 시전이 나갔을 때 (서버): 마나를 깎는다. 발동형(무기의 숨은 효과)은 깎지 않는다. */
     static void onCast(Object args) {
         try {
-            if (!enabled) return;
-            if (!(call(args, "caster") instanceof ServerPlayer p) || p.getAbilities().instabuild) return;
+            if (!(call(args, "caster") instanceof ServerPlayer p)) return;
             String action = String.valueOf(call(args, "action"));
             if (action.equals("TRIGGER")) return;
+            if (!action.equals("CHANNEL")) {
+                // 3.87: 퀘스트의 주문 목표 (마나 통일을 꺼도 센다, 채널링은 한 번만)
+                String sid = "";
+                try {
+                    sid = ((net.minecraft.core.Holder<?>) call(args, "spell")).unwrapKey().map(k -> k.location().toString()).orElse("");
+                } catch (Throwable ignored) {
+                }
+                com.rtshop.quest.QuestActs.cast(p, sid);
+            }
+            if (!enabled || p.getAbilities().instabuild) return;
             int cost = costOf(call(args, "spell"));
             if (cost <= 0) return;
             float amount = action.equals("CHANNEL") ? Math.max(1F, cost * channelPercent / 100F) : cost;

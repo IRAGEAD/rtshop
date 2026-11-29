@@ -437,6 +437,7 @@ public final class FarmEvents {
                 ItemHandlerHelper.giveItemToPlayer(sp, d);
             }
         }
+        com.rtshop.quest.QuestActs.harvested(sp, state);   // 3.87: 거두기 목표 (오른쪽 클릭 수확)
         return replant;
     }
 

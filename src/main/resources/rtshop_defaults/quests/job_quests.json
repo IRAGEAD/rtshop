@@ -62,21 +62,16 @@
       "requires": [
         "job_swordsman_1"
       ],
-      "intro": "검사는 자기 검을 스스로 마련할 줄 알아야 한다. 검 한 자루를 구해 가져와라. 날이 잘 섰는지 내가 직접 보겠다.\n[epicfight] 철 태도는 장비 상인이 판다. 장검·대검·창처럼 무기마다 쓰는 기술이 다르니 이것저것 쥐어 봐라.",
-      "progress": "목표에 적힌 검을 구해 가져와라.\n[epicfight] 철 태도는 장비 상인이 판다. 장검·대검·창처럼 무기마다 쓰는 기술이 다르니 이것저것 쥐어 봐라.",
-      "done": "좋은 검이군. 이제 이걸 쓸 줄 아는지 보자.",
+      "intro": "검사는 자기 검을 스스로 마련할 줄 알아야 한다. 장비 상인에게 가서 검 한 자루를 사 와라. 값이 싸다고 무딘 날을 고르지는 마라.\n[epicfight] 철 태도는 장비 상인이 판다. 장검·대검·창처럼 무기마다 쓰는 기술이 다르니 이것저것 쥐어 봐라.",
+      "progress": "장비 상인에게서 검 한 자루를 사 와라.\n[epicfight] 철 태도는 장비 상인이 판다. 장검·대검·창처럼 무기마다 쓰는 기술이 다르니 이것저것 쥐어 봐라.",
+      "done": "좋은 검이군. 이제 그 날에 손을 익힐 차례다.",
       "objectives": [
         {
-          "type": "DELIVER",
-          "target": "epicfight:iron_tachi",
+          "type": "BUY",
+          "target": "weapon:sword",
           "count": 1,
-          "mod": "epicfight"
-        },
-        {
-          "type": "DELIVER",
-          "target": "minecraft:iron_sword",
-          "count": 1,
-          "mod": "!epicfight"
+          "at": "blacksmith",
+          "text": "검 한 자루"
         }
       ],
       "reward": {
@@ -92,14 +87,15 @@
       "requires": [
         "job_swordsman_2"
       ],
-      "intro": "검은 휘두른 만큼 손에 붙는다. 좀비 12마리를 상대로 기본기를 익혀라.\n[epicfight] {key:key.epicfight.switch_mode} 키로 전투 모드로 바꾸면, 공격을 이어서 누를 때 연속 베기가 나간다. 블록을 캘 때는 같은 키로 채광 모드로 돌아가라.",
-      "progress": "좀비 12마리를 처치하라.\n[epicfight] {key:key.epicfight.switch_mode} 키로 전투 모드로 바꾸면, 공격을 이어서 누를 때 연속 베기가 나간다. 블록을 캘 때는 같은 키로 채광 모드로 돌아가라.",
-      "done": "자세가 조금 잡혔군.",
+      "intro": "검은 휘두른 만큼 손에 붙는다. 그 검으로 몬스터 8마리를 베어라. 다른 무기로 잡은 것은 세지 않는다.\n[epicfight] {key:key.epicfight.switch_mode} 키로 전투 모드로 바꾸면, 공격을 이어서 누를 때 연속 베기가 나간다. 블록을 캘 때는 같은 키로 채광 모드로 돌아가라.",
+      "progress": "검으로 몬스터 8마리를 처치해라.\n[epicfight] {key:key.epicfight.switch_mode} 키로 전투 모드로 바꾸면, 공격을 이어서 누를 때 연속 베기가 나간다. 블록을 캘 때는 같은 키로 채광 모드로 돌아가라.",
+      "done": "기본기가 몸에 붙기 시작했군.",
       "objectives": [
         {
           "type": "KILL",
-          "target": "minecraft:zombie",
-          "count": 12
+          "target": "*",
+          "count": 8,
+          "with": "sword"
         }
       ],
       "reward": {
@@ -110,30 +106,32 @@
       "id": "job_swordsman_4",
       "chain": "검사 선행 퀘스트 (4/7)",
       "order": 103,
-      "title": "밤의 시험",
+      "title": "구르기",
       "giver": "quest_sword_master",
       "requires": [
         "job_swordsman_3"
       ],
-      "intro": "밤에는 적이 사방에서 온다. 스켈레톤 8마리와 거미 6마리를 베어라. 화살을 피하며 파고드는 게 요령이다.\n[epicfight] 화살이 날아오면 {key:key.epicfight.dodge} 키로 몸을 굴려 피해라. 구르기에도 기력이 드니 아껴 써라.",
-      "progress": "스켈레톤 8마리와 거미 6마리를 처치하라.\n[epicfight] 화살이 날아오면 {key:key.epicfight.dodge} 키로 몸을 굴려 피해라. 구르기에도 기력이 드니 아껴 써라.",
-      "done": "살아 돌아왔군. 검이 손에 붙기 시작했을 거다.",
+      "intro": "스켈레톤은 멀리서 화살을 쏜다. 화살을 피하며 파고들어 검으로 4마리를 베어라. 끝내면 구르기를 익히는 책을 주마.\n[epicfight] 화살이 날아오면 {key:key.epicfight.dodge} 키로 몸을 굴려 피해라. 구르기에도 기력이 드니 아껴 써라.",
+      "progress": "검으로 스켈레톤 4마리를 처치해라.\n[epicfight] 화살이 날아오면 {key:key.epicfight.dodge} 키로 몸을 굴려 피해라. 구르기에도 기력이 드니 아껴 써라.",
+      "done": "화살 사이를 파고드는 법을 알았군. 이 책으로 구르기를 익혀라.",
       "objectives": [
         {
           "type": "KILL",
           "target": "minecraft:skeleton",
-          "count": 8
-        },
-        {
-          "type": "KILL",
-          "target": "minecraft:spider",
-          "count": 6
+          "count": 4,
+          "with": "sword"
         }
       ],
       "reward": {
         "gold": 200,
         "items": [
-          {"item": "epicfight:skillbook", "nbt": "{skill:\"epicfight:roll\"}", "count": 1, "mod": "epicfight", "late": true}
+          {
+            "item": "epicfight:skillbook",
+            "nbt": "{skill:\"epicfight:roll\"}",
+            "count": 1,
+            "mod": "epicfight",
+            "late": true
+          }
         ]
       }
     },
@@ -146,17 +144,12 @@
       "requires": [
         "job_swordsman_4"
       ],
-      "intro": "검사는 검을 아낄 줄 알아야 한다. 철 주괴 8개와 숫돌 하나를 가져와라. 네 검을 함께 손질하자.\n[epicfight] {key:key.epicfight.skill_gui} 키를 누르면 기술 편집 창이 열린다. 스킬북을 손에 들고 쓰면 새 기술을 배우고, 이 창에서 끼워 쓸 수 있다.",
-      "progress": "철 주괴 8개와 숫돌 하나를 가져와라.\n[epicfight] {key:key.epicfight.skill_gui} 키를 누르면 기술 편집 창이 열린다. 스킬북을 손에 들고 쓰면 새 기술을 배우고, 이 창에서 끼워 쓸 수 있다.",
-      "done": "날이 다시 섰다. 이제 강한 적을 상대해 보자.",
+      "intro": "검사는 검을 아낄 줄 알아야 한다. 숫돌을 하나 직접 만들어라. 돌 반 블록 하나, 막대기 둘, 나무판자 둘이면 된다. 날을 세우는 법은 내가 보여 주마.\n[epicfight] {key:key.epicfight.skill_gui} 키를 누르면 기술 편집 창이 열린다. 스킬북을 손에 들고 쓰면 새 기술을 배우고, 이 창에서 끼워 쓸 수 있다.",
+      "progress": "숫돌 하나를 만들어라 (돌 반 블록 1 · 막대기 2 · 나무판자 2).\n[epicfight] {key:key.epicfight.skill_gui} 키를 누르면 기술 편집 창이 열린다. 스킬북을 손에 들고 쓰면 새 기술을 배우고, 이 창에서 끼워 쓸 수 있다.",
+      "done": "숫돌이 손에 맞는군. 날이 서야 검이 산다.",
       "objectives": [
         {
-          "type": "DELIVER",
-          "target": "minecraft:iron_ingot",
-          "count": 8
-        },
-        {
-          "type": "DELIVER",
+          "type": "CRAFT",
           "target": "minecraft:grindstone",
           "count": 1
         }
@@ -174,19 +167,21 @@
       "requires": [
         "job_swordsman_5"
       ],
-      "intro": "크리퍼는 망설이면 터진다. 크리퍼 5마리와 거미 8마리를 처치해라. 빠른 판단이 검사의 무기다.\n[epicfight] 무기마다 고유 기술이 있다. 적을 몇 번 베어 기술 게이지를 채운 뒤 {key:key.epicfight.weapon_innate_skill} 키로 써 봐라.",
-      "progress": "크리퍼 5마리와 거미 8마리를 처치하라.\n[epicfight] 무기마다 고유 기술이 있다. 적을 몇 번 베어 기술 게이지를 채운 뒤 {key:key.epicfight.weapon_innate_skill} 키로 써 봐라.",
-      "done": "제법 빨라졌군.",
+      "intro": "크리퍼는 망설이면 터진다. 검으로 크리퍼 3마리와 거미 4마리를 처치해라. 빠른 판단이 검사의 무기다.\n[epicfight] 무기마다 고유 기술이 있다. 적을 몇 번 베어 기술 게이지를 채운 뒤 {key:key.epicfight.weapon_innate_skill} 키로 써 봐라.",
+      "progress": "검으로 크리퍼 3마리와 거미 4마리를 처치해라.\n[epicfight] 무기마다 고유 기술이 있다. 적을 몇 번 베어 기술 게이지를 채운 뒤 {key:key.epicfight.weapon_innate_skill} 키로 써 봐라.",
+      "done": "손이 생각보다 먼저 나가는군. 좋다.",
       "objectives": [
         {
           "type": "KILL",
           "target": "minecraft:creeper",
-          "count": 5
+          "count": 3,
+          "with": "sword"
         },
         {
           "type": "KILL",
           "target": "minecraft:spider",
-          "count": 8
+          "count": 4,
+          "with": "sword"
         }
       ],
       "reward": {
@@ -202,19 +197,21 @@
       "requires": [
         "job_swordsman_6"
       ],
-      "intro": "마지막이다. 스켈레톤 10마리를 베고, 그 뼈 16개를 증거로 가져와라. 그러면 너를 검사로 인정하마.\n[epicfight] {key:key.epicfight.lock_on} 키로 눈앞의 적을 붙잡아 두면, 여럿과 싸울 때도 한 놈에게 집중할 수 있다.",
-      "progress": "스켈레톤 10마리를 처치하고 뼈 16개를 가져와라.\n[epicfight] {key:key.epicfight.lock_on} 키로 눈앞의 적을 붙잡아 두면, 여럿과 싸울 때도 한 놈에게 집중할 수 있다.",
-      "done": "훌륭하다. 이제부터 너는 검사다. 직업 안내인에게 가서 검사를 고르도록.",
+      "intro": "마지막이다. 버려진 광산을 찾아 들어가, 어둠 속의 몬스터 6마리를 검으로 베어라. 그러면 너를 검사로 인정하마.\n[epicfight] {key:key.epicfight.lock_on} 키로 눈앞의 적을 붙잡아 두면, 여럿과 싸울 때도 한 놈에게 집중할 수 있다.",
+      "progress": "버려진 광산에 들어가고, 검으로 몬스터 6마리를 처치해라.\n[epicfight] {key:key.epicfight.lock_on} 키로 눈앞의 적을 붙잡아 두면, 여럿과 싸울 때도 한 놈에게 집중할 수 있다.",
+      "done": "좋다. 오늘부터 너는 검사다. 직업 안내인에게 가서 검사를 골라라.",
       "objectives": [
         {
-          "type": "KILL",
-          "target": "minecraft:skeleton",
-          "count": 10
+          "type": "STRUCTURE",
+          "target": "minecraft:mineshaft",
+          "count": 1,
+          "text": "버려진 광산"
         },
         {
-          "type": "DELIVER",
-          "target": "minecraft:bone",
-          "count": 16
+          "type": "KILL",
+          "target": "*",
+          "count": 6,
+          "with": "sword"
         }
       ],
       "reward": {
@@ -253,21 +250,16 @@
       "requires": [
         "job_warrior_1"
       ],
-      "intro": "전사에게는 묵직한 도끼가 어울리지! 도끼 하나를 구해 와라.\n[rogues] 철 양날 도끼는 장비 상인에게서 살 수 있다. 전사에게 딱 맞는 묵직한 무기지!",
-      "progress": "목표에 적힌 도끼를 구해 가져와라.\n[rogues] 철 양날 도끼는 장비 상인에게서 살 수 있다. 전사에게 딱 맞는 묵직한 무기지!",
+      "intro": "전사에게는 묵직한 도끼가 어울리지! 장비 상인에게 가서 도끼 한 자루를 사 와라. 들어 보고 무거울수록 좋은 거다!\n[rogues] 철 양날 도끼는 장비 상인에게서 살 수 있다. 전사에게 딱 맞는 묵직한 무기지!",
+      "progress": "장비 상인에게서 도끼 한 자루를 사 와라.\n[rogues] 철 양날 도끼는 장비 상인에게서 살 수 있다. 전사에게 딱 맞는 묵직한 무기지!",
       "done": "오, 제법 묵직하군! 이제 휘둘러 볼 차례다.",
       "objectives": [
         {
-          "type": "DELIVER",
-          "target": "rogues:iron_double_axe",
+          "type": "BUY",
+          "target": "weapon:axe",
           "count": 1,
-          "mod": "rogues"
-        },
-        {
-          "type": "DELIVER",
-          "target": "minecraft:iron_axe",
-          "count": 1,
-          "mod": "!rogues"
+          "at": "blacksmith",
+          "text": "도끼 한 자루"
         }
       ],
       "reward": {
@@ -283,14 +275,15 @@
       "requires": [
         "job_warrior_2"
       ],
-      "intro": "도끼는 힘으로 휘두르는 거다! 좀비 15마리를 쓰러뜨려 와라.\n[epicfight] {key:key.epicfight.switch_mode} 키로 전투 모드로 바꾸고 공격을 이어서 눌러 봐라. 무거운 무기일수록 한 방이 묵직하다!",
-      "progress": "좀비 15마리를 처치하라.\n[epicfight] {key:key.epicfight.switch_mode} 키로 전투 모드로 바꾸고 공격을 이어서 눌러 봐라. 무거운 무기일수록 한 방이 묵직하다!",
+      "intro": "도끼는 힘으로 휘두르는 거다! 그 도끼로 좀비 8마리를 쓰러뜨려 와라. 다른 무기로 잡으면 안 쳐준다!\n[epicfight] {key:key.epicfight.switch_mode} 키로 전투 모드로 바꾸고 공격을 이어서 눌러 봐라. 무거운 무기일수록 한 방이 묵직하다!",
+      "progress": "도끼로 좀비 8마리를 처치하라.\n[epicfight] {key:key.epicfight.switch_mode} 키로 전투 모드로 바꾸고 공격을 이어서 눌러 봐라. 무거운 무기일수록 한 방이 묵직하다!",
       "done": "땀 좀 흘렸겠군! 좋아.",
       "objectives": [
         {
           "type": "KILL",
           "target": "minecraft:zombie",
-          "count": 15
+          "count": 8,
+          "with": "axe"
         }
       ],
       "reward": {
@@ -306,25 +299,33 @@
       "requires": [
         "job_warrior_3"
       ],
-      "intro": "전사는 피하지 않는다. 크리퍼 5마리와 스켈레톤 5마리를 쓰러뜨려 와라. 크리퍼는 터지기 전에 끝내는 게 요령이다!\n[epicfight] {key:key.epicfight.guard} 키를 누르고 있으면 무기로 공격을 막는다. 막는 데도 기력이 드니 무작정 버티지는 마라!",
-      "progress": "크리퍼 5마리와 스켈레톤 5마리를 처치하라.\n[epicfight] {key:key.epicfight.guard} 키를 누르고 있으면 무기로 공격을 막는다. 막는 데도 기력이 드니 무작정 버티지는 마라!",
-      "done": "몸 성히 왔군! 역시 내 눈이 틀리지 않았어.",
+      "intro": "전사는 피하지 않는다. 도끼로 크리퍼 2마리와 스켈레톤 3마리를 쓰러뜨려 와라. 크리퍼는 터지기 전에 끝내는 게 요령이다! 끝내면 막는 법을 적은 책을 주지.\n[epicfight] {key:key.epicfight.guard} 키를 누르고 있으면 무기로 공격을 막는다. 막는 데도 기력이 드니 무작정 버티지는 마라!",
+      "progress": "도끼로 크리퍼 2마리와 스켈레톤 3마리를 처치하라.\n[epicfight] {key:key.epicfight.guard} 키를 누르고 있으면 무기로 공격을 막는다. 막는 데도 기력이 드니 무작정 버티지는 마라!",
+      "done": "몸 성히 왔군! 역시 내 눈이 틀리지 않았어. 이 책으로 가드를 익혀라!",
       "objectives": [
         {
           "type": "KILL",
           "target": "minecraft:creeper",
-          "count": 5
+          "count": 2,
+          "with": "axe"
         },
         {
           "type": "KILL",
           "target": "minecraft:skeleton",
-          "count": 5
+          "count": 3,
+          "with": "axe"
         }
       ],
       "reward": {
         "gold": 200,
         "items": [
-          {"item": "epicfight:skillbook", "nbt": "{skill:\"epicfight:guard\"}", "count": 1, "mod": "epicfight", "late": true}
+          {
+            "item": "epicfight:skillbook",
+            "nbt": "{skill:\"epicfight:guard\"}",
+            "count": 1,
+            "mod": "epicfight",
+            "late": true
+          }
         ]
       }
     },
@@ -337,19 +338,19 @@
       "requires": [
         "job_warrior_4"
       ],
-      "intro": "맞아도 버티려면 갑옷이 있어야지. 가죽 12장과 철 주괴 6개를 모아 와라.",
-      "progress": "가죽 12장과 철 주괴 6개를 가져와라.",
-      "done": "좋은 재료군! 갑옷을 만들 준비가 됐다.",
+      "intro": "맞아도 버티려면 갑옷이 있어야지. 철 흉갑과 철 투구를 네 손으로 만들어 입어라! 철은 캐든 사든 마음대로다.",
+      "progress": "철 흉갑과 철 투구를 하나씩 만들어라.",
+      "done": "좋아, 제법 전사 꼴이 나는군!",
       "objectives": [
         {
-          "type": "DELIVER",
-          "target": "minecraft:leather",
-          "count": 12
+          "type": "CRAFT",
+          "target": "minecraft:iron_chestplate",
+          "count": 1
         },
         {
-          "type": "DELIVER",
-          "target": "minecraft:iron_ingot",
-          "count": 6
+          "type": "CRAFT",
+          "target": "minecraft:iron_helmet",
+          "count": 1
         }
       ],
       "reward": {
@@ -365,25 +366,27 @@
       "requires": [
         "job_warrior_5"
       ],
-      "intro": "전장은 늘 어지럽지. 거미 8마리와 좀비 10마리를 한데 상대해 봐라!\n[epicfight] 둘러싸이면 {key:key.epicfight.dodge} 키로 빠져나온 뒤 다시 몰아쳐라!",
-      "progress": "거미 8마리와 좀비 10마리를 처치하라.\n[epicfight] 둘러싸이면 {key:key.epicfight.dodge} 키로 빠져나온 뒤 다시 몰아쳐라!",
-      "done": "하하! 이제 진짜 전사 같구나!",
+      "intro": "전장은 늘 어지럽지. 도끼 하나로 몬스터 10마리를 상대해 봐라! 끝내면 빠져나오는 법을 적은 책도 주지.\n[epicfight] 둘러싸이면 {key:key.epicfight.dodge} 키로 빠져나온 뒤 다시 몰아쳐라!",
+      "progress": "도끼로 몬스터 10마리를 처치하라.\n[epicfight] 둘러싸이면 {key:key.epicfight.dodge} 키로 빠져나온 뒤 다시 몰아쳐라!",
+      "done": "하하! 이제 진짜 전사 같구나! 이 책으로 구르기도 익혀 둬라.",
       "objectives": [
         {
           "type": "KILL",
-          "target": "minecraft:spider",
-          "count": 8
-        },
-        {
-          "type": "KILL",
-          "target": "minecraft:zombie",
-          "count": 10
+          "target": "*",
+          "count": 10,
+          "with": "axe"
         }
       ],
       "reward": {
         "gold": 300,
         "items": [
-          {"item": "epicfight:skillbook", "nbt": "{skill:\"epicfight:roll\"}", "count": 1, "mod": "epicfight", "late": true}
+          {
+            "item": "epicfight:skillbook",
+            "nbt": "{skill:\"epicfight:roll\"}",
+            "count": 1,
+            "mod": "epicfight",
+            "late": true
+          }
         ]
       }
     },
@@ -391,24 +394,26 @@
       "id": "job_warrior_7",
       "chain": "전사 선행 퀘스트 (7/7)",
       "order": 116,
-      "title": "전사의 갑주",
+      "title": "전사의 증명",
       "giver": "quest_war_chief",
       "requires": [
         "job_warrior_6"
       ],
-      "intro": "마지막이다! 철 흉갑과 철 투구를 만들어 와라. 그걸 걸치면 너는 어엿한 전사다!",
-      "progress": "철 흉갑 1개와 철 투구 1개를 가져와라.",
+      "intro": "마지막이다! 약탈자 전초기지를 찾아가, 그놈들 3명을 도끼로 쓰러뜨려라. 그걸 해내면 너는 어엿한 전사다!",
+      "progress": "약탈자 전초기지를 찾아가고, 도끼로 약탈자 3명을 처치하라.",
       "done": "좋아, 이제 너는 전사다! 직업 안내인에게 가서 전사를 골라라!",
       "objectives": [
         {
-          "type": "DELIVER",
-          "target": "minecraft:iron_chestplate",
-          "count": 1
+          "type": "STRUCTURE",
+          "target": "minecraft:pillager_outpost",
+          "count": 1,
+          "text": "약탈자 전초기지"
         },
         {
-          "type": "DELIVER",
-          "target": "minecraft:iron_helmet",
-          "count": 1
+          "type": "KILL",
+          "target": "minecraft:pillager",
+          "count": 3,
+          "with": "axe"
         }
       ],
       "reward": {
@@ -447,21 +452,16 @@
       "requires": [
         "job_tank_1"
       ],
-      "intro": "수호자의 시작은 방패다. 방패 하나를 구해 와라.\n[paladins] 철 카이트 방패는 장비 상인이 판다. 성기사들이 쓰는 묵직한 방패다.",
-      "progress": "목표에 적힌 방패를 구해 가져와라.\n[paladins] 철 카이트 방패는 장비 상인이 판다. 성기사들이 쓰는 묵직한 방패다.",
+      "intro": "수호자의 시작은 방패다. 장비 상인에게서 방패 하나를 사 와라.\n[paladins] 철 카이트 방패는 장비 상인이 판다. 성기사들이 쓰는 묵직한 방패다.",
+      "progress": "장비 상인에게서 방패 하나를 사 와라.\n[paladins] 철 카이트 방패는 장비 상인이 판다. 성기사들이 쓰는 묵직한 방패다.",
       "done": "튼튼하군.",
       "objectives": [
         {
-          "type": "DELIVER",
-          "target": "paladins:iron_kite_shield",
+          "type": "BUY",
+          "target": "weapon:shield",
           "count": 1,
-          "mod": "paladins"
-        },
-        {
-          "type": "DELIVER",
-          "target": "minecraft:shield",
-          "count": 1,
-          "mod": "!paladins"
+          "at": "blacksmith",
+          "text": "방패 하나"
         }
       ],
       "reward": {
@@ -477,12 +477,12 @@
       "requires": [
         "job_tank_2"
       ],
-      "intro": "탱커는 가벼운 차림으로는 버틸 수 없다. 철 흉갑을 만들어 가져와라.",
-      "progress": "철 흉갑 하나를 가져와라.",
+      "intro": "탱커는 가벼운 차림으로는 버틸 수 없다. 철 흉갑을 직접 만들어라.",
+      "progress": "철 흉갑 하나를 만들어라.",
       "done": "좋다. 무게는 곧 너의 힘이 된다.",
       "objectives": [
         {
-          "type": "DELIVER",
+          "type": "CRAFT",
           "target": "minecraft:iron_chestplate",
           "count": 1
         }
@@ -500,20 +500,26 @@
       "requires": [
         "job_tank_3"
       ],
-      "intro": "방패를 들고 좀비 12마리를 상대해라. 막고, 밀어내고, 쓰러뜨려라.\n[epicfight] 전투 모드에서는 {key:key.epicfight.guard} 키로 방패를 들어 막는다. 막을 때마다 기력이 줄어드니 틈을 보아 반격해라.",
-      "progress": "좀비 12마리를 처치하라.\n[epicfight] 전투 모드에서는 {key:key.epicfight.guard} 키로 방패를 들어 막는다. 막을 때마다 기력이 줄어드니 틈을 보아 반격해라.",
-      "done": "물러서지 않았군.",
+      "intro": "방패를 들고 몬스터 앞에 서라. 막아 내거나 받아 낸 피해가 하트 열 칸이 될 때까지 버텨라. 끝내면 막는 법을 적은 책을 주마.\n[epicfight] 전투 모드에서는 {key:key.epicfight.guard} 키로 방패를 들어 막는다. 막을 때마다 기력이 줄어드니 틈을 보아 반격해라.",
+      "progress": "방패를 든 채 몬스터의 공격을 버텨라 (피해 20 = 하트 10칸).\n[epicfight] 전투 모드에서는 {key:key.epicfight.guard} 키로 방패를 들어 막는다. 막을 때마다 기력이 줄어드니 틈을 보아 반격해라.",
+      "done": "물러서지 않았군. 이 책으로 가드를 익혀라.",
       "objectives": [
         {
-          "type": "KILL",
-          "target": "minecraft:zombie",
-          "count": 12
+          "type": "ENDURE",
+          "target": "*",
+          "count": 20
         }
       ],
       "reward": {
         "gold": 200,
         "items": [
-          {"item": "epicfight:skillbook", "nbt": "{skill:\"epicfight:guard\"}", "count": 1, "mod": "epicfight", "late": true}
+          {
+            "item": "epicfight:skillbook",
+            "nbt": "{skill:\"epicfight:guard\"}",
+            "count": 1,
+            "mod": "epicfight",
+            "late": true
+          }
         ]
       }
     },
@@ -526,19 +532,25 @@
       "requires": [
         "job_tank_4"
       ],
-      "intro": "다리와 발도 지켜야 한다. 철 레깅스와 철 부츠를 만들어 와라.",
-      "progress": "철 레깅스 1개와 철 부츠 1개를 가져와라.",
+      "intro": "다리와 발도 지켜야 한다. 철 레깅스와 철 부츠를 만들어라. 그리고 방패를 든 채 좀비 4마리를 쓰러뜨려 보아라.",
+      "progress": "철 레깅스와 철 부츠를 만들고, 방패를 든 채 좀비 4마리를 처치해라.",
       "done": "이제 온몸이 강철이군.",
       "objectives": [
         {
-          "type": "DELIVER",
+          "type": "CRAFT",
           "target": "minecraft:iron_leggings",
           "count": 1
         },
         {
-          "type": "DELIVER",
+          "type": "CRAFT",
           "target": "minecraft:iron_boots",
           "count": 1
+        },
+        {
+          "type": "KILL",
+          "target": "minecraft:zombie",
+          "count": 4,
+          "with": "shield"
         }
       ],
       "reward": {
@@ -554,14 +566,20 @@
       "requires": [
         "job_tank_5"
       ],
-      "intro": "스켈레톤의 화살을 막아 내며 10마리를 쓰러뜨려라.",
-      "progress": "스켈레톤 10마리를 처치하라.",
+      "intro": "스켈레톤의 화살을 방패로 받아 내라. 하트 열다섯 칸만큼 버티고, 방패를 든 채 스켈레톤 4마리를 쓰러뜨려라.",
+      "progress": "방패를 든 채 피해 30을 버티고, 스켈레톤 4마리를 처치해라.",
       "done": "화살이 두렵지 않게 됐을 거다.",
       "objectives": [
         {
+          "type": "ENDURE",
+          "target": "*",
+          "count": 30
+        },
+        {
           "type": "KILL",
           "target": "minecraft:skeleton",
-          "count": 10
+          "count": 4,
+          "with": "shield"
         }
       ],
       "reward": {
@@ -577,19 +595,21 @@
       "requires": [
         "job_tank_6"
       ],
-      "intro": "마지막 시험이다. 크리퍼 4마리를 쓰러뜨리고, 철 블록 2개를 가져와라. 그 철로 네 방패를 보강해 주마.",
-      "progress": "크리퍼 4마리를 처치하고 철 블록 2개를 가져와라.",
+      "intro": "마지막 시험이다. 마을 하나를 찾아가 그곳을 지켜라. 방패를 든 채 좀비 5마리를 쓰러뜨리면 너를 수호자로 인정하마.",
+      "progress": "마을을 찾아가고, 방패를 든 채 좀비 5마리를 처치해라.",
       "done": "끝까지 버텼군. 이제 너는 탱커다. 직업 안내인에게 가서 탱커를 고르도록 해라.",
       "objectives": [
         {
-          "type": "KILL",
-          "target": "minecraft:creeper",
-          "count": 4
+          "type": "STRUCTURE",
+          "target": "#minecraft:village",
+          "count": 1,
+          "text": "마을"
         },
         {
-          "type": "DELIVER",
-          "target": "minecraft:iron_block",
-          "count": 2
+          "type": "KILL",
+          "target": "minecraft:zombie",
+          "count": 5,
+          "with": "shield"
         }
       ],
       "reward": {
@@ -628,26 +648,22 @@
       "requires": [
         "job_archer_1"
       ],
-      "intro": "궁수에게 활은 몸의 일부야. 활 하나와 화살 32개를 준비해서 보여 줘.\n[archers] 복합 장궁은 장비 상인이 팔아. 시위를 끝까지 당기는 데 시간이 걸리지만 그만큼 멀리, 세게 날아가.",
-      "progress": "목표에 적힌 활과 화살 32개를 가져와.\n[archers] 복합 장궁은 장비 상인이 팔아. 시위를 끝까지 당기는 데 시간이 걸리지만 그만큼 멀리, 세게 날아가.",
+      "intro": "궁수에게 활은 몸의 일부야. 장비 상인에게서 활 하나와 화살 16개를 사 와.\n[archers] 복합 장궁은 장비 상인이 팔아. 시위를 끝까지 당기는 데 시간이 걸리지만 그만큼 멀리, 세게 날아가.",
+      "progress": "장비 상인에게서 활 하나와 화살 16개를 사 와.\n[archers] 복합 장궁은 장비 상인이 팔아. 시위를 끝까지 당기는 데 시간이 걸리지만 그만큼 멀리, 세게 날아가.",
       "done": "좋아, 시위가 팽팽하네.",
       "objectives": [
         {
-          "type": "DELIVER",
-          "target": "archers:composite_longbow",
+          "type": "BUY",
+          "target": "weapon:bow,crossbow",
           "count": 1,
-          "mod": "archers"
+          "at": "blacksmith",
+          "text": "활 하나"
         },
         {
-          "type": "DELIVER",
-          "target": "minecraft:bow",
-          "count": 1,
-          "mod": "!archers"
-        },
-        {
-          "type": "DELIVER",
+          "type": "BUY",
           "target": "minecraft:arrow",
-          "count": 32
+          "count": 16,
+          "at": "blacksmith"
         }
       ],
       "reward": {
@@ -658,24 +674,19 @@
       "id": "job_archer_3",
       "chain": "궁수 선행 퀘스트 (3/7)",
       "order": 132,
-      "title": "화살 재료",
+      "title": "화살 만들기",
       "giver": "quest_hunter",
       "requires": [
         "job_archer_2"
       ],
-      "intro": "좋은 궁수는 화살도 스스로 만들지. 깃털 16개와 부싯돌 8개를 모아 와.",
-      "progress": "깃털 16개와 부싯돌 8개를 가져와.",
-      "done": "좋은 재료야.",
+      "intro": "좋은 궁수는 화살도 스스로 만들지. 부싯돌, 막대기, 깃털로 화살 16개를 만들어 봐. 깃털은 닭에게서, 부싯돌은 자갈을 캐면 가끔 나와.",
+      "progress": "화살 16개를 만들어.",
+      "done": "깃이 반듯하네. 잘 날아가겠어.",
       "objectives": [
         {
-          "type": "DELIVER",
-          "target": "minecraft:feather",
+          "type": "CRAFT",
+          "target": "minecraft:arrow",
           "count": 16
-        },
-        {
-          "type": "DELIVER",
-          "target": "minecraft:flint",
-          "count": 8
         }
       ],
       "reward": {
@@ -691,14 +702,15 @@
       "requires": [
         "job_archer_3"
       ],
-      "intro": "이제 실전이야. 스켈레톤 8마리를 맞혀 봐. 저쪽도 활을 쏘니까 조심하고.",
-      "progress": "스켈레톤 8마리를 처치해 와.",
+      "intro": "이제 실전이야. 활로 몬스터 6마리를 맞혀 잡아 봐. 다가오기 전에 쏘는 게 요령이야.",
+      "progress": "활로 몬스터 6마리를 처치해 와.",
       "done": "제법인데?",
       "objectives": [
         {
           "type": "KILL",
-          "target": "minecraft:skeleton",
-          "count": 8
+          "target": "*",
+          "count": 6,
+          "with": "bow,crossbow"
         }
       ],
       "reward": {
@@ -714,19 +726,20 @@
       "requires": [
         "job_archer_4"
       ],
-      "intro": "시위가 닳았을 거야. 거미 8마리를 잡고 실 8개를 가져와. 새 시위를 메어 줄게.",
-      "progress": "거미 8마리를 처치하고 실 8개를 가져와.",
-      "done": "이걸로 시위가 더 팽팽해질 거야.",
+      "intro": "시위가 닳았을 거야. 거미 4마리를 활로 잡아 실을 얻고, 그 실로 활을 하나 직접 만들어 봐.",
+      "progress": "활로 거미 4마리를 처치하고, 활 하나를 만들어.",
+      "done": "네 손으로 메운 시위라 더 잘 맞을 거야.",
       "objectives": [
         {
           "type": "KILL",
           "target": "minecraft:spider",
-          "count": 8
+          "count": 4,
+          "with": "bow,crossbow"
         },
         {
-          "type": "DELIVER",
-          "target": "minecraft:string",
-          "count": 8
+          "type": "CRAFT",
+          "target": "minecraft:bow",
+          "count": 1
         }
       ],
       "reward": {
@@ -742,14 +755,15 @@
       "requires": [
         "job_archer_5"
       ],
-      "intro": "궁수는 다가오기 전에 끝내는 거야. 크리퍼 6마리를 처치해 봐. 절대 가까이 오게 하지 마.",
-      "progress": "크리퍼 6마리를 처치해 와.",
+      "intro": "궁수는 다가오기 전에 끝내는 거야. 크리퍼 3마리를 활로 처치해 봐. 절대 가까이 오게 하지 마.",
+      "progress": "활로 크리퍼 3마리를 처치해 와.",
       "done": "깔끔해. 감이 좋아.",
       "objectives": [
         {
           "type": "KILL",
           "target": "minecraft:creeper",
-          "count": 6
+          "count": 3,
+          "with": "bow,crossbow"
         }
       ],
       "reward": {
@@ -765,19 +779,20 @@
       "requires": [
         "job_archer_6"
       ],
-      "intro": "마지막이야. 석궁 하나를 만들고, 스켈레톤 10마리를 더 처치해 와. 그러면 너도 궁수야.\n[archers] 궁수 후드도 하나 줄게. 나머지 궁수 옷은 장비 상인에게서 맞춰 입어 봐.",
-      "progress": "석궁 1개를 가져오고 스켈레톤 10마리를 처치해 와.\n[archers] 궁수 후드도 하나 줄게. 나머지 궁수 옷은 장비 상인에게서 맞춰 입어 봐.",
+      "intro": "마지막이야. 석궁을 하나 만들고, 활이든 석궁이든 쏘아서 스켈레톤 5마리를 처치해 와. 그러면 너도 궁수야.\n[archers] 궁수 후드도 하나 줄게. 나머지 궁수 옷은 장비 상인에게서 맞춰 입어 봐.",
+      "progress": "석궁 하나를 만들고, 활이나 석궁으로 스켈레톤 5마리를 처치해 와.\n[archers] 궁수 후드도 하나 줄게. 나머지 궁수 옷은 장비 상인에게서 맞춰 입어 봐.",
       "done": "이제 너도 궁수야! 직업 안내인에게 가서 궁수를 골라. 화살은 선물이야.",
       "objectives": [
         {
-          "type": "DELIVER",
+          "type": "CRAFT",
           "target": "minecraft:crossbow",
           "count": 1
         },
         {
           "type": "KILL",
           "target": "minecraft:skeleton",
-          "count": 10
+          "count": 5,
+          "with": "bow,crossbow"
         }
       ],
       "reward": {
@@ -827,19 +842,22 @@
       "requires": [
         "job_mage_1"
       ],
-      "intro": "마법은 매개가 있어야 다룰 수 있단다. 청금석 16개와 책 3권을 가져오렴.\n[irons_spellbooks] 두루마리는 손에 들고 쓰면 마나 없이 주문이 한 번 나가고 사라진단다. 아껴 두었다가 주문서에 새기면 몇 번이고 쓸 수 있지.",
-      "progress": "청금석 16개와 책 3권을 가져오렴.\n[irons_spellbooks] 두루마리는 손에 들고 쓰면 마나 없이 주문이 한 번 나가고 사라진단다. 아껴 두었다가 주문서에 새기면 몇 번이고 쓸 수 있지.",
-      "done": "이 청금석에서 마력이 느껴지는구나.",
+      "intro": "마법은 매개가 있어야 다룰 수 있단다. 내 상점에서 가장 흔한 잉크를 한 병 사 보고, 땅속에서 청금석 광석을 3개 캐 오렴.\n[irons_spellbooks] 두루마리는 손에 들고 쓰면 마나 없이 주문이 한 번 나가고 사라진단다. 아껴 두었다가 주문서에 새기면 몇 번이고 쓸 수 있지.",
+      "progress": "엘리스의 상점에서 잉크를 사고, 청금석 광석 3개를 캐렴.\n[irons_spellbooks] 두루마리는 손에 들고 쓰면 마나 없이 주문이 한 번 나가고 사라진단다. 아껴 두었다가 주문서에 새기면 몇 번이고 쓸 수 있지.",
+      "done": "잉크 냄새가 좋지? 마력이 깃든 돌도 잘 찾아냈구나.",
       "objectives": [
         {
-          "type": "DELIVER",
-          "target": "minecraft:lapis_lazuli",
-          "count": 16
+          "type": "BUY",
+          "target": "irons_spellbooks:common_ink",
+          "count": 1,
+          "at": "magic",
+          "mod": "irons_spellbooks"
         },
         {
-          "type": "DELIVER",
-          "target": "minecraft:book",
-          "count": 3
+          "type": "MINE",
+          "target": "#forge:ores/lapis",
+          "count": 3,
+          "text": "청금석 광석"
         }
       ],
       "reward": {
@@ -850,24 +868,20 @@
       "id": "job_mage_3",
       "chain": "마법사 선행 퀘스트 (3/7)",
       "order": 142,
-      "title": "빛나는 결정",
+      "title": "마력의 흐름",
       "giver": "quest_archmage",
       "requires": [
         "job_mage_2"
       ],
-      "intro": "마력은 땅속 깊은 곳에 고여 있지. 자수정 조각 12개와 발광석 가루 12개를 모아 오렴.",
-      "progress": "자수정 조각 12개와 발광석 가루 12개를 가져오렴.",
-      "done": "아름답구나.",
+      "intro": "레드스톤은 마력을 흘려보내는 길이란다. 레드스톤 광석 4개를 캐 보렴. 깊은 곳일수록 많단다.",
+      "progress": "레드스톤 광석 4개를 캐렴.",
+      "done": "손끝이 찌릿하지? 그게 마력이란다.",
       "objectives": [
         {
-          "type": "DELIVER",
-          "target": "minecraft:amethyst_shard",
-          "count": 12
-        },
-        {
-          "type": "DELIVER",
-          "target": "minecraft:glowstone_dust",
-          "count": 12
+          "type": "MINE",
+          "target": "#forge:ores/redstone",
+          "count": 4,
+          "text": "레드스톤 광석"
         }
       ],
       "reward": {
@@ -878,19 +892,26 @@
       "id": "job_mage_4",
       "chain": "마법사 선행 퀘스트 (4/7)",
       "order": 143,
-      "title": "마력의 흐름",
+      "title": "첫 주문서",
       "giver": "quest_archmage",
       "requires": [
         "job_mage_3"
       ],
-      "intro": "레드스톤은 마력을 흘려보내는 길이란다. 레드스톤 가루 32개를 가져오렴.\n[irons_spellbooks] 끝내면 가장 쉬운 주문서를 주마. 장신구의 주문서 칸에 끼우고 {key:key.irons_spellbooks.spell_wheel} 키로 주문을 고른 뒤 {key:key.irons_spellbooks.spellbook_cast} 키로 시전하렴.",
-      "progress": "레드스톤 가루 32개를 가져오렴.\n[irons_spellbooks] 끝내면 가장 쉬운 주문서를 주마. 장신구의 주문서 칸에 끼우고 {key:key.irons_spellbooks.spell_wheel} 키로 주문을 고른 뒤 {key:key.irons_spellbooks.spellbook_cast} 키로 시전하렴.",
-      "done": "좋아, 마력이 잘 흐르겠구나.",
+      "intro": "이제 주문을 새길 자리가 필요하단다. 각인 테이블을 하나 만들어 오렴. 끝내면 가장 쉬운 주문서와 불꽃 화살 두루마리를 주마.\n[irons_spellbooks] 각인 테이블은 책 1권, 나무 반 블록 3개, 나무 울타리 2개로 만든단다. 주문서와 두루마리를 올려 두루마리의 주문을 주문서에 새기렴.",
+      "progress": "각인 테이블을 만들렴.\n[irons_spellbooks] 각인 테이블은 책 1권, 나무 반 블록 3개, 나무 울타리 2개로 만든단다. 주문서와 두루마리를 올려 두루마리의 주문을 주문서에 새기렴.",
+      "done": "잘 만들었구나. 이 주문서와 두루마리를 받으렴.",
       "objectives": [
         {
-          "type": "DELIVER",
-          "target": "minecraft:redstone",
-          "count": 32
+          "type": "CRAFT",
+          "target": "irons_spellbooks:inscription_table",
+          "count": 1,
+          "mod": "irons_spellbooks"
+        },
+        {
+          "type": "CRAFT",
+          "target": "minecraft:bookshelf",
+          "count": 1,
+          "mod": "!irons_spellbooks"
         }
       ],
       "reward": {
@@ -898,6 +919,12 @@
         "items": [
           {
             "item": "irons_spellbooks:copper_spell_book",
+            "count": 1,
+            "mod": "irons_spellbooks"
+          },
+          {
+            "item": "irons_spellbooks:scroll",
+            "nbt": "{spell:\"irons_spellbooks:firebolt\"}",
             "count": 1,
             "mod": "irons_spellbooks"
           }
@@ -908,24 +935,26 @@
       "id": "job_mage_5",
       "chain": "마법사 선행 퀘스트 (5/7)",
       "order": 144,
-      "title": "폭발의 원리",
+      "title": "첫 시전",
       "giver": "quest_archmage",
       "requires": [
         "job_mage_4"
       ],
-      "intro": "불꽃과 폭발도 마법의 한 갈래란다. 크리퍼 4마리를 처치하고 화약 8개를 가져오렴.\n[irons_spellbooks] 각인 테이블은 책 1권, 나무 반 블록 3개, 나무 울타리 2개로 만든단다. 주문서와 두루마리를 올려 두루마리의 주문을 주문서에 새기렴.",
-      "progress": "크리퍼 4마리를 처치하고 화약 8개를 가져오렴.\n[irons_spellbooks] 각인 테이블은 책 1권, 나무 반 블록 3개, 나무 울타리 2개로 만든단다. 주문서와 두루마리를 올려 두루마리의 주문을 주문서에 새기렴.",
-      "done": "위험한 재료지만 쓸모가 많단다.",
+      "intro": "받은 두루마리를 주문서에 새기고, 주문을 다섯 번 써 보렴. 처음엔 손이 떨려도 괜찮단다.\n[irons_spellbooks] 주문서를 장신구의 주문서 칸에 끼우고 {key:key.irons_spellbooks.spell_wheel} 키로 주문을 고른 뒤 {key:key.irons_spellbooks.spellbook_cast} 키로 시전하렴.\n[irons_spellbooks] 마법사가 아니면 아직 주문 위력이 약하단다. 마법사가 되면 제 힘이 나지.",
+      "progress": "주문을 다섯 번 쓰렴.\n[irons_spellbooks] 주문서를 장신구의 주문서 칸에 끼우고 {key:key.irons_spellbooks.spell_wheel} 키로 주문을 고른 뒤 {key:key.irons_spellbooks.spellbook_cast} 키로 시전하렴.\n[irons_spellbooks] 마법사가 아니면 아직 주문 위력이 약하단다. 마법사가 되면 제 힘이 나지.",
+      "done": "마력이 손끝에서 흘러나가는 게 느껴졌지?",
       "objectives": [
+        {
+          "type": "CAST",
+          "target": "*",
+          "count": 5,
+          "mod": "irons_spellbooks"
+        },
         {
           "type": "KILL",
           "target": "minecraft:creeper",
-          "count": 4
-        },
-        {
-          "type": "DELIVER",
-          "target": "minecraft:gunpowder",
-          "count": 8
+          "count": 3,
+          "mod": "!irons_spellbooks"
         }
       ],
       "reward": {
@@ -936,24 +965,27 @@
       "id": "job_mage_6",
       "chain": "마법사 선행 퀘스트 (6/7)",
       "order": 145,
-      "title": "차원의 조각",
+      "title": "마법의 힘",
       "giver": "quest_archmage",
       "requires": [
         "job_mage_5"
       ],
-      "intro": "엔더맨은 차원 사이를 오가는 마력 덩어리란다. 엔더맨 3마리를 쓰러뜨리고 엔더 진주 4개를 가져오렴. 눈을 마주치지 않게 조심하고.\n[wizards] 초심자 완드는 장비 상인이 판단다. 주문 부여대에서 주문서를 만들고 주문을 채운 뒤, 완드나 지팡이를 들고 쓰렴.",
-      "progress": "엔더맨 3마리를 처치하고 엔더 진주 4개를 가져오렴.\n[wizards] 초심자 완드는 장비 상인이 판단다. 주문 부여대에서 주문서를 만들고 주문을 채운 뒤, 완드나 지팡이를 들고 쓰렴.",
-      "done": "대단하구나.",
+      "intro": "이번엔 주문으로 몬스터 5마리를 쓰러뜨려 보렴. 칼이나 활로 잡은 것은 세지 않는단다.\n[wizards] 초심자 완드는 장비 상인이 판단다. 주문 부여대에서 주문서를 만들고 주문을 채운 뒤, 완드나 지팡이를 들고 쓰렴.",
+      "progress": "주문으로 몬스터 5마리를 처치하렴.\n[wizards] 초심자 완드는 장비 상인이 판단다. 주문 부여대에서 주문서를 만들고 주문을 채운 뒤, 완드나 지팡이를 들고 쓰렴.",
+      "done": "훌륭하구나. 마법은 이렇게 쓰는 거란다.",
       "objectives": [
         {
           "type": "KILL",
-          "target": "minecraft:enderman",
-          "count": 3
+          "target": "*",
+          "count": 5,
+          "with": "magic",
+          "mod": "irons_spellbooks"
         },
         {
-          "type": "DELIVER",
-          "target": "minecraft:ender_pearl",
-          "count": 4
+          "type": "KILL",
+          "target": "minecraft:enderman",
+          "count": 2,
+          "mod": "!irons_spellbooks"
         }
       ],
       "reward": {
@@ -969,14 +1001,20 @@
       "requires": [
         "job_mage_6"
       ],
-      "intro": "마지막으로 마법 부여대를 만들어 오렴. 그대만의 서재를 여는 첫걸음이 될 거란다.",
-      "progress": "마법 부여대 1개를 가져오렴.",
-      "done": "훌륭하구나. 이제 그대는 마법사란다. 직업 안내인에게 가서 마법사를 고르렴.",
+      "intro": "마지막으로 마법 부여대를 만들고, 주문을 열 번 더 써 보렴. 그대만의 서재를 여는 첫걸음이 될 거란다.",
+      "progress": "마법 부여대를 만들고, 주문을 열 번 쓰렴.",
+      "done": "이제 그대도 마법사란다. 직업 안내인에게 가서 마법사를 고르렴.",
       "objectives": [
         {
-          "type": "DELIVER",
+          "type": "CRAFT",
           "target": "minecraft:enchanting_table",
           "count": 1
+        },
+        {
+          "type": "CAST",
+          "target": "*",
+          "count": 10,
+          "mod": "irons_spellbooks"
         }
       ],
       "reward": {
@@ -1022,14 +1060,21 @@
       "requires": [
         "job_farmer_1"
       ],
-      "intro": "씨앗은 저한테서 사서 심어야 자라요. 밀을 길러서 32개를 가져와 보세요!",
-      "progress": "밀 32개를 가져오세요.",
+      "intro": "씨앗은 저한테서 사서 심어야 자라요. 밀 씨앗을 사서 심고, 다 자란 밀을 8번 거둬 보세요! 다 자란 밀을 오른쪽 클릭하면 거두고 바로 다시 심어요.",
+      "progress": "저에게서 밀 씨앗을 사고, 다 자란 밀을 8번 거두세요.",
       "done": "잘 여물었네요! 농사에 소질이 있어요.",
       "objectives": [
         {
-          "type": "DELIVER",
+          "type": "BUY",
+          "target": "minecraft:wheat_seeds",
+          "count": 4,
+          "at": "farmer"
+        },
+        {
+          "type": "HARVEST",
           "target": "minecraft:wheat",
-          "count": 32
+          "count": 8,
+          "text": "다 자란 밀"
         }
       ],
       "reward": {
@@ -1045,19 +1090,21 @@
       "requires": [
         "job_farmer_2"
       ],
-      "intro": "이번엔 땅속에서 자라는 작물이에요. 당근 24개와 감자 24개를 길러 오세요.",
-      "progress": "당근 24개와 감자 24개를 가져오세요.",
+      "intro": "이번엔 땅속에서 자라는 작물이에요. 당근과 감자를 길러서 8번씩 거둬 보세요.",
+      "progress": "다 자란 당근과 감자를 8번씩 거두세요.",
       "done": "좋아요, 밭이 제법 넓어졌겠는걸요?",
       "objectives": [
         {
-          "type": "DELIVER",
-          "target": "minecraft:carrot",
-          "count": 24
+          "type": "HARVEST",
+          "target": "minecraft:carrots",
+          "count": 8,
+          "text": "다 자란 당근"
         },
         {
-          "type": "DELIVER",
-          "target": "minecraft:potato",
-          "count": 24
+          "type": "HARVEST",
+          "target": "minecraft:potatoes",
+          "count": 8,
+          "text": "다 자란 감자"
         }
       ],
       "reward": {
@@ -1068,19 +1115,21 @@
       "id": "job_farmer_4",
       "chain": "농부 선행 퀘스트 (4/7)",
       "order": 153,
-      "title": "붉은 뿌리",
+      "title": "장터에 내다 팔기",
       "giver": "shop_farmer",
       "requires": [
         "job_farmer_3"
       ],
-      "intro": "비트도 길러 보세요. 수프 재료로 인기가 많거든요. 비트 24개를 가져오세요.",
-      "progress": "비트 24개를 가져오세요.",
-      "done": "색이 참 곱네요!",
+      "intro": "농부는 거둔 것을 팔아야 살림이 돼요. 키운 작물을 저한테 32개 팔아 보세요. 별이 붙은 좋은 작물은 더 비싸게 쳐 드려요.",
+      "progress": "농작물 상인에게 작물 32개를 파세요.",
+      "done": "장사 수완도 있네요!",
       "objectives": [
         {
-          "type": "DELIVER",
-          "target": "minecraft:beetroot",
-          "count": 24
+          "type": "SELL",
+          "target": "*",
+          "count": 32,
+          "at": "farmer",
+          "text": "농작물"
         }
       ],
       "reward": {
@@ -1096,19 +1145,21 @@
       "requires": [
         "job_farmer_4"
       ],
-      "intro": "호박과 수박은 덩굴 옆에 열려요. 호박 8개와 수박 조각 16개를 가져오세요.",
-      "progress": "호박 8개와 수박 조각 16개를 가져오세요.",
+      "intro": "호박과 수박은 줄기 옆에 열려요. 호박과 수박을 3개씩 거둬 보세요. 줄기는 그대로 두면 또 열려요.",
+      "progress": "호박과 수박을 3개씩 거두세요.",
       "done": "탐스럽게 열렸네요!",
       "objectives": [
         {
-          "type": "DELIVER",
+          "type": "HARVEST",
           "target": "minecraft:pumpkin",
-          "count": 8
+          "count": 3,
+          "text": "호박"
         },
         {
-          "type": "DELIVER",
-          "target": "minecraft:melon_slice",
-          "count": 16
+          "type": "HARVEST",
+          "target": "minecraft:melon",
+          "count": 3,
+          "text": "수박"
         }
       ],
       "reward": {
@@ -1124,19 +1175,19 @@
       "requires": [
         "job_farmer_5"
       ],
-      "intro": "농부는 작물만 키우는 게 아니에요. 사탕수수 32개와 달걀 8개를 가져오세요.\n[kaleidoscope_cookery] 밭 옆에 허수아비를 세우면 주변 농지를 지켜 줘요. 밀짚모자, 짚 묶음, 호박, 막대기로 만들 수 있어요. 밀짚모자는 장비 상인이 팔아요.",
-      "progress": "사탕수수 32개와 달걀 8개를 가져오세요.\n[kaleidoscope_cookery] 밭 옆에 허수아비를 세우면 주변 농지를 지켜 줘요. 밀짚모자, 짚 묶음, 호박, 막대기로 만들 수 있어요. 밀짚모자는 장비 상인이 팔아요.",
+      "intro": "농부는 작물만 키우는 게 아니에요. 퇴비통을 하나 만들고, 아무 작물이나 다 자란 것을 24번 거둬 보세요. 남는 작물은 퇴비통에 넣으면 뼛가루가 돼요.\n[kaleidoscope_cookery] 밭 옆에 허수아비를 세우면 주변 농지를 지켜 줘요. 밀짚모자, 짚 묶음, 호박, 막대기로 만들 수 있어요. 밀짚모자는 장비 상인이 팔아요.",
+      "progress": "퇴비통을 만들고, 다 자란 작물을 24번 거두세요.\n[kaleidoscope_cookery] 밭 옆에 허수아비를 세우면 주변 농지를 지켜 줘요. 밀짚모자, 짚 묶음, 호박, 막대기로 만들 수 있어요. 밀짚모자는 장비 상인이 팔아요.",
       "done": "농장이 제법 살림살이가 됐네요!",
       "objectives": [
         {
-          "type": "DELIVER",
-          "target": "minecraft:sugar_cane",
-          "count": 32
+          "type": "CRAFT",
+          "target": "minecraft:composter",
+          "count": 1
         },
         {
-          "type": "DELIVER",
-          "target": "minecraft:egg",
-          "count": 8
+          "type": "HARVEST",
+          "target": "*",
+          "count": 24
         }
       ],
       "reward": {
@@ -1152,14 +1203,21 @@
       "requires": [
         "job_farmer_6"
       ],
-      "intro": "마지막이에요! 건초 더미 4개를 만들어 오세요. 마을 수확제에 쓸 거예요. 그러면 어엿한 농부예요.",
-      "progress": "건초 더미 4개를 가져오세요.",
+      "intro": "마지막이에요! 마을 수확제에 쓸 건초 더미 4개를 만들고, 작물을 32개 더 팔아 주세요. 그러면 어엿한 농부예요.",
+      "progress": "건초 더미 4개를 만들고, 농작물 상인에게 작물 32개를 파세요.",
       "done": "풍성하네요! 이제 어엿한 농부예요. 직업 안내인에게 가서 농부를 고르세요.",
       "objectives": [
         {
-          "type": "DELIVER",
+          "type": "CRAFT",
           "target": "minecraft:hay_block",
           "count": 4
+        },
+        {
+          "type": "SELL",
+          "target": "*",
+          "count": 32,
+          "at": "farmer",
+          "text": "농작물"
         }
       ],
       "reward": {
@@ -1198,14 +1256,14 @@
       "requires": [
         "job_fisher_1"
       ],
-      "intro": "낚시는 기다림이오. 아무 물고기나 10마리 낚아 오시오.\n[starcatcher] 보통 낚싯대로는 흔한 물고기만 낚이오. 스타캐쳐의 낚싯대로 찌가 물리면 원판이 뜨는데, 돌아가는 바늘이 초록 칸(스위트스팟)에 겹칠 때 {key:key.starcatcher.minigame_hit} 키를 눌러 줄을 감으시오.",
-      "progress": "물고기 10마리를 가져오시오.\n[starcatcher] 보통 낚싯대로는 흔한 물고기만 낚이오. 스타캐쳐의 낚싯대로 찌가 물리면 원판이 뜨는데, 돌아가는 바늘이 초록 칸(스위트스팟)에 겹칠 때 {key:key.starcatcher.minigame_hit} 키를 눌러 줄을 감으시오.",
+      "intro": "낚시는 기다림이오. 아무 물고기나 5마리 낚아 보시오. 낚싯대는 저한테서 사도 되오.\n[starcatcher] 보통 낚싯대로는 흔한 물고기만 낚이오. 스타캐쳐의 낚싯대로 찌가 물리면 원판이 뜨는데, 돌아가는 바늘이 초록 칸(스위트스팟)에 겹칠 때 {key:key.starcatcher.minigame_hit} 키를 눌러 줄을 감으시오.",
+      "progress": "물고기 5마리를 낚으시오.\n[starcatcher] 보통 낚싯대로는 흔한 물고기만 낚이오. 스타캐쳐의 낚싯대로 찌가 물리면 원판이 뜨는데, 돌아가는 바늘이 초록 칸(스위트스팟)에 겹칠 때 {key:key.starcatcher.minigame_hit} 키를 눌러 줄을 감으시오.",
       "done": "오, 손맛을 봤구려.",
       "objectives": [
         {
-          "type": "DELIVER",
+          "type": "FISH",
           "target": "#minecraft:fishes",
-          "count": 10,
+          "count": 5,
           "text": "물고기"
         }
       ],
@@ -1222,14 +1280,14 @@
       "requires": [
         "job_fisher_2"
       ],
-      "intro": "물고기는 시간과 장소에 따라 달라지오. 이번엔 20마리를 낚아 오시오.\n[starcatcher] 끝내면 낚시 안내서를 주겠소. 손에 들고 열거나 {key:key.starcatcher.open_guide} 키로 열면, 물고기마다 잡히는 곳·시간·날씨가 적혀 있소.",
-      "progress": "물고기 20마리를 가져오시오.\n[starcatcher] 끝내면 낚시 안내서를 주겠소. 손에 들고 열거나 {key:key.starcatcher.open_guide} 키로 열면, 물고기마다 잡히는 곳·시간·날씨가 적혀 있소.",
+      "intro": "물고기는 시간과 장소에 따라 달라지오. 이번엔 10마리를 낚아 보시오.\n[starcatcher] 끝내면 낚시 안내서를 주겠소. 손에 들고 열거나 {key:key.starcatcher.open_guide} 키로 열면, 물고기마다 잡히는 곳·시간·날씨가 적혀 있소.",
+      "progress": "물고기 10마리를 낚으시오.\n[starcatcher] 끝내면 낚시 안내서를 주겠소. 손에 들고 열거나 {key:key.starcatcher.open_guide} 키로 열면, 물고기마다 잡히는 곳·시간·날씨가 적혀 있소.",
       "done": "꾸준하구려. 그게 어부의 덕목이오.",
       "objectives": [
         {
-          "type": "DELIVER",
+          "type": "FISH",
           "target": "#minecraft:fishes",
-          "count": 20,
+          "count": 10,
           "text": "물고기"
         }
       ],
@@ -1253,32 +1311,27 @@
       "requires": [
         "job_fisher_3"
       ],
-      "intro": "어부는 도구를 아껴야 하오. 목표에 적힌 낚시 도구와 실 8개를 가져오시오.\n[starcatcher] 철 낚싯바늘은 철 주괴 3개와 철 조각 1개, 낚시찌는 나무판자 4개·막대기 2개·양털 1개로 만드오. 가져오면 스타캐쳐의 낚싯대로 만들어 주겠소.",
-      "progress": "목표에 적힌 낚시 도구와 실 8개를 가져오시오.\n[starcatcher] 철 낚싯바늘은 철 주괴 3개와 철 조각 1개, 낚시찌는 나무판자 4개·막대기 2개·양털 1개로 만드오. 가져오면 스타캐쳐의 낚싯대로 만들어 주겠소.",
+      "intro": "어부는 도구를 아껴야 하오. 낚싯바늘과 낚시찌를 직접 만들어 보시오. 만들면 스타캐쳐의 낚싯대로 만들어 주겠소.\n[starcatcher] 철 낚싯바늘은 철 주괴 3개와 철 조각 1개, 낚시찌는 나무판자 4개·막대기 2개·양털 1개로 만드오.",
+      "progress": "낚싯바늘과 낚시찌를 하나씩 만드시오.\n[starcatcher] 철 낚싯바늘은 철 주괴 3개와 철 조각 1개, 낚시찌는 나무판자 4개·막대기 2개·양털 1개로 만드오.",
       "done": "이제 줄이 끊어져도 걱정 없겠소.",
       "objectives": [
         {
-          "type": "DELIVER",
+          "type": "CRAFT",
           "target": "starcatcher:hook",
           "count": 1,
           "mod": "starcatcher"
         },
         {
-          "type": "DELIVER",
+          "type": "CRAFT",
           "target": "starcatcher:bobber",
           "count": 1,
           "mod": "starcatcher"
         },
         {
-          "type": "DELIVER",
+          "type": "CRAFT",
           "target": "minecraft:fishing_rod",
           "count": 1,
           "mod": "!starcatcher"
-        },
-        {
-          "type": "DELIVER",
-          "target": "minecraft:string",
-          "count": 8
         }
       ],
       "reward": {
@@ -1301,14 +1354,21 @@
       "requires": [
         "job_fisher_4"
       ],
-      "intro": "배가 가득 찰 만큼 낚아 오시오. 물고기 30마리!",
-      "progress": "물고기 30마리를 가져오시오.",
+      "intro": "배가 가득 찰 만큼 낚아 오시오. 물고기 15마리를 낚고, 그 가운데 10마리를 저한테 파시오. 큰 놈일수록 값을 더 쳐주오.",
+      "progress": "물고기 15마리를 낚고, 수산물 상인에게 물고기 10마리를 파시오.",
       "done": "만선이구려!",
       "objectives": [
         {
-          "type": "DELIVER",
+          "type": "FISH",
           "target": "#minecraft:fishes",
-          "count": 30,
+          "count": 15,
+          "text": "물고기"
+        },
+        {
+          "type": "SELL",
+          "target": "#minecraft:fishes",
+          "count": 10,
+          "at": "fisher",
           "text": "물고기"
         }
       ],
@@ -1325,12 +1385,12 @@
       "requires": [
         "job_fisher_5"
       ],
-      "intro": "바다에는 물고기만 있는 게 아니오. 말린 켈프 16개를 가져오시오. 오래 바다에 나갈 때 든든하오.",
-      "progress": "말린 켈프 16개를 가져오시오.",
+      "intro": "바다에는 물고기만 있는 게 아니오. 켈프를 따서 화로에 말려, 말린 켈프 16개를 만들어 보시오. 오래 바다에 나갈 때 든든하오.",
+      "progress": "화로나 훈연기로 말린 켈프 16개를 만드시오.",
       "done": "짭짤하니 좋구려.",
       "objectives": [
         {
-          "type": "DELIVER",
+          "type": "CRAFT",
           "target": "minecraft:dried_kelp",
           "count": 16
         }
@@ -1348,22 +1408,22 @@
       "requires": [
         "job_fisher_6"
       ],
-      "intro": "마지막이오. 물고기 40마리를 낚아 오시오. 그러면 어엿한 어부요.\n[starcatcher] 마지막으로 희귀한 물고기도 한 마리 보여 주시오. 낚싯바늘·낚시찌·미끼를 바꿔 끼우면 까다로운 물고기도 훨씬 수월하오.",
-      "progress": "물고기 40마리를 가져오시오.\n[starcatcher] 마지막으로 희귀한 물고기도 한 마리 보여 주시오. 낚싯바늘·낚시찌·미끼를 바꿔 끼우면 까다로운 물고기도 훨씬 수월하오.",
+      "intro": "마지막이오. 물고기 20마리를 더 낚아 보시오. 그러면 어엿한 어부요.\n[starcatcher] 마지막으로 희귀한 물고기도 한 마리 낚아 보시오. 낚싯바늘·낚시찌·미끼를 바꿔 끼우면 까다로운 물고기도 훨씬 수월하오.",
+      "progress": "물고기 20마리를 낚으시오.\n[starcatcher] 마지막으로 희귀한 물고기도 한 마리 낚아 보시오. 낚싯바늘·낚시찌·미끼를 바꿔 끼우면 까다로운 물고기도 훨씬 수월하오.",
       "done": "대단하구려! 이제 어엿한 어부요. 직업 안내인에게 가서 어부를 고르시오.",
       "objectives": [
         {
-          "type": "DELIVER",
+          "type": "FISH",
           "target": "#minecraft:fishes",
-          "count": 40,
+          "count": 20,
           "text": "물고기"
         },
         {
-          "type": "DELIVER",
+          "type": "FISH",
           "target": "#starcatcher:rare_fishes",
           "count": 1,
-          "text": "희귀 물고기",
-          "mod": "starcatcher"
+          "mod": "starcatcher",
+          "text": "희귀한 물고기"
         }
       ],
       "reward": {
@@ -1402,19 +1462,21 @@
       "requires": [
         "job_miner_1"
       ],
-      "intro": "광부의 시작은 석탄과 철이지. 석탄 32개와 철 원석 16개를 캐 오게.\n[epicfight] 전투 모드에서는 곡괭이질이 불편하다네. {key:key.epicfight.switch_mode} 키로 채광 모드로 바꾸고 캐게.",
-      "progress": "석탄 32개와 철 원석 16개를 가져오게.\n[epicfight] 전투 모드에서는 곡괭이질이 불편하다네. {key:key.epicfight.switch_mode} 키로 채광 모드로 바꾸고 캐게.",
+      "intro": "광부의 시작은 석탄과 철이지. 석탄 광석 8개와 철 광석 4개를 캐 보게.\n[epicfight] 전투 모드에서는 곡괭이질이 불편하다네. {key:key.epicfight.switch_mode} 키로 채광 모드로 바꾸고 캐게.",
+      "progress": "석탄 광석 8개와 철 광석 4개를 캐게.\n[epicfight] 전투 모드에서는 곡괭이질이 불편하다네. {key:key.epicfight.switch_mode} 키로 채광 모드로 바꾸고 캐게.",
       "done": "좋아, 손에 물집 좀 잡혔겠군.",
       "objectives": [
         {
-          "type": "DELIVER",
-          "target": "minecraft:coal",
-          "count": 32
+          "type": "MINE",
+          "target": "#forge:ores/coal",
+          "count": 8,
+          "text": "석탄 광석"
         },
         {
-          "type": "DELIVER",
-          "target": "minecraft:raw_iron",
-          "count": 16
+          "type": "MINE",
+          "target": "#forge:ores/iron",
+          "count": 4,
+          "text": "철 광석"
         }
       ],
       "reward": {
@@ -1430,19 +1492,21 @@
       "requires": [
         "job_miner_2"
       ],
-      "intro": "구리 원석 16개와 레드스톤 가루 24개를 캐 오게.",
-      "progress": "구리 원석 16개와 레드스톤 가루 24개를 가져오게.",
+      "intro": "이번엔 구리 광석 6개와 레드스톤 광석 3개를 캐 보게.",
+      "progress": "구리 광석 6개와 레드스톤 광석 3개를 캐게.",
       "done": "다양하게 캐는구먼.",
       "objectives": [
         {
-          "type": "DELIVER",
-          "target": "minecraft:raw_copper",
-          "count": 16
+          "type": "MINE",
+          "target": "#forge:ores/copper",
+          "count": 6,
+          "text": "구리 광석"
         },
         {
-          "type": "DELIVER",
-          "target": "minecraft:redstone",
-          "count": 24
+          "type": "MINE",
+          "target": "#forge:ores/redstone",
+          "count": 3,
+          "text": "레드스톤 광석"
         }
       ],
       "reward": {
@@ -1453,19 +1517,21 @@
       "id": "job_miner_4",
       "chain": "광부 선행 퀘스트 (4/7)",
       "order": 173,
-      "title": "깊은 곳으로",
+      "title": "광부의 장사",
       "giver": "shop_blacksmith",
       "requires": [
         "job_miner_3"
       ],
-      "intro": "더 깊이 내려가 보게. 금 원석 8개를 가져오게. 용암 조심하고.",
-      "progress": "금 원석 8개를 가져오게.",
-      "done": "제법 깊이 들어갔군.",
+      "intro": "캐낸 것은 팔아야 돈이 되지. 원석 8개를 나한테 팔아 보게. 철이든 구리든 금이든 좋네.",
+      "progress": "장비 상인에게 원석 8개를 팔게.",
+      "done": "좋은 물건이군. 앞으로도 많이 가져오게.",
       "objectives": [
         {
-          "type": "DELIVER",
-          "target": "minecraft:raw_gold",
-          "count": 8
+          "type": "SELL",
+          "target": "#forge:raw_materials",
+          "count": 8,
+          "at": "blacksmith",
+          "text": "원석"
         }
       ],
       "reward": {
@@ -1476,24 +1542,26 @@
       "id": "job_miner_5",
       "chain": "광부 선행 퀘스트 (5/7)",
       "order": 174,
-      "title": "광부의 도구",
+      "title": "깊은 곳으로",
       "giver": "shop_blacksmith",
       "requires": [
         "job_miner_4"
       ],
-      "intro": "좋은 광부는 곡괭이를 여럿 챙기지. 철 곡괭이 하나와 청금석 16개를 가져오게.",
-      "progress": "철 곡괭이 1개와 청금석 16개를 가져오게.",
-      "done": "준비성이 좋구먼.",
+      "intro": "더 깊이 내려가 보게. 심층암 32개를 파 내려가 금 광석 3개를 캐 오게. 용암 조심하고.",
+      "progress": "심층암 32개를 캐고, 금 광석 3개를 캐게.",
+      "done": "제법 깊이 들어갔군.",
       "objectives": [
         {
-          "type": "DELIVER",
-          "target": "minecraft:iron_pickaxe",
-          "count": 1
+          "type": "MINE",
+          "target": "minecraft:deepslate",
+          "count": 32,
+          "text": "심층암"
         },
         {
-          "type": "DELIVER",
-          "target": "minecraft:lapis_lazuli",
-          "count": 16
+          "type": "MINE",
+          "target": "#forge:ores/gold",
+          "count": 3,
+          "text": "금 광석"
         }
       ],
       "reward": {
@@ -1509,19 +1577,20 @@
       "requires": [
         "job_miner_5"
       ],
-      "intro": "흑요석은 다이아몬드 곡괭이로만 캘 수 있지. 다이아몬드 1개와 흑요석 4개를 가져오게.",
-      "progress": "다이아몬드 1개와 흑요석 4개를 가져오게.",
+      "intro": "흑요석은 다이아몬드 곡괭이로만 캘 수 있지. 다이아몬드 광석 하나를 찾아 캐고, 흑요석 2개를 캐 오게.",
+      "progress": "다이아몬드 광석 1개와 흑요석 2개를 캐게.",
       "done": "이제 웬만한 돌은 무섭지 않겠군.",
       "objectives": [
         {
-          "type": "DELIVER",
-          "target": "minecraft:diamond",
-          "count": 1
+          "type": "MINE",
+          "target": "#forge:ores/diamond",
+          "count": 1,
+          "text": "다이아몬드 광석"
         },
         {
-          "type": "DELIVER",
+          "type": "MINE",
           "target": "minecraft:obsidian",
-          "count": 4
+          "count": 2
         }
       ],
       "reward": {
@@ -1537,19 +1606,20 @@
       "requires": [
         "job_miner_6"
       ],
-      "intro": "마지막일세. 다이아몬드 2개와 자수정 조각 8개를 가져오게.",
-      "progress": "다이아몬드 2개와 자수정 조각 8개를 가져오게.",
-      "done": "다이아몬드라! 이제 자네는 광부일세. 직업 안내인에게 가서 광부를 고르게.",
+      "intro": "마지막일세. 다이아몬드 광석 2개를 더 캐고, 자수정 무리 2개를 캐 오게. 자수정은 땅속의 둥근 정동 안에서 자라지.",
+      "progress": "다이아몬드 광석 2개와 자수정 무리 2개를 캐게.",
+      "done": "빛나는 돌이라! 이제 자네는 광부일세. 직업 안내인에게 가서 광부를 고르게.",
       "objectives": [
         {
-          "type": "DELIVER",
-          "target": "minecraft:diamond",
-          "count": 2
+          "type": "MINE",
+          "target": "#forge:ores/diamond",
+          "count": 2,
+          "text": "다이아몬드 광석"
         },
         {
-          "type": "DELIVER",
-          "target": "minecraft:amethyst_shard",
-          "count": 8
+          "type": "MINE",
+          "target": "minecraft:amethyst_cluster",
+          "count": 2
         }
       ],
       "reward": {
@@ -1588,14 +1658,14 @@
       "requires": [
         "job_cook_1"
       ],
-      "intro": "요리의 기본은 빵이죠. 빵 8개를 만들어 오세요. 밀은 저한테서 사도 돼요.\n아직 조리 도구가 없으면 마을 식당에 가 보세요. 식당 주인이 있는 곳의 작업대 · 화로 · 훈연기 · 난로 · 냄비는 누구나 쓸 수 있어요.",
-      "progress": "빵 8개를 가져오세요. 마을 식당(식당 주인이 있는 곳)의 조리 도구는 누구나 쓸 수 있어요.",
+      "intro": "요리의 기본은 빵이죠. 밀로 빵 4개를 직접 만들어 보세요. 밀은 농작물 상인에게서 사도 돼요.\n아직 조리 도구가 없으면 마을 식당에 가 보세요. 식당 주인이 있는 곳의 작업대 · 화로 · 훈연기 · 난로 · 냄비는 누구나 쓸 수 있어요.",
+      "progress": "빵 4개를 만드세요. 마을 식당(식당 주인이 있는 곳)의 조리 도구는 누구나 쓸 수 있어요.",
       "done": "고소한 냄새가 나네요.",
       "objectives": [
         {
-          "type": "DELIVER",
+          "type": "CRAFT",
           "target": "minecraft:bread",
-          "count": 8
+          "count": 4
         }
       ],
       "reward": {
@@ -1611,19 +1681,14 @@
       "requires": [
         "job_cook_2"
       ],
-      "intro": "고기는 잘 익혀야 해요. 스테이크 8개와 구운 돼지고기 8개를 만들어 오세요.\n[kaleidoscope_cookery] 조약돌 8개와 모닥불로 난로를, 철 주괴 7개로 프라이팬을 만들어 난로 위에 올리세요. 난로는 부싯돌과 부시로 불을 붙여요.\n[kaleidoscope_cookery] 팬에 기름을 두르고 재료를 넣은 뒤 뒤집개(제가 팔아요)로 몇 번 볶아 그릇에 담으면 요리가 돼요. 기름은 중식도로 돼지를 잡으면 얻을 수 있으니, 끝내면 중식도를 하나 드릴게요.",
-      "progress": "스테이크 8개와 구운 돼지고기 8개를 가져오세요.\n[kaleidoscope_cookery] 조약돌 8개와 모닥불로 난로를, 철 주괴 7개로 프라이팬을 만들어 난로 위에 올리세요. 난로는 부싯돌과 부시로 불을 붙여요.\n[kaleidoscope_cookery] 팬에 기름을 두르고 재료를 넣은 뒤 뒤집개(제가 팔아요)로 몇 번 볶아 그릇에 담으면 요리가 돼요. 기름은 중식도로 돼지를 잡으면 얻을 수 있으니, 끝내면 중식도를 하나 드릴게요.",
-      "done": "육즙이 살아 있네요.",
+      "intro": "고기는 잘 익혀야 해요. 화로나 훈연기로 스테이크 4개를 구워 보세요. 모닥불에 구운 것은 세지 않아요. 끝내면 중식도를 하나 드릴게요.\n[kaleidoscope_cookery] 조약돌 8개와 모닥불로 난로를, 철 주괴 7개로 프라이팬을 만들어 난로 위에 올리세요. 난로는 부싯돌과 부시로 불을 붙여요.\n[kaleidoscope_cookery] 팬에 기름을 두르고 재료를 넣은 뒤 뒤집개(제가 팔아요)로 몇 번 볶아 그릇에 담으면 요리가 돼요. 기름은 중식도로 돼지를 잡으면 얻을 수 있어요.",
+      "progress": "화로나 훈연기로 스테이크 4개를 구우세요.\n[kaleidoscope_cookery] 조약돌 8개와 모닥불로 난로를, 철 주괴 7개로 프라이팬을 만들어 난로 위에 올리세요. 난로는 부싯돌과 부시로 불을 붙여요.\n[kaleidoscope_cookery] 팬에 기름을 두르고 재료를 넣은 뒤 뒤집개(제가 팔아요)로 몇 번 볶아 그릇에 담으면 요리가 돼요. 기름은 중식도로 돼지를 잡으면 얻을 수 있어요.",
+      "done": "육즙이 살아 있네요. 이 중식도로 돼지를 잡으면 기름도 얻을 수 있어요.",
       "objectives": [
         {
-          "type": "DELIVER",
+          "type": "CRAFT",
           "target": "minecraft:cooked_beef",
-          "count": 8
-        },
-        {
-          "type": "DELIVER",
-          "target": "minecraft:cooked_porkchop",
-          "count": 8
+          "count": 4
         }
       ],
       "reward": {
@@ -1641,30 +1706,26 @@
       "id": "job_cook_4",
       "chain": "요리사 선행 퀘스트 (4/7)",
       "order": 183,
-      "title": "따뜻한 한 그릇",
+      "title": "팬 요리",
       "giver": "shop_food",
       "requires": [
         "job_cook_3"
       ],
-      "intro": "이번엔 그릇 요리예요. 버섯 스튜 4그릇과 비트 수프 2그릇을 만들어 오세요.\n[farmersdelight] 조리용 냄비를 불 위(난로나 모닥불)에 올리고 재료를 넣으면 요리가 끓어요. 소고기 스튜는 익히지 않은 소고기, 당근, 감자로 만들어요.\n[handson_delight] 냄비는 따로 창이 뜨지 않고 그 자리에서 열려요. 재료를 직접 넣고 저어서 끓이세요.",
-      "progress": "버섯 스튜 4개와 비트 수프 2개를 가져오세요.\n[farmersdelight] 조리용 냄비를 불 위(난로나 모닥불)에 올리고 재료를 넣으면 요리가 끓어요. 소고기 스튜는 익히지 않은 소고기, 당근, 감자로 만들어요.\n[handson_delight] 냄비는 따로 창이 뜨지 않고 그 자리에서 열려요. 재료를 직접 넣고 저어서 끓이세요.",
-      "done": "든든하겠어요.",
+      "intro": "이번엔 팬에 볶는 요리예요. 감자 4개와 설탕 2개로 맛탕을 하나 만들어 보세요. 다 볶이면 그릇을 들고 팬을 오른쪽 클릭해서 담으면 돼요.\n[kaleidoscope_cookery] 조약돌 8개와 모닥불로 난로를, 철 주괴 7개로 프라이팬을 만들어 난로 위에 올리세요. 난로는 부싯돌과 부시로 불을 붙여요.\n[kaleidoscope_cookery] 팬에 기름을 두르고 재료를 넣은 뒤 뒤집개(제가 팔아요)로 몇 번 볶아 그릇에 담으면 요리가 돼요. 기름은 중식도로 돼지를 잡으면 얻을 수 있어요.\n[farmersdelight] 조리용 냄비를 불 위(난로나 모닥불)에 올리고 재료를 넣으면 요리가 끓어요.",
+      "progress": "맛탕 하나를 만드세요.\n[kaleidoscope_cookery] 조약돌 8개와 모닥불로 난로를, 철 주괴 7개로 프라이팬을 만들어 난로 위에 올리세요. 난로는 부싯돌과 부시로 불을 붙여요.\n[kaleidoscope_cookery] 팬에 기름을 두르고 재료를 넣은 뒤 뒤집개(제가 팔아요)로 몇 번 볶아 그릇에 담으면 요리가 돼요. 기름은 중식도로 돼지를 잡으면 얻을 수 있어요.\n[farmersdelight] 조리용 냄비를 불 위(난로나 모닥불)에 올리고 재료를 넣으면 요리가 끓어요.",
+      "done": "달콤하게 잘 볶였네요!",
       "objectives": [
         {
-          "type": "DELIVER",
+          "type": "CRAFT",
+          "target": "kaleidoscope_cookery:candied_potato",
+          "count": 1,
+          "mod": "kaleidoscope_cookery"
+        },
+        {
+          "type": "CRAFT",
           "target": "minecraft:mushroom_stew",
-          "count": 4
-        },
-        {
-          "type": "DELIVER",
-          "target": "minecraft:beetroot_soup",
-          "count": 2
-        },
-        {
-          "type": "DELIVER",
-          "target": "farmersdelight:beef_stew",
           "count": 2,
-          "mod": "farmersdelight"
+          "mod": "!kaleidoscope_cookery"
         }
       ],
       "reward": {
@@ -1675,24 +1736,21 @@
       "id": "job_cook_5",
       "chain": "요리사 선행 퀘스트 (5/7)",
       "order": 184,
-      "title": "달콤한 간식",
+      "title": "첫 손님",
       "giver": "shop_food",
       "requires": [
         "job_cook_4"
       ],
-      "intro": "손님들이 간식을 찾아요. 쿠키 16개와 꿀병 2개를 준비해 오세요.\n[farmersdelight] 도마(막대기 2개·나무판자 4개)에 재료를 올리고 식칼로 손질하면 썬 재료가 나와요. 끝내면 철 식칼을 하나 드릴게요.\n[handson_delight] 도마 위에 그어진 선을 따라 칼을 든 채 직접 썰어야 해요.",
-      "progress": "쿠키 16개와 꿀병 2개를 가져오세요.\n[farmersdelight] 도마(막대기 2개·나무판자 4개)에 재료를 올리고 식칼로 손질하면 썬 재료가 나와요. 끝내면 철 식칼을 하나 드릴게요.\n[handson_delight] 도마 위에 그어진 선을 따라 칼을 든 채 직접 썰어야 해요.",
-      "done": "아이들이 좋아하겠어요.",
+      "intro": "요리는 누군가 먹어 줘야 완성이에요. 만든 요리 2개를 식당 주인에게 팔아 보세요. 아직 요리사가 아니어도 이번만은 받아 줄 거예요. 처음 판 요리는 식당 메뉴에 올라가서 누구나 사 먹을 수 있게 돼요. 끝내면 식칼도 하나 드릴게요.\n[farmersdelight] 도마(막대기 2개·나무판자 4개)에 재료를 올리고 식칼로 손질하면 썬 재료가 나와요.\n[handson_delight] 도마 위에 그어진 선을 따라 칼을 든 채 직접 썰어야 해요.",
+      "progress": "식당 주인에게 요리 2개를 파세요.\n[farmersdelight] 도마(막대기 2개·나무판자 4개)에 재료를 올리고 식칼로 손질하면 썬 재료가 나와요.\n[handson_delight] 도마 위에 그어진 선을 따라 칼을 든 채 직접 썰어야 해요.",
+      "done": "손님들 반응이 좋대요! 식당 메뉴에 당신 요리가 올라갔어요.",
       "objectives": [
         {
-          "type": "DELIVER",
-          "target": "minecraft:cookie",
-          "count": 16
-        },
-        {
-          "type": "DELIVER",
-          "target": "minecraft:honey_bottle",
-          "count": 2
+          "type": "SELL",
+          "target": "*",
+          "count": 2,
+          "at": "restaurant",
+          "text": "요리"
         }
       ],
       "reward": {
@@ -1710,30 +1768,31 @@
       "id": "job_cook_6",
       "chain": "요리사 선행 퀘스트 (6/7)",
       "order": 185,
-      "title": "가을 식탁",
+      "title": "냄비와 물약",
       "giver": "shop_food",
       "requires": [
         "job_cook_5"
       ],
-      "intro": "호박 파이 4개와 구운 감자 16개를 만들어 오세요. 가을 잔치 준비예요.\n[kaleidoscope_cookery] 냄비는 벽돌 2개와 철 주괴 5개로 만들고, 뚜껑은 저한테서 사요. 불 위에 올리고 물을 부은 뒤 재료를 넣고 뚜껑을 덮으면 끓기 시작해요. 뼈만 넣어도 사골국이 돼요.",
-      "progress": "호박 파이 4개와 구운 감자 16개를 가져오세요.\n[kaleidoscope_cookery] 냄비는 벽돌 2개와 철 주괴 5개로 만들고, 뚜껑은 저한테서 사요. 불 위에 올리고 물을 부은 뒤 재료를 넣고 뚜껑을 덮으면 끓기 시작해요. 뼈만 넣어도 사골국이 돼요.",
-      "done": "향긋하네요.",
+      "intro": "냄비에 오래 끓이는 요리도 해 봐야죠. 사골국을 한 그릇 끓이고, 요리사만 만드는 회복 물약도 하나 만들어 보세요. 유리병, 사과, 달콤한 열매 2개면 돼요.\n[kaleidoscope_cookery] 냄비는 벽돌 2개와 철 주괴 5개로 만들고, 뚜껑은 저한테서 사요. 불 위에 올리고 물을 부은 뒤 재료를 넣고 뚜껑을 덮으면 끓기 시작해요. 뼈만 넣어도 사골국이 돼요.",
+      "progress": "사골국 한 그릇과 회복 물약 하나를 만드세요.\n[kaleidoscope_cookery] 냄비는 벽돌 2개와 철 주괴 5개로 만들고, 뚜껑은 저한테서 사요. 불 위에 올리고 물을 부은 뒤 재료를 넣고 뚜껑을 덮으면 끓기 시작해요. 뼈만 넣어도 사골국이 돼요.",
+      "done": "향긋하네요. 물약은 요리사가 되면 언제든 만들 수 있어요.",
       "objectives": [
         {
-          "type": "DELIVER",
-          "target": "minecraft:pumpkin_pie",
-          "count": 4
-        },
-        {
-          "type": "DELIVER",
-          "target": "minecraft:baked_potato",
-          "count": 16
-        },
-        {
-          "type": "DELIVER",
+          "type": "CRAFT",
           "target": "kaleidoscope_cookery:pork_bone_soup",
-          "count": 2,
+          "count": 1,
           "mod": "kaleidoscope_cookery"
+        },
+        {
+          "type": "CRAFT",
+          "target": "minecraft:beetroot_soup",
+          "count": 1,
+          "mod": "!kaleidoscope_cookery"
+        },
+        {
+          "type": "CRAFT",
+          "target": "rtshop:cook_potion_health",
+          "count": 1
         }
       ],
       "reward": {
@@ -1749,19 +1808,26 @@
       "requires": [
         "job_cook_6"
       ],
-      "intro": "마지막은 잔칫상이에요. 케이크 2개와 황금 당근 4개를 만들어 오세요. 손님들이 기다리고 있어요.",
-      "progress": "케이크 2개와 황금 당근 4개를 가져오세요.",
+      "intro": "마지막은 잔칫상이에요. 케이크 하나와 황금 당근 2개를 만들고, 요리 3개를 식당 주인에게 팔아 주세요. 손님들이 기다리고 있어요.",
+      "progress": "케이크 하나와 황금 당근 2개를 만들고, 식당 주인에게 요리 3개를 파세요.",
       "done": "훌륭한 솜씨예요! 이제 어엿한 요리사예요. 직업 안내인에게 가서 요리사를 고르세요.",
       "objectives": [
         {
-          "type": "DELIVER",
+          "type": "CRAFT",
           "target": "minecraft:cake",
+          "count": 1
+        },
+        {
+          "type": "CRAFT",
+          "target": "minecraft:golden_carrot",
           "count": 2
         },
         {
-          "type": "DELIVER",
-          "target": "minecraft:golden_carrot",
-          "count": 4
+          "type": "SELL",
+          "target": "*",
+          "count": 3,
+          "at": "restaurant",
+          "text": "요리"
         }
       ],
       "reward": {

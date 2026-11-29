@@ -970,6 +970,19 @@ public class ShopScreen extends Screen implements NpcButtons.Host {
         return n;
     }
 
+    /** 3.87 점검용 (스크린샷): 이 구분을 고른다. 없으면 false. */
+    public boolean selectCategoryForTest(String id) {
+        for (int i = 0; i < data.categories.size(); i++) {
+            if (data.categories.get(i).id.equals(id)) {
+                category = i;
+                scroll = 0;
+                rebuild();
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** 점검용 (스크린샷): ? 로 가린 첫 줄이 화면 위쪽에 오도록 내린다. 그런 줄이 없으면 false. */
     public boolean scrollToMysteryForTest() {
         for (int i = 0; i < rows.size(); i++) {

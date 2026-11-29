@@ -73,10 +73,9 @@
     },
     {
       "item": "irons_spellbooks:copper_spell_book",
-      "price": 2000,
+      "price": 600,
       "category": "book",
-      "sell": false,
-      "autoMarkup": 1.5
+      "sell": false
     },
     {
       "item": "irons_spellbooks:iron_spell_book",
@@ -109,7 +108,7 @@
   ],
   "scrolls": {
     "rarity": 0,
-    "price": 2000,
+    "price": 2500,
     "category": "scroll",
     "mods": [
       "irons_spellbooks"

@@ -46,7 +46,7 @@ public final class Restaurant {
         /** 품목과 가격을 가져올 상점. */
         public String sourceShop = "food";
         /** 그 상점에서 '요리'로 치는 구분. */
-        public List<String> categories = new ArrayList<>(List.of("dish", "drink"));
+        public List<String> categories = new ArrayList<>(List.of("dish", "drink", "potion"));
         /** 이 직업만 팔 수 있다 ("" = 누구나). */
         public String sellJob = "cook";
         /** 식당 판매 보너스 (0.05 = 식품 상인 매입가의 +5%). */
@@ -67,8 +67,8 @@ public final class Restaurant {
         public boolean vanillaAlways = true;
     }
 
-    /** restaurant.json 의 판. 2 (3.84): 식품 상인은 요리를 팔지 않고, 바닐라 음식은 처음부터 식당 메뉴에. */
-    public static final int CONFIG_VERSION = 2;
+    /** restaurant.json 의 판. 2 (3.84): 식품 상인은 요리를 팔지 않고, 바닐라 음식은 처음부터 식당 메뉴에. 3 (3.87): 요리사의 물약(potion)도 식당에서. */
+    public static final int CONFIG_VERSION = 3;
 
     private static Config config;
 
@@ -115,6 +115,11 @@ public final class Restaurant {
                     c.vanillaAlways = true;
                     saveConfig(c);
                     RtShop.LOGGER.info("[rtshop] restaurant.json 을 새 판으로 고쳤습니다: 식품 상인은 요리를 팔지 않고, 바닐라 음식은 처음부터 식당 메뉴에 있습니다.");
+                }
+                if (v < 3) {   // 3.87 (M-23 · M-65): 요리사의 물약도 식당에서 (식품 상인의 「물약」 구분)
+                    if (!c.categories.contains("potion")) c.categories.add("potion");
+                    saveConfig(c);
+                    RtShop.LOGGER.info("[rtshop] restaurant.json 을 새 판으로 고쳤습니다: 요리사의 물약도 식당 메뉴에 오릅니다.");
                 }
                 return c;
             }
@@ -307,7 +312,8 @@ public final class Restaurant {
                 d.starMult, d.fishBase, d.fishBonus, d.fishGolden, d.fishNoInfo);
         v.emptyNote = d.emptyNote;
         v.sellNote = d.sellNote;
-        v.sellLockNote = canSell(p) ? "" : "rtshop.restaurant.cook_only";
+        // 3.87 (M-44): 요리사 선행 퀘스트의 '식당 주인에게 팔기' 중이면 판매 탭을 열어 준다 (그 목표의 요리만, 남은 수만큼 — ShopServer.sellVariant)
+        v.sellLockNote = canSell(p) || com.rtshop.quest.QuestManager.sellsAt(p, ID) ? "" : "rtshop.restaurant.cook_only";
         return v;
     }
 

@@ -108,6 +108,37 @@ public final class MagicShop {
         return out;
     }
 
+    /**
+     * 3.87 (M-27 마법사 선행 퀘스트의 보상): 주문 하나의 두루마리 (그 주문이 나오는 가장 낮은 등급의 가장 낮은 단계). 못 만들면 빈 것.
+     * 퀘스트 보상 "irons_spellbooks:scroll{spell:\"주문ID\"}" 을 QuestManager 가 이것으로 바꾼다.
+     */
+    public static ItemStack scrollOf(String spellId) {
+        ResourceLocation sid = ResourceLocation.tryParse(SCROLL_ITEM);
+        ResourceLocation want = ResourceLocation.tryParse(spellId == null ? "" : spellId);
+        Item scroll = sid == null || !ForgeRegistries.ITEMS.containsKey(sid) ? null : ForgeRegistries.ITEMS.getValue(sid);
+        if (scroll == null || scroll == Items.AIR || want == null) return ItemStack.EMPTY;
+        try {
+            Class<?> reg = Class.forName("io.redspace.ironsspellbooks.api.registry.SpellRegistry");
+            Class<?> abs = Class.forName("io.redspace.ironsspellbooks.api.spells.AbstractSpell");
+            Class<?> isc = Class.forName("io.redspace.ironsspellbooks.api.spells.ISpellContainer");
+            Class<?> rarityEnum = Class.forName("io.redspace.ironsspellbooks.api.spells.SpellRarity");
+            Object registry = ((java.util.function.Supplier<?>) reg.getField("REGISTRY").get(null)).get();
+            Object sp = ((net.minecraftforge.registries.IForgeRegistry<?>) registry).getValue(want);
+            if (sp == null) return ItemStack.EMPTY;
+            int minR = (Integer) abs.getMethod("getMinRarity").invoke(sp);
+            Object[] rarities = rarityEnum.getEnumConstants();
+            Object rar = rarities[Math.max(0, Math.min(rarities.length - 1, minR))];
+            int level = Math.max(1, (Integer) abs.getMethod("getMinLevelForRarity", rarityEnum).invoke(sp, rar));
+            ItemStack st = new ItemStack(scroll);
+            Object c = isc.getMethod("createScrollContainer", abs, int.class, ItemStack.class).invoke(null, sp, level, st);
+            isc.getMethod("set", ItemStack.class, isc).invoke(null, st, c);
+            return st;
+        } catch (Throwable t) {
+            errorForTest = t.toString();
+            return ItemStack.EMPTY;
+        }
+    }
+
     /** 상점에 올린 주문서를 기억해 둔다 (몹 드롭용). */
     static void remember(List<ItemStack> list) {
         List<ItemStack> copy = new ArrayList<>();

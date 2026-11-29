@@ -230,8 +230,10 @@ public class QuestEditScreen extends Screen {
                 if (ob.type == QuestDef.Type.VISIT) {
                     od.dim = ob.target;
                     od.target = ob.x + " " + ob.y + " " + ob.z;
-                } else if (ob.type == QuestDef.Type.INSPECT) {
-                    od.target = ob.at.isEmpty() ? ob.target : ob.target + "@" + ob.at; // 흔적ID@나타날 구조물
+                } else if (QuestDef.usesAt(ob.type)) {
+                    od.target = ob.at.isEmpty() ? ob.target : ob.target + "@" + ob.at; // 흔적ID@나타날 구조물, 아이템@상점 (3.87)
+                } else if (ob.type == QuestDef.Type.KILL && !ob.with.isEmpty()) {
+                    od.target = ob.target + "@" + ob.with; // 3.87: 몹@무기
                 } else if (ob.type != QuestDef.Type.PAY) {
                     od.target = ob.target;
                 }
@@ -242,7 +244,7 @@ public class QuestEditScreen extends Screen {
             }
             for (QuestDef.ItemReward ir : d.rewardItems) {
                 ItemDraft id = new ItemDraft();
-                id.item = ir.item;
+                id.item = ir.spec();   // 3.87: NBT 가 있는 보상(스킬북 · 두루마리)은 "아이템{NBT}" 로 — 저장해도 NBT 가 남는다 (QuestDef.stackOf 가 읽는다)
                 id.count = Integer.toString(ir.count);
                 id.mod = ir.mod;
                 q.items.add(id);
@@ -938,7 +940,8 @@ public class QuestEditScreen extends Screen {
                 od.count = "1";
                 if (od.type == QuestDef.Type.TALK) {
                     od.target = defaultGiver();
-                } else if (od.type == QuestDef.Type.KILL) {
+                } else if (od.type == QuestDef.Type.KILL || od.type == QuestDef.Type.HARVEST || od.type == QuestDef.Type.FISH
+                        || od.type == QuestDef.Type.CAST || od.type == QuestDef.Type.ENDURE) {
                     od.target = "*";
                 } else if (od.type == QuestDef.Type.VISIT) {
                     od.count = "8";
@@ -967,7 +970,8 @@ public class QuestEditScreen extends Screen {
                             od.target = v;
                             markDirty();
                         }));
-                case VISIT, STRUCTURE, ADVANCEMENT, DIMENSION, FLAG, INSPECT -> box(tx, y, tw, od.target, 200, v -> od.target = v);
+                case VISIT, STRUCTURE, ADVANCEMENT, DIMENSION, FLAG, INSPECT,
+                        CRAFT, BUY, SELL, HARVEST, MINE, FISH, CAST, ENDURE -> box(tx, y, tw, od.target, 200, v -> od.target = v);
                 default -> labels.add(new Label(tx + 2, y + 2, tr("rtshop.qedit.pay_note"), Ui.C_INK_SOFT));
             }
             String helper = switch (od.type) {
@@ -1038,6 +1042,14 @@ public class QuestEditScreen extends Screen {
             case DIMENSION -> tr("rtshop.qedit.hint_dimension");
             case FLAG -> tr("rtshop.qedit.hint_flag");
             case INSPECT -> tr("rtshop.qedit.hint_inspect");
+            case CRAFT -> tr("rtshop.qedit.hint_craft");
+            case BUY -> tr("rtshop.qedit.hint_buy");
+            case SELL -> tr("rtshop.qedit.hint_sell");
+            case HARVEST -> tr("rtshop.qedit.hint_harvest");
+            case MINE -> tr("rtshop.qedit.hint_mine");
+            case FISH -> tr("rtshop.qedit.hint_fish");
+            case CAST -> tr("rtshop.qedit.hint_cast");
+            case ENDURE -> tr("rtshop.qedit.hint_endure");
             default -> tr("rtshop.qedit.hint_pay");
         };
     }
@@ -1058,11 +1070,7 @@ public class QuestEditScreen extends Screen {
     }
 
     private static ItemStack itemIcon(String id) {
-        ResourceLocation rl = id == null ? null : ResourceLocation.tryParse(id.trim());
-        if (rl == null || !ForgeRegistries.ITEMS.containsKey(rl)) {
-            return ItemStack.EMPTY;
-        }
-        return new ItemStack(ForgeRegistries.ITEMS.getValue(rl));
+        return id == null ? ItemStack.EMPTY : QuestDef.stackOf(id.trim(), 1);   // 3.87: "아이템{NBT}" 도
     }
 
     private static ItemStack entityIcon(String id) {
@@ -1080,11 +1088,11 @@ public class QuestEditScreen extends Screen {
         if (id.startsWith("#")) {
             return id;
         }
-        ResourceLocation rl = ResourceLocation.tryParse(id.trim());
-        if (rl == null || !ForgeRegistries.ITEMS.containsKey(rl)) {
+        ItemStack st = QuestDef.stackOf(id.trim(), 1);   // 3.87: "아이템{NBT}" 도
+        if (st.isEmpty()) {
             return tr("rtshop.qedit.unknown_item", id);
         }
-        return new ItemStack(ForgeRegistries.ITEMS.getValue(rl)).getHoverName().getString();
+        return st.getHoverName().getString() + QuestDef.skillSuffix(st);
     }
 
     private static String entityName(String id) {

@@ -461,13 +461,15 @@ public final class Jobs {
         List<String> foodItems = List.copyOf(fr.items);
         String key = mine + "|" + (cd == null ? "" : cd.name) + cDesc + "|" + (ld == null ? "" : ld.name) + lDesc + "|" + spellLocked
                 + "|" + foodBonus + "|" + fr.enabled + "|" + fr.factor + "|" + foodItems
-                + "|" + mage + "|" + cfg.nonMagePower + "|" + cfg.nonMageCastTime + "|" + cfg.noStaffPower;
+                + "|" + mage + "|" + cfg.nonMagePower + "|" + cfg.nonMageCastTime + "|" + cfg.noStaffPower
+                + "|" + fr.chefMark + "|" + fr.chefBonus + "|" + fr.chefEffectTime;
         if (!key.equals(SENT_MINE.get(p.getUUID()))) {
             SENT_MINE.put(p.getUUID(), key);
             if (p.connection != null) {
                 ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p),
                         new com.rtshop.net.JobSyncPacket(mine, cd == null ? "" : com.rtshop.story.StoryText.t(p, cd.name), cDesc, ld == null ? "" : com.rtshop.story.StoryText.t(p, ld.name), lDesc, spellLocked,
-                                foodBonus, fr.enabled, fr.factor, foodItems, mage, cfg.nonMagePower, cfg.nonMageCastTime, cfg.noStaffPower));
+                                foodBonus, fr.enabled, fr.factor, foodItems, mage, cfg.nonMagePower, cfg.nonMageCastTime, cfg.noStaffPower)
+                                .chef(fr.chefMark, fr.chefBonus, fr.chefEffectTime));
             }
         }
     }

@@ -1002,6 +1002,27 @@ public final class QuestManager {
         if (s.isEmpty()) {
             return false;
         }
+        // 3.87: "가,나,다" = 그 가운데 하나
+        if (target.indexOf(',') > 0 && !target.startsWith("weapon:")) {
+            for (String part : target.split(",")) {
+                if (!part.isBlank() && itemMatches(s, part.trim())) return true;
+            }
+            return false;
+        }
+        // 3.87: "weapon:sword,axe" = 직업 설정의 무기 분류가 그 종류인 아무 무기, "weapon:shield" = 방패
+        if (target.startsWith("weapon:")) {
+            String type;
+            try {
+                type = com.rtshop.job.JobConfig.get().baseWeaponType(s);
+            } catch (Throwable t) {
+                type = "";
+            }
+            for (String w : target.substring("weapon:".length()).split(",")) {
+                String k = w.trim();
+                if (k.equals("shield") ? s.canPerformAction(net.minecraftforge.common.ToolActions.SHIELD_BLOCK) : k.equals(type)) return true;
+            }
+            return false;
+        }
         if (target.startsWith("#")) {
             return s.is(TagKey.create(Registries.ITEM, new ResourceLocation(target.substring(1))));
         }
@@ -1096,6 +1117,14 @@ public final class QuestManager {
 
     // ------------------------------------------------------------------ 화면용 정보
 
+    /** 3.87: 상점 ID → 화면에 쓸 상인 이름 (그 사람 언어로). 없는 상점이면 ID 그대로. */
+    static String shopWho(ServerPlayer p, String shopId) {
+        com.rtshop.shop.ShopData d = com.rtshop.shop.ShopServer.shops().get(shopId);
+        if (d == null) return shopId;
+        String who = d.npcName == null || d.npcName.isEmpty() ? d.title : d.npcName;
+        return com.rtshop.story.StoryText.t(p, who);
+    }
+
     private static QuestView view(ServerPlayer p, QuestDef q, int state, int[] progress) {
         List<QuestView.ObjView> objs = new ArrayList<>();
         for (int i = 0; i < q.objectives.size(); i++) {
@@ -1108,6 +1137,12 @@ public final class QuestManager {
                 text = npcName(ob.target);
             } else if (text.isEmpty() && ob.type == QuestDef.Type.VISIT) {
                 text = ob.x + ", " + ob.y + ", " + ob.z;
+            }
+            // 3.87: 무기 조건 · 상점은 target 뒤에 "@" 로 붙여 보낸다 (화면이 "몬스터 처치 (검)", "빵 팔기 (식당 주인)" 처럼 쓴다)
+            if (ob.type == QuestDef.Type.KILL && !ob.with.isEmpty()) {
+                target = target + "@" + ob.with;
+            } else if ((ob.type == QuestDef.Type.BUY || ob.type == QuestDef.Type.SELL) && !ob.at.isEmpty()) {
+                target = target + "@" + shopWho(p, ob.at);
             }
             objs.add(new QuestView.ObjView(ob.type.ordinal(), target, com.rtshop.story.StoryText.t(p, text), cur, ob.count));
         }
@@ -1597,6 +1632,12 @@ public final class QuestManager {
         if (one.isEmpty()) {
             return false;
         }
+        // 3.87: Iron's Spells 두루마리 {spell:"주문ID"} → 그 주문의 진짜 두루마리 (MagicShop.scrollOf)
+        ResourceLocation oneId = ForgeRegistries.ITEMS.getKey(one.getItem());
+        if (oneId != null && com.rtshop.shop.MagicShop.SCROLL_ITEM.equals(oneId.toString()) && one.hasTag() && one.getTag().contains("spell", net.minecraft.nbt.Tag.TAG_STRING)) {
+            ItemStack real = com.rtshop.shop.MagicShop.scrollOf(one.getTag().getString("spell"));
+            if (!real.isEmpty()) one = real;
+        }
         int left = ir.count;
         int max = Math.max(1, one.getMaxStackSize());
         while (left > 0) {
@@ -1684,8 +1725,128 @@ public final class QuestManager {
         }
     }
 
-    /** 처치 목표 진행. */
+    /**
+     * 3.87 (M-27 · M-49): 쌓아 가는 목표(만들기 · 사기 · 팔기 · 거두기 · 캐기 · 낚기 · 주문 · 버티기)를 amount 만큼 채운다.
+     * @return 하나라도 채웠으면 true
+     */
+    public static boolean bump(ServerPlayer p, QuestDef.Type type, java.util.function.Predicate<QuestDef.Objective> match, int amount) {
+        if (p == null || amount <= 0) return false;
+        QuestData.Progress pr = prog(p);
+        if (pr.active.isEmpty()) return false;
+        boolean changed = false;
+        for (Map.Entry<String, int[]> e : new ArrayList<>(pr.active.entrySet())) {
+            QuestDef q = loaded.quests.get(e.getKey());
+            if (q == null) continue;
+            int[] pg = e.getValue();
+            boolean touched = false;
+            for (int i = 0; i < q.objectives.size() && i < pg.length; i++) {
+                QuestDef.Objective ob = q.objectives.get(i);
+                if (ob.type != type || pg[i] >= ob.count) continue;
+                boolean ok;
+                try {
+                    ok = match.test(ob);
+                } catch (Throwable t) {
+                    ok = false; // 잘못 적은 태그 등
+                }
+                if (!ok) continue;
+                pg[i] = (int) Math.min(ob.count, (long) pg[i] + amount);
+                touched = true;
+            }
+            if (touched) {
+                changed = true;
+                notifyProgress(p, q, pg);
+            }
+        }
+        if (changed) QuestData.get(p.server).dirty();
+        return changed;
+    }
+
+    /** 3.87: 진행 중인 퀘스트에 이 종류의 못 채운 목표가 있는가 (요리 기구 살피기처럼 값비싼 일을 할지 정할 때). */
+    public static boolean wants(ServerPlayer p, QuestDef.Type type) {
+        QuestData.Progress pr = prog(p);
+        for (Map.Entry<String, int[]> e : pr.active.entrySet()) {
+            QuestDef q = loaded.quests.get(e.getKey());
+            if (q == null) continue;
+            int[] pg = e.getValue();
+            for (int i = 0; i < q.objectives.size() && i < pg.length; i++) {
+                if (q.objectives.get(i).type == type && pg[i] < q.objectives.get(i).count) return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * 3.87 (M-44): 이 상점에 이 물건을 팔아야 하는 못 채운 목표의 남은 수 (가장 큰 것). 없으면 0.
+     * 식당 주인은 요리사에게서만 사지만, 요리사 선행 퀘스트의 '식당 주인에게 팔기'는 이만큼 받아 준다.
+     */
+    public static int sellRoom(ServerPlayer p, String shopId, ItemStack stack) {
+        int room = 0;
+        QuestData.Progress pr = prog(p);
+        for (Map.Entry<String, int[]> e : pr.active.entrySet()) {
+            QuestDef q = loaded.quests.get(e.getKey());
+            if (q == null) continue;
+            int[] pg = e.getValue();
+            for (int i = 0; i < q.objectives.size() && i < pg.length; i++) {
+                QuestDef.Objective ob = q.objectives.get(i);
+                if (ob.type != QuestDef.Type.SELL || pg[i] >= ob.count || !shopId.equals(ob.at)) continue;
+                try {
+                    if (itemTarget(stack, ob.target)) room = Math.max(room, ob.count - pg[i]);
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+        return room;
+    }
+
+    /** 3.87: 이것을 만들라는 못 채운 목표가 있는가 (요리사의 물약처럼 직업 조합법을 선행 퀘스트에서 한 번 열어 줄 때). */
+    public static boolean wantsMade(ServerPlayer p, ItemStack stack) {
+        QuestData.Progress pr = prog(p);
+        for (Map.Entry<String, int[]> e : pr.active.entrySet()) {
+            QuestDef q = loaded.quests.get(e.getKey());
+            if (q == null) continue;
+            int[] pg = e.getValue();
+            for (int i = 0; i < q.objectives.size() && i < pg.length; i++) {
+                QuestDef.Objective ob = q.objectives.get(i);
+                if (ob.type != QuestDef.Type.CRAFT || pg[i] >= ob.count || "*".equals(ob.target)) continue;
+                try {
+                    if (itemMatches(stack, ob.target)) return true;
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+        return false;
+    }
+
+    /** 3.87: 이 상점에 팔아야 하는 못 채운 목표가 있는가 (식당의 판매 탭을 요리사가 아니어도 열어 줄 때). */
+    public static boolean sellsAt(ServerPlayer p, String shopId) {
+        QuestData.Progress pr = prog(p);
+        for (Map.Entry<String, int[]> e : pr.active.entrySet()) {
+            QuestDef q = loaded.quests.get(e.getKey());
+            if (q == null) continue;
+            int[] pg = e.getValue();
+            for (int i = 0; i < q.objectives.size() && i < pg.length; i++) {
+                QuestDef.Objective ob = q.objectives.get(i);
+                if (ob.type == QuestDef.Type.SELL && pg[i] < ob.count && shopId.equals(ob.at)) return true;
+            }
+        }
+        return false;
+    }
+
+    /** 아이템이 목표의 target(아이템 ID · #태그 · "*")에 맞는가. */
+    public static boolean itemTarget(ItemStack s, String target) {
+        return !s.isEmpty() && ("*".equals(target) || itemMatches(s, target));
+    }
+
+    /** 처치 목표 진행 (무기 조건이 있는 목표는 세지 않는다 — 누가 어떻게 잡았는지 모를 때). */
     public static void onKill(ServerPlayer p, LivingEntity victim) {
+        onKill(p, victim, null);
+    }
+
+    /**
+     * 3.87 (M-27 · M-49): 처치 목표 진행. src: 이 사람이 직접 잡았을 때의 피해 (무기 조건 with 를 볼 때). null 이면 파티 · 동행 · 보스 몫으로 센 것이라
+     * 무기 조건이 있는 목표는 채우지 않는다.
+     */
+    public static void onKill(ServerPlayer p, LivingEntity victim, net.minecraft.world.damagesource.DamageSource src) {
         com.rtshop.story.Hunts.onKill(p, victim); // 토벌 의뢰·몹 도감 (처치 인정은 퀘스트와 같다)
         com.rtshop.rank.Ranks.onKill(p, victim);  // 기록·칭호 (같은 기준)
         com.rtshop.story.Codex.onKill(p, victim); // 도감 (같은 기준)
@@ -1707,6 +1868,9 @@ public final class QuestManager {
             for (int i = 0; i < q.objectives.size() && i < pg.length; i++) {
                 QuestDef.Objective ob = q.objectives.get(i);
                 if (ob.type != QuestDef.Type.KILL || pg[i] >= ob.count) {
+                    continue;
+                }
+                if (!ob.with.isEmpty() && (src == null || !QuestActs.withOk(p, src, ob.with))) {
                     continue;
                 }
                 if (ob.target.equals(id) || (ob.target.equals("*") && monster)) {
@@ -2008,7 +2172,7 @@ public final class QuestManager {
         LivingEntity victim = event.getEntity();
         net.minecraft.server.MinecraftServer server = victim.getServer();
         if (server == null || victim instanceof ServerPlayer) {
-            if (event.getSource().getEntity() instanceof ServerPlayer sp && victim != sp) onKill(sp, victim);
+            if (event.getSource().getEntity() instanceof ServerPlayer sp && victim != sp) onKill(sp, victim, event.getSource());
             return;
         }
         if (com.rtshop.party.BossCredit.isBoss(victim)) {
@@ -2027,7 +2191,7 @@ public final class QuestManager {
             walkers = c.group().keySet();
         }
         if (killer == null) return;
-        onKill(killer, victim);
+        onKill(killer, victim, walkers.isEmpty() ? event.getSource() : null);
         for (ServerPlayer w : walkers) if (w != killer) onKill(w, victim);
         // 일반 몹: 가까이 있는 파티원도 처치 목표를 함께 채운다
         int r = com.rtshop.party.PartyConfig.get().shareRadius;

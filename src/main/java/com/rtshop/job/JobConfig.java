@@ -34,8 +34,11 @@ public final class JobConfig {
      * 직업 수치의 판 (3.67.0 = 2: 생활 직업 수입 맞추기). 옛 기본값 그대로인 수치만 새 값으로 바꾼다 (운영자가 고친 수치는 그대로).
      * {직업, 수치, 옛 기본값, 새 기본값}
      */
-    public static final int PARAMS_VERSION = 2;
+    /** 2 (3.67.0): 생활 직업 수치. 3 (3.87): 전투 직업의 "주문"(magic) 벌칙을 없앤다 — 마법사가 아니면 모두 고른 대로 60% (M-67 ③ 가). */
+    public static final int PARAMS_VERSION = 3;
     private static final Object[][] PARAMS_V2 = {{"farmer", "starUp", 0.20, 0.35}, {"farmer", "extraHarvest", 0.10, 0.20}, {"cook", "dishSell", 0.28, 0.20}};
+    /** 3.87 (사용자 11-29 09:51 "마법사가 아닌 직업의 주문 위력은 마법과 관련한 예전 벌칙을 없애서 모두 60%로 고정해줘"): 옛 기본 주문 벌칙 (이 값 그대로면 지운다). */
+    private static final Object[][] MAGIC_V3 = {{"swordsman", -0.15}, {"warrior", -0.20}, {"tank", -0.15}, {"archer", -0.10}};
     /** 수치가 %가 아니라 그대로의 값인 패시브 (체력 칸 수 등). */
     public static final Set<String> FLAT_PARAMS = Set.of("maxHealth", "distanceFull", "forgeDaily");
 
@@ -213,19 +216,19 @@ public final class JobConfig {
         add(def("swordsman", COMBAT, "검사", "minecraft:iron_sword",
                 p("critDamage", 0.10),
                 p("sword", 0.10, 0.10, "dagger", 0, 0, "axe", -0.15, -0.10, "blunt", -0.15, -0.10, "spear", -0.15, -0.10,
-                        "fist", -0.10, 0, "bow", -0.20, 0, "crossbow", -0.20, 0, "gun", -0.20, 0, "staff", -0.20, -0.10, "magic", -0.15, 0)));
+                        "fist", -0.10, 0, "bow", -0.20, 0, "crossbow", -0.20, 0, "gun", -0.20, 0, "staff", -0.20, -0.10)));
         add(def("warrior", COMBAT, "전사", "minecraft:iron_axe",
                 p("maxHealth", 2, "moveSpeed", 0.10),
                 p("axe", 0.10, 0, "blunt", 0.10, 0, "dagger", -0.10, -0.05, "bow", -0.20, 0, "crossbow", -0.20, 0, "gun", -0.20, 0,
-                        "staff", -0.20, -0.10, "magic", -0.20, 0)));
+                        "staff", -0.20, -0.10)));
         add(def("tank", COMBAT, "탱커", "minecraft:shield",
                 p("damageTaken", 0.10, "knockbackResist", 0.20, "maxHealth", 4, "shieldKnockback", 0.60, "shieldReflect", 0.05, "moveSpeed", -0.05),
                 p("sword", -0.05, 0, "axe", -0.05, 0, "dagger", -0.10, -0.10, "fist", -0.05, 0, "bow", -0.25, 0, "crossbow", -0.20, 0,
-                        "gun", -0.20, 0, "staff", -0.20, -0.10, "magic", -0.15, 0)));
+                        "gun", -0.20, 0, "staff", -0.20, -0.10)));
         add(def("archer", COMBAT, "궁수", "minecraft:bow",
                 p("arrowSave", 0.10, "distanceBonus", 0.15, "distanceFull", 32, "maxHealth", -2),
                 p("bow", 0.15, 0, "crossbow", 0.10, 0, "gun", 0.05, 0, "sword", -0.15, -0.10, "axe", -0.20, -0.10, "blunt", -0.20, -0.15,
-                        "spear", -0.15, -0.10, "fist", -0.10, 0, "staff", -0.15, -0.10, "magic", -0.10, 0)));
+                        "spear", -0.15, -0.10, "fist", -0.10, 0, "staff", -0.15, -0.10)));
         add(def("mage", COMBAT, "마법사", "minecraft:enchanted_book",
                 p("maxMana", 0.10, "spellPower", 0.10, "maxHealth", -2),
                 p("sword", -0.25, -0.10, "axe", -0.25, -0.10, "blunt", -0.25, -0.10, "spear", -0.25, -0.10, "dagger", -0.25, -0.10,
@@ -295,7 +298,7 @@ public final class JobConfig {
             case "mineSpeed" -> "Mining speed " + signed(v);
             case "extraOre" -> pct(v) + " chance of an extra drop when mining ore";
             case "oreSell" -> "Mined ore, raw metal and gem sale price " + signed(v);
-            case "foodBonus" -> "Hunger restored by food " + signed(v);
+            case "foodBonus" -> "Hunger restored by cook-made food " + signed(v);   // 3.87: 요리사가 만든 음식에만
             case "dishSell" -> "Hand-cooked dish sale price " + signed(v) + " (about " + Math.round((1 + handMargin) * (1 + v) * 100) + "% of the ingredient cost)";
             case "forgeSkill" -> "Forged certificates look more genuine " + signed(v) + " (hold the forger's kit, the certificate to copy in the other hand)";
             case "forgeDaily" -> "Up to " + Math.round(v) + " forged certificates a day (paper, ink sac, honeycomb)";
@@ -327,7 +330,7 @@ public final class JobConfig {
             case "mineSpeed" -> "채굴 속도 " + signed(v);
             case "extraOre" -> "광석을 캘 때 " + pct(v) + " 확률로 추가 드롭";
             case "oreSell" -> "캐낸 광석 · 원석 · 보석 판매가 " + signed(v);
-            case "foodBonus" -> "음식을 먹을 때 포만감 " + signed(v);
+            case "foodBonus" -> "요리사가 만든 음식을 먹을 때 포만감 " + signed(v);   // 3.87 (M-24)
             case "dishSell" -> "손으로 만든 요리 판매가 " + signed(v) + " (재료비의 약 " + Math.round((1 + handMargin) * (1 + v) * 100) + "%)";
             case "forgeSkill" -> "위조 증서의 완성도 " + signed(v) + " (위조 도구를 들고, 다른 손에 본으로 삼을 증서)";
             case "forgeDaily" -> "하루에 위조 증서 " + Math.round(v) + "장까지 (종이 · 먹물 주머니 · 벌집 조각)";
@@ -425,7 +428,7 @@ public final class JobConfig {
                     if (pv < PARAMS_VERSION) {
                         int n = c.upgradeParams(pv);
                         c.save();
-                        RtShop.LOGGER.info("[rtshop] jobs.json 의 생활 직업 수치를 {}판으로 올렸습니다 (기본값이던 수치 {}개)", PARAMS_VERSION, n);
+                        RtShop.LOGGER.info("[rtshop] jobs.json 의 직업 수치를 {}판으로 올렸습니다 (기본값이던 수치 {}개: 생활 직업 수치 · 전투 직업의 옛 주문 벌칙)", PARAMS_VERSION, n);
                     }
                     return c;
                 }
@@ -471,6 +474,16 @@ public final class JobConfig {
                 Double cur = d == null ? null : d.params.get((String) u[1]);
                 if (cur != null && Math.abs(cur - (Double) u[2]) < 1e-9) {
                     d.params.put((String) u[1], (Double) u[3]);
+                    n++;
+                }
+            }
+        }
+        if (from < 3) {
+            for (Object[] u : MAGIC_V3) {
+                JobDef d = jobs.get((String) u[0]);
+                double[] w = d == null ? null : d.weapons.get("magic");
+                if (w != null && Math.abs(w[0] - (Double) u[1]) < 1e-9 && Math.abs(w[1]) < 1e-9) {
+                    d.weapons.remove("magic");
                     n++;
                 }
             }

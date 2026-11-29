@@ -19,6 +19,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -157,6 +158,28 @@ public class QuestScreen extends Screen {
         return data.views.size();
     }
 
+    /** 3.87 점검용 (스크린샷): 이 퀘스트를 골라 보여 준다. 없으면 false. */
+    public boolean selectForTest(String id) {
+        for (int i = 0; i < data.views.size(); i++) {
+            if (data.views.get(i).id().equals(id)) {
+                selected = i;
+                choice = -1;
+                detailScroll = 0;
+                clampList();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** 3.87 점검용: 골라 둔 퀘스트의 목표 줄 (화면에 쓰는 글 그대로). */
+    public List<String> goalLinesForTest() {
+        List<String> out = new ArrayList<>();
+        QuestView v = current();
+        if (v != null) for (QuestView.ObjView o : v.objectives()) out.add(objectiveName(o));
+        return out;
+    }
+
     /** 서버가 보낸 새 내용으로 바꾼다. 보고 있던 퀘스트는 그대로 유지한다. */
     public void update(QuestOpenPacket packet) {
         String keep = current() == null ? null : current().id();
@@ -268,6 +291,28 @@ public class QuestScreen extends Screen {
         return objectiveName(o, "");
     }
 
+    /** 3.87: 블록 ID 의 이름 (#태그는 그대로). */
+    private static String blockName(String id) {
+        if (id.startsWith("#")) return id;
+        ResourceLocation rl = ResourceLocation.tryParse(id);
+        net.minecraft.world.level.block.Block b = rl == null ? null : ForgeRegistries.BLOCKS.getValue(rl);
+        if (b == null || b == net.minecraft.world.level.block.Blocks.AIR) return id;
+        return b.getName().getString();
+    }
+
+    /** 3.87: 처치 목표의 무기 조건 이름 ("sword,axe" → "검 · 도끼"). */
+    static String withName(String with, String lang) {
+        StringBuilder b = new StringBuilder();
+        for (String w : with.split(",")) {
+            String k = "rtshop.quest.with." + w.trim();
+            String n = HudLang.tr(lang, k);
+            if (n.equals(k)) n = w.trim();
+            if (b.length() > 0) b.append(" · ");
+            b.append(n);
+        }
+        return b.toString();
+    }
+
     /** 목표 한 줄. lang: HUD 언어 ("" = 게임 언어) */
     public static String objectiveName(QuestView.ObjView o, String lang) {
         QuestDef.Type t = QuestDef.Type.values()[Math.max(0, Math.min(QuestDef.Type.values().length - 1, o.type()))];
@@ -277,16 +322,53 @@ public class QuestScreen extends Screen {
                 return HudLang.tr(lang, "rtshop.quest.obj.deliver", name);
             }
             case KILL: {
+                // 3.87: 무기 조건은 target 뒤의 "@무기" (QuestManager.view)
+                String target = o.target(), with = "";
+                int at = target.indexOf('@');
+                if (at >= 0) {
+                    with = target.substring(at + 1);
+                    target = target.substring(0, at);
+                }
                 String name;
                 if (!o.text().isEmpty()) {
                     name = o.text();
-                } else if (o.target().equals("*")) {
+                } else if (target.equals("*")) {
                     name = HudLang.tr(lang, "rtshop.quest.any_monster");
                 } else {
-                    name = EntityType.byString(o.target()).map(e -> e.getDescription().getString()).orElse(o.target());
+                    final String tgt = target;
+                    name = EntityType.byString(tgt).map(e -> e.getDescription().getString()).orElse(tgt);
+                }
+                if (!with.isEmpty() && o.text().isEmpty()) {
+                    return HudLang.tr(lang, "rtshop.quest.obj.kill_with", name, withName(with, lang));
                 }
                 return HudLang.tr(lang, "rtshop.quest.obj.kill", name);
             }
+            case CRAFT:
+                return HudLang.tr(lang, "rtshop.quest.obj.craft", o.text().isEmpty() ? itemName(o.target()) : o.text());
+            case BUY:
+            case SELL: {
+                String target = o.target(), who = "";
+                int at = target.indexOf('@');
+                if (at >= 0) {
+                    who = target.substring(at + 1);
+                    target = target.substring(0, at);
+                }
+                String name = !o.text().isEmpty() ? o.text() : target.equals("*") ? HudLang.tr(lang, "rtshop.quest.any_item") : itemName(target);
+                String key = t == QuestDef.Type.BUY ? "rtshop.quest.obj.buy" : "rtshop.quest.obj.sell";
+                return who.isEmpty() ? HudLang.tr(lang, key, name) : HudLang.tr(lang, key + "_at", name, who);
+            }
+            case HARVEST:
+                return HudLang.tr(lang, "rtshop.quest.obj.harvest", !o.text().isEmpty() ? o.text()
+                        : o.target().equals("*") ? HudLang.tr(lang, "rtshop.quest.any_crop") : blockName(o.target()));
+            case MINE:
+                return HudLang.tr(lang, "rtshop.quest.obj.mine", o.text().isEmpty() ? blockName(o.target()) : o.text());
+            case FISH:
+                return HudLang.tr(lang, "rtshop.quest.obj.fish", !o.text().isEmpty() ? o.text()
+                        : o.target().equals("*") ? HudLang.tr(lang, "rtshop.quest.any_fish") : itemName(o.target()));
+            case CAST:
+                return !o.text().isEmpty() ? HudLang.tr(lang, "rtshop.quest.obj.cast_named", o.text()) : HudLang.tr(lang, "rtshop.quest.obj.cast");
+            case ENDURE:
+                return HudLang.tr(lang, "rtshop.quest.obj.endure");
             case VISIT:
                 return HudLang.tr(lang, "rtshop.quest.obj.visit", o.text());
             case TALK:

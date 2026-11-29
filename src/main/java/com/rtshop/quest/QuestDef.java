@@ -32,7 +32,25 @@ public final class QuestDef {
          * 장소 조사: 흔적에 다가가 살펴본다. target: 흔적 ID (영문 소문자·숫자·_). at: 흔적이 나타날 구조물 (STRUCTURE 목표와 같은 형식, 비우면 어디서나),
          * shape: 흔적의 모양, lines: 살펴볼 때 나오는 글. target 을 "id@구조물" 로 적어도 된다.
          */
-        INSPECT;
+        INSPECT,
+        // 3.87 (사용자 11-29 M-27 · M-49 "그 직업을 체험할 수 있는 형식", "몹 처치나 아이템 제출 방식이 지나치게 반복되지 않도록"): 해 보는 목표.
+        // 아래는 모두 퀘스트를 받은 뒤에 한 것만 센다 (진행은 저장된 수).
+        /** 직접 만든다: 조합대 · 화로 · 훈연기에서 꺼낸 것, 요리 모드 기구(Kaleidoscope Cookery · Farmer's Delight)에서 받은 것. target: 아이템 ID 또는 #태그. */
+        CRAFT,
+        /** 상점에서 산다. target: 아이템 ID · #태그 · "*". at: 상점 ID (비우면 어느 상점이든). */
+        BUY,
+        /** 상점에 판다. target · at 은 BUY 와 같다 (예: at = restaurant → 식당 주인에게). */
+        SELL,
+        /** 다 자란 작물을 거둔다 (부수거나 오른쪽 클릭으로 거두기). target: 블록 ID · #블록 태그 · "*" (다 자란 작물 아무거나). */
+        HARVEST,
+        /** 블록을 캔다. target: 블록 ID 또는 #블록 태그 (예: #forge:ores). */
+        MINE,
+        /** 낚시로 낚는다. target: 아이템 ID · #태그 · "*". */
+        FISH,
+        /** 주문을 쓴다 (Iron's Spells · RPG 시리즈). target: 주문 ID 또는 "*". */
+        CAST,
+        /** 방패를 든 채 몬스터의 공격을 받아 낸다 (막은 피해 · 받은 피해, 반 칸 = 1). target: "*". */
+        ENDURE;
 
         static Type parse(String s) {
             for (Type t : values()) {
@@ -68,6 +86,16 @@ public final class QuestDef {
         public int useCount = 1;
         /** INSPECT: 이 흔적(ID)을 먼저 끝내야 나타난다 (발자국·잉크 점처럼 하나씩 이어지는 흔적). */
         public String after = "";
+        /**
+         * 3.87 KILL: 이 무기로 잡아야 센다. 무기 종류 ID (sword · axe · bow · crossbow · staff · dagger · spear · blunt · fist …, 직업 설정의 무기 종류),
+         * magic (주문 피해), ranged (화살 · 투사체), shield (방패를 든 채). 쉼표로 여럿 = 그 가운데 하나. "" = 아무것으로나.
+         */
+        public String with = "";
+    }
+
+    /** 3.87: at 을 쓰는 목표 (INSPECT 의 구조물, BUY · SELL 의 상점). */
+    public static boolean usesAt(Type t) {
+        return t == Type.INSPECT || t == Type.BUY || t == Type.SELL;
     }
 
     public static final String[] SHAPES = {"circle", "mural", "scrawl", "board", "camp", "relic", "bones", "book"};
@@ -266,6 +294,7 @@ public final class QuestDef {
             putText(jo, "use", ob.use);
             if (!ob.use.isEmpty() && ob.useCount != 1) jo.addProperty("useCount", ob.useCount);
             putText(jo, "after", ob.after);
+            putText(jo, "with", ob.with);
             objs.add(jo);
         }
         o.add("objectives", objs);
@@ -351,6 +380,21 @@ public final class QuestDef {
                 ob.use = str(jo, "use", "").trim();
                 ob.useCount = Math.max(1, jo.has("useCount") ? jo.get("useCount").getAsInt() : 1);
                 ob.after = str(jo, "after", "").trim();
+                ob.with = str(jo, "with", "").trim().toLowerCase(java.util.Locale.ROOT);
+                if (ob.type == Type.KILL && ob.with.isEmpty()) {
+                    int cut = ob.target.indexOf('@');
+                    if (cut > 0) { // "몹@무기" 로 한 줄에 적은 경우 (편집 화면도 이렇게 적는다)
+                        ob.with = ob.target.substring(cut + 1).trim().toLowerCase(java.util.Locale.ROOT);
+                        ob.target = ob.target.substring(0, cut).trim();
+                    }
+                }
+                if ((ob.type == Type.BUY || ob.type == Type.SELL) && ob.at.isEmpty()) {
+                    int cut = ob.target.indexOf('@');
+                    if (cut > 0) { // "아이템@상점" 으로 한 줄에 적은 경우
+                        ob.at = ob.target.substring(cut + 1).trim();
+                        ob.target = ob.target.substring(0, cut).trim();
+                    }
+                }
                 if (ob.type == Type.INSPECT) {
                     int cut = ob.target.indexOf('@');
                     if (cut > 0) { // "id@구조물" 로 한 줄에 적은 경우

@@ -215,10 +215,12 @@ public final class ShopLoader {
             "general+general_books@2",   // 3.75.0: 조사 수첩 (이미 있는 것은 건너뛰고 새 것만)
             "general+general_travel@1",  // 3.84: 성 이동권 · 귀가권
             "general+general_ships@1",   // 3.84: Small Ships 의 배 (만들기 · 전리품 금지, 잡화점에서만)
-            "gacha_shop+gacha_shop_casino@1"};   // 3.86 (M-50): 티켓 판매원의 카지노 칩
+            "gacha_shop+gacha_shop_casino@1",   // 3.86 (M-50): 티켓 판매원의 카지노 칩
+            "food+food_potions@1"};   // 3.87 (M-23 · M-65): 식품 상인의 「물약」 구분 (요리사의 물약 — 식당 메뉴로)
 
     /** 한 번만 하는 상점 파일 고치기 (3.74.0 부터): 이름 → 할 일. 기록(added_shops.txt)에 이름이 없을 때 한 번. */
-    public static final String[] MIGRATED = {"food-skip-farmer@1", "food-skip-fisher@1"};
+    public static final String[] MIGRATED = {"food-skip-farmer@1", "food-skip-fisher@1",
+            "magic-prices@1"};   // 3.87 (사용자 11-29 09:51): 엘리스의 구리 마법서 600 G · 일반 등급 주문서 2,500 G
 
     /** 기본값이 바뀐 품목: "상점:품목=옛값>새값@판". 설치된 파일의 값이 옛 기본값 그대로일 때만 새 값으로 고친다 (한 번만). */
     public static final String[] REPRICED = {"general:rtshop:return_ticket=1500>5000@1", "general:rtshop:return_ticket_plus=12000>30000@1",
@@ -227,7 +229,9 @@ public final class ShopLoader {
             // 3.66.0: 당근 · 감자 · 양파 씨앗 50 → 30 G (거두는 값이 씨앗값과 비슷했다)
             "farmer:minecraft:carrot=50>30@1", "farmer:minecraft:potato=50>30@1", "farmer:farmersdelight:onion=50>30@1",
             // 3.69.0: 파괴 방지권 20,000 → 4,000 G (+5 ~ +6 에서 쓸모가 있게. 손상 방지권 · 강화 보호권은 그대로)
-            "blacksmith:rtshop:enhance_guard_destroy=20000>4000@1"};
+            "blacksmith:rtshop:enhance_guard_destroy=20000>4000@1",
+            // 3.87 (사용자 11-29 09:51 "성 이동권의 가격을 귀가권과 비슷한 정도로 인상해줘"): 300 → 5,000 G
+            "general:rtshop:castle_pass=300>5000@1"};
 
     private static void installAdded(Path dir, Path root, boolean force) throws IOException {
         Path list = root.resolve("added_shops.txt");
@@ -313,6 +317,8 @@ public final class ShopLoader {
                     migrateFoodSkipFarmer(dir.resolve("food.json"));
                 } else if (mark.equals("food-skip-fisher@1")) {
                     migrateFoodSkipFisher(dir.resolve("food.json"));
+                } else if (mark.equals("magic-prices@1")) {
+                    migrateMagicPrices(dir.resolve("magic.json"));
                 }
             } catch (Exception ex) {
                 RtShop.LOGGER.error("[rtshop] 상점 파일 고치기 {} 실패: {}", mark, ex.toString());
@@ -323,6 +329,44 @@ public final class ShopLoader {
         if (changed) {
             Files.write(list, done, StandardCharsets.UTF_8);
         }
+    }
+
+    /**
+     * 3.87 (사용자 11-29 09:51 "대마법사가 판매하는 구리 마법서와 일반 등급 주문서의 판매 가격을 조금만 인상해줘"): 설치된 마법 상점 파일에서
+     * 구리 마법서가 3.85 기본값(자동 값 × 1.5 = 약 435 G)이면 600 G 로 정하고, 주문서 값이 2,000 G 이면 2,500 G 로. 주인이 고친 값은 그대로. 고쳤으면 true.
+     */
+    public static boolean migrateMagicPrices(Path file) throws IOException {
+        if (!Files.exists(file)) {
+            return false;
+        }
+        com.google.gson.JsonObject shop = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8)).getAsJsonObject();
+        boolean changed = false;
+        if (shop.has("items") && shop.get("items").isJsonArray()) {
+            for (com.google.gson.JsonElement e : shop.getAsJsonArray("items")) {
+                if (!e.isJsonObject()) continue;
+                com.google.gson.JsonObject o = e.getAsJsonObject();
+                if (!"irons_spellbooks:copper_spell_book".equals(str(o, "item", ""))) continue;
+                boolean oldAuto = o.has("autoMarkup") && Math.abs(o.get("autoMarkup").getAsDouble() - 1.5) < 1e-9;
+                boolean oldPrice = o.has("price") && o.get("price").getAsLong() == 2000;
+                if (oldAuto && oldPrice) {
+                    o.remove("autoMarkup");
+                    o.addProperty("price", 600);
+                    changed = true;
+                }
+            }
+        }
+        if (shop.has("scrolls") && shop.get("scrolls").isJsonObject()) {
+            com.google.gson.JsonObject sc = shop.getAsJsonObject("scrolls");
+            if (sc.has("price") && sc.get("price").getAsLong() == 2000) {
+                sc.addProperty("price", 2500);
+                changed = true;
+            }
+        }
+        if (changed) {
+            Files.writeString(file, new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(shop), StandardCharsets.UTF_8);
+            RtShop.LOGGER.info("[rtshop] 마법 상점의 구리 마법서 · 일반 등급 주문서 값을 올렸습니다 (600 G · 2,500 G).");
+        }
+        return changed;
     }
 
     /**
@@ -1134,6 +1178,7 @@ public final class ShopLoader {
         if (pc.purchaseFloor) {
             applyPurchaseFloor(scan, pc, out);
         }
+        applyBakeCap(scan, pc, out);   // 3.87 (M-67 ① 가): 손질 뒤 굽기로 끝나는 음식은 그 길의 재료비 + 살짝
         // 가격 근거(어떤 재료 기준으로 값을 매겼는지)를 상점 화면에 보여 주기 위해 정리한다
         for (Price p : prices.values()) {
             if (!p.finished || p.basis.isEmpty() || p.purchaseBasis) {
@@ -1949,6 +1994,68 @@ public final class ShopLoader {
         }
         if (!capped.isEmpty()) {
             out.notes.add("사서 만들면 더 싸서 매입가를 재료비로 내린 품목 " + capped.size() + "종: "
+                    + String.join(", ", capped.subList(0, Math.min(40, capped.size()))));
+            RtShop.LOGGER.info("[rtshop] {}", out.notes.get(out.notes.size() - 1));
+        }
+    }
+
+    /** 3.87: 굽기로 끝나는 조리법 (화로 · 훈연기 · 용광로 · 모닥불). */
+    static final Set<String> BAKE_TYPES = Set.of("minecraft:smelting", "minecraft:smoking", "minecraft:blasting", "minecraft:campfire_cooking");
+
+    /** 3.87 점검용: 마지막으로 값을 내린 굽기 음식 (아이템 ID → {원래 매입가, 내린 매입가, 재료비}). */
+    public static final Map<String, double[]> lastBakeCapForTest = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /**
+     * 3.87 (사용자 11-29 09:51 M-67 ① "가를 통해 해결, 굽기로만 끝나는 요리는 본전보다 살짝만 이득을 볼 수 있게"): 가장 싼 길이 손질(도마 · 반죽 등, 상점에서
+     * 사는 것보다 만드는 편이 싼 재료) 뒤 화로 · 훈연기 · 모닥불로 끝나는 음식은 그 길의 재료비(상점 재료로 손질까지) × (1 + bakeMargin) 까지만 사 준다
+     * (예: 밀 · 달걀 → 반죽 → 빵). 상점 재료를 그대로 굽는 음식은 그 재료비까지 (본전, 깔때기 자동화). 그런 음식은 요리사 판매 보너스(손요리)도 받지 않는다.
+     */
+    private static void applyBakeCap(RecipeScan.Scan scan, PricingConfig pc, Loaded out) {
+        lastBakeCapForTest.clear();
+        if (scan == null || scan.env == null || pc.bakeMargin < 0) {
+            return;
+        }
+        double ratio = pc.sellRatio > 0 ? pc.sellRatio : 0.5;
+        RecipeSolver.Config cfg = new RecipeSolver.Config();
+        cfg.flatExtra.putAll(pc.flatExtra);
+        RecipeSolver.setRefunds(refunds(out.prices, pc));
+        Map<String, Double> sup = supply(out.prices);
+        Map<String, Double> pcost = RecipeSolver.purchaseCosts(sup, inGameRecipes(scan), scan.env, cfg);
+        Map<String, BuyRoute> routes = buyRoutes(scan, out.prices, pc);
+        List<String> capped = new ArrayList<>();
+        for (Price p : out.prices.values()) {
+            if (!floorTarget(p, out.solved) || p.fixedSell) {
+                continue;
+            }
+            String id = itemId(p.stack);
+            BuyRoute b = routes.get(id);
+            if (b == null || b.cost() <= 0 || !BAKE_TYPES.contains(b.type())) {
+                continue;
+            }
+            // 굽는 재료를 상점에서 산 값 그대로 쓰는가 (= 손질 없이 바로 굽는 음식)
+            boolean direct = !b.picks().isEmpty();
+            for (RecipeSolver.Pick u : b.picks()) {
+                Double shop = sup.get(u.item);
+                Double best = pcost.get(u.item);
+                direct &= shop != null && (best == null || shop <= best + 1.0e-6);
+            }
+            // 매입가 하한(applyPurchaseFloor: 지켜 주는 조리법의 재료비 — 가장 싼 길의 1.15배까지)보다는 내리지 않는다 (어느 조리법으로 만들어도 손해가 없게)
+            double cap = Math.max(b.cost() * (direct ? 1.0 : 1.0 + pc.bakeMargin), p.purchaseNeed);
+            p.autoMin = Math.max(p.autoMin, b.cost());   // 요리사 판매 보너스(손요리)를 받지 않게 (handCooked)
+            double now = p.sellUnit >= 0 ? p.sellUnit : p.price * ratio;
+            if (now <= cap + 1.0e-6) {
+                continue;
+            }
+            p.sellUnit = cap;
+            int buy = buyPrice(cap, Math.max(pc.foodBuyMultiplier, 1.0 / ratio));
+            if (!p.explicitPrice && buy < p.price) {
+                p.price = buy;
+            }
+            lastBakeCapForTest.put(id, new double[]{now, cap, b.cost()});
+            capped.add(String.format(Locale.ROOT, "%s %.1f→%.1f (%s%s)", id, now, cap, b.recipe(), direct ? ", 바로 굽기" : ""));
+        }
+        if (!capped.isEmpty()) {
+            out.notes.add("굽기로 끝나는 음식의 매입가를 재료비(+" + Math.round(pc.bakeMargin * 100) + "%, 바로 굽는 것은 본전)로 내린 품목 " + capped.size() + "종: "
                     + String.join(", ", capped.subList(0, Math.min(40, capped.size()))));
             RtShop.LOGGER.info("[rtshop] {}", out.notes.get(out.notes.size() - 1));
         }

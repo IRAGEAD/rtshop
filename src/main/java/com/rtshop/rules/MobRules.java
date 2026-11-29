@@ -44,6 +44,7 @@ import java.util.Set;
  * <ul>
  * <li><b>자연 스폰 줄이기</b>: 바닐라 몹이 아닌 모드 몹은 자연 스폰의 일부만 남긴다 (기본 20% = 약 80% 감소). 이름에 따라 따로 정할 수 있다
  *     (기본: lycanth 10%). 보스, 이름에 hollow 가 들어가는 몹(기사), 구조물 안의 스폰, 스포너·소환·이야기 연출의 스폰은 건드리지 않는다.</li>
+ * <li><b>몬스터 수 상한</b> (3.87): 한 사람 둘레에 저절로 생기는 몬스터 수의 상한을 바닐라 값(70) × monsterCapScale (기본 0.8 = 56) 로.</li>
  * <li><b>드랍 정리</b>: 보스가 아닌 몹은 무기, 스킬북, 인챈트 북·인챈트 걸린 장비, 모드 아이템을 떨어뜨리지 않는다.
  *     퀘스트가 건네 달라고 하는 아이템과 keepItems 에 적은 것은 남긴다.</li>
  * </ul>
@@ -77,6 +78,12 @@ public final class MobRules {
          * 뽑기로 부른 펫(스폰 알 방식) · 새끼 낳기 · 명령어 · 스폰 알은 그대로. 이미 세계에 있는 것은 남는다.
          */
         public final List<String> noNaturalSpawn = new ArrayList<>();
+        /**
+         * 3.87 (사용자 11-29 10:10 "마인크래프트 기본 몹들의 스폰률을 살짝 하향"): 한 사람 둘레에 저절로 생기는 몬스터 수 상한의 배율 (1 = 바닐라 70마리, 0.8 = 56마리).
+         * 몬스터 칸은 스폰 시도가 남아돌아 늘 상한까지 차므로, 몹마다 확률로 막는 것으로는 둘레의 수가 거의 줄지 않는다 → 상한을 낮춘다.
+         * 모드 몹은 이미 modMobKeep 으로 드물어 둘레의 몬스터는 거의 바닐라 몹이다 (모드 몹도 같은 상한을 쓰므로 함께 조금 줄어든다).
+         */
+        public double monsterCapScale = 0.8;
 
         public JsonObject toJson() {
             JsonObject o = new JsonObject();
@@ -86,10 +93,12 @@ public final class MobRules {
                     + "drops: 보스가 아닌 몹의 드랍에서 무기·스킬북·인챈트·모드 아이템을 뺀다. keepItems: 남길 아이템 ID 또는 '모드ID:*'. 퀘스트가 건네 달라는 아이템은 자동으로 남는다. "
                     + "bossHealth: 최대 체력이 이 이상이면 보스로 본다. extraBosses: 보스로 볼 몹 ID. "
                     + "neverSpawn: 세계에 아예 나오지 않게 할 몹 ID 또는 '모드ID:*' (기본: spmovesets 의 밤 상인 칸딜과 그 수레). "
-                    + "noNaturalSpawn (3.84): 저절로는 생기지 않는 몹 — 펫 모드의 생물 (뽑기 펫 · 새끼 · 스폰 알 · 명령어는 그대로). 고친 뒤 /rtshop reload.");
+                    + "noNaturalSpawn (3.84): 저절로는 생기지 않는 몹 — 펫 모드의 생물 (뽑기 펫 · 새끼 · 스폰 알 · 명령어는 그대로). "
+                    + "spawn.monsterCapScale (3.87): 한 사람 둘레에 저절로 생기는 몬스터 수 상한의 배율 (1 = 바닐라 70마리, 0.8 = 56마리 — 바닐라 몹이 약 20% 덜 보임). 고친 뒤 /rtshop reload.");
             JsonObject s = new JsonObject();
             s.addProperty("enabled", spawnEnabled);
             s.addProperty("modMobKeep", modMobKeep);
+            s.addProperty("monsterCapScale", monsterCapScale);
             JsonObject kb = new JsonObject();
             keepByName.forEach(kb::addProperty);
             s.add("keepByName", kb);
@@ -172,6 +181,7 @@ public final class MobRules {
                     JsonObject s = o.getAsJsonObject("spawn");
                     if (s.has("enabled")) c.spawnEnabled = s.get("enabled").getAsBoolean();
                     if (s.has("modMobKeep")) c.modMobKeep = Math.max(0, Math.min(1, s.get("modMobKeep").getAsDouble()));
+                    if (s.has("monsterCapScale")) c.monsterCapScale = Math.max(0.1, Math.min(2, s.get("monsterCapScale").getAsDouble()));
                     if (s.has("keepByName")) {
                         c.keepByName.clear();
                         s.getAsJsonObject("keepByName").entrySet().forEach(e -> c.keepByName.put(e.getKey().toLowerCase(Locale.ROOT), Math.max(0, Math.min(1, e.getValue().getAsDouble()))));
@@ -198,8 +208,9 @@ public final class MobRules {
                     c.keepByName.putIfAbsent("hollow", 0.6);
                     c.keepByName.putIfAbsent("deepling_brute", 0.05);
                 }
-                if (!o.has("neverSpawn") || !o.has("noNaturalSpawn")) {
-                    // 3.81 앞의 파일: 기본 neverSpawn 을 더해 다시 쓴다 (다른 값은 읽은 그대로). 3.84 앞의 파일: 기본 noNaturalSpawn 도
+                boolean noCap = !o.has("spawn") || !o.getAsJsonObject("spawn").has("monsterCapScale");
+                if (!o.has("neverSpawn") || !o.has("noNaturalSpawn") || noCap) {
+                    // 3.81 앞의 파일: 기본 neverSpawn 을 더해 다시 쓴다 (다른 값은 읽은 그대로). 3.84 앞의 파일: 기본 noNaturalSpawn 도. 3.87 앞의 파일: monsterCapScale 칸
                     Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(c.toJson()), StandardCharsets.UTF_8);
                 }
             } else {
@@ -209,7 +220,53 @@ public final class MobRules {
         } catch (Exception e) {
             RtShop.LOGGER.error("[rtshop] mob_rules.json 을 읽지 못했습니다: {}", e.getMessage());
         }
+        applyMonsterCap(c.monsterCapScale);
         return c;
+    }
+
+    // ------------------------------------------------------------------ 몬스터 수 상한 (3.87)
+
+    /** MobCategory 의 상한 칸 (이름 대신: 모든 칸에서 getMaxInstancesPerChunk 와 값이 같은 int 칸). */
+    private static java.lang.reflect.Field maxField;
+    /** 처음 읽은 몬스터 상한 (바닐라 70). */
+    private static int baseMonsterMax = -1;
+
+    /** 몬스터 칸의 상한을 처음 값 × scale 로 바꾸고, 바뀐 상한을 돌려준다 (못 바꾸면 -1). 바닐라의 둘레 상한 계산(LocalMobCapCalculator)도 이 값을 쓴다. */
+    public static synchronized int applyMonsterCap(double scale) {
+        try {
+            if (maxField == null) {
+                for (java.lang.reflect.Field f : net.minecraft.world.entity.MobCategory.class.getDeclaredFields()) {
+                    if (java.lang.reflect.Modifier.isStatic(f.getModifiers()) || f.getType() != int.class) continue;
+                    f.setAccessible(true);
+                    boolean same = true;
+                    for (net.minecraft.world.entity.MobCategory mc : net.minecraft.world.entity.MobCategory.values()) {
+                        if (f.getInt(mc) != mc.getMaxInstancesPerChunk()) {
+                            same = false;
+                            break;
+                        }
+                    }
+                    if (same) {
+                        maxField = f;
+                        break;
+                    }
+                }
+                if (maxField == null) {
+                    RtShop.LOGGER.warn("[rtshop] 몬스터 수 상한 칸을 찾지 못해 바꾸지 않습니다");
+                    return -1;
+                }
+                baseMonsterMax = net.minecraft.world.entity.MobCategory.MONSTER.getMaxInstancesPerChunk();
+            }
+            int want = Math.max(1, (int) Math.round(baseMonsterMax * scale));
+            if (net.minecraft.world.entity.MobCategory.MONSTER.getMaxInstancesPerChunk() != want) {
+                maxField.setInt(net.minecraft.world.entity.MobCategory.MONSTER, want);
+                RtShop.LOGGER.info("[rtshop] 몬스터 수 상한 {} → {} (mob_rules.json 의 spawn.monsterCapScale {})", baseMonsterMax,
+                        net.minecraft.world.entity.MobCategory.MONSTER.getMaxInstancesPerChunk(), scale);
+            }
+            return net.minecraft.world.entity.MobCategory.MONSTER.getMaxInstancesPerChunk();
+        } catch (Throwable t) {
+            RtShop.LOGGER.warn("[rtshop] 몬스터 수 상한을 바꾸지 못했습니다: {}", t.toString());
+            return -1;
+        }
     }
 
     // ------------------------------------------------------------------ 아예 나오지 않는 몹 (3.81)

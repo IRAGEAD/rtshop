@@ -67,8 +67,13 @@ public final class TownSpawn {
         public String castleDim = "minecraft:overworld";
         public double cx, cy, cz;
         public float cyaw, cpitch;
-        public int castleRange = 48, townRange = 600, castleCooldownSeconds = 30, homeCooldownMinutes = 20;
-        public static final int VERSION = 4;
+        public int castleRange = 48, townRange = 600, castleCooldownSeconds = 600, homeCooldownMinutes = 10;
+        /**
+         * 3.87 (사용자 11-29 09:51 "성 이동권과 귀가권은 둘 모두 마을의 성벽 내에서만 작동하게 하고, 쿨타임을 10분, 일일 구매 제한을 각각 10개로"):
+         * 하루에 살 수 있는 성 이동권 · 귀가권 수 (0 = 제한 없음). 쿨타임은 위의 castleCooldownSeconds(600 = 10분) · homeCooldownMinutes(10).
+         */
+        public int castleDailyLimit = 10, homeDailyLimit = 10;
+        public static final int VERSION = 5;
         public int version = VERSION;
         public int normalRange = 3000;
         public int premiumDailyLimit = 5;
@@ -125,6 +130,10 @@ public final class TownSpawn {
             o.addProperty("townRange", townRange);
             o.addProperty("castleCooldownSeconds", castleCooldownSeconds);
             o.addProperty("homeCooldownMinutes", homeCooldownMinutes);
+            o.addProperty("_성벽", "3.87: 성 이동권 · 귀가권은 둘 다 마을 성벽(성 영역) 안에서만 씁니다 (성 영역이 없는 세계는 분수 광장에서 townRange 칸). "
+                    + "castleDailyLimit / homeDailyLimit = 하루에 살 수 있는 수 (0 = 제한 없음).");
+            o.addProperty("castleDailyLimit", castleDailyLimit);
+            o.addProperty("homeDailyLimit", homeDailyLimit);
             return o;
         }
 
@@ -162,6 +171,8 @@ public final class TownSpawn {
             if (o.has("townRange")) c.townRange = Math.max(16, o.get("townRange").getAsInt());
             if (o.has("castleCooldownSeconds")) c.castleCooldownSeconds = Math.max(0, o.get("castleCooldownSeconds").getAsInt());
             if (o.has("homeCooldownMinutes")) c.homeCooldownMinutes = Math.max(0, o.get("homeCooldownMinutes").getAsInt());
+            if (o.has("castleDailyLimit")) c.castleDailyLimit = Math.max(0, o.get("castleDailyLimit").getAsInt());
+            if (o.has("homeDailyLimit")) c.homeDailyLimit = Math.max(0, o.get("homeDailyLimit").getAsInt());
             int v = o.has("version") ? o.get("version").getAsInt() : 1;
             if (v < 2) {
                 // 3.53: 일반 귀환권의 거리 10000 -> 3000 (운영자가 따로 바꿔 둔 값은 그대로), 쿨타임은 새 기본값(60분 / 30분)
@@ -170,6 +181,12 @@ public final class TownSpawn {
             }
             if (v < 3) c.migrated = true;   // 3.80: 도착 자리(arrival)의 칸을 파일에 적는다 (켜짐 · 아모노스 부두)
             if (v < 4) c.migrated = true;   // 3.84: 성 이동권 · 귀가권의 칸을 파일에 적는다
+            if (v < 5) {
+                // 3.87 (사용자 11-29 09:51): 두 표의 쿨타임 10분 — 옛 기본값(30초 · 20분)이면 바꾸고, 운영자가 고친 값은 그대로. 하루 구매 한도 칸을 적는다
+                if (c.castleCooldownSeconds == 30) c.castleCooldownSeconds = 600;
+                if (c.homeCooldownMinutes == 20) c.homeCooldownMinutes = 10;
+                c.migrated = true;
+            }
             c.version = VERSION;
             return c;
         }
@@ -374,25 +391,41 @@ public final class TownSpawn {
 
     private static final String BUY_KEY = "rtshop_return_buys";
 
+    /** 하루 구매 수가 정해진 물건의 한도 (고급 귀환권 · 3.87 성 이동권 · 귀가권). 0 = 제한 없음. */
+    public static int dailyLimit(ItemStack stack) {
+        Config c = get();
+        if (stack.is(com.rtshop.item.ModItems.RETURN_TICKET_PLUS.get())) return c.premiumDailyLimit;
+        if (stack.is(com.rtshop.item.ModItems.CASTLE_PASS.get())) return c.castleDailyLimit;
+        if (stack.is(com.rtshop.item.ModItems.HOME_TICKET.get())) return c.homeDailyLimit;
+        return 0;
+    }
+
+    /** 물건마다 따로 세는 자리 (고급 귀환권은 예전 이름 그대로). */
+    private static String buyKey(ItemStack stack) {
+        if (stack.is(com.rtshop.item.ModItems.CASTLE_PASS.get())) return "rtshop_castle_buys";
+        if (stack.is(com.rtshop.item.ModItems.HOME_TICKET.get())) return "rtshop_home_buys";
+        return BUY_KEY;
+    }
+
     /** 오늘 더 살 수 있는 수 (제한 없는 물건은 큰 수). */
     public static int dailyLeft(ServerPlayer p, ItemStack stack) {
-        if (!stack.is(com.rtshop.item.ModItems.RETURN_TICKET_PLUS.get())) return Integer.MAX_VALUE;
-        int limit = get().premiumDailyLimit;
+        int limit = dailyLimit(stack);
         if (limit <= 0) return Integer.MAX_VALUE;
-        net.minecraft.nbt.CompoundTag t = kept(p).getCompound(BUY_KEY);
+        net.minecraft.nbt.CompoundTag t = kept(p).getCompound(buyKey(stack));
         int used = today().equals(t.getString("day")) ? t.getInt("n") : 0;
         return Math.max(0, limit - used);
     }
 
     public static void bought(ServerPlayer p, ItemStack stack, int amount) {
-        if (!stack.is(com.rtshop.item.ModItems.RETURN_TICKET_PLUS.get())) return;
+        if (dailyLimit(stack) <= 0) return;
         // 3.53: 죽어도 남는 자리에 적는다 (전에는 죽으면 하루 구매 수가 지워졌다)
+        String key = buyKey(stack);
         net.minecraft.nbt.CompoundTag keep = kept(p);
-        net.minecraft.nbt.CompoundTag t = keep.getCompound(BUY_KEY);
+        net.minecraft.nbt.CompoundTag t = keep.getCompound(key);
         int used = today().equals(t.getString("day")) ? t.getInt("n") : 0;
         t.putString("day", today());
         t.putInt("n", used + amount);
-        keep.put(BUY_KEY, t);
+        keep.put(key, t);
         p.getPersistentData().put(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG, keep);
     }
 
@@ -569,6 +602,17 @@ public final class TownSpawn {
     }
 
     /** 3.84: 이 사람이 마을 안에 있는가 — 성 영역을 아는 세계는 그 안, 모르면 분수 광장(마을의 기준 자리)에서 townRange 칸 안. */
+    /**
+     * 3.87 (사용자 11-29 09:51 "둘 모두 마을의 성벽 내에서만 작동하게"): 마을 성벽 안인가 — 성 영역이 켜진 세계는 성 영역만,
+     * 성 영역이 없는 세계는 분수 광장에서 townRange 칸 (inTown 은 성 영역 밖이어도 그 거리 안이면 마을로 친다).
+     */
+    public static boolean insideWalls(ServerPlayer p) {
+        if (com.rtshop.land.CastlePlots.zoneActive(p.server)) {
+            return p.level() instanceof ServerLevel sl && com.rtshop.land.LandManager.inCastleZone(sl, p.blockPosition());
+        }
+        return inTown(p);
+    }
+
     public static boolean inTown(ServerPlayer p) {
         if (p.level() instanceof ServerLevel sl && com.rtshop.land.CastlePlots.zoneActive(p.server)) {
             if (com.rtshop.land.LandManager.inCastleZone(sl, p.blockPosition())) return true;

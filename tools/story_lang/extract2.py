@@ -30,7 +30,8 @@ for name in ('dialogue.json', 'readables.json', 'guide.json', 'quests/npcs.json'
 SHOPS = ('attendance_shop', 'blacksmith', 'blacksmith_enhance', 'farmer', 'fisher', 'food', 'gacha_shop', 'gacha_shop_magic', 'general', 'land', 'raid',
          'general_ships',   # 3.84: 잡화점에 덧붙이는 [배] 탭
          'magic',           # 3.85: 대마법사 엘리스의 마법 상점 (제목 · 분류)
-         'gacha_shop_casino', 'casino_exchange')   # 3.86: 카지노 칩 · 환전소
+         'gacha_shop_casino', 'casino_exchange',   # 3.86: 카지노 칩 · 환전소
+         'food_potions')    # 3.87: 식품 상인의 「물약」 구분
 for name in SHOPS:
     data = json.load(open(os.path.join(R, name + '.json'), encoding='utf-8'))
     for k in ('title', 'npcName'):

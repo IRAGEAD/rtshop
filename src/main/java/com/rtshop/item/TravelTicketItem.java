@@ -63,9 +63,12 @@ public class TravelTicketItem extends Item {
             }
         } catch (Throwable ignored) {
         }
+        // 3.87 (사용자 11-29 09:51 "둘 모두 마을의 성벽 내에서만 작동하게"): 두 표 다 성벽(성 영역) 안에서만
+        if (!TownSpawn.insideWalls(sp)) {
+            return Component.translatable("rtshop.travel.walls_only", Component.translatable(kind == Kind.CASTLE ? "item.rtshop.castle_pass" : "item.rtshop.home_ticket"));
+        }
         if (kind == Kind.CASTLE) {
             if (TownSpawn.castlePoint(sp.server) == null) return Component.translatable("rtshop.travel.no_castle");
-            if (!TownSpawn.inTown(sp)) return Component.translatable("rtshop.travel.not_in_town");
             if (TownSpawn.atCastle(sp) && TownSpawn.townPoint(sp.server) == null) return Component.translatable("rtshop.return.no_spot");
         } else if (destination(sp) == null) {
             return Component.translatable("rtshop.return.no_spot");
@@ -198,5 +201,12 @@ public class TravelTicketItem extends Item {
         if (kind == Kind.HOME && c.homeCooldownMinutes > 0) {
             tip.add(Component.translatable("item.rtshop.home_ticket.tip_cd", c.homeCooldownMinutes).withStyle(ChatFormatting.DARK_GRAY));
         }
+        // 3.87: 성 이동권의 쿨타임(분으로) · 두 표의 하루 구매 한도
+        if (kind == Kind.CASTLE && c.castleCooldownSeconds > 0) {
+            String t = c.castleCooldownSeconds % 60 == 0 ? Integer.toString(c.castleCooldownSeconds / 60) : String.valueOf(Math.round(c.castleCooldownSeconds / 6.0) / 10.0);
+            tip.add(Component.translatable("item.rtshop.home_ticket.tip_cd", t).withStyle(ChatFormatting.DARK_GRAY));
+        }
+        int limit = kind == Kind.CASTLE ? c.castleDailyLimit : c.homeDailyLimit;
+        if (limit > 0) tip.add(Component.translatable("item.rtshop.travel.tip_daily", limit).withStyle(ChatFormatting.DARK_GRAY));
     }
 }

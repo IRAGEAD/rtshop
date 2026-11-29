@@ -1,0 +1,17 @@
+{
+  "_설명": [
+    "3.87 (M-23 · M-65): 식품 상인(food.json)에 덧붙이는 「물약」 구분 — 요리사의 물약 여섯 가지. 값은 조합법의 재료값으로 정해지고(dynamic), price 는 재료값을 셀 수 없을 때의 값입니다.",
+    "식당 주인(restaurant.json)의 categories 에 potion 이 있어, 식품 상인은 사 주기만 하고 요리사가 식당 주인에게 판 물약이 식당 메뉴에 오릅니다."
+  ],
+  "categories": [
+    {"id": "potion", "name": "물약", "icon": "rtshop:cook_potion_health"}
+  ],
+  "items": [
+    {"item": "rtshop:cook_potion_health", "price": 80, "category": "potion", "dynamic": true},
+    {"item": "rtshop:cook_potion_health_lasting", "price": 300, "category": "potion", "dynamic": true},
+    {"item": "rtshop:cook_potion_mana", "price": 120, "category": "potion", "dynamic": true},
+    {"item": "rtshop:cook_potion_mana_lasting", "price": 400, "category": "potion", "dynamic": true},
+    {"item": "rtshop:cook_potion_might", "price": 150, "category": "potion", "dynamic": true},
+    {"item": "rtshop:cook_potion_might_lasting", "price": 600, "category": "potion", "dynamic": true}
+  ]
+}

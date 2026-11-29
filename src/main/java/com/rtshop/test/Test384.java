@@ -526,9 +526,9 @@ final class Test384 {
             com.rtshop.rules.TownSpawn.Arrival back = com.rtshop.item.TravelTicketItem.destination(p, com.rtshop.item.TravelTicketItem.Kind.CASTLE);
             p.moveTo(X + 5000.5, Y, Z + 0.5, 0, 0);
             Component far = com.rtshop.item.TravelTicketItem.refusal(p, com.rtshop.item.TravelTicketItem.Kind.CASTLE);
-            check("3.84 the castle pass: refused until the castle point is set, works in town (to the castle; near the castle, back to the fountain square), refused outside town",
+            check("3.84 the castle pass: refused until the castle point is set, works in town (to the castle; near the castle, back to the fountain square), refused outside the town walls (3.87)",
                     "rtshop.travel.no_castle".equals(key(noCastle)) && near == null && toCastle != null && "castle".equals(toCastle.kind()) && Math.abs(toCastle.x() - t.cx) < 1e-6
-                            && back != null && "town".equals(back.kind()) && "rtshop.travel.not_in_town".equals(key(far)),
+                            && back != null && "town".equals(back.kind()) && "rtshop.travel.walls_only".equals(key(far)),
                     key(noCastle) + " " + key(near) + " " + (toCastle == null ? null : toCastle.kind()) + " " + (back == null ? null : back.kind()) + " " + key(far));
             // 귀가권: 침대 → 토지 → 분수 광장
             com.rtshop.rules.TownSpawn.Arrival home0 = com.rtshop.item.TravelTicketItem.destination(p, com.rtshop.item.TravelTicketItem.Kind.HOME);
@@ -540,11 +540,15 @@ final class Test384 {
             p.setRespawnPosition(level.dimension(), bed, 0F, true, false);
             com.rtshop.rules.TownSpawn.Arrival home2 = com.rtshop.item.TravelTicketItem.destination(p, com.rtshop.item.TravelTicketItem.Kind.HOME);
             Component farHome = com.rtshop.item.TravelTicketItem.refusal(p, com.rtshop.item.TravelTicketItem.Kind.HOME);
-            check("3.84 the home ticket works anywhere: to my bed, else my land, else the fountain square",
+            p.moveTo(X + 10.5, Y, Z + 10.5, 0, 0);
+            Component inHome = com.rtshop.item.TravelTicketItem.refusal(p, com.rtshop.item.TravelTicketItem.Kind.HOME);
+            check("3.84 the home ticket goes to my bed, else my land, else the fountain square; 3.87: only from inside the town walls",
                     home0 != null && "town".equals(home0.kind()) && home1 != null && "land".equals(home1.kind()) && home1.x() >= X + 40 && home1.x() <= X + 46
-                            && home2 != null && "bed".equals(home2.kind()) && Math.abs(home2.x() - (bed.getX() + 0.5)) < 1e-6 && farHome == null,
-                    (home0 == null ? null : home0.kind()) + " " + (home1 == null ? null : home1.kind() + " " + home1.x()) + " " + (home2 == null ? null : home2.kind()) + " " + key(farHome));
-            // 쓰기: 표가 하나 줄고, 다시 쓰기까지 기다린다 (귀가권 20분, 성 이동권 30초)
+                            && home2 != null && "bed".equals(home2.kind()) && Math.abs(home2.x() - (bed.getX() + 0.5)) < 1e-6
+                            && "rtshop.travel.walls_only".equals(key(farHome)) && inHome == null,
+                    (home0 == null ? null : home0.kind()) + " " + (home1 == null ? null : home1.kind() + " " + home1.x()) + " " + (home2 == null ? null : home2.kind())
+                            + " " + key(farHome) + " " + key(inHome));
+            // 쓰기: 표가 하나 줄고, 다시 쓰기까지 기다린다 (3.87: 둘 다 10분)
             ItemStack ticket = new ItemStack(ModItems.HOME_TICKET.get(), 2);
             p.setItemInHand(InteractionHand.MAIN_HAND, ticket);
             ModItems.HOME_TICKET.get().finishUsingItem(ticket, level, p);
@@ -554,9 +558,9 @@ final class Test384 {
             ItemStack pass = new ItemStack(ModItems.CASTLE_PASS.get(), 3);
             ModItems.CASTLE_PASS.get().finishUsingItem(pass, level, p);
             long passLeft = com.rtshop.rules.TownSpawn.travelCooldownLeft(p, "castle");
-            check("3.84 using a ticket spends one and starts its own wait (home ticket 20 min, castle pass 30 s); the two do not share a wait",
-                    ticket.getCount() == 1 && "rtshop.travel.cooldown".equals(key(cd)) && left > 19 * 60_000L && left <= 20 * 60_000L
-                            && pass.getCount() == 2 && passLeft > 25_000L && passLeft <= 30_000L && t.homeCooldownMinutes == 20 && t.castleCooldownSeconds == 30,
+            check("3.84 using a ticket spends one and starts its own wait (3.87: 10 minutes each); the two do not share a wait",
+                    ticket.getCount() == 1 && "rtshop.travel.cooldown".equals(key(cd)) && left > 9 * 60_000L && left <= 10 * 60_000L
+                            && pass.getCount() == 2 && passLeft > 9 * 60_000L && passLeft <= 10 * 60_000L && t.homeCooldownMinutes == 10 && t.castleCooldownSeconds == 600,
                     ticket.getCount() + " " + key(cd) + " " + left + " / pass " + pass.getCount() + " " + passLeft);
         } finally {
             if (mine != null) LandData.get(server).removeLand(mine);

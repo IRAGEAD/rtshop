@@ -32,6 +32,9 @@ public final class FoodScale {
     public static volatile double clientFactor = 0.7;
     public static volatile Set<String> clientItems = Set.of();
     public static volatile double clientCookBonus = 0;
+    /** 3.87: 화면 쪽 요리사 음식 규칙 (서버가 보내 준 값). */
+    public static volatile boolean clientChefMark = true;
+    public static volatile double clientChefBonus = 0.15, clientChefTime = 1.5;
     /** 화면 쪽 값을 서버가 한 번이라도 보냈는가 (보내기 전에는 이 컴퓨터의 food_rules.json 을 쓴다). */
     public static volatile boolean clientSynced;
 
@@ -55,26 +58,42 @@ public final class FoodScale {
     public static FoodProperties scale(Item item, ItemStack stack, LivingEntity entity, FoodProperties base) {
         if (base == null || !(entity instanceof Player p)) return base;
         boolean staple;
-        double factor, bonus;
+        double factor, cook;
+        boolean chefOn;
+        double chefBonus, chefTime;
         if (p.level().isClientSide) {
             if (clientSynced) {
                 ResourceLocation id = ForgeRegistries.ITEMS.getKey(item);
                 staple = clientEnabled && clientFactor < 1 && id != null && clientItems.contains(id.toString());
                 factor = clientFactor;
+                chefOn = clientChefMark;
+                chefBonus = clientChefBonus;
+                chefTime = clientChefTime;
             } else {
                 staple = FoodRules.weak(stack.isEmpty() ? new ItemStack(item) : stack);
                 factor = FoodRules.get().factor;
+                chefOn = FoodRules.get().chefMark;
+                chefBonus = FoodRules.get().chefBonus;
+                chefTime = FoodRules.get().chefEffectTime;
             }
-            bonus = clientCookBonus;
+            cook = clientCookBonus;
         } else {
+            FoodRules.Config c = FoodRules.get();
             staple = FoodRules.weak(stack.isEmpty() ? new ItemStack(item) : stack);
-            factor = FoodRules.get().factor;
-            bonus = p instanceof ServerPlayer sp ? com.rtshop.job.Jobs.stat(sp, "foodBonus") : 0;
+            factor = c.factor;
+            chefOn = c.chefMark;
+            chefBonus = c.chefBonus;
+            chefTime = c.chefEffectTime;
+            cook = p instanceof ServerPlayer sp ? com.rtshop.job.Jobs.stat(sp, "foodBonus") : 0;
         }
+        // 3.87 (M-24 · M-61): 요리사가 만든 음식이면 누구나 +chefBonus, 먹는 사람이 요리사면 그 패시브도 (요리사 음식에만). 효과 시간 × chefTime
+        boolean chef = chefOn && com.rtshop.job.CookMade.is(stack);
+        double bonus = chef ? chefBonus + Math.max(0, cook) : 0;
+        double time = chef ? chefTime : 1;
         int n0 = base.getNutrition();
         int n = nutrition(n0, staple, factor, bonus);
-        if (n == n0) return base;
-        return copy(base, n);
+        if (n == n0 && time == 1) return base;
+        return copy(base, n, time);
     }
 
     /** 원래 배고픔 n0 칸에서 실제로 차는 칸. */
@@ -87,6 +106,11 @@ public final class FoodScale {
 
     /** 배고픔만 바꾼 같은 음식 값 (포만 계수 · 효과 · 고기 · 언제나 먹을 수 있음 · 빨리 먹기는 그대로). */
     public static FoodProperties copy(FoodProperties base, int nutrition) {
+        return copy(base, nutrition, 1);
+    }
+
+    /** 3.87: 배고픔을 바꾸고, 음식 효과 시간을 time 배로 (요리사가 만든 음식). 해로운 효과(독 · 허기 등)는 늘리지 않는다. */
+    public static FoodProperties copy(FoodProperties base, int nutrition, double time) {
         FoodProperties.Builder b = new FoodProperties.Builder().nutrition(Math.max(0, nutrition)).saturationMod(base.getSaturationModifier());
         if (base.isMeat()) b.meat();
         if (base.canAlwaysEat()) b.alwaysEat();
@@ -95,7 +119,12 @@ public final class FoodScale {
         for (Pair<MobEffectInstance, Float> e : effects) {
             MobEffectInstance inst = e.getFirst();
             if (inst == null) continue;
-            b.effect(() -> new MobEffectInstance(inst), e.getSecond());
+            if (time != 1 && inst.getEffect().isBeneficial() && !inst.getEffect().isInstantenous()) {
+                int d = (int) Math.min(Integer.MAX_VALUE, Math.round(inst.getDuration() * time));
+                b.effect(() -> new MobEffectInstance(inst.getEffect(), d, inst.getAmplifier(), inst.isAmbient(), inst.isVisible(), inst.showIcon()), e.getSecond());
+            } else {
+                b.effect(() -> new MobEffectInstance(inst), e.getSecond());
+            }
         }
         return b.build();
     }

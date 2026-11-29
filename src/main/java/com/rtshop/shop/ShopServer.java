@@ -927,7 +927,7 @@ public final class ShopServer {
         // 하루에 살 수 있는 수가 정해진 물건 (고급 귀환권)
         int left = com.rtshop.rules.TownSpawn.dailyLeft(player, entry.stack);
         if (amount > left) {
-            sendResult(player, Component.translatable("rtshop.msg.daily_limit", entry.stack.getHoverName(), com.rtshop.rules.TownSpawn.get().premiumDailyLimit, left), false);
+            sendResult(player, Component.translatable("rtshop.msg.daily_limit", entry.stack.getHoverName(), com.rtshop.rules.TownSpawn.dailyLimit(entry.stack), left), false);
             return;
         }
         long total = com.rtshop.rank.Ranks.minus(player, "buy_discount", (long) entry.price * amount);   // 칭호 효과: 단골 할인
@@ -946,6 +946,7 @@ public final class ShopServer {
         com.rtshop.rank.Ranks.spent(player, total);
         com.rtshop.stock.Stocks.onShopBuy(player, shopId, total);   // 조합 실적 (3.72): 대장간 · 토지
         com.rtshop.rules.TownSpawn.bought(player, entry.stack, amount);
+        com.rtshop.quest.QuestActs.traded(player, shopId, entry.stack, amount, false);   // 3.87: 퀘스트의 사기 목표
         if (firstDeed) {
             LandManager.markFirstDeed(player);
         }
@@ -1015,7 +1016,12 @@ public final class ShopServer {
         }
         boolean restaurant = Restaurant.is(d);
         if (restaurant && !Restaurant.canSell(player)) {
-            return new long[]{0, -1}; // 요리사만 팔 수 있다
+            // 3.87 (M-44): 요리사가 아니어도 퀘스트의 '식당 주인에게 팔기' 목표에 맞는 요리는 남은 수만큼 판다
+            int room = com.rtshop.quest.QuestManager.sellRoom(player, d.id, entry.stack);
+            if (room <= 0) {
+                return new long[]{0, -1}; // 요리사만 팔 수 있다
+            }
+            amount = Math.min(amount, room);
         }
         List<ItemStack> items = player.getInventory().items;
         long owned = 0;
@@ -1048,6 +1054,7 @@ public final class ShopServer {
         Economy.addWallet(player, revenue);
         com.rtshop.rank.Ranks.earned(player, revenue);
         com.rtshop.stats.IncomeStats.add(player, incomeSource(d, entry, restaurant), revenue);
+        com.rtshop.quest.QuestActs.traded(player, d.id, entry.stack, (int) Math.min(Integer.MAX_VALUE, sellAmount), true);   // 3.87: 팔기 목표
         if (restaurant) {
             try {
                 Restaurant.onSold(player, d, index);
