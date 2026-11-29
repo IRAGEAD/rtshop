@@ -3816,9 +3816,21 @@ public final class SelfTest {
         ip.mobDrops.clear();
         ip.mobDrops.put("minecraft:paper", 0.5);
         com.rtshop.rules.ItemPolicy.setForTest(ip);
+        // 3.90 (P-8): 납품 해금의 「직접 만들어야 하는 장비」는 조합법 금지에서 빠진다 → 이 점검은 그 규칙을 끄고(옛 규칙 그대로) 본다
+        com.rtshop.shop.ShopUnlocks.Config noOpen390 = new com.rtshop.shop.ShopUnlocks.Config();
+        noOpen390.craftRecipesOpen = false;
+        com.rtshop.shop.ShopUnlocks.setConfigForTest(noOpen390);
         try {
             com.rtshop.rules.ItemPolicy.prepare(server);
             ShopLoader.Loaded trial = ShopLoader.loadAll(server);
+            // 3.90 (P-8): 규칙을 켠 채로는 (기본) 바닐라 장비까지 막도록 넓혀도 철 검은 만들 수 있다 — 만들어야 납품할 수 있으므로
+            com.rtshop.shop.ShopUnlocks.setConfigForTest(new com.rtshop.shop.ShopUnlocks.Config());
+            com.rtshop.rules.ItemPolicy.afterShops(server, trial);
+            boolean swordOpen390 = server.getRecipeManager().byKey(new ResourceLocation("minecraft:iron_sword")).isPresent()
+                    && com.rtshop.rules.ItemPolicy.recipeBannedForPricing(null, new net.minecraft.resources.ResourceLocation("minecraft", "iron_sword"));
+            check("3.90 P-8 gear the Equipment Merchant wants crafted and delivered keeps its recipe even where 'listed gear can't be crafted' would remove it (iron sword with the rule widened to vanilla); prices still treat it as before",
+                    swordOpen390, String.valueOf(swordOpen390));
+            com.rtshop.shop.ShopUnlocks.setConfigForTest(noOpen390);
             com.rtshop.rules.ItemPolicy.afterShops(server, trial);
             ShopData tb = trial.shops.get("blacksmith");
             ShopLoader.Price swordNow = trial.prices.get("minecraft:diamond_sword");
@@ -3852,6 +3864,7 @@ public final class SelfTest {
             check("extra monster drops (ink): rolled only when a player made the kill, and bosses roll with a higher chance",
                     byPlayer == 1 && missed == 1 && extra.size() == 2 && extra.get(0).getItem().is(Items.PAPER), byPlayer + " " + missed + " " + extra.size());
         } finally {
+            com.rtshop.shop.ShopUnlocks.setConfigForTest(null);
             com.rtshop.rules.ItemPolicy.testRoll = -1;
             com.rtshop.rules.ItemPolicy.reload();
             com.rtshop.rules.ItemPolicy.prepare(server);
