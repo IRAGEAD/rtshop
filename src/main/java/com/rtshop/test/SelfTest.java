@@ -1669,6 +1669,11 @@ public final class SelfTest {
             crash("3.89", t);
         }
         try {
+            Test390.run(server, level, a, b, gx, y, gz);
+        } catch (Throwable t) {
+            crash("3.90", t);
+        }
+        try {
             cleanup(server, level, a, b, gx, y, gz);
         } catch (Throwable t) {
             RtShop.LOGGER.warn("[rtshop-selftest] cleanup failed", t);

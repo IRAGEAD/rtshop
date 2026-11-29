@@ -109,6 +109,11 @@ final class ClientSelfTest2 {
     /** 3.71: 점검용 동행 NPC 의 엔티티 번호. */
     static volatile int COMPANION_ID = -1;
     private static volatile net.minecraft.core.BlockPos ANVIL_364;
+    private static volatile net.minecraft.core.BlockPos LB_390;
+    private static volatile net.minecraft.core.Direction LB_FACING_390 = net.minecraft.core.Direction.SOUTH;
+    private static volatile float[] LB_ROT_390;
+    private static volatile long LB_DRAWN_390, LB_TIME_390 = -1L;
+    private static final java.util.List<java.util.UUID> LB_FAKES_390 = new java.util.ArrayList<>();
     private static volatile float[] ANVIL_ROT_364;
     private static long ANVIL_DRAWN_364;
     private static long ANVIL_ADD_375, ANVIL_SH_375;
@@ -2300,6 +2305,83 @@ final class ClientSelfTest2 {
             onServer(mc, sp -> {
                 if (ANVIL_364 != null) sp.serverLevel().setBlockAndUpdate(ANVIL_364, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
                 if (ANVIL_ROT_364 != null) sp.connection.teleport(sp.getX(), sp.getY(), sp.getZ(), ANVIL_ROT_364[0], ANVIL_ROT_364[1]);
+            });
+            waitTicks(15);
+        });
+        // 3.90 (M-22): 리더보드 「불씨의 비석」 — 앞에 세우고 낮 · 종목이 바뀌는 순간 · 밤을 그림으로 확인 (390_leaderboard · 390b · 390c)
+        add(mc -> {
+            onServer(mc, sp -> {
+                net.minecraft.core.Direction ahead390 = sp.getDirection();
+                net.minecraft.core.Direction facing390 = ahead390.getOpposite();
+                net.minecraft.core.Direction right390 = com.rtshop.rank.LeaderboardBlock.right(facing390);
+                net.minecraft.core.BlockPos main390 = sp.blockPosition().relative(ahead390, 5);
+                for (int d390 = 1; d390 <= 6; d390++) {
+                    for (int w390 = -2; w390 <= 3; w390++) {
+                        for (int h390 = 0; h390 <= 5; h390++) {
+                            sp.serverLevel().setBlockAndUpdate(sp.blockPosition().relative(ahead390, d390).relative(right390, w390).above(h390), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+                        }
+                        sp.serverLevel().setBlockAndUpdate(sp.blockPosition().relative(ahead390, d390).relative(right390, w390).below(), net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState());
+                    }
+                }
+                String[] names390 = {"Steve", "Alex", "하늘빛", "Kai_07", "모리"};
+                long[][] vals390 = {{1_284_500L, 2_980L, 29L}, {1_107_320L, 1_977L, 38L}, {962_040L, 1_530L, 41L}, {815_900L, 3_412L, 12L}, {640_210L, 2_451L, 17L}};
+                LB_FAKES_390.clear();
+                for (int i390 = 0; i390 < names390.length; i390++) {
+                    com.rtshop.rank.Ranks.Rec rec390 = new com.rtshop.rank.Ranks.Rec();
+                    rec390.name = names390[i390];
+                    rec390.week.put(com.rtshop.rank.Ranks.EARNED, vals390[i390][0] + 9_000_000_000L);
+                    rec390.week.put(com.rtshop.rank.Ranks.KILLS, vals390[i390][1] + 9_000_000L);
+                    rec390.week.put(com.rtshop.rank.Ranks.BOSSES, vals390[i390][2] + 9_000_000L);
+                    java.util.UUID id390 = new java.util.UUID(390L, i390);
+                    com.rtshop.rank.Ranks.data(sp.server).recs.put(id390, rec390);
+                    LB_FAKES_390.add(id390);
+                }
+                com.rtshop.rank.LeaderboardBlock.place(sp.serverLevel(), main390, facing390, com.rtshop.enhance.ModEnhance.LEADERBOARD.get().defaultBlockState());
+                LB_390 = main390;
+                LB_FACING_390 = facing390;
+                LB_ROT_390 = new float[]{sp.getYRot(), sp.getXRot()};
+                LB_TIME_390 = sp.serverLevel().getDayTime();
+                sp.serverLevel().setDayTime(6000L);
+                sp.connection.teleport(sp.getX(), sp.getY(), sp.getZ(), ahead390.toYRot(), -6F);
+            });
+            LB_DRAWN_390 = LeaderboardRenderer.drawnForTest;
+            LeaderboardRenderer.phaseForTest = new float[]{0F, 1F, 0F, -1F};
+            waitTicks(60);
+        });
+        add(mc -> {
+            boolean placed390 = LB_390 != null && mc.level.getBlockEntity(LB_390) instanceof com.rtshop.rank.LeaderboardBlockEntity;
+            int cats390 = placed390 ? ((com.rtshop.rank.LeaderboardBlockEntity) mc.level.getBlockEntity(LB_390)).cats.size() : -1;
+            check("3.90 M-22 the Ember Stone leaderboard is drawn in the world: this week's title, five burning names with their records, three event dots",
+                    placed390 && cats390 == 3 && LeaderboardRenderer.drawnForTest > LB_DRAWN_390 && LeaderboardRenderer.rowsForTest == 5 && !LeaderboardRenderer.titleForTest.isEmpty(),
+                    "placed=" + placed390 + " cats=" + cats390 + " drawn=" + (LeaderboardRenderer.drawnForTest - LB_DRAWN_390) + " rows=" + LeaderboardRenderer.rowsForTest + " title=" + LeaderboardRenderer.titleForTest);
+            float[] mid390 = LeaderboardRenderer.phase(100L, 0F, 10, 3), out390 = LeaderboardRenderer.phase(195L, 0F, 10, 3), in390 = LeaderboardRenderer.phase(203L, 0F, 10, 3),
+                    one390 = LeaderboardRenderer.phase(199L, 0F, 10, 1);
+            check("3.90 M-22 the leaderboard changes its event every 10 seconds: the names fade into sparks at the end of a turn and the next event's names flare up; with one event nothing changes",
+                    mid390[0] == 0F && mid390[1] == 1F && mid390[3] < 0F && out390[0] == 0F && out390[1] < 0.5F && out390[3] > 0F
+                            && in390[0] == 1F && in390[1] < 1F && in390[2] > 0F && in390[3] > 0.5F && one390[1] == 1F && one390[3] < 0F,
+                    java.util.Arrays.toString(mid390) + java.util.Arrays.toString(out390) + java.util.Arrays.toString(in390) + java.util.Arrays.toString(one390));
+            check("3.90 M-22 records read as the mock: Gold events end in G, counts are plain numbers",
+                    LeaderboardRenderer.value("earned", 1284500L).equals("1,284,500 G") && LeaderboardRenderer.value("kills", 3412L).equals("3,412"),
+                    LeaderboardRenderer.value("earned", 1284500L) + " / " + LeaderboardRenderer.value("kills", 3412L));
+            shot(mc, "390_leaderboard");
+            LeaderboardRenderer.phaseForTest = new float[]{0F, 0.45F, 0F, 0.33F};
+            waitTicks(8);
+        });
+        add(mc -> {
+            shot(mc, "390b_leaderboard_change");
+            LeaderboardRenderer.phaseForTest = new float[]{1F, 1F, 0F, -1F};
+            onServer(mc, sp -> sp.serverLevel().setDayTime(18000L));
+            waitTicks(40);
+        });
+        add(mc -> {
+            shot(mc, "390c_leaderboard_night");
+            LeaderboardRenderer.phaseForTest = null;
+            onServer(mc, sp -> {
+                if (LB_TIME_390 >= 0) sp.serverLevel().setDayTime(LB_TIME_390);
+                for (java.util.UUID id390 : LB_FAKES_390) com.rtshop.rank.Ranks.data(sp.server).recs.remove(id390);
+                LB_FAKES_390.clear();
+                if (LB_390 != null) sp.serverLevel().setBlockAndUpdate(LB_390, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+                if (LB_ROT_390 != null) sp.connection.teleport(sp.getX(), sp.getY(), sp.getZ(), LB_ROT_390[0], LB_ROT_390[1]);
             });
             waitTicks(15);
         });

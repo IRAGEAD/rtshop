@@ -2290,5 +2290,10 @@
   "rtshop.unlock.not_crafted": "You have never crafted %s yourself, so this didn't count as a delivery. Craft one first, then selling one unlocks buying it.",
   "rtshop.ui.unlock_short_stack": "%s/%s",
   "rtshop.ui.unlock_short_craft": "Craft",
-  "rtshop.ui.unlock_short_deliver": "Deliver"
+  "rtshop.ui.unlock_short_deliver": "Deliver",
+  "block.rtshop.leaderboard": "Ember Stone",
+  "block.rtshop.leaderboard.tip1": "A monument that cycles through this week's rankings (2 wide, 3 tall).",
+  "block.rtshop.leaderboard.tip2": "Right-click to open the weekly rankings.",
+  "rtshop.board.title": "This Week · %s",
+  "rtshop.board.motto": "Names the Fire Remembers"
 }

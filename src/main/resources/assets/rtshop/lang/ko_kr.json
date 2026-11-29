@@ -2290,5 +2290,10 @@
   "rtshop.unlock.not_crafted": "아직 %s 을(를) 직접 만든 적이 없어 납품으로 치지 않았습니다. 직접 만든 뒤에 팔면 구매가 열립니다.",
   "rtshop.ui.unlock_short_stack": "%s/%s",
   "rtshop.ui.unlock_short_craft": "제작 필요",
-  "rtshop.ui.unlock_short_deliver": "납품 필요"
+  "rtshop.ui.unlock_short_deliver": "납품 필요",
+  "block.rtshop.leaderboard": "불씨의 비석",
+  "block.rtshop.leaderboard.tip1": "이번 주 순위를 돌아가며 보여 주는 비석입니다 (가로 2칸 · 높이 3칸).",
+  "block.rtshop.leaderboard.tip2": "우클릭하면 주간 순위 창이 열립니다.",
+  "rtshop.board.title": "이번 주 · %s",
+  "rtshop.board.motto": "불이 기억하는 이름들"
 }

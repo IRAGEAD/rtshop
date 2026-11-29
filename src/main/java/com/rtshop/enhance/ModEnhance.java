@@ -33,6 +33,16 @@ public final class ModEnhance {
     public static final RegistryObject<Block> STOCK_BOARD = BLOCKS.register("stock_board",
             () -> new com.rtshop.stock.StockBoardBlock(BlockBehaviour.Properties.copy(Blocks.SPRUCE_PLANKS).strength(2.0F, 1200F).noOcclusion()));
 
+    /** 리더보드 「불씨의 비석」 (3.90, M-22): 가로 2칸 · 높이 3칸, 이번 주 순위를 돌아가며 보여 준다. 우클릭하면 순위 창. */
+    public static final RegistryObject<Block> LEADERBOARD = BLOCKS.register("leaderboard",
+            () -> new com.rtshop.rank.LeaderboardBlock(BlockBehaviour.Properties.copy(Blocks.OBSIDIAN).strength(3.0F, 1200F).noOcclusion()
+                    .lightLevel(st -> 10).pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<com.rtshop.rank.LeaderboardBlockEntity>> LEADERBOARD_BE =
+            BLOCK_ENTITIES.register("leaderboard", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder
+                    .of(com.rtshop.rank.LeaderboardBlockEntity::new, LEADERBOARD.get()).build(null));
+
     @SuppressWarnings("DataFlowIssue")
     public static final RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<com.rtshop.pshop.PlayerShopBlockEntity>> PSHOP_BE =
             BLOCK_ENTITIES.register("player_shop", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder

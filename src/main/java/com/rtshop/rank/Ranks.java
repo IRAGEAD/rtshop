@@ -122,7 +122,39 @@ public final class Ranks {
          */
         public int rewardNeedsOthers = 1;
         public Map<String, long[]> categoryRewards = new LinkedHashMap<>();
+        /** 3.90 (M-22) 리더보드 블록 「불씨의 비석」이 돌아가며 보여 주는 종목 (꺼 둔 종목은 건너뜀) · 한 종목을 보여 주는 시간(초). */
+        public List<String> boardCategories = new ArrayList<>(List.of(EARNED, KILLS, BOSSES));
+        public int boardSeconds = 10;
         public List<TitleDef> titles = new ArrayList<>();
+    }
+
+    public static final int BOARD_ROWS = 5;
+
+    /** 불씨의 비석이 보여 줄 것: {"sec":10,"cats":[{"id":"earned","rows":[["이름",값],…다섯까지]},…]}. */
+    public static String boardJson(MinecraftServer server) {
+        Config c = get();
+        JsonObject out = new JsonObject();
+        out.addProperty("sec", c.boardSeconds);
+        JsonArray cats = new JsonArray();
+        for (String cat : c.boardCategories) {
+            if (!java.util.Arrays.asList(CATS).contains(cat) || !on(cat)) continue;
+            JsonObject o = new JsonObject();
+            o.addProperty("id", cat);
+            JsonArray rows = new JsonArray();
+            if (c.enabled) {
+                List<Row> all = ranking(server, cat);
+                for (int i = 0; i < Math.min(BOARD_ROWS, all.size()); i++) {
+                    JsonArray r = new JsonArray();
+                    r.add(all.get(i).name());
+                    r.add(all.get(i).value());
+                    rows.add(r);
+                }
+            }
+            o.add("rows", rows);
+            cats.add(o);
+        }
+        out.add("cats", cats);
+        return out.toString();
     }
 
     public static final int VERSION = 1;
@@ -185,6 +217,7 @@ public final class Ranks {
                     String raw = Files.readString(f, StandardCharsets.UTF_8);
                     c = GSON.fromJson(raw, Config.class);
                     if (c != null && !raw.contains("\"rewardNeedsOthers\"")) needsWrite379 = true;   // 3.79 이전 파일: 새 설정을 적어 둔다
+                    if (c != null && !raw.contains("\"boardCategories\"")) needsWrite379 = true;     // 3.90: 리더보드 블록 설정
                 }
             } catch (Exception e) {
                 RtShop.LOGGER.warn("[rtshop] ranks.json 을 읽지 못해 기본값을 씁니다: {}", e.toString());
@@ -197,6 +230,8 @@ public final class Ranks {
             for (String cat : CATS) if (!c.categories.containsKey(cat)) { c.categories.put(cat, true); write = true; }
             if (c.rewards == null) c.rewards = new long[]{20000, 10000, 5000};
             if (c.categoryRewards == null) c.categoryRewards = new LinkedHashMap<>();
+            if (c.boardCategories == null || c.boardCategories.isEmpty()) c.boardCategories = new ArrayList<>(List.of(EARNED, KILLS, BOSSES));
+            c.boardSeconds = Math.max(3, Math.min(600, c.boardSeconds));
             if (c.titles == null || c.titles.isEmpty() || (!c.edited && c.version < VERSION)) {
                 c.titles = defaultTitles();
                 c.version = VERSION;

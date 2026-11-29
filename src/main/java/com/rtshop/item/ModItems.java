@@ -181,6 +181,17 @@ public final class ModItems {
                 }
             });
 
+    /** 리더보드 「불씨의 비석」 (블록, 3.90): 놓으면 가로 2칸 · 높이 3칸. 운영자가 광장에 세운다 (상점에 없음). */
+    public static final RegistryObject<Item> LEADERBOARD = ITEMS.register("leaderboard",
+            () -> new net.minecraft.world.item.BlockItem(com.rtshop.enhance.ModEnhance.LEADERBOARD.get(), new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC)) {
+                @Override
+                public void appendHoverText(net.minecraft.world.item.ItemStack stack, net.minecraft.world.level.Level level,
+                                            java.util.List<net.minecraft.network.chat.Component> tip, net.minecraft.world.item.TooltipFlag flag) {
+                    tip.add(net.minecraft.network.chat.Component.translatable("block.rtshop.leaderboard.tip1").withStyle(net.minecraft.ChatFormatting.GRAY));
+                    tip.add(net.minecraft.network.chat.Component.translatable("block.rtshop.leaderboard.tip2").withStyle(net.minecraft.ChatFormatting.GRAY));
+                }
+            });
+
     /** 플레이어 상점 진열대 (블록). */
     public static final RegistryObject<Item> PLAYER_SHOP = ITEMS.register("player_shop",
             () -> new net.minecraft.world.item.BlockItem(com.rtshop.enhance.ModEnhance.PSHOP.get(), new Item.Properties()) {

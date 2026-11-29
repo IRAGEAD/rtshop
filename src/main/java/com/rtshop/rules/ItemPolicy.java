@@ -610,7 +610,7 @@ public final class ItemPolicy {
      * 3.89 (사용자 11-29 16:24 "강화 모루와 룬 제단은 상점 품목에서 제외"): 운영자만 놓는 블록 — 강화 모루 · 룬 제단(별빛 천구) — 은
      * 설정(item_policy.json · 상점 파일)과 상관없이 어느 NPC 상점에도 오르지 않는다.
      */
-    public static final java.util.Set<String> NEVER_IN_SHOP = java.util.Set.of(WorldRules.ANVIL_KEY, WorldRules.ALTAR_KEY);
+    public static final java.util.Set<String> NEVER_IN_SHOP = java.util.Set.of(WorldRules.ANVIL_KEY, WorldRules.ALTAR_KEY, "rtshop:leaderboard");
 
     public static boolean shopBanned(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return false;

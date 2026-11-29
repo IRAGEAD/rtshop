@@ -1,1 +1,8 @@
-{"replace": false, "values": ["rtshop:enhance_anvil", "rtshop:arcane_orb"]}
+{
+  "replace": false,
+  "values": [
+    "rtshop:enhance_anvil",
+    "rtshop:arcane_orb",
+    "rtshop:leaderboard"
+  ]
+}
