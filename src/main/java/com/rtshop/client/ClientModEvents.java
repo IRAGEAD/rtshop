@@ -27,6 +27,9 @@ public final class ClientModEvents {
     public static final KeyMapping PVP_KEY = new KeyMapping("key.rtshop.pvp", InputConstants.UNKNOWN.getValue(), "key.categories.rtshop");
     /** 3.71: 보스 등장 연출 건너뛰기 (기본 Enter — 바닐라가 게임 화면에서 쓰지 않는 키). */
     public static final KeyMapping SKIP_KEY = new KeyMapping("key.rtshop.skip_scene", InputConstants.KEY_RETURN, "key.categories.rtshop");
+    /** 3.90 (M-36): 파티 화면 (기본 P) · 핑 (기본 마우스 휠 누르기 — 짧게 = 「여기로」, 꾹 = 네 가지에서 고름). 조작 설정에서 바꿀 수 있다. */
+    public static final KeyMapping PARTY_KEY = new KeyMapping("key.rtshop.party", InputConstants.KEY_P, "key.categories.rtshop");
+    public static final KeyMapping PING_KEY = new KeyMapping("key.rtshop.ping", InputConstants.Type.MOUSE, 2, "key.categories.rtshop");
 
     @SubscribeEvent
     public static void onClientSetup(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent event) {
@@ -56,6 +59,8 @@ public final class ClientModEvents {
                 PvpHud.render(graphics, screenWidth, screenHeight));
         event.registerAboveAll("party", (gui, graphics, partialTick, screenWidth, screenHeight) ->
                 PartyHud.render(graphics, screenWidth, screenHeight));
+        event.registerAboveAll("party_pings", (gui, graphics, partialTick, screenWidth, screenHeight) ->
+                PartyClient.render(graphics, screenWidth, screenHeight));
         event.registerAboveAll("cinematic", (gui, graphics, partialTick, screenWidth, screenHeight) ->
                 Cinematic.render(graphics, screenWidth, screenHeight));
         event.registerAboveAll("notice", (gui, graphics, partialTick, screenWidth, screenHeight) ->
@@ -78,5 +83,7 @@ public final class ClientModEvents {
         event.register(JOB_KEY);
         event.register(PVP_KEY);
         event.register(SKIP_KEY);
+        event.register(PARTY_KEY);
+        event.register(PING_KEY);
     }
 }

@@ -108,6 +108,11 @@ public final class ClientConfig {
     public boolean pvpHudEnabled = true;
     /** 파티 표시 (화면 왼쪽). */
     public boolean partyHudEnabled = true;
+    /** 3.90 (M-36): 파티 HUD 의 모양 — plate 명패형 · slim 띠형 · medal 원형 문장형. 자리는 화면 비율 (왼쪽 위 모서리). */
+    public String partyHudStyle = "plate";
+    public double partyHudX = 0.008, partyHudY = 0.25;
+    /** 3.90 (M-36): 파티원 윤곽(벽 너머도 보이는 고유 색 테두리) · 핑 보기. */
+    public boolean partyOutlines = true, partyPings = true;
     /** 무기 설명에 무기 분류(검·창·총…)를 적는다. */
     public boolean weaponTypeTooltip = true;
     /** Fantasy Mounts 의 퀘스트 대화창이 저절로 뜨는 것 (기본 끔) */
@@ -257,6 +262,11 @@ public final class ClientConfig {
             o.addProperty("questHudFont", questHudFont);
             o.addProperty("pvpHudEnabled", pvpHudEnabled);
             o.addProperty("partyHudEnabled", partyHudEnabled);
+            o.addProperty("partyHudStyle", partyHudStyle);
+            o.addProperty("partyHudX", partyHudX);
+            o.addProperty("partyHudY", partyHudY);
+            o.addProperty("partyOutlines", partyOutlines);
+            o.addProperty("partyPings", partyPings);
             o.addProperty("weaponTypeTooltip", weaponTypeTooltip);
             o.addProperty("fantasyQuestPopups", fantasyQuestPopups);
             o.addProperty("dialogueSound", dialogueSound);
@@ -342,6 +352,11 @@ public final class ClientConfig {
                 if (o.has("questHudFont")) c.questHudFont = o.get("questHudFont").getAsString();
                 if (o.has("pvpHudEnabled")) c.pvpHudEnabled = o.get("pvpHudEnabled").getAsBoolean();
                 if (o.has("partyHudEnabled")) c.partyHudEnabled = o.get("partyHudEnabled").getAsBoolean();
+                if (o.has("partyHudStyle")) c.partyHudStyle = o.get("partyHudStyle").getAsString();
+                if (o.has("partyHudX")) c.partyHudX = Math.max(0, Math.min(0.95, o.get("partyHudX").getAsDouble()));
+                if (o.has("partyHudY")) c.partyHudY = Math.max(0, Math.min(0.95, o.get("partyHudY").getAsDouble()));
+                if (o.has("partyOutlines")) c.partyOutlines = o.get("partyOutlines").getAsBoolean();
+                if (o.has("partyPings")) c.partyPings = o.get("partyPings").getAsBoolean();
                 if (o.has("weaponTypeTooltip")) c.weaponTypeTooltip = o.get("weaponTypeTooltip").getAsBoolean();
                 if (o.has("fantasyQuestPopups")) c.fantasyQuestPopups = o.get("fantasyQuestPopups").getAsBoolean();
                 if (o.has("dialogueSound")) c.dialogueSound = o.get("dialogueSound").getAsBoolean();

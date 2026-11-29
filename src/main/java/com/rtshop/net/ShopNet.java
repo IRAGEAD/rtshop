@@ -10,7 +10,7 @@ public final class ShopNet {
     private ShopNet() {
     }
 
-    private static final String PROTOCOL = "24";   // 3.89: 상점 품목 잠김(납품) · ShopLocksPacket
+    private static final String PROTOCOL = "25";   // 3.90: 파티 화면 · 핑 (PartyActionPacket)
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(RtShop.MODID, "main"),
@@ -75,5 +75,6 @@ public final class ShopNet {
         CHANNEL.registerMessage(id++, PetitionPacket.class, PetitionPacket::encode, PetitionPacket::decode, PetitionPacket::handle);
         CHANNEL.registerMessage(id++, StockPacket.class, StockPacket::encode, StockPacket::decode, StockPacket::handle);
         CHANNEL.registerMessage(id++, ShopLocksPacket.class, ShopLocksPacket::encode, ShopLocksPacket::decode, ShopLocksPacket::handle);   // 3.89 (N-23 · N-24)
+        CHANNEL.registerMessage(id++, PartyActionPacket.class, PartyActionPacket::encode, PartyActionPacket::decode, PartyActionPacket::handle);   // 3.90 (M-36)
     }
 }

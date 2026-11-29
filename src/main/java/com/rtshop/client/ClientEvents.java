@@ -208,6 +208,7 @@ public final class ClientEvents {
         ClientQuestHud.clear();
         SpotClient.clear();
         PvpHud.clear();
+        PartyClient.clear();
         RaidClient.abyss = null;
         ClientEconomy.wallet = 0;
         ClientEconomy.bank = 0;

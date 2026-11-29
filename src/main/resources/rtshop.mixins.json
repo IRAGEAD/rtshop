@@ -11,7 +11,9 @@
     "ItemLayerProbeMixin",
     "GuiGraphicsTextMixin",
     "DioramaWorldPinsMixin",
-    "DioramaRadarMixin"
+    "DioramaRadarMixin",
+    "PartyGlowMixin",
+    "PartyGlowColorMixin"
   ],
   "injectors": {
     "defaultRequire": 0

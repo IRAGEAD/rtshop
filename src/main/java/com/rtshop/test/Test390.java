@@ -42,6 +42,63 @@ final class Test390 {
         Test389.step("captain kas is the night lich", () -> bomd(server, level, a, gx, y, gz));
         Test389.step("boss scaling by fighters", () -> scaling(server, level, a, b, gx, y, gz));
         Test389.step("boss retry ticket", () -> retry(server, level, a, b, gx, y, gz));
+        Test389.step("party window and pings", () -> party(server, level, a, b));
+    }
+
+    // ------------------------------------------------------------------ M-36 파티 화면 · 핑 (서버 쪽)
+
+    private static void party(MinecraftServer server, ServerLevel level, FakePlayer a, FakePlayer b) {
+        PartyConfig c = PartyConfig.get();
+        com.rtshop.party.Party.Group g = com.rtshop.party.Party.createForTest(a, b);
+        try {
+            com.google.gson.JsonObject view = com.rtshop.party.Party.view(server, g);
+            com.google.gson.JsonObject m0 = view.getAsJsonArray("members").get(0).getAsJsonObject(), m1 = view.getAsJsonArray("members").get(1).getAsJsonObject();
+            check("3.90 M-36 the party sent to the screen carries each member's own colour (their place in the party) and whether outlines and pings are on",
+                    view.getAsJsonArray("members").size() == 2 && m0.get("color").getAsInt() == 0 && m1.get("color").getAsInt() == 1
+                            && view.get("outlines").getAsBoolean() && view.get("pings").getAsBoolean() && c.outlines && c.pings && c.pingSeconds == 8 && c.pingBurst == 2 && c.pingWindowSeconds == 3,
+                    view.toString().length() > 200 ? view.toString().substring(0, 200) : view.toString());
+            com.google.gson.JsonObject screen = com.rtshop.party.Party.screenView(a);
+            check("3.90 M-36 the party window gets my party, whether I lead it, and the list of players who can be invited",
+                    screen.get("screen").getAsBoolean() && screen.get("mine").getAsBoolean() && screen.get("leading").getAsBoolean() && screen.has("online")
+                            && screen.getAsJsonArray("members").get(0).getAsJsonObject().has("jobs") && !com.rtshop.party.Party.screenView(b).get("leading").getAsBoolean());
+            // 핑: 네 가지, 3초에 2번까지, 너무 먼 곳 · 모르는 종류는 안 됨, 끄면 안 됨
+            com.rtshop.party.Party.clearPingsForTest();
+            int go = com.rtshop.party.Party.ping(a, "go", a.getX() + 5, a.getY(), a.getZ(), -1, false);
+            String json = com.rtshop.party.Party.pingJsonForTest;
+            int danger = com.rtshop.party.Party.ping(a, "danger", a.getX() + 5, a.getY(), a.getZ(), -1, true);
+            int third = com.rtshop.party.Party.ping(a, "help", a.getX() + 5, a.getY(), a.getZ(), -1, false);
+            com.rtshop.party.Party.clearPingsForTest();
+            int far = com.rtshop.party.Party.ping(a, "loot", a.getX() + 400, a.getY(), a.getZ(), -1, false);
+            int unknown = com.rtshop.party.Party.ping(a, "dance", a.getX() + 5, a.getY(), a.getZ(), -1, false);
+            c.pings = false;
+            int off = com.rtshop.party.Party.ping(a, "go", a.getX() + 5, a.getY(), a.getZ(), -1, false);
+            c.pings = true;
+            check("3.90 M-36 pings: four kinds (here, danger, help, loot) go to the party in the same world; at most 2 in 3 seconds, not farther than 128 blocks, and party.json can turn them off",
+                    go == 0 && danger == 0 && third == 2 && far == 3 && unknown == 4 && off == 1 && json.contains("\"kind\":\"go\"") && json.contains("\"sec\":8")
+                            && com.rtshop.party.Party.PING_KINDS.size() == 4, go + " " + danger + " " + third + " " + far + " " + unknown + " " + off + " " + json);
+            // 대상 핑: 생물을 찍으면 그 생물의 번호가 실린다
+            net.minecraft.world.entity.monster.Zombie z = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+            if (z != null) {
+                z.setNoAi(true);
+                z.moveTo(a.getX() + 2, a.getY(), a.getZ(), 0F, 0F);
+                level.addFreshEntity(z);
+                com.rtshop.party.Party.clearPingsForTest();
+                int target = com.rtshop.party.Party.ping(a, "danger", 0, 0, 0, z.getId(), false);
+                check("3.90 M-36 a ping on a creature follows that creature (its id is sent, the spot is taken from where it stands)",
+                        target == 0 && com.rtshop.party.Party.pingJsonForTest.contains("\"entity\":" + z.getId()), com.rtshop.party.Party.pingJsonForTest);
+                z.discard();
+            }
+            // 화면의 단추: 나가기 → 만들기
+            com.rtshop.party.Party.handleAction(a, new com.rtshop.net.PartyActionPacket(com.rtshop.net.PartyActionPacket.LEAVE, ""));
+            boolean left = com.rtshop.party.Party.of(server, a.getUUID()) == null;
+            com.rtshop.party.Party.handleAction(a, new com.rtshop.net.PartyActionPacket(com.rtshop.net.PartyActionPacket.CREATE, ""));
+            boolean made = com.rtshop.party.Party.of(server, a.getUUID()) != null;
+            check("3.90 M-36 the party window's buttons do what the commands did (leave, create)", left && made, left + " " + made);
+        } finally {
+            c.pings = true;
+            com.rtshop.party.Party.clearPingsForTest();
+            com.rtshop.party.Party.clearForTest(server);
+        }
     }
 
     // ------------------------------------------------------------------ P-1 ~ P-3 선장 카스 = Night Lich, BOMD 의 나머지는 막음

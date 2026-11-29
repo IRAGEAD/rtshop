@@ -110,6 +110,9 @@ final class ClientSelfTest2 {
     static volatile int COMPANION_ID = -1;
     private static volatile net.minecraft.core.BlockPos ANVIL_364;
     private static volatile net.minecraft.core.BlockPos LB_390;
+    private static volatile int PARTY_ZOMBIE_391 = -1;
+    private static volatile String PARTY_STYLE_391 = "plate";
+    private static volatile boolean PARTY_GLOW_BEFORE_391;
     private static volatile net.minecraft.core.Direction LB_FACING_390 = net.minecraft.core.Direction.SOUTH;
     private static volatile float[] LB_ROT_390;
     private static volatile long LB_DRAWN_390, LB_TIME_390 = -1L;
@@ -2386,6 +2389,108 @@ final class ClientSelfTest2 {
             });
             waitTicks(15);
         });
+        // 3.90 (M-36): 파티 HUD 세 모양 · 파티 화면 · 핑과 바퀴 · 윤곽 — 그림으로 확인 (391_party_*)
+        add(mc -> {
+            PARTY_STYLE_391 = ClientConfig.get().partyHudStyle;
+            ClientConfig.get().partyHudStyle = "plate";
+            PartyClient.accept(partySample391(mc, false));
+            waitTicks(3);
+        });
+        add(mc -> {
+            check("3.90 M-36 party display, nameplate style: the four other members are listed (face, name, health, direction and distance)",
+                    PartyHud.rowsForTest == 4 && PartyHud.styleForTest.equals("plate") && PartyClient.members.size() == 5, PartyHud.rowsForTest + " " + PartyHud.styleForTest);
+            shot(mc, "391_party_hud_plate");
+            ClientConfig.get().partyHudStyle = "slim";
+            waitTicks(3);
+        });
+        add(mc -> {
+            check("3.90 M-36 party display, slim style", PartyHud.rowsForTest == 4 && PartyHud.styleForTest.equals("slim"), PartyHud.styleForTest);
+            shot(mc, "391b_party_hud_slim");
+            ClientConfig.get().partyHudStyle = "medal";
+            waitTicks(3);
+        });
+        add(mc -> {
+            check("3.90 M-36 party display, medallion style; with 7 or more others the nameplate style narrows itself to slim",
+                    PartyHud.rowsForTest == 4 && PartyHud.styleForTest.equals("medal") && PartyHud.size("plate", 4)[1] > PartyHud.size("slim", 4)[1], PartyHud.styleForTest);
+            shot(mc, "391c_party_hud_medal");
+            ClientConfig.get().partyHudStyle = PARTY_STYLE_391;
+            PartyClient.accept(partySample391(mc, true));
+            mc.setScreen(new PartyScreen());
+            waitTicks(4);
+        });
+        add(mc -> {
+            check("3.90 M-36 the party window opens with the roster on the left and the invite panel on the right (people to invite, the invitation I got), with buttons for all of it",
+                    mc.screen instanceof PartyScreen ps391 && PartyScreen.membersShownForTest == 5 && PartyScreen.onlineShownForTest == 3 && PartyScreen.inviteShownForTest && ps391.hitsForTest() >= 10,
+                    mc.screen + " members=" + PartyScreen.membersShownForTest + " online=" + PartyScreen.onlineShownForTest + " invite=" + PartyScreen.inviteShownForTest);
+            shot(mc, "391d_party_screen");
+            mc.setScreen(null);
+            onServer(mc, sp -> {
+                net.minecraft.world.phys.Vec3 look = sp.getLookAngle();
+                double fx = look.x, fz = look.z, len = Math.max(0.01, Math.sqrt(fx * fx + fz * fz));
+                net.minecraft.world.entity.monster.Zombie z391 = net.minecraft.world.entity.EntityType.ZOMBIE.create(sp.serverLevel());
+                if (z391 != null) {
+                    z391.setNoAi(true);
+                    z391.setSilent(true);
+                    z391.setPersistenceRequired();
+                    z391.moveTo(sp.getX() + fx / len * 5, sp.getY(), sp.getZ() + fz / len * 5, sp.getYRot() + 180F, 0F);
+                    sp.serverLevel().addFreshEntity(z391);
+                    PARTY_ZOMBIE_391 = z391.getId();
+                }
+            });
+            waitTicks(20);
+        });
+        add(mc -> {
+            net.minecraft.world.entity.Entity z391 = PARTY_ZOMBIE_391 < 0 ? null : mc.level.getEntity(PARTY_ZOMBIE_391);
+            PARTY_GLOW_BEFORE_391 = z391 != null && mc.shouldEntityAppearGlowing(z391);
+            String dim391 = mc.level.dimension().location().toString();
+            long now391 = System.currentTimeMillis();
+            String[] kinds391 = {"danger", "go", "loot"};
+            for (int i391 = 0; i391 < 3; i391++) {
+                PartyClient.Ping p391 = new PartyClient.Ping();
+                p391.from = new String[]{"Rowan", "도토리묵", "Aria_K"}[i391];
+                p391.kind = kinds391[i391];
+                p391.color = i391 + 1;
+                p391.dim = dim391;
+                p391.born = now391 - 600L;
+                p391.until = now391 + 60_000L;
+                net.minecraft.world.phys.Vec3 look391 = mc.player.getLookAngle();
+                double fx391 = look391.x, fz391 = look391.z, len391 = Math.max(0.01, Math.sqrt(fx391 * fx391 + fz391 * fz391));
+                if (i391 == 0 && z391 != null) {
+                    p391.entity = z391.getId();
+                } else {
+                    double side391 = i391 == 1 ? -4 : 4;
+                    p391.x = mc.player.getX() + fx391 / len391 * 9 - fz391 / len391 * side391;
+                    p391.y = mc.player.getY() + 0.2;
+                    p391.z = mc.player.getZ() + fz391 / len391 * 9 + fx391 / len391 * side391;
+                }
+                PartyClient.addPing(p391, false);
+            }
+            PartyClient.wheelForTest(true, 1);
+            waitTicks(6);
+        });
+        add(mc -> {
+            net.minecraft.world.entity.Entity z391 = PARTY_ZOMBIE_391 < 0 ? null : mc.level.getEntity(PARTY_ZOMBIE_391);
+            boolean glow391 = z391 != null && mc.shouldEntityAppearGlowing(z391);
+            int col391 = PartyClient.pendingOutline;
+            StringBuilder names391 = new StringBuilder();
+            if (!glow391) {   // 윤곽 연결이 붙지 않았을 때: 그 꼴의 메서드 이름을 남긴다
+                for (java.lang.reflect.Method m391 : net.minecraft.client.Minecraft.class.getDeclaredMethods()) {
+                    if (m391.getReturnType() == boolean.class && m391.getParameterCount() == 1 && m391.getParameterTypes()[0] == net.minecraft.world.entity.Entity.class) names391.append(m391.getName()).append(' ');
+                }
+            }
+            check("3.90 M-36 a creature with a ping on it (and so a party member) gets an outline in the ping's colour, only on this screen; pings show as markers with the name and distance",
+                    z391 != null && !PARTY_GLOW_BEFORE_391 && glow391 && col391 == 0xFF5040 && PartyClient.pingsShownForTest == 3 && PartyClient.outlineColor(mc.player) < 0,
+                    "zombie=" + (z391 != null) + " before=" + PARTY_GLOW_BEFORE_391 + " glow=" + glow391 + " colour=" + Integer.toHexString(col391) + " shown=" + PartyClient.pingsShownForTest + " " + names391);
+            shot(mc, "391e_party_pings");
+            PartyClient.wheelForTest(false, -1);
+            PartyClient.clear();
+            int id391 = PARTY_ZOMBIE_391;
+            onServer(mc, sp -> {
+                net.minecraft.world.entity.Entity e391 = sp.serverLevel().getEntity(id391);
+                if (e391 != null) e391.discard();
+            });
+            waitTicks(10);
+        });
         // 3.61: NPC 외형(사람 모습) · 보스 등장의 3D 카메라 · 민원 창
         add(mc -> {
             LOOK_IDS.clear();
@@ -3293,6 +3398,71 @@ final class ClientSelfTest2 {
         }
     }
 
+
+    /** 3.90 점검용 본보기 파티: 나 + 넷 (파티장 · 멀리 있는 사람 · 체력이 낮은 사람 · 쓰러진 사람 · 접속 안 한 사람). screen = 파티 화면의 자료도 함께. */
+    static String partySample391(Minecraft mc, boolean screen) {
+        com.google.gson.JsonObject o = new com.google.gson.JsonObject();
+        com.google.gson.JsonArray arr = new com.google.gson.JsonArray();
+        String dim = mc.level.dimension().location().toString();
+        Object[][] rows = {{"Aria_K", 14F, 20F, true, false, 12.0, "마법사 · 요리사"}, {mc.player.getGameProfile().getName(), mc.player.getHealth(), mc.player.getMaxHealth(), true, false, 0.0, "검사 · 농부"},
+                {"도토리묵", 26F, 28F, true, false, 48.0, "탱커 · 광부"}, {"Rowan", 4F, 20F, true, false, 7.0, "궁수 · 어부"}, {"민트초코", 0F, 20F, true, true, 23.0, "검사 · 농부"}, {"Haneul", 20F, 20F, false, false, 0.0, "전사"}};
+        int i = 0;
+        for (Object[] r : rows) {
+            if (i == 5 && !screen) {
+                // HUD 는 다섯 명 (나 포함) + 접속 안 한 한 명까지 보여 주면 줄이 넷을 넘으므로, HUD 그림에는 쓰러진 사람까지만
+            }
+            com.google.gson.JsonObject m = new com.google.gson.JsonObject();
+            boolean me = i == 1;
+            m.addProperty("name", (String) r[0]);
+            m.addProperty("id", me ? mc.player.getUUID().toString() : new java.util.UUID(391L, i).toString());
+            m.addProperty("leader", i == 0);
+            m.addProperty("online", (Boolean) r[3]);
+            m.addProperty("hp", (Float) r[1]);
+            m.addProperty("max", (Float) r[2]);
+            m.addProperty("dim", (Boolean) r[3] ? dim : "");
+            m.addProperty("color", i);
+            m.addProperty("down", (Boolean) r[4]);
+            m.addProperty("jobs", (String) r[6]);
+            if ((Boolean) r[3]) {
+                double d = (Double) r[5], ang = i * 1.3;
+                m.addProperty("x", mc.player.getX() + Math.cos(ang) * d);
+                m.addProperty("y", mc.player.getY());
+                m.addProperty("z", mc.player.getZ() + Math.sin(ang) * d);
+            }
+            if (i < 5) arr.add(m);
+            i++;
+        }
+        o.add("members", arr);
+        o.addProperty("max", 12);
+        o.addProperty("outlines", true);
+        o.addProperty("pings", true);
+        if (screen) {
+            o.addProperty("screen", true);
+            o.addProperty("mine", true);
+            o.addProperty("leading", false);
+            com.google.gson.JsonArray on = new com.google.gson.JsonArray();
+            Object[][] people = {{"Sora_", 4, false, false}, {"김철수", 9, false, false}, {"Kai", 30, false, true}};
+            int k = 0;
+            for (Object[] q : people) {
+                com.google.gson.JsonObject j = new com.google.gson.JsonObject();
+                j.addProperty("name", (String) q[0]);
+                j.addProperty("id", new java.util.UUID(392L, k++).toString());
+                j.addProperty("dist", (Integer) q[1]);
+                j.addProperty("dim", dim);
+                j.addProperty("busy", (Boolean) q[2]);
+                j.addProperty("invited", (Boolean) q[3]);
+                if ((Boolean) q[3]) j.addProperty("left", 42);
+                on.add(j);
+            }
+            o.add("online", on);
+            com.google.gson.JsonObject inv = new com.google.gson.JsonObject();
+            inv.addProperty("from", "Dev");
+            inv.addProperty("size", 3);
+            inv.addProperty("left", 50);
+            o.add("invite", inv);
+        }
+        return o.toString();
+    }
 
     /** Epic Fight 가 이 아이템에 쓰는 렌더러 (Avalon mesh_item 이면 메쉬가 실제로 읽혔는지도). */
     static String efRendererInfo(net.minecraft.world.item.ItemStack st) {

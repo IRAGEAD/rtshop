@@ -1,6 +1,7 @@
 package com.rtshop.party;
 
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -378,11 +379,204 @@ public final class Party {
             m.addProperty("hp", p == null ? 0 : p.getHealth());
             m.addProperty("max", p == null ? 20 : p.getMaxHealth());
             m.addProperty("dim", p == null ? "" : p.level().dimension().location().toString());
+            // 3.90 (M-36): 자리(거리 · 방향) · 쓰러짐 · 직업 · 고유 색 (파티 안의 순서)
+            m.addProperty("color", g.members.indexOf(u));
+            if (p != null) {
+                m.addProperty("x", Math.round(p.getX() * 10) / 10.0);
+                m.addProperty("y", Math.round(p.getY() * 10) / 10.0);
+                m.addProperty("z", Math.round(p.getZ() * 10) / 10.0);
+                m.addProperty("down", p.isDeadOrDying() || !p.isAlive());
+                m.addProperty("eid", p.getId());
+                try {
+                    com.rtshop.job.JobData.Entry je = com.rtshop.job.Jobs.entry(p);
+                    m.addProperty("combat", je.combat);
+                    m.addProperty("life", je.life);
+                } catch (Throwable ignored) {
+                }
+            }
             arr.add(m);
         }
         o.add("members", arr);
         o.addProperty("max", PartyConfig.get().maxMembers);
+        o.addProperty("outlines", PartyConfig.get().outlines);
+        o.addProperty("pings", PartyConfig.get().pings);
         return o;
+    }
+
+    // ------------------------------------------------------------------ 파티 화면 (3.90, M-36)
+
+    /** 직업 이름 (받는 사람의 언어로). 없으면 "". */
+    private static String jobName(ServerPlayer viewer, String id) {
+        com.rtshop.job.JobConfig.JobDef d = id == null || id.isEmpty() ? null : com.rtshop.job.JobConfig.get().job(id);
+        return d == null || d.name == null ? "" : com.rtshop.story.StoryText.t(viewer, d.name);
+    }
+
+    /** 파티 화면이 그릴 것: 내 파티 · 받은 초대 · 초대할 수 있는 접속자 (가까운 순). */
+    public static JsonObject screenView(ServerPlayer p) {
+        MinecraftServer server = p.server;
+        Group g = of(server, p.getUUID());
+        JsonObject o = g == null ? new JsonObject() : view(server, g);
+        o.addProperty("screen", true);
+        o.addProperty("max", PartyConfig.get().maxMembers);
+        o.addProperty("mine", g != null);
+        o.addProperty("leading", g != null && g.leader.equals(p.getUUID()));
+        if (g != null) {
+            for (JsonElement e : o.getAsJsonArray("members")) {   // 직업은 이름으로
+                JsonObject m = e.getAsJsonObject();
+                String c = jobName(p, m.has("combat") ? m.get("combat").getAsString() : ""), l = jobName(p, m.has("life") ? m.get("life").getAsString() : "");
+                m.addProperty("jobs", c.isEmpty() ? l : l.isEmpty() ? c : c + " · " + l);
+            }
+        }
+        Object[] inv = INVITES.get(p.getUUID());
+        if (inv != null && System.currentTimeMillis() <= (Long) inv[1] && g == null) {
+            Group from = Data.get(server).groups.get((UUID) inv[0]);
+            if (from != null) {
+                JsonObject i = new JsonObject();
+                i.addProperty("from", from.names.getOrDefault(from.leader, "?"));
+                i.addProperty("size", from.members.size());
+                i.addProperty("left", Math.max(0, ((Long) inv[1] - System.currentTimeMillis()) / 1000L));
+                o.add("invite", i);
+            }
+        }
+        List<JsonObject> on = new ArrayList<>();
+        for (ServerPlayer q : server.getPlayerList().getPlayers()) {
+            if (q == p || g != null && g.members.contains(q.getUUID())) continue;
+            JsonObject j = new JsonObject();
+            j.addProperty("name", q.getGameProfile().getName());
+            j.addProperty("id", q.getUUID().toString());
+            boolean same = q.level() == p.level();
+            j.addProperty("dist", same ? (int) Math.round(q.distanceTo(p)) : -1);
+            j.addProperty("dim", q.level().dimension().location().toString());
+            j.addProperty("busy", of(server, q.getUUID()) != null);
+            Object[] sent = INVITES.get(q.getUUID());
+            boolean invited = g != null && sent != null && g.id.equals(sent[0]) && System.currentTimeMillis() <= (Long) sent[1];
+            j.addProperty("invited", invited);
+            if (invited) j.addProperty("left", Math.max(0, ((Long) sent[1] - System.currentTimeMillis()) / 1000L));
+            on.add(j);
+        }
+        on.sort((a, b) -> {
+            int da = a.get("dist").getAsInt(), db = b.get("dist").getAsInt();
+            if ((da < 0) != (db < 0)) return da < 0 ? 1 : -1;
+            return da != db ? Integer.compare(da, db) : a.get("name").getAsString().compareToIgnoreCase(b.get("name").getAsString());
+        });
+        JsonArray arr = new JsonArray();
+        for (int i = 0; i < Math.min(60, on.size()); i++) arr.add(on.get(i));
+        o.add("online", arr);
+        return o;
+    }
+
+    public static void sendScreen(ServerPlayer p) {
+        if (p instanceof FakePlayer || p.connection == null) return;
+        ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new PartyPacket(screenView(p).toString()));
+    }
+
+    /** 보낸 초대를 거둔다 (파티장만). */
+    public static boolean cancelInvite(ServerPlayer leader, String name) {
+        Group g = of(leader.server, leader.getUUID());
+        ServerPlayer to = leader.server.getPlayerList().getPlayerByName(name);
+        if (g == null || to == null || !g.leader.equals(leader.getUUID())) return false;
+        Object[] inv = INVITES.get(to.getUUID());
+        if (inv == null || !g.id.equals(inv[0])) return false;
+        INVITES.remove(to.getUUID());
+        say(leader, to.getGameProfile().getName() + " 님에게 보낸 초대를 거뒀습니다.", "Withdrew the invitation to " + to.getGameProfile().getName() + ".", ChatFormatting.GRAY);
+        return true;
+    }
+
+    /** 파티 화면의 단추와 핑. */
+    public static void handleAction(ServerPlayer p, com.rtshop.net.PartyActionPacket m) {
+        try {
+            switch (m.action) {
+                case com.rtshop.net.PartyActionPacket.OPEN -> {
+                }
+                case com.rtshop.net.PartyActionPacket.CREATE -> create(p);
+                case com.rtshop.net.PartyActionPacket.INVITE -> {
+                    ServerPlayer to = p.server.getPlayerList().getPlayerByName(m.arg);
+                    if (to != null) {
+                        invite(p, to);
+                        sendScreen(to);
+                    }
+                }
+                case com.rtshop.net.PartyActionPacket.ACCEPT -> accept(p);
+                case com.rtshop.net.PartyActionPacket.DECLINE -> decline(p);
+                case com.rtshop.net.PartyActionPacket.LEAVE -> leave(p);
+                case com.rtshop.net.PartyActionPacket.KICK -> kick(p, m.arg);
+                case com.rtshop.net.PartyActionPacket.PROMOTE -> promote(p, m.arg);
+                case com.rtshop.net.PartyActionPacket.CANCEL -> cancelInvite(p, m.arg);
+                case com.rtshop.net.PartyActionPacket.PING -> {
+                    ping(p, m.arg, m.x, m.y, m.z, m.entity, m.block);
+                    return;
+                }
+                default -> {
+                    return;
+                }
+            }
+            sendScreen(p);
+        } catch (Throwable t) {
+            RtShop.LOGGER.debug("[rtshop] party action", t);
+        }
+    }
+
+    // ------------------------------------------------------------------ 핑 (3.90, M-36 「다」: 네 가지 + 대상 핑)
+
+    public static final List<String> PING_KINDS = List.of("go", "danger", "help", "loot");
+    /** 핑을 찍은 시각들 (도배 막기): 사람 → 최근 시각(ms). */
+    private static final Map<UUID, java.util.ArrayDeque<Long>> PING_TIMES = new HashMap<>();
+    /** 점검용: 마지막 핑을 받은 사람 수 · 마지막 꾸러미. */
+    public static volatile int pingSentForTest;
+    public static volatile String pingJsonForTest = "";
+
+    /**
+     * 핑을 찍는다: 같은 파티의 같은 차원 사람들(자기 포함)에게 보인다. 파티가 없으면 자기에게만.
+     * 결과: 0 = 보냄 · 1 = 꺼져 있음 · 2 = 너무 자주 · 3 = 너무 멂 · 4 = 모르는 종류.
+     */
+    public static int ping(ServerPlayer p, String kind, double x, double y, double z, int entityId, boolean block) {
+        PartyConfig c = PartyConfig.get();
+        if (!c.pings) return 1;
+        if (!PING_KINDS.contains(kind)) return 4;
+        long now = System.currentTimeMillis();
+        java.util.ArrayDeque<Long> times = PING_TIMES.computeIfAbsent(p.getUUID(), k -> new java.util.ArrayDeque<>());
+        while (!times.isEmpty() && now - times.peekFirst() > c.pingWindowSeconds * 1000L) times.pollFirst();
+        if (times.size() >= c.pingBurst) return 2;
+        net.minecraft.world.entity.Entity target = entityId >= 0 ? p.level().getEntity(entityId) : null;
+        if (target != null) {
+            x = target.getX();
+            y = target.getY() + target.getBbHeight() + 0.4;
+            z = target.getZ();
+        }
+        double max = c.pingRange + 8.0;
+        if (p.distanceToSqr(x, y, z) > max * max) return 3;
+        times.addLast(now);
+        Group g = of(p.server, p.getUUID());
+        JsonObject j = new JsonObject();
+        j.addProperty("from", p.getGameProfile().getName());
+        j.addProperty("id", p.getUUID().toString());
+        j.addProperty("color", g == null ? 0 : g.members.indexOf(p.getUUID()));
+        j.addProperty("kind", kind);
+        j.addProperty("x", x);
+        j.addProperty("y", y);
+        j.addProperty("z", z);
+        j.addProperty("entity", target == null ? -1 : target.getId());
+        j.addProperty("block", block && target == null);
+        j.addProperty("dim", p.level().dimension().location().toString());
+        j.addProperty("sec", c.pingSeconds);
+        JsonObject o = new JsonObject();
+        o.add("ping", j);
+        String json = o.toString();
+        int sent = 0;
+        List<ServerPlayer> to = g == null ? List.of(p) : online(p.server, g);
+        for (ServerPlayer q : to) {
+            if (q.level() != p.level()) continue;
+            sent++;
+            if (q instanceof FakePlayer || q.connection == null) continue;
+            ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> q), new PartyPacket(json));
+        }
+        pingSentForTest = sent;
+        pingJsonForTest = json;
+        return 0;
+    }
+
+    public static void clearPingsForTest() {
+        PING_TIMES.clear();
     }
 
     public static void sync(MinecraftServer server, Group g) {
@@ -433,9 +627,19 @@ public final class Party {
         CommandDispatcher<CommandSourceStack> d = event.getDispatcher();
         d.register(Commands.literal("party")
                 .executes(c -> {
-                    info(c.getSource().getPlayerOrException());
+                    ServerPlayer sp = c.getSource().getPlayerOrException();
+                    if (sp instanceof FakePlayer || sp.connection == null) info(sp);
+                    else {   // 3.90: 화면을 연다 (목록은 /party info)
+                        JsonObject v = screenView(sp);
+                        v.addProperty("open", true);
+                        ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> sp), new PartyPacket(v.toString()));
+                    }
                     return 1;
                 })
+                .then(Commands.literal("info").executes(c -> {
+                    info(c.getSource().getPlayerOrException());
+                    return 1;
+                }))
                 .then(Commands.literal("create").executes(c -> create(c.getSource().getPlayerOrException()) == null ? 0 : 1))
                 .then(Commands.literal("invite").then(Commands.argument("player", EntityArgument.player())
                         .executes(c -> invite(c.getSource().getPlayerOrException(), EntityArgument.getPlayer(c, "player")) ? 1 : 0)))

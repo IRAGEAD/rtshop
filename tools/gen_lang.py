@@ -32,6 +32,8 @@ NEW = {
  "rtshop.retry.returned": ("%s 와(과) 싸우던 자리로 돌아왔습니다. 잠시 동안 피해를 덜 받습니다.", "You returned to where you fought %s. You take less damage for a moment."),
  "rtshop.party.boss_scaled": ("함께 싸우는 사람이 %1$s명이라 보스가 강해졌습니다: 체력 +%2$s%% · 공격력 +%3$s%%", "With %1$s fighters the boss grows stronger: health +%2$s%% · attack +%3$s%%"),
  "rtshop.boss.kas": ("선장 카스", "Captain Kas"),
+ "key.rtshop.party": ("파티 화면", "Party window"),
+ "key.rtshop.ping": ("핑 (짧게: 여기로 · 꾹: 고르기)", "Ping (tap: here · hold: choose)"),
  "block.rtshop.leaderboard": ("불씨의 비석", "Ember Stone"),
  "block.rtshop.leaderboard.tip1": ("이번 주 순위를 돌아가며 보여 주는 비석입니다 (가로 2칸 · 높이 3칸).", "A monument that cycles through this week's rankings (2 wide, 3 tall)."),
  "block.rtshop.leaderboard.tip2": ("우클릭하면 주간 순위 창이 열립니다.", "Right-click to open the weekly rankings."),
