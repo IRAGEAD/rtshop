@@ -231,9 +231,8 @@ public class ShopEditScreen extends Screen {
                 JsonObject shown = file.getAsJsonObject("_shown");
                 String sid = o.get("item").getAsString();
                 boolean exact = o.has("exact") && o.get("exact").getAsBoolean();
-                if (shown.has(sid) && Math.abs(shown.get(sid).getAsDouble() - o.get("price").getAsDouble()) > 0.5 && (exact || raised().contains(sid))) {
-                    price.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable(
-                            exact && !raised().contains(sid) ? "rtshop.shopedit.floor" : "rtshop.shopedit.shown",
+                if (!exact && raised().contains(sid) && shown.has(sid)) {
+                    price.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("rtshop.shopedit.shown",
                             String.format(java.util.Locale.ROOT, "%,d", shown.get(sid).getAsLong()))));
                 }
             }

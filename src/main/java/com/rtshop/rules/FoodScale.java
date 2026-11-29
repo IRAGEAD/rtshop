@@ -20,7 +20,7 @@ import java.util.Set;
  *   <li>양산 음식 (food_rules.json 의 items, 사용자 11-29 "양산 가능한 음식이 채워주는 배고픔 수치를 30% 감소시키기"): factor 배 (기본 0.7, 적어도 1칸).</li>
  *   <li>요리사 패시브 foodBonus (기본 +20%): 그 위에 더한다 (적어도 1칸).</li>
  * </ul>
- * 포만감은 배고픔에 비례하므로(배고픔 × 포만 계수 × 2) 따로 셈하지 않는다. 사람이 아닌 것(늑대 · 고양이)과 누가 먹는지 모르는 곳(상점 값 셈)은 원래 값.
+ * 포만감은 배고픔에 비례한다(배고픔 × 포만 계수 × 2). 3.90.1: 양산 음식만 포만 계수를 고쳐, 허기 칸은 factor 배 · 포만감은 원래의 saturationFactor 배로 따로 센다. 사람이 아닌 것(늑대 · 고양이)과 누가 먹는지 모르는 곳(상점 값 셈)은 원래 값.
  * 화면 쪽은 서버가 보내 준 값(JobSyncPacket)으로 셈한다.
  */
 public final class FoodScale {
@@ -30,6 +30,8 @@ public final class FoodScale {
     /** 화면 쪽: 서버가 보내 준 양산 음식 규칙과 내 요리사 보너스. */
     public static volatile boolean clientEnabled = true;
     public static volatile double clientFactor = 0.7;
+    /** 3.90.1 (P-12): 양산 음식의 포만감 배수 (원래의 몇 배). */
+    public static volatile double clientSaturation = 0.5;
     public static volatile Set<String> clientItems = Set.of();
     public static volatile double clientCookBonus = 0;
     /** 3.87: 화면 쪽 요리사 음식 규칙 (서버가 보내 준 값). */
@@ -58,20 +60,22 @@ public final class FoodScale {
     public static FoodProperties scale(Item item, ItemStack stack, LivingEntity entity, FoodProperties base) {
         if (base == null || !(entity instanceof Player p)) return base;
         boolean staple;
-        double factor, cook;
+        double factor, cook, sat;
         boolean chefOn;
         double chefBonus, chefTime;
         if (p.level().isClientSide) {
             if (clientSynced) {
                 ResourceLocation id = ForgeRegistries.ITEMS.getKey(item);
-                staple = clientEnabled && clientFactor < 1 && id != null && clientItems.contains(id.toString());
+                staple = clientEnabled && (clientFactor < 1 || clientSaturation < 1) && id != null && clientItems.contains(id.toString());
                 factor = clientFactor;
+                sat = clientSaturation;
                 chefOn = clientChefMark;
                 chefBonus = clientChefBonus;
                 chefTime = clientChefTime;
             } else {
                 staple = FoodRules.weak(stack.isEmpty() ? new ItemStack(item) : stack);
                 factor = FoodRules.get().factor;
+                sat = FoodRules.get().saturationFactor;
                 chefOn = FoodRules.get().chefMark;
                 chefBonus = FoodRules.get().chefBonus;
                 chefTime = FoodRules.get().chefEffectTime;
@@ -81,6 +85,7 @@ public final class FoodScale {
             FoodRules.Config c = FoodRules.get();
             staple = FoodRules.weak(stack.isEmpty() ? new ItemStack(item) : stack);
             factor = c.factor;
+            sat = c.saturationFactor;
             chefOn = c.chefMark;
             chefBonus = c.chefBonus;
             chefTime = c.chefEffectTime;
@@ -92,8 +97,18 @@ public final class FoodScale {
         double time = chef ? chefTime : 1;
         int n0 = base.getNutrition();
         int n = nutrition(n0, staple, factor, bonus);
-        if (n == n0 && time == 1) return base;
-        return copy(base, n, time);
+        // 3.90.1 (P-12): 양산 음식의 포만감은 허기 칸과 따로 — 원래 포만감(n0 × 계수 × 2)의 sat 배가 되도록 계수를 맞춘다 (요리사 보너스는 그 위에 같은 비율로)
+        float mod = saturationMod(base.getSaturationModifier(), n0, staple, factor, sat);
+        if (n == n0 && time == 1 && mod == base.getSaturationModifier()) return base;
+        return copy(base, n, time, mod);
+    }
+
+    /** 양산 음식의 포만 계수: 줄어든 허기 칸으로도 포만감이 원래의 sat 배가 되게. 양산 음식이 아니면 그대로. */
+    public static float saturationMod(float baseMod, int n0, boolean staple, double factor, double sat) {
+        if (!staple || n0 <= 0) return baseMod;
+        int kept = nutrition(n0, true, factor, 0);
+        if (kept <= 0) return baseMod;
+        return (float) (baseMod * n0 * Math.max(0, Math.min(1, sat)) / kept);
     }
 
     /** 원래 배고픔 n0 칸에서 실제로 차는 칸. */
@@ -111,7 +126,12 @@ public final class FoodScale {
 
     /** 3.87: 배고픔을 바꾸고, 음식 효과 시간을 time 배로 (요리사가 만든 음식). 해로운 효과(독 · 허기 등)는 늘리지 않는다. */
     public static FoodProperties copy(FoodProperties base, int nutrition, double time) {
-        FoodProperties.Builder b = new FoodProperties.Builder().nutrition(Math.max(0, nutrition)).saturationMod(base.getSaturationModifier());
+        return copy(base, nutrition, time, base.getSaturationModifier());
+    }
+
+    /** 3.90.1: 포만 계수도 바꾼다 (양산 음식의 포만감). */
+    public static FoodProperties copy(FoodProperties base, int nutrition, double time, float saturationMod) {
+        FoodProperties.Builder b = new FoodProperties.Builder().nutrition(Math.max(0, nutrition)).saturationMod(saturationMod);
         if (base.isMeat()) b.meat();
         if (base.canAlwaysEat()) b.alwaysEat();
         if (base.isFastFood()) b.fast();

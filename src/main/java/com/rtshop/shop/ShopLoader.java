@@ -101,7 +101,8 @@ public final class ShopLoader {
         public boolean exact;
         /**
          * 3.90.1 (P-11): 0 보다 크면 — 자동 규칙으로 값이 매겨지는 물건(무기 등)을 편집기에서 값만 고친 것.
-         * 원가 · 매입가 · 다른 물건의 값은 자동 그대로 두고, 맨 끝에서 사는 값만 이 값으로 바꾼다 (매입가보다 싸게는 안 된다).
+         * 원가 · 매입가 · 다른 물건의 값은 자동 그대로 두고, 맨 끝에서 사는 값만 이 값으로 바꾼다.
+         * 적은 값이 매입가보다 싸면 (P-13 "내가 설정한 그 가격 그대로") 값은 그대로 두고 그 물건의 매입가를 적은 값까지 내린다 (사서 되파는 돈벌이 방지).
          */
         public int exactPrice;
         public String basis = "";
@@ -717,14 +718,19 @@ public final class ShopLoader {
             marked.add(itemId(p.stack) + " " + before + "→" + p.price);
         }
         if (!marked.isEmpty()) out.notes.add("자동 값 × autoMarkup 품목 " + marked.size() + "종: " + String.join(", ", marked));
-        // 3.90.1 (P-11): 편집기에서 값만 고친 자동 상품 — 사는 값 = 적은 값. 다만 상점이 사 주는 값(매입가)보다 싸게 팔면 사서 되파는 돈벌이가 되므로 그 아래로는 내리지 않는다.
+        // 3.90.1 (P-11 · P-13 "내가 설정한 그 가격 그대로"): 편집기에서 값만 고친 자동 상품 — 사는 값 = 적은 값.
+        // 상점이 사 주는 값(매입가)이 그보다 비싸면 사서 되파는 돈벌이가 되므로, 그때는 그 물건의 매입가를 적은 값까지 내린다 (값은 그대로).
         List<String> exacts = new ArrayList<>();
         for (Price p : prices.values()) {
             if (p.exactPrice <= 0) continue;
-            int floor = (int) Math.max(1, Math.ceil(p.sellUnit));
             int before = p.price;
-            p.price = Math.max(floor, p.exactPrice);
-            exacts.add(itemId(p.stack) + " " + before + "→" + p.price + (p.price != p.exactPrice ? " (적은 값 " + p.exactPrice + " 은 매입가보다 싸서 매입가로)" : ""));
+            p.price = p.exactPrice;
+            String cut = "";
+            if (p.sellUnit > p.price) {
+                cut = String.format(Locale.ROOT, " (매입가 %.2f → %d: 사는 값보다 비싸게 사 줄 수 없음)", p.sellUnit, p.price);
+                p.sellUnit = p.price;
+            }
+            exacts.add(itemId(p.stack) + " " + before + "→" + p.price + cut);
         }
         if (!exacts.isEmpty()) out.notes.add("편집기에서 값을 정한 자동 상품 " + exacts.size() + "종 (\"exact\": true — 적은 값 그대로, 장비 값 올리기를 곱하지 않음): " + String.join(", ", exacts));
 

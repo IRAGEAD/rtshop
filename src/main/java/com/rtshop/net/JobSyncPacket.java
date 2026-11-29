@@ -30,6 +30,14 @@ public final class JobSyncPacket {
     private boolean chefMark = true;
     private double chefBonus = 0.15, chefTime = 1.5;
 
+    /** 3.90.1 (P-12): 양산 음식의 포만감 배수. */
+    private double foodSaturation = 0.5;
+
+    public JobSyncPacket saturation(double factor) {
+        this.foodSaturation = factor;
+        return this;
+    }
+
     public JobSyncPacket chef(boolean mark, double bonus, double time) {
         this.chefMark = mark;
         this.chefBonus = bonus;
@@ -95,6 +103,7 @@ public final class JobSyncPacket {
         buf.writeBoolean(msg.chefMark);
         buf.writeDouble(msg.chefBonus);
         buf.writeDouble(msg.chefTime);
+        buf.writeDouble(msg.foodSaturation);
     }
 
     public static JobSyncPacket decode(FriendlyByteBuf buf) {
@@ -109,7 +118,8 @@ public final class JobSyncPacket {
         double ff = buf.readDouble();
         List<String> fi = read(buf);
         JobSyncPacket m = new JobSyncPacket(mine, c, cd, l, ld, locked, fb, fe, ff, fi, buf.readBoolean(), buf.readDouble(), buf.readDouble(), buf.readDouble());
-        return m.chef(buf.readBoolean(), buf.readDouble(), buf.readDouble());
+        m.chef(buf.readBoolean(), buf.readDouble(), buf.readDouble());
+        return m.saturation(buf.readDouble());
     }
 
     public static void handle(JobSyncPacket msg, Supplier<NetworkEvent.Context> ctx) {
@@ -127,6 +137,7 @@ public final class JobSyncPacket {
             com.rtshop.rules.FoodScale.clientCookBonus = msg.foodBonus;
             com.rtshop.rules.FoodScale.clientEnabled = msg.foodEnabled;
             com.rtshop.rules.FoodScale.clientFactor = msg.foodFactor;
+            com.rtshop.rules.FoodScale.clientSaturation = msg.foodSaturation;
             com.rtshop.rules.FoodScale.clientItems = java.util.Set.copyOf(msg.foodItems);
             com.rtshop.rules.FoodScale.clientChefMark = msg.chefMark;
             com.rtshop.rules.FoodScale.clientChefBonus = msg.chefBonus;

@@ -45,6 +45,7 @@ final class Test390 {
         Test389.step("party window and pings", () -> party(server, level, a, b));
         Test389.step("gear you must craft can be crafted", () -> craftGate(server));
         Test389.step("editing one price in the shop editor", () -> editorPrice(server));
+        Test389.step("mass-produced food: saturation only", () -> stapleSaturation(server));
     }
 
     // ------------------------------------------------------------------ P-8 납품 해금의 「직접 만들어야 하는 장비」는 만들 수 있어야 한다
@@ -103,6 +104,52 @@ final class Test390 {
                     "gated=" + live.size() + " opened=" + opened + " craftable=" + craftable + " stillBanned=" + stillBanned + " " + bad + " pack=" + pack);
         } finally {
             com.rtshop.shop.ShopUnlocks.setConfigForTest(null);
+        }
+    }
+
+    // ------------------------------------------------------------------ P-12 (3.90.1) 양산 음식: 허기 칸 70% 그대로, 포만감만 원래의 50%
+
+    private static void stapleSaturation(MinecraftServer server) {
+        net.minecraft.server.level.ServerLevel level = server.overworld();
+        net.minecraftforge.common.util.FakePlayer p = net.minecraftforge.common.util.FakePlayerFactory.get(level,
+                new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes("rtshop_test_food3901".getBytes(java.nio.charset.StandardCharsets.UTF_8)), "rt_food3901"));
+        String lifeWas = com.rtshop.job.Jobs.entry(p).life;
+        com.rtshop.rules.FoodRules.Config cfg = com.rtshop.rules.FoodRules.fresh();
+        com.rtshop.rules.FoodRules.setForTest(cfg);
+        try {
+            com.rtshop.job.Jobs.force(p, "life", "");
+            net.minecraft.world.item.Item[] items = {net.minecraft.world.item.Items.BREAD, net.minecraft.world.item.Items.BAKED_POTATO, net.minecraft.world.item.Items.COOKIE,
+                    net.minecraft.world.item.Items.CARROT, net.minecraft.world.item.Items.COOKED_BEEF};
+            StringBuilder sb = new StringBuilder();
+            boolean ok = cfg.version == 4 && Math.abs(cfg.factor - 0.7) < 1e-9 && Math.abs(cfg.saturationFactor - 0.5) < 1e-9;
+            for (net.minecraft.world.item.Item it : items) {
+                net.minecraft.world.food.FoodProperties base = it.getFoodProperties();
+                net.minecraft.world.food.FoodProperties now = com.rtshop.rules.FoodScale.scale(it, new net.minecraft.world.item.ItemStack(it), p, base);
+                float sat0 = base.getNutrition() * base.getSaturationModifier() * 2F, sat1 = now.getNutrition() * now.getSaturationModifier() * 2F;
+                boolean staple = it != net.minecraft.world.item.Items.COOKED_BEEF;
+                int wantN = staple ? (int) Math.max(1, Math.round(base.getNutrition() * 0.7)) : base.getNutrition();
+                float wantSat = staple ? sat0 * 0.5F : sat0;
+                ok &= now.getNutrition() == wantN && Math.abs(sat1 - wantSat) < 0.01F;
+                sb.append(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(it).getPath()).append(' ').append(base.getNutrition()).append('/').append(sat0)
+                        .append("→").append(now.getNutrition()).append('/').append(String.format(java.util.Locale.ROOT, "%.2f", sat1)).append("; ");
+            }
+            // 실제로 먹었을 때 (Player.eat 이 부르는 그대로): 빵 = 허기 4 · 포만감 3.0
+            p.getFoodData().setFoodLevel(0);
+            p.getFoodData().setSaturation(0);
+            net.minecraft.world.item.ItemStack bread = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BREAD);
+            p.getFoodData().eat(net.minecraft.world.item.Items.BREAD, bread, p);
+            net.minecraftforge.event.ForgeEventFactory.onItemUseFinish(p, bread.copy(), 0, net.minecraft.world.item.ItemStack.EMPTY);
+            int ateN = p.getFoodData().getFoodLevel();
+            float ateS = p.getFoodData().getSaturationLevel();
+            check("3.90.1 P-12 mass-produced food keeps its hunger (70% of the original, as before) and only its saturation is halved (50% of the original): "
+                            + "bread 5/6.0 -> 4/3.0, baked potato 5/6.0 -> 4/3.0; steak is untouched; eating a bread really gives 4 hunger and 3.0 saturation",
+                    ok && (!com.rtshop.rules.FoodScale.mixed() || (ateN == 4 && Math.abs(ateS - 3.0F) < 0.01F)),
+                    sb + "ate bread → " + ateN + "/" + ateS + " mixin " + com.rtshop.rules.FoodScale.mixed());
+        } catch (Throwable t) {
+            check("3.90.1 P-12 the mass-produced food check ran", false, t.toString());
+        } finally {
+            com.rtshop.job.Jobs.force(p, "life", lifeWas == null ? "" : lifeWas);
+            com.rtshop.rules.FoodRules.reload();
         }
     }
 
@@ -218,14 +265,18 @@ final class Test390 {
                     got != null && got[0] == typed && got[1] == was[1] && df[0] == 0,
                     "diamond sword " + was[0] + " typed " + typed + " → " + (got == null ? "gone" : got[0] + " buy-back " + was[1] / 100.0 + "→" + got[1] / 100.0)
                             + ", others changed " + df[0] + " " + list + "| the old way: " + old);
-            // 매입가보다 싸게 적으면: 매입가로 (사서 되파는 돈벌이가 되지 않게)
+            // 매입가보다 싸게 적어도 (P-13): 적은 값 그대로 팔고, 그 물건의 매입가만 적은 값까지 내린다 (사서 되파는 돈벌이가 되지 않게) — 다른 품목은 그대로
             java.nio.file.Files.write(file, keep);
             int low = Math.max(1, (int) (was[1] / 100) / 2);
             com.rtshop.shop.ShopEditor.save(server, shop, edited(shop, item, low, true));
-            long[] cheap = allPrices().get(shop + "|" + item);
-            check("3.90.1 P-11 a typed price below what the shop pays for the item is raised to that buy-back price (no buy-and-sell-back profit)",
-                    cheap != null && cheap[0] >= Math.ceil(cheap[1] / 100.0) && cheap[0] < was[0],
-                    "typed " + low + " → " + (cheap == null ? "gone" : cheap[0] + ", buy-back " + cheap[1] / 100.0));
+            java.util.Map<String, long[]> lowMap = allPrices();
+            long[] cheap = lowMap.get(shop + "|" + item);
+            StringBuilder lowList = new StringBuilder();
+            int[] lowDf = diff(before, lowMap, item, lowList);
+            check("3.90.1 P-13 a typed price is charged exactly even below what the shop used to pay for the item: the price is the typed one and only that item's buy-back price "
+                            + "comes down to it (no buy-and-sell-back profit), nothing else moves",
+                    cheap != null && cheap[0] == low && cheap[1] <= low * 100L && lowDf[0] == 0,
+                    "typed " + low + " → " + (cheap == null ? "gone" : cheap[0] + ", buy-back " + was[1] / 100.0 + "→" + cheap[1] / 100.0) + ", others changed " + lowDf[0] + " " + lowList);
         } catch (Exception e) {
             check("3.90.1 P-11 the editor check ran", false, e.toString());
         } finally {

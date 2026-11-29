@@ -41,8 +41,13 @@ public final class FoodRules {
         public boolean enabled = true;
         /** 채워지는 배고픔·포만감의 비율. 3.84 (사용자 11-29 "양산 가능한 음식이 채워주는 배고픔 수치를 30% 감소시키기"): 0.5 → 0.7. */
         public double factor = 0.7;
-        /** 파일의 판. 2 (3.84): 옛 기본값 0.5 를 0.7 로. 3 (3.87): 요리사가 만든 음식(chef*)을 더함. */
-        public int version = 3;
+        /**
+         * 3.90.1 (P-12, 사용자 11-30 01:21 "배고픔을 유지한 채로 채워지는 허기짐만 절반" → 답 「가 · 포만감만 절반」):
+         * 양산 음식의 포만감(숨은 수치)은 원래의 이 배만 찬다. 허기 칸(factor)과 따로 센다.
+         */
+        public double saturationFactor = 0.5;
+        /** 파일의 판. 2 (3.84): 옛 기본값 0.5 를 0.7 로. 3 (3.87): 요리사가 만든 음식(chef*)을 더함. 4 (3.90.1): saturationFactor 를 더함. */
+        public int version = 4;
         public final List<String> items = new ArrayList<>();
         /**
          * 3.87 (사용자 11-29 M-24 · M-61, 답 "추천대로"): 요리사 직업을 가진 사람이 만든 음식에 표시를 붙이고, 누가 먹든 배고픔 · 포만감 +chefBonus,
@@ -56,13 +61,15 @@ public final class FoodRules {
 
         public JsonObject toJson() {
             JsonObject o = new JsonObject();
-            o.addProperty("_설명", "양산 음식: items 에 적은 음식은 배고픔과 포만감이 factor 배만 찬다 (0.5 = 절반, 적어도 1칸). "
+            o.addProperty("_설명", "양산 음식: items 에 적은 음식은 배고픔(허기 칸)이 원래의 factor 배 (0.7 = 70%, 적어도 1칸), "
+                    + "포만감(숨은 수치 — 허기 칸이 줄기 시작하는 것을 늦춤)이 원래의 saturationFactor 배만 찬다 (0.5 = 절반). "
                     + "목록에 없는 음식(요리사가 조리 도구로 만드는 요리)은 그대로다. 케이크(minecraft:cake)는 조각마다 적용된다. "
                     + "chefMark: 요리사(chefJob)가 만든 음식에 이름 표시를 붙이고, 그 음식은 누가 먹든 배고픔 · 포만감 +chefBonus(0.15 = 15%), "
                     + "음식 효과 시간 × chefEffectTime. 요리사 패시브(먹을 때 보너스)는 표시가 붙은 음식에만. 고친 뒤 /rtshop reload.");
             o.addProperty("version", version);
             o.addProperty("enabled", enabled);
             o.addProperty("factor", factor);
+            o.addProperty("saturationFactor", saturationFactor);
             JsonArray a = new JsonArray();
             items.forEach(a::add);
             o.add("items", a);
@@ -110,6 +117,7 @@ public final class FoodRules {
                 JsonObject o = JsonParser.parseString(Files.readString(p, StandardCharsets.UTF_8)).getAsJsonObject();
                 if (o.has("enabled")) c.enabled = o.get("enabled").getAsBoolean();
                 if (o.has("factor")) c.factor = Math.max(0, Math.min(1, o.get("factor").getAsDouble()));
+                if (o.has("saturationFactor")) c.saturationFactor = Math.max(0, Math.min(1, o.get("saturationFactor").getAsDouble()));
                 if (o.has("items") && o.get("items").isJsonArray()) {
                     c.items.clear();
                     o.getAsJsonArray("items").forEach(e -> c.items.add(e.getAsString()));
@@ -119,12 +127,12 @@ public final class FoodRules {
                 if (o.has("chefEffectTime")) c.chefEffectTime = Math.max(1, Math.min(10, o.get("chefEffectTime").getAsDouble()));
                 if (o.has("chefJob")) c.chefJob = o.get("chefJob").getAsString().trim();
                 int v = o.has("version") ? o.get("version").getAsInt() : 1;
-                if (v < 3) {   // 3.84: 옛 기본값(절반)이면 70% 로, 운영자가 고친 값은 그대로. 3.87: 요리사 음식 항목을 더해 다시 쓴다
+                if (v < 4) {   // 3.84: 옛 기본값(절반)이면 70% 로, 운영자가 고친 값은 그대로. 3.87: 요리사 음식 항목. 3.90.1: 포만감 배수(saturationFactor, 없으면 0.5)를 더해 다시 쓴다
                     if (v < 2 && Math.abs(c.factor - 0.5) < 1e-9) c.factor = 0.7;
-                    c.version = 3;
+                    c.version = 4;
                     Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(c.toJson()), StandardCharsets.UTF_8);
-                    RtShop.LOGGER.info("[rtshop] food_rules.json 을 새 판으로 고쳤습니다: 양산 음식은 원래의 {}% 만 찹니다, 요리사 음식 +{}% · 효과 시간 ×{}.",
-                            Math.round(c.factor * 100), Math.round(c.chefBonus * 100), c.chefEffectTime);
+                    RtShop.LOGGER.info("[rtshop] food_rules.json 을 새 판으로 고쳤습니다: 양산 음식은 허기 칸이 원래의 {}%, 포만감이 원래의 {}% 만 찹니다, 요리사 음식 +{}% · 효과 시간 ×{}.",
+                            Math.round(c.factor * 100), Math.round(c.saturationFactor * 100), Math.round(c.chefBonus * 100), c.chefEffectTime);
                 }
             } else {
                 Files.createDirectories(p.getParent());
@@ -139,13 +147,14 @@ public final class FoodRules {
     /** 이 음식이 양산 음식으로 줄어드는가. */
     public static boolean weak(ItemStack s) {
         Config c = get();
-        if (!c.enabled || s.isEmpty() || c.factor >= 1) return false;
+        if (!c.enabled || s.isEmpty() || (c.factor >= 1 && c.saturationFactor >= 1)) return false;
         ResourceLocation id = ForgeRegistries.ITEMS.getKey(s.getItem());
         return id != null && c.items.contains(id.toString());
     }
 
     /** 원래 nutrition 칸이 찰 음식에서 덜어 낼 칸 수 (적어도 1칸은 차게 둔다). */
     public static int cut(int nutrition) {
+        if (get().factor >= 1) return 0;
         int keep = (int) Math.max(1, Math.round(nutrition * get().factor));
         return Math.max(0, nutrition - keep);
     }
@@ -159,12 +168,11 @@ public final class FoodRules {
             FoodProperties food = used.getFoodProperties(sp);
             if (food == null || !weak(used)) return;
             int less = cut(food.getNutrition());
-            if (less <= 0) return;
-            // 방금 먹어서 찬 것에서 덜어 낸다 (포만감도 같은 비율로)
+            // 방금 먹어서 찬 것에서 덜어 낸다 (3.90.1: 포만감은 원래의 saturationFactor 배만 남긴다)
             var fd = sp.getFoodData();
-            fd.setFoodLevel(Math.max(0, fd.getFoodLevel() - less));
+            if (less > 0) fd.setFoodLevel(Math.max(0, fd.getFoodLevel() - less));
             float satGain = food.getNutrition() * food.getSaturationModifier() * 2F;
-            fd.setSaturation(Math.max(0F, Math.min(fd.getFoodLevel(), fd.getSaturationLevel() - satGain * (float) (1 - get().factor))));
+            fd.setSaturation(Math.max(0F, Math.min(fd.getFoodLevel(), fd.getSaturationLevel() - satGain * (float) (1 - get().saturationFactor))));
         } catch (Throwable ignored) {
         }
     }
@@ -176,13 +184,14 @@ public final class FoodRules {
             if (event.getLevel().isClientSide() || !(event.getEntity() instanceof ServerPlayer sp)) return;
             BlockState st = event.getLevel().getBlockState(event.getPos());
             if (!(st.getBlock() instanceof CakeBlock) || !st.hasProperty(CakeBlock.BITES)) return;
-            if (!weak(new ItemStack(st.getBlock().asItem())) || cut(2) <= 0) return;
+            if (!weak(new ItemStack(st.getBlock().asItem())) || (cut(2) <= 0 && get().saturationFactor >= 1)) return;
             if (sp.getItemInHand(event.getHand()).is(net.minecraft.tags.ItemTags.CANDLES)) return; // 초를 꽂는 것은 그대로
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.SUCCESS);
             if (!sp.canEat(false)) return;
             sp.awardStat(Stats.EAT_CAKE_SLICE);
-            sp.getFoodData().eat(2 - cut(2), 0.1F);
+            int slice = Math.max(1, 2 - cut(2));
+            sp.getFoodData().eat(slice, (float) (0.1 * 2 * get().saturationFactor / slice));   // 포만감 = 원래 한 조각(2 × 0.1 × 2)의 saturationFactor 배
             int bites = st.getValue(CakeBlock.BITES);
             event.getLevel().gameEvent(sp, GameEvent.EAT, event.getPos());
             if (bites < 6) {
