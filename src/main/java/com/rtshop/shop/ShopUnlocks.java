@@ -94,6 +94,11 @@ public final class ShopUnlocks {
                 "paladins:*staff*", "paladins:*wand*",
                 "irons_spellbooks:*staff*", "irons_spellbooks:*wand*", "irons_spellbooks:*cane*", "irons_spellbooks:lightning_rod"));
         public final List<String> craftExclude = new ArrayList<>();
+        /**
+         * 3.90 (P-8, 사용자 11-29 「가」): 직접 만들어 납품해야 하는 장비는 item_policy 의 조합법 금지(지팡이 · 상점에 오른 장비 · 모드 장비)에서 뺀다 —
+         * 모드팩에서는 Epic Fight 기본 무기 · 마법 지팡이의 조합법이 그 규칙으로 막혀 있어, 만들 수도 살 수도 없었다. recipeBan(이름으로 막은 것) · 터무니없이 센 장비는 그대로 막힌다.
+         */
+        public boolean craftRecipesOpen = true;
     }
 
     private static Config config;
@@ -127,6 +132,7 @@ public final class ShopUnlocks {
                 if (o.has("enabled")) c.enabled = o.get("enabled").getAsBoolean();
                 if (o.has("stackAmount")) c.stackAmount = Math.max(0, o.get("stackAmount").getAsInt());
                 if (o.has("deliveryPay")) c.deliveryPay = Math.max(0, Math.min(1, o.get("deliveryPay").getAsDouble()));
+                if (o.has("craftRecipesOpen")) c.craftRecipesOpen = o.get("craftRecipesOpen").getAsBoolean();
                 if (o.has("stackAmounts") && o.get("stackAmounts").isJsonObject()) {
                     c.stackAmounts.clear();
                     for (Map.Entry<String, JsonElement> en : o.getAsJsonObject("stackAmounts").entrySet()) {
@@ -163,6 +169,7 @@ public final class ShopUnlocks {
         help.add("deliveryPay: 납품으로 치는 몫에 주는 값 (평소 매입가에 곱함, 0.25 = 25%). 구매가 열린 뒤에 파는 것은 평소대로 받습니다.");
         help.add("craftCategories 의 품목 가운데 craftItems 에 맞는 것: 직접 만든 적이 있고(조합대 · 대장장이 작업대, 게임 통계) 그것 하나를 팔면 살 수 있습니다.");
         help.add("  만드는 방법(조합대 · 대장장이 작업대 조합법)이 없는 것은 어떻게 얻었든 하나를 팔면 됩니다. craftExclude 는 뺄 것.");
+        help.add("craftRecipesOpen (3.90): true 면 직접 만들어 납품해야 하는 장비의 조합법을 item_policy 의 '지팡이 · 상점에 오른 장비 · 모드 장비는 못 만든다' 규칙에서 빼 줍니다 (만들 수 있어야 납품할 수 있으므로). false 면 그 규칙대로 막힙니다 — 그때는 구한 것 하나를 팔면 열립니다.");
         help.add("이름 형식: \"모드:이름\", * 는 아무 글자. 뒤에 @구분,구분 을 붙이면 그 구분에서만 (예: \"epicfight:*@weapon,ranged\").");
         help.add("enabled: false 면 모두 그냥 살 수 있습니다. OP: /rtshop unlocks <플레이어> (보기 · all · reset · <아이템>)");
         o.add("_help", help);
@@ -179,6 +186,7 @@ public final class ShopUnlocks {
         o.add("craftCategories", arr(c.craftCategories));
         o.add("craftItems", arr(c.craftItems));
         o.add("craftExclude", arr(c.craftExclude));
+        o.addProperty("craftRecipesOpen", c.craftRecipesOpen);
         return o;
     }
 
@@ -282,6 +290,25 @@ public final class ShopUnlocks {
     // ------------------------------------------------------------------ 만드는 법이 있는가 · 만든 적이 있는가
 
     private static RecipeManager craftOwner;
+
+    /** 조합법이 바뀌었다 (RecipeRules.apply 가 같은 RecipeManager 의 내용을 갈아 끼움): 만들 수 있는 것을 다시 센다. */
+    public static synchronized void recipesChanged() {
+        craftOwner = null;
+    }
+
+    /** 상점들에서 「직접 만들어 납품」 규칙이 걸린 장비 (조합법 금지에서 뺄 것). 규칙이 꺼져 있으면 비어 있다. */
+    public static Set<Item> craftGated(Iterable<ShopData> shops) {
+        Set<Item> out = new HashSet<>();
+        Config c = config();
+        if (!c.enabled || !c.craftRecipesOpen || shops == null) return out;
+        for (ShopData shop : shops) {
+            if (shop == null || !c.shops.contains(shop.id)) continue;
+            for (ShopData.Entry e : shop.entries) {
+                if (!e.stack.isEmpty() && kind(shop, e) == Kind.CRAFT) out.add(e.stack.getItem());
+            }
+        }
+        return out;
+    }
     private static final Set<Item> CRAFTABLE = new HashSet<>();
 
     /** 조합대 · 대장장이 작업대 조합법으로 만들 수 있는가 (모드의 조합대 조합법 포함). */

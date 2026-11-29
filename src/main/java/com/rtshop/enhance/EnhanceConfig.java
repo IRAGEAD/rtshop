@@ -172,7 +172,7 @@ public final class EnhanceConfig {
     public JsonObject toJson() {
         JsonObject o = new JsonObject();
         JsonArray help = new JsonArray();
-        help.add("장비 강화 설정. 강화 모루(대장장이에게서 삼)에 장비를 올리고 망치로 두드려 강화합니다.");
+        help.add("장비 강화 설정. 강화 모루(마을에 하나, 운영자가 세움)에 장비를 올리고 망치로 두드려 강화합니다.");
         help.add("levels: 목표 단계(1~11)마다 success(성공)·maintain(유지)·damage(손상: 단계 하락)·destroy(파괴) 확률(%), gold(드는 Gold), materials(재료).");
         help.add("materials: {item: 아이템 ID 또는 #묶음, count}. 묶음은 groups 의 아이템 중 아무거나 섞어서 씁니다. 설치되지 않은 모드의 재료는 빼고 계산합니다.");
         help.add("손상 방지권은 손상을 유지로, 파괴 방지권은 파괴를 손상으로 바꿉니다 (강화 보호권은 둘 다). 방지권은 시도할 때마다 1장 씁니다.");

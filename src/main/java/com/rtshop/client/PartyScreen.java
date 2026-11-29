@@ -87,7 +87,7 @@ public class PartyScreen extends Screen {
         g.fill(x, y, x + w, y + h, kind == 3 ? GOLD_LO : hover ? GOLD_HI : GOLD);
         g.fill(x + 1, y + 1, x + w - 1, y + h - 1, fill);
         int tw = RaidText.w(font, label, RaidText.SANS);
-        RaidText.draw(g, font, label, RaidText.SANS, x + (w - tw) / 2, y + (h - 8) / 2, kind == 3 ? DIM : CREAM);
+        RaidText.draw(g, font, label, RaidText.SANS, x + (w - tw) / 2, y + (h - 8) / 2 + 2, kind == 3 ? DIM : CREAM);
         if (kind != 3 && run != null) hits.add(new Hit(x, y, w, h, run));
     }
 

@@ -438,6 +438,8 @@ public final class ItemPolicy {
         final List<Map.Entry<Pat, Double>> factors = new ArrayList<>();
         volatile Set<Item> boss = Set.of();
         volatile Set<Item> listed = Set.of();
+        /** 3.90 (P-8): 장비 상인에게 「직접 만들어 납품」해야 하는 장비 — 만들 수 있어야 하므로 지팡이 · 상점에 오른 장비 · 모드 장비 규칙으로는 조합법을 막지 않는다. */
+        volatile Set<Item> craftGated = Set.of();
         final Map<Item, Boolean> gear = new ConcurrentHashMap<>(), staff = new ConcurrentHashMap<>(), gun = new ConcurrentHashMap<>(),
                 extreme = new ConcurrentHashMap<>();
 
@@ -513,6 +515,7 @@ public final class ItemPolicy {
         if (old != null) {
             s.boss = old.boss;
             s.listed = old.listed;
+            s.craftGated = old.craftGated;
         }
         state = s;
     }
@@ -808,6 +811,19 @@ public final class ItemPolicy {
 
     /** 이 조합법을 막는 까닭 (막지 않으면 null). */
     public static String recipeReason(ResourceLocation recipe, ResourceLocation output) {
+        return recipeReason(recipe, output, true);
+    }
+
+    /**
+     * 값 계산이 보는 "막힌 조합법인가" (3.90, P-8): 납품 해금 때문에 조합법을 풀어 준 장비도 값은 전과 같게 둔다
+     * (「만들면 훨씬 싼데 비싸게 팔던 품목」 규칙이 그 장비의 상점가를 내리지 않게 — 값은 사용자가 고른 뒤에만 바꾼다).
+     */
+    public static boolean recipeBannedForPricing(ResourceLocation recipe, ResourceLocation output) {
+        return recipeReason(recipe, output, false) != null;
+    }
+
+    /** craftGate = 납품 해금의 「직접 만들어야 하는 장비」를 금지에서 빼 주는가 (게임의 조합법에는 true, 값 계산에는 false). */
+    public static String recipeReason(ResourceLocation recipe, ResourceLocation output, boolean craftGate) {
         State s = st();
         if (!s.c.enabled) return null;
         if (recipe != null && s.c.recipeBanMods.contains(recipe.getNamespace())) return "mod";
@@ -818,6 +834,7 @@ public final class ItemPolicy {
         if (s.recipeBan.hit(output)) return "ban";
         Item item = item0;
         if (item == null || item == Items.AIR || s.boss.contains(item)) return null;
+        if (craftGate && s.craftGated.contains(item)) return null;   // 3.90 (P-8): 만들어 납품해야 살 수 있는 장비는 만들 수 있어야 한다
         if (s.c.recipeBanStaffs && staff(item)) return "staff";
         if (ours(output) || (vanilla(output) && !s.c.vanillaGearToo)) return null;
         if (s.c.recipeBanListedGear && s.listed.contains(item)) return "listed";
@@ -1025,6 +1042,11 @@ public final class ItemPolicy {
             RtShop.LOGGER.warn("[rtshop] 상점·뽑기에 오른 장비를 모으지 못했습니다: {}", t.toString());
         }
         s.listed = Set.copyOf(listed);
+        try {
+            s.craftGated = Set.copyOf(com.rtshop.shop.ShopUnlocks.craftGated(loaded.shops.values()));
+        } catch (Throwable t) {
+            RtShop.LOGGER.warn("[rtshop] 납품 해금 장비를 모으지 못했습니다: {}", t.toString());
+        }
         if (server == null) return;
         try {
             RecipeRules.apply(server, RecipeRules.get());
@@ -1109,6 +1131,11 @@ public final class ItemPolicy {
         return st().boss.size();
     }
 
+    /** 점검용: 납품 해금 때문에 조합법을 풀어 준 장비. */
+    public static Set<Item> craftGatedForTest() {
+        return st().craftGated;
+    }
+
     public static int listedCountForTest() {
         return st().listed.size();
     }
@@ -1143,6 +1170,14 @@ public final class ItemPolicy {
         for (Map.Entry<String, Set<String>> e : RECIPES.entrySet()) {
             out.add("- " + e.getKey() + " " + e.getValue().size() + "종 " + byMod(e.getValue()) + ": " + String.join(", ", e.getValue()));
         }
+        // 3.90 (P-8): 납품 해금의 「직접 만들어야 하는 장비」 가운데, 그 덕에 조합법 금지에서 빠진 것 (다른 규칙으로는 막혔을 것)
+        Set<String> opened = new TreeSet<>();
+        for (Item i : s.craftGated) {
+            ResourceLocation rid = id(i);
+            if (rid != null && recipeReason(null, rid, false) != null && recipeReason(null, rid, true) == null) opened.add(rid.toString());
+        }
+        out.add("");
+        out.add("## 납품 해금 때문에 조합법을 풀어 준 장비 " + opened.size() + "종 " + byMod(opened) + " (shop_unlocks.json craftRecipesOpen): " + String.join(", ", opened));
         Set<String> sold = new HashSet<>();
         for (ShopData shop : loaded.shops.values()) {
             for (ShopData.Entry e : shop.entries) if (e.buyable) sold.add(String.valueOf(id(e.stack.getItem())));

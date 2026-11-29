@@ -325,7 +325,7 @@ public final class PartyClient {
             else if (wheelPick >= 0) sendPing(KINDS[wheelPick]);
             wheel = false;
         }
-        wheelOpen = down && wheel;
+        wheelOpen = down && wheel || wheelForced;
         wasDown = down;
         while (ClientModEvents.PING_KEY.consumeClick()) {
             // 누른 횟수는 쓰지 않는다 (누르고 있는 동안을 본다)
@@ -485,14 +485,18 @@ public final class PartyClient {
             g.fill(x - 1, y - 1, x + w + 1, y + h + 1, sel ? 0xFFF6DC96 : 0xFF785824);
             g.fill(x, y, x + w, y + h, sel ? 0xF046321E : 0xE622170F);
             diamond(g, x + 9, y + h / 2F, 5F, 0xFF221710, 0xFF000000 | col);
-            RaidText.draw(g, mc.font, kindName(KINDS[i]), RaidText.SANS, x + 18, y + 4, sel ? 0xFFFFFFFF : 0xFFF2E6C8);
+            RaidText.draw(g, mc.font, kindName(KINDS[i]), RaidText.SANS, x + 18, y + 5, sel ? 0xFFFFFFFF : 0xFFF2E6C8);
         }
         g.pose().popPose();
     }
 
     /** 점검용: 바퀴를 연 것처럼 보인다. */
     public static void wheelForTest(boolean open, int pick) {
+        wheelForced = open;
         wheelOpen = open;
         wheelPick = pick;
     }
+
+    /** 점검용: 키를 누르지 않아도 바퀴를 열어 둔다. */
+    private static volatile boolean wheelForced;
 }

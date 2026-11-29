@@ -43,6 +43,54 @@ final class Test390 {
         Test389.step("boss scaling by fighters", () -> scaling(server, level, a, b, gx, y, gz));
         Test389.step("boss retry ticket", () -> retry(server, level, a, b, gx, y, gz));
         Test389.step("party window and pings", () -> party(server, level, a, b));
+        Test389.step("gear you must craft can be crafted", () -> craftGate(server));
+    }
+
+    // ------------------------------------------------------------------ P-8 납품 해금의 「직접 만들어야 하는 장비」는 만들 수 있어야 한다
+
+    private static void craftGate(MinecraftServer server) {
+        if (com.rtshop.shop.ShopServer.loaded() == null) return;
+        java.util.Collection<com.rtshop.shop.ShopData> shops = com.rtshop.shop.ShopServer.loaded().shops.values();
+        com.rtshop.shop.ShopUnlocks.setConfigForTest(new com.rtshop.shop.ShopUnlocks.Config());
+        try {
+            java.util.Set<net.minecraft.world.item.Item> gated = com.rtshop.shop.ShopUnlocks.craftGated(shops);
+            com.rtshop.shop.ShopUnlocks.Config off = new com.rtshop.shop.ShopUnlocks.Config();
+            off.craftRecipesOpen = false;
+            com.rtshop.shop.ShopUnlocks.setConfigForTest(off);
+            int offSize = com.rtshop.shop.ShopUnlocks.craftGated(shops).size();
+            com.rtshop.shop.ShopUnlocks.setConfigForTest(new com.rtshop.shop.ShopUnlocks.Config());
+            check("3.90 P-8 the gear the Equipment Merchant only sells after you craft and deliver one is collected (iron sword among it); shop_unlocks.json craftRecipesOpen=false leaves the old recipe rules alone",
+                    gated.contains(net.minecraft.world.item.Items.IRON_SWORD) && !gated.contains(net.minecraft.world.item.Items.IRON_INGOT) && offSize == 0, gated.size() + " off=" + offSize);
+            // 게임에 실제로 걸린 것: 그 장비들 가운데 만들 수 없는 것이 (원래 조합법이 없는 것 말고는) 없어야 한다
+            java.util.Set<net.minecraft.world.item.Item> live = com.rtshop.rules.ItemPolicy.craftGatedForTest();
+            int opened = 0, stillBanned = 0, craftable = 0;
+            StringBuilder bad = new StringBuilder();
+            for (net.minecraft.world.item.Item it : live) {
+                net.minecraft.resources.ResourceLocation id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(it);
+                if (id == null) continue;
+                boolean priced = com.rtshop.rules.ItemPolicy.recipeBannedForPricing(null, id), banned = com.rtshop.rules.ItemPolicy.recipeBanned(null, id);
+                if (priced && !banned) opened++;
+                if (banned) {
+                    String why = com.rtshop.rules.ItemPolicy.recipeReason(null, id);
+                    if (!"ban".equals(why) && !"extreme".equals(why)) {
+                        stillBanned++;
+                        if (bad.length() < 200) bad.append(id).append('=').append(why).append(' ');
+                    }
+                }
+                if (com.rtshop.shop.ShopUnlocks.craftable(server, it)) craftable++;
+            }
+            boolean pack = net.minecraftforge.fml.ModList.get().isLoaded("epicfight") && net.minecraftforge.fml.ModList.get().isLoaded("wizards");
+            net.minecraft.world.item.Item tachi = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("epicfight", "iron_tachi"));
+            net.minecraft.world.item.Item wand = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("wizards", "wand_novice"));
+            boolean packOk = !pack || (opened >= 20 && live.contains(tachi) && live.contains(wand)
+                    && com.rtshop.shop.ShopUnlocks.craftable(server, tachi) && com.rtshop.shop.ShopUnlocks.craftable(server, wand));
+            check("3.90 P-8 that gear is left out of the 'staffs, listed gear and mod gear can't be crafted' rules, so it can really be crafted (in the pack: Epic Fight base weapons and the mage staffs and wands); "
+                            + "prices still see those recipes as before, so no shop price moves",
+                    live.contains(net.minecraft.world.item.Items.IRON_SWORD) && stillBanned == 0 && packOk && com.rtshop.shop.ShopUnlocks.craftable(server, net.minecraft.world.item.Items.IRON_SWORD),
+                    "gated=" + live.size() + " opened=" + opened + " craftable=" + craftable + " stillBanned=" + stillBanned + " " + bad + " pack=" + pack);
+        } finally {
+            com.rtshop.shop.ShopUnlocks.setConfigForTest(null);
+        }
     }
 
     // ------------------------------------------------------------------ M-36 파티 화면 · 핑 (서버 쪽)

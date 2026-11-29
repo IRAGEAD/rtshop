@@ -1170,7 +1170,7 @@ public final class ShopLoader {
             String recipe = String.valueOf(res.costRecipe.get(id));
             ResourceLocation rid = ResourceLocation.tryParse(recipe);
             ResourceLocation oid = ResourceLocation.tryParse(id);
-            if (rid == null || oid == null || com.rtshop.rules.ItemPolicy.recipeBanned(rid, oid)) {
+            if (rid == null || oid == null || com.rtshop.rules.ItemPolicy.recipeBannedForPricing(rid, oid)) {
                 continue;
             }
             lowered.add(id + " " + p.price + "→" + fair);
@@ -1682,7 +1682,7 @@ public final class ShopLoader {
         try {
             ResourceLocation rid = ResourceLocation.tryParse(r.id);
             ResourceLocation out = r.outputs.isEmpty() ? null : ResourceLocation.tryParse(r.outputs.get(0).item);
-            return rid == null || !com.rtshop.rules.ItemPolicy.recipeBanned(rid, out);
+            return rid == null || !com.rtshop.rules.ItemPolicy.recipeBannedForPricing(rid, out);
         } catch (Throwable t) {
             return true;
         }

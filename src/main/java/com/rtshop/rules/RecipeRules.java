@@ -277,6 +277,7 @@ public final class RecipeRules {
             }
         }
         rm.replaceRecipes(out);
+        com.rtshop.shop.ShopUnlocks.recipesChanged();
         lastDisabled = off;
         lastCustom = made;
         RtShop.LOGGER.info("[rtshop] 조합법 규칙 적용: 막음 {}, 직접 만든 것 {}", off, made);
