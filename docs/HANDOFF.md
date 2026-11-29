@@ -10,7 +10,7 @@
 
 [먼저 읽을 것]
 1. docs/HANDOFF.md — 1절 약속, 2절 올리는 법(시험 · 배포 · jar 받기), 3절 글 생성기, 4절 지금 상태, 7절 함정
-2. docs/worklist.md — 요청 기록 (맨 아래가 최신, 「3.89.0 에서 한 것」까지 끝남)
+2. docs/worklist.md — 요청 기록 (맨 아래가 최신, 「3.90.0 에서 한 것」까지 끝남)
 3. docs/review_checklist.md — 내가 직접 확인할 목록
 
 [약속]
@@ -24,15 +24,13 @@
 - 보조 에이전트는 쓰지 마. 칭호 패시브 수치 상향은 취소된 요청이야.
 
 [지금 상태]
-- 3.89.0 까지 배포했어 (장비 상인 납품 해금 · 강화 모루와 룬 제단을 상점에서 빼기 · 플레이어 데이터 초기화 명령 /rtshop wipeplayers).
-- main 에서 v5-next36 가지를 새로 만들어서 시작해 줘.
+- 3.90.0 까지 배포했어 (불씨의 비석 리더보드 · 파티 화면/HUD 세 모양/윤곽/핑 · 카스 = Bosses of Mass Destruction 의 밤의 망령 · 보스 재도전권 · 인원별 보스 보정 · 납품 해금 장비의 조합법 풀기 · 안내서/대사 정리).
+- main 에서 v5-next37 가지를 새로 만들어서 시작해 줘.
 - 기본 시험의 화면 점검에서 늘 나오는 실패 5건(강화 룬 판 1건 · 마법 뽑기 4건)은 모드가 없는 환경이라 생기는 것이니 그대로 둬.
 
 [이번에 할 일]
-1. 리더보드 「아 · 불씨의 비석」 만들기 — 이미 고른 시안 tools/gen_leaderboard_mock6.py 그대로 (모양은 HANDOFF 4절 3.87 항목)
-2. M-36 파티 화면 · 윤곽 · 핑 — 시안 그림부터 보여 주고, 내가 고르면 만들기
-3. M-20 나머지
-4. 술집(Tavern) 칵테일이 남는 게 커 보이는 문제(3.88 보고)는 고칠지 먼저 나에게 물어봐 줘
+1. docs/review_390.md 의 「2. 사용자가 정해 주면 좋은 것」 가운데 내가 고른 것 고치기 (아래에 적을게)
+2. (내가 적을 새 요청)
 ```
 
 ## 1. 사용자와의 약속 (꼭 지킬 것)
@@ -93,6 +91,37 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   - 용어: Surveyor(조사대원), Survey Corps, the Order (of the Embers), Memory Gate, First Flame, Undying Ember, the Chronicle, Ashen Band, Captain Roran, Archivist Isabel, Elder Erwin, Oscar the Fisher, Bram the Smith, Haru the Town Clerk, name tag(명패), Hors, Helvar, Sirok, Skor, Nerakyss, Malkuth, Geburah, Chesed, Belloc, Orel, Isle of Dawn, Underworld Arena, King of the Furnace, Ignited Revenant, tomb chamber, Island of the Scale. "[모드] …" 머리와 `{key:…}` 는 그대로 둡니다.
 
 ## 4. 지금 상태
+
+- **(11-29 __TIME__) 3.90.0 올림 · 보냄 — 11-29 요청 (17:44 · 17:45 · 18:03 · 18:12 · 18:26 + 물음 18:5x): M-22 · M-36 · P-1 ~ P-8** (worklist 의 「3.90.0 에서 한 것」, 점검 목록 3.90, 점검 보고 docs/review_390.md).
+  시험 run __RUN__ (__SHA__): 모드팩 서버 __FPS__ · 화면 __FPC__ · 셰이더 8 모두 통과, 기본 서버 __BS__ · 화면 늘 그런 5건, integration 통과.
+  - **CI 모드팩에 Bosses of Mass Destruction 1.1.2 (941573 / 5067728) + CerbonsAPI 1.1.0 (955605 / 5050080) 를 더함** (.github/scripts/pack_files.json).
+    fullpack.py 는 파일 번호 자리에 "forge-1.20.1" 같은 글을 적으면 cfwidget 으로 가장 새 파일을 찾는다 (로그의 `RESOLVED <프로젝트> <파일> <이름>` 을 보고 번호로 고정할 것).
+    **사용자의 모드팩에도 이 둘이 들어가야 카스가 밤의 망령으로 나온다** (없으면 소환사).
+  - 불씨의 비석: rank/LeaderboardBlock (FACING + PART 0..5, 2 × 3, 첫 칸에만 블록 엔티티) · LeaderboardBlockEntity (100틱마다 Ranks.boardJson, 바뀔 때만 보냄) ·
+    client/LeaderboardRenderer (전부 BER: entityCutoutNoCull 몸 + eyes 발광 + 세계 속 글씨 RaidText.SERIF, phase() = 종목 · 흩어짐 · 타오름). 그림 tools/gen_leaderboard_art.py.
+    시안(mock6)은 거의 네모인데 블록은 2 × 3 이라 줄 간격을 세로로 늘렸다 — 사용자에게 3칸 너비 판을 원하는지 물어 둠.
+  - 파티 (M-36): net/PartyActionPacket (C2S: OPEN · CREATE · INVITE · ACCEPT · DECLINE · LEAVE · KICK · PROMOTE · CANCEL · PING) → Party.handleAction, ShopNet PROTOCOL 25.
+    client/PartyClient (members · 핑 · 윤곽 색 · 키: PARTY_KEY 기본 P, PING_KEY 기본 마우스 가운데 — 짧게 = 여기로, 220ms 넘게 = 바퀴) · PartyScreen (두 판) · PartyHud (plate · slim · medal, client.json partyHudStyle).
+    Party.view 에 color(파티 안의 차례) · 자리 · eid, Party.ping (종류 넷, pingBurst 2 / pingWindowSeconds 3, pingRange 128, 같은 차원의 파티원에게).
+    윤곽: mixin/PartyGlowMixin (priority 1500, HEAD + RETURN) · PartyGlowEarlyMixin (priority 400, HEAD) → PartyClient.hook(entity) 가 pendingOutline 을 적고,
+    PartyGlowColorMixin (OutlineBufferSource 의 (IIII)V) 이 그 색으로 바꾼다. **이름 대신 꼴로 찾는다**: `method = "*(Lnet/minecraft/world/entity/Entity;)Z"` (refmap 이 없어 SRG 이름을 몰라도 됨).
+  - 카스 (P-1 ~ P-3): compat/BomdRules (EntityJoinLevelEvent 로 세 보스 · 영혼의 별 · 기억의 문 밖의 리치를 막음, 설정은 리플렉션으로 eternalNighttime · summonMechanic 끔, bomd.json),
+    StoryArena 의 lich spec("curse", 26, 26) · BOSS_NAMES (rtshop.boss.kas) · onExplosion (구역 안 폭발은 블록을 부수지 않음 — 혜성), story_1_29 의 목표는 모드가 있으면 lich · 없으면 evoker,
+    item_policy.json 10판 (bosses_of_mass_destruction 전부 금지) · StructureRarity OFF_VERSION 2.
+  - 보스 재도전권 (P-4): story/BossRetry (PERSISTED NBT rtshop_boss_retry, record 는 죽을 때 · use = FAILED/USED/FREE) · item/BossRetryItem · general_retry.json 15,000 G ·
+    story_arenas.json retryMinutes 10 · retryFreeWhenOver true (끝난 싸움은 표를 쓰지 않고 다시 엶).
+  - 인원별 보스 보정 (P-5): party/BossScale (TAG rtshop_party_scale, 체력은 받는 피해를 healthMul 로 나눔 — 최대 체력 한도 1024 를 피하려고, 공격은 보스가 주는 피해에 곱함, 레이드 보스는 뺌),
+    party.json bossScale · bossHealthPerMember 0.5 · bossDamagePerMember 0.05 · bossScaleRadius 64.
+  - 납품 해금 고침 (P-8): ShopUnlocks.craftGated → ItemPolicy.State.craftGated (afterShops 에서 채움) → recipeReason 이 staff · listed · gear 로 막지 않음. 값 계산은 recipeBannedForPricing (예전과 같은 값).
+    ShopUnlocks.noWay = 만들 수 없고 lootBanned 인 것은 잠그지 않음 (모드팩: 목검 · 우치가타나 · 번개 막대). shop_unlocks.json 2판: craftExclude 에 irons_spellbooks:wandering_* · craftRecipesOpen.
+    RecipeRules.apply 끝에서 ShopUnlocks.recipesChanged() (같은 RecipeManager 의 내용을 갈아 끼우므로 캐시를 비움).
+  - 글 (P-7): 안내서 23판 · dialogue.json 22판 · tutorial.json · job_quests.json (직접 고침) · en2/p1197.py.
+  - 함정: mixin 의 HEAD 는 priority 가 **낮은** 쪽이 먼저 돈다고 보고 둘(400 · 1500)을 걸었다 — 모드팩에 Minecraft.shouldEntityAppearGlowing 에 끼어드는 다른 모드가 있다 (겨눈 몹에 윤곽).
+    화면 시험에서 `mc.shouldEntityAppearGlowing(e)` 를 직접 부른 값은 그 모드 때문에 믿을 수 없다 → 그리는 동안의 답(PartyClient.lastOutlinedId · lastOutlinedColor)으로 확인한다.
+  - 함정: 화면 시험에서 본보기 파티 자료를 넣을 때는 PartyHud.holdForTest 를 켠다 (서버가 보내는 진짜 자료가 덮어씀 — 기본 시험에서는 우연히 통과하고 모드팩에서만 실패했다).
+  - 함정: item_policy.json 의 판을 올리는 이주가 "옛 판 파일은 그대로"를 보던 옛 점검과 부딪혔다 (sp6.gachaBan.isEmpty → contains 로 고침). 납품 해금 뒤에는 "상점에 오른 장비는 못 만든다" 점검이
+    craftRecipesOpen 을 끄고 봐야 한다 (SelfTest 3.90 주석).
+  **다음**: docs/review_390.md 2절에서 사용자가 고르는 것 (대검 · 원석 다이아몬드 매입가 · 카스 난이도 · 보스 처치 인정 기준 · 재도전권), 불씨의 비석 3칸 너비 판(원하면), M-20 남은 증상(있으면).
 
 - **(11-29 17:40) 3.89.0 올림 · 보냄 — 11-29 요청 (15:52 · 16:04 · 16:24 · 16:25 · 16:29): N-22 ~ N-27** (worklist 의 「3.89.0 에서 한 것」, 점검 목록 3.89).
   시험 run 46239092952 (7d8cf2b9): 모드팩 서버 1123 · 화면 384 · 셰이더 8 모두 통과, 기본 서버 1034 · 화면 늘 그런 5건, integration 1054.
