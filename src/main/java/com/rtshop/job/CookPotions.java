@@ -78,10 +78,10 @@ public final class CookPotions {
     public static final float MANA_NOW = 80F, MANA_PER_SECOND = 10F;
     public static final int MANA_TICKS = 30 * 20;
     /** 힘의 물약: 공격력 +20% (1분) · 지속 힘의 물약: +30% (5분). MULTIPLY_TOTAL, 단계(0 · 1)마다 따로 정한 값. */
-    public static final double MIGHT_NOW = 0.20, MIGHT_LONG = 0.30;
+    public static final double MIGHT_BONUS_NOW = 0.20, MIGHT_BONUS_LONG = 0.30;
     public static final int MIGHT_NOW_TICKS = 60 * 20, MIGHT_LONG_TICKS = 300 * 20;
     /** 신속의 물약: 이동 속도 +25% (90초) · 지속 신속의 물약: +35% (5분). */
-    public static final double SWIFT_NOW = 0.25, SWIFT_LONG = 0.35;
+    public static final double SWIFT_BONUS_NOW = 0.25, SWIFT_BONUS_LONG = 0.35;
     public static final int SWIFT_NOW_TICKS = 90 * 20, SWIFT_LONG_TICKS = 300 * 20;
     /** 육수 냄비에서 끓는 시간 (틱): 즉시형 30초 · 지속형 60초. */
     public static final int BREW_NOW_TICKS = 30 * 20, BREW_LONG_TICKS = 60 * 20;
@@ -141,23 +141,23 @@ public final class CookPotions {
     /** 힘: 공격력 +20% (0단계) · +30% (1단계). */
     public static final class Might extends Tiered {
         public Might() {
-            super(0xE89A3C, MIGHT_NOW, MIGHT_LONG);
+            super(0xE89A3C, MIGHT_BONUS_NOW, MIGHT_BONUS_LONG);
         }
     }
 
     /** 신속: 이동 속도 +25% (0단계) · +35% (1단계). */
     public static final class Swiftness extends Tiered {
         public Swiftness() {
-            super(0x3FC8A8, SWIFT_NOW, SWIFT_LONG);
+            super(0x3FC8A8, SWIFT_BONUS_NOW, SWIFT_BONUS_LONG);
         }
     }
 
     public static final RegistryObject<MobEffect> MENDING = EFFECTS.register("cook_mending", Mending::new);
     public static final RegistryObject<MobEffect> MANA_FLOW = EFFECTS.register("cook_mana_flow", ManaFlow::new);
     public static final RegistryObject<MobEffect> MIGHT = EFFECTS.register("cook_might", () -> new Might()
-            .addAttributeModifier(Attributes.ATTACK_DAMAGE, "6b1f4c2e-8a3d-4f6e-9c21-87d4e5a3b187", MIGHT_NOW, AttributeModifier.Operation.MULTIPLY_TOTAL));
+            .addAttributeModifier(Attributes.ATTACK_DAMAGE, "6b1f4c2e-8a3d-4f6e-9c21-87d4e5a3b187", MIGHT_BONUS_NOW, AttributeModifier.Operation.MULTIPLY_TOTAL));
     public static final RegistryObject<MobEffect> SWIFTNESS = EFFECTS.register("cook_swiftness", () -> new Swiftness()
-            .addAttributeModifier(Attributes.MOVEMENT_SPEED, "a4c2e8f1-3b7d-4e9a-8c16-5d2f7b9e1a64", SWIFT_NOW, AttributeModifier.Operation.MULTIPLY_TOTAL));
+            .addAttributeModifier(Attributes.MOVEMENT_SPEED, "a4c2e8f1-3b7d-4e9a-8c16-5d2f7b9e1a64", SWIFT_BONUS_NOW, AttributeModifier.Operation.MULTIPLY_TOTAL));
 
     // ------------------------------------------------------------------ 물약 아이템
 
