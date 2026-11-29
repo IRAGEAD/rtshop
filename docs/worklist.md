@@ -1257,3 +1257,6 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - P-8 ✔ 납품 해금의 「직접 만들어야 하는 장비」(모드팩: Epic Fight 기본 무기 31 · 마법 지팡이/완드 27)는 조합법 금지에서 뺌, 만들 수도 구할 수도 없는 것(조합법 없음 + 전리품에서 빠짐 — 모드팩: Epic Fight 목검 · 우치가타나, Iron's 번개 막대)은 잠그지 않음 (noWay), 이름에 wand 가 든 「떠도는 마법사」 방어구는 납품 대상에서 뺌 (shop_unlocks.json 2판) (ShopUnlocks.craftGated → ItemPolicy.recipeReason,
   shop_unlocks.json craftRecipesOpen). 값 계산은 recipeBannedForPricing 으로 전과 같게 (상점가 변동 없음)
 - P-6 → 3.90 을 올린 뒤 보고 (고칠 것은 먼저 물음)
+
+요청 (11-29 23:04, 점검 보고 2-1 의 답): "대검들만 상점 전용으로 수정하자." → 「나」
+- P-9 · Epic Fight 대검(나무 · 돌 · 철 · 금 · 다이아몬드 · 네더라이트)은 납품 해금 대상에서 뺌 → 조합법은 다시 막히고, 납품 없이 예전 값으로 상점에서 삼 (shop_unlocks.json 3판 craftExclude `epicfight:*greatsword*`), 3.90.1 — 작업 가지 v5-next37
