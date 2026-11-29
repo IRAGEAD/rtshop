@@ -46,6 +46,7 @@ final class Test390 {
         Test389.step("gear you must craft can be crafted", () -> craftGate(server));
         Test389.step("editing one price in the shop editor", () -> editorPrice(server));
         Test389.step("mass-produced food: saturation only", () -> stapleSaturation(server));
+        Test389.step("weapon gauges kept across a weapon switch (names)", Test390::gaugeNames);
     }
 
     // ------------------------------------------------------------------ P-8 납품 해금의 「직접 만들어야 하는 장비」는 만들 수 있어야 한다
@@ -105,6 +106,21 @@ final class Test390 {
         } finally {
             com.rtshop.shop.ShopUnlocks.setConfigForTest(null);
         }
+    }
+
+    // ------------------------------------------------------------------ P-14 (3.90.1) 무기를 바꿔 들어도 남는 게이지 · 스택 칸
+
+    private static void gaugeNames() {
+        String[] keep = {"scythe_blood_power", "stack", "stacks", "lunar_eclipse_stack", "power", "combo", "strenght", "stage", "cycle", "current_puncture_chance", "combo_counter"};
+        String[] drop = {"charge_ticks", "cooldown", "cooldown_1", "murasama_zansetsu_timer", "last_active", "key1_press_timer", "target_id", "entity_id", "buff_end_tick",
+                "darkness_portal_timer", "saved_elapsed_time", "vengence_duration", "tick_record", "weapon_guard_restore_tick", "jump_count", "melody_index", ""};
+        StringBuilder bad = new StringBuilder();
+        for (String k : keep) if (!com.rtshop.compat.EfStacks.keeps(k)) bad.append("should keep ").append(k).append("; ");
+        for (String k : drop) if (com.rtshop.compat.EfStacks.keeps(k)) bad.append("should drop ").append(k).append("; ");
+        boolean ef = net.minecraftforge.fml.ModList.get().isLoaded("epicfight");
+        check("3.90.1 P-14 a weapon's own gauge and stack slots (Crimson Moon's blood power, Weapons of Miracles' stacks ...) are the ones remembered across a weapon switch; "
+                        + "timers, cooldowns, key presses and targets are not; the skill-data access is ready when Epic Fight is installed",
+                bad.length() == 0 && com.rtshop.compat.EfStacks.dataReady() == ef, bad + " ef " + ef + " ready " + com.rtshop.compat.EfStacks.dataReady() + " " + com.rtshop.compat.EfStacks.dataFailure);
     }
 
     // ------------------------------------------------------------------ P-12 (3.90.1) 양산 음식: 허기 칸 70% 그대로, 포만감만 원래의 50%

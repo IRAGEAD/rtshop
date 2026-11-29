@@ -1307,3 +1307,11 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 
 요청 (11-30 01:41): "무기들 중 crimson moon과 같이 %나 스택 등을 쌓아 특수 스킬을 사용할 수 있는 무기들은 이 %나 스택이 무기를 내려놓거나 다른 아이템을 들었다가 그 무기를 들어도 유지되게 해줘."
 - P-14 · 게이지(%) · 스택을 쌓아 특수 기술을 쓰는 무기(크림슨 문 등): 무기를 내려놓거나 다른 물건을 들었다가 다시 들어도 게이지 · 스택 유지
+
+### 3.90.1 에서 한 것 (4) — 요청 11-30 01:41
+- P-14 ✔ 진홍의 달(Nightfall `efn:crimson_moon`, 기술 efn:scythe_skill)의 "피의 힘 %"는 Epic Fight 의 기본 스택 · 게이지가 아니라 그 기술의 **자기 칸(SkillDataKey efn:scythe_blood_power)** 에 담겨 있어,
+  3.50 의 스택 유지(compat/EfStacks — 기본 스택 · 게이지만 기억)가 되돌리지 못했음. 무기를 바꾸면 Epic Fight 가 특수기 칸을 새로 채우며 이 칸도 0 으로.
+  고침: EfStacks 가 특수기 칸(WEAPON_INNATE)과 **무기 패시브 칸(WEAPON_PASSIVE)** 의 숫자 칸(실수 · 정수)을 매 틱 기억했다가, 그 기술이 다시 칸에 들어오면 되돌림 (SkillDataManager.setDataSync — 화면에도 전달).
+  이름이 시간 · 쿨타임 · 키 입력 · 대상 · 순간 상태인 칸은 뺌 (EfStacks.keeps). Weapons of Miracles 의 stack · power · lunar_eclipse_stack 등도 같은 규칙으로 남음. 죽거나 나가면 지움 (전과 같음).
+  world_rules.json 의 keepSkillStacks 로 함께 켜고 끔. 조사: .github/scripts/inspect_3901.py (ci-inspect 가지 req3901.txt).
+  시험: Test390 「weapon gauges kept …」(이름 규칙), 모드팩 화면 시험 — 진홍의 달을 들고 피의 힘을 37 로 → 곡괭이 → 다시 진홍의 달 → 값이 돌아옴.

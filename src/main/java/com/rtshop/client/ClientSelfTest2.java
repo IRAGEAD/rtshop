@@ -139,6 +139,11 @@ final class ClientSelfTest2 {
     static volatile String permResult = "";
     static volatile String stackResult = "";
     static volatile ItemStack stackKeep = ItemStack.EMPTY;
+    /** 3.90.1 (P-14): 진홍의 달의 게이지가 무기를 바꿔 들어도 남는가. */
+    static volatile String gaugeResult = "";
+    static volatile net.minecraft.world.item.Item gaugeItem;
+    static volatile int gaugeBefore;
+    static volatile float gaugeBack;
 
     static int count() {
         return STEPS.size();
@@ -1354,6 +1359,63 @@ final class ClientSelfTest2 {
             boolean had = parts.length == 2 && parts[0].contains("|") && !parts[0].startsWith("|");
             boolean back = had && parts[1].startsWith(parts[0].substring(0, parts[0].indexOf('|')) + "|1|");
             check("switching weapons keeps the innate skill's stack: back on the sword, the remembered stack returns", had && back, stackResult);
+        });
+        // 3.90.1 (P-14): 진홍의 달(Nightfall) — 피의 힘(%)을 채워 두고 다른 것을 들었다가 다시 들면 그대로 남아 있다
+        add(mc -> {
+            gaugeResult = "";
+            gaugeItem = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("efn", "crimson_moon"));
+            if (gaugeItem == null || gaugeItem == net.minecraft.world.item.Items.AIR) {
+                gaugeItem = null;
+                return;
+            }
+            onServer(mc, sp -> {
+                stackKeep = sp.getMainHandItem().copy();
+                sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(gaugeItem));
+            });
+            waitTicks(14);
+        });
+        add(mc -> {
+            if (gaugeItem == null) return;
+            onServer(mc, sp -> {
+                boolean set = com.rtshop.compat.EfStacks.setDataForTest(sp, "efn:scythe_blood_power", 37F);
+                gaugeResult = "held " + com.rtshop.compat.EfStacks.probe(sp) + " set " + set;
+            });
+            waitTicks(6);
+        });
+        add(mc -> {
+            if (gaugeItem == null) return;
+            onServer(mc, sp -> {
+                gaugeResult += " | filled " + com.rtshop.compat.EfStacks.probeData(sp, false);
+                gaugeBefore = com.rtshop.compat.EfStacks.restoredDataForTest;
+                sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE));
+            });
+            waitTicks(14);
+        });
+        add(mc -> {
+            if (gaugeItem == null) return;
+            onServer(mc, sp -> {
+                gaugeResult += " | away " + com.rtshop.compat.EfStacks.probeData(sp, false);
+                sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(gaugeItem));
+            });
+            waitTicks(14);
+        });
+        add(mc -> {
+            if (gaugeItem == null) return;
+            onServer(mc, sp -> {
+                String back = com.rtshop.compat.EfStacks.probeData(sp, false);
+                gaugeResult += " | back " + back + " restored " + (com.rtshop.compat.EfStacks.restoredDataForTest - gaugeBefore) + " " + com.rtshop.compat.EfStacks.dataFailure;
+                float v = 0;
+                java.util.regex.Matcher m = java.util.regex.Pattern.compile("efn:scythe_blood_power=([0-9.]+)").matcher(back);
+                if (m.find()) v = Float.parseFloat(m.group(1));
+                gaugeBack = v;
+                sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stackKeep);
+            });
+            waitTicks(6);
+        });
+        add(mc -> {
+            if (gaugeItem == null) return;
+            check("3.90.1 P-14 Crimson Moon keeps its blood power when you hold something else and take it up again (the gauge the skill keeps in its own slot is remembered and put back)",
+                    gaugeBack > 1F && com.rtshop.compat.EfStacks.restoredDataForTest > gaugeBefore, gaugeResult);
         });
         // 운영자 기능은 크리에이티브일 때만: 서바이벌의 OP 는 OP 전용 명령어도 편집 창도 쓸 수 없다 (/gamemode 는 남는다)
         add(mc -> {
