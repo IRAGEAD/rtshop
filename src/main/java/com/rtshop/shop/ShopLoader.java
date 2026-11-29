@@ -253,7 +253,9 @@ public final class ShopLoader {
             // 3.69.0: 파괴 방지권 20,000 → 4,000 G (+5 ~ +6 에서 쓸모가 있게. 손상 방지권 · 강화 보호권은 그대로)
             "blacksmith:rtshop:enhance_guard_destroy=20000>4000@1",
             // 3.87 (사용자 11-29 09:51 "성 이동권의 가격을 귀가권과 비슷한 정도로 인상해줘"): 300 → 5,000 G
-            "general:rtshop:castle_pass=300>5000@1"};
+            "general:rtshop:castle_pass=300>5000@1",
+            // 3.90.1 (P-15, 사용자 11-30 01:58 "rough emerald는 600gold, rough diamond는 800gold로"): 강화 재료 원석 에메랄드 2,500 → 600 G · 원석 다이아몬드 3,000 → 800 G
+            "blacksmith:spelunkery:rough_emerald=2500>600@1", "blacksmith:spelunkery:rough_diamond=3000>800@1"};
 
     private static void installAdded(Path dir, Path root, boolean force) throws IOException {
         Path list = root.resolve("added_shops.txt");
