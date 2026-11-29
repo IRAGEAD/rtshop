@@ -117,7 +117,7 @@ final class Test390 {
                 if (id == null) continue;
                 // 내구도가 있는 물건은 꼬리표에 Damage 만 붙어 있다 — 그것은 보통 물건으로 본다
                 net.minecraft.nbt.CompoundTag tag = e.stack.getTag();
-                boolean plain = tag == null || tag.isEmpty() || (tag.size() == 1 && tag.contains("Damage"));
+                boolean plain = com.rtshop.shop.ShopLoader.isPlain(e.stack);
                 out.put(d.id + "|" + id + (plain ? "" : "|" + tag), new long[]{e.price, Math.round(e.sellUnit * 100)});
             }
         }

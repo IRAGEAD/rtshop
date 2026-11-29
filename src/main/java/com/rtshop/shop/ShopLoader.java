@@ -2414,7 +2414,7 @@ public final class ShopLoader {
     /** 3.90.1 (P-11): 이 상점의 자동 규칙(auto)이 이 물건을 올리는가 — parseAuto 와 같은 조건으로 본다. */
     private static boolean autoWouldList(Raw r, ItemStack plain, Map<String, Set<String>> outputTypes) {
         try {
-            if (!r.json.has("auto") || plain.isEmpty() || plain.hasTag()) return false;
+            if (!r.json.has("auto") || plain.isEmpty() || !isPlain(plain)) return false;   // 새 장비의 {Damage:0} 은 보통 물건
             ResourceLocation rl = ForgeRegistries.ITEMS.getKey(plain.getItem());
             if (rl == null || rl.getNamespace().equals(RtShop.MODID)
                     || r.excludeNamespaces.contains(rl.getNamespace()) || r.excludeIds.contains(rl.toString())) {
