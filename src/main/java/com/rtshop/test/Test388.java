@@ -27,11 +27,92 @@ final class Test388 {
     }
 
     static void run(MinecraftServer server, ServerLevel level, FakePlayer a, FakePlayer b, int gx, int y, int gz) {
-        SelfTest.section("3.88 (11-29 14:20 requests: death penalty and revival remedy, economy A-D, potions)");
+        SelfTest.section("3.88 (11-29 requests: death penalty and revival remedy, economy A-D, potions, dragon music, starter field)");
         step("death penalty", () -> deathPenalty(level));
         step("economy A-D", Test388::economy);
         step("potions", () -> potions(server, level));
         step("dragon music", () -> dragonMusic(level));
+        step("starter field at the farmer quests", () -> starterQuest(server, level, a, gx, y, gz));
+    }
+
+    // ------------------------------------------------------------------ N-21 초보 농지는 농부 선행 퀘스트를 시작할 때 (사용자 11-29 15:50)
+
+    private static void starterQuest(MinecraftServer server, ServerLevel level, FakePlayer a, int gx, int y, int gz) {
+        com.rtshop.land.LandConfig lc = com.rtshop.land.LandConfig.get();
+        String job = lc.starterPlotJob, group = lc.starterPlotGroup;
+        String q1 = "job_" + job + "_1";
+        String other = null;
+        for (com.rtshop.job.JobConfig.JobDef d : com.rtshop.job.JobConfig.get().jobs.values()) {
+            if (com.rtshop.job.JobConfig.LIFE.equals(d.slot) && !d.id.equals(job) && !d.hidden) {
+                other = d.id;
+                break;
+            }
+        }
+        if (job.isEmpty() || group.isEmpty() || other == null || com.rtshop.quest.QuestManager.loaded().quests.get(q1) == null) {
+            check("3.88 N-21 the starter field setting and the farmer quest line are there", false, job + " / " + group + " / " + other);
+            return;
+        }
+        com.rtshop.land.LandData data = com.rtshop.land.LandData.get(server);
+        boolean givenBefore = data.starterGiven(a.getUUID()), revokeBefore = lc.starterPlotReturnWhenJobLost;
+        lc.starterPlotReturnWhenJobLost = true;
+        com.rtshop.quest.QuestManager.reset(a);
+        com.rtshop.job.Jobs.force(a, com.rtshop.job.JobConfig.LIFE, "");
+        data.setStarterGiven(a.getUUID(), false);
+        com.rtshop.land.LandData.Land plot = data.createPlot("시험 초보 농지 388", 0);
+        plot.group = group;
+        com.rtshop.land.LandData.Claim c = new com.rtshop.land.LandData.Claim();
+        c.dim = com.rtshop.land.LandManager.dim(level);
+        c.type = "plot";
+        c.x0 = gx + 3001;
+        c.z0 = gz + 3001;
+        c.x1 = c.x0 + 7;
+        c.z1 = c.z0 + 7;
+        c.y0 = level.getMinBuildHeight();
+        c.y1 = level.getMaxBuildHeight() - 1;
+        data.addClaim(plot, c);
+        try {
+            boolean before = owned(data, a, group) == 0 && !com.rtshop.land.StarterPlots.eligible(a);
+            boolean accepted = com.rtshop.quest.QuestManager.accept(a, q1, null);
+            int afterAccept = owned(data, a, group);
+            boolean notFarmerYet = !com.rtshop.job.Jobs.has(a, job);
+            boolean eligible = com.rtshop.land.StarterPlots.eligible(a);
+            check("3.88 N-21 a player gets the free starter field the moment they take the first farmer quest (not when they become a farmer at the end)",
+                    before && accepted && afterAccept == 1 && notFarmerYet && eligible && data.starterGiven(a.getUUID()),
+                    before + " " + accepted + " " + afterAccept + " " + notFarmerYet + " " + eligible);
+            // 잠시 그만두기 · 다시 받기: 회수하지 않고, 두 번째 농지도 주지 않는다
+            com.rtshop.quest.QuestManager.abandon(a, q1);
+            com.rtshop.land.StarterPlots.check(a);
+            int paused = owned(data, a, group);
+            boolean again = com.rtshop.quest.QuestManager.accept(a, q1, null);
+            int resumed = owned(data, a, group);
+            check("3.88 N-21 pausing the farmer quests keeps the starter field, and taking them up again gives no second one",
+                    paused == 1 && again && resumed == 1, paused + " " + again + " " + resumed);
+            // 다른 생활 직업을 고르면 (농부의 길을 떠나면) 회수해 다음 초보에게 돌린다 — 한 사람당 한 번이라 다시 받지 못한다
+            com.rtshop.job.Jobs.force(a, com.rtshop.job.JobConfig.LIFE, other);
+            int otherJob = owned(data, a, group);
+            boolean back = plot.forSale() || owned(data, a, group) == 0;
+            com.rtshop.job.Jobs.force(a, com.rtshop.job.JobConfig.LIFE, "");
+            int onceOnly = owned(data, a, group);
+            check("3.88 N-21 taking another life job takes the starter field back for the next new farmer, and it is still one per player",
+                    otherJob == 0 && back && onceOnly == 0 && com.rtshop.land.StarterPlots.eligible(a), otherJob + " " + back + " " + onceOnly + " (" + other + ")");
+        } finally {
+            com.rtshop.quest.QuestManager.reset(a);
+            com.rtshop.job.Jobs.force(a, com.rtshop.job.JobConfig.LIFE, "");
+            for (com.rtshop.land.LandData.Land l : new java.util.ArrayList<>(data.landsOf(a.getUUID()))) {
+                if (l.plot && group.equals(l.group)) com.rtshop.land.PlotManager.resetToSale(data, l);
+            }
+            data.removeLand(plot);
+            data.setStarterGiven(a.getUUID(), givenBefore);
+            lc.starterPlotReturnWhenJobLost = revokeBefore;
+        }
+    }
+
+    private static int owned(com.rtshop.land.LandData data, FakePlayer a, String group) {
+        int n = 0;
+        for (com.rtshop.land.LandData.Land l : data.landsOf(a.getUUID())) {
+            if (l.plot && group.equals(l.group)) n++;
+        }
+        return n;
     }
 
     // ------------------------------------------------------------------ N-20 1장 엔더 드래곤 보스전 음악 (사용자 11-29 15:42)
@@ -58,6 +139,14 @@ final class Test388 {
         com.google.gson.JsonObject edited = com.google.gson.JsonParser.parseString(
                 "{\"phases\":{\"minecraft:ender_dragon\":[\"a\",\"b\"]},\"phaseHealth\":[0.25,0.5],\"dragonRange\":999}").getAsJsonObject();
         com.rtshop.story.BossMusic.Config fromEdited = com.rtshop.story.BossMusic.fromJsonForTest(edited);
+        // Ender Dragon Plus 가 있으면(모드팩): 강화된 용의 단계를 읽을 수 있다 (만든 용은 세계에 넣지 않는다)
+        if (net.minecraftforge.fml.ModList.get().isLoaded("enderdragonplus")) {
+            net.minecraft.world.entity.boss.enderdragon.EnderDragon dragon = net.minecraft.world.entity.EntityType.ENDER_DRAGON.create(level);
+            int st = dragon == null ? -9 : com.rtshop.story.BossMusic.edpStage(dragon);
+            check("3.88 N-20 with Ender Dragon Plus the music follows that mod's own dragon stages (read without an error: -1 = not an enhanced dragon, 0 = stage one)",
+                    st == -1 || st == 0, String.valueOf(st));
+            if (dragon != null) dragon.discard();
+        }
         check("3.88 N-20 the chapter 1 Ender Dragon fight has a track per phase (1 The Dragon's Sorrow, 2 The Ancient Unleashed, 3 A Star Without a Name) by the dragon's health "
                         + "(2/3 and 1/3), never going back a phase when crystals heal it; an older boss_music.json gets these phases, an edited one keeps its own",
                 tracks.equals("dragon_1,dragon_2,dragon_3,dragon_3,boss") && ph.toString().equals("001122")

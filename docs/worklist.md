@@ -1170,6 +1170,11 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - N-13 ~ N-16 ✔ 물약 여덟 가지: KC 육수 냄비로 끓여 유리병으로 뜸 (요리사가 아니면 이상한 물약, job/PotionBrew), KC 가 없을 때만 조합대 (요리사만),
   재료비 약 270 ~ 1,600 G, 회복 ♥5 / 30초 ♥15 · 마나 80 / 30초 300 · 힘 +20% 1분 / +30% 5분 · 신속(새로) +25% 90초 / +35% 5분
 - N-19 ✔ Arcane Vortex: CI 모드팩 덮어쓰기 목록 · 살펴보기 단계 · 성능 noav 측정 · 성능 고리 목록 · /fpscheck 줄에서 뺌
+- N-20 ✔ 1장 엔더 드래곤 보스전 음악: 1단계 The Dragon's Sorrow · 2단계 The Ancient Unleashed · 3단계 A Star Without a Name (music/dragon_1 ~ 3, -16 LUFS 로 맞추고 소리 0.5 = 보스 음악보다 조금 작게),
+  Ender Dragon Plus 가 있으면 그 모드의 싸움 단계(stageTwoReached · stageThreeReached)를 그대로 따르고, 없으면 체력 2/3 · 1/3 로 나눔, 수정이 체력을 채워도 앞 단계로 돌아가지 않음,
+  용이 멀리 날아가도 엔드에서 160칸 안에 살아 있으면 계속 흐름 (story/BossMusic, boss_music.json phases · phaseHealth · dragonRange)
+- N-21 ✔ 초보 농지: 농부 선행 퀘스트(「농부의 길」)를 받는 순간 줌, 잠시 그만두거나 농부를 내려놓아도 그대로, 다른 생활 직업을 고르면 회수, 한 사람당 한 번은 그대로
+  (land/StarterPlots.eligible · QuestManager.jobChainTouched, 토지 상인 창의 [초보 농지 받기] 도 같은 기준, 안내 문구 · 농부 상인의 '농사 이야기' 고침)
 요청 (11-29 15:42): "1장의 엔더 드래곤 보스전에 사용할 보스전 음악들인데, a star without a name은 마지막 페이즈인 3페이즈, the dragons sorrow는 첫 페이즈인 1페이즈에, the ancient unleashed는 중간 페이즈인 2장의 배경 음악으로 깔아줘. 음량이 너무 크지 않게 적당히 조절해서 넣어줘." (음악 파일 세 개 첨부)
 - N-20 · 1장 엔더 드래곤 보스전 음악: 1페이즈 = The Dragon's Sorrow, 2페이즈 = The Ancient Unleashed, 3페이즈(마지막) = A Star Without a Name (사용자가 준 곡), 음량은 너무 크지 않게 맞춤, 3.88
 요청 (11-29 15:50): "현재 농부가 처음 되었을 때 지급되는 초보 농부용 토지는 농부가 되기 위한 선행 퀘스트를 진행할 때 바로 지급되게 수정해줘."

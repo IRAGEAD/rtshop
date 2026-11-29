@@ -1448,6 +1448,8 @@ public final class QuestManager {
         QuestData.get(p.server).dirty();
         com.rtshop.story.Dialogue.hear(p, q.intro);   // 3.75.0 (W-25): 퀘스트 글에서 들은 이야기
         com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.quest.accepted", com.rtshop.story.StoryText.t(p, q.title)));
+        // 3.88 (사용자 11-29 15:50, N-21): 초보 농지는 농부 선행 퀘스트를 시작할 때 바로 준다 (농부가 될 때까지 기다리지 않음)
+        if (jobId != null) com.rtshop.land.StarterPlots.check(p);
         com.rtshop.story.StagedStructures.scan(p); // 이 퀘스트가 가리키는 이야기 건축물이 새 지형에 생기기 시작한다
         scene(p, q.sceneAccept);
         // 이미 조건을 채운 상태(방문 위치에 서 있음 등)를 바로 반영
@@ -1497,6 +1499,23 @@ public final class QuestManager {
         if (pr.flags.contains(JOB_PAUSED + jobId)) return false;
         for (String c : pr.completed) if (jobId.equals(jobOf(c))) return true;
         return false;
+    }
+
+    /**
+     * 3.88 (N-21): 이 직업의 길에 들어섰는가 — 선행 퀘스트를 받아 두었거나, 몇 단계를 깼거나, 잠시 그만둬 두었거나(다시 받으면 이어짐),
+     * 끝까지 깨서 직업을 열었거나(아직 고르기 전), 그 직업을 내려놓았다(돌아오면 무료). 초보 농지를 선행 퀘스트를 시작할 때 주고,
+     * 다른 생활 직업을 고르기 전까지는 두려고.
+     */
+    public static boolean jobChainTouched(ServerPlayer p, String jobId) {
+        if (jobId == null || jobId.isEmpty()) return false;
+        com.rtshop.job.JobConfig.JobDef d = com.rtshop.job.JobConfig.get().jobs.get(jobId);
+        if (d == null) return false;
+        QuestData.Progress pr = prog(p);
+        for (String a : pr.active.keySet()) if (jobId.equals(jobOf(a))) return true;
+        for (String c : pr.completed) if (jobId.equals(jobOf(c))) return true;
+        if (pr.flags.contains(JOB_PAUSED + jobId)) return true;
+        if (!d.unlockFlag.isEmpty() && pr.flags.contains(d.unlockFlag)) return true;
+        return jobId.equals(com.rtshop.job.Jobs.entry(p).last(d.slot));
     }
 
     /** jobId 의 선행 퀘스트를 받으려 할 때, 같은 칸(전투/생활)에서 이미 진행 중인 다른 직업 (없으면 null). */

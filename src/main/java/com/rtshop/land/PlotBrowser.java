@@ -184,7 +184,7 @@ public final class PlotBrowser {
         o.addProperty("shopLotFeePct", cfg.shopLotSalesFeePercent);
         JsonObject st = new JsonObject();
         st.addProperty("job", cfg.starterPlotJob);
-        st.addProperty("hasJob", !cfg.starterPlotJob.isEmpty() && com.rtshop.job.Jobs.has(p, cfg.starterPlotJob));
+        st.addProperty("hasJob", StarterPlots.eligible(p));   // 3.88 (N-21): 농부이거나 농부 선행 퀘스트를 시작함 (받을 수 있는가)
         st.addProperty("given", data.starterGiven(p.getUUID()));
         o.add("starter", st);
         JsonArray arr = new JsonArray();

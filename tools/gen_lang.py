@@ -1474,7 +1474,7 @@ NEW = {
  "rtshop.plotui.confirm_btn": ("한 번 더 눌러 구매", "Click again to buy"),
  "rtshop.plotui.sold_btn": ("팔린 토지", "Sold"),
  "rtshop.plotui.starter_btn": ("초보 농지 받기", "Get a starter field"),
- "rtshop.plotui.starter_info": ("농부 직업을 얻으면 빈 초보 농지 하나를 무료로 받습니다. 받지 못했다면 [초보 농지 받기] 를 누르세요.", "Farmers get one free starter field. If you didn't get one, press [Get a starter field]."),
+ "rtshop.plotui.starter_info": ("농부 선행 퀘스트를 시작하면 빈 초보 농지 하나를 무료로 받습니다. 받지 못했다면 [초보 농지 받기] 를 누르세요.", "Start the farmer quests to get one free starter field. If you didn't get one, press [Get a starter field]."),
  "rtshop.plotui.starter_given": ("이미 초보 농지를 받았습니다 (한 사람당 한 번).", "You already received a starter field (one per player)."),
  "rtshop.plotui.starter_off": ("이 서버에서는 초보 농지를 나눠 주지 않습니다.", "Starter fields are turned off on this server."),
  "rtshop.plotui.back": ("◀ 토지 상점", "◀ Land shop"),
@@ -1666,7 +1666,7 @@ NEW = {
  "rtshop.job.confirm_yes": ("정하기", "Confirm"),
  "rtshop.job.confirm_no": ("취소", "Cancel"),
  "rtshop.quest.job_has": ("이미 %s 직업이 있어서 다른 직업의 선행 퀘스트는 받을 수 없습니다. 직업 안내인에게서 직업을 내려놓은 뒤 진행하세요.", "You already have the %s job, so you can't take another job's quests. Leave your job at the job guide first."),
- "rtshop.plot.denied_starter": ("초보 농지 '%s' · 농부가 되면 무료로 하나", "Starter farm '%s' · free for new farmers"),
+ "rtshop.plot.denied_starter": ("초보 농지 '%s' · 농부 선행 퀘스트를 시작하면 무료로 하나", "Starter farm '%s' · one free when you start the farmer quests"),
  "rtshop.castle.zone_denied": ("보호 구역 · 산 토지에서만 쓸 수 있어요", "Protected · only on land you bought"),
  "rtshop.castle.cleared": ("토지 안의 건물·나무를 치우고 평지로 만들었습니다. 길과 남의 토지는 그대로입니다.", "The lot was cleared and levelled. Roads and other people's land are untouched."),
  "rtshop.castle.cleared_objects": ("토지 경계에 걸쳐 있던 나무·건물은 잘린 채 남지 않도록 통째로 없앴습니다 (남의 토지 부분은 그대로).", "Trees and buildings crossing the border were removed whole so nothing is left cut in half (parts on other people's land are kept)."),
@@ -2158,6 +2158,17 @@ NEW = {
  "rtshop.revival.not_sick": ("부활 후유증이 없어 마실 필요가 없습니다.", "You have no Revival Sickness to cure."),
  "rtshop.revival.minutes": ("%s분", "%s min"),
  "rtshop.revival.seconds": ("%s초", "%s s"),
+ # ---- 3.88: 초보 농지는 농부 선행 퀘스트를 시작할 때 (사용자 11-29 15:50, N-21)
+ "rtshop.plot.starter_given_quest": ("농부의 길을 시작했군요! 초보 농지 '%s' (%s칸) 을(를) 무료로 받았습니다. 선행 퀘스트의 작물을 여기서 길러 보세요. 위치: X %s, Z %s",
+                                     "You set out on the farmer's path! You got the free starter field '%s' (%s blocks) — grow your quest crops there. At X %s, Z %s."),
+ "rtshop.plot.starter_revoked": ("농부의 길을 떠나 초보 농지 '%s' 이(가) 회수되었습니다. 다음 초보 농부에게 돌아갑니다.",
+                                 "You left the farmer's path, so the starter field '%s' was taken back for the next new farmer."),
+ "rtshop.plot.starter_revoked_other": ("다른 생활 직업(%s)을 골라 초보 농지 '%s' 이(가) 회수되었습니다. 다음 초보 농부에게 돌아갑니다.",
+                                       "You took another life job (%s), so the starter field '%s' was taken back for the next new farmer."),
+ "rtshop.plot.starter_none_op": ("[OP] %s 님이 초보 농지를 받을 차례지만 빈 초보 농지가 없습니다. /rtshop plot split 이나 /rtshop plot starter <번호> on 으로 더 만들어 주세요.",
+                                 "[OP] %s should get a starter field but none is free. Add more with /rtshop plot split or /rtshop plot starter <id> on."),
+ "rtshop.plot.starter_on": ("구획 #%s '%s' 을(를) 초보 농지로 정했습니다 (판매 안 함, 농부 선행 퀘스트를 시작하면 무료 지급).",
+                            "Plot #%s '%s' is now a starter field (not sold, given free to players who start the farmer quests)."),
 }
 ko = dict(ko_old); en = dict(en_old)
 for k, (a, b) in NEW.items():

@@ -44,6 +44,7 @@ import java.util.UUID;
  * 3.88 (N-20, 사용자 11-29 15:42): phases — 싸움의 단계마다 다른 곡 (보스의 체력으로 나눔, 한 번 넘어간 단계는 되돌아가지 않음).
  * 1장의 엔더 드래곤: 1단계 The Dragon's Sorrow · 2단계 The Ancient Unleashed · 3단계 A Star Without a Name (곡 dragon_1 · 2 · 3).
  * 용은 멀리 날아다니므로 엔드에서 용이 dragonRange 안에 살아 있는 동안은 때리지 않아도 흐른다.
+ * Ender Dragon Plus 의 강화된 용이면 그 모드의 단계(체력이 stageTwoHealth · stageThreeHealth 아래로 떨어질 때 연출과 함께 넘어감)를 그대로 따른다.
  */
 @Mod.EventBusSubscriber(modid = RtShop.MODID)
 public final class BossMusic {
@@ -216,6 +217,19 @@ public final class BossMusic {
         double frac = max <= 0 ? 1.0 : boss.getHealth() / max;
         int ph = 0;
         for (double t : at) if (frac <= t + 1.0e-6) ph++;
+        return reach(boss, ph);
+    }
+
+    /** 이 보스의 지금 곡 (단계 곡이 있으면 단계로). Ender Dragon Plus 의 강화된 용은 그 모드가 정한 단계(1 · 2 · 3단계)를 그대로 따른다. */
+    static String trackFor(Config c, LivingEntity boss) {
+        String id = BossCredit.id(boss);
+        if (!c.phases.containsKey(id)) return c.trackOf(id);
+        int edp = edpStage(boss);
+        return c.trackOf(id, edp >= 0 ? reach(boss, edp) : phaseOf(boss, c.phaseHealth));
+    }
+
+    /** 닿은 단계를 기억하고(되돌아가지 않게) 돌려준다. */
+    static int reach(LivingEntity boss, int ph) {
         Integer was = REACHED.get(boss.getUUID());
         if (was != null && was > ph) ph = was;
         if (REACHED.size() > 256) REACHED.clear();
@@ -223,10 +237,42 @@ public final class BossMusic {
         return ph;
     }
 
-    /** 이 보스의 지금 곡 (단계 곡이 있으면 단계로). */
-    static String trackFor(Config c, LivingEntity boss) {
-        String id = BossCredit.id(boss);
-        return c.phases.containsKey(id) ? c.trackOf(id, phaseOf(boss, c.phaseHealth)) : c.trackOf(id);
+    // Ender Dragon Plus (모드팩): 용에 붙인 DragonBrain 의 stageTwoReached · stageThreeReached (ci-inspect req388b.txt)
+    private static java.lang.reflect.Method EDP_BRAIN;
+    private static java.lang.reflect.Field EDP_TWO, EDP_THREE, EDP_ENHANCED;
+    private static boolean edpLooked, edpBroken;
+
+    /**
+     * Ender Dragon Plus 가 정한 용의 단계 (0 = 1단계, 1 = 2단계, 2 = 3단계(광폭)). 그 모드가 없거나 강화된 용이 아니면 -1 (체력으로 나눈다), 읽지 못하면 -2.
+     * 그 모드는 체력이 stageTwoHealth · stageThreeHealth 아래로 떨어질 때 단계를 넘기고 연출을 보여 준다 — 음악도 그때 바뀐다.
+     */
+    public static int edpStage(LivingEntity boss) {
+        if (edpBroken || !(boss instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon)) return edpBroken ? -2 : -1;
+        try {
+            if (!edpLooked) {
+                edpLooked = true;
+                if (!net.minecraftforge.fml.ModList.get().isLoaded("enderdragonplus")) return -1;
+                EDP_BRAIN = boss.getClass().getMethod("edp$getBrain");
+            }
+            if (EDP_BRAIN == null) return -1;
+            Object brain = EDP_BRAIN.invoke(boss);
+            if (brain == null) return -1;
+            if (EDP_TWO == null) {
+                Class<?> bc = brain.getClass();
+                EDP_TWO = bc.getDeclaredField("stageTwoReached");
+                EDP_THREE = bc.getDeclaredField("stageThreeReached");
+                EDP_ENHANCED = bc.getDeclaredField("enhanced");
+                EDP_TWO.setAccessible(true);
+                EDP_THREE.setAccessible(true);
+                EDP_ENHANCED.setAccessible(true);
+            }
+            if (!EDP_ENHANCED.getBoolean(brain)) return -1;
+            return EDP_THREE.getBoolean(brain) ? 2 : EDP_TWO.getBoolean(brain) ? 1 : 0;
+        } catch (Throwable t) {
+            edpBroken = true;
+            RtShop.LOGGER.warn("[rtshop] Ender Dragon Plus 의 용 단계를 읽지 못해 체력으로 나눕니다: {}", t.toString());
+            return -2;
+        }
     }
 
     public static void forgetForTest(LivingEntity boss) {
