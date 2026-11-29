@@ -94,7 +94,9 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 - **(11-30) 3.90.3 — P-19 PvP 전용 피해 규칙** (worklist 「3.90.3 에서 한 것」, 작업 가지 v5-next39, 수치 표 docs/balance_weapons_p19.md).
   pvp/PvpBalance: 격차 지수 0.5 (기준 공격력 속성 6 = 철 검) · 전체 0.7 · 한 방 상한 최대 체력의 50% — pvp.json 3판 balance*. RPG(몹 상대)는 그대로. 무기별 수치는 손대지 않음.
-  시험: RUN_3903
+  시험 run 46316513822 (fd05423): 모드팩 서버 1169 · 화면 395 · 셰이더 9 + Photon 9 모두 통과, 기본 서버 1076 통과 · 화면 늘 그런 5건, integration 통과.
+  (첫 run 46316114815 에서 기준 무기 값을 7 로 잡은 잘못을 잡음 — 철 검의 공격력 속성은 6.) Photon 의 비석 사진(157_photon_leaderboard)이 이제 비석을 찍음: 금 상감 · 메달 · 이름 · 값이 모두 보임 (P-10 눈으로 확인).
+  3.90.2 는 11-30 03:53 에 보냄 (main 3d9fb34).
 
 - **(11-30) 3.90.2 — P-18 BOMD 의 나머지 세 보스를 야생의 월드 보스로** (worklist 「3.90.2 에서 한 것」, 작업 가지 v5-next38).
   structures.json offVersion 3 (리치의 탑만 off, 세 세트 5배 간격) · bomd.json 2판 (noOtherBosses=false, reward*) · compat/BomdRules.onBossDeath → dropReward (한 벌, 플레이어가 잡았을 때만).
