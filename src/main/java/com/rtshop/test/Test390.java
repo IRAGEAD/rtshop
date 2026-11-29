@@ -61,6 +61,13 @@ final class Test390 {
             com.rtshop.shop.ShopUnlocks.setConfigForTest(new com.rtshop.shop.ShopUnlocks.Config());
             check("3.90 P-8 the gear the Equipment Merchant only sells after you craft and deliver one is collected (iron sword among it); shop_unlocks.json craftRecipesOpen=false leaves the old recipe rules alone",
                     gated.contains(net.minecraft.world.item.Items.IRON_SWORD) && !gated.contains(net.minecraft.world.item.Items.IRON_INGOT) && offSize == 0, gated.size() + " off=" + offSize);
+            com.rtshop.shop.ShopUnlocks.Config d390 = new com.rtshop.shop.ShopUnlocks.Config();
+            check("3.90 P-8 the Wandering Magician armour is not a wand (its name only contains 'wand'): it is left out of the craft-and-deliver gear, real wands and staffs stay in",
+                    com.rtshop.shop.ShopUnlocks.matches(d390.craftExclude, "irons_spellbooks:wandering_magician_helmet", "armor")
+                            && !com.rtshop.shop.ShopUnlocks.matches(d390.craftExclude, "irons_spellbooks:hither_thither_wand", "weapon")
+                            && !com.rtshop.shop.ShopUnlocks.matches(d390.craftExclude, "wizards:wand_novice", "weapon")
+                            && com.rtshop.shop.ShopUnlocks.matches(d390.craftItems, "irons_spellbooks:graybeard_staff", "weapon") && com.rtshop.shop.ShopUnlocks.FILE_VERSION == 2,
+                    d390.craftExclude.toString());
             // 게임에 실제로 걸린 것: 그 장비들 가운데 만들 수 없는 것이 (원래 조합법이 없는 것 말고는) 없어야 한다
             java.util.Set<net.minecraft.world.item.Item> live = com.rtshop.rules.ItemPolicy.craftGatedForTest();
             int opened = 0, stillBanned = 0, craftable = 0, noWay = 0, deadEnd = 0;

@@ -68,7 +68,9 @@ public final class ShopUnlocks {
 
     // ------------------------------------------------------------------ 설정
 
-    public static final int FILE_VERSION = 1;
+    /** 2 (3.90): craftExclude 에 Iron's 의 「떠도는 마법사」 방어구 — 이름에 wand 가 들어 있어 지팡이 무늬(*wand*)에 걸렸다. craftRecipesOpen. */
+    public static final int FILE_VERSION = 2;
+    public static final String NOT_A_WAND = "irons_spellbooks:wandering_*";
 
     public static final class Config {
         public boolean enabled = true;
@@ -93,7 +95,7 @@ public final class ShopUnlocks {
                 "wizards:*staff*", "wizards:*wand*",
                 "paladins:*staff*", "paladins:*wand*",
                 "irons_spellbooks:*staff*", "irons_spellbooks:*wand*", "irons_spellbooks:*cane*", "irons_spellbooks:lightning_rod"));
-        public final List<String> craftExclude = new ArrayList<>();
+        public final List<String> craftExclude = new ArrayList<>(List.of(NOT_A_WAND));
         /**
          * 3.90 (P-8, 사용자 11-29 「가」): 직접 만들어 납품해야 하는 장비는 item_policy 의 조합법 금지(지팡이 · 상점에 오른 장비 · 모드 장비)에서 뺀다 —
          * 모드팩에서는 Epic Fight 기본 무기 · 마법 지팡이의 조합법이 그 규칙으로 막혀 있어, 만들 수도 살 수도 없었다. recipeBan(이름으로 막은 것) · 터무니없이 센 장비는 그대로 막힌다.
@@ -145,6 +147,13 @@ public final class ShopUnlocks {
                 readList(o, "craftCategories", c.craftCategories);
                 readList(o, "craftItems", c.craftItems);
                 readList(o, "craftExclude", c.craftExclude);
+                int version = o.has("version") ? o.get("version").getAsInt() : 1;
+                if (version < 2) {
+                    // 3.90: 「떠도는 마법사」(wandering_magician) 방어구는 지팡이가 아니다 — 전처럼 납품 없이 산다
+                    if (!c.craftExclude.contains(NOT_A_WAND)) c.craftExclude.add(NOT_A_WAND);
+                    Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(toJson(c)), StandardCharsets.UTF_8);
+                    RtShop.LOGGER.info("[rtshop] shop_unlocks.json 을 2판으로 올렸습니다 (craftExclude 에 {} · craftRecipesOpen)", NOT_A_WAND);
+                }
             } else {
                 Files.createDirectories(p.getParent());
                 Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(toJson(c)), StandardCharsets.UTF_8);
