@@ -76,12 +76,17 @@ public final class PlayerWipe {
     public static final List<String> PLAYER_DIRS = List.of("playerdata", "advancements", "stats");
     /** Diorama: 싱글 · LAN 주인의 지도 번호 (옮기면 새 지도), 서버에 공유한 그림. 운영자 웨이포인트(diorama-web-markers.json)는 남긴다. */
     public static final List<String> DIORAMA_FILES = List.of("diorama-world-id.txt", "diorama-drawings.json");
+    public static final List<String> DEFAULT_EXTRA = List.of("ftbquests", "ftbteams", "data/spiral_abyss_players.dat", "data/puffish_skills.dat",
+            "data/roulettecasino/derby_credits.dat", "data/tournaments.dat");
 
     // ------------------------------------------------------------------ 설정 (config/rtshop/player_wipe.json)
 
     public static final class Config {
-        /** 더 옮길 것 (월드 폴더 기준, 파일 또는 폴더). 다른 모드가 월드 폴더에 사람마다 따로 남기는 기록이 있으면 여기에. */
-        public final List<String> extraPaths = new ArrayList<>();
+        /**
+         * 더 옮길 것 (월드 폴더 기준, 파일 또는 폴더): 모드팩의 다른 모드가 월드 폴더에 사람마다 남기는 기록 (3.89 CI 의 모드팩 세계 폴더 목록에서 고름) —
+         * FTB Quests 진행 · FTB Teams 팀, Spiral Abyss 의 사람별 기록, Pufferfish's Skills 의 기술, 카지노(MineVegas)의 더비 크레딧 · 대회.
+         */
+        public final List<String> extraPaths = new ArrayList<>(DEFAULT_EXTRA);
         /** Diorama 에 새 지도 이름을 보낼까. */
         public boolean dioramaNewMap = true;
     }
@@ -100,6 +105,7 @@ public final class PlayerWipe {
             if (Files.exists(p)) {
                 JsonObject o = JsonParser.parseString(Files.readString(p, StandardCharsets.UTF_8)).getAsJsonObject();
                 if (o.has("extraPaths") && o.get("extraPaths").isJsonArray()) {
+                    c.extraPaths.clear();
                     for (JsonElement e : o.getAsJsonArray("extraPaths")) c.extraPaths.add(e.getAsString().trim());
                 }
                 if (o.has("dioramaNewMap")) c.dioramaNewMap = o.get("dioramaNewMap").getAsBoolean();
@@ -107,11 +113,14 @@ public final class PlayerWipe {
                 JsonObject o = new JsonObject();
                 JsonArray help = new JsonArray();
                 help.add("3.89 (N-25): /rtshop wipeplayers 로 플레이어 데이터를 지울 때 함께 옮길 것. 지운 파일은 <월드>/rtshop_wipe_backup/<시각>/ 에 옮겨 둡니다.");
-                help.add("extraPaths: 월드 폴더 기준의 파일이나 폴더 (예: \"data/어떤모드_players.dat\"). 기본으로 옮기는 것: playerdata · advancements · stats 의 파일, RT Shop 의 사람별 기록, Diorama 의 지도 번호 · 공유 그림.");
+                help.add("extraPaths: 월드 폴더 기준의 파일이나 폴더 (예: \"data/어떤모드_players.dat\"). 기본: FTB Quests 진행(ftbquests) · FTB Teams(ftbteams) · Spiral Abyss 기록 · Pufferfish's Skills · 카지노 더비 크레딧 · 대회. "
+                        + "이것 말고도 늘 옮기는 것: playerdata · advancements · stats 의 파일, RT Shop 의 사람별 기록, Diorama 의 지도 번호 · 공유 그림.");
                 help.add("dioramaNewMap: true 면 지운 뒤 접속하는 사람에게 새 지도 이름을 보내 Diorama 지도 · 웨이포인트가 새로 시작합니다 (예전 지도는 각자의 컴퓨터에 남음).");
                 o.add("_help", help);
                 o.addProperty("version", 1);
-                o.add("extraPaths", new JsonArray());
+                JsonArray ex = new JsonArray();
+                for (String e : c.extraPaths) ex.add(e);
+                o.add("extraPaths", ex);
                 o.addProperty("dioramaNewMap", true);
                 Files.createDirectories(p.getParent());
                 Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(o), StandardCharsets.UTF_8);
@@ -420,8 +429,10 @@ public final class PlayerWipe {
     /** /rtshop wipeplayers 의 설명 (한국어, 영어). */
     static final String[][] SUMMARY = {
             {"§c§l플레이어 데이터 초기화§r — 같은 월드에서 플레이어 쪽만 지웁니다 (다음 서버 시작 때)", "§c§lPlayer data wipe§r — clears only the players' side of this world (at the next start)"},
-            {"§e지움:§r 모든 플레이어의 가방 · 엔더 상자 · 위치 · 경험치 · 효과 · 발전과제 · 통계, 다른 모드가 플레이어에 붙여 둔 것 (장신구 칸 · 마법 · 기술 등)",
-                    "§eWiped:§r every player's inventory, ender chest, position, XP, effects, advancements and stats, and what other mods keep on players (accessory slots, magic, skills…)"},
+            {"§e지움:§r 모든 플레이어의 가방 · 엔더 상자 · 위치 · 경험치 · 효과 · 발전과제 · 통계, 다른 모드가 플레이어에 붙여 둔 것 (장신구 칸 · 마법 · 기술 등), "
+                    + "FTB 퀘스트 진행 · 팀, Pufferfish 기술, Spiral Abyss 기록, 카지노 크레딧 · 대회",
+                    "§eWiped:§r every player's inventory, ender chest, position, XP, effects, advancements and stats, what other mods keep on players (accessory slots, magic, skills…), "
+                            + "FTB Quests progress and teams, Pufferfish skills, Spiral Abyss records, casino credits and tournaments"},
             {"§e지움 (RT):§r 지갑 · 은행 · 수표 · 출석 · 퀘스트 · 이야기 진행 · 대화 기록 · 직업 · 칭호 · 뽑기 · 레이드 · 심연 · 도감 · 수입 기록 · 파티 · 신고 · 식당 메뉴 · 조합 증서와 시세 · 직원 · 이야기 건축물 · 장비 상인 납품",
                     "§eWiped (RT):§r wallet, bank, checks, attendance, quests, story progress, talks heard, jobs, titles, gacha, raids, abyss, codex, income, parties, reports, restaurant menu, stock certificates and prices, staff, story structures, merchant deliveries"},
             {"§e토지:§r 구획(성 안 · 상점 · 초보 농지)은 판매 상태로, 문서로 만든 땅은 없앰 · 보관함 PIN · 진열대의 물건도 비움",

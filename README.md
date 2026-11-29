@@ -279,7 +279,8 @@ NPC 를 없애려면 크리에이티브 모드에서 `/kill @e[type=villager,dis
 - 지움: `playerdata` · `advancements` · `stats` 의 파일(가방 · 엔더 상자 · 위치 · 경험치 · 효과 · 다른 모드가 플레이어에 붙여 둔 것), RT Shop 의 사람별 기록(지갑 · 은행 · 출석 · 퀘스트 · 이야기 · 대화 · 직업 · 칭호 · 뽑기 · 레이드 · 심연 · 도감 · 수입 · 파티 · 신고 · 식당 메뉴 · 증서와 시세 · 직원 · 이야기 건축물 · 납품), 싱글 · LAN 주인의 level.dat Player.
 - 토지: 구획(성 안 · 상점 · 초보 농지)은 판매 상태로, 문서로 만든 땅은 없앰, 보관함 PIN · 첫 문서 · 초보 농지 기록도. 플레이어 상점 진열대는 처음 읽힐 때 주인 · 물건이 비워집니다.
 - Diorama 지도: 멀티 서버는 새 지도 이름(Xaero 의 레벨 ID)을 보내 각자의 지도 · 웨이포인트가 새로 시작합니다 (예전 지도는 각자의 컴퓨터에 남음). 싱글 · LAN 은 `diorama-world-id.txt` 를 옮겨 새 지도로.
-- 옮긴 파일은 모두 `<월드>/rtshop_wipe_backup/<시각>/` 에 있어 되돌릴 수 있고, 결과는 `<월드>/rtshop_wipe_report.txt`. 더 옮길 것은 `config/rtshop/player_wipe.json` 의 `extraPaths`.
+- 다른 모드의 월드 폴더 기록 (`config/rtshop/player_wipe.json` 의 `extraPaths`, 기본): FTB Quests 진행 `ftbquests` · FTB Teams `ftbteams` · Spiral Abyss `data/spiral_abyss_players.dat` · Pufferfish's Skills `data/puffish_skills.dat` · 카지노 `data/roulettecasino/derby_credits.dat` · `data/tournaments.dat`.
+- 옮긴 파일은 모두 `<월드>/rtshop_wipe_backup/<시각>/` 에 있어 되돌릴 수 있고, 결과는 `<월드>/rtshop_wipe_report.txt`.
 
 ### 플레이어 상점 (3.16)
 - 잡화점에서 **플레이어 상점 진열대**(5,000G)를 사서 놓으면 놓은 사람이 주인입니다. 주인만 부술 수 있고, 부수면 남은 재고가 떨어집니다.
