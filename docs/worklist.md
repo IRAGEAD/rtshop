@@ -1217,3 +1217,5 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - P-4 · 보스 재도전권: 이야기 보스에게 도전하다 죽었을 때 그 보스 구역으로 돌아가는 표, 상점에서 적당히 비싼 값에 (값은 안을 보이고 정함)
 - P-5 · 파티로 보스전을 하면 파티원 수에 따라 보스 능력치 조정 (수치는 안을 보이고 고른 뒤에)
 - P-6 · 그다음: 경제 · 스토리 시스템 전체 점검 (고칠 것은 먼저 알림)
+받음 (11-29 17:47): Bosses of Mass Destruction 모드 파일 `BOMD-Forge-1.20.1-1.1.2.jar` (모드 ID bosses_of_mass_destruction 1.1.2, 필요 모드: cerbons_api · geckolib · cloth_config) → P-1 ~ P-3 은 이 판 기준으로 만듦
+- M-36 시안 보냄: docs/design/m36/party_1_hud.png (HUD 가 명패형 · 나 띠형 · 다 원형 문장형) · party_2_screen.png (화면 가 한 장 · 나 두 장) · party_3_outline_ping.png (윤곽 가 · 나 · 다, 핑 가 · 나 · 다) — tools/gen_party_mock.py. 고르기를 기다림
