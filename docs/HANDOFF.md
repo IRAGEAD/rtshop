@@ -18,8 +18,9 @@
 
 ## 2. 저장소와 올리는 법
 
-- 저장소: GitHub `IRAGEAD/rtshop` (Forge 1.20.1 모드 "RT Shop"). 작업 가지 **v5**, 배포 가지 **main**.
-- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → `git checkout v5`. 큰 작업은 `v5-nextN` 가지를 따로 만들어 시험한 뒤 v5 에 합칩니다.
+- 저장소: GitHub `IRAGEAD/rtshop` (Forge 1.20.1 모드 "RT Shop"). 배포 가지 **main** (v5 는 main 과 같게 맞춰 둠).
+- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.89 = v5-next35, 다음은 v5-next36).
+  시험이 다 통과하면 `git fetch origin main && git merge-base --is-ancestor FETCH_HEAD HEAD && git push origin HEAD:main` (main 이 조상인지 먼저 확인), 그다음 `git push origin HEAD:v5`.
 - 커밋 메시지 끝에는 그 세션이 알려 주는 귀속 줄(Co-Authored-By …, Claude-Session …)을 붙입니다.
 - **시험(CI)**: `.github/workflows/build.yml` — build(기본 서버·클라이언트 자체 점검, 약 12분) · integration · inspect · fullpack(모드팩 전체에서 점검 + 스크린샷, 약 30~40분).
   - 돌리기: `gh workflow run build.yml --ref <가지>` (v5-next 가지는 push 만으로는 돌지 않음)
@@ -27,7 +28,7 @@
   - fullpack 은 **main 에서는 결과를 가지에 올리지 않습니다** (v5-next 가지에서 돌린 것만 올라감). fullpack 은 실패해도 실행 전체는 초록으로 보이니(continue-on-error) job 의 결론을 따로 봅니다.
   - fullpack 결과: 가지 `ci-fullpack-screenshots` (강제 푸시되므로 `git fetch origin +ci-fullpack-screenshots:refs/remotes/origin/ci-fullpack-screenshots`). 안에 `rtshop-selftest.txt`, `rtshop-clienttest.txt`, 스크린샷, `log-summary.txt`, `diag.txt`. 커밋 메시지의 run 번호로 어느 실행 것인지 확인.
   - 다른 모드를 들여다본 결과: 가지 `ci-inspect` (같은 방식으로 fetch).
-- **올리기**: v5 에서 `git push origin v5 && git push origin HEAD:main`. main 의 build 가 통과하면 릴리스 `latest` 가 바뀝니다.
+- **올리기**: 위의 `git push origin HEAD:main`. main 의 build 가 통과하면 릴리스 `latest` 가 바뀝니다 (약 10분, 그 뒤 자산을 받음).
   - 자산 번호: `gh api repos/IRAGEAD/rtshop/releases/tags/latest -q '.name, .published_at, (.assets[]|"\(.id) \(.name)")'`
   - 받기: `gh api -H "Accept: application/octet-stream" repos/IRAGEAD/rtshop/releases/assets/<id> > rtshop-<판>.jar` → 사용자에게 보냄.
   - GitHub 의 artifact 내려받기는 막혀 있습니다. 릴리스 자산만 됩니다.
@@ -41,7 +42,7 @@
 ```
 python3 tools/gen_lang.py src/main/resources/assets/rtshop/lang   # 화면 문구 (ko/en 을 함께 적음)
 python3 tools/gen_story.py                                        # 스토리 (tools/story_ch0X.py 가 원본)
-# NPC 대화: 3.75 부터 src/main/resources/rtshop_defaults/dialogue.json 이 원본 (직접 고치고 "version" 을 올림, 지금 20). gen_dialogue.py 는 낡아서 막아 둠
+# NPC 대화: 3.75 부터 src/main/resources/rtshop_defaults/dialogue.json 이 원본 (직접 고치고 "version" 을 올림, 지금 21). gen_dialogue.py 는 낡아서 막아 둠
 python3 tools/gen_readables.py ; python3 tools/gen_guide.py       # 읽을거리 · 안내서
 python3 tools/story_lang/extract2.py ; python3 tools/story_lang/extract3.py   # 번역 안 된 글 모으기
 python3 tools/story_lang/extract4.py                                          # 자바 코드의 설정 기본 문구 (레이드·보스 소개·단서·직업 이름 등)

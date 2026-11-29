@@ -229,7 +229,8 @@ public final class ShopUnlocks {
     /** 이 상점 품목은 어떻게 열리는가 (NONE = 그냥 살 수 있음). */
     public static Kind kind(ShopData shop, ShopData.Entry e) {
         Config c = config();
-        if (!c.enabled || shop == null || e == null || !e.buyable || !c.shops.contains(shop.id)) return Kind.NONE;
+        // 상인이 사 주지 않는 품목은 납품할 길이 없으니 그대로 둔다 (영영 잠기지 않게)
+        if (!c.enabled || shop == null || e == null || !e.buyable || !e.sellable || e.sellUnit <= 0 || !c.shops.contains(shop.id)) return Kind.NONE;
         String id = key(e.stack);
         if (id.isEmpty()) return Kind.NONE;
         if (c.stackCategories.contains(e.category)) {

@@ -1191,3 +1191,15 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 요청 (11-29 16:25): "마법 지팡이들은 네가 생각한 방식이 맞아." → N-24 의 RPG 시리즈 · Iron's 는 마법 지팡이만 (무기 전부가 아님) 그대로
 요청 (11-29 16:29): "모든 작업이 완료되면 새 세션에서 진행하기 위한 지시를 작성해줘."
 - N-27 · 3.88 · 3.89 를 모두 올린 뒤, 새 세션에서 이어 가기 위한 지시문(붙여 넣을 글)을 써서 보냄 + HANDOFF 갱신
+
+### 3.89.0 에서 한 것 (요청 11-29 15:52 · 16:04 · 16:24 · 16:25) — 작업 가지 v5-next35
+- N-23 ✔ 장비 상인의 광물 · 강화 칸(업그레이드 형판 · RT 아이템 뺌): 그 아이템을 64개 팔아야(납품) 살 수 있음, 네더라이트 주괴 · 조각은 16개 (shop/ShopUnlocks, shop_unlocks.json stackAmounts)
+- N-24 ✔ 바닐라 장비 · Epic Fight 기본 무기 · RPG 시리즈(Wizards · Paladins)와 Iron's 의 마법 지팡이: 직접 만든 적이 있고(통계 ITEM_CRAFTED) 하나를 팔아야 살 수 있음,
+  만드는 법이 없는 것(삼지창 · 사슬 갑옷 · 주워야만 나오는 지팡이)은 하나를 팔면, 만든 적 없는 장비를 팔면 알림 (5초에 한 번)
+- 16:24 ✔ 납품으로 치는 몫은 평소 매입가의 25% (deliveryPay 0.25), 다 채운 뒤에는 평소대로, 사람마다 따로 (world/data/rtshop_shop_unlocks.dat), OP /rtshop unlocks
+- 상점 창 ✔ 잠긴 품목은 어둡게 + 칸 위 12/64 · 제작 필요 · 납품 필요, 툴팁 · 판매 탭 안내, 팔 때마다 ShopLocksPacket 으로 바로 반영 (ShopNet PROTOCOL 24)
+- N-26 ✔ 강화 모루 · 룬 제단(별빛 천구)은 어떤 설정이든 NPC 상점에 없음 (ItemPolicy.NEVER_IN_SHOP), blacksmith_enhance.json 에서 모루 뺌
+- N-25 ✔ (N-22) /rtshop wipeplayers → confirm <번호> → 다음 서버 시작 때: playerdata · advancements · stats 의 파일, RT 의 사람별 기록 17개, Diorama 지도 번호 · 공유 그림,
+  player_wipe.json extraPaths 를 <월드>/rtshop_wipe_backup/<시각>/ 으로 옮김 (되돌릴 수 있음), 싱글 · LAN 주인의 level.dat Player 비움, 서버가 켜진 뒤 토지 정리
+  (구획은 판매로 · 문서 땅은 없앰 · PIN · 첫 문서 · 초보 농지 기록), 진열대는 읽힐 때 비움, Diorama 에 새 지도 이름(Xaero 레벨 ID) — 결과 <월드>/rtshop_wipe_report.txt
+- 안내서 「장비 상인 납품」 (guide 22), README · 점검 목록 3.89
