@@ -48,7 +48,8 @@ public final class Enhance {
     public static final String TRY_TAG = "rtshop_enh_try";
 
     /** WEAPON 근접(공격력 속성) · ARMOR 갑옷 · RANGED 활 · 쇠뇌 · 총(쏜 것의 피해) · MAGIC 지팡이 · 완드(주문 피해). RANGED · MAGIC 은 3.65.0 부터. */
-    public enum Kind { NONE, WEAPON, ARMOR, RANGED, MAGIC }
+    /** TOOL (3.90.1, P-16): 채집 도구(곡괭이 · 삽 · 괭이 등) — 공격력 대신 채굴 속도 · 내구도 절약이 오른다 (EnhanceTool). 도끼는 WEAPON 이면서 벌목 속도도 오른다. */
+    public enum Kind { NONE, WEAPON, ARMOR, RANGED, MAGIC, TOOL }
 
     /** 시험용: 정해 두면 다음 강화의 굴림값(0~1)으로 쓰인다. */
     public static volatile Double testRoll = null;
@@ -360,7 +361,7 @@ public final class Enhance {
     }
 
     /**
-     * 무기(공격력이 있는 한 손 장비) · 방어구(방어력이 있는 갑옷) · 원거리 무기(활 · 쇠뇌 · 총) · 마법 무기(지팡이 · 완드). 여러 개 쌓이는 아이템은 제외.
+     * 무기(공격력이 있는 한 손 장비) · 방어구(방어력이 있는 갑옷) · 원거리 무기(활 · 쇠뇌 · 총) · 마법 무기(지팡이 · 완드) · 채집 도구(곡괭이 · 삽 · 괭이, 3.90.1). 여러 개 쌓이는 아이템은 제외.
      * 원거리 · 마법 무기는 공격력 속성 대신 쏜 것 / 주문의 피해가 오른다 (EnhanceRanged). 지팡이는 근접 공격력이 조금 있어도 마법 무기로 본다.
      */
     public static Kind kind(ItemStack s) {
@@ -374,6 +375,8 @@ public final class Enhance {
             }
             if (rangedItem(it)) return Kind.RANGED;
             if (magicItem(it)) return Kind.MAGIC;
+            // 3.90.1 (P-16): 채집 도구 — 도끼는 무기이기도 하므로 아래에서 WEAPON
+            if (it instanceof net.minecraft.world.item.DiggerItem && !(it instanceof AxeItem)) return Kind.TOOL;
             if (it instanceof SwordItem || it instanceof AxeItem || it instanceof TridentItem
                     || has(it.getAttributeModifiers(EquipmentSlot.MAINHAND, s).get(Attributes.ATTACK_DAMAGE))) {
                 return Kind.WEAPON;

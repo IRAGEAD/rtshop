@@ -94,10 +94,17 @@ public final class EnhanceClient {
                 case ARMOR -> "rtshop.enhance.bonus_armor";
                 case RANGED -> "rtshop.enhance.bonus_ranged";
                 case MAGIC -> "rtshop.enhance.bonus_magic";
+                case TOOL -> "rtshop.enhance.bonus_tool";
                 default -> "rtshop.enhance.bonus_weapon";
             };
             tip.add(Math.min(1, tip.size()), Component.translatable(key, lv, EnhanceConfig.MAX_LEVEL, pct(Enhance.bonusPct(cfg, k, lv)))
                     .withStyle(color(lv)));
+            // 3.90.1 (P-16): 채집 도구 · 도끼 — 내구도 절약 (도끼는 벌목 속도도)
+            if (com.rtshop.enhance.EnhanceTool.gathers(s)) {
+                String save = pct(com.rtshop.enhance.EnhanceTool.savePct(cfg, lv));
+                tip.add(Math.min(2, tip.size()), (k == Enhance.Kind.TOOL ? Component.translatable("rtshop.enhance.bonus_tool_save", save)
+                        : Component.translatable("rtshop.enhance.bonus_axe", pct(com.rtshop.enhance.EnhanceTool.speedPct(cfg, lv)), save)).withStyle(color(lv)));
+            }
             // 3.66.0: +8 이상 방어구는 받는 피해도 줄인다 (입은 조각마다 더해짐)
             double red = k == Enhance.Kind.ARMOR && cfg.armorReduce.length > 0 ? cfg.armorReduce[Math.min(lv, cfg.armorReduce.length - 1)] : 0;
             if (red > 0) {

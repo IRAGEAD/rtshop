@@ -47,6 +47,7 @@ final class Test390 {
         Test389.step("editing one price in the shop editor", () -> editorPrice(server));
         Test389.step("mass-produced food: saturation only", () -> stapleSaturation(server));
         Test389.step("weapon gauges kept across a weapon switch (names)", Test390::gaugeNames);
+        Test389.step("enhanced gathering tools", () -> gatherTools(server));
     }
 
     // ------------------------------------------------------------------ P-8 납품 해금의 「직접 만들어야 하는 장비」는 만들 수 있어야 한다
@@ -105,6 +106,91 @@ final class Test390 {
                     "gated=" + live.size() + " opened=" + opened + " craftable=" + craftable + " stillBanned=" + stillBanned + " " + bad + " pack=" + pack);
         } finally {
             com.rtshop.shop.ShopUnlocks.setConfigForTest(null);
+        }
+    }
+
+    // ------------------------------------------------------------------ P-16 (3.90.1) 강화한 채집 도구: 채굴 속도 · 내구도 절약
+
+    private static double attack(net.minecraft.world.item.ItemStack s) {
+        double v = 0;
+        for (net.minecraft.world.entity.ai.attributes.AttributeModifier m : s.getAttributeModifiers(net.minecraft.world.entity.EquipmentSlot.MAINHAND)
+                .get(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)) v += m.getAmount();
+        return v;
+    }
+
+    private static net.minecraft.world.item.ItemStack enhanced(net.minecraft.world.item.Item it, int lv) {
+        net.minecraft.world.item.ItemStack s = new net.minecraft.world.item.ItemStack(it);
+        if (lv > 0) com.rtshop.enhance.Enhance.setLevel(s, lv);
+        return s;
+    }
+
+    private static void gatherTools(MinecraftServer server) {
+        net.minecraft.server.level.ServerLevel level = server.overworld();
+        net.minecraftforge.common.util.FakePlayer p = net.minecraftforge.common.util.FakePlayerFactory.get(level,
+                new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes("rtshop_test_tool3901".getBytes(java.nio.charset.StandardCharsets.UTF_8)), "rt_tool3901"));
+        net.minecraft.world.item.ItemStack handWas = p.getMainHandItem().copy();
+        com.rtshop.enhance.EnhanceConfig cfg = com.rtshop.enhance.EnhanceConfig.get();
+        try {
+            net.minecraft.world.item.Item pick = net.minecraft.world.item.Items.IRON_PICKAXE, axe = net.minecraft.world.item.Items.IRON_AXE, sword = net.minecraft.world.item.Items.IRON_SWORD;
+            com.rtshop.enhance.Enhance.Kind kp = com.rtshop.enhance.Enhance.kind(new net.minecraft.world.item.ItemStack(pick)),
+                    ks = com.rtshop.enhance.Enhance.kind(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SHOVEL)),
+                    kh = com.rtshop.enhance.Enhance.kind(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_HOE)),
+                    ka = com.rtshop.enhance.Enhance.kind(new net.minecraft.world.item.ItemStack(axe)),
+                    kw = com.rtshop.enhance.Enhance.kind(new net.minecraft.world.item.ItemStack(sword));
+            boolean kinds = kp == com.rtshop.enhance.Enhance.Kind.TOOL && ks == com.rtshop.enhance.Enhance.Kind.TOOL && kh == com.rtshop.enhance.Enhance.Kind.TOOL
+                    && ka == com.rtshop.enhance.Enhance.Kind.WEAPON && kw == com.rtshop.enhance.Enhance.Kind.WEAPON;
+            // 공격력: 곡괭이는 강화해도 그대로, 도끼 · 검은 오른다
+            double p0 = attack(enhanced(pick, 0)), p8 = attack(enhanced(pick, 8)), a0 = attack(enhanced(axe, 0)), a8 = attack(enhanced(axe, 8));
+            boolean atk = Math.abs(p8 - p0) < 1e-6 && a8 > a0 + 0.5;
+            // 채굴 속도: +8 = +40% (무기와 같은 표) — 그 도구가 잘 캐는 블록에만
+            net.minecraft.world.level.block.state.BlockState stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(),
+                    dirt = net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState(), log = net.minecraft.world.level.block.Blocks.OAK_LOG.defaultBlockState();
+            double want = 1 + com.rtshop.enhance.Enhance.bonusPct(cfg, com.rtshop.enhance.Enhance.Kind.TOOL, 8) / 100.0;
+            net.minecraft.core.BlockPos at = p.blockPosition();
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, enhanced(pick, 0));
+            float s0 = p.getDigSpeed(stone, at), d0 = p.getDigSpeed(dirt, at);
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, enhanced(pick, 8));
+            float s8 = p.getDigSpeed(stone, at), d8 = p.getDigSpeed(dirt, at);
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, enhanced(axe, 0));
+            float l0 = p.getDigSpeed(log, at);
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, enhanced(axe, 8));
+            float l8 = p.getDigSpeed(log, at);
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, enhanced(sword, 0));
+            float w0 = p.getDigSpeed(stone, at);
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, enhanced(sword, 8));
+            float w8 = p.getDigSpeed(stone, at);
+            boolean speed = s0 > 0 && Math.abs(s8 / s0 - want) < 0.01 && Math.abs(d8 - d0) < 1e-4 && Math.abs(l8 / l0 - want) < 0.01 && Math.abs(w8 - w0) < 1e-4
+                    && Math.abs(want - 1.40) < 1e-6;
+            check("3.90.1 P-16 pickaxes, shovels and hoes are gathering tools: enhancing them raises mining speed by the weapons' table (+8 = +40%) on the blocks they mine well, "
+                            + "not their attack; an axe keeps its attack bonus and also chops faster; a sword mines no faster",
+                    kinds && atk && speed,
+                    "kinds " + kp + " " + ks + " " + kh + " " + ka + " " + kw + " | attack pick " + p0 + "→" + p8 + " axe " + a0 + "→" + a8
+                            + " | stone " + s0 + "→" + s8 + " dirt " + d0 + "→" + d8 + " log " + l0 + "→" + l8 + " sword " + w0 + "→" + w8 + " want x" + want);
+            // 내구도 절약: +11 = 50% — 굴림이 맞으면 그 블록으로 닳은 것이 되돌아온다, 아니면 닳는다. 강화하지 않은 도구 · 맞지 않는 블록은 그대로
+            double save11 = com.rtshop.enhance.EnhanceTool.savePct(cfg, enhanced(pick, 11)), save0 = com.rtshop.enhance.EnhanceTool.savePct(cfg, enhanced(pick, 0)),
+                    saveSword = com.rtshop.enhance.EnhanceTool.savePct(cfg, enhanced(sword, 11)), saveAxe = com.rtshop.enhance.EnhanceTool.savePct(cfg, enhanced(axe, 11));
+            int[] after = new int[3];
+            double[] rolls = {0.0, 0.99, 0.0};
+            net.minecraft.world.level.block.state.BlockState[] blocks = {stone, stone, dirt};
+            for (int i = 0; i < 3; i++) {
+                net.minecraft.world.item.ItemStack tool = enhanced(pick, 11);
+                tool.setDamageValue(5);
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, tool);
+                com.rtshop.enhance.EnhanceTool.rollForTest = rolls[i];
+                com.rtshop.enhance.EnhanceTool.onBreak(new net.minecraftforge.event.level.BlockEvent.BreakEvent(level, at, blocks[i], p));
+                tool.setDamageValue(6);   // 블록을 캐면서 닳았다
+                com.rtshop.enhance.EnhanceTool.settle();
+                after[i] = tool.getDamageValue();
+            }
+            check("3.90.1 P-16 an enhanced gathering tool sometimes does not wear when it mines (chance = half its speed bonus: +11 = 50%, axes too, swords never): "
+                            + "a lucky roll gives the point of durability back, an unlucky one does not, and a block the tool is not meant for never does",
+                    Math.abs(save11 - 50) < 1e-6 && save0 == 0 && saveSword == 0 && Math.abs(saveAxe - 50) < 1e-6 && after[0] == 5 && after[1] == 6 && after[2] == 6,
+                    "save +11 " + save11 + " +0 " + save0 + " sword " + saveSword + " axe " + saveAxe + " | damage 5→6→ lucky " + after[0] + " unlucky " + after[1] + " dirt " + after[2]);
+        } catch (Throwable t) {
+            check("3.90.1 P-16 the gathering tool check ran", false, t.toString());
+        } finally {
+            com.rtshop.enhance.EnhanceTool.rollForTest = null;
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, handWas);
         }
     }
 

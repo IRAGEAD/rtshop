@@ -2314,5 +2314,11 @@
   "key.rtshop.party": "파티 화면",
   "key.rtshop.ping": "핑 (짧게: 여기로 · 꾹: 고르기)",
   "rtshop.shopedit.shown": "상점에서는 %s G 에 팔립니다 (무기 · 장비 값 올리기 등이 곱해진 값). 여기서 값을 고치면 적은 값 그대로 팔립니다.",
-  "rtshop.shopedit.floor": "상점에서는 %s G 에 팔립니다 — 상점이 사 주는 값(매입가)보다 싸게는 팔 수 없습니다."
+  "rtshop.shopedit.floor": "상점에서는 %s G 에 팔립니다 — 상점이 사 주는 값(매입가)보다 싸게는 팔 수 없습니다.",
+  "rtshop.enhui.stat_gather_pct": "채굴 속도",
+  "rtshop.enhui.stat_tool_save": "내구도 절약",
+  "rtshop.enhui.stat_chop_pct": "벌목 속도",
+  "rtshop.enhance.bonus_tool": "강화 +%s/%s · 채굴 속도 +%s",
+  "rtshop.enhance.bonus_tool_save": "캘 때 내구도가 닳지 않을 확률 %s",
+  "rtshop.enhance.bonus_axe": "벌목 속도 +%s · 캘 때 내구도가 닳지 않을 확률 %s"
 }

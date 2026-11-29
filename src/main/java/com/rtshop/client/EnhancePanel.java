@@ -588,6 +588,7 @@ public final class EnhancePanel {
             case ARMOR -> "rtshop.enhui.stat_armor_pct";
             case RANGED -> "rtshop.enhui.stat_ranged_pct";
             case MAGIC -> "rtshop.enhui.stat_magic_pct";
+            case TOOL -> "rtshop.enhui.stat_gather_pct";
             default -> "rtshop.enhui.stat_attack_pct";
         };
         double rNow = armor ? reduce(cfg, cur) : 0, rNext = armor && hasNext ? reduce(cfg, cur + 1) : 0;
@@ -601,6 +602,14 @@ public final class EnhancePanel {
         if (kind == Enhance.Kind.RANGED || kind == Enhance.Kind.MAGIC) {
             return out;   // 원거리 · 마법 무기는 속성이 아니라 쏜 것 / 주문의 피해가 오른다: 보너스 % 만
         }
+        // 3.90.1 (P-16): 채집 도구 — 채굴 속도(위 줄) + 내구도 절약. 도끼는 공격력 줄들 아래에 벌목 속도 · 내구도 절약을 한 줄로
+        boolean gathers = com.rtshop.enhance.EnhanceTool.gathers(eq);
+        String sNow = EnhanceClient.pct(com.rtshop.enhance.EnhanceTool.savePct(cfg, cur));
+        String sNext = hasNext ? arrow(EnhanceClient.pct(com.rtshop.enhance.EnhanceTool.savePct(cfg, cur + 1))) : "";
+        if (kind == Enhance.Kind.TOOL) {
+            out.add(new Stat(Component.translatable("rtshop.enhui.stat_tool_save").getString(), sNow, sNext));
+            return out;
+        }
         try {
             if (armor) {
                 EquipmentSlot slot = LivingEntity.getEquipmentSlotForItem(eq);
@@ -613,6 +622,10 @@ public final class EnhancePanel {
             } else {
                 double d0 = total(a, EquipmentSlot.MAINHAND, Attributes.ATTACK_DAMAGE, 1), d1 = total(b, EquipmentSlot.MAINHAND, Attributes.ATTACK_DAMAGE, 1);
                 out.add(new Stat(Component.translatable("rtshop.enhui.stat_attack").getString(), num(d0), hasNext ? arrow(num(d1)) : ""));
+                if (gathers) {
+                    out.add(new Stat(Component.translatable("rtshop.enhui.stat_chop_pct").getString(), "+" + EnhanceClient.pct(Enhance.bonusPct(cfg, kind, cur)),
+                            hasNext ? arrow("+" + EnhanceClient.pct(Enhance.bonusPct(cfg, kind, cur + 1))) : ""));
+                }
             }
         } catch (Exception ignored) {
             // 다른 모드의 특이한 장비: 보너스 % 만 보여 준다

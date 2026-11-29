@@ -77,6 +77,11 @@ public final class EnhanceConfig {
     /** 이 단계부터 방어구에 방어 강도(toughness)가 단계마다 이만큼 붙는다. */
     public int toughnessFrom = 6;
     public double toughnessPerLevel = 0.5;
+    /**
+     * 3.90.1 (P-16): 강화한 채집 도구(곡괭이 · 삽 · 괭이 · 도끼)는 채굴 속도가 weaponBonus % 만큼 오르고,
+     * 블록을 캘 때 내구도가 닳지 않을 확률이 그 % × 이 값 (0.5 = 절반, +11 = 50%). 0 = 내구도 절약 끔.
+     */
+    public double toolSaveRatio = 0.5;
     /** 이 뽑기 등급 이상의 장비는 강화로 파괴되지 않는다 (그 확률은 유지·손상에 반씩). "" = 끔. */
     public String safeFromGrade = "legendary";
     /** 파괴되지 않는 히든 장비 (아이템 ID). */
@@ -177,6 +182,7 @@ public final class EnhanceConfig {
         help.add("materials: {item: 아이템 ID 또는 #묶음, count}. 묶음은 groups 의 아이템 중 아무거나 섞어서 씁니다. 설치되지 않은 모드의 재료는 빼고 계산합니다.");
         help.add("손상 방지권은 손상을 유지로, 파괴 방지권은 파괴를 손상으로 바꿉니다 (강화 보호권은 둘 다). 방지권은 시도할 때마다 1장 씁니다.");
         help.add("weaponBonus/armorBonus: 단계별 누적 증가율(%). 무기 = 공격력, 방어구 = 방어력. toughnessFrom 단계부터 방어 강도 +toughnessPerLevel.");
+        help.add("채집 도구(곡괭이 · 삽 · 괭이)는 공격력 대신 채굴 속도가 weaponBonus % 만큼 오르고 (도끼는 공격력 + 벌목 속도), 블록을 캘 때 내구도가 닳지 않을 확률이 그 % × toolSaveRatio (0.5 = 절반).");
         help.add("armorReduce: 방어구 한 조각이 줄여 주는 받는 피해(%, 단계별). 입은 조각마다 더하고 합쳐서 최대 40%. 방어력은 30 에서 더 오르지 않으므로 높은 단계의 몫.");
         help.add("failBonusPct / failStackMax: 실패(유지·손상)할 때마다 다음 성공률이 그 단계 성공률의 failBonusPct % 만큼 오른다. 최대 failStackMax 번 쌓이고, 성공하면 처음으로 (장비마다 따로).");
         o.add("_help", help);
@@ -230,6 +236,7 @@ public final class EnhanceConfig {
         o.add("armorBonus", ab);
         o.addProperty("toughnessFrom", toughnessFrom);
         o.addProperty("toughnessPerLevel", toughnessPerLevel);
+        o.addProperty("toolSaveRatio", toolSaveRatio);
         JsonArray ar = new JsonArray();
         for (double v : armorReduce) {
             ar.add(v);
@@ -293,6 +300,7 @@ public final class EnhanceConfig {
         if (o.has("armorBonus")) c.armorBonus = doubles(o.getAsJsonArray("armorBonus"), c.armorBonus);
         if (o.has("toughnessFrom")) c.toughnessFrom = o.get("toughnessFrom").getAsInt();
         if (o.has("toughnessPerLevel")) c.toughnessPerLevel = o.get("toughnessPerLevel").getAsDouble();
+        if (o.has("toolSaveRatio")) c.toolSaveRatio = Math.max(0, Math.min(1, o.get("toolSaveRatio").getAsDouble()));
         if (o.has("armorReduce")) c.armorReduce = doubles(o.getAsJsonArray("armorReduce"), c.armorReduce);
         if (o.has("failBonusPct")) c.failBonusPct = Math.max(0, o.get("failBonusPct").getAsDouble());
         if (o.has("failStackMax")) c.failStackMax = Math.max(0, Math.min(50, o.get("failStackMax").getAsInt()));

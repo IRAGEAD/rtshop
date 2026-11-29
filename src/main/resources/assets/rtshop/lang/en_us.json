@@ -2314,5 +2314,11 @@
   "key.rtshop.party": "Party window",
   "key.rtshop.ping": "Ping (tap: here · hold: choose)",
   "rtshop.shopedit.shown": "Sold in the shop for %s G (after the weapon and gear mark-up and the like). A price you type here is sold exactly as typed.",
-  "rtshop.shopedit.floor": "Sold in the shop for %s G: the shop cannot sell below the price it buys the item back for."
+  "rtshop.shopedit.floor": "Sold in the shop for %s G: the shop cannot sell below the price it buys the item back for.",
+  "rtshop.enhui.stat_gather_pct": "Mining speed",
+  "rtshop.enhui.stat_tool_save": "Durability saved",
+  "rtshop.enhui.stat_chop_pct": "Chopping speed",
+  "rtshop.enhance.bonus_tool": "Enhanced +%s/%s · Mining speed +%s",
+  "rtshop.enhance.bonus_tool_save": "%s chance not to use durability when mining",
+  "rtshop.enhance.bonus_axe": "Chopping speed +%s · %s chance not to use durability when chopping"
 }
