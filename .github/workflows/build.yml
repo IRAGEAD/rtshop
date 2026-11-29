@@ -460,6 +460,7 @@ jobs:
           python3 .github/scripts/inspect_387.py packcache /tmp/inspect/req387.txt > /tmp/inspect/req387.log 2>&1 || true
           python3 .github/scripts/inspect_387b.py packcache /tmp/inspect/req387b.txt > /tmp/inspect/req387b.log 2>&1 || true
           python3 .github/scripts/inspect_388.py packcache /tmp/inspect/req388.txt > /tmp/inspect/req388.log 2>&1 || true
+          python3 .github/scripts/inspect_388b.py packcache /tmp/inspect/req388b.txt > /tmp/inspect/req388b.log 2>&1 || true
       - name: Inspect spmovesets cartographer trades (3.82)
         run: |
           # 3.82 (사용자 11-28 17:39): 지도 제작자의 원소 지도 거래가 어디서 어떻게 붙는지 (VillagerTrades 표에는 없었음)
