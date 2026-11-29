@@ -2279,5 +2279,16 @@
   "effect.rtshop.cook_swiftness": "Swiftness",
   "rtshop.cook.potion_spoiled": "Only a cook can brew it properly — it turned into an Awkward Potion.",
   "rtshop.plot.starter_given_quest": "You set out on the farmer's path! You got the free starter field '%s' (%s blocks) — grow your quest crops there. At X %s, Z %s.",
-  "rtshop.plot.starter_revoked_other": "You took another life job (%s), so the starter field '%s' was taken back for the next new farmer."
+  "rtshop.plot.starter_revoked_other": "You took another life job (%s), so the starter field '%s' was taken back for the next new farmer.",
+  "rtshop.unlock.stack": "Deliver (sell) %2$s of this to the %3$s to unlock buying it — so far %1$s / %2$s (delivered items pay %4$s%% of the usual price)",
+  "rtshop.unlock.craft": "You have never crafted this — craft one yourself, then deliver (sell) one to the %1$s to unlock buying it (a delivery pays %2$s%% of the usual price)",
+  "rtshop.unlock.craft_done": "You have crafted this before — deliver (sell) one to the %1$s to unlock buying it (a delivery pays %2$s%% of the usual price)",
+  "rtshop.unlock.any": "This can't be crafted — find one and deliver (sell) it to the %1$s to unlock buying it (a delivery pays %2$s%% of the usual price)",
+  "rtshop.unlock.head": "Unlocked by delivery",
+  "rtshop.unlock.sell_hint": "Selling this counts as a delivery — delivered items pay only part of the price, and once it's complete you can buy this",
+  "rtshop.unlock.opened": "You can now buy %s from the %s!",
+  "rtshop.unlock.not_crafted": "You have never crafted %s yourself, so this didn't count as a delivery. Craft one first, then selling one unlocks buying it.",
+  "rtshop.ui.unlock_short_stack": "%s/%s",
+  "rtshop.ui.unlock_short_craft": "Craft",
+  "rtshop.ui.unlock_short_deliver": "Deliver"
 }

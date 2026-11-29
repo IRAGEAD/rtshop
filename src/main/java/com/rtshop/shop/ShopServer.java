@@ -97,6 +97,7 @@ public final class ShopServer {
         com.rtshop.pvp.PvpConfig.reload();
         com.rtshop.raid.RaidConfig.reload();
         com.rtshop.story.BossMusic.reload();
+        ShopUnlocks.reload();
         com.rtshop.rules.MobRules.reload();
         com.rtshop.rules.FoodRules.reload();
         com.rtshop.rules.TownSpawn.reload();
@@ -712,7 +713,15 @@ public final class ShopServer {
         Economy.sync(player);
         SESSIONS.put(player.getUUID(), new Session(false, d.id, npcId));
         ShopData view = localized(player, Restaurant.is(d) ? Restaurant.viewFor(player, d) : d);
-        ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new OpenShopPacket(jobView(player, d, view)));
+        ShopData shown = jobView(player, d, view);
+        // 3.89 (사용자 11-29 16:04, N-23 · N-24): 장비 상인에게 납품해야 열리는 품목 (사람마다)
+        java.util.Map<Integer, String> locks = ShopUnlocks.locksFor(player, d);
+        if (!locks.isEmpty()) {
+            shown = shown.copyView();
+            shown.entryLocks.clear();
+            shown.entryLocks.putAll(locks);
+        }
+        ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new OpenShopPacket(shown));
     }
 
     /** 3.85: 이 상점이 지금 열 수 있고 품목이 하나라도 있는가 (대마법사의 [마법 상점] 처럼 따로 서는 상인이 없는 상점). */
@@ -862,7 +871,7 @@ public final class ShopServer {
                 sendResult(player, Component.translatable("rtshop.restaurant.cook_only"), false);
             } else if (r[0] == 0) {
                 sendResult(player, Component.translatable("rtshop.msg.no_item"), false);
-            } else if (r[1] <= 0) {
+            } else if (r[1] <= 0 && r.length < 3) {
                 sendResult(player, Component.translatable("rtshop.msg.sell_zero"), false);
             } else {
                 sendResult(player, Component.translatable("rtshop.msg.sold",
@@ -890,7 +899,7 @@ public final class ShopServer {
                 continue;
             }
             long[] r = sellVariant(player, d, indexes[i], keys[i], MAX_AMOUNT);
-            if (r[1] > 0) {
+            if (r[1] > 0 || r.length > 2) {   // 3.89: 0 G 라도 납품한 것은 판 것
                 count += r[0];
                 revenue += r[1];
             }
@@ -917,6 +926,12 @@ public final class ShopServer {
         String lock = com.rtshop.story.StoryGates.lockedChapter(player, entry.stack);
         if (lock != null) {
             sendResult(player, Component.translatable("rtshop.msg.story_locked", com.rtshop.story.StoryGates.chapterName(lock)), false);
+            return;
+        }
+        // 3.89 (N-23 · N-24): 납품해야 열리는 품목 (광석류는 한 세트, 장비는 직접 만든 것 하나)
+        String unlock = ShopUnlocks.lockNote(player, shop, entry);
+        if (unlock != null) {
+            sendResult(player, ShopUnlocks.message(unlock), false);
             return;
         }
         boolean firstDeed = entry.stack.is(ModItems.FIRST_LAND_DEED.get());
@@ -1059,8 +1074,13 @@ public final class ShopServer {
             return new long[]{0, 0};
         }
         long sellAmount = Math.min(amount, owned);
-        long revenue = ShopData.revenue(sellUnit(player, entry, variantKey / 100.0), sellAmount);   // 3.88: 요리사 보너스는 한 개에 50 G 까지
-        if (revenue <= 0) {
+        double unitNow = sellUnit(player, entry, variantKey / 100.0);   // 3.88: 요리사 보너스는 한 개에 50 G 까지
+        // 3.89 (사용자 11-29 16:24): 장비 상인에게 납품으로 치는 몫은 평소 매입가의 25% 만 (구매가 열린 뒤에는 평소대로)
+        long delivering = ShopUnlocks.delivering(player, d, entry, sellAmount);
+        long revenue = delivering > 0
+                ? ShopData.revenue(unitNow * ShopUnlocks.pay(), delivering) + ShopData.revenue(unitNow, sellAmount - delivering)
+                : ShopData.revenue(unitNow, sellAmount);
+        if (revenue <= 0 && delivering <= 0) {
             return new long[]{owned, 0};
         }
         long left = sellAmount;
@@ -1080,6 +1100,12 @@ public final class ShopServer {
         com.rtshop.rank.Ranks.earned(player, revenue);
         com.rtshop.stats.IncomeStats.add(player, incomeSource(d, entry, restaurant), revenue);
         com.rtshop.quest.QuestActs.traded(player, d.id, entry.stack, (int) Math.min(Integer.MAX_VALUE, sellAmount), true);   // 3.87: 팔기 목표
+        try {
+            // 3.89 (N-23 · N-24): 장비 상인에게 판 것은 납품으로 센다 → 판 수 · 열린 품목을 창에 바로
+            if (ShopUnlocks.onSold(player, d, entry, sellAmount)) ShopUnlocks.sendLocks(player, d);
+        } catch (Throwable t) {
+            RtShop.LOGGER.warn("[rtshop] 납품 기록 실패", t);
+        }
         if (restaurant) {
             try {
                 Restaurant.onSold(player, d, index);
@@ -1087,7 +1113,8 @@ public final class ShopServer {
                 RtShop.LOGGER.warn("[rtshop] 식당 메뉴 등록 실패", t);
             }
         }
-        return new long[]{sellAmount, revenue};
+        // 3.89: 납품만 하고 받은 돈이 0 G 이어도 판 것이다 (세 번째 칸 = 납품한 수)
+        return delivering > 0 ? new long[]{sellAmount, revenue, delivering} : new long[]{sellAmount, revenue};
     }
 
     // ------------------------------------------------------------------ 은행

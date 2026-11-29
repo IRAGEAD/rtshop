@@ -9,12 +9,6 @@
  ],
  "items": [
   {
-   "item": "rtshop:enhance_anvil",
-   "price": 8000,
-   "category": "enhance",
-   "sell": false
-  },
-  {
    "item": "rtshop:enhance_guard_damage",
    "price": 15000,
    "category": "enhance",

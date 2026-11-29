@@ -33,6 +33,13 @@ public final class ClientHooks {
         }
     }
 
+    /** 3.89 (N-23 · N-24): 열린 상점의 납품 잠김을 새로 받았다. */
+    public static void shopLocks(String shopId, int version, int[] index, String[] notes) {
+        if (Minecraft.getInstance().screen instanceof ShopScreen screen) {
+            screen.setLocks(shopId, version, index, notes);
+        }
+    }
+
     public static void openBank(double lossMin, double lossMax) {
         Minecraft.getInstance().setScreen(new BankScreen(lossMin, lossMax));
     }

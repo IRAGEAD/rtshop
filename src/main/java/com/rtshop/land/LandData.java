@@ -374,6 +374,34 @@ public final class LandData extends SavedData {
         setDirty();
     }
 
+    /**
+     * 3.89 (사용자 11-29 16:04, N-25): 플레이어 데이터 초기화 — 구획(성 안 · 상점 · 초보 농지 · 일반)은 주인 없는 판매 상태로 되돌리고,
+     * 플레이어가 문서로 만든 땅은 없앤다 (블록은 그대로). 보관함 PIN · 첫 문서 · 초보 농지를 받은 기록도 지운다. {되돌린 구획, 없앤 땅}.
+     */
+    public int[] wipePlayers() {
+        int plots = 0, removed = 0;
+        for (Land l : new ArrayList<>(lands.values())) {
+            if (l.plot) {
+                if (!NO_OWNER.equals(l.owner) || !l.members.isEmpty() || l.paid != 0 || l.rentOwed != 0) plots++;
+                l.owner = NO_OWNER;
+                l.ownerName = "";
+                l.paid = 0;
+                l.defaultPerms = 0;
+                l.members.clear();
+                l.rentOwed = 0;
+                l.rentWeek = 0;
+            } else if (!NO_OWNER.equals(l.owner)) {
+                removeLand(l);
+                removed++;
+            }
+        }
+        pins.clear();
+        firstDeed.clear();
+        starterGiven.clear();
+        setDirty();
+        return new int[]{plots, removed};
+    }
+
     public void removeLand(Land land) {
         clearPins(land);
         for (Claim c : land.claims) {

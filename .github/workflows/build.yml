@@ -1062,6 +1062,9 @@ jobs:
             for f in $(find server/world client/saves -iname "fantasy*.toml" 2>/dev/null | head -n 6); do echo "===== $f"; head -c 3000 "$f"; echo; done
           } > /tmp/fpshots/fantasy-settings.txt 2>&1 || true
           cp server/rtshop-selftest.txt /tmp/fpshots/ 2>/dev/null || true
+          # 3.89 (N-25): 플레이어 데이터 초기화가 옮길 것을 정하려고 — 모드팩 서버의 월드 폴더에 무엇이 생기는지 (지형 · 개체 파일은 빼고)
+          (cd server/world 2>/dev/null && find . -path ./region -prune -o -path ./entities -prune -o -path ./poi -prune -o -path '*/region' -prune -o -path '*/entities' -prune -o -path '*/poi' -prune -o -type f -printf '%s\t%p\n' | sort -k2 > /tmp/fpshots/world-files.txt) 2>/dev/null || true
+          (cd client/saves/rtshoptest 2>/dev/null && find . -path ./region -prune -o -path ./entities -prune -o -path ./poi -prune -o -path '*/region' -prune -o -path '*/entities' -prune -o -path '*/poi' -prune -o -type f -printf '%s\t%p\n' | sort -k2 > /tmp/fpshots/world-files-client.txt) 2>/dev/null || true
           mkdir -p /tmp/fpshots/crash && cp client/crash-reports/*.txt /tmp/fpshots/crash/ 2>/dev/null || true
           tail -n 400 client/logs/latest.log > /tmp/fpshots/client-tail.log 2>/dev/null || true
           grep -n -A45 "server-side action failed" client/logs/latest.log | head -n 400 > /tmp/fpshots/server-action-errors.txt 2>/dev/null || true

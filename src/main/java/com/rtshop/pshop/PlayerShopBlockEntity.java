@@ -39,9 +39,29 @@ public class PlayerShopBlockEntity extends BlockEntity {
         return owner.getMostSignificantBits() != 0 || owner.getLeastSignificantBits() != 0;
     }
 
+    /** 3.89 (N-25): 이 진열대를 마지막으로 저장한 때의 플레이어 데이터 초기화 차례 (PlayerWipe.generation). */
+    private int wipeGen;
+
+    /** 3.89 (N-25): 플레이어 데이터를 지운 뒤 처음 읽힌 진열대는 주인 · 물건 · 판매 기록을 비운다 (월드의 모든 진열대를 한꺼번에 찾을 수 없어 읽힐 때). */
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        int gen = com.rtshop.rules.PlayerWipe.generation();
+        if (level != null && !level.isClientSide() && wipeGen < gen) {
+            owner = new UUID(0, 0);
+            ownerName = "";
+            name = "";
+            listings.clear();
+            totalSales = 0;
+            wipeGen = gen;
+            setChanged();
+        }
+    }
+
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
+        tag.putInt("rtshopWipeGen", Math.max(wipeGen, com.rtshop.rules.PlayerWipe.generation()));
         tag.putUUID("owner", owner);
         tag.putString("ownerName", ownerName);
         tag.putString("name", name);
@@ -61,6 +81,7 @@ public class PlayerShopBlockEntity extends BlockEntity {
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
+        wipeGen = tag.getInt("rtshopWipeGen");
         if (tag.hasUUID("owner")) owner = tag.getUUID("owner");
         ownerName = tag.getString("ownerName");
         name = tag.getString("name");

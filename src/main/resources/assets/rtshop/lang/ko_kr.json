@@ -2279,5 +2279,16 @@
   "effect.rtshop.cook_swiftness": "신속",
   "rtshop.cook.potion_spoiled": "요리사가 아니라서 물약이 제대로 끓지 않았습니다 — 이상한 물약이 되었습니다.",
   "rtshop.plot.starter_given_quest": "농부의 길을 시작했군요! 초보 농지 '%s' (%s칸) 을(를) 무료로 받았습니다. 선행 퀘스트의 작물을 여기서 길러 보세요. 위치: X %s, Z %s",
-  "rtshop.plot.starter_revoked_other": "다른 생활 직업(%s)을 골라 초보 농지 '%s' 이(가) 회수되었습니다. 다음 초보 농부에게 돌아갑니다."
+  "rtshop.plot.starter_revoked_other": "다른 생활 직업(%s)을 골라 초보 농지 '%s' 이(가) 회수되었습니다. 다음 초보 농부에게 돌아갑니다.",
+  "rtshop.unlock.stack": "%3$s 에게 이 아이템을 %2$s개 납품(판매)하면 살 수 있습니다 — 지금까지 %1$s / %2$s개 (납품하는 몫은 매입가의 %4$s%%)",
+  "rtshop.unlock.craft": "아직 직접 만든 적이 없습니다 — 직접 만든 뒤 하나를 %1$s 에게 납품(판매)하면 살 수 있습니다 (납품은 매입가의 %2$s%%)",
+  "rtshop.unlock.craft_done": "직접 만든 적이 있습니다 — 하나를 %1$s 에게 납품(판매)하면 살 수 있습니다 (납품은 매입가의 %2$s%%)",
+  "rtshop.unlock.any": "만드는 방법이 없는 장비입니다 — 하나를 구해서 %1$s 에게 납품(판매)하면 살 수 있습니다 (납품은 매입가의 %2$s%%)",
+  "rtshop.unlock.head": "납품해야 살 수 있는 품목",
+  "rtshop.unlock.sell_hint": "팔면 납품으로 셉니다 — 납품하는 몫은 매입가의 일부만 받고, 다 채우면 이 품목을 살 수 있습니다",
+  "rtshop.unlock.opened": "%s 을(를) 이제 %s 에게서 살 수 있습니다!",
+  "rtshop.unlock.not_crafted": "아직 %s 을(를) 직접 만든 적이 없어 납품으로 치지 않았습니다. 직접 만든 뒤에 팔면 구매가 열립니다.",
+  "rtshop.ui.unlock_short_stack": "%s/%s",
+  "rtshop.ui.unlock_short_craft": "제작 필요",
+  "rtshop.ui.unlock_short_deliver": "납품 필요"
 }

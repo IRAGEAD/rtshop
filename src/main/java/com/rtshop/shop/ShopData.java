@@ -124,6 +124,11 @@ public final class ShopData {
     /** 3.85: 이 사람이 살 수 없는 구분 (직업이 맞지 않는다)과 그 까닭 ("lang 키|인수"). 보는 사람마다 다르다 (ShopServer.openShop). */
     public final List<String> buyLockCats = new ArrayList<>();
     public String buyLockNote = "";
+    /**
+     * 3.89 (사용자 11-29 16:04, N-23 · N-24): 이 사람이 아직 살 수 없는 품목 (품목 번호 → 까닭 "lang 키|인수|인수") — 장비 상인에게 납품해야 열린다.
+     * 보는 사람마다 다르다 (ShopServer.openShop · ShopUnlocks.sendLocks).
+     */
+    public final Map<Integer, String> entryLocks = new LinkedHashMap<>();
 
     public ShopData(String id, int version, String title, String npcName, String profession,
                     List<Category> categories, List<Entry> entries,
@@ -151,7 +156,13 @@ public final class ShopData {
         v.catJobs.putAll(catJobs);
         v.buyLockCats.addAll(buyLockCats);
         v.buyLockNote = buyLockNote;
+        v.entryLocks.putAll(entryLocks);
         return v;
+    }
+
+    /** 3.89: 이 품목이 이 사람에게 잠긴 까닭 (납품해야 열림), 없으면 null. */
+    public String entryLock(int index) {
+        return entryLocks.get(index);
     }
 
     /** 3.85: 이 구분은 이 사람에게 잠겨 있는가 (클라이언트: 서버가 보낸 buyLockCats). */
@@ -269,6 +280,11 @@ public final class ShopData {
         buf.writeUtf(buyLockNote);
         buf.writeVarInt(buyLockCats.size());
         for (String c : buyLockCats) buf.writeUtf(c);
+        buf.writeVarInt(entryLocks.size());
+        for (Map.Entry<Integer, String> en : entryLocks.entrySet()) {
+            buf.writeVarInt(en.getKey());
+            buf.writeUtf(en.getValue());
+        }
     }
 
     public static ShopData read(FriendlyByteBuf buf) {
@@ -324,6 +340,11 @@ public final class ShopData {
         d.buyLockNote = buf.readUtf();
         int ln = buf.readVarInt();
         for (int i = 0; i < ln; i++) d.buyLockCats.add(buf.readUtf());
+        int el = buf.readVarInt();
+        for (int i = 0; i < el; i++) {
+            int idx = buf.readVarInt();
+            d.entryLocks.put(idx, buf.readUtf());
+        }
         return d;
     }
 }

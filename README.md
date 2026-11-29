@@ -263,6 +263,24 @@ NPC 를 없애려면 크리에이티브 모드에서 `/kill @e[type=villager,dis
 - 알림 기준 외에 표와 재료는 `config/rtshop/enhance.json` 에서 바꿉니다. 설치되지 않은 모드의 재료는 빼고 계산합니다.
 - OP: `/rtshop enhance set <0~11>` 손에 든 장비의 단계 정하기.
 
+### 장비 상인 납품 (3.89)
+- 장비 상인의 **광물 · 강화 칸**(석탄 · 철 · 금 · 다이아몬드 · 네더라이트 · Spelunkery 재료 등, 업그레이드 형판은 뺌)은 그 아이템을 **64개(네더라이트 주괴 · 조각은 16개)** 장비 상인에게 팔아야(납품) 살 수 있습니다.
+- **바닐라 장비 · Epic Fight 기본 무기 · RPG 시리즈와 Iron's Spells 의 마법 지팡이**는 그 장비를 **직접 만든 적이 있고**(게임 통계 '만든 수' — 조합대 · 대장장이 작업대) 그것 하나를 팔아야 살 수 있습니다. 만드는 방법이 없는 것(삼지창 · 사슬 갑옷 등)은 구한 것 하나를 팔면 됩니다.
+- 납품으로 치는 몫은 **평소 매입가의 25%** 만 받습니다 (구매가 열린 뒤에 파는 것은 평소대로). 사람마다 따로 기록합니다 (`world/data/rtshop_shop_unlocks.dat`).
+- 상점 창: 잠긴 품목은 어둡게, 칸 위에 `12/64` · `제작 필요` · `납품 필요`, 마우스를 올리면 자세히. 판매 탭에도 "팔면 납품으로 셉니다".
+- 설정 `config/rtshop/shop_unlocks.json` (상점 · 구분 · 뺄 것 · 아이템별 수 `stackAmounts` · 받는 몫 `deliveryPay` · 장비 무늬 `craftItems`), OP: `/rtshop unlocks <플레이어> [all|reset|<아이템>]`.
+- 강화 모루 · 룬 제단(별빛 천구)은 설정과 상관없이 어느 NPC 상점에도 오르지 않습니다 (운영자만 놓는 블록).
+
+### 플레이어 데이터 초기화 (3.89, OP)
+같은 월드(지형 · 건물 · NPC · 구획 설정 · 상점 설정)는 그대로 두고 **플레이어 쪽만** 지웁니다.
+1. `/rtshop wipeplayers` — 지우는 것 · 남기는 것과 확인 번호를 보여 줍니다 (아직 아무것도 지우지 않음).
+2. `/rtshop wipeplayers confirm <번호>` (2분 안에) — 다음에 **서버를 켤 때** 지우도록 표시합니다. 그만두기: `/rtshop wipeplayers cancel`, 상태: `/rtshop wipeplayers status`.
+3. 서버를 끄고(`/stop`, 싱글 · LAN 은 월드를 나갔다 다시 열기) 다시 켜면 지웁니다.
+- 지움: `playerdata` · `advancements` · `stats` 의 파일(가방 · 엔더 상자 · 위치 · 경험치 · 효과 · 다른 모드가 플레이어에 붙여 둔 것), RT Shop 의 사람별 기록(지갑 · 은행 · 출석 · 퀘스트 · 이야기 · 대화 · 직업 · 칭호 · 뽑기 · 레이드 · 심연 · 도감 · 수입 · 파티 · 신고 · 식당 메뉴 · 증서와 시세 · 직원 · 이야기 건축물 · 납품), 싱글 · LAN 주인의 level.dat Player.
+- 토지: 구획(성 안 · 상점 · 초보 농지)은 판매 상태로, 문서로 만든 땅은 없앰, 보관함 PIN · 첫 문서 · 초보 농지 기록도. 플레이어 상점 진열대는 처음 읽힐 때 주인 · 물건이 비워집니다.
+- Diorama 지도: 멀티 서버는 새 지도 이름(Xaero 의 레벨 ID)을 보내 각자의 지도 · 웨이포인트가 새로 시작합니다 (예전 지도는 각자의 컴퓨터에 남음). 싱글 · LAN 은 `diorama-world-id.txt` 를 옮겨 새 지도로.
+- 옮긴 파일은 모두 `<월드>/rtshop_wipe_backup/<시각>/` 에 있어 되돌릴 수 있고, 결과는 `<월드>/rtshop_wipe_report.txt`. 더 옮길 것은 `config/rtshop/player_wipe.json` 의 `extraPaths`.
+
 ### 플레이어 상점 (3.16)
 - 잡화점에서 **플레이어 상점 진열대**(5,000G)를 사서 놓으면 놓은 사람이 주인입니다. 주인만 부술 수 있고, 부수면 남은 재고가 떨어집니다.
 - 주인이 우클릭: **[+ 가방에서 올리기]** 에서 물건을 고르고 개당 가격 · 수량을 정해 올립니다. 오른쪽에 그 물건을 파는 **NPC 상점과 가격(판매가 · 매입가)**, 내 가격이 NPC 판매가보다 몇 % 싼지/비싼지가 나옵니다.
@@ -434,6 +452,8 @@ NPC 를 없애려면 크리에이티브 모드에서 `/kill @e[type=villager,dis
 | `abyss.json` | Spiral Abyss 주간 보상: 층별 보상·확률·Gold (게임 안 `/rtshop abyss edit`) |
 | `raid.json` | 주간 레이드: 보스·배율·조건·문구·보상·구역 위치 (게임 안 `/rtshop raid edit`) |
 | `stocks.json` | 조합 증서 (3.72): 수수료 `fee` · 하루 변동 한도 `dailyMove` · 시세 바닥/천장 · 하루 구매 한도 `buyPerDay` · 한 장의 주 수 한도 · 한 사람 실적 상한 `playerDailyCap` · 실적의 무게 · 무작위 · 되돌아오는 힘 · 배당 몫 `dividendPool` · 배당 한도 `dividendCap` · 조합(이름 · 처음 값 · 색) · 이야기 소식 · 위조와 감정 `forgery` (3.76: 거래소의 눈 · 봉랍 확인 수수료 · 벌금 · 조사관 몫 · 수배 · 완성도 · 감정 확률) (`/rtshop stocks reload`) |
+| `shop_unlocks.json` | 장비 상인 납품 (3.89): 상점 · 구분 · 뺄 것 · 납품 수 `stackAmount` · 아이템별 `stackAmounts` · 받는 몫 `deliveryPay` · 장비 무늬 `craftItems` |
+| `player_wipe.json` | 플레이어 데이터 초기화 (3.89): 더 옮길 것 `extraPaths` · Diorama 새 지도 `dioramaNewMap` |
 | `petitions.json` | 민원 (3.71): 글자 수 `maxLength`(20~1000) · 처리 전 건수 `maxOpen` · 다음 접수까지 초 `cooldownSeconds` · 남겨 두는 종결 건수 `keepClosed` · 시청 서기 곁으로 치는 거리 `clerkRange` · 운영자 알림 `notifyOps` (`/rtshop report reload`) |
 
 수정 후 `/rtshop reload` 로 적용합니다. `farming.json` 은 클라이언트에도 같은 내용을 넣어야 아이템 설명이 맞게 나옵니다.
@@ -484,6 +504,8 @@ NPC 를 없애려면 크리에이티브 모드에서 `/kill @e[type=villager,dis
 | `/rtshop recipes` · `/rtshop loot` | OP | 조합법 편집기 · 전리품 편집기 |
 | `/rtshop enhance set <0~11>` | OP | 손에 든 장비의 강화 단계 정하기 |
 | `/rtshop reload` · `/rtshop export` | OP | 설정 다시 읽기 · 가격표 내보내기 |
+| `/rtshop unlocks <플레이어> [all\|reset\|<아이템>]` | OP | 장비 상인 납품 기록 보기 · 모두 열기 · 지우기 · 하나 열기 (3.89) |
+| `/rtshop wipeplayers [confirm <번호>\|cancel\|status]` | OP | 플레이어 데이터 초기화 (다음 서버 시작 때, 3.89) |
 
 ## 알아 둘 점
 

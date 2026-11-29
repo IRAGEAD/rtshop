@@ -10,7 +10,7 @@ public final class ShopNet {
     private ShopNet() {
     }
 
-    private static final String PROTOCOL = "23";
+    private static final String PROTOCOL = "24";   // 3.89: 상점 품목 잠김(납품) · ShopLocksPacket
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(RtShop.MODID, "main"),
@@ -74,5 +74,6 @@ public final class ShopNet {
         CHANNEL.registerMessage(id++, MagicActionPacket.class, MagicActionPacket::encode, MagicActionPacket::decode, MagicActionPacket::handle);
         CHANNEL.registerMessage(id++, PetitionPacket.class, PetitionPacket::encode, PetitionPacket::decode, PetitionPacket::handle);
         CHANNEL.registerMessage(id++, StockPacket.class, StockPacket::encode, StockPacket::decode, StockPacket::handle);
+        CHANNEL.registerMessage(id++, ShopLocksPacket.class, ShopLocksPacket::encode, ShopLocksPacket::decode, ShopLocksPacket::handle);   // 3.89 (N-23 · N-24)
     }
 }

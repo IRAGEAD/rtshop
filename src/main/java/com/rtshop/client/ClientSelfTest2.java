@@ -3110,7 +3110,53 @@ final class ClientSelfTest2 {
             mc.setScreen(null);
             waitTicks(3);
         });
+        // ---------------------------------------------------------------- 3.89 (N-23 · N-24): 장비 상인에게 납품해야 열리는 품목
+        add(mc -> {
+            onServer(mc, sp -> {
+                com.rtshop.shop.ShopUnlocks.data(sp.server).forget(sp.getUUID());
+                ShopServer.openShop(sp, "blacksmith", -1);
+            });
+            waitTicks(20);
+        });
+        add(mc -> {
+            ShopScreen s = mc.screen instanceof ShopScreen x ? x : null;
+            boolean sel = s != null && s.selectCategoryForTest("mineral");
+            ClientSelfTest2.LOCKED_389 = s == null ? -1 : s.deliveryLockedRowsForTest();
+            check("3.89 N-23 in the Equipment Merchant's minerals tab, ores and ingots are shown locked until a full stack of each is delivered (sold) to the merchant",
+                    sel && ClientSelfTest2.LOCKED_389 > 3 && s.rowsForTest() >= ClientSelfTest2.LOCKED_389,
+                    s == null ? String.valueOf(mc.screen) : ClientSelfTest2.LOCKED_389 + " locked of " + s.rowsForTest());
+            shot(mc, "389_blacksmith_minerals_locked");
+            // 서버에서 철 주괴 한 세트를 납품한 것으로 → 창이 닫히지 않고 그 줄만 열린다
+            onServer(mc, sp -> {
+                com.rtshop.shop.ShopData d = ShopServer.loaded().shops.get("blacksmith");
+                if (d == null) return;
+                for (com.rtshop.shop.ShopData.Entry e : d.entries) {
+                    if (e.buyable && e.stack.is(Items.IRON_INGOT)) {
+                        com.rtshop.shop.ShopUnlocks.onSold(sp, d, e, 64);
+                        break;
+                    }
+                }
+                com.rtshop.shop.ShopUnlocks.sendLocks(sp, d);
+            });
+            waitTicks(10);
+        });
+        add(mc -> {
+            ShopScreen s = mc.screen instanceof ShopScreen x ? x : null;
+            int now = s == null ? -1 : s.deliveryLockedRowsForTest();
+            check("3.89 N-23 after delivering a stack of iron ingots the window updates at once and iron ingots can be bought (one row fewer locked)",
+                    s != null && now == ClientSelfTest2.LOCKED_389 - 1, ClientSelfTest2.LOCKED_389 + " -> " + now);
+            boolean gear = s != null && s.selectCategoryForTest("weapon");
+            int lockedGear = s == null ? -1 : s.deliveryLockedRowsForTest();
+            check("3.89 N-24 vanilla weapons are shown locked until one you crafted yourself is delivered",
+                    gear && lockedGear > 0, lockedGear + " locked of " + (s == null ? -1 : s.rowsForTest()));
+            shot(mc, "389_blacksmith_weapons_locked");
+            mc.setScreen(null);
+            onServer(mc, sp -> com.rtshop.shop.ShopUnlocks.data(sp.server).forget(sp.getUUID()));
+            waitTicks(3);
+        });
     }
+
+    private static volatile int LOCKED_389 = -9;
 
     private static boolean BGM_FOUND_388, BGM_OFF_388;
     private static String BGM_MSG_388 = "";

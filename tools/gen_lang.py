@@ -2169,6 +2169,24 @@ NEW = {
                                  "[OP] %s should get a starter field but none is free. Add more with /rtshop plot split or /rtshop plot starter <id> on."),
  "rtshop.plot.starter_on": ("구획 #%s '%s' 을(를) 초보 농지로 정했습니다 (판매 안 함, 농부 선행 퀘스트를 시작하면 무료 지급).",
                             "Plot #%s '%s' is now a starter field (not sold, given free to players who start the farmer quests)."),
+ # ---- 3.89: 장비 상인에게 납품해야 열리는 품목 (사용자 11-29 16:04, N-23 · N-24)
+ "rtshop.unlock.stack": ("%3$s 에게 이 아이템을 %2$s개 납품(판매)하면 살 수 있습니다 — 지금까지 %1$s / %2$s개 (납품하는 몫은 매입가의 %4$s%%)",
+                         "Deliver (sell) %2$s of this to the %3$s to unlock buying it — so far %1$s / %2$s (delivered items pay %4$s%% of the usual price)"),
+ "rtshop.unlock.craft": ("아직 직접 만든 적이 없습니다 — 직접 만든 뒤 하나를 %1$s 에게 납품(판매)하면 살 수 있습니다 (납품은 매입가의 %2$s%%)",
+                         "You have never crafted this — craft one yourself, then deliver (sell) one to the %1$s to unlock buying it (a delivery pays %2$s%% of the usual price)"),
+ "rtshop.unlock.craft_done": ("직접 만든 적이 있습니다 — 하나를 %1$s 에게 납품(판매)하면 살 수 있습니다 (납품은 매입가의 %2$s%%)",
+                              "You have crafted this before — deliver (sell) one to the %1$s to unlock buying it (a delivery pays %2$s%% of the usual price)"),
+ "rtshop.unlock.any": ("만드는 방법이 없는 장비입니다 — 하나를 구해서 %1$s 에게 납품(판매)하면 살 수 있습니다 (납품은 매입가의 %2$s%%)",
+                       "This can't be crafted — find one and deliver (sell) it to the %1$s to unlock buying it (a delivery pays %2$s%% of the usual price)"),
+ "rtshop.unlock.head": ("납품해야 살 수 있는 품목", "Unlocked by delivery"),
+ "rtshop.unlock.sell_hint": ("팔면 납품으로 셉니다 — 납품하는 몫은 매입가의 일부만 받고, 다 채우면 이 품목을 살 수 있습니다",
+                             "Selling this counts as a delivery — delivered items pay only part of the price, and once it's complete you can buy this"),
+ "rtshop.unlock.opened": ("%s 을(를) 이제 %s 에게서 살 수 있습니다!", "You can now buy %s from the %s!"),
+ "rtshop.unlock.not_crafted": ("아직 %s 을(를) 직접 만든 적이 없어 납품으로 치지 않았습니다. 직접 만든 뒤에 팔면 구매가 열립니다.",
+                               "You have never crafted %s yourself, so this didn't count as a delivery. Craft one first, then selling one unlocks buying it."),
+ "rtshop.ui.unlock_short_stack": ("%s/%s", "%s/%s"),
+ "rtshop.ui.unlock_short_craft": ("제작 필요", "Craft"),
+ "rtshop.ui.unlock_short_deliver": ("납품 필요", "Deliver"),
 }
 ko = dict(ko_old); en = dict(en_old)
 for k, (a, b) in NEW.items():
