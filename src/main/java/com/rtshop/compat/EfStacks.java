@@ -53,6 +53,8 @@ public final class EfStacks {
     /** 3.90.1: 특수기의 자기 칸(SkillDataKey)을 읽고 쓰는 준비. */
     private static Boolean dataReady;
     private static MethodHandle getDataManager, dataKeySet, dataGet, dataSet;
+    /** 지금 손에 든 물건이 그 기술의 주인인가를 묻는 길 (없으면 null — 그때는 늘 기억한다). */
+    private static MethodHandle itemCap, capInnate, capPassive;
     private static net.minecraftforge.registries.IForgeRegistry<?> keyRegistry;
     private static final Map<Object, String> KEY_NAMES = new java.util.IdentityHashMap<>();
     public static String dataFailure = "";
@@ -89,6 +91,18 @@ public final class EfStacks {
                 Object reg = sup instanceof java.util.function.Supplier<?> sp ? sp.get() : null;
                 if (!(reg instanceof net.minecraftforge.registries.IForgeRegistry<?> r)) throw new IllegalStateException("SkillDataKeys.REGISTRY");
                 keyRegistry = r;
+                try {
+                    Class<?> cap = Class.forName("yesman.epicfight.world.capabilities.item.CapabilityItem");
+                    Class<?> patch = Class.forName("yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch");
+                    Class<?> skill = Class.forName("yesman.epicfight.skill.Skill");
+                    itemCap = look.findStatic(Class.forName("yesman.epicfight.world.capabilities.EpicFightCapabilities"), "getItemStackCapability",
+                            MethodType.methodType(cap, net.minecraft.world.item.ItemStack.class));
+                    capInnate = look.findVirtual(cap, "getInnateSkill", MethodType.methodType(skill, patch, net.minecraft.world.item.ItemStack.class));
+                    capPassive = look.findVirtual(cap, "getPassiveSkill", MethodType.methodType(skill));
+                } catch (Throwable t) {
+                    itemCap = capInnate = capPassive = null;
+                    dataFailure = "holds: " + t;
+                }
                 dataReady = true;
             } catch (Throwable t) {
                 dataFailure = String.valueOf(t);
@@ -120,6 +134,24 @@ public final class EfStacks {
         String n = keyName(key);
         int c = n.indexOf(':');
         return keeps(c < 0 ? n : n.substring(c + 1));
+    }
+
+    /**
+     * 지금 손에 든 물건이 이 기술을 가진 무기인가. 무기를 바꾸면 Epic Fight 가 칸을 비우기 전에 그 기술이 먼저
+     * "내 무기가 아니다"를 보고 게이지를 0 으로 되돌리는 일이 있다 (진홍의 달의 피의 힘 — 모드팩 시험에서 0 이 기억됐다).
+     * 그 0 을 기억하지 않도록, 든 물건의 기술이 칸의 기술과 같을 때만 기억한다. 물을 길이 없으면 true.
+     */
+    private static boolean holds(Object patch, ServerPlayer p, Object skill, boolean passive) {
+        if (itemCap == null || skill == null) return true;
+        try {
+            net.minecraft.world.item.ItemStack held = p.getMainHandItem();
+            Object cap = (Object) itemCap.invoke(held);
+            if (cap == null) return false;
+            Object own = passive ? (Object) capPassive.invoke(cap) : (Object) capInnate.invoke(cap, patch, held);
+            return own == skill;
+        } catch (Throwable t) {
+            return true;
+        }
     }
 
     /** 이 칸에 담긴 값 가운데 기억할 것 (숫자 칸). */
@@ -257,14 +289,14 @@ public final class EfStacks {
             Object patch = EfWeapons.patch(p);
             if (patch == null) return;
             State st = STATES.computeIfAbsent(p.getUUID(), k -> new State());
-            stepSlot(patch, innateSlot, st.innate, true);
-            stepSlot(patch, passiveSlot, st.passive, false);
+            stepSlot(p, patch, innateSlot, st.innate, true);
+            stepSlot(p, patch, passiveSlot, st.passive, false);
         } catch (Throwable ignored) {
         }
     }
 
     /** 칸 하나: 든 무기가 바뀌어 기술이 바뀌었으면 기억을 되돌리고, 지금 값을 기억한다. carry = 처음 드는 기술에 방금 것의 스택을 넘기는가 (특수기 칸만). */
-    private static void stepSlot(Object patch, Object slot, Slot st, boolean carry) throws Throwable {
+    private static void stepSlot(ServerPlayer p, Object patch, Object slot, Slot st, boolean carry) throws Throwable {
         Object container = (Object) getContainer.invoke(patch, slot);
         if (container == null) return;
         Object skill = (Object) getSkill.invoke(container);
@@ -299,7 +331,8 @@ public final class EfStacks {
         if (!id.isEmpty()) {
             st.saved.put(id, new float[]{stack, res});
             st.lastStack = stack;
-            if (data) {
+            // 자기 칸의 값은 그 무기를 들고 있는 동안에만 기억한다 (바꿔 드는 순간 기술이 스스로 0 으로 되돌린 값을 기억하지 않게)
+            if (data && holds(patch, p, skill, !carry)) {
                 try {
                     st.data.put(id, snapshot(container));
                 } catch (Throwable t) {
