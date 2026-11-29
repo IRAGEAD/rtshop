@@ -10,7 +10,7 @@
 
 [먼저 읽을 것]
 1. docs/HANDOFF.md — 1절 약속, 2절 올리는 법(시험 · 배포 · jar 받기), 3절 글 생성기, 4절 지금 상태, 7절 함정
-2. docs/worklist.md — 요청 기록 (맨 아래가 최신, 「3.90.0 에서 한 것」까지 끝남)
+2. docs/worklist.md — 요청 기록 (맨 아래가 최신, 「3.90.1 에서 한 것 (2)」까지 끝남)
 3. docs/review_checklist.md — 내가 직접 확인할 목록
 
 [약속]
@@ -24,8 +24,8 @@
 - 보조 에이전트는 쓰지 마. 칭호 패시브 수치 상향은 취소된 요청이야.
 
 [지금 상태]
-- 3.90.0 까지 배포했어 (불씨의 비석 리더보드 · 파티 화면/HUD 세 모양/윤곽/핑 · 카스 = Bosses of Mass Destruction 의 밤의 망령 · 보스 재도전권 · 인원별 보스 보정 · 납품 해금 장비의 조합법 풀기 · 안내서/대사 정리).
-- main 에서 v5-next37 가지를 새로 만들어서 시작해 줘.
+- 3.90.1 까지 배포했어 (3.90.1 = 불씨의 비석 셰이더 모양 · 상점 편집기에서 고친 값이 2 ~ 5배가 되던 것). 3.90.0 은 (불씨의 비석 리더보드 · 파티 화면/HUD 세 모양/윤곽/핑 · 카스 = Bosses of Mass Destruction 의 밤의 망령 · 보스 재도전권 · 인원별 보스 보정 · 납품 해금 장비의 조합법 풀기 · 안내서/대사 정리).
+- main 에서 v5-next38 가지를 새로 만들어서 시작해 줘.
 - 기본 시험의 화면 점검에서 늘 나오는 실패 5건(강화 룬 판 1건 · 마법 뽑기 4건)은 모드가 없는 환경이라 생기는 것이니 그대로 둬.
 
 [이번에 할 일]
@@ -51,7 +51,7 @@
 ## 2. 저장소와 올리는 법
 
 - 저장소: GitHub `IRAGEAD/rtshop` (Forge 1.20.1 모드 "RT Shop"). 배포 가지 **main** (v5 는 main 과 같게 맞춰 둠).
-- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.90 = v5-next36, 다음은 v5-next37).
+- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.90.1 = v5-next37, 다음은 v5-next38).
   시험이 다 통과하면 `git fetch origin main && git merge-base --is-ancestor FETCH_HEAD HEAD && git push origin HEAD:main` (main 이 조상인지 먼저 확인), 그다음 `git push origin HEAD:v5`.
 - 커밋 메시지 끝에는 그 세션이 알려 주는 귀속 줄(Co-Authored-By …, Claude-Session …)을 붙입니다.
 - **시험(CI)**: `.github/workflows/build.yml` — build(기본 서버·클라이언트 자체 점검, 약 12분) · integration · inspect · fullpack(모드팩 전체에서 점검 + 스크린샷, 약 30~40분).
@@ -91,6 +91,12 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   - 용어: Surveyor(조사대원), Survey Corps, the Order (of the Embers), Memory Gate, First Flame, Undying Ember, the Chronicle, Ashen Band, Captain Roran, Archivist Isabel, Elder Erwin, Oscar the Fisher, Bram the Smith, Haru the Town Clerk, name tag(명패), Hors, Helvar, Sirok, Skor, Nerakyss, Malkuth, Geburah, Chesed, Belloc, Orel, Isle of Dawn, Underworld Arena, King of the Furnace, Ignited Revenant, tomb chamber, Island of the Scale. "[모드] …" 머리와 `{key:…}` 는 그대로 둡니다.
 
 ## 4. 지금 상태
+
+- **(11-30) 3.90.1 올림 · 보냄 — P-10 불씨의 비석이 셰이더(Photon)에서 까만 판으로 보이던 것 · P-11 상점 편집기에서 고친 값에 장비 값 올리기가 또 곱해지던 것** (worklist 의 「3.90.1 에서 한 것」 두 묶음).
+  P-11 의 열쇠: 상점 파일 items 의 `"exact": true` (ShopLoader.applyExactLater — 자동 규칙이 올리는 물건이면 자동 그대로 값을 매긴 뒤 사는 값만 덮음, Price.exactPrice · 직접 항목이면 Price.exact 로 배수만 건너뜀).
+  편집기(ShopEditScreen)는 자동 상품과 "파일 값 ≠ 실제로 팔리는 값(_shown)"인 직접 항목의 값을 고칠 때만 exact 를 붙임. 사용자가 말한 "모든 아이템이 5배"는 시험에서 재현되지 않음 (고친 품목만 2 · 3 · 5배, 다른 품목 0개).
+  P-9 (대검 상점 전용)는 사용자가 바로 취소. review_390.md 2 의 나머지 물음(원석 다이아 매입가 · 카스 난이도 · 보스 기여 10% · 재도전권)은 아직 답 없음 — 바꾸지 않음.
+  시험: RUN_PLACEHOLDER
 
 - **(11-29 20:50) 3.90.0 올림 · 보냄 — 11-29 요청 (17:44 · 17:45 · 18:03 · 18:12 · 18:26 + 물음 18:5x): M-22 · M-36 · P-1 ~ P-8** (worklist 의 「3.90.0 에서 한 것」, 점검 목록 3.90, 점검 보고 docs/review_390.md).
   시험 run 46255850747 (243df34): 모드팩 서버 1157 · 셰이더 8 모두 통과, 모드팩 화면 392 중 2건 실패(파티 HUD 가 3틱 안에 아직 안 그려짐 — 시험의 기다림이 짧았음, 같은 HUD 코드가
