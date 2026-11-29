@@ -24,7 +24,7 @@ def javap(z, cls, code):
         return r.stdout.splitlines()
 
 
-NAME = re.compile(r'(?i)crimson.{0,3}moon|blood.{0,3}moon|scarlet.{0,3}moon|크림슨|붉은 ?달|진홍')
+NAME = re.compile(r'(?i)crimson.{0,3}moon|진홍의 달')
 jars = [os.path.join(PACK, f) for f in sorted(os.listdir(PACK)) if f.endswith('.jar')]
 hits = {}   # jar -> [(lang file, key, value)]
 P('== 1. 번역 파일에서 찾은 이름')
@@ -164,6 +164,22 @@ for j in ef[:1]:
                         if l2.strip() == '':
                             break
                         P('      ' + l2.strip()[:200])
+    P('-------- changeWeaponInnateSkill 의 코드')
+    try:
+        code = javap(z, 'yesman/epicfight/world/capabilities/item/CapabilityItem.class', True)
+        on = False
+        cnt = 0
+        for ln in code:
+            if 'changeWeaponInnateSkill' in ln and ln.startswith('  ') and 'invoke' not in ln:
+                on = True
+            if on:
+                if 'invoke' in ln or 'getstatic' in ln or 'if' in ln or 'return' in ln or ln.strip().endswith(';'):
+                    P('      ' + ln.strip()[:210])
+                cnt += 1
+                if ln.strip() == '' or cnt > 400:
+                    break
+    except Exception as ex:
+        P('!', ex)
     # 무기를 바꿀 때 특수기를 바꾸는 곳
     P('-------- 특수기 칸을 바꾸는 곳 (WEAPON_INNATE · setSkill 을 부르는 클래스)')
     for n in z.namelist():
@@ -182,4 +198,33 @@ for j in ef[:1]:
                     cur = ln.strip()
                 if 'setSkill' in ln and 'invoke' in ln:
                     P('      [' + cur[:110] + '] ' + ln.strip()[:200])
+
+P()
+P('== 4. 모든 모드의 SkillDataKey 선언 (게이지 · 스택을 담는 칸의 종류)')
+for j in jars:
+    try:
+        z = zipfile.ZipFile(j)
+    except Exception:
+        continue
+    for n in z.namelist():
+        if not n.endswith('.class') or '$' in n:
+            continue
+        try:
+            raw = z.read(n)
+        except Exception:
+            continue
+        if b'createSkillDataKey' not in raw and not re.search(r'(?i)skilldatakeys', n):
+            continue
+        P('-------- ', os.path.basename(j), '|', n)
+        try:
+            for ln in javap(z, n, False):
+                if 'SkillDataKey' in ln or 'RegistryObject' in ln:
+                    P('   ' + ln.strip()[:240])
+            code = javap(z, n, True)
+            # 등록 이름 (register("name", ...)) 과 기본값
+            for ln in code:
+                if re.search(r'// String |createSkillDataKey|PacketBufferCodec\.', ln) and ('ldc' in ln or 'invoke' in ln or 'getstatic' in ln):
+                    P('      ' + ln.strip()[:200])
+        except Exception as ex:
+            P('!', ex)
 out.close()
