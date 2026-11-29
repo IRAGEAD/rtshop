@@ -33,6 +33,11 @@ import java.util.concurrent.ConcurrentHashMap;
  * <li>리치가 싸우는 동안 세계의 시간을 밤으로 묶는 설정(eternalNighttime)을 끈다.</li>
  * </ul>
  * 구조물(리치의 탑 등)은 structures.json 의 off, 조합법 · 전리품 · 상점은 item_policy.json 이 막는다. 여기 설정은 config/rtshop/bomd.json.
+ * <p>3.90.2 (P-18, 사용자 11-30 02:18 "night lich를 제외한 bomd의 나머지 보스들을 낮은 확률로 야생에서 스폰되는 월드 보스로 … 기존처럼 제단에 상호작용하여 … 드랍템은 고가치 아이템들도"):
+ * 옵시딜리스 · 지옥의 건틀릿 · 공허의 꽃은 <b>야생의 월드 보스</b>다 — 그 모드의 건축물이 드물게(간격 5배, structures.json 의 sets) 생기고,
+ * 원래 방식대로 부른다 (옵시딜리스: 엔드의 제단에 엔더의 눈, 건틀릿: 네더 경기장의 봉인된 검은암을 캠, 공허의 꽃: 깊은 지하 동굴에 다가감).
+ * 쓰러뜨리면 그 자리에 보상 한 벌 (답: Gold 수표 30,000 G + 희귀 보석 1 + 네더 보석 2 + 30% 강화 보호권 1). 그 모드의 아이템은 계속 막는다 (답 「계속 막기」).
+ * 리치(선장 카스) · 영혼의 별 · 리치의 탑은 3.90 그대로.
  * 그 모드의 설정 객체는 이름으로 찾는다 (없거나 모양이 바뀌었으면 그 줄만 건너뛰고 로그에 남긴다).
  */
 @Mod.EventBusSubscriber(modid = RtShop.MODID)
@@ -48,8 +53,21 @@ public final class BomdRules {
         public String _help = "Bosses of Mass Destruction 은 이야기의 선장 카스(Night Lich)에만 씁니다. lichOnlyInStory: 리치는 기억의 문 보스전에서만 나옴. "
                 + "noOtherBosses: 옵시딜리스 · 건틀릿 · 공허의 꽃은 세계에 나오지 않음. noSoulStar: 영혼의 별이 떨어지거나 던져지지 않음 (언데드 처치 보상도 끔). "
                 + "noEternalNight: 리치가 싸우는 동안 시간을 밤으로 묶지 않음. 구조물은 structures.json 의 off, 조합법 · 전리품은 item_policy.json.";
-        public boolean lichOnlyInStory = true, noOtherBosses = true, noSoulStar = true, noEternalNight = true;
+        /** 파일의 판: 없음(0) = 3.90.0 / 3.90.1 의 파일 → 2 (3.90.2): noOtherBosses 를 한 번 false 로 (나머지 보스 = 월드 보스). */
+        public int version;
+        public boolean lichOnlyInStory = true, noOtherBosses = false, noSoulStar = true, noEternalNight = true;
+        /** 3.90.2 (P-18): 월드 보스(옵시딜리스 · 건틀릿 · 공허의 꽃)를 쓰러뜨리면 그 자리에 떨어지는 보상 한 벌. */
+        public boolean worldBossReward = true;
+        public long rewardGold = 30000;
+        public int rewardRareGems = 1, rewardNetherGems = 2;
+        public double rewardGuardChance = 0.3;
+        public String rewardGuardItem = "rtshop:enhance_guard_full";
+        public String _help2 = "3.90.2: noOtherBosses=false 면 옵시딜리스 · 건틀릿 · 공허의 꽃은 야생의 월드 보스 (건축물 빈도는 structures.json 의 sets). "
+                + "worldBossReward: 쓰러뜨리면 그 자리에 보상 한 벌 — rewardGold G 수표, 희귀 보석 rewardRareGems 개 · 네더 보석 rewardNetherGems 개 (enhance.json 의 gem_rare · gem_nether 에서 무작위), "
+                + "rewardGuardChance 확률로 rewardGuardItem 1개. 플레이어가 잡았을 때만.";
     }
+
+    public static final int VERSION = 2;
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     private static Config config;
@@ -71,8 +89,17 @@ public final class BomdRules {
             } catch (Exception e) {
                 RtShop.LOGGER.warn("[rtshop] bomd.json 을 읽지 못해 기본값을 씁니다: {}", e.toString());
             }
+            if (c != null && upgrade(c)) {
+                try {
+                    Files.writeString(file(), GSON.toJson(c), StandardCharsets.UTF_8);
+                    RtShop.LOGGER.info("[rtshop] bomd.json 을 새 판으로 고쳤습니다: 옵시딜리스 · 건틀릿 · 공허의 꽃 = 야생의 월드 보스.");
+                } catch (Exception e) {
+                    RtShop.LOGGER.warn("[rtshop] bomd.json 을 쓰지 못했습니다: {}", e.toString());
+                }
+            }
             if (c == null) {
                 c = new Config();
+                c.version = VERSION;
                 try {
                     Files.createDirectories(file().getParent());
                     Files.writeString(file(), GSON.toJson(c), StandardCharsets.UTF_8);
@@ -87,6 +114,25 @@ public final class BomdRules {
 
     public static synchronized void reload() {
         config = null;
+    }
+
+    /** 3.90.2: 3.90.0 / 3.90.1 의 파일(판 번호 없음) — 나머지 보스를 월드 보스로 푼다 (보상 항목은 기본값으로 적힌다). 바뀌었으면 true. */
+    public static boolean upgrade(Config c) {
+        if (c.version >= VERSION) return false;
+        c.noOtherBosses = false;
+        c.version = VERSION;
+        return true;
+    }
+
+    /** 점검용: 옛 파일의 글을 읽어 올린 결과. */
+    public static Config upgradedForTest(String json) {
+        Config c = GSON.fromJson(json, Config.class);
+        upgrade(c);
+        return c;
+    }
+
+    public static synchronized void setForTest(Config c) {
+        config = c;
     }
 
     public static boolean loaded() {
@@ -156,5 +202,83 @@ public final class BomdRules {
     @SubscribeEvent
     public static void onServer(ServerAboutToStartEvent event) {
         apply();
+    }
+
+    // ------------------------------------------------------------------ 3.90.2 (P-18) 월드 보스의 보상
+
+    /** 이 엔티티는 월드 보스(옵시딜리스 · 건틀릿 · 공허의 꽃)인가. */
+    public static boolean worldBoss(Entity e) {
+        ResourceLocation id = e == null ? null : ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
+        return id != null && OTHER_BOSSES.contains(id.toString());
+    }
+
+    private static final Set<java.util.UUID> REWARDED = ConcurrentHashMap.newKeySet();
+    public static volatile int rewardedForTest;
+
+    /** 묶음(enhance.json 의 groups)에서 게임에 있는 보석 n 개를 무작위로. */
+    private static void gems(List<net.minecraft.world.item.ItemStack> out, String group, int n, net.minecraft.util.RandomSource r) {
+        if (n <= 0) return;
+        List<net.minecraft.world.item.Item> have = new java.util.ArrayList<>();
+        List<String> ids = com.rtshop.enhance.EnhanceConfig.get().groups.get(group);
+        if (ids != null) {
+            for (String id : ids) {
+                ResourceLocation rl = ResourceLocation.tryParse(id);
+                net.minecraft.world.item.Item it = rl == null ? null : ForgeRegistries.ITEMS.getValue(rl);
+                if (it != null && it != net.minecraft.world.item.Items.AIR) have.add(it);
+            }
+        }
+        if (have.isEmpty()) return;   // 그 보석 모드가 없다
+        for (int i = 0; i < n; i++) out.add(new net.minecraft.world.item.ItemStack(have.get(r.nextInt(have.size()))));
+    }
+
+    /** 보상 한 벌 (수표는 서버 장부에 올린다). guardRoll = 강화 보호권 굴림 (0 ~ 1). */
+    public static List<net.minecraft.world.item.ItemStack> reward(net.minecraft.server.MinecraftServer server, Config c, net.minecraft.util.RandomSource r, double guardRoll) {
+        List<net.minecraft.world.item.ItemStack> out = new java.util.ArrayList<>();
+        if (c.rewardGold > 0) {
+            java.util.UUID id = java.util.UUID.randomUUID();
+            com.rtshop.economy.EconomyData.get(server).setCheck(id, c.rewardGold);
+            out.add(com.rtshop.item.CheckItem.create(id, c.rewardGold, "World Boss"));
+        }
+        gems(out, "gem_rare", c.rewardRareGems, r);
+        gems(out, "gem_nether", c.rewardNetherGems, r);
+        if (c.rewardGuardChance > 0 && guardRoll < c.rewardGuardChance) {
+            ResourceLocation rl = ResourceLocation.tryParse(c.rewardGuardItem == null ? "" : c.rewardGuardItem);
+            net.minecraft.world.item.Item it = rl == null ? null : ForgeRegistries.ITEMS.getValue(rl);
+            if (it != null && it != net.minecraft.world.item.Items.AIR) out.add(new net.minecraft.world.item.ItemStack(it));
+        }
+        return out;
+    }
+
+    /** 월드 보스가 플레이어에게 쓰러졌다: 그 자리에 보상 한 벌을 떨어뜨린다 (보스마다 한 번). 떨어뜨린 개수. */
+    public static int dropReward(net.minecraft.world.entity.LivingEntity boss, double guardRoll) {
+        if (!(boss.level() instanceof net.minecraft.server.level.ServerLevel level) || !REWARDED.add(boss.getUUID())) return 0;
+        Config c = get();
+        if (!c.worldBossReward) return 0;
+        int n = 0;
+        for (net.minecraft.world.item.ItemStack s : reward(level.getServer(), c, boss.getRandom(), guardRoll)) {
+            ItemEntity it = new ItemEntity(level, boss.getX(), boss.getY() + 0.5, boss.getZ(), s);
+            it.setDefaultPickUpDelay();
+            it.setGlowingTag(true);            // 넓은 싸움터에서 눈에 띄게
+            it.setUnlimitedLifetime();          // 보스 연출이 긴 동안 사라지지 않게
+            if (level.addFreshEntity(it)) n++;
+        }
+        rewardedForTest++;
+        RtShop.LOGGER.info("[rtshop] 월드 보스 {} 처치 — 보상 {}개를 떨어뜨렸습니다 ({})", boss.getType(), n, boss.blockPosition());
+        return n;
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onBossDeath(net.minecraftforge.event.entity.living.LivingDeathEvent event) {
+        try {
+            net.minecraft.world.entity.LivingEntity e = event.getEntity();
+            if (e.level().isClientSide() || event.isCanceled() || !worldBoss(e)) return;
+            net.minecraft.server.MinecraftServer server = e.getServer();
+            boolean byPlayer = e.getKillCredit() instanceof net.minecraft.world.entity.player.Player
+                    || (server != null && com.rtshop.pvp.Pvp.attackerOf(event.getSource(), server) != null);
+            if (!byPlayer) return;   // 명령 · 낙사 등으로 사라진 것은 보상 없음
+            dropReward(e, e.getRandom().nextDouble());
+        } catch (Throwable t) {
+            RtShop.LOGGER.warn("[rtshop] 월드 보스 보상을 떨어뜨리지 못했습니다: {}", t.toString());
+        }
     }
 }

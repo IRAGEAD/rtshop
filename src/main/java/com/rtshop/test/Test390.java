@@ -110,6 +110,66 @@ final class Test390 {
         }
     }
 
+    // ------------------------------------------------------------------ P-18 (3.90.2) 월드 보스의 보상 한 벌
+
+    private static void worldBossReward(MinecraftServer server, ServerLevel level, FakePlayer a, int gx, int y, int gz) {
+        BomdRules.Config c = new BomdRules.Config();
+        java.util.List<net.minecraft.world.item.ItemStack> made = new java.util.ArrayList<>();
+        try {
+            java.util.List<net.minecraft.world.item.ItemStack> lucky = BomdRules.reward(server, c, level.getRandom(), 0.0), unlucky = BomdRules.reward(server, c, level.getRandom(), 0.99);
+            made.addAll(lucky);
+            made.addAll(unlucky);
+            long gold = 0, ledger = 0;
+            int rare = 0, nether = 0, guards = 0, guardsUnlucky = 0;
+            java.util.List<String> rareIds = com.rtshop.enhance.EnhanceConfig.get().groups.getOrDefault("gem_rare", java.util.List.of()),
+                    netherIds = com.rtshop.enhance.EnhanceConfig.get().groups.getOrDefault("gem_nether", java.util.List.of());
+            for (net.minecraft.world.item.ItemStack s : lucky) {
+                String id = String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(s.getItem()));
+                if (s.getItem() == com.rtshop.item.ModItems.GOLD_CHECK.get()) {
+                    gold += com.rtshop.item.CheckItem.amount(s);
+                    java.util.UUID cid = com.rtshop.item.CheckItem.id(s);
+                    ledger += cid == null ? 0 : com.rtshop.economy.EconomyData.get(server).checkAmount(cid);
+                }
+                if (rareIds.contains(id)) rare += s.getCount();
+                if (netherIds.contains(id)) nether += s.getCount();
+                if (id.equals("rtshop:enhance_guard_full")) guards += s.getCount();
+            }
+            for (net.minecraft.world.item.ItemStack s : unlucky) {
+                if (String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(s.getItem())).equals("rtshop:enhance_guard_full")) guardsUnlucky += s.getCount();
+            }
+            boolean gemsHere = net.minecraftforge.fml.ModList.get().isLoaded("miningmaster");
+            check("3.90.2 P-18 a world boss's reward is one set: a 30,000 G cheque (on the server's ledger, so it can be cashed), one rare gem and two nether gems (when the gem mod is there), "
+                            + "and an Enhance Ward on a 30% roll",
+                    gold == 30000 && ledger == 30000 && guards == 1 && guardsUnlucky == 0 && (gemsHere ? rare == 1 && nether == 2 : rare == 0 && nether == 0)
+                            && Math.abs(c.rewardGuardChance - 0.3) < 1e-9,
+                    "gold " + gold + " ledger " + ledger + " rare " + rare + " nether " + nether + " ward lucky " + guards + " unlucky " + guardsUnlucky + " gems mod " + gemsHere);
+            // 쓰러진 자리에 한 벌만 (같은 보스로 두 번 불러도 한 번)
+            net.minecraft.world.entity.monster.Zombie stand = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+            stand.moveTo(gx + 0.5, y + 8, gz + 0.5, 0F, 0F);
+            int first = BomdRules.dropReward(stand, 0.0), second = BomdRules.dropReward(stand, 0.0);
+            java.util.List<net.minecraft.world.entity.item.ItemEntity> on = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                    new net.minecraft.world.phys.AABB(gx - 2, y + 4, gz - 2, gx + 3, y + 12, gz + 3));
+            int found = 0;
+            for (net.minecraft.world.entity.item.ItemEntity it : on) {
+                made.add(it.getItem());
+                found++;
+                it.discard();
+            }
+            boolean bossOnly = BomdRules.worldBoss(stand);
+            stand.discard();
+            check("3.90.2 P-18 the reward drops where the boss fell, once per boss (one set for whoever picks it up), and only the three world bosses count as one",
+                    first == (gemsHere ? 5 : 2) && second == 0 && found == first && !bossOnly, "dropped " + first + " then " + second + " found " + found + " zombie is boss " + bossOnly);
+        } catch (Throwable t) {
+            check("3.90.2 P-18 the world boss reward check ran", false, t.toString());
+        } finally {
+            // 시험으로 만든 수표는 장부에서 지운다
+            for (net.minecraft.world.item.ItemStack s : made) {
+                java.util.UUID cid = s.getItem() == com.rtshop.item.ModItems.GOLD_CHECK.get() ? com.rtshop.item.CheckItem.id(s) : null;
+                if (cid != null) com.rtshop.economy.EconomyData.get(server).setCheck(cid, 0);
+            }
+        }
+    }
+
     // ------------------------------------------------------------------ P-17 (3.90.1) Nightfall 의 야마토 궁극기: Nightfall Enhance 가 있어도 연출을 줄이지 않는다
 
     private static boolean merged(String cls, String handler) {
@@ -510,8 +570,28 @@ final class Test390 {
         check("3.90 P-3 an item_policy.json of version 9 gets the Bosses of Mass Destruction bans added (and keeps its other lines)",
                 up.recipeBanMods.contains(mod) && up.recipeBan.contains(mod + ":*") && up.lootBan.contains(mod + ":*") && up.shopBan.contains(mod + ":*")
                         && up.lootBan.size() == d.lootBan.size(), up.lootBan.size() + " / " + d.lootBan.size());
-        check("3.90 P-2 the mod's structures (lich tower, obsidilith altar, gauntlet arena, void blossom cavern) are switched off for new terrain by default",
-                com.rtshop.story.StructureRarity.load().off.contains(mod), com.rtshop.story.StructureRarity.load().off);
+        // 3.90.2 (P-18): 리치의 탑만 끄고, 나머지 셋(월드 보스의 건축물)은 간격 5배 — 3.90.0 의 파일(모드째 끔)은 그렇게 고쳐진다
+        com.rtshop.story.StructureRarity sr = com.rtshop.story.StructureRarity.load();
+        com.rtshop.story.StructureRarity up3 = com.rtshop.story.StructureRarity.upgradedForTest(java.util.List.of("spmovesets", mod), 2);
+        com.rtshop.story.StructureRarity kept = com.rtshop.story.StructureRarity.upgradedForTest(java.util.List.of("spmovesets"), 2);
+        boolean five = true;
+        for (String set : com.rtshop.story.StructureRarity.BOMD_WORLD_BOSS_SETS) {
+            five &= Double.valueOf(5.0).equals(sr.sets.get(set)) && Double.valueOf(5.0).equals(up3.sets.get(set)) && !kept.sets.containsKey(set);
+        }
+        check("3.90.2 P-18 of the mod's structures only the lich tower stays switched off; the obsidilith altar, the gauntlet arena and the void blossom cavern "
+                        + "are five times as far apart (about 1/25 as common); a structures.json from 3.90.0 is changed over once, one where the operator removed that line is left alone",
+                !sr.off.contains(mod) && sr.off.contains(com.rtshop.story.StructureRarity.BOMD_LICH_TOWER) && five
+                        && !up3.off.contains(mod) && up3.off.contains(com.rtshop.story.StructureRarity.BOMD_LICH_TOWER) && up3.off.contains("spmovesets")
+                        && !kept.off.contains(com.rtshop.story.StructureRarity.BOMD_LICH_TOWER),
+                sr.off + " " + sr.sets + " | upgraded " + up3.off + " " + up3.sets + " | kept " + kept.off + " " + kept.sets);
+        BomdRules.Config oldCfg = BomdRules.upgradedForTest("{\"lichOnlyInStory\":true,\"noOtherBosses\":true,\"noSoulStar\":true,\"noEternalNight\":true}");
+        BomdRules.Config nowCfg = BomdRules.upgradedForTest("{\"version\":2,\"noOtherBosses\":true}");
+        check("3.90.2 P-18 a bomd.json from 3.90.0 lets the other three bosses back into the world once (they are wild world bosses now); the lich and the Soul Star stay as they were, "
+                        + "and an operator's later choice is kept",
+                !oldCfg.noOtherBosses && oldCfg.lichOnlyInStory && oldCfg.noSoulStar && oldCfg.version == BomdRules.VERSION && nowCfg.noOtherBosses
+                        && !BomdRules.get().noOtherBosses && BomdRules.get().worldBossReward,
+                oldCfg.noOtherBosses + " " + oldCfg.version + " / " + nowCfg.noOtherBosses + " / now " + BomdRules.get().noOtherBosses);
+        worldBossReward(server, level, a, gx, y, gz);
         QuestDef kas = QuestManager.loaded().quests.get("story_1_29");
         String target = kas == null || kas.objectives.size() != 1 ? "?" : kas.objectives.get(0).target;
         check("3.90 P-1 the chapter 1 quest 「Captain Kas」 asks for the Night Lich when the mod is there (the evoker without it), and the lich has a Memory Gate arena and counts as a boss",
@@ -538,9 +618,11 @@ final class Test390 {
             if (id != null && id.getNamespace().equals(mod)) items++;
         }
         check("3.90 P-3 none of the mod's seven recipes is left in the game (nothing of the mod is needed for the story)", recipes == 0 && items > 0, recipes + " recipes, " + items + " items");
-        long off = com.rtshop.story.StructureRarity.LAST.entrySet().stream().filter(e -> e.getKey().startsWith(mod + ":") && "off".equals(e.getValue())).count();
-        check("3.90 P-2 all four structure sets of the mod are switched off in the generated data pack", off == 4, com.rtshop.story.StructureRarity.LAST);
-        // 보스 넷 + 영혼의 별: 세계에 들어오지 못한다
+        java.util.Map<String, String> last = com.rtshop.story.StructureRarity.LAST;
+        check("3.90.2 P-18 in the generated data pack the lich tower is off and the other three sets are spread five times wider (obsidilith 64 → 320, gauntlet 32 → 160, void blossom 64 → 320 chunks)",
+                "off".equals(last.get(mod + ":lich_tower")) && "64 → 320".equals(last.get(mod + ":obsidilith_arena")) && "32 → 160".equals(last.get(mod + ":gauntlet_arena"))
+                        && "64 → 320".equals(last.get(mod + ":void_blossom")), last);
+        // 3.90.2 (P-18): 리치 + 영혼의 별은 세계에 들어오지 못하고, 나머지 셋(월드 보스)은 들어온다
         StringBuilder entered = new StringBuilder();
         java.util.List<String> ids = new java.util.ArrayList<>(BomdRules.OTHER_BOSSES);
         ids.add(BomdRules.LICH);
@@ -560,8 +642,11 @@ final class Test390 {
         net.minecraft.world.entity.item.ItemEntity drop = new net.minecraft.world.entity.item.ItemEntity(level, gx + 0.5, y + 6, gz + 0.5, new net.minecraft.world.item.ItemStack(star));
         boolean starIn = level.addFreshEntity(drop) && level.getEntity(drop.getUUID()) != null;
         drop.discard();
-        check("3.90 P-2 the obsidilith, the gauntlet, the void blossom and a lich outside the Memory Gate cannot enter the world, and a Soul Star cannot be dropped",
-                entered.length() == 0 && !starIn && star != net.minecraft.world.item.Items.AIR, entered + " star=" + starIn);
+        String es = entered.toString();
+        check("3.90.2 P-18 the obsidilith, the gauntlet and the void blossom can enter the world again (wild world bosses, called the mod's own way); "
+                        + "a lich outside the Memory Gate still cannot, and a Soul Star still cannot be dropped",
+                es.contains(BomdRules.OTHER_BOSSES.get(0)) && es.contains(BomdRules.OTHER_BOSSES.get(1)) && es.contains(BomdRules.OTHER_BOSSES.get(2)) && !es.contains(BomdRules.LICH)
+                        && !es.contains("missing") && !starIn && star != net.minecraft.world.item.Items.AIR, entered + " star=" + starIn);
         // 기억의 문: 리치가 「선장 카스」로 서고, 혜성의 폭발이 바닥을 뚫지 않는다
         StoryArena.reload();
         StoryArena.testOverworld = true;

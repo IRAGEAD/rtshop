@@ -51,9 +51,12 @@ public final class StructureRarity {
     public final java.util.Set<String> off = new java.util.LinkedHashSet<>();
     /** structures.json 에 off 칸이 없던 옛 파일: 기본값을 넣어 다시 쓴다. */
     transient boolean migrated;
-    /** off 의 기본값을 덧붙인 판 (2 = 3.90: Bosses of Mass Destruction). */
-    public static final int OFF_VERSION = 2;
+    /** off 의 기본값을 덧붙인 판 (2 = 3.90: Bosses of Mass Destruction, 3 = 3.90.2: 그중 리치의 탑만 끄고 나머지 셋은 드물게). */
+    public static final int OFF_VERSION = 3;
     public static final String BOMD = "bosses_of_mass_destruction";
+    public static final String BOMD_LICH_TOWER = BOMD + ":lich_tower";
+    public static final List<String> BOMD_WORLD_BOSS_SETS = List.of(BOMD + ":obsidilith_arena", BOMD + ":gauntlet_arena", BOMD + ":void_blossom");
+    public static final double BOMD_WORLD_BOSS_SPACING = 5.0;
     /** 마지막으로 만든 결과: 세트 ID -> "원래 간격 → 새 간격" */
     public static final Map<String, String> LAST = new LinkedHashMap<>();
 
@@ -68,7 +71,9 @@ public final class StructureRarity {
         c.sets.put("aquamirae:surface", 1.0);
         c.sets.put("aquamirae:outpost", 1.0);
         c.off.add("spmovesets");
-        c.off.add(BOMD);
+        // 3.90.2 (P-18): 리치의 탑만 끄고, 나머지 셋(월드 보스의 건축물)은 간격 5배 = 원래의 약 1/25 (사용자 답 「나」)
+        c.off.add(BOMD_LICH_TOWER);
+        for (String set : BOMD_WORLD_BOSS_SETS) c.sets.put(set, BOMD_WORLD_BOSS_SPACING);
         return c;
     }
 
@@ -100,10 +105,7 @@ public final class StructureRarity {
                     c.migrated = true;
                 }
                 int offVersion = o.has("offVersion") ? o.get("offVersion").getAsInt() : 1;
-                if (offVersion < OFF_VERSION) {   // 3.90: 옛 파일의 off 에 Bosses of Mass Destruction 을 한 번 넣는다 (운영자가 적은 다른 줄은 그대로)
-                    c.off.add(BOMD);
-                    c.migrated = true;
-                }
+                if (upgrade(c, offVersion)) c.migrated = true;
                 if (c.migrated) write(f, c);
                 return c;
             }
@@ -114,11 +116,36 @@ public final class StructureRarity {
         return d;
     }
 
+    /** 옛 판의 파일을 지금 판으로 (바뀌었으면 true). 운영자가 적은 다른 줄은 그대로 둔다. */
+    static boolean upgrade(StructureRarity c, int offVersion) {
+        boolean changed = false;
+        if (offVersion < 2) {   // 3.90: 옛 파일의 off 에 Bosses of Mass Destruction 을 한 번 넣는다
+            c.off.add(BOMD);
+            changed = true;
+        }
+        if (offVersion < 3) {   // 3.90.2 (P-18): 모드째 끄던 것을 리치의 탑만으로 — 나머지 셋은 간격 5배 (운영자가 그 줄을 지웠으면 그대로 둔다)
+            if (c.off.remove(BOMD)) {
+                c.off.add(BOMD_LICH_TOWER);
+                for (String set : BOMD_WORLD_BOSS_SETS) c.sets.putIfAbsent(set, BOMD_WORLD_BOSS_SPACING);
+            }
+            changed = true;
+        }
+        return changed;
+    }
+
+    /** 점검용: 옛 판(off 목록 · 판 번호)의 파일을 올린 결과. */
+    public static StructureRarity upgradedForTest(java.util.Collection<String> off, int offVersion) {
+        StructureRarity c = new StructureRarity();
+        c.off.addAll(off);
+        upgrade(c, offVersion);
+        return c;
+    }
+
     private static void write(Path f, StructureRarity c) throws java.io.IOException {
         Files.createDirectories(f.getParent());
         JsonObject o = new JsonObject();
         o.addProperty("_help", "보스 구조물을 드물게: mods 는 모드별 구조물 간격 배율(1.8 이면 1.8배 멀리), sets 는 구조물 세트별 배율(우선). "
-                + "1 은 그대로. off (3.80): 아예 생기지 않게 할 구조물 — \"모드\" 또는 \"모드:세트\" (기본 spmovesets · bosses_of_mass_destruction). 새로 만들어지는 땅에만 적용되며 서버를 다시 켜야 바뀐다.");
+                + "1 은 그대로. off (3.80): 아예 생기지 않게 할 구조물 — \"모드\" 또는 \"모드:세트\" (기본 spmovesets · bosses_of_mass_destruction:lich_tower — 3.90.2 부터 그 모드의 나머지 셋은 sets 의 5배로 드물게). 새로 만들어지는 땅에만 적용되며 서버를 다시 켜야 바뀐다.");
         o.addProperty("enabled", c.enabled);
         JsonObject m = new JsonObject();
         c.mods.forEach(m::addProperty);
@@ -181,6 +208,7 @@ public final class StructureRarity {
             int n = 0;
             java.util.Set<String> mods = new java.util.LinkedHashSet<>(c.mods.keySet());
             for (String o : c.off) mods.add(o.contains(":") ? o.substring(0, o.indexOf(':')) : o);
+            for (String s : c.sets.keySet()) if (s.contains(":")) mods.add(s.substring(0, s.indexOf(':')));   // 3.90.2: sets 에만 적힌 모드도
             for (String mod : mods) {
                 IModFileInfo info = ModList.get().getModFileById(mod);
                 if (info == null) continue;

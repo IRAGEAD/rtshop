@@ -289,6 +289,10 @@ NPC 를 없애려면 크리에이티브 모드에서 `/kill @e[type=villager,dis
 - 그 모드가 있으면 1장의 선장 카스가 Night Lich 로 나옵니다 (기억의 문 안에서만, 이름 「선장 카스」). 없으면 예전처럼 소환사.
 - `config/rtshop/bomd.json`: 리치는 이야기에서만 `lichOnlyInStory` · 나머지 세 보스 막기 `noOtherBosses` · 영혼의 별 막기 `noSoulStar` · 영원한 밤 끄기 `noEternalNight`. 구조물 넷은 `structures.json` 의 off, 조합법 · 상점 · 뽑기 · 전리품은 `item_policy.json` 10판.
 - 모드팩에는 **Bosses of Mass Destruction 1.1.2 + CerbonsAPI(1.1.0 이상)** 를 함께 넣어야 합니다.
+- **(3.90.2) 월드 보스**: 리치를 뺀 세 보스(옵시딜리스 · 지옥의 건틀릿 · 공허의 꽃)는 야생의 월드 보스입니다. 그 건축물이 원래의 약 1/25 로 드물게 생기고
+  (`structures.json` 의 `sets`: 세 세트 5배 간격, 리치의 탑만 `off`), 그 모드의 방식대로 부릅니다 — 옵시딜리스: 엔드의 제단에 엔더의 눈 · 건틀릿: 네더 경기장의 봉인된 검은암을 캠 · 공허의 꽃: 깊은 지하 동굴에 다가감.
+  플레이어가 쓰러뜨리면 그 자리에 보상 한 벌(`bomd.json`: `rewardGold` 30,000 G 수표 · `rewardRareGems` 1 · `rewardNetherGems` 2 · `rewardGuardChance` 0.3 으로 `rewardGuardItem`)이 떨어집니다.
+  그 모드의 아이템(흑요석 심장 등)은 계속 막혀 있습니다 (`item_policy.json`). 3.90.0 / 3.90.1 의 `bomd.json` · `structures.json` 은 처음 켤 때 한 번 이 값으로 바뀝니다. 새로 만들어지는 땅에만 생깁니다.
 
 ### 플레이어 데이터 초기화 (3.89, OP)
 같은 월드(지형 · 건물 · NPC · 구획 설정 · 상점 설정)는 그대로 두고 **플레이어 쪽만** 지웁니다.

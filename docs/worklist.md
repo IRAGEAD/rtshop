@@ -1344,3 +1344,13 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   ② DMC_V_JC_Client.prev: 연출 카메라(CameraEvents.SetAnim(EFNAnimations.DMC …))를 틀지 않음. Nightfall Enhance 1.1.6 자체에는 야마토를 건드리는 코드가 없음.
   고침: 그 두 곳의 ModList.isLoaded("efn_enhance") 물음에만 "없다"고 답함 (mixin/NightfallJceSkillMixin · NightfallJceCameraMixin, compat/NightfallUlt).
   world_rules.json 의 nightfallFullUltimate (기본 true) 로 끔. 다른 Nightfall Enhance 기능(세키로 · 대검 처형)은 그대로.
+
+### 3.90.2 에서 한 것 (요청 11-30 02:18) — 작업 가지 v5-next38
+- P-18 ✔ BOMD 의 나머지 세 보스 = 야생의 월드 보스.
+  ① 건축물: structures.json — off 는 `bosses_of_mass_destruction:lich_tower` 만, 나머지 세 세트는 sets 5.0 (옵시딜리스 64 → 320 · 건틀릿 32 → 160 · 공허의 꽃 64 → 320 청크 간격 = 약 1/25).
+     3.90.0 의 파일(모드째 off)은 offVersion 3 으로 한 번 바뀜 (운영자가 그 줄을 지웠으면 그대로).
+  ② 소환: 모드의 원래 방식 그대로 (옵시딜리스 = 제단에 엔더의 눈 · 건틀릿 = 봉인된 검은암을 캠 · 공허의 꽃 = 40칸 안에 다가감). bomd.json 2판 noOtherBosses=false (옛 파일은 한 번 바뀜).
+  ③ 보상: 플레이어가 쓰러뜨리면 그 자리에 한 벌 — 수표 30,000 G(장부에 올림) + 희귀 보석 1 + 네더 보석 2 (enhance.json 의 gem_rare · gem_nether 에서 무작위) + 30% 강화 보호권 1 (bomd.json reward*).
+     떨어진 아이템은 빛나고 사라지지 않음. 모드의 원래 드랍(흑요석 심장 · 불타는 눈 · 공허 가시 · 수정 열매)과 조합법은 계속 막음 (답 「계속 막기」).
+  ④ 리치(선장 카스) · 영혼의 별 · 리치의 탑은 3.90 그대로. 안내서에 「월드 보스」 쪽 (guide 24판, 번역 en2/p1251).
+  하지 않은 것: 인원별 보스 보정 · 처치 인정(기여 10%) · 보스 소개 연출 · 순위 기록은 이 세 보스에 붙이지 않음 (요청 밖 — 원하면 다음에).

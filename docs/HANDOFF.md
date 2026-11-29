@@ -92,6 +92,10 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(11-30) 3.90.2 — P-18 BOMD 의 나머지 세 보스를 야생의 월드 보스로** (worklist 「3.90.2 에서 한 것」, 작업 가지 v5-next38).
+  structures.json offVersion 3 (리치의 탑만 off, 세 세트 5배 간격) · bomd.json 2판 (noOtherBosses=false, reward*) · compat/BomdRules.onBossDeath → dropReward (한 벌, 플레이어가 잡았을 때만).
+  모드 아이템은 계속 막음. 안내서 「월드 보스」 쪽. 시험: RUN_3902
+
 - **(11-30) 3.90.1 올림 · 보냄 — P-10 불씨의 비석이 셰이더(Photon)에서 까만 판으로 보이던 것 · P-11 상점 편집기에서 고친 값에 장비 값 올리기가 또 곱해지던 것** (worklist 의 「3.90.1 에서 한 것」 두 묶음).
   P-11 의 열쇠: 상점 파일 items 의 `"exact": true` (ShopLoader.applyExactLater — 자동 규칙이 올리는 물건이면 자동 그대로 값을 매긴 뒤 사는 값만 덮음, Price.exactPrice · 직접 항목이면 Price.exact 로 배수만 건너뜀).
   편집기(ShopEditScreen)는 자동 상품과 "파일 값 ≠ 실제로 팔리는 값(_shown)"인 직접 항목의 값을 고칠 때만 exact 를 붙임. 사용자가 말한 "모든 아이템이 5배"는 시험에서 재현되지 않음 (고친 품목만 2 · 3 · 5배, 다른 품목 0개).
