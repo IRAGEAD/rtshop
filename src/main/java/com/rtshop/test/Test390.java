@@ -63,7 +63,7 @@ final class Test390 {
                     gated.contains(net.minecraft.world.item.Items.IRON_SWORD) && !gated.contains(net.minecraft.world.item.Items.IRON_INGOT) && offSize == 0, gated.size() + " off=" + offSize);
             // 게임에 실제로 걸린 것: 그 장비들 가운데 만들 수 없는 것이 (원래 조합법이 없는 것 말고는) 없어야 한다
             java.util.Set<net.minecraft.world.item.Item> live = com.rtshop.rules.ItemPolicy.craftGatedForTest();
-            int opened = 0, stillBanned = 0, craftable = 0;
+            int opened = 0, stillBanned = 0, craftable = 0, noWay = 0, deadEnd = 0;
             StringBuilder bad = new StringBuilder();
             for (net.minecraft.world.item.Item it : live) {
                 net.minecraft.resources.ResourceLocation id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(it);
@@ -78,7 +78,12 @@ final class Test390 {
                     }
                 }
                 if (com.rtshop.shop.ShopUnlocks.craftable(server, it)) craftable++;
+                else if (com.rtshop.shop.ShopUnlocks.noWay(server, it)) noWay++;                                   // 만들 수도 구할 수도 없음 → 잠그지 않는다
+                else if (com.rtshop.rules.ItemPolicy.lootBanned(new net.minecraft.world.item.ItemStack(it), false)) deadEnd++;   // 있으면 안 되는 것: 잠겼는데 구할 길이 없음
             }
+            boolean tridentStays = !com.rtshop.shop.ShopUnlocks.noWay(server, net.minecraft.world.item.Items.TRIDENT) && !com.rtshop.shop.ShopUnlocks.noWay(server, net.minecraft.world.item.Items.IRON_SWORD);
+            check("3.90 P-8 gear that can be neither crafted nor found (no recipe, and kept out of loot) is not locked at all, so nothing stays locked for ever; a trident (found on mobs) still opens by delivering one",
+                    deadEnd == 0 && tridentStays, "noWay=" + noWay + " deadEnd=" + deadEnd + " trident=" + tridentStays);
             boolean pack = net.minecraftforge.fml.ModList.get().isLoaded("epicfight") && net.minecraftforge.fml.ModList.get().isLoaded("wizards");
             net.minecraft.world.item.Item tachi = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("epicfight", "iron_tachi"));
             net.minecraft.world.item.Item wand = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("wizards", "wand_novice"));

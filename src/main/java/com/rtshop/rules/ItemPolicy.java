@@ -1177,6 +1177,14 @@ public final class ItemPolicy {
             if (rid != null && recipeReason(null, rid, false) != null && recipeReason(null, rid, true) == null) opened.add(rid.toString());
         }
         out.add("");
+        Set<String> noWay = new TreeSet<>();
+        try {
+            net.minecraft.server.MinecraftServer srv = net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer();
+            if (srv != null) for (Item i : s.craftGated) if (com.rtshop.shop.ShopUnlocks.noWay(srv, i)) noWay.add(String.valueOf(id(i)));
+        } catch (Throwable ignored) {
+        }
+        out.add("");
+        out.add("## 납품 해금에서 빠지는 장비 (만들 수도 구할 수도 없어 잠그지 않음) " + noWay.size() + "종: " + String.join(", ", noWay));
         out.add("## 납품 해금 때문에 조합법을 풀어 준 장비 " + opened.size() + "종 " + byMod(opened) + " (shop_unlocks.json craftRecipesOpen): " + String.join(", ", opened));
         Set<String> sold = new HashSet<>();
         for (ShopData shop : loaded.shops.values()) {

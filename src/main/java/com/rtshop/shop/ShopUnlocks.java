@@ -284,7 +284,22 @@ public final class ShopUnlocks {
             return Math.max(0, Math.min(amount, need(e) - have));
         }
         Item item = e.stack.getItem();
+        if (noWay(p.server, item)) return 0;
         return !craftable(p.server, item) || crafted(p, item) ? 1 : 0;
+    }
+
+    /**
+     * 3.90 (P-8): 만들 수도 없고 구할 수도 없는 장비인가 — 조합법이 없고(또는 막혀 있고), 아이템 규칙이 상자 · 몹 전리품에서도 빼는 모드 장비.
+     * 그런 것은 납품할 길이 없으니 잠그지 않는다 (영영 잠기지 않게: 모드팩의 Iron's 「이리저리 완드」 · 「아홉의 지팡이」처럼 조합법이 없는 지팡이).
+     * 삼지창 · 사슬 갑옷처럼 몹에게서 얻는 것은 전처럼 하나를 구해 팔아야 열린다.
+     */
+    public static boolean noWay(MinecraftServer server, Item item) {
+        if (item == null || craftable(server, item)) return false;
+        try {
+            return com.rtshop.rules.ItemPolicy.lootBanned(new ItemStack(item), false);
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     // ------------------------------------------------------------------ 만드는 법이 있는가 · 만든 적이 있는가
@@ -354,6 +369,7 @@ public final class ShopUnlocks {
             return "rtshop.unlock.stack|" + have + "|" + need(e) + "|" + npc + "|" + pct();
         }
         Item item = e.stack.getItem();
+        if (noWay(p.server, item)) return null;
         if (!craftable(p.server, item)) return "rtshop.unlock.any|" + npc + "|" + pct();
         return (crafted(p, item) ? "rtshop.unlock.craft_done|" : "rtshop.unlock.craft|") + npc + "|" + pct();
     }
@@ -397,6 +413,7 @@ public final class ShopUnlocks {
             else r.delivered.put(id, (int) now);
         } else {
             Item item = e.stack.getItem();
+            if (noWay(p.server, item)) return false;
             open = !craftable(p.server, item) || crafted(p, item);
             if (!open) {
                 // 직접 만든 적이 없으면 납품으로 치지 않는다 (한꺼번에 팔 때 알림이 쏟아지지 않게 5초에 한 번)
