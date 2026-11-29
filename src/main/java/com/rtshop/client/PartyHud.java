@@ -32,8 +32,12 @@ public final class PartyHud {
 
     /** 예전 이름 그대로: 서버가 보낸 파티를 받는다. */
     public static void set(String json) {
+        if (holdForTest) return;   // 점검 중: 서버가 보내는 진짜 파티 자료가 본보기를 덮어쓰지 않게
         PartyClient.accept(json);
     }
+
+    /** 점검용: 켜 두면 서버가 보낸 파티 자료를 받지 않는다. */
+    public static volatile boolean holdForTest;
 
     public static int sizeForTest() {
         return PartyClient.members.size();

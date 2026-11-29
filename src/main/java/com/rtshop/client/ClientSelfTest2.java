@@ -2392,6 +2392,7 @@ final class ClientSelfTest2 {
         // 3.90 (M-36): 파티 HUD 세 모양 · 파티 화면 · 핑과 바퀴 · 윤곽 — 그림으로 확인 (391_party_*)
         add(mc -> {
             PARTY_STYLE_391 = ClientConfig.get().partyHudStyle;
+            PartyHud.holdForTest = true;
             ClientConfig.get().partyHudStyle = "plate";
             PartyClient.accept(partySample391(mc, false));
             waitTicks(3);
@@ -2472,6 +2473,8 @@ final class ClientSelfTest2 {
             net.minecraft.world.entity.Entity z391 = PARTY_ZOMBIE_391 < 0 ? null : mc.level.getEntity(PARTY_ZOMBIE_391);
             boolean glow391 = z391 != null && mc.shouldEntityAppearGlowing(z391);
             int col391 = PartyClient.pendingOutline;
+            int asked391 = PartyClient.outlineAskedForTest;
+            int direct391 = z391 == null ? -2 : PartyClient.outlineColor(z391);   // 연결(mixin)을 거치지 않고 물어본 색
             StringBuilder names391 = new StringBuilder();
             if (!glow391) {   // 윤곽 연결이 붙지 않았을 때: 그 꼴의 메서드 이름을 남긴다
                 for (java.lang.reflect.Method m391 : net.minecraft.client.Minecraft.class.getDeclaredMethods()) {
@@ -2479,11 +2482,13 @@ final class ClientSelfTest2 {
                 }
             }
             check("3.90 M-36 a creature with a ping on it (and so a party member) gets an outline in the ping's colour, only on this screen; pings show as markers with the name and distance",
-                    z391 != null && !PARTY_GLOW_BEFORE_391 && glow391 && col391 == 0xFF5040 && PartyClient.pingsShownForTest == 3 && PartyClient.outlineColor(mc.player) < 0,
-                    "zombie=" + (z391 != null) + " before=" + PARTY_GLOW_BEFORE_391 + " glow=" + glow391 + " colour=" + Integer.toHexString(col391) + " shown=" + PartyClient.pingsShownForTest + " " + names391);
+                    z391 != null && glow391 && col391 == 0xFF5040 && direct391 == 0xFF5040 && PartyClient.pingsShownForTest == 3 && PartyClient.outlineColor(mc.player) < 0,
+                    "zombie=" + (z391 != null) + " before=" + PARTY_GLOW_BEFORE_391 + " (another mod may already outline what you aim at) glow=" + glow391 + " colour=" + Integer.toHexString(col391)
+                            + " direct=" + Integer.toHexString(direct391) + " asked=" + asked391 + " pings=" + PartyClient.PINGS.size() + " tag=" + (z391 != null && z391.isCurrentlyGlowing()) + " shown=" + PartyClient.pingsShownForTest + " " + names391);
             shot(mc, "391e_party_pings");
             PartyClient.wheelForTest(false, -1);
             PartyClient.clear();
+            PartyHud.holdForTest = false;
             int id391 = PARTY_ZOMBIE_391;
             onServer(mc, sp -> {
                 net.minecraft.world.entity.Entity e391 = sp.serverLevel().getEntity(id391);
