@@ -1281,6 +1281,8 @@ public final class ClientSelfTest {
                     com.rtshop.quest.QuestManager.accept(sp, "job_swordsman_3", null);
                     com.rtshop.quest.QuestManager.accept(sp, "tutorial_1", null); // 직업 선행 퀘스트는 전투·생활 하나씩이라 대화 퀘스트는 튜토리얼로
                     com.rtshop.quest.QuestManager.accept(sp, "job_cook_2", null);
+                    // 3.87: 요리사 2단계는 빵을 건네는 대신 직접 만들기 — 다 만든 것으로 (완료 가능)
+                    com.rtshop.quest.QuestManager.bump(sp, com.rtshop.quest.QuestDef.Type.CRAFT, o -> o.target.equals("minecraft:bread"), 64);
                 });
                 mc.setScreen(null);
                 wait = 40;
@@ -1780,7 +1782,9 @@ public final class ClientSelfTest {
             case 48 -> {
                 shot(mc, "27_qedit_goal_popup");
                 if (mc.screen instanceof QuestEditScreen s) {
-                    check("goal types open as a popup list with all 10 choices", s.popupForTest() != null && s.popupForTest().sizeForTest() == 10);
+                    int kinds = com.rtshop.quest.QuestDef.Type.values().length;   // 3.87: 해 보는 목표가 더해져 10 → 18
+                    check("goal types open as a popup list with all " + kinds + " choices", s.popupForTest() != null && s.popupForTest().sizeForTest() == kinds,
+                            s.popupForTest() == null ? "none" : s.popupForTest().sizeForTest());
                     if (s.popupForTest() != null) {
                         s.popupForTest().pickForTest("DELIVER");
                     }

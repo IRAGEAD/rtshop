@@ -434,9 +434,9 @@ final class Test387 {
             String after = java.nio.file.Files.readString(tmp);
             com.google.gson.JsonObject j = JsonParser.parseString(after).getAsJsonObject();
             com.google.gson.JsonObject copper = j.getAsJsonArray("items").get(0).getAsJsonObject(), iron = j.getAsJsonArray("items").get(1).getAsJsonObject();
-            boolean ok = changed && copper.get("price").getAsInt() == 600 && !copper.has("autoMarkup") && iron.has("autoMarkup")
+            boolean ok = changed && copper.get("price").getAsInt() == 300 && !copper.has("autoMarkup") && iron.has("autoMarkup")
                     && j.getAsJsonObject("scrolls").get("price").getAsInt() == 2500;
-            check("3.87 N-8 Elise's copper spell book goes to 600 G and the common scrolls to 2,500 G in an installed file (the other books unchanged)", ok, after);
+            check("3.87 N-8 an installed magic shop file gets the copper spell book at price 300 (gear raise ×2 → 600 G) and the common scrolls at 2,500 G (the other books unchanged)", ok, after);
         } finally {
             java.nio.file.Files.deleteIfExists(tmp);
         }
@@ -450,20 +450,35 @@ final class Test387 {
             }
             check("3.87 N-8 in the magic shop: copper spell book 600 G, common scrolls 2,500 G", copper == 600 && scroll == 2500, copper + " / " + scroll);
         }
-        // N-6 (M-67 ① 가): 굽기로 끝나는 음식은 가장 싼 길의 재료비 (+10%, 상점 재료를 바로 굽는 것은 본전) 까지만, 재료비보다 싸게 사지는 않는다
+        // N-6 (M-67 ① 가): 굽기로 끝나는 음식의 매입가 — 마지막 계산 기록(lastBakeCapForTest)은 안이 맞는지만 보고,
+        // 상한은 지금 가격표에서 바로 확인한다 (다른 점검이 상점을 다시 읽으면 기록이 비므로)
         StringBuilder bad = new StringBuilder();
         for (Map.Entry<String, double[]> e : com.rtshop.shop.ShopLoader.lastBakeCapForTest.entrySet()) {
             double[] v = e.getValue();
             if (!(v[1] < v[0] && v[1] + 1e-6 >= v[2] && v[1] <= v[2] * 1.15 + 0.01)) bad.append(e.getKey()).append(java.util.Arrays.toString(v)).append(' ');
         }
-        double[] bread = com.rtshop.shop.ShopLoader.lastBakeCapForTest.get("minecraft:bread");
+        com.rtshop.shop.ShopLoader.Loaded L = ShopServer.loaded();
+        Map<String, com.rtshop.shop.ShopLoader.BuyRoute> routes = com.rtshop.shop.ShopLoader.buyRoutes(L);
+        Set<String> bakeTypes = Set.of("minecraft:smelting", "minecraft:smoking", "minecraft:blasting", "minecraft:campfire_cooking");
+        double ratio = com.rtshop.shop.PricingConfig.get().sellRatio > 0 ? com.rtshop.shop.PricingConfig.get().sellRatio : 0.5;
+        int baked = 0;
+        java.util.List<String> over = new java.util.ArrayList<>(), sample = new java.util.ArrayList<>();
+        for (com.rtshop.shop.ShopLoader.Price pr : L.prices.values()) {
+            if (pr.fixedSell || !pr.sellableSomewhere || pr.rawStock || pr.stack.hasTag() || !pr.stack.isEdible()) continue;
+            ResourceLocation rid = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(pr.stack.getItem());
+            com.rtshop.shop.ShopLoader.BuyRoute br = rid == null ? null : routes.get(rid.toString());
+            if (br == null || br.cost() <= 0 || !bakeTypes.contains(br.type())) continue;
+            baked++;
+            double sell = pr.sellUnit >= 0 ? pr.sellUnit : pr.price * ratio;
+            double limit = Math.max(br.cost() * 1.10, pr.purchaseNeed) + 0.5;
+            if (sample.size() < 6) sample.add(rid.getPath() + " " + Math.round(sell) + "/" + Math.round(br.cost()));
+            if (sell > limit) over.add(rid + " " + Math.round(sell) + ">" + Math.round(limit) + " (" + br.recipe() + ")");
+        }
         boolean fd = ModList.get().isLoaded("farmersdelight");
-        com.rtshop.RtShop.LOGGER.info("[rtshop-selftest] 3.87 bake cap: {} foods, bread {}", com.rtshop.shop.ShopLoader.lastBakeCapForTest.size(),
-                bread == null ? "-" : java.util.Arrays.toString(bread));
-        check("3.87 N-6 food that ends in a furnace, smoker or campfire is bought back for at most its cheapest cost (+10% when prepared first), never below the cost"
-                        + (fd ? "; some foods were capped" : ""),
-                bad.length() == 0 && (!fd || !com.rtshop.shop.ShopLoader.lastBakeCapForTest.isEmpty()),
-                bad + " capped=" + com.rtshop.shop.ShopLoader.lastBakeCapForTest.size() + " bread " + (bread == null ? "-" : java.util.Arrays.toString(bread)));
+        com.rtshop.RtShop.LOGGER.info("[rtshop-selftest] 3.87 bake cap: last {} capped, {} foods end in baking now: {}", com.rtshop.shop.ShopLoader.lastBakeCapForTest.size(), baked, sample);
+        check("3.87 N-6 food whose cheapest way ends in a furnace, smoker or campfire is bought back for at most that cost (+10% when prepared first, or what a protected recipe costs)",
+                bad.length() == 0 && over.isEmpty() && (!fd || baked > 0),
+                "baked=" + baked + " " + sample + " over=" + over.subList(0, Math.min(8, over.size())) + " " + bad);
     }
 
     // ------------------------------------------------------------------ M-23 · M-65: 식당 메뉴로

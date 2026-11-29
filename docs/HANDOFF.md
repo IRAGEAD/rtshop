@@ -59,6 +59,24 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(11-29 11:00 무렵) 3.87.0 시험 중 — 11-29 요청 목록 4단계: M-23/65 요리사 물약 · M-24/61 요리사가 만든 음식 · M-27/49 · 44 해 보는 직업 퀘스트 + 요청 (09:51) N-1 ~ N-8 · (10:10) N-10**
+  (worklist 의 「3.87.0 에서 한 것」, 점검 목록 3.87).
+  - 물약: job/CookPotions (효과 셋 Mending · ManaFlow · Might, 물건 여섯 cook_potion_*, 조합법 형식 rtshop:job_shapeless = 직업 조합법, 막히면 rtshop.cook.job_recipe),
+    rtshop_defaults/food_potions.json (ShopLoader.APPENDED "food+food_potions@1"), 식당 「물약」 칸 (Restaurant CONFIG_VERSION 3).
+  - 요리사 음식: job/CookMade (NBT rtshop_chef, 조합 · 화로 · 요리 모드 기구(눌러 둔 뒤 다음 틱 비교) · 결과 칸 감시), FoodScale (+15% · 효과 ×1.5, 패시브 +20% 는 요리사 음식에만), FoodRules v3.
+  - 퀘스트 목표: QuestDef.Type 에 CRAFT · BUY · SELL · HARVEST · MINE · FISH · CAST · ENDURE (뒤에 붙임), KILL 의 with (무기 조건), BUY/SELL 의 at (상점),
+    quest/QuestActs (이벤트 → QuestManager.bump), job_quests.json 54개 다시 씀 (tools/rewrite_job_quests_387.py).
+  - N 요청: 성 이동권 5,000 G (REPRICED "general:rtshop:castle_pass=300>5000@1"), 두 표 성벽 안에서만 (TownSpawn.insideWalls) · 10분 · 하루 10장 (town_spawn.json 5판),
+    RPG 시리즈 주문 설명 줄 (ClientEvents.RPG_SPELL_MODS), 굽기로 끝나는 음식 매입가 상한 (ShopLoader.applyBakeCap, pricing.json bakeMargin 0.10),
+    전투 직업의 옛 주문 벌칙 없앰 (JobConfig PARAMS_VERSION 3 · MAGIC_V3), 구리 마법서 600 · 주문서 2,500 G (MIGRATED "magic-prices@1"),
+    몬스터 수 상한 70 → 56 (MobRules.applyMonsterCap — MobCategory 의 상한 칸을 리플렉션으로, mob_rules.json spawn.monsterCapScale 0.8).
+    몹마다 확률로 막아도 몬스터 칸은 시도가 남아돌아 늘 상한까지 차므로 상한을 낮춤 (모드 몹은 이미 modMobKeep 0.2).
+  - 함정: SelfTest 의 직업 퀘스트 끝까지 해 보기는 앞에서 퀘스트를 다시 읽으므로 목표 객체가 다르다 → sameGoal(종류 · 대상 · 수 · at · with)로 맞춤.
+    클라이언트 시험(ClientSelfTest2)의 static 블록 안 람다에서 아래에 선언된 static 칸을 읽으면 "illegal forward reference" → 클래스 이름으로 읽기.
+  - **M-22 리더보드: 「아 · 불씨의 비석」으로 정함 (11-29 10:39) → 3.88 에 만듦.** 시안 tools/gen_leaderboard_mock6.py (세밀판): 흑요석 판(윗모서리 깎음, 꼭대기 장식 없음) · 현무암 두 단 받침 · 금 상감 두 겹 ·
+    불씨 보석 메달 · 타오르는 이름 · 「불이 기억하는 이름들」 · 틈의 불씨(돌 안에만) · 10초마다 종목이 바뀔 때 이름이 불티로 흩어졌다가 새 이름이 타오름 · 가로 2칸 높이 3칸.
+    (거쳐 온 시안: mock2 비석형 변형 → mock3 나-2 대리석 기념비 → mock4 베스탈리아풍 라 · 마 · 바 → mock5 불 테마 사 · 아 · 자)
+
 - **(11-29 10:00) 3.86.0 올림 · 보냄 — 11-29 요청 목록 3단계: M-21 · 31 · 50/57 · 53 · 58 · 63** (worklist 의 「3.86.0 에서 한 것」).
   마지막 시험 run 46205448087: 모드팩 서버 1065 · 화면 375 · 셰이더 8 모두 통과, 빌드 서버 982 · 화면 늘 그런 5건.
   **새 요청 (11-29 09:51, worklist N-1 ~ N-9)**: 성 이동권 · 귀가권(성벽 안에서만 · 10분 · 하루 10장 · 성 이동권 값 올림), RPG 주문은 룬 대신 마나, M-67 ① 가 (굽기만 하는 음식은 살짝 이득) · ③ 가,

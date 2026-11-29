@@ -151,6 +151,8 @@ public final class ShopLoader {
         public final List<String> notes = new ArrayList<>();
         public RecipeSolver.Result solved;
         public RecipeScan.Scan scan;
+        /** 3.87: 굽기로 끝나는 가장 싼 길의 재료비(+bakeMargin)로 값을 내린 음식 (아이템 ID). */
+        public final Set<String> bakeCapped = new java.util.HashSet<>();
         public long loadMillis;
         public long pricingMillis;
     }
@@ -333,7 +335,8 @@ public final class ShopLoader {
 
     /**
      * 3.87 (사용자 11-29 09:51 "대마법사가 판매하는 구리 마법서와 일반 등급 주문서의 판매 가격을 조금만 인상해줘"): 설치된 마법 상점 파일에서
-     * 구리 마법서가 3.85 기본값(자동 값 × 1.5 = 약 435 G)이면 600 G 로 정하고, 주문서 값이 2,000 G 이면 2,500 G 로. 주인이 고친 값은 그대로. 고쳤으면 true.
+     * 구리 마법서가 3.85 기본값(자동 값 × 1.5 = 약 435 G)이면 price 300 으로 정하고 (무기 · 장비 값 올리기 ×2 → 사는 값 600 G), 주문서 값이 2,000 G 이면 2,500 G 로.
+     * 주인이 고친 값은 그대로. 고쳤으면 true.
      */
     public static boolean migrateMagicPrices(Path file) throws IOException {
         if (!Files.exists(file)) {
@@ -350,7 +353,7 @@ public final class ShopLoader {
                 boolean oldPrice = o.has("price") && o.get("price").getAsLong() == 2000;
                 if (oldAuto && oldPrice) {
                     o.remove("autoMarkup");
-                    o.addProperty("price", 600);
+                    o.addProperty("price", 300);
                     changed = true;
                 }
             }
@@ -2012,6 +2015,7 @@ public final class ShopLoader {
      */
     private static void applyBakeCap(RecipeScan.Scan scan, PricingConfig pc, Loaded out) {
         lastBakeCapForTest.clear();
+        out.bakeCapped.clear();
         if (scan == null || scan.env == null || pc.bakeMargin < 0) {
             return;
         }
@@ -2039,14 +2043,16 @@ public final class ShopLoader {
                 Double best = pcost.get(u.item);
                 direct &= shop != null && (best == null || shop <= best + 1.0e-6);
             }
-            // 매입가 하한(applyPurchaseFloor: 지켜 주는 조리법의 재료비 — 가장 싼 길의 1.15배까지)보다는 내리지 않는다 (어느 조리법으로 만들어도 손해가 없게)
-            double cap = Math.max(b.cost() * (direct ? 1.0 : 1.0 + pc.bakeMargin), p.purchaseNeed);
+            // 사용자가 고른 15-1 가: 가장 싼 길(손질 뒤 굽기)의 재료비 기준 — 그보다 비싼 손 조리법(밀 3개로 빵 등)을 지켜 주던 매입가 하한은 따르지 않는다
+            double cap = b.cost() * (direct ? 1.0 : 1.0 + pc.bakeMargin);
             p.autoMin = Math.max(p.autoMin, b.cost());   // 요리사 판매 보너스(손요리)를 받지 않게 (handCooked)
             double now = p.sellUnit >= 0 ? p.sellUnit : p.price * ratio;
             if (now <= cap + 1.0e-6) {
                 continue;
             }
             p.sellUnit = cap;
+            p.purchaseNeed = Math.min(p.purchaseNeed, cap);
+            out.bakeCapped.add(id);
             int buy = buyPrice(cap, Math.max(pc.foodBuyMultiplier, 1.0 / ratio));
             if (!p.explicitPrice && buy < p.price) {
                 p.price = buy;
@@ -2084,6 +2090,9 @@ public final class ShopLoader {
             Need n = need(id, makers, pcost, loaded.scan.env, cfg, pc, sup);
             if (n.autoMin() > 0 && p.sellUnit > n.autoMin() + 1.0e-6) {
                 out.add(String.format(Locale.ROOT, "%s 화로 자동화로 이익: 매입가 %.2f > 상점 재료를 구워 만드는 값 %.2f", id, p.sellUnit, n.autoMin()));
+            }
+            if (loaded.bakeCapped.contains(id)) {
+                continue; // 3.87: 굽기로 끝나는 가장 싼 길의 재료비(+10%)로 사는 음식 — 그보다 비싼 조리법은 지켜 주지 않는다 (사용자가 고른 15-1 가)
             }
             for (RecipeSolver.Recipe r : makers.getOrDefault(id, List.of())) {
                 if (n.skipped().contains(r)) {
