@@ -48,6 +48,7 @@ final class Test390 {
         Test389.step("mass-produced food: saturation only", () -> stapleSaturation(server));
         Test389.step("weapon gauges kept across a weapon switch (names)", Test390::gaugeNames);
         Test389.step("enhanced gathering tools", () -> gatherTools(server));
+        Test389.step("Nightfall: Yamato's ultimate with Nightfall Enhance", Test390::yamatoUltimate);
     }
 
     // ------------------------------------------------------------------ P-8 납품 해금의 「직접 만들어야 하는 장비」는 만들 수 있어야 한다
@@ -106,6 +107,40 @@ final class Test390 {
                     "gated=" + live.size() + " opened=" + opened + " craftable=" + craftable + " stillBanned=" + stillBanned + " " + bad + " pack=" + pack);
         } finally {
             com.rtshop.shop.ShopUnlocks.setConfigForTest(null);
+        }
+    }
+
+    // ------------------------------------------------------------------ P-17 (3.90.1) Nightfall 의 야마토 궁극기: Nightfall Enhance 가 있어도 연출을 줄이지 않는다
+
+    private static boolean merged(String cls, String handler) {
+        try {
+            for (java.lang.reflect.Method m : Class.forName(cls).getDeclaredMethods()) {
+                if (m.getName().contains(handler)) return true;
+            }
+        } catch (Throwable ignored) {
+        }
+        return false;
+    }
+
+    private static void yamatoUltimate() {
+        net.minecraftforge.fml.ModList mods = net.minecraftforge.fml.ModList.get();
+        com.rtshop.rules.WorldRules rules = com.rtshop.rules.WorldRules.get();
+        boolean was = rules.nightfallFullUltimate;
+        try {
+            rules.nightfallFullUltimate = true;
+            boolean hidden = !com.rtshop.compat.NightfallUlt.loaded(mods, "efn_enhance"), others = com.rtshop.compat.NightfallUlt.loaded(mods, "forge")
+                    && com.rtshop.compat.NightfallUlt.loaded(mods, "efn") == mods.isLoaded("efn");
+            rules.nightfallFullUltimate = false;
+            boolean off = com.rtshop.compat.NightfallUlt.loaded(mods, "efn_enhance") == mods.isLoaded("efn_enhance");
+            // Nightfall 이 있으면: 궁극기 기술(JudgmentCutEndSkill.executeOnServer)의 그 물음이 우리 답으로 바뀌어 있다
+            boolean efn = mods.isLoaded("efn");
+            boolean skill = !efn || merged("com.hm.efn.skill.arts.JudgmentCutEndSkill", "rtshop$fullUltimate");
+            check("3.90.1 P-17 Nightfall's Yamato ultimate is not shortened because Nightfall Enhance is installed: where Nightfall asks 'is efn_enhance loaded?' "
+                            + "for that skill the answer is no (so the move plays from its start, with its camera), other mods are answered as they are, "
+                            + "and world_rules.json nightfallFullUltimate=false leaves Nightfall alone",
+                    hidden && others && off && skill, "hidden " + hidden + " others " + others + " off " + off + " | efn " + efn + " enhance " + mods.isLoaded("efn_enhance") + " skill hook " + skill);
+        } finally {
+            rules.nightfallFullUltimate = was;
         }
     }
 

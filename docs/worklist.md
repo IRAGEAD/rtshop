@@ -1329,3 +1329,16 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 
 요청 (11-30 02:18): "bodm의 night lich를 제외한 bomd의 나머지 보스들을 낮은 확률로 야생에서 스폰되는 월드 보스로 해줘. 스폰 방식은 기존처럼 제단에 상호작용하여 스폰시키는 방식으로 해줘. 이 보스들의 드랍템은 고가치 아이템들도 설정해줘."
 - P-18 · BOMD 의 나머지 보스(건틀릿 · 옵시딜리스 · 공허의 꽃)를 야생의 월드 보스로: 그 보스의 건축물(제단)이 낮은 확률로 생기고, 원래처럼 제단과 상호작용해 소환. 드랍에 고가치 아이템 추가 — 확률 · 드랍 목록은 사용자가 고른 뒤에 (3.90.0 에서 막아 둔 BOMD 건축물 · 아이템 규칙을 풀어야 함)
+
+### 3.90.1 에서 한 것 (5) — 요청 11-30 01:58 · 02:03 · 02:13
+- P-15 ✔ 강화 탭의 원석 에메랄드 2,500 → 600 G · 원석 다이아몬드 3,000 → 800 G. 기본 파일(blacksmith_enhance.json) + 설치된 상점 파일의 값이 옛 기본값 그대로면 고침 (ShopLoader.REPRICED).
+  원석 다이아몬드의 매입가는 사는 값의 절반(1,500 → 400 G)으로 따라 내려감. +8 ~ +11 강화의 재료비가 그만큼 싸짐.
+- P-16 ✔ 채집 도구 강화. 원인: 곡괭이 · 삽 · 괭이도 공격력이 있어 "무기"로 분류 → 강화하면 공격력만 올랐음.
+  고침: Enhance.Kind.TOOL (도끼가 아닌 DiggerItem) — 공격력 보너스 없이 **채굴 속도** +weaponBonus % (그 도구가 잘 캐는 블록에만, +8 40% · +11 100%),
+  **내구도 절약** = 캘 때 닳지 않을 확률 속도 % × toolSaveRatio(0.5) (+11 = 50%). 도끼는 무기 그대로(공격력) + 벌목 속도 · 내구도 절약.
+  enhance/EnhanceTool (BreakSpeed 는 서버 · 화면 모두, 내구도는 캔 틱의 끝에 되돌림). 설명 글 · 강화 창 줄 추가. 이미 강화한 곡괭이도 이 판부터 속도로 적용.
+- P-17 ✔ 원인: Nightfall(efn 3.4.2) **자신이** Nightfall Enhance(efn_enhance) 설치 여부를 보고 야마토 궁극기를 줄임 —
+  ① JudgmentCutEndSkill.executeOnServer: 동작 DMC5_V_JC 를 1.55 초 지난 곳에서 시작 (playAnimationSynchronized(…, -1.55F); 없으면 0.1F)
+  ② DMC_V_JC_Client.prev: 연출 카메라(CameraEvents.SetAnim(EFNAnimations.DMC …))를 틀지 않음. Nightfall Enhance 1.1.6 자체에는 야마토를 건드리는 코드가 없음.
+  고침: 그 두 곳의 ModList.isLoaded("efn_enhance") 물음에만 "없다"고 답함 (mixin/NightfallJceSkillMixin · NightfallJceCameraMixin, compat/NightfallUlt).
+  world_rules.json 의 nightfallFullUltimate (기본 true) 로 끔. 다른 Nightfall Enhance 기능(세키로 · 대검 처형)은 그대로.

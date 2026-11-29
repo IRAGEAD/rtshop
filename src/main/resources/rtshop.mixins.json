@@ -14,7 +14,8 @@
     "DioramaRadarMixin",
     "PartyGlowMixin",
     "PartyGlowEarlyMixin",
-    "PartyGlowColorMixin"
+    "PartyGlowColorMixin",
+    "NightfallJceCameraMixin"
   ],
   "injectors": {
     "defaultRequire": 0
@@ -28,6 +29,7 @@
     "DhChunkyMixin",
     "DhChunkyBindMixin",
     "FireBlockMixin",
-    "ItemFoodMixin"
+    "ItemFoodMixin",
+    "NightfallJceSkillMixin"
   ]
 }

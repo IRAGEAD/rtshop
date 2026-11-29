@@ -97,6 +97,8 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   편집기(ShopEditScreen)는 자동 상품과 "파일 값 ≠ 실제로 팔리는 값(_shown)"인 직접 항목의 값을 고칠 때만 exact 를 붙임. 사용자가 말한 "모든 아이템이 5배"는 시험에서 재현되지 않음 (고친 품목만 2 · 3 · 5배, 다른 품목 0개).
   P-12 양산 음식: 허기 칸 70% 그대로 · 포만감만 원래의 50% (food_rules.json 4판 saturationFactor, 사용자 답 「가」). P-13 = P-11 의 exact (적은 값 그대로, 매입가가 더 비싸면 매입가를 내림).
   P-14 무기의 자기 게이지 · 스택 칸(SkillDataKey — 진홍의 달 efn:scythe_blood_power 등)도 바꿔 들 때 유지: compat/EfStacks (특수기 칸 + 무기 패시브 칸, 숫자 칸만, 이름 규칙 keeps).
+  P-15 원석 에메랄드 600 · 원석 다이아몬드 800 G (REPRICED). P-16 채집 도구 강화 = 채굴 속도(weaponBonus 표) + 내구도 절약(toolSaveRatio), Enhance.Kind.TOOL · enhance/EnhanceTool.
+  P-17 Nightfall 이 efn_enhance 가 있으면 야마토 궁극기를 스스로 줄이는 것(1.55 초 건너뛰기 · 카메라 생략)을 되돌림 — compat/NightfallUlt + 믹스인 둘 (world_rules.json nightfallFullUltimate).
   P-9 (대검 상점 전용)는 사용자가 바로 취소. review_390.md 2 의 나머지 물음(원석 다이아 매입가 · 카스 난이도 · 보스 기여 10% · 재도전권)은 아직 답 없음 — 바꾸지 않음.
   시험: RUN_PLACEHOLDER
 

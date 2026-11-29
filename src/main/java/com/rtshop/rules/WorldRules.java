@@ -73,6 +73,11 @@ public final class WorldRules {
     public boolean welcomeShulker = true;
     /** 무기를 바꿔도 특수기의 스택·게이지가 사라지지 않는다 (compat/EfStacks). */
     public boolean keepSkillStacks = true;
+    /**
+     * 3.90.1 (P-17): Nightfall 의 야마토 궁극기 연출을 Nightfall Enhance 가 있어도 줄이지 않는다 (처음부터 + 연출 카메라, compat/NightfallUlt).
+     * 카메라 쪽은 각자 컴퓨터의 이 값, 동작을 처음부터 트는 쪽은 서버의 이 값을 따른다.
+     */
+    public boolean nightfallFullUltimate = true;
     /** 스킬북으로 배운 기술(Epic Fight)은 죽어도 남는다: 서버가 켜질 때 게임 규칙 keepSkills 를 켠다. */
     public boolean keepSkillsOnDeath = true;
     /** 특수기가 있는 무기를 처음 얻으면 그 무기의 설명서를 준다. */
@@ -155,6 +160,7 @@ public final class WorldRules {
             w.migrated384 = true;
         }
         if (o.has("keepSkillStacks")) w.keepSkillStacks = o.get("keepSkillStacks").getAsBoolean();
+        if (o.has("nightfallFullUltimate")) w.nightfallFullUltimate = o.get("nightfallFullUltimate").getAsBoolean();
         if (o.has("spmovesetsStarterKit")) w.spmovesetsStarterKit = o.get("spmovesetsStarterKit").getAsBoolean();
         if (o.has("vanillaHunger")) w.vanillaHunger = o.get("vanillaHunger").getAsBoolean();
         if (o.has("vanillaBoatSpeed")) w.vanillaBoatSpeed = o.get("vanillaBoatSpeed").getAsBoolean();
@@ -203,6 +209,8 @@ public final class WorldRules {
         help.add("magicOnlyForMage (3.84 부터 기본 false): false 면 누구나 주문을 쓰되 마법사가 아니면 위력 · 시전 속도가 떨어진다 (jobs.json 의 nonMagePower · nonMageCastTime, 지팡이 없이는 noStaffPower). true 면 마법사 직업만 마법을 쓴다 (Iron's Spells 의 모든 주문, Spell Engine 의 마법 계열 주문; 근접·활 계열의 무기 기술은 누구나). 크리에이티브는 언제나 쓸 수 있다.");
         help.add("keepSkillStacks: true 면 무기를 바꿔도 특수기의 스택(충전 횟수)과 게이지가 사라지지 않는다: 그 무기를 다시 들면 돌아오고, 처음 드는 무기에는 방금 것의 스택이 넘어간다. "
                 + "3.90.1: 무기가 자기 칸에 따로 쌓는 게이지 · 스택(진홍의 달의 피의 힘 % 등)과 무기 패시브의 것도 함께 남는다.");
+        help.add("nightfallFullUltimate: true 면 Nightfall 의 야마토 궁극기(차원참 · 절)를 Nightfall Enhance 가 설치되어 있어도 처음부터, 연출 카메라와 함께 튼다 "
+                + "(Nightfall 은 Enhance 가 있으면 앞의 1.55 초와 카메라 연출을 건너뛴다). false 면 Nightfall 이 하는 대로.");
         help.add("keepSkillsOnDeath: true 면 스킬북으로 배운 기술이 죽어도 사라지지 않는다 (서버가 켜질 때 Epic Fight 의 게임 규칙 keepSkills 를 켠다).");
         help.add("weaponManuals: true 면 특수기가 있는 무기(Epic Fight)를 처음 얻었을 때 그 무기의 설명서를 한 권 준다 (같은 종류·같은 특수기는 한 권).");
         help.add("bossesRiseRoll: false 면 Bosses'Rise 모드의 구르기(Dodge Roll, 기본 Z 키 · 핫바 오른쪽의 초록 화살표)를 서버에서 끈다 (서버가 켜질 때 그 모드의 Can use roll 을 끔). true 면 그 모드 설정 그대로.");
@@ -232,6 +240,7 @@ public final class WorldRules {
         o.addProperty("rulesVersion", rulesVersion);
         o.addProperty("magicOnlyForMage", magicOnlyForMage);
         o.addProperty("keepSkillStacks", keepSkillStacks);
+        o.addProperty("nightfallFullUltimate", nightfallFullUltimate);
         o.addProperty("spmovesetsStarterKit", spmovesetsStarterKit);
         o.addProperty("vanillaHunger", vanillaHunger);
         o.addProperty("vanillaBoatSpeed", vanillaBoatSpeed);

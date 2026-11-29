@@ -1360,6 +1360,23 @@ final class ClientSelfTest2 {
             boolean back = had && parts[1].startsWith(parts[0].substring(0, parts[0].indexOf('|')) + "|1|");
             check("switching weapons keeps the innate skill's stack: back on the sword, the remembered stack returns", had && back, stackResult);
         });
+        // 3.90.1 (P-17): Nightfall 의 야마토 궁극기 — 연출 카메라를 Nightfall Enhance 가 있어도 튼다 (화면 쪽의 그 물음이 우리 답으로 바뀌어 있는가)
+        add(mc -> {
+            if (!net.minecraftforge.fml.ModList.get().isLoaded("efn")) return;
+            boolean hooked = false;
+            String err = "";
+            try {
+                for (java.lang.reflect.Method m : Class.forName("com.hm.efn.util.yamato.DMC_V_JC_Client").getDeclaredMethods()) {
+                    if (m.getName().contains("rtshop$fullUltimateCamera")) hooked = true;
+                }
+            } catch (Throwable t) {
+                err = t.toString();
+            }
+            check("3.90.1 P-17 Nightfall's Yamato ultimate plays its cinematic camera even with Nightfall Enhance installed (the 'is efn_enhance loaded?' question "
+                            + "at the start of the ultimate is answered by RT Shop)",
+                    hooked && !com.rtshop.compat.NightfallUlt.loaded(net.minecraftforge.fml.ModList.get(), "efn_enhance"),
+                    "hooked " + hooked + " enhance " + net.minecraftforge.fml.ModList.get().isLoaded("efn_enhance") + " " + err);
+        });
         // 3.90.1 (P-14): 진홍의 달(Nightfall) — 피의 힘(%)을 채워 두고 다른 것을 들었다가 다시 들면 그대로 남아 있다
         add(mc -> {
             gaugeResult = "";
