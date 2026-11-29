@@ -59,6 +59,21 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(11-29 16:40) 3.88.0 올림 · 보냄 — 11-29 요청 (12:27 · 12:30 · 13:08 · 14:20 · 15:42 · 15:50): N-11 ~ N-21** (worklist 의 「3.88.0 에서 한 것」, 점검 목록 3.88).
+  마지막 시험 run 46236125869: 모드팩 서버 1113 · 화면 381 · 셰이더 8 모두 통과, 기본 서버 1024 · 화면 늘 그런 5건, 모드 몇 개 서버(integration) 1044.
+  - 배경 음악 N-18: client/BgmClient (낮 bgm.day = Welcome to Oakhaven, 밤 13000 ~ 23000 bgm.night = Whispers of the Elderwood, LoopingAudioStream + canStartSilent,
+    「음악 및 소리」 화면의 「배경 음악 (RT)」 슬라이더 · /bgm, client.json bgmEnabled · bgmVolume 0.3, 보스 음악 · 주크박스 · 다른 모드 음악 동안 쉼).
+  - 데스 페널티 N-17: rules/DeathPenalty (부활 후유증 5분 −30% 체력 · −20% 속도, 잡화점 부활 회복약 5,000 G — general_revival.json, economy.json revivalSickness*).
+  - 경제 N-11 A ~ D: RecipeSolver.purchaseCostsMin · pricing.json trueIntermediateCost · dishBonusCap 50 · instantAtCost, buyRoutes 는 같은 값이면 굽기 길.
+  - 물약 N-13 ~ N-16: job/PotionBrew (KC 육수 냄비, 요리사가 아니면 이상한 물약), 8 가지 (신속 둘 새로), 재료비 270 ~ 1,600 G.
+  - 드래곤 음악 N-20: story/BossMusic phases (minecraft:ender_dragon → dragon_1 · 2 · 3), Ender Dragon Plus 가 있으면 DragonBrain 의 stageTwoReached · stageThreeReached 를 리플렉션으로
+    (edpStage: -1 강화 안 됨 → 체력 2/3 · 1/3, -2 = 읽기 실패), 단계는 되돌아가지 않음 (REACHED), 엔드에서 160칸 안의 살아 있는 용이면 계속.
+  - 초보 농지 N-21: land/StarterPlots.eligible = 생활 칸에 다른 직업 없음 && (농부 || QuestManager.jobChainTouched), QuestManager.accept 에서 check.
+  - Arcane Vortex 는 모드팩에서 빠짐 (N-19): CI 덮어쓰기 · 측정 목록에서 뺌.
+  **다음 (3.89, 작업 가지 v5-next35 — 작업 나무 ../rtshop35)**: N-23 · N-24 장비 상인 납품 해금 (shop/ShopUnlocks — 광물 · 강화 칸 64개 (네더라이트 16), 장비는 직접 만든 적이 있고 하나를 팔면,
+  납품 몫은 매입가의 25%), N-26 강화 모루 · 룬 제단은 NPC 상점에 없음 (ItemPolicy.NEVER_IN_SHOP), N-25 /rtshop wipeplayers (rules/PlayerWipe), N-27 새 세션 지시문.
+  그다음: 리더보드 「아 · 불씨의 비석」(mock6), M-36 파티 화면 (시안 먼저), M-20 나머지.
+
 - **(11-29 13:10) 3.87.0 올림 · 보냄 — 11-29 요청 목록 4단계: M-23/65 요리사 물약 · M-24/61 요리사가 만든 음식 · M-27/49 · 44 해 보는 직업 퀘스트 + 요청 (09:51) N-1 ~ N-8 · (10:10) N-10**
   마지막 시험 run 46219686147: 모드팩 서버 1097 · 화면 379 · 셰이더 8 모두 통과, 빵 46.2 G (전 132), 기본 서버 1011 · 화면 늘 그런 5건, 모드 몇 개 서버(integration) 1029.
   **다음 (3.88)**: 물약 개편 N-13 ~ N-16 (KC 육수 냄비 · 유리병으로 떠 담기 · 요리사만, 재료비 약 5배, 효과 올림, 신속 물약 둘 — 계획은 worklist),
