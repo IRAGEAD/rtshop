@@ -97,6 +97,11 @@ public final class BgmClient {
             fade(0F, ticks);
         }
 
+        /** 지금 소리 크기 (volume 은 바깥에서 볼 수 없다). */
+        float now() {
+            return volume;
+        }
+
         @Override
         public void tick() {
             if (volume < target) volume = Math.min(target, volume + step);
@@ -241,7 +246,7 @@ public final class BgmClient {
             }
         } else {
             held = 0;
-            if (Math.abs(current.target - vol) > 1e-4F) current.fade(vol, current.volume < vol * 0.5F ? HUSH_IN : 20);
+            if (Math.abs(current.target - vol) > 1e-4F) current.fade(vol, current.now() < vol * 0.5F ? HUSH_IN : 20);
         }
     }
 

@@ -3090,11 +3090,11 @@ final class ClientSelfTest2 {
         });
         add(mc -> {
             BgmClient.Slider sl = slider388(mc);
-            BGM_FOUND_388 = sl != null && BgmClient.isSoundOptions(mc.screen) && BgmClient.sliderAddedForTest > 0;
-            BGM_MSG_388 = sl == null ? "" : sl.getMessage().getString();
+            ClientSelfTest2.BGM_FOUND_388 = sl != null && BgmClient.isSoundOptions(mc.screen) && BgmClient.sliderAddedForTest > 0;
+            ClientSelfTest2.BGM_MSG_388 = sl == null ? "" : sl.getMessage().getString();
             shot(mc, "388_bgm_slider");
             if (sl != null) sl.onClick(sl.getX() + 2, sl.getY() + 5);   // 맨 왼쪽 → 꺼짐
-            BGM_OFF_388 = !ClientConfig.get().bgmEnabled && BgmClient.volumeOf(ClientConfig.get()) == 0F && sl != null
+            ClientSelfTest2.BGM_OFF_388 = !ClientConfig.get().bgmEnabled && BgmClient.volumeOf(ClientConfig.get()) == 0F && sl != null
                     && sl.getMessage().getString().equals(net.minecraft.client.resources.language.I18n.get("rtshop.bgm.slider.off"));
             waitTicks(3);
         });
@@ -3104,8 +3104,8 @@ final class ClientSelfTest2 {
             if (sl != null) sl.onClick(sl.getX() + 4 + 0.3 * (sl.getWidth() - 8), sl.getY() + 5);   // 다시 30%
             double v = ClientConfig.get().bgmVolume;
             check("3.88 N-18 the Music & Sounds settings have a 'Background Music (RT)' slider (30% by default); all the way left turns it off and lets the game's own music back, and it turns on again",
-                    BGM_FOUND_388 && BGM_MSG_388.contains("30") && BGM_OFF_388 && vanillaBack && ClientConfig.get().bgmEnabled && Math.abs(v - 0.3) < 0.02,
-                    BGM_FOUND_388 + " '" + BGM_MSG_388 + "' off=" + BGM_OFF_388 + " back=" + vanillaBack + " v=" + v + " screen=" + (mc.screen == null ? "-" : mc.screen.getClass().getName()));
+                    ClientSelfTest2.BGM_FOUND_388 && ClientSelfTest2.BGM_MSG_388.contains("30") && ClientSelfTest2.BGM_OFF_388 && vanillaBack && ClientConfig.get().bgmEnabled && Math.abs(v - 0.3) < 0.02,
+                    ClientSelfTest2.BGM_FOUND_388 + " '" + ClientSelfTest2.BGM_MSG_388 + "' off=" + ClientSelfTest2.BGM_OFF_388 + " back=" + vanillaBack + " v=" + v + " screen=" + (mc.screen == null ? "-" : mc.screen.getClass().getName()));
             mc.setScreen(null);
             waitTicks(3);
         });
