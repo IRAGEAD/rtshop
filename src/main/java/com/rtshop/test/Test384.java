@@ -135,7 +135,7 @@ final class Test384 {
     private static void itemPolicy(MinecraftServer server) {
         ItemPolicy.Config d = ItemPolicy.Config.defaults();
         check("3.84 item_policy 9: Nightfall Enhance and Small Ships items cannot be crafted, looted or dropped from blocks, the Epic Fight skill book cannot be crafted, Aquamirae gear is off the NPC shops",
-                ItemPolicy.Config.VERSION == 9 && d.lootBan.containsAll(ItemPolicy.Config.NEW_MODS_384) && d.blockDropBan.containsAll(ItemPolicy.Config.NEW_MODS_384)
+                ItemPolicy.Config.VERSION >= 9 && d.lootBan.containsAll(ItemPolicy.Config.NEW_MODS_384) && d.blockDropBan.containsAll(ItemPolicy.Config.NEW_MODS_384)
                         && d.recipeBan.containsAll(ItemPolicy.Config.NEW_MODS_384) && d.recipeBan.contains("epicfight:skillbook")
                         && d.recipeBanMods.containsAll(ItemPolicy.Config.NEW_MOD_IDS_384) && d.shopBanGearMods.contains("aquamirae"));
         com.google.gson.JsonObject old = d.toJson();

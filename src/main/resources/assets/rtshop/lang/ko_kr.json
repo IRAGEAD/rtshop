@@ -2295,5 +2295,20 @@
   "block.rtshop.leaderboard.tip1": "이번 주 순위를 돌아가며 보여 주는 비석입니다 (가로 2칸 · 높이 3칸).",
   "block.rtshop.leaderboard.tip2": "우클릭하면 주간 순위 창이 열립니다.",
   "rtshop.board.title": "이번 주 · %s",
-  "rtshop.board.motto": "불이 기억하는 이름들"
+  "rtshop.board.motto": "불이 기억하는 이름들",
+  "item.rtshop.boss_retry_ticket": "보스 재도전권",
+  "item.rtshop.boss_retry_ticket.tip1": "이야기 보스와 싸우다 쓰러진 뒤 %s분 안에 우클릭하면 그 보스 구역으로 돌아갑니다.",
+  "item.rtshop.boss_retry_ticket.tip2": "기억의 문: 파티가 아직 싸우는 중이면 그 싸움에 합류합니다. 세계의 보스: 쓰러진 자리 곁으로 갑니다.",
+  "item.rtshop.boss_retry_ticket.tip3": "기억의 문 보스전이 이미 끝났으면 표를 쓰지 않고 새로 엽니다.",
+  "rtshop.retry.hint": "「보스 재도전권」을 쓰면 %2$s분 안에 %1$s 의 구역으로 돌아갈 수 있습니다.",
+  "rtshop.retry.none": "쓸 수 없습니다: 최근 %s분 안에 이야기 보스에게 쓰러진 기록이 없습니다.",
+  "rtshop.retry.inside": "이미 보스 구역 안에 있습니다.",
+  "rtshop.retry.over": "%s 와(과)의 싸움은 이미 끝났습니다.",
+  "rtshop.retry.unsafe": "돌아갈 안전한 자리를 찾지 못했습니다. 표는 쓰지 않았습니다.",
+  "rtshop.retry.rejoined": "%s 와(과)의 싸움에 다시 합류했습니다.",
+  "rtshop.retry.reopened": "%s 의 기억의 문을 다시 열었습니다.",
+  "rtshop.retry.reopened_free": "싸움이 이미 끝나 표를 쓰지 않고 %s 의 기억의 문을 다시 열었습니다.",
+  "rtshop.retry.returned": "%s 와(과) 싸우던 자리로 돌아왔습니다. 잠시 동안 피해를 덜 받습니다.",
+  "rtshop.party.boss_scaled": "함께 싸우는 사람이 %1$s명이라 보스가 강해졌습니다: 체력 +%2$s%% · 공격력 +%3$s%%",
+  "rtshop.boss.kas": "선장 카스"
 }

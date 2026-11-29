@@ -2295,5 +2295,20 @@
   "block.rtshop.leaderboard.tip1": "A monument that cycles through this week's rankings (2 wide, 3 tall).",
   "block.rtshop.leaderboard.tip2": "Right-click to open the weekly rankings.",
   "rtshop.board.title": "This Week · %s",
-  "rtshop.board.motto": "Names the Fire Remembers"
+  "rtshop.board.motto": "Names the Fire Remembers",
+  "item.rtshop.boss_retry_ticket": "Boss Retry Ticket",
+  "item.rtshop.boss_retry_ticket.tip1": "Right-click within %s minutes of falling to a story boss to return to that boss's ground.",
+  "item.rtshop.boss_retry_ticket.tip2": "Memory Gate: you rejoin the fight if your party is still in it. Bosses in the world: you return near where you fell.",
+  "item.rtshop.boss_retry_ticket.tip3": "If the Memory Gate fight is already over, a new one opens without spending the ticket.",
+  "rtshop.retry.hint": "Use a Boss Retry Ticket within %2$s minutes to return to %1$s.",
+  "rtshop.retry.none": "Cannot be used: you have not fallen to a story boss in the last %s minutes.",
+  "rtshop.retry.inside": "You are already inside a boss fight.",
+  "rtshop.retry.over": "The fight with %s is already over.",
+  "rtshop.retry.unsafe": "No safe place to return to was found. The ticket was not spent.",
+  "rtshop.retry.rejoined": "You rejoined the fight with %s.",
+  "rtshop.retry.reopened": "The Memory Gate of %s opens again.",
+  "rtshop.retry.reopened_free": "The fight was already over, so the Memory Gate of %s opens again without spending the ticket.",
+  "rtshop.retry.returned": "You returned to where you fought %s. You take less damage for a moment.",
+  "rtshop.party.boss_scaled": "With %1$s fighters the boss grows stronger: health +%2$s%% · attack +%3$s%%",
+  "rtshop.boss.kas": "Captain Kas"
 }

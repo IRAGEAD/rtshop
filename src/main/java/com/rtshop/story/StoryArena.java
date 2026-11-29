@@ -97,6 +97,12 @@ public final class StoryArena {
     public static String cutsceneErrorForTest = "";
     /** false 면 예전처럼 단추를 누르는 즉시 보스 구역으로 간다. */
     public static boolean walkIn = true;
+    /** 3.90 보스 재도전권: 쓰러진 뒤 이 시간(분) 안에 쓸 수 있다. */
+    public static int retryMinutes = 10;
+    /** 3.90 보스 재도전권: 기억의 문 보스전이 이미 끝났으면(퀘스트 창의 [보스전 입장]으로 그냥 다시 열 수 있는 때) 표를 쓰지 않고 새로 연다. */
+    public static boolean retryFreeWhenOver = true;
+    /** 3.90: 보스 구역에서는 폭발이 블록을 부수지 않는다 (리치의 혜성 · 위더의 폭발에 바닥이 뚫리지 않게). */
+    public static boolean explosionProof = true;
     /** 깨어나는 연출의 길이 (틱). */
     public static final int WAKE_TICKS = 80;
 
@@ -130,6 +136,8 @@ public final class StoryArena {
         m.put("minecraft:wither", spec("curse", 30, 34, false));
         m.put("illusioner:illusioner", spec("mirror", 18, 16, false));
         m.put("minecraft:evoker", spec("stone", 20, 16, false));
+        // 3.90: 선장 카스 = Bosses of Mass Destruction 의 Night Lich (날아다니며 혜성 · 화살을 쏘므로 넓고 높게)
+        m.put(com.rtshop.compat.BomdRules.LICH, spec("curse", 26, 26, false));
         return m;
     }
 
@@ -148,6 +156,9 @@ public final class StoryArena {
         gateSeconds = 60;
         waitSeconds = 45;
         walkIn = true;
+        retryMinutes = 10;
+        retryFreeWhenOver = true;
+        explosionProof = true;
         try {
             Path f = file();
             if (Files.exists(f)) {
@@ -157,7 +168,10 @@ public final class StoryArena {
                 if (o.has("waitSeconds")) waitSeconds = Math.max(0, Math.min(600, o.get("waitSeconds").getAsInt()));
                 if (o.has("modCutscenes")) modCutscenes = o.get("modCutscenes").getAsBoolean();
                 if (o.has("walkIn")) walkIn = o.get("walkIn").getAsBoolean();
-                if (!o.has("partyRange") || !o.has("waitSeconds")) {
+                if (o.has("retryMinutes")) retryMinutes = Math.max(1, Math.min(120, o.get("retryMinutes").getAsInt()));
+                if (o.has("retryFreeWhenOver")) retryFreeWhenOver = o.get("retryFreeWhenOver").getAsBoolean();
+                if (o.has("explosionProof")) explosionProof = o.get("explosionProof").getAsBoolean();
+                if (!o.has("partyRange") || !o.has("waitSeconds") || !o.has("retryMinutes")) {
                     // 3.58: 새 항목을 예전 파일에 덧붙인다 (보스별 설정은 그대로)
                     gateKeys(o);
                     Files.writeString(f, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(o), StandardCharsets.UTF_8);
@@ -205,6 +219,11 @@ public final class StoryArena {
         if (!o.has("gateSeconds")) o.addProperty("gateSeconds", gateSeconds);
         if (!o.has("partyRange")) o.addProperty("partyRange", partyRange);
         if (!o.has("waitSeconds")) o.addProperty("waitSeconds", waitSeconds);
+        o.addProperty("_help_retry", "보스 재도전권(3.90): retryMinutes 분 안에 쓰면 쓰러진 보스 구역으로 돌아간다. retryFreeWhenOver: 기억의 문 보스전이 이미 끝났으면 표를 쓰지 않고 새로 연다 "
+                + "(false = 표를 쓰고 엶). explosionProof: 보스 구역의 블록은 폭발에 부서지지 않는다.");
+        if (!o.has("retryMinutes")) o.addProperty("retryMinutes", retryMinutes);
+        if (!o.has("retryFreeWhenOver")) o.addProperty("retryFreeWhenOver", retryFreeWhenOver);
+        if (!o.has("explosionProof")) o.addProperty("explosionProof", explosionProof);
     }
 
     /** 이 보스는 기억의 문에서 싸울 수 있는가 (모드가 설치돼 있어야). */
@@ -283,6 +302,34 @@ public final class StoryArena {
             if (inSlot(e, s)) return s;
         }
         return null;
+    }
+
+    /** 이 사람이 지금 들어와 있는 보스전 (그 보스전의 일원이고 그 구역 안에 있을 때). */
+    public static Session sessionOfMember(ServerPlayer p) {
+        for (Session s : SESSIONS.values()) {
+            if (s.members.contains(p.getUUID()) && inSlot(p, s)) return s;
+        }
+        return null;
+    }
+
+    /** 그 보스전에서 지금 싸우고 있는 사람들 (구역 안에 살아 있는 일원). */
+    public static List<ServerPlayer> fighters(MinecraftServer server, Session s) {
+        return present(server, s);
+    }
+
+    /** 칸 번호의 보스전 (없으면 null). */
+    public static Session session(int slot) {
+        return SESSIONS.get(slot);
+    }
+
+    /**
+     * 3.90 보스 재도전권: 쓰러져 밖으로 나간 일원이 아직 이어지는 보스전(기다리는 중 · 싸우는 중)에 다시 들어간다.
+     * 들어갔으면 true (지금 선 자리를 돌아갈 자리로 다시 기억한다).
+     */
+    public static boolean rejoin(ServerPlayer p, Session s) {
+        if (s == null || SESSIONS.get(s.slot) != s || !s.members.contains(p.getUUID()) || (s.state != WAIT && s.state != FIGHT)) return false;
+        place(p.server, s, p, s.members.indexOf(p.getUUID()), Math.max(6, s.members.size()));
+        return true;
     }
 
     public static boolean inSlot(Entity e, Session s) {
@@ -850,6 +897,10 @@ public final class StoryArena {
             s.bossId = e.getUUID();
             s.awaitBossUntil = 0;
             adoptedForTest++;
+            if (e instanceof LivingEntity scaled) {
+                List<ServerPlayer> who = present(level.getServer(), s);
+                com.rtshop.party.BossScale.apply(scaled, who.size(), who);
+            }
             // 컷신이 등장 장면이었으니 우리 쪽은 이름만 띄운다 (카메라는 다시 움직이지 않는다)
             if (e instanceof net.minecraft.world.entity.LivingEntity le) BossIntros.show(le, false);
             return true;
@@ -896,10 +947,42 @@ public final class StoryArena {
             m.setPersistenceRequired();
         }
         e.addTag(BOSS_TAG);
+        named(e, s.boss);
         level.addFreshEntity(e);
         s.bossId = e.getUUID();
         s.state = FIGHT;
+        if (e instanceof LivingEntity le) {
+            List<ServerPlayer> who = present(level.getServer(), s);
+            com.rtshop.party.BossScale.apply(le, who.size(), who);
+        }
         level.playSound(null, c, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 0.5F, 0.7F);
+    }
+
+    /** 이야기에서 이름이 따로 있는 보스 (보스 막대에 그 이름이 보인다): 지금은 선장 카스 = Night Lich. */
+    public static final Map<String, String> BOSS_NAMES = Map.of(com.rtshop.compat.BomdRules.LICH, "rtshop.boss.kas");
+
+    private static void named(Entity e, String boss) {
+        String key = BOSS_NAMES.get(boss);
+        if (key != null) e.setCustomName(Component.translatable(key));
+    }
+
+    /** 보스 구역에서는 폭발이 블록을 부수지 않는다 (피해는 그대로). 리치의 혜성(세기 4) · 위더의 폭발에 바닥과 벽이 뚫리면 싸움이 망가진다. */
+    @SubscribeEvent
+    public static void onExplosion(net.minecraftforge.event.level.ExplosionEvent.Detonate event) {
+        if (!explosionProof || event.getLevel().isClientSide() || SESSIONS.isEmpty() && event.getLevel().dimension() != DIM) return;
+        if (event.getLevel().dimension() == DIM) {
+            event.getAffectedBlocks().clear();
+            return;
+        }
+        if (!(event.getLevel() instanceof ServerLevel sl) || sl != level(sl.getServer())) return;
+        net.minecraft.world.phys.Vec3 at = event.getExplosion().getPosition();
+        for (Session s : SESSIONS.values()) {   // 기억의 차원이 없을 때(오버월드 먼 하늘)의 보스 구역
+            BlockPos c = center(sl.getServer(), s.slot);
+            if (Math.abs(at.x - c.getX()) < s.spec.radius + 16 && Math.abs(at.z - c.getZ()) < s.spec.radius + 16) {
+                event.getAffectedBlocks().clear();
+                return;
+            }
+        }
     }
 
     /** 끝: 떨어진 전리품을 남은 사람에게 넘기고, 모두 돌려보내고, 공간을 비운다. */

@@ -223,6 +223,13 @@ public final class StoryConfig {
                 "누군가를 회의에 배로 데려다주며 \"돌아올 때 마중 나오마\" 했다.",
                 "그 사람은 돌아오지 않았고, 누구였는지는 그녀도 잊었다.",
                 "천 년 동안 지나가는 모든 배를 폭풍으로 감싸 들여다본다."));
+        // 3.90 (사용자 11-29 17:45): 1장의 선장 카스 = Bosses of Mass Destruction 의 Night Lich. 기억의 문 안에서는 그가 쥔 불씨 조각이 기억하는 모습으로 선다.
+        m.put("bosses_of_mass_destruction:lich", in("선장 카스", "이름을 잃은 왕의 그림자", "curse", "7FB4FF",
+                "minecraft:entity.phantom.swoop,minecraft:block.respawn_anchor.charge", "우리에겐… 왕이 있었다.", 2,
+                "잿빛 무리의 선장 카스.",
+                "왕의 이름도, 집으로 가는 길도 잊은 백성의 노래를 물려받았다.",
+                "기억의 문 안에서는 그가 쥔 불씨 조각이 노래 속의 왕을 밤의 망령으로 세운다.",
+                "불 속으로 되돌아가 부하를 업고 나온 것도 같은 사람이다."));
         // 두 번째 숨은 보스: 숲속 저택 아래 (The Illusioner 모드). 모드에 자체 제목·음악이 있어 소리는 비워 둔다.
         m.put("illusioner:illusioner", in("환술사", "거울 속의 필경사", "illusion", "B48CFF",
                 "", "이 이야기는… 내가 고쳐 썼다.", 1,

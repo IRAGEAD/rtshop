@@ -90,6 +90,7 @@ public final class BossIntros {
             java.util.Map.entry("cataclysm:ancient_remnant", "low"), java.util.Map.entry("cataclysm:maledictus", "behind"),
             java.util.Map.entry("cataclysm:scylla", "sweep"),
             java.util.Map.entry("minecraft:wither", "spiral"), java.util.Map.entry("minecraft:warden", "low"), java.util.Map.entry("minecraft:evoker", "pushin"),
+            java.util.Map.entry("bosses_of_mass_destruction:lich", "descend"),
             java.util.Map.entry("minecraft:illusioner", "behind"), java.util.Map.entry("minecraft:ender_dragon", "sweep"), java.util.Map.entry("minecraft:ravager", "low"));
 
     public static String camOf(String bossId) {

@@ -12,6 +12,20 @@ def main():
     files = json.load(open(listing))
     ok, failed = 0, []
     for pid, fid in files:
+        if isinstance(fid, str):
+            # 파일 번호를 아직 모르는 모드 ("forge-1.20.1"): cfwidget 에서 Forge 1.20.1 용 최신 파일을 찾는다. 찾은 번호는 로그에 찍으니 목록에 숫자로 옮겨 적는다.
+            try:
+                req = urllib.request.Request(f'https://api.cfwidget.com/{pid}', headers={'User-Agent': 'rtshop-ci'})
+                d = json.load(urllib.request.urlopen(req, timeout=60))
+                cand = [f for f in d.get('files', []) if '1.20.1' in f.get('versions', []) and any(v.lower() == 'forge' for v in f.get('versions', []))]
+                cand.sort(key=lambda f: f.get('uploaded_at', ''), reverse=True)
+                if not cand:
+                    raise RuntimeError('no forge 1.20.1 file')
+                print('RESOLVED', pid, cand[0]['id'], cand[0].get('name'), '| others:', ', '.join(f"{f['id']} {f.get('name')}" for f in cand[1:6]))
+                fid = cand[0]['id']
+            except Exception as ex:
+                failed.append(f'{pid}/{fid}: {ex}')
+                continue
         key = f'{pid}/{fid}'
         name = index.get(key)
         if not name or not os.path.exists(os.path.join(cache, name)):

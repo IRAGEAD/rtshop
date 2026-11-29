@@ -1,0 +1,119 @@
+package com.rtshop.party;
+
+import com.rtshop.RtShop;
+import com.rtshop.pvp.Pvp;
+import com.rtshop.story.StoryArena;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
+/**
+ * 3.90 (사용자 11-29 17:45 "파티와 함께 보스전을 진행할 경우 파티원의 수에 따라 보스의 능력치 수치가 조정되게" → 18:03 「나」):
+ * 함께 싸우는 사람이 둘 이상이면 둘째 사람부터 한 명마다 보스의 체력 +50% · 공격력 +5% (party.json bossHealthPerMember · bossDamagePerMember).
+ * 혼자면 그대로. 인원은 한 번만 센다 — 기억의 문 보스는 깨어날 때 그 구역에 있는 사람, 세계의 보스는 처음 맞을 때 때린 사람의 파티원 가운데
+ * bossScaleRadius(64칸) 안에 있는 사람. 센 수는 보스에 적어 둔다 (TAG).
+ * 체력 배율은 최대 체력을 늘리는 대신 "받는 피해를 그만큼 줄이는" 방식으로 건다 (게임의 최대 체력 한도 1024 에 걸리지 않게 — 레이드와 같은 방식).
+ * 공격력 배율은 그 보스가(쏜 것 · 터뜨린 것도) 플레이어에게 주는 피해에 곱한다. 레이드 보스는 레이드의 배율만 쓴다.
+ */
+@Mod.EventBusSubscriber(modid = RtShop.MODID)
+public final class BossScale {
+    private BossScale() {
+    }
+
+    public static final String TAG = "rtshop_party_scale";
+
+    public static double healthMul(int members) {
+        return 1.0 + Math.max(0, members - 1) * PartyConfig.get().bossHealthPerMember;
+    }
+
+    public static double damageMul(int members) {
+        return 1.0 + Math.max(0, members - 1) * PartyConfig.get().bossDamagePerMember;
+    }
+
+    /** 이 보스에 적힌 인원 (아직 세지 않았으면 0). */
+    public static int members(Entity boss) {
+        return boss.getPersistentData().getInt(TAG);
+    }
+
+    /** 인원을 적는다 (한 번만). 둘 이상이면 함께 있는 사람들에게 알린다. 새로 적었으면 true. */
+    public static boolean apply(LivingEntity boss, int members, Collection<ServerPlayer> tell) {
+        if (boss.getPersistentData().contains(TAG) || boss.getTags().contains(com.rtshop.raid.Raid.BOSS_TAG)) return false;
+        PartyConfig c = PartyConfig.get();
+        int n = Math.max(1, Math.min(Math.max(1, c.maxMembers), members));
+        if (!c.bossScale) n = 1;
+        boss.getPersistentData().putInt(TAG, n);
+        if (n > 1 && tell != null) {
+            Component msg = Component.translatable("rtshop.party.boss_scaled", n, percent(healthMul(n)), percent(damageMul(n))).withStyle(ChatFormatting.GOLD);
+            for (ServerPlayer p : tell) com.rtshop.notice.Notice.send(p, msg, false);
+        }
+        return true;
+    }
+
+    private static String percent(double mul) {
+        return String.valueOf(Math.round((mul - 1.0) * 100.0));
+    }
+
+    /** 세계의 보스를 처음 때렸을 때: 때린 사람과, 같은 파티에서 곁(bossScaleRadius)에 있는 사람. */
+    public static List<ServerPlayer> fighters(ServerPlayer hitter, LivingEntity boss) {
+        List<ServerPlayer> out = new ArrayList<>();
+        out.add(hitter);
+        MinecraftServer server = hitter.getServer();
+        Party.Group g = server == null ? null : Party.of(server, hitter.getUUID());
+        if (g == null) return out;
+        double r = PartyConfig.get().bossScaleRadius;
+        for (ServerPlayer m : Party.online(server, g)) {
+            if (m != hitter && m.level() == boss.level() && m.isAlive() && !m.isSpectator() && m.distanceToSqr(boss) <= r * r) out.add(m);
+        }
+        return out;
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onHurt(LivingHurtEvent event) {
+        LivingEntity victim = event.getEntity();
+        if (victim.level().isClientSide() || event.getAmount() <= 0) return;
+        try {
+            if (!(victim instanceof Player)) {
+                // 보스가 맞았다: 아직 세지 않았으면 센다 (기억의 문 밖의 보스), 적힌 인원만큼 받는 피해를 줄인다
+                int n = members(victim);
+                if (n == 0 && PartyConfig.get().bossScale && isScaled(victim)) {
+                    MinecraftServer server = victim.getServer();
+                    ServerPlayer p = server == null ? null : Pvp.attackerOf(event.getSource(), server);
+                    if (p != null) {
+                        StoryArena.Session s = StoryArena.sessionOf(victim);
+                        List<ServerPlayer> who = s != null ? StoryArena.fighters(server, s) : fighters(p, victim);
+                        apply(victim, who.size(), who);
+                        n = members(victim);
+                    }
+                }
+                if (n > 1) event.setAmount((float) (event.getAmount() / healthMul(n)));
+                return;
+            }
+            // 플레이어가 맞았다: 때린 것이 인원이 적힌 보스면 (그 보스가 쏜 것 · 터뜨린 것도) 피해를 올린다
+            Entity attacker = event.getSource().getEntity();
+            if (attacker != null && attacker != victim) {
+                int n = members(attacker);
+                if (n > 1) event.setAmount((float) (event.getAmount() * damageMul(n)));
+            }
+        } catch (Throwable t) {
+            RtShop.LOGGER.debug("[rtshop] boss scale", t);
+        }
+    }
+
+    /** 인원 보정을 받는 보스인가: 파티의 보스 목록 · 기억의 문 보스 (레이드 보스는 뺌). */
+    public static boolean isScaled(LivingEntity e) {
+        if (e.getTags().contains(com.rtshop.raid.Raid.BOSS_TAG)) return false;
+        return BossCredit.isBoss(e) || e.getTags().contains(StoryArena.BOSS_TAG);
+    }
+}

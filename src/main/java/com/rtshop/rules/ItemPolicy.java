@@ -71,8 +71,10 @@ public final class ItemPolicy {
          *  9 (3.84.0, 사용자 11-29 "새로 추가한 모드 아이템(nightfall enhance, smallships) 드랍, 전리품, 조합 금지" ·
          *     "epic fight와 관련된 모든 스킬북들을 제작하지 못하도록" · "aquamirae 관련 장비를 상점에서 삭제"):
          *     Nightfall Enhance · Small Ships 의 조합법 · 전리품 · 몹/블록 드롭 금지, Epic Fight 스킬북(epicfight:skillbook) 조합 금지,
-         *     Aquamirae 의 장비(무기 · 방어구 · 도구 · 장신구)는 NPC 상점에 오르지 않는다 (shopBanGearMods). */
-        public static final int VERSION = 9;
+         *     Aquamirae 의 장비(무기 · 방어구 · 도구 · 장신구)는 NPC 상점에 오르지 않는다 (shopBanGearMods).
+         *  10 (3.90.0, 사용자 11-29 17:45 "bodm 모드와 관련된 모든 조합법들은 스토리 진행에 필요한 것이 아니라면 모두 막아줘"):
+         *     Bosses of Mass Destruction 의 모든 아이템 — NPC 상점 · 뽑기 · 조합법(일곱 가지 모두, 이야기에 쓰는 것이 없다) · 전리품 · 몹/블록 드롭 금지. */
+        public static final int VERSION = 10;
         /** 읽어 온 파일이 예전 판이라 고쳐 썼는가 (다시 저장한다). */
         transient boolean migrated;
         public boolean enabled = true;
@@ -135,11 +137,15 @@ public final class ItemPolicy {
         public static final List<String> NEW_MODS_384 = List.of("efn_enhance:*", "smallships:*");
         /** 3.84: 만들 수 없는 Epic Fight 스킬북 (스킬은 NBT 에 적힌다 — 어느 스킬이든 이 아이템이다). */
         public static final List<String> SKILL_BOOKS_384 = List.of("epicfight:skillbook");
+        /** 3.90: Bosses of Mass Destruction (이야기에는 Night Lich = 선장 카스만 쓴다 — 그 모드의 아이템은 얻는 길이 없다). */
+        public static final String BOMD_390 = "bosses_of_mass_destruction";
 
         public static Config defaults() {
             Config c = new Config();
             c.shopBan.addAll(List.of("arcanevortex:*", "betternether:*", "efn:*", "rtshop:enhance_anvil", "create:*", "spmovesets:*"));
             c.gachaBan.addAll(List.of("create:*", "spmovesets:*"));
+            c.shopBan.add(BOMD_390 + ":*");
+            c.gachaBan.add(BOMD_390 + ":*");
             c.gunWords.addAll(List.of("gun", "pistol", "rifle", "revolver", "musket", "shotgun", "blaster", "bullet"));
             c.priceFactor.put("wom:*", 5.0);
             c.bossMods.addAll(List.of("cataclysm", "fdbosses", "block_factorys_bosses", "witherreincarnated", "enderdragonplus"));
@@ -148,8 +154,10 @@ public final class ItemPolicy {
                     "adorablehamsterpets:*", "crittersandcompanions:*", "rpg_companions_tiny_dragons:*", "fantasymounts:*",
                     "efn:*", "tacz:*", "lrtactical:*", "create:*", "betternether:*"));
             c.lootBan.addAll(NEW_MODS_384);
+            c.lootBan.add(BOMD_390 + ":*");
             c.blockDropBan.addAll(List.of("create:*", "betternether:*", "spmovesets:*"));
             c.blockDropBan.addAll(NEW_MODS_384);
+            c.blockDropBan.add(BOMD_390 + ":*");
             c.shopBanGearMods.add("aquamirae");
             c.tradeBan.add("spmovesets:*");   // 3.82: 지도 제작자의 원소 지도(값: 에메랄드 + 뽑기 열쇠) 등
             c.lootAllow.addAll(List.of("irons_spellbooks:*_ink", "irons_spellbooks:ink_*"));
@@ -158,6 +166,8 @@ public final class ItemPolicy {
             c.recipeBan.addAll(SKILL_BOOKS_384);
             c.recipeBanMods.addAll(List.of("tacz", "create", "betternether", "spmovesets"));
             c.recipeBanMods.addAll(NEW_MOD_IDS_384);
+            c.recipeBan.add(BOMD_390 + ":*");
+            c.recipeBanMods.add(BOMD_390);
             c.staffWords.addAll(List.of("staff", "wand", "scepter", "sceptre"));
             c.mobDrops.put("irons_spellbooks:common_ink", 0.03);
             c.mobDrops.put("irons_spellbooks:uncommon_ink", 0.012);
@@ -279,6 +289,15 @@ public final class ItemPolicy {
             c.gearRaiseHighFrom = (int) num(o, "gearRaiseHighFrom", d.gearRaiseHighFrom);
             c.gearRaiseStrongDps = num(o, "gearRaiseStrongDps", d.gearRaiseStrongDps);
             int v = v0(o);
+            if (v < 10) {   // 3.90.0: Bosses of Mass Destruction 의 아이템은 사거나 뽑거나 만들거나 줍거나 캐서 얻지 못한다 (운영자가 적은 다른 줄은 그대로)
+                c.shopBan.add(BOMD_390 + ":*");
+                c.gachaBan.add(BOMD_390 + ":*");
+                c.lootBan.add(BOMD_390 + ":*");
+                c.blockDropBan.add(BOMD_390 + ":*");
+                c.recipeBan.add(BOMD_390 + ":*");
+                c.recipeBanMods.add(BOMD_390);
+                c.migrated = true;
+            }
             if (v < 9) {   // 3.84.0: Nightfall Enhance · Small Ships 는 만들거나 줍거나 캐서 얻지 못한다, Epic Fight 스킬북은 만들 수 없다, Aquamirae 장비는 상점에 없다
                 c.lootBan.addAll(NEW_MODS_384);
                 c.blockDropBan.addAll(NEW_MODS_384);
@@ -473,7 +492,7 @@ public final class ItemPolicy {
                 Config c = Config.fromJson(JsonParser.parseString(Files.readString(path(), StandardCharsets.UTF_8)).getAsJsonObject());
                 if (c.migrated) {
                     Files.writeString(path(), new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(c.toJson()), StandardCharsets.UTF_8);
-                    RtShop.LOGGER.info("[rtshop] item_policy.json 을 새 판({})으로 고쳤습니다 (2: Better Nether 상점 금지 · 전리품 금지에 spmovesets, 3: Create 의 조합법·전리품·블록 드랍 금지, 4: Create 는 상점·뽑기에도 오르지 않음, 5: Better Nether 의 조합법·전리품·드롭 금지, 6: spmovesets 의 상점·뽑기·조합법·전리품·드롭 금지, 7: 무기 · 장비 값 올리기, 8: 주민 거래에서 spmovesets 뺌, 9: Nightfall Enhance · Small Ships 조합법·전리품·드롭 금지, 스킬북 조합 금지, Aquamirae 장비 상점에서 뺌).", Config.VERSION);
+                    RtShop.LOGGER.info("[rtshop] item_policy.json 을 새 판({})으로 고쳤습니다 (2: Better Nether 상점 금지 · 전리품 금지에 spmovesets, 3: Create 의 조합법·전리품·블록 드랍 금지, 4: Create 는 상점·뽑기에도 오르지 않음, 5: Better Nether 의 조합법·전리품·드롭 금지, 6: spmovesets 의 상점·뽑기·조합법·전리품·드롭 금지, 7: 무기 · 장비 값 올리기, 8: 주민 거래에서 spmovesets 뺌, 9: Nightfall Enhance · Small Ships 조합법·전리품·드롭 금지, 스킬북 조합 금지, Aquamirae 장비 상점에서 뺌, 10: Bosses of Mass Destruction 의 상점·뽑기·조합법·전리품·드롭 금지).", Config.VERSION);
                 }
                 return c;
             }

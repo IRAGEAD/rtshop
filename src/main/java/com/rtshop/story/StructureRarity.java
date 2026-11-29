@@ -32,6 +32,8 @@ import java.util.stream.Stream;
  * config/rtshop/structures.json — 모드별 배율, 구조물 세트별 배율(덮어쓰기), 0 이나 1 은 그대로.
  * 3.80 (사용자 11-28 14:05 "야생에서 spmovesets의 보스 구조물과 같은 구조물들이 나오지 않도록"): off 에 적은 모드(또는 모드:세트)의 구조물은 배치 확률(frequency)을 0 으로 —
  * 새로 만들어지는 땅에 아예 생기지 않는다 (이미 만들어진 땅의 구조물은 남는다). 기본 off = ["spmovesets"].
+ * 3.90 (사용자 11-29 17:45 "카스와 나머지 3마리와 관련된 모든 것들은 자연에서 생성되지 않도록"): 기본 off 에 Bosses of Mass Destruction
+ * (리치의 탑 · 옵시딜리스 제단 · 건틀릿 경기장 · 공허의 꽃 동굴). 옛 파일에도 한 번 넣는다 (offVersion).
  */
 @Mod.EventBusSubscriber(modid = RtShop.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class StructureRarity {
@@ -49,6 +51,9 @@ public final class StructureRarity {
     public final java.util.Set<String> off = new java.util.LinkedHashSet<>();
     /** structures.json 에 off 칸이 없던 옛 파일: 기본값을 넣어 다시 쓴다. */
     transient boolean migrated;
+    /** off 의 기본값을 덧붙인 판 (2 = 3.90: Bosses of Mass Destruction). */
+    public static final int OFF_VERSION = 2;
+    public static final String BOMD = "bosses_of_mass_destruction";
     /** 마지막으로 만든 결과: 세트 ID -> "원래 간격 → 새 간격" */
     public static final Map<String, String> LAST = new LinkedHashMap<>();
 
@@ -63,6 +68,7 @@ public final class StructureRarity {
         c.sets.put("aquamirae:surface", 1.0);
         c.sets.put("aquamirae:outpost", 1.0);
         c.off.add("spmovesets");
+        c.off.add(BOMD);
         return c;
     }
 
@@ -93,6 +99,11 @@ public final class StructureRarity {
                     c.off.addAll(d.off);   // 3.80 전의 파일: 기본(spmovesets 끔)을 넣고 파일에도 적는다
                     c.migrated = true;
                 }
+                int offVersion = o.has("offVersion") ? o.get("offVersion").getAsInt() : 1;
+                if (offVersion < OFF_VERSION) {   // 3.90: 옛 파일의 off 에 Bosses of Mass Destruction 을 한 번 넣는다 (운영자가 적은 다른 줄은 그대로)
+                    c.off.add(BOMD);
+                    c.migrated = true;
+                }
                 if (c.migrated) write(f, c);
                 return c;
             }
@@ -107,7 +118,7 @@ public final class StructureRarity {
         Files.createDirectories(f.getParent());
         JsonObject o = new JsonObject();
         o.addProperty("_help", "보스 구조물을 드물게: mods 는 모드별 구조물 간격 배율(1.8 이면 1.8배 멀리), sets 는 구조물 세트별 배율(우선). "
-                + "1 은 그대로. off (3.80): 아예 생기지 않게 할 구조물 — \"모드\" 또는 \"모드:세트\" (기본 spmovesets). 새로 만들어지는 땅에만 적용되며 서버를 다시 켜야 바뀐다.");
+                + "1 은 그대로. off (3.80): 아예 생기지 않게 할 구조물 — \"모드\" 또는 \"모드:세트\" (기본 spmovesets · bosses_of_mass_destruction). 새로 만들어지는 땅에만 적용되며 서버를 다시 켜야 바뀐다.");
         o.addProperty("enabled", c.enabled);
         JsonObject m = new JsonObject();
         c.mods.forEach(m::addProperty);
@@ -118,6 +129,7 @@ public final class StructureRarity {
         com.google.gson.JsonArray a = new com.google.gson.JsonArray();
         c.off.forEach(a::add);
         o.add("off", a);
+        o.addProperty("offVersion", OFF_VERSION);
         Files.writeString(f, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(o), StandardCharsets.UTF_8);
     }
 

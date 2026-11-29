@@ -109,11 +109,13 @@ public class LeaderboardRenderer implements BlockEntityRenderer<LeaderboardBlock
         // ---- 받침 두 단 + 금띠
         float s1 = (float) LeaderboardBlock.STEP1_H, band = (float) LeaderboardBlock.BAND, s2x = (float) LeaderboardBlock.STEP2_X, s2z = (float) LeaderboardBlock.STEP2_Z;
         VertexConsumer bas = buf.getBuffer(RenderType.entityCutoutNoCull(BASALT));
-        box(ps, bas, 0F, 0F, 0F, 2F, s1 - band, 1F, lit);
-        box(ps, bas, s2x, s1, s2z, 2F - s2x, Y0 - band, 1F - s2z, lit);
+        box(ps, bas, 0F, 0F, 0F, 2F, s1, 1F, lit);
+        box(ps, bas, s2x, s1, s2z, 2F - s2x, Y0, 1F - s2z, lit);
+        // 금띠는 각 단의 윗변을 두르는 얇은 띠 (윗면은 돌 그대로)
         VertexConsumer gold = buf.getBuffer(RenderType.entityCutoutNoCull(GOLD_TEX));
-        goldBand(ps, gold, 0F, s1 - band, 0F, 2F, s1, 1F, lit);
-        goldBand(ps, gold, s2x, Y0 - band, s2z, 2F - s2x, Y0, 1F - s2z, lit);
+        float e = 0.004F;
+        goldBand(ps, gold, -e, s1 - band, -e, 2F + e, s1, 1F + e, lit);
+        goldBand(ps, gold, s2x - e, Y0 - band, s2z - e, 2F - s2x + e, Y0, 1F - s2z + e, lit);
         // 받침 앞면의 갈라진 틈 (위 절반 = 윗단, 아래 절반 = 아랫단)
         VertexConsumer cr = buf.getBuffer(RenderType.entityCutoutNoCull(BASE_CRACKS));
         quad(ps, cr, 0F, 0F, 2F, s1 - band, 1.002F, 0F, 1F, 1F, 0.5F, 255, 255, 255, 255, lit, false);
@@ -143,7 +145,7 @@ public class LeaderboardRenderer implements BlockEntityRenderer<LeaderboardBlock
         if (!cats.isEmpty()) {
             LeaderboardBlockEntity.Cat cat = cats.get(Math.min(idx, cats.size() - 1));
             title = I18n.get("rtshop.board.title", I18n.get("rtshop.rank.cat." + cat.id));
-            text(ps, buf, title, FW / 2F, TITLE_Y, 27F, 0, FW - 110F, GOLD, 0, GOLD_SHADOW, 0.25F + 0.75F * alpha, 0F);
+            text(ps, buf, title, FW / 2F, TITLE_Y, 30F, 0, FW - 100F, GOLD, 0, GOLD_SHADOW, 0.25F + 0.75F * alpha, 0F);
             for (int i = 0; i < 5; i++) {
                 boolean first = i == 0;
                 float y = ROW0 + ROW_STEP * i;
@@ -151,10 +153,10 @@ public class LeaderboardRenderer implements BlockEntityRenderer<LeaderboardBlock
                 if (i < cat.rows.size()) {
                     LeaderboardBlockEntity.Row r = cat.rows.get(i);
                     String val = value(cat.id, r.value);
-                    float vs = first ? 24F : 21F;
+                    float vs = first ? 26F : 23F;
                     float vw = width(val, vs);
-                    text(ps, buf, val, VALUE_X, y, vs, 1, 150F, core, rim, 0x060408, alpha, flare);
-                    text(ps, buf, r.name, NAME_X, y, first ? 30F : 24F, -1, Math.max(60F, VALUE_X - Math.min(vw, 150F) - NAME_X - 12F), core, rim, 0x060408, alpha, flare);
+                    text(ps, buf, val, VALUE_X, y, vs, 1, 160F, core, rim, 0x060408, alpha, flare);
+                    text(ps, buf, r.name, NAME_X, y, first ? 33F : 27F, -1, Math.max(60F, VALUE_X - Math.min(vw, 160F) - NAME_X - 12F), core, rim, 0x060408, alpha, flare);
                     rows++;
                 } else {
                     text(ps, buf, "—", NAME_X, y, 22F, -1, 60F, 0x8A6A3A, 0, 0x060408, 0.8F * alpha, 0F);
@@ -173,7 +175,7 @@ public class LeaderboardRenderer implements BlockEntityRenderer<LeaderboardBlock
             int g = Mth.clamp(Math.round(255F * (0.35F + 0.65F * alpha)), 0, 255);
             quad(ps, sp, cx - h, cy - h, cx + h, cy + h, Z1 + 0.006F, 0F, 1F, 1F, 0F, g, g, g, 255, FULL_BRIGHT, false);
         }
-        text(ps, buf, I18n.get("rtshop.board.motto"), FW / 2F, MOTTO_Y, 17F, 0, 190F, GOLD, 0, GOLD_SHADOW, 1F, 0F);
+        text(ps, buf, I18n.get("rtshop.board.motto"), FW / 2F, MOTTO_Y, 20F, 0, 170F, GOLD, 0, GOLD_SHADOW, 1F, 0F);
 
         // ---- 빛: 틈의 불씨와 보석 (4초에 한 번 숨 쉬듯), 받침의 틈
         float breath = 0.62F + 0.38F * Mth.sin(time * (Mth.TWO_PI / 80F));
@@ -304,7 +306,7 @@ public class LeaderboardRenderer implements BlockEntityRenderer<LeaderboardBlock
         v(vc, m, n, x0, y1, z1, x0, z1, light, 0, 1, 0); v(vc, m, n, x1, y1, z1, x1, z1, light, 0, 1, 0); v(vc, m, n, x1, y1, z0, x1, z0, light, 0, 1, 0); v(vc, m, n, x0, y1, z0, x0, z0, light, 0, 1, 0);
     }
 
-    /** 금띠: 옆면은 그림의 위(밝음) → 아래(짙음)가 한 번, 윗면은 밝은 쪽. */
+    /** 금띠: 네 옆면만 (그림의 위 = 밝음 → 아래 = 짙음). 윗면 · 아랫면은 없다. */
     private static void goldBand(PoseStack ps, VertexConsumer vc, float x0, float y0, float z0, float x1, float y1, float z1, int light) {
         Matrix4f m = ps.last().pose();
         Matrix3f n = ps.last().normal();
@@ -312,7 +314,6 @@ public class LeaderboardRenderer implements BlockEntityRenderer<LeaderboardBlock
         v(vc, m, n, x1, y0, z0, 0, 1, light, 0, 0, -1); v(vc, m, n, x0, y0, z0, 1, 1, light, 0, 0, -1); v(vc, m, n, x0, y1, z0, 1, 0, light, 0, 0, -1); v(vc, m, n, x1, y1, z0, 0, 0, light, 0, 0, -1);
         v(vc, m, n, x0, y0, z0, 0, 1, light, -1, 0, 0); v(vc, m, n, x0, y0, z1, 1, 1, light, -1, 0, 0); v(vc, m, n, x0, y1, z1, 1, 0, light, -1, 0, 0); v(vc, m, n, x0, y1, z0, 0, 0, light, -1, 0, 0);
         v(vc, m, n, x1, y0, z1, 0, 1, light, 1, 0, 0); v(vc, m, n, x1, y0, z0, 1, 1, light, 1, 0, 0); v(vc, m, n, x1, y1, z0, 1, 0, light, 1, 0, 0); v(vc, m, n, x1, y1, z1, 0, 0, light, 1, 0, 0);
-        v(vc, m, n, x0, y1, z1, 0, 0.3F, light, 0, 1, 0); v(vc, m, n, x1, y1, z1, 1, 0.3F, light, 0, 1, 0); v(vc, m, n, x1, y1, z0, 1, 0.1F, light, 0, 1, 0); v(vc, m, n, x0, y1, z0, 0, 0.1F, light, 0, 1, 0);
     }
 
     /** z 평면의 네모 한 장 (back = 뒤쪽을 보는 면). (u0, v0) = 왼쪽 아래, (u1, v1) = 오른쪽 위. */

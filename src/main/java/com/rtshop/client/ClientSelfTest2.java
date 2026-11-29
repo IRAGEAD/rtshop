@@ -2314,7 +2314,7 @@ final class ClientSelfTest2 {
                 net.minecraft.core.Direction ahead390 = sp.getDirection();
                 net.minecraft.core.Direction facing390 = ahead390.getOpposite();
                 net.minecraft.core.Direction right390 = com.rtshop.rank.LeaderboardBlock.right(facing390);
-                net.minecraft.core.BlockPos main390 = sp.blockPosition().relative(ahead390, 5);
+                net.minecraft.core.BlockPos main390 = sp.blockPosition().relative(ahead390, 4);
                 for (int d390 = 1; d390 <= 6; d390++) {
                     for (int w390 = -2; w390 <= 3; w390++) {
                         for (int h390 = 0; h390 <= 5; h390++) {
@@ -2329,9 +2329,9 @@ final class ClientSelfTest2 {
                 for (int i390 = 0; i390 < names390.length; i390++) {
                     com.rtshop.rank.Ranks.Rec rec390 = new com.rtshop.rank.Ranks.Rec();
                     rec390.name = names390[i390];
-                    rec390.week.put(com.rtshop.rank.Ranks.EARNED, vals390[i390][0] + 9_000_000_000L);
-                    rec390.week.put(com.rtshop.rank.Ranks.KILLS, vals390[i390][1] + 9_000_000L);
-                    rec390.week.put(com.rtshop.rank.Ranks.BOSSES, vals390[i390][2] + 9_000_000L);
+                    rec390.week.put(com.rtshop.rank.Ranks.EARNED, vals390[i390][0] * 10L);   // 시험 세계의 다른 기록보다 위에 오도록 크게
+                    rec390.week.put(com.rtshop.rank.Ranks.KILLS, vals390[i390][1] * 10L);
+                    rec390.week.put(com.rtshop.rank.Ranks.BOSSES, vals390[i390][2] * 10L);
                     java.util.UUID id390 = new java.util.UUID(390L, i390);
                     com.rtshop.rank.Ranks.data(sp.server).recs.put(id390, rec390);
                     LB_FAKES_390.add(id390);
@@ -2342,7 +2342,8 @@ final class ClientSelfTest2 {
                 LB_ROT_390 = new float[]{sp.getYRot(), sp.getXRot()};
                 LB_TIME_390 = sp.serverLevel().getDayTime();
                 sp.serverLevel().setDayTime(6000L);
-                sp.connection.teleport(sp.getX(), sp.getY(), sp.getZ(), ahead390.toYRot(), -6F);
+                sp.connection.teleport(sp.getX(), sp.getY(), sp.getZ(), ahead390.toYRot(), -12F);
+                sp.serverLevel().setWeatherParameters(12000, 0, false, false);
             });
             LB_DRAWN_390 = LeaderboardRenderer.drawnForTest;
             LeaderboardRenderer.phaseForTest = new float[]{0F, 1F, 0F, -1F};

@@ -69,6 +69,9 @@ public final class ModItems {
     /** 3.84: 귀가권 — 내 침대 → 내 토지 → 분수 광장. */
     public static final RegistryObject<Item> HOME_TICKET = ITEMS.register("home_ticket",
             () -> new TravelTicketItem(new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.UNCOMMON), TravelTicketItem.Kind.HOME));
+    /** 3.90: 보스 재도전권 — 이야기 보스와 싸우다 쓰러진 뒤 10분 안에 쓰면 그 보스 구역으로 (story/BossRetry). 잡화점 15,000 G. */
+    public static final RegistryObject<Item> BOSS_RETRY = ITEMS.register("boss_retry_ticket",
+            () -> new BossRetryItem(new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.RARE)));
     /**
      * 3.86 (사용자 11-29 M-50 "티켓 판매원이 카지노 칩을 판매하도록" · M-57 "카지노의 환전소(카지노 칩 -> 골드)추가"): 카지노 칩.
      * 티켓 판매원이 1,000 G 에 팔고, 티켓 판매원 · 카지노 환전소가 900 G 에 사 준다 (수수료 10%). 카지노 게임(MineVegas)은 이 칩만 베팅으로 받는다

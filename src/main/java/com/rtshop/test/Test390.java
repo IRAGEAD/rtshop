@@ -1,9 +1,21 @@
 package com.rtshop.test;
 
+import com.rtshop.compat.BomdRules;
 import com.rtshop.enhance.ModEnhance;
+import com.rtshop.item.ModItems;
+import com.rtshop.party.BossCredit;
+import com.rtshop.party.BossScale;
+import com.rtshop.party.PartyConfig;
+import com.rtshop.quest.QuestDef;
+import com.rtshop.quest.QuestManager;
 import com.rtshop.rank.LeaderboardBlock;
 import com.rtshop.rank.LeaderboardBlockEntity;
 import com.rtshop.rank.Ranks;
+import com.rtshop.rules.ItemPolicy;
+import com.rtshop.shop.ShopData;
+import com.rtshop.shop.ShopServer;
+import com.rtshop.story.BossRetry;
+import com.rtshop.story.StoryArena;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -27,6 +39,258 @@ final class Test390 {
     static void run(MinecraftServer server, ServerLevel level, FakePlayer a, FakePlayer b, int gx, int y, int gz) {
         SelfTest.section("3.90 (the Ember Stone leaderboard; 11-29 17:45 requests)");
         Test389.step("ember stone leaderboard", () -> leaderboard(server, level, gx, y, gz));
+        Test389.step("captain kas is the night lich", () -> bomd(server, level, a, gx, y, gz));
+        Test389.step("boss scaling by fighters", () -> scaling(server, level, a, b, gx, y, gz));
+        Test389.step("boss retry ticket", () -> retry(server, level, a, b, gx, y, gz));
+    }
+
+    // ------------------------------------------------------------------ P-1 ~ P-3 선장 카스 = Night Lich, BOMD 의 나머지는 막음
+
+    private static com.google.gson.JsonObject without(com.google.gson.JsonObject o, String... drop) {
+        for (String k : new String[]{"shopBan", "gachaBan", "lootBan", "blockDropBan", "recipeBan", "recipeBanMods"}) {
+            com.google.gson.JsonArray keep = new com.google.gson.JsonArray();
+            if (o.has(k)) {
+                for (com.google.gson.JsonElement e : o.getAsJsonArray(k)) {
+                    if (!java.util.Arrays.asList(drop).contains(e.getAsString())) keep.add(e.getAsString());
+                }
+            }
+            o.add(k, keep);
+        }
+        return o;
+    }
+
+    private static void bomd(MinecraftServer server, ServerLevel level, FakePlayer a, int gx, int y, int gz) throws Exception {
+        String mod = BomdRules.MOD;
+        boolean has = BomdRules.loaded();
+        ItemPolicy.Config d = ItemPolicy.Config.defaults();
+        check("3.90 P-3 by default nothing from Bosses of Mass Destruction can be bought, drawn, crafted, looted or dropped (item_policy.json version 10)",
+                ItemPolicy.Config.VERSION >= 10 && d.shopBan.contains(mod + ":*") && d.gachaBan.contains(mod + ":*") && d.lootBan.contains(mod + ":*")
+                        && d.blockDropBan.contains(mod + ":*") && d.recipeBan.contains(mod + ":*") && d.recipeBanMods.contains(mod));
+        com.google.gson.JsonObject old = without(d.toJson(), mod + ":*", mod);
+        old.addProperty("version", 9);
+        ItemPolicy.Config up = ItemPolicy.Config.fromJson(old);
+        check("3.90 P-3 an item_policy.json of version 9 gets the Bosses of Mass Destruction bans added (and keeps its other lines)",
+                up.recipeBanMods.contains(mod) && up.recipeBan.contains(mod + ":*") && up.lootBan.contains(mod + ":*") && up.shopBan.contains(mod + ":*")
+                        && up.lootBan.size() == d.lootBan.size(), up.lootBan.size() + " / " + d.lootBan.size());
+        check("3.90 P-2 the mod's structures (lich tower, obsidilith altar, gauntlet arena, void blossom cavern) are switched off for new terrain by default",
+                com.rtshop.story.StructureRarity.load().off.contains(mod), com.rtshop.story.StructureRarity.load().off);
+        QuestDef kas = QuestManager.loaded().quests.get("story_1_29");
+        String target = kas == null || kas.objectives.size() != 1 ? "?" : kas.objectives.get(0).target;
+        check("3.90 P-1 the chapter 1 quest 「Captain Kas」 asks for the Night Lich when the mod is there (the evoker without it), and the lich has a Memory Gate arena and counts as a boss",
+                target.equals(has ? BomdRules.LICH : "minecraft:evoker") && StoryArena.specs().containsKey(BomdRules.LICH)
+                        && PartyConfig.fresh().bosses.contains(BomdRules.LICH) && StoryArena.supports(BomdRules.LICH) == has, target + " mod=" + has);
+        String applied = BomdRules.apply();
+        if (!has) {
+            check("3.90 P-2 without the mod the Bosses of Mass Destruction rules do nothing", applied.equals("absent"), applied);
+            return;
+        }
+        // ---- 모드가 있을 때
+        Object cfg = Class.forName("com.cerbon.bosses_of_mass_destruction.entity.BMDEntities").getField("mobConfig").get(null);
+        Object lichCfg = cfg.getClass().getField("lichConfig").get(cfg);
+        Object summon = lichCfg.getClass().getField("summonMechanic").get(lichCfg);
+        check("3.90 P-2 the mod no longer drops a Soul Star for every 50 undead killed, and a fighting lich no longer locks the world's time to night",
+                applied.startsWith("ok") && !summon.getClass().getField("isEnabled").getBoolean(summon) && !lichCfg.getClass().getField("eternalNighttime").getBoolean(lichCfg), applied);
+        int recipes = 0, items = 0;
+        for (net.minecraft.world.item.crafting.Recipe<?> r : server.getRecipeManager().getRecipes()) {
+            net.minecraft.resources.ResourceLocation out = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(r.getResultItem(server.registryAccess()).getItem());
+            if (r.getId().getNamespace().equals(mod) || out != null && out.getNamespace().equals(mod)) recipes++;
+        }
+        for (net.minecraft.world.item.Item it : net.minecraftforge.registries.ForgeRegistries.ITEMS) {
+            net.minecraft.resources.ResourceLocation id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(it);
+            if (id != null && id.getNamespace().equals(mod)) items++;
+        }
+        check("3.90 P-3 none of the mod's seven recipes is left in the game (nothing of the mod is needed for the story)", recipes == 0 && items > 0, recipes + " recipes, " + items + " items");
+        long off = com.rtshop.story.StructureRarity.LAST.entrySet().stream().filter(e -> e.getKey().startsWith(mod + ":") && "off".equals(e.getValue())).count();
+        check("3.90 P-2 all four structure sets of the mod are switched off in the generated data pack", off == 4, com.rtshop.story.StructureRarity.LAST);
+        // 보스 넷 + 영혼의 별: 세계에 들어오지 못한다
+        StringBuilder entered = new StringBuilder();
+        java.util.List<String> ids = new java.util.ArrayList<>(BomdRules.OTHER_BOSSES);
+        ids.add(BomdRules.LICH);
+        for (String id : ids) {
+            net.minecraft.world.entity.EntityType<?> type = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(net.minecraft.resources.ResourceLocation.tryParse(id));
+            net.minecraft.world.entity.Entity e = type == null ? null : type.create(level);
+            if (e == null) {
+                entered.append(id).append("=missing ");
+                continue;
+            }
+            e.moveTo(gx + 0.5, y + 6, gz + 0.5, 0F, 0F);
+            boolean in = level.addFreshEntity(e) && level.getEntity(e.getUUID()) != null;
+            if (in) entered.append(id).append(' ');
+            e.discard();
+        }
+        net.minecraft.world.item.Item star = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(net.minecraft.resources.ResourceLocation.tryParse(BomdRules.SOUL_STAR));
+        net.minecraft.world.entity.item.ItemEntity drop = new net.minecraft.world.entity.item.ItemEntity(level, gx + 0.5, y + 6, gz + 0.5, new net.minecraft.world.item.ItemStack(star));
+        boolean starIn = level.addFreshEntity(drop) && level.getEntity(drop.getUUID()) != null;
+        drop.discard();
+        check("3.90 P-2 the obsidilith, the gauntlet, the void blossom and a lich outside the Memory Gate cannot enter the world, and a Soul Star cannot be dropped",
+                entered.length() == 0 && !starIn && star != net.minecraft.world.item.Items.AIR, entered + " star=" + starIn);
+        // 기억의 문: 리치가 「선장 카스」로 서고, 혜성의 폭발이 바닥을 뚫지 않는다
+        StoryArena.reload();
+        StoryArena.testOverworld = true;
+        StoryArena.addTestPlayer(a);
+        try {
+            a.setPos(gx + 0.5, y + 1, gz + 0.5);
+            boolean in = StoryArena.enter(a, BomdRules.LICH, true);
+            StoryArena.wake(a);
+            StoryArena.forceTick(server, StoryArena.WAKE_TICKS + 10);
+            net.minecraft.world.entity.LivingEntity boss = StoryArena.bossForTest(server, 0);
+            String name = boss == null || boss.getCustomName() == null ? "" : boss.getCustomName().getContents().toString();
+            BlockPos c = StoryArena.center(server, 0);
+            ServerLevel al = StoryArena.level(server);
+            BlockPos floor = c.offset(6, 0, 0);
+            net.minecraft.world.level.block.state.BlockState before = al.getBlockState(floor);
+            al.explode(null, floor.getX() + 0.5, floor.getY() + 1.2, floor.getZ() + 0.5, 4.0F, net.minecraft.world.level.Level.ExplosionInteraction.TNT);
+            boolean floorKept = !before.isAir() && al.getBlockState(floor) == before;
+            check("3.90 P-1 in the Memory Gate the Night Lich stands as 「Captain Kas」 (boss bar name, counted for the party), and explosions there do not break the arena",
+                    in && boss != null && boss.isAlive() && BossCredit.id(boss).equals(BomdRules.LICH) && name.contains("rtshop.boss.kas") && boss.getTags().contains(StoryArena.BOSS_TAG)
+                            && BossScale.members(boss) == 1 && floorKept, in + " " + boss + " name=" + name + " floor=" + floorKept);
+            if (boss != null) boss.discard();
+        } finally {
+            StoryArena.clearForTest(server);
+            StoryArena.testOverworld = false;
+        }
+    }
+
+    // ------------------------------------------------------------------ P-5 함께 싸우는 사람 수에 따른 보스 보정
+
+    private static void scaling(MinecraftServer server, ServerLevel level, FakePlayer a, FakePlayer b, int gx, int y, int gz) {
+        PartyConfig c = PartyConfig.get();
+        check("3.90 P-5 from the second fighter on, each one adds 50% boss health and 5% boss attack (alone: unchanged; 4 = ×2.5 / ×1.15; 12 = ×6.5 / ×1.55)",
+                c.bossScale && c.bossHealthPerMember == 0.5 && c.bossDamagePerMember == 0.05 && c.bossScaleRadius == 64 && BossScale.healthMul(1) == 1.0 && BossScale.damageMul(1) == 1.0
+                        && Math.abs(BossScale.healthMul(4) - 2.5) < 1e-9 && Math.abs(BossScale.damageMul(4) - 1.15) < 1e-9
+                        && Math.abs(BossScale.healthMul(12) - 6.5) < 1e-9 && Math.abs(BossScale.damageMul(12) - 1.55) < 1e-9,
+                BossScale.healthMul(4) + " " + BossScale.damageMul(4) + " " + BossScale.healthMul(12) + " " + BossScale.damageMul(12));
+        net.minecraft.world.entity.monster.Zombie solo = net.minecraft.world.entity.EntityType.ZOMBIE.create(level), four = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+        if (solo == null || four == null) return;
+        try {
+            solo.moveTo(gx + 0.5, y + 6, gz + 0.5, 0F, 0F);
+            four.moveTo(gx + 1.5, y + 6, gz + 0.5, 0F, 0F);
+            solo.setNoAi(true);
+            four.setNoAi(true);
+            boolean first = BossScale.apply(four, 4, null), again = BossScale.apply(four, 9, null);
+            BossScale.apply(solo, 1, null);
+            net.minecraftforge.event.entity.living.LivingHurtEvent hitFour = new net.minecraftforge.event.entity.living.LivingHurtEvent(four, level.damageSources().magic(), 10F);
+            net.minecraftforge.event.entity.living.LivingHurtEvent hitSolo = new net.minecraftforge.event.entity.living.LivingHurtEvent(solo, level.damageSources().magic(), 10F);
+            BossScale.onHurt(hitFour);
+            BossScale.onHurt(hitSolo);
+            net.minecraftforge.event.entity.living.LivingHurtEvent byFour = new net.minecraftforge.event.entity.living.LivingHurtEvent(a, level.damageSources().mobAttack(four), 10F);
+            net.minecraftforge.event.entity.living.LivingHurtEvent bySolo = new net.minecraftforge.event.entity.living.LivingHurtEvent(a, level.damageSources().mobAttack(solo), 10F);
+            BossScale.onHurt(byFour);
+            BossScale.onHurt(bySolo);
+            check("3.90 P-5 the count is written on the boss once: a boss fought by four takes 1/2.5 of each hit and hits 15% harder, a boss fought alone is unchanged",
+                    first && !again && BossScale.members(four) == 4 && BossScale.members(solo) == 1 && Math.abs(hitFour.getAmount() - 4F) < 1e-4 && hitSolo.getAmount() == 10F
+                            && Math.abs(byFour.getAmount() - 11.5F) < 1e-4 && bySolo.getAmount() == 10F,
+                    BossScale.members(four) + " " + hitFour.getAmount() + " " + hitSolo.getAmount() + " " + byFour.getAmount() + " " + bySolo.getAmount());
+            // 레이드 보스 · 보스가 아닌 몹은 세지 않는다
+            net.minecraft.world.entity.monster.Zombie plain = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+            if (plain != null) {
+                net.minecraftforge.event.entity.living.LivingHurtEvent hitPlain = new net.minecraftforge.event.entity.living.LivingHurtEvent(plain, level.damageSources().playerAttack(a), 10F);
+                BossScale.onHurt(hitPlain);
+                plain.addTag(com.rtshop.raid.Raid.BOSS_TAG);
+                check("3.90 P-5 ordinary mobs are never counted, and raid bosses keep the raid's own multipliers",
+                        hitPlain.getAmount() == 10F && BossScale.members(plain) == 0 && !BossScale.apply(plain, 5, null) && !BossScale.isScaled(plain), hitPlain.getAmount());
+                plain.discard();
+            }
+            // 세계의 보스: 처음 맞을 때 센다 (가짜 플레이어는 접속자가 아니라 혼자로 센다)
+            net.minecraft.world.entity.monster.Zombie world = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+            if (world != null) {
+                world.addTag(StoryArena.BOSS_TAG);
+                world.moveTo(gx + 0.5, y + 6, gz + 0.5, 0F, 0F);
+                net.minecraftforge.event.entity.living.LivingHurtEvent hitWorld = new net.minecraftforge.event.entity.living.LivingHurtEvent(world, level.damageSources().playerAttack(a), 10F);
+                BossScale.onHurt(hitWorld);
+                check("3.90 P-5 a boss outside the Memory Gate is counted at its first hit (the hitter and party members within 64 blocks)",
+                        BossScale.members(world) == 1 && hitWorld.getAmount() == 10F && BossScale.fighters(a, world).size() == 1, BossScale.members(world) + " " + hitWorld.getAmount());
+                world.discard();
+            }
+        } finally {
+            solo.discard();
+            four.discard();
+        }
+    }
+
+    // ------------------------------------------------------------------ P-4 보스 재도전권
+
+    private static void retry(MinecraftServer server, ServerLevel level, FakePlayer a, FakePlayer b, int gx, int y, int gz) {
+        ShopData general = ShopServer.shops().get("general");
+        int idx = -1;
+        if (general != null) for (int i = 0; i < general.entries.size(); i++) if (general.entries.get(i).stack.is(ModItems.BOSS_RETRY.get())) idx = i;
+        check("3.90 P-4 the general store sells the Boss Retry Ticket for 15,000 G and does not buy it back",
+                idx >= 0 && general.entries.get(idx).price == 15000 && general.entries.get(idx).buyable && !general.entries.get(idx).sellable
+                        && StoryArena.retryMinutes == 10 && StoryArena.retryFreeWhenOver, idx < 0 ? "missing" : general.entries.get(idx).price);
+        BossRetry.clear(a);
+        BossRetry.clear(b);
+        boolean none = BossRetry.use(a) == BossRetry.FAILED && BossRetry.secondsLeft(a) == 0;
+        // 세계의 보스: 좀비를 보스 목록에 잠깐 넣고, 그 곁에서 쓰러진 것으로 적는다
+        PartyConfig c = PartyConfig.get();
+        BlockPos ground = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(gx, 0, gz));
+        a.setPos(gx + 0.5, ground.getY(), gz + 0.5);
+        boolean noBoss = !BossRetry.record(a, null);   // 곁에 이야기 보스가 없으면 적지 않는다 (좀비를 보스 목록에 넣기 전)
+        boolean added = c.bosses.add("minecraft:zombie");
+        net.minecraft.world.entity.monster.Zombie z = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+        try {
+            if (z != null) {
+                z.setNoAi(true);
+                z.moveTo(gx + 2.5, ground.getY(), gz + 0.5, 0F, 0F);
+                level.addFreshEntity(z);
+            }
+            boolean recorded = z != null && BossRetry.record(a, level.damageSources().mobAttack(z)) && !BossRetry.recordOf(a).getBoolean("arena")
+                    && BossRetry.recordOf(a).getString("boss").equals("minecraft:zombie") && BossRetry.secondsLeft(a) > 590;
+            a.setPos(gx + 300.5, ground.getY() + 60, gz + 0.5);
+            int used = BossRetry.use(a);
+            boolean back = Math.abs(a.getX() - (gx + 0.5)) < 12 && Math.abs(a.getZ() - (gz + 0.5)) < 12 && Math.abs(a.getY() - ground.getY()) < 10
+                    && !level.getBlockState(a.blockPosition().below()).getCollisionShape(level, a.blockPosition().below()).isEmpty();
+            check("3.90 P-4 without a recent fall to a story boss the ticket cannot be used; after falling next to a boss it brings the player back to a safe spot there, once",
+                    none && noBoss && recorded && used == BossRetry.USED && back && BossRetry.recordOf(a).isEmpty() && BossRetry.use(a) == BossRetry.FAILED,
+                    none + " " + noBoss + " " + recorded + " " + used + " " + a.position());
+            // 10분이 지나면 못 쓴다
+            if (z != null) BossRetry.record(a, level.damageSources().mobAttack(z));
+            BossRetry.clockSkewForTest = 11 * 60_000L;
+            boolean expired = BossRetry.secondsLeft(a) == 0 && BossRetry.use(a) == BossRetry.FAILED;
+            BossRetry.clockSkewForTest = 0L;
+            check("3.90 P-4 the ticket only works within 10 minutes of the fall (story_arenas.json: retryMinutes)", expired && BossRetry.secondsLeft(a) > 0, BossRetry.secondsLeft(a));
+            BossRetry.clear(a);
+        } finally {
+            BossRetry.clockSkewForTest = 0L;
+            if (added) c.bosses.remove("minecraft:zombie");
+            if (z != null) z.discard();
+        }
+        // 기억의 문: 파티가 아직 싸우는 중이면 다시 합류한다
+        StoryArena.reload();
+        StoryArena.testOverworld = true;
+        StoryArena.addTestPlayer(a);
+        StoryArena.addTestPlayer(b);
+        try {
+            a.setPos(gx + 0.5, y + 1, gz + 0.5);
+            b.setPos(gx + 1.5, y + 1, gz + 0.5);
+            boolean in = StoryArena.enter(a, "minecraft:evoker", true);
+            StoryArena.Session s = StoryArena.session(0);
+            if (s != null && !s.members.contains(b.getUUID())) s.members.add(b.getUUID());
+            BlockPos c0 = StoryArena.center(server, 0);
+            b.setPos(c0.getX() + 3.5, c0.getY() + 1, c0.getZ() + 0.5);
+            StoryArena.wake(a);
+            StoryArena.forceTick(server, StoryArena.WAKE_TICKS + 10);
+            boolean rec = s != null && BossRetry.record(b, null) && BossRetry.recordOf(b).getBoolean("arena") && BossRetry.recordOf(b).getInt("slot") == 0;
+            boolean insideRefused = BossRetry.use(b) == BossRetry.FAILED;   // 아직 안에 있다
+            b.setPos(gx + 1.5, y + 1, gz + 0.5);                            // 쓰러져 밖으로 나갔다
+            StoryArena.forceTick(server, 2);
+            boolean stillOn = s != null && s.state == StoryArena.FIGHT;
+            int used = BossRetry.use(b);
+            boolean rejoined = s != null && StoryArena.inSlot(b, s) && BossRetry.recordOf(b).isEmpty();
+            check("3.90 P-4 a party member who fell in a Memory Gate fight rejoins it with the ticket while the party is still fighting (not from inside)",
+                    in && rec && insideRefused && stillOn && used == BossRetry.USED && rejoined, in + " " + rec + " " + insideRefused + " " + stillOn + " " + used + " " + rejoined);
+            // 끝난 보스전: 그 보스를 잡는 퀘스트가 없으면 다시 열지 않고 표도 쓰지 않는다
+            BossRetry.record(b, null);
+            StoryArena.clearForTest(server);
+            StoryArena.addTestPlayer(b);
+            b.setPos(gx + 1.5, y + 1, gz + 0.5);
+            check("3.90 P-4 when the Memory Gate fight is over and the player has no quest for that boss, nothing opens and the ticket is kept",
+                    BossRetry.use(b) == BossRetry.FAILED && StoryArena.sessionsForTest().isEmpty());
+        } finally {
+            BossRetry.clear(a);
+            BossRetry.clear(b);
+            StoryArena.clearForTest(server);
+            StoryArena.testOverworld = false;
+        }
     }
 
     // ------------------------------------------------------------------ M-22 리더보드 블록
