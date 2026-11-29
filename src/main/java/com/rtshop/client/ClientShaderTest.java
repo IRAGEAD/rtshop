@@ -32,6 +32,8 @@ final class ClientShaderTest {
     private static volatile BlockPos base;
     private static volatile BlockPos anvil;
     private static volatile BlockPos orb;
+    private static volatile BlockPos board;
+    private static long boardEyes, boardSh;
     private static volatile String ALTAR_KEEP;
     private static long anvilDrawn, anvilAdd, anvilSh;
     private static long spotsBefore;
@@ -294,6 +296,46 @@ final class ClientShaderTest {
         add(mc -> {
             shot(mc, "156_" + LABEL + "_portraits");
             mc.setScreen(null);
+            // 3.90.1 (사용자 11-29 23:58, Photon: 불씨의 비석이 까만 판으로 보임): 셰이더를 켠 채로 비석을 세워 찍는다 — 북쪽 네 칸, 이쪽을 보게
+            boardEyes = LeaderboardRenderer.eyesGlowForTest;
+            boardSh = LeaderboardRenderer.shaderGlowForTest;
+            LeaderboardRenderer.phaseForTest = new float[]{0F, 1F, 0F, -1F};
+            onServer(mc, sp -> {
+                if (base == null) return;
+                String[] names = {"Steve", "Alex", "하늘빛", "Kai_07", "모리"};
+                long[] vals = {12_845_000L, 11_073_200L, 9_620_400L, 8_159_000L, 6_402_100L};
+                for (int i = 0; i < names.length; i++) {
+                    com.rtshop.rank.Ranks.Rec rec = new com.rtshop.rank.Ranks.Rec();
+                    rec.name = names[i];
+                    rec.week.put(com.rtshop.rank.Ranks.EARNED, vals[i]);
+                    rec.week.put(com.rtshop.rank.Ranks.KILLS, vals[i] / 4000L);
+                    rec.week.put(com.rtshop.rank.Ranks.BOSSES, vals[i] / 400000L);
+                    com.rtshop.rank.Ranks.data(sp.server).recs.put(new java.util.UUID(3901L, i), rec);
+                }
+                for (BlockPos q : BlockPos.betweenClosed(base.offset(-3, 0, -5), base.offset(3, 5, -1))) {
+                    if (!sp.serverLevel().getBlockState(q).isAir()) sp.serverLevel().setBlockAndUpdate(q, Blocks.AIR.defaultBlockState());
+                }
+                board = base.offset(-1, 0, -4);
+                com.rtshop.rank.LeaderboardBlock.place(sp.serverLevel(), board, net.minecraft.core.Direction.SOUTH, com.rtshop.enhance.ModEnhance.LEADERBOARD.get().defaultBlockState());
+                sp.connection.teleport(base.getX() + 0.5, base.getY(), base.getZ() + 0.5, 180F, -14F);
+            });
+            waitTicks(120);
+        });
+        add(mc -> {
+            long sh = LeaderboardRenderer.shaderGlowForTest - boardSh, eyes = LeaderboardRenderer.eyesGlowForTest - boardEyes;
+            boolean placed = board != null && mc.level.getBlockEntity(board) instanceof com.rtshop.rank.LeaderboardBlockEntity;
+            check("3.90.1 with the shader on, the Ember Stone leaderboard draws its glow in the see-through stage only (the self-lit way painted the whole face black), with its names",
+                    placed && sh > 0 && eyes == 0 && LeaderboardRenderer.rowsForTest == 5, "placed=" + placed + " shader-way=" + sh + " eyes-way=" + eyes + " rows=" + LeaderboardRenderer.rowsForTest
+                            + " title=" + LeaderboardRenderer.titleForTest);
+            shot(mc, "157_" + LABEL + "_leaderboard");
+            waitTicks(30);
+        });
+        add(mc -> {
+            LeaderboardRenderer.phaseForTest = null;
+            onServer(mc, sp -> {
+                for (int i = 0; i < 5; i++) com.rtshop.rank.Ranks.data(sp.server).recs.remove(new java.util.UUID(3901L, i));
+                if (board != null) sp.serverLevel().setBlockAndUpdate(board, Blocks.AIR.defaultBlockState());
+            });
             waitTicks(40);   // 사진이 다 써질 때까지
         });
     }

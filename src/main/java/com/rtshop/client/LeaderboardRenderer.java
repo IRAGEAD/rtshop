@@ -8,6 +8,7 @@ import com.rtshop.rank.LeaderboardBlock;
 import com.rtshop.rank.LeaderboardBlockEntity;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -20,6 +21,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
@@ -32,6 +34,9 @@ import java.util.List;
  * (금박 제목 · 타오르는 이름과 기록 · 「불이 기억하는 이름들」), 숨 쉬듯 밝아지는 틈의 불씨, 떠오르는 불티.
  * 종목은 정한 시간(기본 10초)마다 바뀌고, 바뀔 때 이름이 불티로 흩어졌다가 새 이름이 타오르며 떠오른다.
  * 자리 값(그림의 픽셀)은 gen_leaderboard_art.py 의 상수와 같아야 한다.
+ * <p>3.90.1 (사용자 11-29 23:58, Photon): 셰이더는 RenderType.eyes 를 "스스로 빛나는 불투명 단계"로 그려서 빛 그림의 검은 바탕이 그대로 칠해졌다 —
+ * 앞면의 금 상감 · 문장 · 2 ~ 5위 메달이 덮여 까만 판에 틈의 불씨와 1위 메달만 보였다 (강화 모루 3.75 와 같은 일). 셰이더가 켜져 있으면 빛은
+ * 바탕을 투명하게 한 그림(…_sh.png)을 반투명 단계(RenderType.text)로 그린다. 셰이더가 없으면 전과 같다.
  */
 public class LeaderboardRenderer implements BlockEntityRenderer<LeaderboardBlockEntity> {
     private static ResourceLocation tex(String n) {
@@ -40,7 +45,8 @@ public class LeaderboardRenderer implements BlockEntityRenderer<LeaderboardBlock
 
     static final ResourceLocation FACE = tex("face"), FACE_GLOW = tex("face_glow"), BACK = tex("back"), BACK_GLOW = tex("back_glow"),
             OBSIDIAN = tex("obsidian"), BASALT = tex("basalt"), GOLD_TEX = tex("gold"), BASE_CRACKS = tex("base_cracks"), BASE_GLOW = tex("base_glow"),
-            SPARK = tex("spark"), DOT = tex("dot");
+            SPARK = tex("spark"), DOT = tex("dot"),
+            FACE_GLOW_SH = tex("face_glow_sh"), BACK_GLOW_SH = tex("back_glow_sh"), BASE_GLOW_SH = tex("base_glow_sh"), SPARK_SH = tex("spark_sh");
     /** 앞면 그림의 크기와 자리 (픽셀). */
     static final float FW = 408F, FH = 640F, TITLE_Y = 110F, ROW0 = 196F, ROW_STEP = 68F, NAME_X = 96F, VALUE_X = 350F, MOTTO_Y = 552F, DOTS_Y = 588F;
     static final float X0 = (float) LeaderboardBlock.SLAB_X0, X1 = (float) LeaderboardBlock.SLAB_X1, Y0 = (float) LeaderboardBlock.SLAB_Y0,
@@ -54,6 +60,8 @@ public class LeaderboardRenderer implements BlockEntityRenderer<LeaderboardBlock
     public static int rowsForTest;
     public static String titleForTest = "";
     public static float alphaForTest = 1F;
+    /** 점검용: 빛을 셰이더용(반투명 단계)으로 그린 횟수 · 더하기 섞기(eyes)로 그린 횟수 — 셰이더가 켜져 있으면 뒤의 것은 늘지 않아야 한다. */
+    public static long shaderGlowForTest, eyesGlowForTest;
     /** 점검용: 종목이 바뀌는 순간을 붙잡아 둔다 ({번호, 투명도, 타오름, 불티}, null 이면 시간대로). */
     public static volatile float[] phaseForTest;
 
@@ -101,6 +109,9 @@ public class LeaderboardRenderer implements BlockEntityRenderer<LeaderboardBlock
         int lit = LevelRenderer.getLightColor(level, pos.above().relative(facing));
         long gt = level.getGameTime();
         float time = (gt % 240000L) + partial;
+        // 셰이더가 켜져 있으면 빛은 반투명 단계로 (바탕이 투명한 그림, 블록 빛 15 · 그 자리의 하늘빛 — 빛은 셰이더가 비춘다)
+        boolean sh = ShaderState.on();
+        int glowLight = sh ? LightTexture.pack(15, level.getBrightness(LightLayer.SKY, pos.above().relative(facing))) : FULL_BRIGHT;
         ps.pushPose();
         ps.translate(0.5, 0, 0.5);
         ps.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));
@@ -170,24 +181,24 @@ public class LeaderboardRenderer implements BlockEntityRenderer<LeaderboardBlock
                 float cx = px(FW / 2F + (j - (nc - 1) / 2F) * 19F), cy = py(DOTS_Y), h = dotPx / 2F / FW * (X1 - X0);
                 quad(ps, dots, cx - h, cy - h, cx + h, cy + h, Z1 + 0.002F, 0F, 1F, 1F, 0F, 255, 255, 255, 255, lit, false);
             }
-            VertexConsumer sp = buf.getBuffer(RenderType.eyes(SPARK));
+            VertexConsumer sp = buf.getBuffer(glowType(sh, SPARK, SPARK_SH));
             float cx = px(FW / 2F + (idx - (nc - 1) / 2F) * 19F), cy = py(DOTS_Y), h = 8F / FW * (X1 - X0);
             int g = Mth.clamp(Math.round(255F * (0.35F + 0.65F * alpha)), 0, 255);
-            quad(ps, sp, cx - h, cy - h, cx + h, cy + h, Z1 + 0.006F, 0F, 1F, 1F, 0F, g, g, g, 255, FULL_BRIGHT, false);
+            glow(ps, sp, cx - h, cy - h, cx + h, cy + h, Z1 + 0.006F, 0F, 1F, 1F, 0F, g, glowLight, false, sh);
         }
         text(ps, buf, I18n.get("rtshop.board.motto"), FW / 2F, MOTTO_Y, 20F, 0, 170F, GOLD, 0, GOLD_SHADOW, 1F, 0F);
 
         // ---- 빛: 틈의 불씨와 보석 (4초에 한 번 숨 쉬듯), 받침의 틈
         float breath = 0.62F + 0.38F * Mth.sin(time * (Mth.TWO_PI / 80F));
         int bc = Mth.clamp(Math.round(255F * breath), 0, 255);
-        quad(ps, buf.getBuffer(RenderType.eyes(FACE_GLOW)), X0, Y0, X1, Y1, Z1 + 0.003F, 0F, 1F, 1F, 0F, bc, bc, bc, 255, FULL_BRIGHT, false);
-        quad(ps, buf.getBuffer(RenderType.eyes(BACK_GLOW)), X0, Y0, X1, Y1, Z0 - 0.003F, 1F, 1F, 0F, 0F, bc, bc, bc, 255, FULL_BRIGHT, true);
-        VertexConsumer bg = buf.getBuffer(RenderType.eyes(BASE_GLOW));
-        quad(ps, bg, 0F, 0F, 2F, s1 - band, 1.004F, 0F, 1F, 1F, 0.5F, bc, bc, bc, 255, FULL_BRIGHT, false);
-        quad(ps, bg, s2x, s1, 2F - s2x, Y0 - band, 1F - s2z + 0.004F, 0.065F, 0.5F, 0.935F, 0F, bc, bc, bc, 255, FULL_BRIGHT, false);
+        glow(ps, buf.getBuffer(glowType(sh, FACE_GLOW, FACE_GLOW_SH)), X0, Y0, X1, Y1, Z1 + 0.003F, 0F, 1F, 1F, 0F, bc, glowLight, false, sh);
+        glow(ps, buf.getBuffer(glowType(sh, BACK_GLOW, BACK_GLOW_SH)), X0, Y0, X1, Y1, Z0 - 0.003F, 1F, 1F, 0F, 0F, bc, glowLight, true, sh);
+        VertexConsumer bg = buf.getBuffer(glowType(sh, BASE_GLOW, BASE_GLOW_SH));
+        glow(ps, bg, 0F, 0F, 2F, s1 - band, 1.004F, 0F, 1F, 1F, 0.5F, bc, glowLight, false, sh);
+        glow(ps, bg, s2x, s1, 2F - s2x, Y0 - band, 1F - s2z + 0.004F, 0.065F, 0.5F, 0.935F, 0F, bc, glowLight, false, sh);
 
         // ---- 불티: 둘레에서 천천히 떠오르는 것 + 종목이 바뀔 때 이름에서 흩어지는 것
-        VertexConsumer sparks = buf.getBuffer(RenderType.eyes(SPARK));
+        VertexConsumer sparks = buf.getBuffer(glowType(sh, SPARK, SPARK_SH));
         for (int j = 0; j < 14; j++) {
             float h1 = hash(j * 31 + 7), h2 = hash(j * 57 + 13), h3 = hash(j * 91 + 29);
             float period = 70F + 90F * h1;
@@ -198,7 +209,10 @@ public class LeaderboardRenderer implements BlockEntityRenderer<LeaderboardBlock
             int c = Mth.clamp(Math.round(255F * Mth.sin(t * Mth.PI) * (0.55F + 0.45F * breath)), 0, 255);
             boolean back = (j & 1) == 1;
             float z = back ? Z0 - 0.05F - 0.06F * h3 : Z1 + 0.05F + 0.06F * h3;
-            both(ps, sparks, x - size, y - size, x + size, y + size, z, c);
+            if (c > 4) {
+                glow(ps, sparks, x - size, y - size, x + size, y + size, z, 0F, 1F, 1F, 0F, c, glowLight, false, sh);
+                glow(ps, sparks, x - size, y - size, x + size, y + size, z, 0F, 1F, 1F, 0F, c, glowLight, true, sh);
+            }
         }
         if (burst >= 0F && !cats.isEmpty()) {
             for (int j = 0; j < 46; j++) {
@@ -208,10 +222,12 @@ public class LeaderboardRenderer implements BlockEntityRenderer<LeaderboardBlock
                 float x = px(sx + (h3 - 0.5F) * 70F * b), y = py(sy - b * (30F + 90F * h1));
                 float size = (2.2F + 3.4F * h2) / FW * (X1 - X0) * (1F - 0.6F * b);
                 int c = Mth.clamp(Math.round(255F * Mth.sin(Mth.clamp(b * 1.15F, 0F, 1F) * Mth.PI)), 0, 255);
-                if (c > 4) quad(ps, sparks, x - size, y - size, x + size, y + size, Z1 + 0.02F + 0.02F * h3, 0F, 1F, 1F, 0F, c, c, c, 255, FULL_BRIGHT, false);
+                if (c > 4) glow(ps, sparks, x - size, y - size, x + size, y + size, Z1 + 0.02F + 0.02F * h3, 0F, 1F, 1F, 0F, c, glowLight, false, sh);
             }
         }
         ps.popPose();
+        if (sh) shaderGlowForTest++;
+        else eyesGlowForTest++;
         drawnForTest++;
         rowsForTest = rows;
         titleForTest = title;
@@ -329,11 +345,28 @@ public class LeaderboardRenderer implements BlockEntityRenderer<LeaderboardBlock
         }
     }
 
-    /** 앞뒤 어느 쪽에서도 보이는 빛 한 장. */
-    private static void both(PoseStack ps, VertexConsumer vc, float x0, float y0, float x1, float y1, float z, int c) {
-        if (c <= 4) return;
-        quad(ps, vc, x0, y0, x1, y1, z, 0F, 1F, 1F, 0F, c, c, c, 255, FULL_BRIGHT, false);
-        quad(ps, vc, x0, y0, x1, y1, z, 0F, 1F, 1F, 0F, c, c, c, 255, FULL_BRIGHT, true);
+    /** 빛을 그리는 방식: 셰이더가 없으면 더하기 섞기(eyes, 검은 바탕 그림), 있으면 반투명 단계(text, 바탕이 투명한 그림). */
+    private static RenderType glowType(boolean shader, ResourceLocation additive, ResourceLocation keyed) {
+        return shader ? RenderType.text(keyed) : RenderType.eyes(additive);
+    }
+
+    /**
+     * 빛 한 장 (밝기 c = 0~255). 셰이더용은 글씨와 같은 꼭짓점 꼴(자리 · 색 · 그림 자리 · 빛)이고, 투명도는 그림의 것을 그대로 두고 밝기만 빛깔로 낮춘다
+     * (셰이더는 투명도 0.1 아래를 버리고, 빛을 선형으로 셈하므로 밝기는 감마를 풀어 넣는다).
+     */
+    private static void glow(PoseStack ps, VertexConsumer vc, float x0, float y0, float x1, float y1, float z, float u0, float v0, float u1, float v1,
+                             int c, int light, boolean back, boolean shader) {
+        if (!shader) {
+            quad(ps, vc, x0, y0, x1, y1, z, u0, v0, u1, v1, c, c, c, 255, FULL_BRIGHT, back);
+            return;
+        }
+        int t = Mth.clamp(Math.round(255F * (float) Math.pow(Mth.clamp(c / 255F, 0F, 1F), 1.0 / 2.2)), 0, 255);
+        Matrix4f m = ps.last().pose();
+        float[][] p = {{x0, y0, u0, v0}, {x1, y0, u1, v0}, {x1, y1, u1, v1}, {x0, y1, u0, v1}};
+        for (int i = 0; i < 4; i++) {
+            float[] q = p[back ? 3 - i : i];
+            vc.vertex(m, q[0], q[1], z).color(t, t, t, 255).uv(q[2], q[3]).uv2(light).endVertex();
+        }
     }
 
     @Override

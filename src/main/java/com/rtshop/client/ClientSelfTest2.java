@@ -110,6 +110,7 @@ final class ClientSelfTest2 {
     static volatile int COMPANION_ID = -1;
     private static volatile net.minecraft.core.BlockPos ANVIL_364;
     private static volatile net.minecraft.core.BlockPos LB_390;
+    private static volatile long LB_EYES_3901, LB_SH_3901;
     private static volatile int PARTY_ZOMBIE_391 = -1;
     private static volatile String PARTY_STYLE_391 = "plate";
     private static volatile boolean PARTY_GLOW_BEFORE_391;
@@ -2379,6 +2380,43 @@ final class ClientSelfTest2 {
         });
         add(mc -> {
             shot(mc, "390c_leaderboard_night");
+            // 3.90.1: 셰이더가 켜진 것으로 치고 한낮에 다시 — 빛을 반투명 단계(바탕이 투명한 그림)로 그려도 금 상감 · 문장 · 메달이 그대로 보여야 한다
+            LB_EYES_3901 = LeaderboardRenderer.eyesGlowForTest;
+            LB_SH_3901 = LeaderboardRenderer.shaderGlowForTest;
+            ShaderState.forceForTest = Boolean.TRUE;
+            onServer(mc, sp -> sp.serverLevel().setDayTime(6000L));
+            waitTicks(40);
+        });
+        add(mc -> {
+            long eyes3901 = LeaderboardRenderer.eyesGlowForTest - LB_EYES_3901, sh3901 = LeaderboardRenderer.shaderGlowForTest - LB_SH_3901;
+            boolean keyed3901 = true;
+            StringBuilder tex3901 = new StringBuilder();
+            for (net.minecraft.resources.ResourceLocation rl3901 : new net.minecraft.resources.ResourceLocation[]{LeaderboardRenderer.FACE_GLOW_SH, LeaderboardRenderer.BACK_GLOW_SH,
+                    LeaderboardRenderer.BASE_GLOW_SH, LeaderboardRenderer.SPARK_SH}) {
+                // 셰이더용 그림: 검은 바탕이 투명해야 한다 (대부분의 점이 투명도 0)
+                try (java.io.InputStream in3901 = mc.getResourceManager().open(rl3901); com.mojang.blaze3d.platform.NativeImage img3901 = com.mojang.blaze3d.platform.NativeImage.read(in3901)) {
+                    int clear3901 = 0, all3901 = img3901.getWidth() * img3901.getHeight(), faint3901 = 0;
+                    for (int y3901 = 0; y3901 < img3901.getHeight(); y3901++) {
+                        for (int x3901 = 0; x3901 < img3901.getWidth(); x3901++) {
+                            int a3901 = img3901.getPixelRGBA(x3901, y3901) >>> 24;
+                            if (a3901 == 0) clear3901++;
+                            else if (a3901 < 30) faint3901++;
+                        }
+                    }
+                    boolean ok3901 = clear3901 > all3901 / 2 && clear3901 < all3901 && faint3901 == 0;
+                    keyed3901 &= ok3901;
+                    tex3901.append(rl3901.getPath().substring(rl3901.getPath().lastIndexOf('/') + 1)).append('=').append(clear3901 * 100 / all3901).append("% ");
+                } catch (Exception ex3901) {
+                    keyed3901 = false;
+                    tex3901.append(ex3901);
+                }
+            }
+            check("3.90.1 with a shader pack on, the Ember Stone's glow is drawn in the see-through stage from pictures whose black ground is clear (never the self-lit 'eyes' way, "
+                            + "which shaders paint as solid black over the gold inlay, crest and medals); without a shader it is drawn as before",
+                    sh3901 > 0 && eyes3901 == 0 && LB_EYES_3901 > 0 && keyed3901, "shader-way=" + sh3901 + " eyes-way=" + eyes3901 + " before=" + LB_EYES_3901 + " clear " + tex3901
+                            + "outline hidden=" + LeaderboardClient.hiddenForTest);
+            shot(mc, "390d_leaderboard_shader_way");
+            ShaderState.forceForTest = null;
             LeaderboardRenderer.phaseForTest = null;
             onServer(mc, sp -> {
                 if (LB_TIME_390 >= 0) sp.serverLevel().setDayTime(LB_TIME_390);

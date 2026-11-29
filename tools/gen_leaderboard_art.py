@@ -340,6 +340,26 @@ def preview(face, glow, base_dark, base_glow):
     return im
 
 
+def keyed(im, floor=0.14):
+    """셰이더용 빛 그림 (3.90.1): 검은 바탕을 투명하게 — 밝기가 투명도가 되고, 빛깔은 그만큼 밝혀 둔다 (섞은 결과가 더하기 섞기와 비슷하게).
+
+    셰이더(Photon 등)는 RenderType.eyes 를 "스스로 빛나는 불투명 단계"로 그려서, 검은 바탕이 그대로 칠해져 앞면의 금 상감 · 문장 · 메달을 덮었다
+    (사용자 11-29 23:58 스크린샷). 그래서 셰이더가 켜져 있으면 이 그림을 반투명 단계(RenderType.text)로 그린다. 셰이더는 투명도 0.1 아래를 버리므로 floor 아래는 아예 비운다.
+    """
+    im = im.convert('RGBA')
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, _ = px[x, y]
+            m = max(r, g, b)
+            a = m / 255.0
+            if a < floor:
+                px[x, y] = (0, 0, 0, 0)
+            else:
+                px[x, y] = (min(255, round(r / a)), min(255, round(g / a)), min(255, round(b / a)), m)
+    return im
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(os.path.dirname(ITEM), exist_ok=True)
@@ -356,6 +376,10 @@ if __name__ == '__main__':
     tile(BAS, 8, 12).save(os.path.join(OUT, 'basalt.png'))
     gold_tile().save(os.path.join(OUT, 'gold.png'))
     spark().save(os.path.join(OUT, 'spark.png'))
+    keyed(glow).save(os.path.join(OUT, 'face_glow_sh.png'))
+    keyed(back_glow).save(os.path.join(OUT, 'back_glow_sh.png'))
+    keyed(bg).save(os.path.join(OUT, 'base_glow_sh.png'))
+    keyed(spark()).save(os.path.join(OUT, 'spark_sh.png'))
     dot().save(os.path.join(OUT, 'dot.png'))
     item_icon(face, glow).save(ITEM)
     if PREVIEW:
