@@ -220,7 +220,11 @@ NPC 를 없애려면 크리에이티브 모드에서 `/kill @e[type=villager,dis
 ### 파티 (3.23)
 
 - `/party create` 로 만들고 `/party invite <이름>` 으로 초대합니다 (최대 12명, `config/rtshop/party.json`). 초대받은 사람은 채팅의 **[수락]** 을 누르거나 `/party accept`.
-- `/party` 정보 · `/party leave` 나가기 · `/party kick <이름>` · `/party leader <이름>` 파티장 넘기기 · `/party disband` 해산 · `/pc <말>` 파티 채팅.
+- **파티 화면 (3.90)**: `P` 키(조작 설정 「파티 화면」)나 `/party` 로 엽니다. 왼쪽 = 명부(체력 · 직업 · 있는 곳, 파티장은 「⋯」로 넘기기 · 내보내기), 오른쪽 = 초대(가까운 순 · 이름 찾기 · 받은 초대 수락/거절). 아래에서 윤곽 · 핑 · HUD 를 켜고 끄고, HUD 모양(명패형 · 띠형 · 원형 문장형)과 자리를 바꿉니다 (`config/rtshop/client.json` 의 partyHudStyle · partyHudX/Y · partyOutlines · partyPings).
+- **윤곽 (3.90)**: 파티원이 저마다의 색 윤곽으로 보입니다 (벽 너머도, 내 화면에만 — 서버 · 다른 사람에게는 아무 표시도 없음). party.json `outlines`.
+- **핑 (3.90)**: 마우스 가운데 단추(조작 설정 「핑」)를 짧게 = 바라보는 곳에 「여기로」, 꾹 = 바퀴(여기로 · 위험 · 도와줘 · 전리품). 몬스터 · 상자 · 광석을 보고 찍으면 그 대상에 붙습니다. party.json `pings` · `pingSeconds` 8 · `pingRange` 128 · `pingBurst` 2 / `pingWindowSeconds` 3.
+- **인원별 보스 보정 (3.90)**: 함께 싸우는 사람이 둘 이상이면 둘째 사람부터 한 명마다 보스 체력 +50% · 공격력 +5% (혼자면 그대로). 기억의 문은 보스가 깨어날 때 안에 있는 사람, 세계의 보스는 처음 때릴 때 64칸 안의 파티원. 레이드 보스는 레이드 설정만. party.json `bossScale` · `bossHealthPerMember` · `bossDamagePerMember` · `bossScaleRadius`.
+- `/party info` 목록 · `/party leave` 나가기 · `/party kick <이름>` · `/party leader <이름>` 파티장 넘기기 · `/party disband` 해산 · `/pc <말>` 파티 채팅.
 - 파티원끼리는 서로 다치지 않고, 화면 왼쪽에 파티원 체력이 보입니다. 가까이(64칸) 있는 파티원은 일반 몹 처치 퀘스트 목표를 함께 채웁니다.
 - **보스 처치 인정**: 보스(위더·엔더 드래곤·Mowzie's·Aquamirae·Cataclysm 보스 등, party.json 의 bosses)는 최대 체력의 **10% 이상**을 직접 입힌 사람만 퀘스트·레이드 입장 조건 처치로 인정됩니다 (마법·화살·소환수 피해 포함).
 
@@ -270,6 +274,21 @@ NPC 를 없애려면 크리에이티브 모드에서 `/kill @e[type=villager,dis
 - 상점 창: 잠긴 품목은 어둡게, 칸 위에 `12/64` · `제작 필요` · `납품 필요`, 마우스를 올리면 자세히. 판매 탭에도 "팔면 납품으로 셉니다".
 - 설정 `config/rtshop/shop_unlocks.json` (상점 · 구분 · 뺄 것 · 아이템별 수 `stackAmounts` · 받는 몫 `deliveryPay` · 장비 무늬 `craftItems`), OP: `/rtshop unlocks <플레이어> [all|reset|<아이템>]`.
 - 강화 모루 · 룬 제단(별빛 천구)은 설정과 상관없이 어느 NPC 상점에도 오르지 않습니다 (운영자만 놓는 블록).
+
+- **3.90**: 직접 만들어 납품해야 하는 장비는 `item_policy.json` 의 「지팡이 · 상점에 오른 장비 · 모드 장비는 못 만든다」 규칙에서 빠집니다 (만들 수 있어야 납품할 수 있으므로 — 모드팩에서는 Epic Fight 기본 무기 · 마법 지팡이/완드). 값 계산은 전과 같습니다. 끄기: `shop_unlocks.json` 의 `craftRecipesOpen: false`.
+
+### 불씨의 비석 — 리더보드 블록 (3.90, OP)
+- `rtshop:leaderboard` (창작 탭 · `/give`): 가로 2칸 · 높이 3칸의 흑요석 비석. 이번 주 순위 다섯째까지를 종목마다 10초씩 돌아가며 보여 주고, 우클릭하면 주간 순위 창이 열립니다. 어느 상점에도 오르지 않습니다.
+- 보여 줄 종목 · 시간: `config/rtshop/ranks.json` 의 `boardCategories` (기본 earned · kills · bosses) · `boardSeconds` 10.
+
+### 보스 재도전권 (3.90)
+- 잡화점 15,000 G (`general_retry.json`). 이야기 보스와 싸우다 쓰러진 뒤 10분 안에 우클릭 → 그 보스의 구역으로: 기억의 문 보스는 파티가 싸우는 중이면 합류, 이미 끝났으면 표를 쓰지 않고 문을 새로 엶, 세계의 보스는 쓰러진 자리 곁.
+- 설정 `config/rtshop/story_arenas.json`: `retryMinutes` 10 · `retryFreeWhenOver` true. 기억의 문 구역은 폭발로 부서지지 않습니다 (`explosionProof`).
+
+### Bosses of Mass Destruction (3.90)
+- 그 모드가 있으면 1장의 선장 카스가 Night Lich 로 나옵니다 (기억의 문 안에서만, 이름 「선장 카스」). 없으면 예전처럼 소환사.
+- `config/rtshop/bomd.json`: 리치는 이야기에서만 `lichOnlyInStory` · 나머지 세 보스 막기 `noOtherBosses` · 영혼의 별 막기 `noSoulStar` · 영원한 밤 끄기 `noEternalNight`. 구조물 넷은 `structures.json` 의 off, 조합법 · 상점 · 뽑기 · 전리품은 `item_policy.json` 10판.
+- 모드팩에는 **Bosses of Mass Destruction 1.1.2 + CerbonsAPI(1.1.0 이상)** 를 함께 넣어야 합니다.
 
 ### 플레이어 데이터 초기화 (3.89, OP)
 같은 월드(지형 · 건물 · NPC · 구획 설정 · 상점 설정)는 그대로 두고 **플레이어 쪽만** 지웁니다.
@@ -454,6 +473,7 @@ NPC 를 없애려면 크리에이티브 모드에서 `/kill @e[type=villager,dis
 | `raid.json` | 주간 레이드: 보스·배율·조건·문구·보상·구역 위치 (게임 안 `/rtshop raid edit`) |
 | `stocks.json` | 조합 증서 (3.72): 수수료 `fee` · 하루 변동 한도 `dailyMove` · 시세 바닥/천장 · 하루 구매 한도 `buyPerDay` · 한 장의 주 수 한도 · 한 사람 실적 상한 `playerDailyCap` · 실적의 무게 · 무작위 · 되돌아오는 힘 · 배당 몫 `dividendPool` · 배당 한도 `dividendCap` · 조합(이름 · 처음 값 · 색) · 이야기 소식 · 위조와 감정 `forgery` (3.76: 거래소의 눈 · 봉랍 확인 수수료 · 벌금 · 조사관 몫 · 수배 · 완성도 · 감정 확률) (`/rtshop stocks reload`) |
 | `shop_unlocks.json` | 장비 상인 납품 (3.89): 상점 · 구분 · 뺄 것 · 납품 수 `stackAmount` · 아이템별 `stackAmounts` · 받는 몫 `deliveryPay` · 장비 무늬 `craftItems` |
+| `bomd.json` | Bosses of Mass Destruction (3.90): 리치는 이야기에서만 · 나머지 보스 · 영혼의 별 · 영원한 밤 |
 | `player_wipe.json` | 플레이어 데이터 초기화 (3.89): 더 옮길 것 `extraPaths` · Diorama 새 지도 `dioramaNewMap` |
 | `petitions.json` | 민원 (3.71): 글자 수 `maxLength`(20~1000) · 처리 전 건수 `maxOpen` · 다음 접수까지 초 `cooldownSeconds` · 남겨 두는 종결 건수 `keepClosed` · 시청 서기 곁으로 치는 거리 `clerkRange` · 운영자 알림 `notifyOps` (`/rtshop report reload`) |
 
