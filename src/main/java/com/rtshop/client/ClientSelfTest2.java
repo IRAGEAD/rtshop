@@ -157,6 +157,16 @@ final class ClientSelfTest2 {
 
     private static net.minecraft.world.entity.Entity RADAR_NPC;
 
+    // 3.91.2 (V-3) 맨손 캐기 재현용
+    private static final StringBuilder bareLog = new StringBuilder();
+    private static final boolean[] bareCancel = new boolean[2], bareSeen = new boolean[2], bareStart = new boolean[2];
+    private static volatile int barePhase;
+    private static net.minecraft.world.level.GameType bareGm;
+    private static net.minecraft.world.item.ItemStack bareHeld;
+    private static double[] bareFrom;
+    private static final java.util.Map<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState> bareWall = new java.util.LinkedHashMap<>();
+    private static java.util.function.Consumer<net.minecraftforge.client.event.InputEvent.InteractionKeyMappingTriggered> bareListener;
+
     private static void waitTicks(int n) {
         ClientSelfTest.wait = n;
     }
@@ -3151,6 +3161,82 @@ final class ClientSelfTest2 {
                 com.rtshop.job.Jobs.open(sp, RESIGN_NPC_384);
             });
             waitTicks(20);
+        });
+        // 3.91.2 (V-3) 재현: 서바이벌 · 빈손으로 눈앞의 돌을 좌클릭(진짜 공격 키) — 캐기가 시작되는가. 곡괭이를 든 경우와 견준다.
+        add(mc -> {
+            bareLog.setLength(0);
+            bareCancel[0] = bareCancel[1] = bareSeen[0] = bareSeen[1] = false;
+            onServer(mc, sp -> {
+                bareGm = sp.gameMode.getGameModeForPlayer();
+                bareHeld = sp.getMainHandItem().copy();
+                bareFrom = new double[]{sp.getX(), sp.getY(), sp.getZ(), sp.getYRot(), sp.getXRot()};
+                sp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                sp.getInventory().items.set(sp.getInventory().selected, net.minecraft.world.item.ItemStack.EMPTY);
+                sp.inventoryMenu.broadcastChanges();
+                net.minecraft.core.Direction d = sp.getDirection();
+                net.minecraft.core.BlockPos feet = sp.blockPosition();
+                bareWall.clear();
+                for (int up = 0; up <= 2; up++) {
+                    for (int side = -1; side <= 1; side++) {
+                        net.minecraft.core.BlockPos b = feet.relative(d, 2).relative(d.getClockWise(), side).above(up);
+                        bareWall.put(b, sp.serverLevel().getBlockState(b));
+                        sp.serverLevel().setBlockAndUpdate(b, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+                    }
+                }
+                sp.teleportTo(sp.serverLevel(), feet.getX() + 0.5, sp.getY(), feet.getZ() + 0.5, d.toYRot(), 0F);
+            });
+            mc.setScreen(null);
+            waitTicks(80);
+        });
+        add(mc -> {
+            bareListener = e -> {
+                if (!e.isAttack()) return;
+                int k = barePhase;
+                bareSeen[k] = true;
+                bareCancel[k] = e.isCanceled();
+            };
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, true,
+                    net.minecraftforge.client.event.InputEvent.InteractionKeyMappingTriggered.class, bareListener);
+            barePhase = 0;
+            bareLog.append("hit ").append(mc.hitResult == null ? "null" : mc.hitResult.getType()).append(" hand ").append(mc.player.getMainHandItem().isEmpty() ? "empty" : mc.player.getMainHandItem().getItem())
+                    .append(" gm ").append(mc.gameMode.getPlayerMode()).append(" guard ").append(ClientEvents.attackGuard());
+            net.minecraft.client.KeyMapping.click(mc.options.keyAttack.getKey());
+            waitTicks(8);
+        });
+        add(mc -> {
+            bareStart[0] = mc.gameMode.isDestroying();
+            bareLog.append(" | bare: event ").append(bareSeen[0] ? (bareCancel[0] ? "CANCELED" : "ok") : "none").append(" destroying ").append(bareStart[0]).append(" swing ").append(mc.player.swinging);
+            mc.gameMode.stopDestroyBlock();
+            onServer(mc, sp -> {
+                sp.getInventory().items.set(sp.getInventory().selected, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE));
+                sp.inventoryMenu.broadcastChanges();
+            });
+            waitTicks(40);
+        });
+        add(mc -> {
+            barePhase = 1;
+            bareLog.append(" | hand ").append(mc.player.getMainHandItem().getItem()).append(" hit ").append(mc.hitResult == null ? "null" : mc.hitResult.getType());
+            net.minecraft.client.KeyMapping.click(mc.options.keyAttack.getKey());
+            waitTicks(8);
+        });
+        add(mc -> {
+            bareStart[1] = mc.gameMode.isDestroying();
+            bareLog.append(" | pickaxe: event ").append(bareSeen[1] ? (bareCancel[1] ? "CANCELED" : "ok") : "none").append(" destroying ").append(bareStart[1]).append(" swing ").append(mc.player.swinging);
+            mc.gameMode.stopDestroyBlock();
+            try {
+                net.minecraftforge.common.MinecraftForge.EVENT_BUS.unregister(bareListener);
+            } catch (Throwable ignored) {
+            }
+            onServer(mc, sp -> {
+                bareWall.forEach((b, st) -> sp.serverLevel().setBlockAndUpdate(b, st));
+                sp.getInventory().items.set(sp.getInventory().selected, bareHeld == null ? net.minecraft.world.item.ItemStack.EMPTY : bareHeld);
+                sp.inventoryMenu.broadcastChanges();
+                if (bareGm != null) sp.setGameMode(bareGm);
+                if (bareFrom != null) sp.teleportTo(sp.serverLevel(), bareFrom[0], bareFrom[1], bareFrom[2], (float) bareFrom[3], (float) bareFrom[4]);
+            });
+            check("3.91.2 V-3 in survival a left click with an empty hand on a stone block starts breaking it, just as with a pickaxe (no mod swallows the bare-hand click)",
+                    bareSeen[0] && !bareCancel[0] && bareStart[0], bareLog.toString());
+            waitTicks(10);
         });
         add(mc -> {
             JobScreen js = mc.screen instanceof JobScreen x ? x : null;

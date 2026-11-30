@@ -1504,3 +1504,7 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   손으로 고치는 법: Epic Fight 설정 → Controls → Item Preferences 에서 air 를 Mining Preferred 로. (각자의 클라이언트 설정)
 - V-3 ✔ (3.91.2) **EfBareHand** (client): 2초마다 빈손을 전투 선호에서 빼고 채굴 선호에 넣음 (목록이 아직 비어 있으면 건드리지 않음 — 비어 있어야 그 모드가 처음에 자동으로 나눈다). client.json `efBareHandMining` (기본 켬).
   화면 점검 「3.91.2 bare hands can break blocks…」: judge(air) · 고치기 전 상태 · 한 번이라도 전투 쪽이었는지를 함께 적는다 (모드팩 시험에서 추론을 확인하려고).
+- V-3 시험 결과 1 (run 46401194519): 모드팩의 새 설치본에서는 Epic Fight 가 빈손을 **채굴 선호**로 나눈다 (judge(air) = mining, 목록 269/7442, 빈손이 전투 쪽에 든 적 없음).
+  → "빈손이 전투 선호에 들어 있다"는 추론은 새 설치본에서는 확인되지 않음. 사용자의 설정 파일(epicfight-client.toml 의 ingame.combat_preferred_items)에 air 가 있을 때만 그 경로가 맞다.
+  그래서 3.91.2 는 아직 올리지 않고, 모드팩 시험에서 증상 자체를 재현해 본다: 서바이벌 · 빈손으로 돌을 진짜 좌클릭 → 공격 키 이벤트가 취소되는가 · 캐기가 시작되는가 (곡괭이와 비교) — ClientSelfTest2 「3.91.2 V-3 in survival a left click with an empty hand…」.
+  같은 실행의 화면 실패 2건(「the world is still ticking after the escape」 · 「3.89 N-23 …the window updates at once」)은 시간에 기대는 점검 — 다음 실행에서 다시 본다.
