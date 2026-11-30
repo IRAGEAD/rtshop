@@ -466,6 +466,8 @@ jobs:
           python3 .github/scripts/inspect_v3.py packcache /tmp/inspect/v3-barehand.txt > /tmp/inspect/v3-barehand.log 2>&1 || true
           # L-5 (11-30): spmovesets 의 가챠 구조물이 어떻게 세계에 놓이는가
           python3 .github/scripts/inspect_392.py packcache /tmp/inspect/req392.txt > /tmp/inspect/req392.log 2>&1 || true
+          # M-1 (12-01): 햄스터 모드가 생물을 세계에 넣는 길
+          python3 .github/scripts/inspect_3921.py packcache /tmp/inspect/req3921.txt > /tmp/inspect/req3921.log 2>&1 || true
       - name: Inspect spmovesets cartographer trades (3.82)
         run: |
           # 3.82 (사용자 11-28 17:39): 지도 제작자의 원소 지도 거래가 어디서 어떻게 붙는지 (VillagerTrades 표에는 없었음)
