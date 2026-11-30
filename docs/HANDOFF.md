@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-11-29 저녁, 3.89.0 올린 뒤)
+# 이어받기 안내 (2026-11-30 낮, 3.90.4 올린 뒤)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -10,7 +10,7 @@
 
 [먼저 읽을 것]
 1. docs/HANDOFF.md — 1절 약속, 2절 올리는 법(시험 · 배포 · jar 받기), 3절 글 생성기, 4절 지금 상태, 7절 함정
-2. docs/worklist.md — 요청 기록 (맨 아래가 최신, 「3.90.3 에서 한 것」까지 끝남)
+2. docs/worklist.md — 요청 기록 (맨 아래가 최신, 「3.90.4 에서 한 것 (2)」까지 끝남)
 3. docs/review_checklist.md — 내가 직접 확인할 목록
 
 [약속]
@@ -24,13 +24,12 @@
 - 보조 에이전트는 쓰지 마. 칭호 패시브 수치 상향은 취소된 요청이야.
 
 [지금 상태]
-- 3.90.3 까지 배포했어 (3.90.3 = PvP 전용 피해 규칙: 격차 약 2배까지 · 70% · 한 방 상한 50%. 3.90.2 = BOMD 의 나머지 세 보스를 야생의 월드 보스로. 3.90.1 = 불씨의 비석 셰이더 모양 · 상점 편집기에서 고친 값이 2 ~ 5배가 되던 것 · 양산 음식 포만감 절반). 3.90.0 은 (불씨의 비석 리더보드 · 파티 화면/HUD 세 모양/윤곽/핑 · 카스 = Bosses of Mass Destruction 의 밤의 망령 · 보스 재도전권 · 인원별 보스 보정 · 납품 해금 장비의 조합법 풀기 · 안내서/대사 정리).
-- main 에서 v5-next40 가지를 새로 만들어서 시작해 줘.
+- 3.90.4 까지 배포했어 (3.90.4 = 보스별 체력 배율(카스 240 · 위더 450 · 2장 ×2 · 3장 ×2.5 · 4장 ×1.3 · 이그니스 ×1.6) · 인원별 보정 +120% · 처치 인정 기준(인원이 많으면 낮춤) · 재도전권(끝난 싸움도 표를 씀) · 월드 보스에 보정/연출/순위/알림. 3.90.3 = PvP 전용 피해 규칙. 3.90.2 = BOMD 의 나머지 세 보스를 야생의 월드 보스로).
+- main 에서 v5-next41 가지를 새로 만들어서 시작해 줘.
 - 기본 시험의 화면 점검에서 늘 나오는 실패 5건(강화 룬 판 1건 · 마법 뽑기 4건)은 모드가 없는 환경이라 생기는 것이니 그대로 둬.
 
 [이번에 할 일]
-1. docs/review_390.md 의 「2. 사용자가 정해 주면 좋은 것」 가운데 내가 고른 것 고치기 (아래에 적을게)
-2. (내가 적을 새 요청)
+1. (내가 적을 새 요청)
 ```
 
 ## 1. 사용자와의 약속 (꼭 지킬 것)
@@ -51,7 +50,7 @@
 ## 2. 저장소와 올리는 법
 
 - 저장소: GitHub `IRAGEAD/rtshop` (Forge 1.20.1 모드 "RT Shop"). 배포 가지 **main** (v5 는 main 과 같게 맞춰 둠).
-- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.90.3 = v5-next39, 다음은 v5-next40).
+- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.90.4 = v5-next40, 다음은 v5-next41).
   시험이 다 통과하면 `git fetch origin main && git merge-base --is-ancestor FETCH_HEAD HEAD && git push origin HEAD:main` (main 이 조상인지 먼저 확인), 그다음 `git push origin HEAD:v5`.
 - 커밋 메시지 끝에는 그 세션이 알려 주는 귀속 줄(Co-Authored-By …, Claude-Session …)을 붙입니다.
 - **시험(CI)**: `.github/workflows/build.yml` — build(기본 서버·클라이언트 자체 점검, 약 12분) · integration · inspect · fullpack(모드팩 전체에서 점검 + 스크린샷, 약 30~40분).
@@ -91,6 +90,22 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   - 용어: Surveyor(조사대원), Survey Corps, the Order (of the Embers), Memory Gate, First Flame, Undying Ember, the Chronicle, Ashen Band, Captain Roran, Archivist Isabel, Elder Erwin, Oscar the Fisher, Bram the Smith, Haru the Town Clerk, name tag(명패), Hors, Helvar, Sirok, Skor, Nerakyss, Malkuth, Geburah, Chesed, Belloc, Orel, Isle of Dawn, Underworld Arena, King of the Furnace, Ignited Revenant, tomb chamber, Island of the Scale. "[모드] …" 머리와 `{key:…}` 는 그대로 둡니다.
 
 ## 4. 지금 상태
+
+- **(11-30 낮) 3.90.4 — 11-30 09:38 의 답 Q-1 ~ Q-5 + 10:31 · 10:43 의 Q-6 · Q-7** (worklist 「3.90.4 에서 한 것」 두 묶음, 작업 가지 v5-next40, 체력 표 docs/boss_health_3904.md, 점검 목록 3.90.4).
+  전부 `config/rtshop/party.json` 과 party/BossScale · BossCredit 에 모여 있다:
+  - **보스별 체력 배율** `bossHealthMul` {"엔티티 ID": 배율} — BossScale.bossMul · totalMul (받는 피해 ÷ (인원 배율 × 보스별 배율), 레이드 보스 제외). 기본값 PartyConfig.defaultBossHealthMul:
+    카스 0.8 (300 → 240) · 위더 0.75 (600 → 450) · 2장 보스 8종 ×2 · 3장 2종 ×2.5 (네라키스 제외) · 4장 Cataclysm 6종 ×1.3 · 이그니스 ×1.6 (CHAPTER2/3/4_BOSSES). **전부 사용자가 표를 보고 고른 값** — 바꾸려면 다시 물을 것.
+    이 칸이 없는 옛 파일에는 기본값이 한 번 적히고, 칸이 있으면 파일에 적힌 것만 쓴다.
+  - **인원별 보정** `bossHealthPerMember` 1.2 (전 0.5, 사용자 답 「라」) · 공격 0.05 그대로. 옛 기본값 그대로인 파일만 한 번 바뀜 (`bossScaleVersion` 2).
+  - **안전장치 (Q-7 "처치가 불가능할 정도로 강하게 하진 말아줘")**: `bossHealthMulCap` 20 (두 배율의 곱의 천장) · `bossHealScale` (배율이 1 보다 큰 보스의 회복을 배율로 나눔, BossScale.onHeal — LivingHealEvent).
+  - **처치 인정** `bossCreditFairShare` 0.5: 기준 = min(10%, 100 ÷ 인원 × 0.5). 인원 = max(보스에 적힌 인원, 피해를 입힌 사람 수) — BossCredit.creditPercent · fighters.
+  - **재도전권**: story_arenas.json `retryFreeWhenOver` 기본 false (`retryVersion` 2 로 옛 파일 한 번 바꿈, StoryArena.retryUpgrade).
+  - **월드 보스 셋**: party.json bosses 목록에 넣음 (`bossesAdded` 3904 — PartyConfig.upgradeBosses) → 인원별 보정 · 처치 인정 · 순위(Ranks.onKill 은 보스 목록이면 Enemy 가 아니어도 셈).
+    등장 연출 · 소개 글 = StoryConfig.defaults 의 세 항목 + BossIntros.CAMS (rise · low · spiral). 처치 알림 = BomdRules.onBossDeath (**LOW** — BossCredit 의 기록이 LOWEST 에서 지워지기 전) → announce (bomd.json announceKill).
+  - 보스별 실제 체력은 모드팩 시험의 diag.txt 「== bosses」 에 매번 찍힌다 (test/PackDiag).
+  - 확인하지 못한 것: 실제 싸움 시간 (자동 시험은 수치만 봄). 사용자가 게임에서 보고 길다고 하면 bossHealthMul 의 그 보스 값을 낮춘다.
+  시험 run 46336909675 (3a324cf): 모드팩 서버 1180 · 화면 395 · 셰이더 9 + Photon 9 모두 통과, 기본 서버 1086 통과 · 화면 늘 그런 5건, integration 통과.
+  (앞선 run 46331038727 (38508d4) 에서 체력 표를 뽑음 — 그때는 배율이 전부 1.)
 
 - **(11-30) 3.90.3 — P-19 PvP 전용 피해 규칙** (worklist 「3.90.3 에서 한 것」, 작업 가지 v5-next39, 수치 표 docs/balance_weapons_p19.md).
   pvp/PvpBalance: 격차 지수 0.5 (기준 공격력 속성 6 = 철 검) · 전체 0.7 · 한 방 상한 최대 체력의 50% — pvp.json 3판 balance*. RPG(몹 상대)는 그대로. 무기별 수치는 손대지 않음.
