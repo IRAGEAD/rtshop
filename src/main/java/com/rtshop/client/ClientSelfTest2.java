@@ -2699,7 +2699,8 @@ final class ClientSelfTest2 {
             if (look371 != null && mc.player != null) {
                 mc.player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, look371.getEyePosition());
             }
-            waitTicks(20);
+            // 3.90.5: 모드팩 시험은 초당 2장쯤만 그려서 20틱(1초)으로는 동행이 한 번도 그려지지 않을 때가 있었다 (run 46343592771 · 46347845974 연속 drawn 0) → 넉넉히 기다린다
+            waitTicks(100);
         });
         add(mc -> {
             int[] isa = NpcLookClient.partsForTest("isabel"), leon = NpcLookClient.partsForTest("leon");
