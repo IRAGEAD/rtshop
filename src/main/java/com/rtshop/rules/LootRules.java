@@ -271,13 +271,15 @@ public class LootRules extends LootModifier {
 
     /**
      * 3.92.0 (L-1): 야생의 상자(건축물의 보관함 · 통 · 수레 상자 …)의 전리품인가. 몹 · 보스의 드롭(피해 정보가 있다), 낚시 · 고고학 · 블록(도구가 있다),
-     * 물물교환 · 선물 같은 gameplay 표, RT Shop 과 나선 비경의 보상 상자(야생의 것이 아니다)는 아니다.
+     * 물물교환 · 선물 같은 gameplay 표, 발전 과제의 보상 표, RT Shop 과 나선 비경의 보상 상자(야생의 것이 아니다)는 아니다.
      */
     public static boolean wildContainer(LootContext ctx) {
         try {
             ResourceLocation id = ctx.getQueriedLootTableId();
             String path = id.getPath();
             if (path.startsWith("blocks/") || path.startsWith("entities/") || path.startsWith("gameplay/") || path.contains("archaeology")) return false;
+            // 발전 과제의 보상 · 시작 꾸러미 같은 '주는' 표는 상자와 같은 모양(ORIGIN + 사람)이라 이름으로 가린다 (모드의 안내서 등이 사라지지 않게)
+            if (path.contains("reward") || path.contains("advancement") || path.contains("gift") || path.contains("starter") || path.contains("grant")) return false;
             if (id.getNamespace().equals(RtShop.MODID) || id.getNamespace().equals("spiral_abyss")) return false;
             if (ctx.hasParam(LootContextParams.DAMAGE_SOURCE) || ctx.hasParam(LootContextParams.TOOL) || ctx.hasParam(LootContextParams.BLOCK_STATE)) return false;
             return ctx.hasParam(LootContextParams.ORIGIN);
