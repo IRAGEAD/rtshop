@@ -27,7 +27,7 @@ EN = [
 "Eleven red marks.\nOnly one has been erased.\n\nTwo signatures in the corner. One hand upright, the other playfully slanted.",
 "What the marks mean",
 "The eleven red marks are where the members fell.\nThe one erased is Kael's.",
-"Thomas · Lia · Bren · Marco · Ines\nDanilo · Jonah · Fei · Hayun · Otto\n\nKael, second in command. The one who vanished to save a friend\n\nAnd Roran, captain. The one who came back and counted heads",
+"Thomas · Sena · Bren · Marco · Ines\nDanilo · Jonah · Fei · Hayun · Otto\n\nKael, second in command. The one who vanished to save a friend\n\nAnd Roran, captain. The one who came back and counted heads",
 "Frozen Logbook",
 "Captain Cornelia",
 "Ice is lodged in it and it will not open.\n\nThaw it fast and the ink runs. Archivist Isabel is thawing it slowly.",

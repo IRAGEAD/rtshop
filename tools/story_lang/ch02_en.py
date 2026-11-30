@@ -7,7 +7,7 @@ EN = {
 "story_2_02": ("The First Page of the Logbook",
  "The first mark is a cave underground. Read the logbook's first page with me. Grottols live down there, timid things that carry ore on their backs and swallow anything that shines. The tags will be in their bellies. They bolt at the sound of a pick, so go quietly.",
  "Examine the first page of the logbook with Roran, then catch 2 grottols underground.",
- "Tomas, and Lia. In my own hand the log says only 'two, lost in the cave'. Wrong. Both tags came out of the same belly. They didn't get lost. One went back for the other. …For twenty years I've kept the wrong thing written down."),
+ "Thomas, and Sena. In my own hand the log says only 'two, lost in the cave'. Wrong. Both tags came out of the same belly. They didn't get lost. One went back for the other. …For twenty years I've kept the wrong thing written down."),
 "story_2_03": ("The Rusted Door",
  "At the end of the cave is the rusted knight's chamber. …I'll be honest. Twenty years ago I stood before that door and only watched the third one fall. Bren, our youngest. My leg locks up. I'm going anyway. Look hard at the doorway. Back then we were too busy fighting to see anything.",
  "Find the wrought chamber underground and examine what is left before the door.",
@@ -39,7 +39,7 @@ EN = {
 "story_2_10": ("The Campfire",
  "Today we rest. We fill our bellies before the snowfields. Bring cooked mutton and sweet berries. The supper they liked best on the march. …I'll tell you about them while we eat. The things I never put in the log. Call the archivist too. She'll have things to write.",
  "Bring 4 cooked mutton and 6 sweet berries, and listen to Roran by the campfire.",
- "(Isabel wrote until the back of her hand was black.) …Strange. For twenty years I remembered them as a number. Eleven. Now I've said it they're people. Tomas couldn't whistle. That's written down somewhere now."),
+ "(Isabel wrote until the back of her hand was black.) …Strange. For twenty years I remembered them as a number. Eleven. Now I've said it they're people. Thomas couldn't whistle. That's written down somewhere now."),
 "story_2_11": ("Heart of Ice",
  "I hear Roran is going to the northern snowfields himself. On that leg. …There's no stopping him. As it happens I have a request. A frost giant sleeps there holding a crystal of cold. To face fire we need a cold that can put fire to sleep. First find where the giant sleeps.",
  "Find where the frost giant sleeps in the snowfields.",
@@ -163,7 +163,7 @@ EN = {
 "story_2_24a": ("The Folded Corner",
  "While I was slipping the letter into the Chronicle I noticed it. The bottom corner is folded over once more. Glued down. Kael didn't glue it. It was like that when the Elder sent it. I got it open. There is one more line. I've brought the captain. Please hear it with us. I don't trust myself to look at his face alone.",
  "Read the last line of the letter with Isabel the archivist and Captain Roran.",
- "The captain opened his notebook to the first page. 'The lode. Roof collapsed. Thomas, Lia.' He looked at that line for a long while and said, 'The roof never collapsed. I wrote it that way. Because I didn't know what it was.' …The Elder knew. What was down there. Something that is not a seal. He knew, and he still marked that cave as the first stop."),
+ "The captain opened his notebook to the first page. 'The lode. Roof collapsed. Thomas, Sena.' He looked at that line for a long while and said, 'The roof never collapsed. I wrote it that way. Because I didn't know what it was.' …The Elder knew. What was down there. Something that is not a seal. He knew, and he still marked that cave as the first stop."),
 "story_2_24b": ("The Discarded Plinth",
  "Before we go I want to check one thing. The Sculptor's monastery. Not the models in the yard. The plinths where the real stones were cut and set should still be at the back of the workshop. The eighth plinth, too. A stone carver first cuts an under-inscription into the plinth. What will be carved on the stone that stands there. Lay paper on it and rub with charcoal and it shows. A rubbing. I'll give you the paper. Oh. No. Please bring the paper yourself. I used all mine on the Chronicle.",
  "At the Sculptor's monastery, lay paper on the eighth plinth and take a rubbing. (3 paper)",
@@ -183,7 +183,7 @@ EN = {
 "story_2_24f": ("The Stone That Was Given No Name",
  "At the very back of the cave is the place that wakes it. Go close and you will see what is written about it. Read, then go in. Remember what Bram said. Crystals with the axe, carry the lightning, stand before the mirror stone. The four standing stones first. I hold the entrance. With this leg I'm a burden inside. But this time I stand at the door to the end. I'll see who falls behind.",
  "Put Chesed to rest in the cave under the lode. (Start the fight at the summoning place at the very back. Everyone who fights there is credited.)",
- "It split. The dark blue stuff fell away like ash. Only white stone was left. A well-cut stone the height of a man. One word carved on it, and beneath that an empty space for a name. Room for eight letters. The archivist measured. …For a thousand years something else filled that space. The forgotten. We set Thomas's and Lia's helmets down in front of the stone. It seemed the right place. Up we go. There's a roster to finish."),
+ "It split. The dark blue stuff fell away like ash. Only white stone was left. A well-cut stone the height of a man. One word carved on it, and beneath that an empty space for a name. Room for eight letters. The archivist measured. …For a thousand years something else filled that space. The forgotten. We set Thomas's and Sena's helmets down in front of the stone. It seemed the right place. Up we go. There's a roster to finish."),
 }
 
 # ---- 3.91.0 (S-1): 2장의 끝에 가라앉은 성채 (말쿠트) — 하윤과 오토, "우리 대장이 집에 닿게"

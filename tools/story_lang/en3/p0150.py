@@ -122,7 +122,7 @@ EN = [
 "Captain Roran: A captain gathers the name tags himself. He doesn't have someone else pick them up for him. …And staying behind alone in town again, waiting. That I can't do.",
 "Expedition Notebook · First Page",
 "The leather cover has cracked. On the first page, twelve names are written, each in its owner's hand. At the top, the captain's neat writing; the one below it slants playfully. Kael.",
-"\"Day three. Thomas picked up a crystal in the cave and gave it to Lia. Lia teased him that it was a rock. — written by Ines\"",
+"\"Day three. Thomas picked up a crystal in the cave and gave it to Sena. Sena teased him that it was a rock. — written by Ines\"",
 "\"Day four. Two lost in the cave.\" This line alone is in the captain's hand. Pressed so hard the paper is dented.",
 "Captain Roran: …They wrote the log like a joke. Who liked whom, who snored. I hated that. Now those are the only lines I can read.",
 "Silverfish of the Cave",

@@ -1470,3 +1470,5 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - 사용자 물음(17:01): 사냥꾼 리아(궁수 스승, quest_hunter)와 스무 해 전 원정대의 리아는 다른 인물인가 → 다른 인물이고 이름만 우연히 겹침 (잇는 대사 없음, 영어도 둘 다 Lia).
 - 사용자 결정(17:02): **원정대원의 이름을 바꾼다** (사냥꾼 리아는 그대로). 새 이름은 후보를 보여 드리고 고르게 함.
 - 고칠 곳: tools/story_ch02.py (머리말 · 2_01 · 2_02 · 2_10 · 2_24c ~ f), src/main/resources/rtshop_defaults/dialogue.json(로란), tools/gen_readables.py(명단), 영어(ch02_en.py · en3 · 대사의 en), docs/story_bible_pointer.md.
+- N-1 ✔ (3.91.1) 답(17:0x): 새 이름 = **세나** (영어 Sena). 원정대원 「리아」→「세나」: story_ch02.py 15곳 · dialogue.json(로란의 창 이야기 2줄, json 직접 — gen_dialogue.py 는 판이 낮아 못 돌림) · gen_readables.py(명단 2곳) · 영어(ch02_en · en · en2 · en3) · source 1 ~ 3 의 원문 · story_bible_pointer.
+  사냥꾼 리아(Lia the Hunter)는 그대로. 겸해서 영어의 Tomas → Thomas 한 가지로 통일. 조사는 둘 다 받침 없는 이름이라 그대로 맞음.

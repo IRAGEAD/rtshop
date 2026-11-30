@@ -117,7 +117,7 @@ EN = [
 "Cooked Mutton",
 "Sweet Berries",
 "Roran by the Campfire",
-"Captain Roran: Thomas couldn't whistle. All that came out was wind. When Lia imitated it, the whole camp laughed.",
+"Captain Roran: Thomas couldn't whistle. All that came out was wind. When Sena imitated it, the whole camp laughed.",
 "Captain Roran: Bren never took his boots off to sleep. So he could run at any moment. The youngest was the most afraid, and the first to stand in front.",
 "Captain Roran: Marco and Danilo are brothers. Marco had a good sense of direction and Danilo the opposite. So Danilo always walked behind his little brother.",
 "Captain Roran: Ines had no fear. No, she had it, she just never showed it. Jonah never said a word, and Fei did the talking for both of them.",
