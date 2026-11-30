@@ -609,7 +609,7 @@ public class GachaScreen extends Screen implements NpcButtons.Host {
             if (!any) {
                 g.drawString(this.font, tr("rtshop.gacha.empty_short"), px + 8, yy, Ui.C_INK_SOFT, false);
             }
-            String gu = data.get("tenGuarantee").getAsString();
+            String gu = data.has("tenGuarantee") ? data.get("tenGuarantee").getAsString() : "";
             if (!gu.isEmpty() && any) {
                 String s = tr("rtshop.gacha.guarantee_short", GachaColors.name(gu));
                 g.drawString(this.font, Ui.clip(this.font, s, pw - 8), px + 4, py + bodyH() - 50, Ui.C_INK_SOFT, false);

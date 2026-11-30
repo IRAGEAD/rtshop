@@ -669,22 +669,8 @@ public class GachaEditScreen extends Screen {
             y += 14;
         }
         y += 2;
-        label(x, y + 2, tr("rtshop.gachaedit.guarantee"), Ui.C_CREAM);
+        // 3.92.1 (M-3): 10회 뽑기 보장 등급 칸은 없앴다
         final int gy = y;
-        hit(x + 140, y - 1, 100, 14, () -> {
-            String g = cfg.get("tenGuarantee").getAsString();
-            return (g.isEmpty() ? tr("rtshop.gachaedit.none") : gradeName(g)) + " ▼";
-        }, () -> true, b -> {
-            List<ChoicePopup.Option> o = new ArrayList<>();
-            o.add(new ChoicePopup.Option("", tr("rtshop.gachaedit.none")));
-            for (String gname : grades()) {
-                o.add(new ChoicePopup.Option(gname, gradeName(gname)));
-            }
-            popup = new ChoicePopup(x + 140, gy - 1, 100, 14, this.height, this.font, o, cfg.get("tenGuarantee").getAsString(), v -> {
-                cfg.addProperty("tenGuarantee", v);
-                markDirty();
-            });
-        });
         JsonObject sh = cfg.getAsJsonObject("shards");
         hit(x + 250, y - 1, Math.min(170, W - 16 - 250), 14, () -> tr(sh.has("exchangeEnabled") && !sh.get("exchangeEnabled").getAsBoolean()
                 ? "rtshop.gachaedit.exchange_off" : "rtshop.gachaedit.exchange_on"), () -> true, b -> {

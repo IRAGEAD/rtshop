@@ -220,8 +220,8 @@ public final class StructureRarity {
             Files.createDirectories(root);
             Files.writeString(root.resolve("pack.mcmeta"),
                     "{\"pack\":{\"pack_format\":15,\"description\":\"RT Shop: 보스 구조물을 드물게 · 끈 구조물\"}}", StandardCharsets.UTF_8);
-            if (!c.enabled) return 0;
-            int n = 0;
+            int n = noWildPets(root);   // 3.92.1 (M-1): 구조물 설정과 상관없이
+            if (!c.enabled) return n;
             java.util.Set<String> mods = new java.util.LinkedHashSet<>(c.mods.keySet());
             for (String o : c.off) mods.add(o.contains(":") ? o.substring(0, o.indexOf(':')) : o);
             for (String s : c.sets.keySet()) if (s.contains(":")) mods.add(s.substring(0, s.indexOf(':')));   // 3.90.2: sets 에만 적힌 모드도
@@ -287,6 +287,61 @@ public final class StructureRarity {
             return n;
         } catch (Exception ex) {
             RtShop.LOGGER.warn("[rtshop] 구조물 데이터팩을 만들지 못했습니다: {}", ex.toString());
+            return 0;
+        }
+    }
+
+    /** 점검용: 바이옴의 스폰 목록에서 뺀 생물. */
+    public static final java.util.Set<String> NO_WILD = new java.util.concurrent.ConcurrentSkipListSet<>();
+
+    /**
+     * 3.92.1 (M-1, 사용자 12-01 "adorable hamster 모드의 모든 생물들의 야생 스폰을 막고"): 저절로 생기면 안 되는 생물(mob_rules.json 의 noNaturalSpawn ·
+     * 펫 뽑기 목록)을 **바이옴의 스폰 목록에서 아예 뺀다** (forge:remove_spawns). 3.84 부터 스폰 순간에 취소해 왔지만(MobRules.onSpawn),
+     * 그 길은 모드가 다른 방법으로 넣거나 지형이 처음 만들어질 때의 무리 스폰에서 새어 나갈 수 있다 — 목록에 없으면 어느 길로도 고르지 않는다.
+     * 등록된 생물만 적는다(없는 ID 는 데이터팩을 깨뜨린다). 쓴 파일 수 (0 또는 1).
+     */
+    static int noWildPets(Path root) {
+        NO_WILD.clear();
+        try {
+            com.rtshop.rules.MobRules.Config mr = com.rtshop.rules.MobRules.get();
+            java.util.Set<String> want = new java.util.TreeSet<>();
+            for (net.minecraft.resources.ResourceLocation id : net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKeys()) {
+                if (mr.noNaturalSpawn.contains(id.toString()) || mr.noNaturalSpawn.contains(id.getNamespace() + ":*")) want.add(id.toString());
+            }
+            if (mr.petPoolNoNaturalSpawn) {
+                java.util.Set<String> pool = new java.util.LinkedHashSet<>();
+                Path gf = FMLPaths.CONFIGDIR.get().resolve("rtshop").resolve("gacha.json");
+                if (Files.exists(gf)) {   // 펫 뽑기 목록은 서버가 켜질 때 채워진다 — 여기서는 파일에 적힌 것만 읽는다
+                    JsonObject g = JsonParser.parseString(Files.readString(gf, StandardCharsets.UTF_8)).getAsJsonObject();
+                    if (g.has("pools") && g.getAsJsonObject("pools").has("pet")) {
+                        for (JsonElement e : g.getAsJsonObject("pools").getAsJsonArray("pet")) {
+                            if (e.isJsonObject() && e.getAsJsonObject().has("entity")) pool.add(e.getAsJsonObject().get("entity").getAsString().trim());
+                        }
+                    }
+                }
+                if (pool.isEmpty()) pool.addAll(List.of("minecraft:wolf", "minecraft:cat", "minecraft:parrot", "quark:shiba", "quark:foxhound"));   // 첫 실행: 늘 드는 것들
+                for (String id : pool) {
+                    net.minecraft.resources.ResourceLocation rl = net.minecraft.resources.ResourceLocation.tryParse(id);
+                    if (rl != null && net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.containsKey(rl)) want.add(rl.toString());
+                }
+            }
+            if (want.isEmpty()) return 0;
+            JsonObject o = new JsonObject();
+            o.addProperty("type", "forge:remove_spawns");
+            JsonObject any = new JsonObject();
+            any.addProperty("type", "forge:any");
+            o.add("biomes", any);
+            com.google.gson.JsonArray ids = new com.google.gson.JsonArray();
+            for (String id : want) ids.add(id);
+            o.add("entity_types", ids);
+            Path dest = root.resolve("data").resolve(RtShop.MODID).resolve("forge").resolve("biome_modifier").resolve("no_wild_pets.json");
+            Files.createDirectories(dest.getParent());
+            Files.writeString(dest, o.toString(), StandardCharsets.UTF_8);
+            NO_WILD.addAll(want);
+            RtShop.LOGGER.info("[rtshop] 저절로 생기지 않는 생물 {}종을 바이옴의 스폰 목록에서 뺍니다.", want.size());
+            return 1;
+        } catch (Throwable t) {
+            RtShop.LOGGER.warn("[rtshop] 야생 스폰 제거 데이터팩을 만들지 못했습니다: {}", t.toString());
             return 0;
         }
     }

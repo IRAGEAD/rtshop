@@ -61,7 +61,58 @@ public final class ZoneCreatures {
         if (e.isVehicle() || e.isPassenger()) return true;
         if (summoned(e)) return true;
         ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
-        return id != null && ZoneUse.match(LandConfig.get().castleCreatureKeep, id);
+        if (id != null && ZoneUse.match(LandConfig.get().castleCreatureKeep, id)) return true;
+        // 3.92.1 (P-1, 사용자 12-01 "성 영역 안에 길들인 생물/펫(말, 펫 뽑기에서 얻은 펫 등)은 들어올 수 있도록"):
+        // ① 펫 · 탈것 모드의 생물과 펫 뽑기 목록의 생물은 야생에 생기지 않으므로 마을에 있다면 누군가의 펫이다 — 주인 표시를 그 모드가 제 방식으로 적어도(Fantasy Mounts 등),
+        //    모드가 그 펫을 다시 만들어 내면서(어깨에서 내려놓기 · 불러오기) 뽑기 태그가 떨어져도 남긴다.
+        // ② 그 밖의 모드 생물: 길들였는지를 그 생물에게 직접 묻는다 (isTame / isTamed / getOwnerUUID / getOwner … 또는 저장 자료의 Owner · Tame).
+        try {
+            if (com.rtshop.rules.MobRules.noNaturalSpawn(e.getType())) return true;
+        } catch (Throwable ignored) {
+        }
+        return tamedSomehow(e);
+    }
+
+    private static final java.util.Map<Class<?>, java.lang.reflect.Method[]> TAME_METHODS = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final String[] TAME_BOOL = {"isTame", "isTamed", "isOwned", "hasOwner"}, TAME_OWNER = {"getOwnerUUID", "getOwnerId", "getOwner", "getOwnerUuid"};
+
+    /**
+     * 3.92.1 (P-1): OwnableEntity 나 말 종류가 아닌 모드 생물이 제 방식으로 길들여졌는가. 먼저 흔한 이름의 메서드를 찾아 묻고(클래스마다 한 번만 찾는다),
+     * 없으면 저장 자료에 주인이 적혔는지 본다. 마을 안에서 지워질 뻔한 생물에게만 묻으므로 부담이 없다.
+     */
+    public static boolean tamedSomehow(Entity e) {
+        try {
+            java.lang.reflect.Method[] ms = TAME_METHODS.computeIfAbsent(e.getClass(), c -> {
+                List<java.lang.reflect.Method> found = new ArrayList<>();
+                for (java.lang.reflect.Method m : c.getMethods()) {
+                    if (m.getParameterCount() != 0) continue;
+                    String n = m.getName();
+                    boolean bool = m.getReturnType() == boolean.class && java.util.Arrays.asList(TAME_BOOL).contains(n);
+                    boolean owner = !m.getReturnType().isPrimitive() && java.util.Arrays.asList(TAME_OWNER).contains(n);
+                    if (bool || owner) {
+                        try {
+                            m.trySetAccessible();
+                        } catch (Throwable ignored) {
+                        }
+                        found.add(m);
+                    }
+                }
+                return found.toArray(new java.lang.reflect.Method[0]);
+            });
+            for (java.lang.reflect.Method m : ms) {
+                Object r = m.invoke(e);
+                if (r instanceof Boolean b ? b : r instanceof java.util.Optional<?> o ? o.isPresent() : r != null) return true;
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            net.minecraft.nbt.CompoundTag t = e.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+            if (t.hasUUID("Owner") || t.hasUUID("OwnerUUID") || t.hasUUID("owner") || t.hasUUID("OwnerId")) return true;
+            for (String k : new String[]{"Owner", "OwnerUUID", "owner", "OwnerName"}) if (t.contains(k, 8) && !t.getString(k).isEmpty()) return true;
+            return t.getBoolean("Tame") || t.getBoolean("Tamed") || t.getBoolean("tamed") || t.getBoolean("IsTamed");
+        } catch (Throwable ignored) {
+            return false;
+        }
     }
 
     /** Iron's Spells 같은 주문으로 불러낸 것인가 (그 모드의 MagicSummon 따위 이름의 인터페이스). */

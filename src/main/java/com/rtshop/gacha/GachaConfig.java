@@ -164,7 +164,8 @@ public final class GachaConfig {
     /** 뽑기 창의 '티켓 사기' 버튼이 여는 상점. */
     public String shop = "gacha_shop";
     /** 10회 뽑기에서 하나는 반드시 이 등급 이상. "" 이면 보장 없음. */
-    public String tenGuarantee = "rare";
+    /** 3.92.1 (M-3): 10회 보장은 없앴다 — 늘 빈 값이다 (옛 파일의 값은 읽지 않는다). */
+    public String tenGuarantee = "";
     /** 이 등급 이상으로 뽑은 장비는 내구도가 닳지 않는다 (빈 값이면 끔). */
     public String unbreakableFrom = "epic";
     public final Map<String, Tier> tiers = new LinkedHashMap<>();
@@ -657,7 +658,7 @@ public final class GachaConfig {
         help.add("grades: 등급 목록(낮은 것부터). 직접 만든 등급 {id, name, color(RRGGBB), fx(연출 0 일반~5 야마토)} 을 끼워 넣거나, enabled:false 로 등급을 끌 수 있습니다. 편집 창의 [등급] 에서도 고칩니다.");
         help.add("tiers: 뽑기 단계별 등급 확률(비율). 아이템이 하나도 없는 등급은 빼고 나머지 비율로 뽑습니다.");
         help.add("pools: 뽑기 종류별 목록 {item, count, nbt} 또는 {entity} + grade, weight(같은 등급 안에서의 비율).");
-        help.add("tenGuarantee: 10회 뽑기에서 하나는 반드시 이 등급 이상. shards.dismantle: 등급별 분해 조각 수, shards.tickets: 티켓 한 장과 바꾸는 데 드는 조각 수.");
+        help.add("10회 뽑기의 등급 보장은 없습니다 (3.92.1 — 한 번 뽑기 열 번과 같습니다). shards.dismantle: 등급별 분해 조각 수, shards.tickets: 티켓 한 장과 바꾸는 데 드는 조각 수.");
         help.add("unbreakableFrom: 이 등급 이상으로 뽑은 장비는 내구도가 닳지 않습니다 (기본 epic = 영웅 이상, 빈 값이면 끔).");
         help.add("weaponAfterChapter1 (3.84): true 면 무기 뽑기 · 무기 티켓 사기 · 무기 조각 교환은 이야기 1장을 마친 뒤에 열립니다 (펫 · 장신구는 처음부터). 이야기 퀘스트를 지운 서버는 막지 않습니다.");
         help.add("item 에 rtshop:gacha_shard 를 넣은 칸은 뽑기 표시 없는 조각 보상입니다 (펫 뽑기의 일반·고급 등급).");
@@ -668,7 +669,6 @@ public final class GachaConfig {
         o.add("grades", GachaGrades.toJson());
         o.addProperty("npcName", npcName);
         o.addProperty("shop", shop);
-        o.addProperty("tenGuarantee", tenGuarantee);
         o.addProperty("unbreakableFrom", unbreakableFrom);
         o.addProperty("weaponAfterChapter1", weaponAfterChapter1);
         JsonObject t = new JsonObject();
@@ -742,7 +742,6 @@ public final class GachaConfig {
         c.version = o.has("configVersion") ? o.get("configVersion").getAsInt() : 1;
         if (o.has("npcName")) c.npcName = o.get("npcName").getAsString().replace("릭키", "럭키"); // 예전 오타
         if (o.has("shop")) c.shop = o.get("shop").getAsString().trim();
-        if (o.has("tenGuarantee")) c.tenGuarantee = o.get("tenGuarantee").getAsString().trim();
         if (o.has("unbreakableFrom")) c.unbreakableFrom = o.get("unbreakableFrom").getAsString().trim();
         if (o.has("weaponAfterChapter1")) c.weaponAfterChapter1 = o.get("weaponAfterChapter1").getAsBoolean();
         if (!c.unbreakableFrom.isEmpty() && gradeIndex(c.unbreakableFrom) < 0) {
@@ -875,7 +874,6 @@ public final class GachaConfig {
             // 예전 버전: 이름·확률·10회 보장·분해 조각·제외 목록은 그대로 두고, 목록만 새 규칙으로 다시 만든다
             c.npcName = old.npcName;
             c.shop = old.shop;
-            c.tenGuarantee = old.tenGuarantee;
             c.unbreakableFrom = old.unbreakableFrom;
             c.weaponAfterChapter1 = old.weaponAfterChapter1;
             c.tiers.clear();

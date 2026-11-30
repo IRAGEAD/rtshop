@@ -1689,6 +1689,11 @@ public final class SelfTest {
             crash("3.92.0", t);
         }
         try {
+            Test3921.run(server, level, a, gx, y, gz);
+        } catch (Throwable t) {
+            crash("3.92.1", t);
+        }
+        try {
             cleanup(server, level, a, b, gx, y, gz);
         } catch (Throwable t) {
             RtShop.LOGGER.warn("[rtshop-selftest] cleanup failed", t);
@@ -6990,8 +6995,8 @@ public final class SelfTest {
         {
             java.util.Map<String, com.rtshop.story.ScyllaClues.Clue> sc378Dc = com.rtshop.story.ScyllaClues.defaultsForTest();
             com.rtshop.story.ScyllaClues.Clue sc378Coin = sc378Dc.get("storm_coin"), sc378Log = sc378Dc.get("wet_logbook");
-            check("3.78/3.79/3.92 the gacha Scylla clue is 0.05% with no pity and the sea-fishing clue 0.02% (3.92) with no pity",
-                    Math.abs(sc378Coin.chance - 0.0005) < 1e-12 && sc378Coin.pity == 0 && Math.abs(sc378Log.chance - 0.0002) < 1e-12 && sc378Log.pity == 0
+            check("3.78/3.79/3.92.1 the gacha Scylla clue is 0.05% with no pity and the sea-fishing clue 0.1% (3.92.1) with no pity",
+                    Math.abs(sc378Coin.chance - 0.0005) < 1e-12 && sc378Coin.pity == 0 && Math.abs(sc378Log.chance - 0.001) < 1e-12 && sc378Log.pity == 0
                             && "ocean".equals(sc378Log.target), sc378Coin.chance + "/" + sc378Coin.pity + " " + sc378Log.chance + "/" + sc378Log.pity);
             // 설치된 scylla.json (2판): 옛 기본값 그대로면 새 값으로, 서버 주인이 바꾼 값은 그대로
             com.rtshop.story.ScyllaClues sc378Old = com.rtshop.story.ScyllaClues.freshForTest();
@@ -7033,7 +7038,7 @@ public final class SelfTest {
                             && !com.rtshop.story.ScyllaClues.WILD_CHESTS, src);
             // 3.92.0 (L-3 · L-4, 사용자 11-30): 천장은 어디에도 없다 · 상자에서는 나오지 않는다 · 폭풍 0.2% · 보스/낚시 0.02%
             com.rtshop.story.ScyllaClues.Clue hymn = sc.clues.get("torn_hymn"), scale = sc.clues.get("thunder_scale"), logb = sc.clues.get("wet_logbook");
-            boolean nums = Math.abs(hymn.chance - 0.002) < 1e-12 && Math.abs(scale.chance - 0.0002) < 1e-12 && Math.abs(logb.chance - 0.0002) < 1e-12
+            boolean nums = Math.abs(hymn.chance - 0.008) < 1e-12 && hymn.minY == 100 && Math.abs(scale.chance - 0.01) < 1e-12 && Math.abs(logb.chance - 0.001) < 1e-12
                     && !hymn.desc.contains("상자");
             boolean noPityAnywhere = true;
             for (com.rtshop.story.ScyllaClues.Clue c : sc.clues.values()) noPityAnywhere &= c.pity == 0;
@@ -7050,7 +7055,7 @@ public final class SelfTest {
             boolean held = com.rtshop.story.ScyllaClues.of(a.getInventory().getItem(0)) == scale;
             boolean noSecond = !com.rtshop.story.ScyllaClues.roll(a, "boss", "", 5, null);
             scale.chance = keep;
-            check("3.92 L-3/L-4 Scylla clues: storm clue 0.2%, boss and fishing clues 0.02%, nothing from chests, and no pity anywhere (5000 unlucky tries force nothing)",
+            check("3.92.1 M-2 Scylla clues: storm clue 0.8% a minute at height 100 or more, boss clue 1%, fishing clue 0.1%, nothing from chests, and no pity anywhere (5000 unlucky tries force nothing)",
                     nums && noPityAnywhere && never && tries >= 5000 && chestNo && luck && held && noSecond,
                     hymn.chance + " " + scale.chance + " " + logb.chance + " pity0=" + noPityAnywhere + " " + never + " " + tries + " " + chestNo + " " + luck + " " + held + " " + noSecond);
             // 옛 파일(4판): 상자 단서는 폭풍으로, 보스 단서의 천장 · 확률은 내린다. 운영자가 더 낮게 적은 확률은 그대로
@@ -7067,8 +7072,26 @@ public final class SelfTest {
                     sc392Mig && !sc392Again && "storm_height".equals(sc392Old.clues.get("torn_hymn").source) && Math.abs(sc392Old.clues.get("torn_hymn").chance - 0.002) < 1e-12
                             && sc392Old.clues.get("torn_hymn").pity == 0 && !sc392Old.clues.get("torn_hymn").desc.contains("상자")
                             && Math.abs(sc392Old.clues.get("thunder_scale").chance - 0.0002) < 1e-12 && sc392Old.clues.get("thunder_scale").pity == 0
-                            && sc392Old.clues.get("wet_logbook").chance == 0.0001 && sc392Old.version == 5,
+                            && sc392Old.clues.get("wet_logbook").chance == 0.0001 && sc392Old.version == com.rtshop.story.ScyllaClues.VERSION,
                     sc392Old.clues.get("torn_hymn").source + " " + sc392Old.clues.get("torn_hymn").chance + " " + sc392Old.clues.get("thunder_scale").chance);
+            // 3.92.1 (M-2): 3.92.0 의 값 그대로인 scylla.json(5판) → 보스 1% · 낚시 0.1% · 폭풍 0.8% · 높이 100. 운영자가 고친 값은 그대로
+            com.rtshop.story.ScyllaClues sc3921 = com.rtshop.story.ScyllaClues.freshForTest(), sc3921Own = com.rtshop.story.ScyllaClues.freshForTest();
+            sc3921.clues.get("thunder_scale").chance = 0.0002;
+            sc3921.clues.get("wet_logbook").chance = 0.0002;
+            sc3921.clues.get("torn_hymn").chance = 0.002;
+            sc3921.clues.get("torn_hymn").minY = 200;
+            sc3921Own.clues.get("thunder_scale").chance = 0.05;
+            sc3921Own.clues.get("wet_logbook").chance = 0.00005;
+            sc3921Own.clues.get("torn_hymn").chance = 0.5;
+            sc3921Own.clues.get("torn_hymn").minY = 150;
+            boolean sc3921Mig = com.rtshop.story.ScyllaClues.migrate6(sc3921, 5), sc3921Again = com.rtshop.story.ScyllaClues.migrate6(sc3921, 6);
+            com.rtshop.story.ScyllaClues.migrate6(sc3921Own, 5);
+            check("3.92.1 M-2 an installed scylla.json (5) with the 3.92.0 numbers gets boss 1%, fishing 0.1%, storm 0.8% at height 100; numbers the owner changed stay",
+                    sc3921Mig && !sc3921Again && Math.abs(sc3921.clues.get("thunder_scale").chance - 0.01) < 1e-12 && Math.abs(sc3921.clues.get("wet_logbook").chance - 0.001) < 1e-12
+                            && Math.abs(sc3921.clues.get("torn_hymn").chance - 0.008) < 1e-12 && sc3921.clues.get("torn_hymn").minY == 100 && sc3921.version == 6
+                            && sc3921Own.clues.get("thunder_scale").chance == 0.05 && sc3921Own.clues.get("wet_logbook").chance == 0.00005
+                            && sc3921Own.clues.get("torn_hymn").chance == 0.5 && sc3921Own.clues.get("torn_hymn").minY == 150,
+                    sc3921.clues.get("thunder_scale").chance + " " + sc3921.clues.get("wet_logbook").chance + " " + sc3921.clues.get("torn_hymn").chance + " " + sc3921.clues.get("torn_hymn").minY);
             a.getInventory().clearContent();
             com.rtshop.story.ScyllaClues.Clue coin = sc.clues.get("storm_coin");
             double keepCoin = coin.chance;
@@ -10155,15 +10178,18 @@ public final class SelfTest {
         for (int k = 0; k < 2000; k++) {
             noRareInNormalSingles &= com.rtshop.gacha.GachaConfig.gradeIndex(com.rtshop.gacha.Gacha.pull(t2, "weapon", "normal", 1, rng).get(0).grade) < 2;
         }
-        boolean guaranteed = true;
+        // 3.92.1 (M-3, 사용자 12-01): 10회 보장은 없다 — 한 번 뽑기로 희귀가 안 나오는 표에서는 10회 뽑기에서도 안 나온다
+        boolean noGuarantee = true;
         for (int k = 0; k < 200; k++) {
-            int best = 0;
-            for (var e : com.rtshop.gacha.Gacha.pull(t2, "weapon", "normal", 10, rng)) {
-                best = Math.max(best, com.rtshop.gacha.GachaConfig.gradeIndex(e.grade));
-            }
-            guaranteed &= best >= 2;
+            var ten = com.rtshop.gacha.Gacha.pull(t2, "weapon", "normal", 10, rng);
+            noGuarantee &= ten.size() == 10;
+            for (var e : ten) noGuarantee &= com.rtshop.gacha.GachaConfig.gradeIndex(e.grade) < 2;
         }
-        check("10 pulls always include a rare or better, even when single pulls can't give one", noRareInNormalSingles && guaranteed);
+        com.google.gson.JsonObject oldTen = t.toJson();
+        oldTen.addProperty("tenGuarantee", "rare");
+        check("3.92.1 M-3 the 10-pull guarantee is gone: ten pulls are ten single pulls (no forced rare), and an old gacha.json's tenGuarantee is neither read nor written",
+                noRareInNormalSingles && noGuarantee && !com.rtshop.gacha.Gacha.TEN_GUARANTEE && !t.toJson().has("tenGuarantee")
+                        && com.rtshop.gacha.GachaConfig.fromJson(oldTen).tenGuarantee.isEmpty() && com.rtshop.gacha.GachaConfig.defaults().tenGuarantee.isEmpty());
 
         // 실제 플레이어
         clear(a);

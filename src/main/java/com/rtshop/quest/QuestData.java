@@ -36,6 +36,11 @@ public final class QuestData extends SavedData {
         return players.computeIfAbsent(id, k -> new Progress());
     }
 
+    /** 3.92.1: 이 월드에 기록이 있는 모든 사람의 진행 (읽기만). */
+    public java.util.Collection<Progress> all() {
+        return java.util.Collections.unmodifiableCollection(players.values());
+    }
+
     public Progress peek(UUID id) {
         return players.get(id);
     }

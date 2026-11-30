@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-11-30 밤 — 3.92.0 까지 배포: 새 월드의 첫 지형부터 보스 잠금 · 결계 23곳, 야생 상자 · 펫 생물 · 히든 단서 · 맨손 캐기)
+# 이어받기 안내 (2026-12-01 아침 — 3.92.1 까지 배포: 햄스터 직접 소환 차단 · 히든 단서 확률 · 10연 보장 제거 · 성의 펫 · 잠금 건강 점검 / 그 앞 3.92.0: 새 월드의 첫 지형부터 보스 잠금 · 결계 23곳, 야생 상자 · 펫 생물 · 히든 단서 · 맨손 캐기)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -27,7 +27,7 @@
 [지금 상태]
 - 배포된 것은 3.92.0 까지야 (main · v5). 3.92.0 = B-1/B-3(보스 건축물 잠금을 새 월드의 첫 지형부터 · Bosses'Rise 5곳 + 세피라 3곳의 잠금과 결계) + L-1 ~ L-6(야생 상자 · 펫 생물 · 히든 단서 · 천장 · 가챠 성소 · 모드 아이템) + Q-1(퀘스트 완료 명령어) + 3.91.2(맨손 캐기).
 - (그 앞) 3.91.1 까지: 3.91.0 = 3.90.5(전체 점검의 오류 수정) + S-1(2장의 끝 = 말쿠트, 3장의 끝 = 게부라), 3.91.1 = 원정대원 이름 리아 → 세나.
-- 새 작업은 main 에서 새 가지 v5-next45 를 만들어서 해 줘.
+- 새 작업은 main 에서 새 가지 v5-next46 을 만들어서 해 줘.
 - 기본 시험의 화면 점검에서 늘 나오는 실패 5건(강화 룬 판 1건 · 마법 뽑기 4건)은 모드가 없는 환경이라 생기는 것이니 그대로 둬.
 
 [이번에 할 일]
@@ -92,6 +92,19 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   - 용어: Surveyor(조사대원), Survey Corps, the Order (of the Embers), Memory Gate, First Flame, Undying Ember, the Chronicle, Ashen Band, Captain Roran, Archivist Isabel, Elder Erwin, Oscar the Fisher, Bram the Smith, Haru the Town Clerk, name tag(명패), Hors, Helvar, Sirok, Skor, Nerakyss, Malkuth, Geburah, Chesed, Belloc, Orel, Isle of Dawn, Underworld Arena, King of the Furnace, Ignited Revenant, tomb chamber, Island of the Scale. "[모드] …" 머리와 `{key:…}` 는 그대로 둡니다.
 
 ## 4. 지금 상태
+
+- **(12-01 아침) 3.92.1 — M-1 ~ M-3 · P-1 · R-1** (worklist 12-01 06:34 ~ 06:44, 작업 가지 v5-next45).
+  M-1 햄스터: adorablehamsterpets 는 바이옴 스폰 말고도 **제 소환기(world/gen/CaveHamsterSpawner)** 로 동굴에 직접 넣는다 — 스폰 이벤트(FinalizeSpawn)를 거치지 않아 3.84 의 noNaturalSpawn 이 못 막았다 (ci-inspect/req3921.txt).
+  ① mob_rules.json `strictNoWild`(기본 adorablehamsterpets:*): 세계에 새로 들어온 길들이지 않은 것을 5틱 뒤 다시 보고 지움(`MobRules.onStrictJoin` · `strictSweep` — 그 자리에서 막지 않는 까닭: 모드가 펫을 다시 만들며 주인을 늦게 적을 수 있다).
+  남는 것: 주인 · 길들임 · 새끼 · rtshop 태그(뽑기 펫) · 스폰 알/명령어(FinalizeSpawn 의 비자연 방식에 `rtshop_spawn_ok` 표시) · 이름표 · NoAI.
+  ② `StructureRarity.noWildPets`: noNaturalSpawn + 펫 뽑기 목록(gacha.json 에서 읽음, 없으면 늑대 · 고양이 · 앵무새 · 시바 · 폭스하운드)을 forge:remove_spawns 로 **모든 바이옴의 스폰 목록에서 뺌** (데이터팩 data/rtshop/forge/biome_modifier/no_wild_pets.json).
+  M-2 scylla.json 6판: 보스 단서 1% · 낚시 0.1% · 폭풍 1분마다 0.8% · 높이 100 이상(사용자 답). 3.92.0 값 그대로일 때만 바꿈.
+  M-3 뽑기 10연 보장 제거 (`Gacha.TEN_GUARANTEE=false`, gacha.json 의 tenGuarantee 는 읽지도 쓰지도 않음, 편집 창의 칸 삭제). 도기 조각 보장(SherdPity)은 사용자가 유지하라고 함.
+  P-1 성 영역의 펫: `ZoneCreatures.keep` 에 ① 야생에 안 생기는 생물(noNaturalSpawn · 펫 목록)은 주인 표시가 없어도 남김 ② `tamedSomehow`(isTame/isTamed/getOwnerUUID … 반사 호출, 저장 자료의 Owner · Tame) 추가.
+  R-1 전체 검토에서 한 것: `story/StoryLockCheck`(단계별 생성/결계가 꺼져 있음 · 진행 없이 풀린 건축물 · 표식 주는 퀘스트가 없는 결계 → 서버 로그 · 운영자 접속 · `/rtshop staged` 에 노란 경고),
+  `/rtshop staged relock`(진행 없이 풀린 곳만 다시 잠금), `tools/audit_story.py`(퀘스트 사슬 감사 — 본편은 한 줄, 곁가지는 story_1_42 뿐, 문제 없음), Test3921(결계 표식이 그 보스 · 그 자리의 걸음보다 앞인지 선행 사슬로).
+  **검토에서 찾았지만 사용자 결정이 필요한 것** (요약에서 물음): 이야기 밖의 보스 — Iron's Spells 의 건축물 9곳(catacombs 의 Dead King · citadel · ice_spider_den · 마법사 탑들), BOMD 월드 보스 3종(11-29 에 드물게 남기기로 함),
+  1장의 바닐라 보스(위더 · 엔더 드래곤 · 워든 — 결계 없음, 누구나 바로 가능), 그리고 바닐라 장소(고대 도시 등)는 잠기지 않음.
 
 - **(11-30 밤) 3.92.0 — 새 월드에서 처음부터 제대로 (B-1 · B-2 · B-3) + 전리품 · 스폰 · 히든 단서 (L-1 ~ L-6) + Q-1 + 3.91.2 V-3** (worklist 요청 11-30 21:07 ~ 21:46, 작업 가지 v5-next44).
   사용자 증상: "모든 보스들이 스토리 진행도와 상관 없이 바로 스폰" · 결계 없이 그냥 싸울 수 있음 · 새로 만든 월드. **확인한 원인 둘**:

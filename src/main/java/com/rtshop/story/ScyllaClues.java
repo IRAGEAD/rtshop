@@ -85,7 +85,7 @@ public final class ScyllaClues {
     public int needed = 5;
     public int version = VERSION;
     /** 3: 3.78 의 새 확률 (뽑기 단서 0.05%, 낚시 단서 0.1% · 천장 없음). 4: 3.79 뽑기 단서도 천장 없음 (사용자 11-28 10:34). */
-    public static final int VERSION = 5;
+    public static final int VERSION = 6;
     public String rewardItem = "cataclysm:storm_eye";
     public String grantFlag = "seal_scylla";
     /** 단서를 다 모아도 이 표식(메인 스토리의 끝)이 있어야 폭풍이 열린다. 그 표식을 주는 퀘스트가 없으면 따지지 않는다. */
@@ -121,6 +121,9 @@ public final class ScyllaClues {
 
     /** 3.92.0 (사용자 11-30): 폭풍 속의 단서 0.2% (1분마다), 보스 · 낚시 단서 0.02%. */
     public static final double STORM_392 = 0.002, RARE_392 = 0.0002;
+    /** 3.92.1 (사용자 12-01 06:34): 보스 단서 1% · 낚시 단서 0.1% · 폭풍 속의 단서 1분마다 0.8%, 높이 100 이상 (전에는 200). */
+    public static final double BOSS_3921 = 0.01, FISH_3921 = 0.001, STORM_3921 = 0.008;
+    public static final int STORM_Y_3921 = 100;
 
     static Map<String, Clue> defaults() {
         Map<String, Clue> m = new LinkedHashMap<>();
@@ -132,15 +135,16 @@ public final class ScyllaClues {
         hint(a, "*", "그런 돈은 처음 보는데. 품삯을 '돌아와서 치른다'니, 못 돌아온 배의 돈이겠구먼.");
         hint(a, "cleric", "여덟 갈래라. 일곱이 아니고? …세어 보니 정말 여덟이군.");
         m.put(a.id, a);
-        Clue b = clue("thunder_scale", "번개 맞은 비늘", "잠든 수호자의 재 속에서 나온 비늘. 아직도 찌릿하다. 수호자의 것이 아니다. 누군가 그 곁을 다녀갔다.", "boss", "", RARE_392);
+        Clue b = clue("thunder_scale", "번개 맞은 비늘", "잠든 수호자의 재 속에서 나온 비늘. 아직도 찌릿하다. 수호자의 것이 아니다. 누군가 그 곁을 다녀갔다.", "boss", "", BOSS_3921);
         hint(b, "*", "수호자 곁에서 나왔다고? 그럼 그 폭풍이 봉인마다 들렀다는 얘기 아닌가. 뭘 찾느라고.");
         hint(b, "fisherman", "이 비늘… 물고기 것이 아니야. 훨씬 큰 것. 폭풍 속에서 딱 한 번 본 적 있네. 번개인 줄 알았지.");
         m.put(b.id, b);
-        Clue c = clue("torn_hymn", "찢긴 뱃노래", "뇌우가 치던 밤, 높은 곳의 바람에 실려 날아든 악보. 제목만 온전하다: 「마중 가는 노래」. 가사에 사람 이름이 들어갈 자리만 전부 비어 있다.", "storm_height", "", STORM_392);
+        Clue c = clue("torn_hymn", "찢긴 뱃노래", "뇌우가 치던 밤, 높은 곳의 바람에 실려 날아든 악보. 제목만 온전하다: 「마중 가는 노래」. 가사에 사람 이름이 들어갈 자리만 전부 비어 있다.", "storm_height", "", STORM_3921);
+        c.minY = STORM_Y_3921;
         hint(c, "*", "이 가락, 들어 본 것 같은데… 폭풍 치는 밤이면 바다 쪽에서 들리는 그거 아닌가?");
         hint(c, "librarian", "이름 자리만 비어 있네요. 지운 게 아니에요. 잉크가 닿은 적이 없어요. 부르려던 이름을 잊은 사람이 적은 악보예요.");
         m.put(c.id, c);
-        Clue d = clue("wet_logbook", "젖은 항해일지 조각", "바다에서 낚아 올린, 소금에 절은 종이. \"여덟 번째 함대, 폭풍의 눈 안에 닻을 내림. 제독께서 이르시길, 누가 오는지는 잊었으나 맞을 채비는 풀지 말라 하심.\"", "fish", "ocean", RARE_392); // 3.78: 1% → 0.1%, 3.92: 0.02% 천장 없음 (예전 180)
+        Clue d = clue("wet_logbook", "젖은 항해일지 조각", "바다에서 낚아 올린, 소금에 절은 종이. \"여덟 번째 함대, 폭풍의 눈 안에 닻을 내림. 제독께서 이르시길, 누가 오는지는 잊었으나 맞을 채비는 풀지 말라 하심.\"", "fish", "ocean", FISH_3921); // 3.78: 1% → 0.1%, 3.92: 0.02%, 3.92.1: 0.1% 천장 없음 (예전 180)
         hint(d, "fisherman", "폭풍의 눈 안에 닻을 내린다고? 미친 소리… 라고 하고 싶은데, 눈 안은 잔잔하긴 하지. 거기 천 년 있을 수 있다면 말이야.");
         hint(d, "*", "여덟 번째 함대? 왕국은 일곱이었다던데. 여덟째 나라의 배라는 건가.");
         m.put(d.id, d);
@@ -217,7 +221,8 @@ public final class ScyllaClues {
                 boolean m3 = migrate3(s, ver);
                 boolean m4 = migrate4(s, ver);
                 boolean m5 = migrate5(s, ver);
-                if (m3 || m4 || m5) {
+                boolean m6 = migrate6(s, ver);
+                if (m3 || m4 || m5 || m6) {
                     Files.writeString(f, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(s.toJson()), StandardCharsets.UTF_8);
                     RtShop.LOGGER.info("[rtshop] scylla.json 을 새 판({})으로 바꿨습니다 (3.78: 뽑기 단서 0.05%, 낚시 단서 0.1% · 천장 없음 / 3.79: 뽑기 단서 천장 없음).", VERSION);
                 }
@@ -282,6 +287,28 @@ public final class ScyllaClues {
         }
         s.version = VERSION;
         return true;
+    }
+
+    /**
+     * 3.92.1 (version 6, 사용자 12-01 M-2): 3.92.0 의 값 그대로인 단서를 새 값으로 — 보스 0.02% → 1%, 낚시 0.02% → 0.1%,
+     * 폭풍 0.2% → 0.8% · 높이 200 → 100. 운영자가 다른 값으로 고쳐 둔 단서는 그대로 둔다. 바꾼 게 있으면(버전 포함) true.
+     */
+    public static boolean migrate6(ScyllaClues s, int ver) {
+        if (ver >= 6) return false;
+        for (Clue c : s.clues.values()) {
+            if ("boss".equals(c.source) && same(c.chance, RARE_392)) c.chance = BOSS_3921;
+            else if ("fish".equals(c.source) && same(c.chance, RARE_392)) c.chance = FISH_3921;
+            else if ("storm_height".equals(c.source)) {
+                if (same(c.chance, STORM_392)) c.chance = STORM_3921;
+                if (c.minY == 200) c.minY = STORM_Y_3921;
+            }
+        }
+        s.version = VERSION;
+        return true;
+    }
+
+    private static boolean same(double a, double b) {
+        return Math.abs(a - b) < 1e-12;
     }
 
     private static String str(JsonObject o, String k, String d) {

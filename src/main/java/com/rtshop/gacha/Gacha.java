@@ -157,7 +157,8 @@ public final class Gacha {
             }
             out.add(pickIn(g.get(gi), rng));
         }
-        int min = GachaConfig.gradeIndex(c.tenGuarantee);
+        // 3.92.1 (M-3, 사용자 12-01 "뽑기 10연 보장은 없애고"): 10회 뽑기는 한 번 뽑기 열 번과 똑같다 — 보장 등급으로 바꿔 주지 않는다.
+        int min = TEN_GUARANTEE ? GachaConfig.gradeIndex(c.tenGuarantee) : -1;
         if (n >= 10 && min >= 0) {
             boolean ok = false;
             for (GachaConfig.Entry e : out) {
@@ -180,6 +181,9 @@ public final class Gacha {
         }
         return out;
     }
+
+    /** 3.92.1 (M-3): 10회 뽑기의 등급 보장은 없앴다 (gacha.json 의 tenGuarantee 칸은 더 읽지도 쓰지도 않는다). */
+    public static final boolean TEN_GUARANTEE = false;
 
     // ------------------------------------------------------------------ 아이템
 
@@ -646,7 +650,7 @@ public final class Gacha {
         o.addProperty("canEdit", canEdit(p));
         o.addProperty("shop", ShopServer.shops().get(c.shop) != null);
         o.addProperty("shards", count(p, ModItems.SHARD.get()));
-        o.addProperty("tenGuarantee", c.tenGuarantee);
+        o.addProperty("tenGuarantee", TEN_GUARANTEE ? c.tenGuarantee : "");   // 창은 빈 값이면 보장 줄을 그리지 않는다
         o.addProperty("exchangeEnabled", c.exchangeEnabled);
         JsonObject locked = new JsonObject();   // 3.84: 아직 닫힌 뽑기 종류 → 장 이름
         for (String cat : GachaConfig.CATEGORIES) {

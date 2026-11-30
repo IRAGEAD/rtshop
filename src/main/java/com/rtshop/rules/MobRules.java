@@ -90,6 +90,12 @@ public final class MobRules {
          */
         public boolean petPoolNoNaturalSpawn = true;
         /**
+         * 3.92.1 (M-1, 사용자 12-01 "adorable hamster 모드의 모든 생물들의 야생 스폰을 막고"): 여기 적은 모드의 생물은 **어느 길로도** 야생으로 세계에 들어오지 못한다.
+         * 햄스터 모드는 바이옴 스폰 말고도 제 소환기(CaveHamsterSpawner)로 동굴에 햄스터를 직접 넣는데, 그 길은 스폰 이벤트를 거치지 않아 noNaturalSpawn 이 막지 못했다.
+         * 세계에 새로 들어오는 순간에 본다 — 남는 것: 주인이 있는 것 · 길들인 것 · 새끼 · RT Shop 이 부른 것(뽑기 펫) · 스폰 알 · 명령어 · 이름표 붙인 것 · AI 를 끈 것(장식).
+         */
+        public final List<String> strictNoWild = new ArrayList<>(List.of("adorablehamsterpets:*"));
+        /**
          * 3.87 (사용자 11-29 10:10 "마인크래프트 기본 몹들의 스폰률을 살짝 하향"): 한 사람 둘레에 저절로 생기는 몬스터 수 상한의 배율 (1 = 바닐라 70마리, 0.8 = 56마리).
          * 몬스터 칸은 스폰 시도가 남아돌아 늘 상한까지 차므로, 몹마다 확률로 막는 것으로는 둘레의 수가 거의 줄지 않는다 → 상한을 낮춘다.
          * 모드 몹은 이미 modMobKeep 으로 드물어 둘레의 몬스터는 거의 바닐라 몹이다 (모드 몹도 같은 상한을 쓰므로 함께 조금 줄어든다).
@@ -132,6 +138,7 @@ public final class MobRules {
             o.add("neverSpawn", arr(neverSpawn));
             o.add("noNaturalSpawn", arr(noNaturalSpawn));
             o.addProperty("petPoolNoNaturalSpawn", petPoolNoNaturalSpawn);
+            o.add("strictNoWild", arr(strictNoWild));
             return o;
         }
     }
@@ -220,6 +227,10 @@ public final class MobRules {
                 list(o, "neverSpawn", c.neverSpawn);
                 list(o, "noNaturalSpawn", c.noNaturalSpawn);
                 if (o.has("petPoolNoNaturalSpawn")) c.petPoolNoNaturalSpawn = o.get("petPoolNoNaturalSpawn").getAsBoolean();
+                if (o.has("strictNoWild")) {
+                    c.strictNoWild.clear();
+                    list(o, "strictNoWild", c.strictNoWild);
+                }
                 if (!o.has("noNaturalSpawn")) {
                     // 3.84 앞의 파일: hollow 는 줄이지 않던 것(exempt)에서 빼고 60% 로, 난폭한 심연꾼은 5% 로 (운영자가 적은 다른 줄은 그대로)
                     c.spawnExempt.removeIf(x -> x.trim().equalsIgnoreCase("hollow"));
@@ -227,7 +238,7 @@ public final class MobRules {
                     c.keepByName.putIfAbsent("deepling_brute", 0.05);
                 }
                 boolean noCap = !o.has("spawn") || !o.getAsJsonObject("spawn").has("monsterCapScale");
-                if (!o.has("neverSpawn") || !o.has("noNaturalSpawn") || noCap || !o.has("petPoolNoNaturalSpawn")) {
+                if (!o.has("neverSpawn") || !o.has("noNaturalSpawn") || noCap || !o.has("petPoolNoNaturalSpawn") || !o.has("strictNoWild")) {
                     // 3.81 앞의 파일: 기본 neverSpawn 을 더해 다시 쓴다 (다른 값은 읽은 그대로). 3.84 앞의 파일: 기본 noNaturalSpawn 도. 3.87 앞의 파일: monsterCapScale 칸
                     Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(c.toJson()), StandardCharsets.UTF_8);
                 }
@@ -296,6 +307,67 @@ public final class MobRules {
         if (id == null) return false;
         if (l.contains(id.toString()) || l.contains(id.getNamespace() + ":*")) return true;
         return get().petPoolNoNaturalSpawn && petPool().contains(id.toString());
+    }
+
+    /** 점검용: strictNoWild 로 막은 수. */
+    public static int strictBlockedForTest;
+    public static final String SPAWN_OK = "rtshop_spawn_ok";
+
+    public static boolean strict(EntityType<?> type) {
+        List<String> l = get().strictNoWild;
+        if (l.isEmpty()) return false;
+        ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(type);
+        return id != null && (l.contains(id.toString()) || l.contains(id.getNamespace() + ":*"));
+    }
+
+    /** 이 생물은 야생이 아닌 길로 왔는가 (strictNoWild 가 들여보내는 것). */
+    public static boolean strictAllowed(net.minecraft.world.entity.Mob m) {
+        if (m.getPersistentData().getBoolean(SPAWN_OK) || m.isBaby() || m.hasCustomName() || m.isNoAi() || m.isPassenger() || m.isVehicle()) return true;
+        for (String t : m.getTags()) if (t.startsWith("rtshop")) return true;
+        if (m instanceof net.minecraft.world.entity.OwnableEntity o && o.getOwnerUUID() != null) return true;
+        return m instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame();
+    }
+
+    private static final List<net.minecraft.world.entity.Mob> STRICT_PENDING = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /**
+     * 3.92.1 (M-1): strictNoWild 의 생물이 세계에 새로 들어오는 순간 (저장돼 있던 것을 불러오는 것은 건드리지 않는다).
+     * 그 자리에서 막지 않고 잠깐(5틱) 뒤에 다시 본다 — 그 모드가 펫을 다시 만들어 내면서(던졌다 받기 · 어깨에서 내려놓기 · 숨바꼭질) 주인을 조금 늦게 적어도
+     * 사람의 펫이 사라지지 않게. 그때도 주인이 없고 야생이면 지운다 (떨어뜨리는 것 없이).
+     */
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onStrictJoin(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
+        try {
+            if (event.loadedFromDisk() || event.getLevel().isClientSide() || !(event.getEntity() instanceof net.minecraft.world.entity.TamableAnimal m)) return;
+            if (!strict(m.getType()) || strictAllowed(m)) return;
+            STRICT_PENDING.add(m);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @SubscribeEvent
+    public static void onStrictTick(net.minecraftforge.event.TickEvent.ServerTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END || STRICT_PENDING.isEmpty()) return;
+        strictSweep(5);
+    }
+
+    /** 기다리던 것 가운데 minAge 틱이 지난 것을 다시 보고, 여전히 야생이면 지운다. 지운 수. */
+    public static int strictSweep(int minAge) {
+        int n = 0;
+        for (net.minecraft.world.entity.Mob m : STRICT_PENDING) {
+            try {
+                if (m.isAlive() && !m.isRemoved() && m.tickCount < minAge) continue;
+                STRICT_PENDING.remove(m);
+                if (!m.isAlive() || m.isRemoved() || !strict(m.getType()) || strictAllowed(m)) continue;
+                m.ejectPassengers();
+                m.discard();
+                strictBlockedForTest++;
+                n++;
+            } catch (Throwable t) {
+                STRICT_PENDING.remove(m);
+            }
+        }
+        return n;
     }
 
     private static volatile java.util.Set<String> petPool = java.util.Set.of();
@@ -402,6 +474,7 @@ public final class MobRules {
     public static void onSpawn(MobSpawnEvent.FinalizeSpawn event) {
         try {
             MobSpawnType t = event.getSpawnType();
+            if (!naturalWay(t) && strict(event.getEntity().getType())) event.getEntity().getPersistentData().putBoolean(SPAWN_OK, true);   // 3.92.1: 스폰 알 · 명령어 · 번식 …
             if (naturalWay(t) && noNaturalSpawn(event.getEntity().getType())) {   // 3.84: 펫 모드의 생물은 저절로 생기지 않는다
                 event.setSpawnCancelled(true);
                 petSpawnBlockedForTest++;

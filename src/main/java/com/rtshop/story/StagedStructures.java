@@ -302,8 +302,16 @@ public final class StagedStructures {
                         boolean open = un.contains(id) || !active();
                         ctx.getSource().sendSuccess(() -> Component.literal((open ? " ✔ " : " ✖ ") + id).withStyle(open ? ChatFormatting.GREEN : ChatFormatting.GRAY), false);
                     }
+                    // 3.92.1 (R-1): 잠금 · 결계가 조용히 꺼져 있거나 진행과 상관없이 풀린 곳이 있으면 여기서도 알린다
+                    boolean en = ctx.getSource().getEntity() instanceof ServerPlayer sp && StoryText.en(sp);
+                    for (String[] w : StoryLockCheck.problems(server)) ctx.getSource().sendSuccess(() -> Component.literal("⚠ " + w[en ? 1 : 0]).withStyle(ChatFormatting.YELLOW), false);
                     return 1;
                 })
+                .then(Commands.literal("relock").executes(ctx -> {
+                    int n = relock(ctx.getSource().getServer());
+                    ctx.getSource().sendSuccess(() -> Component.translatable("rtshop.staged.relocked", n), true);
+                    return n;
+                }))
                 .then(Commands.literal("unlock").then(Commands.argument("structure", com.mojang.brigadier.arguments.StringArgumentType.greedyString())
                         .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
                                 java.util.stream.Stream.concat(java.util.stream.Stream.of("all"), get().structures.keySet().stream()), b))
@@ -328,6 +336,55 @@ public final class StagedStructures {
                             ctx.getSource().sendSuccess(() -> Component.literal((r ? "✖ " : "- ") + id), true);
                             return r ? 1 : 0;
                         })))));
+    }
+
+    // ------------------------------------------------------------------ 3.92.1 (R-1): 진행과 상관없이 풀린 곳
+
+    /** 이 월드의 누군가가 이 건축물을 정말 풀 만큼 진행했는가 (표식을 가졌거나, 그 자리로 가는 퀘스트를 받았거나 끝냈다). */
+    private static boolean earned(MinecraftServer server, String id, String flag) {
+        List<QuestDef> leading = new ArrayList<>();
+        if (flag.isEmpty()) {
+            for (QuestDef q : QuestManager.loaded().quests.values()) {
+                for (QuestDef.Objective ob : q.objectives) {
+                    if (ob.type == QuestDef.Type.STRUCTURE && ob.target.equals(id)) {
+                        leading.add(q);
+                        break;
+                    }
+                }
+            }
+        }
+        for (com.rtshop.quest.QuestData.Progress pr : com.rtshop.quest.QuestData.get(server).all()) {
+            if (!flag.isEmpty()) {
+                if (pr.flags.contains(flag)) return true;
+                continue;
+            }
+            for (QuestDef q : leading) if (pr.completed.contains(q.id) || pr.active.containsKey(q.id)) return true;
+        }
+        return false;
+    }
+
+    /**
+     * 풀려 있는데 이 월드의 누구도 거기까지 진행하지 않은 건축물 — `/rtshop staged unlock all` 을 썼거나 진행 기록만 지운 월드.
+     * 이런 곳은 처음부터 새 땅에 생기므로("보스가 진행과 상관없이 나온다") 운영자에게 알리고, `/rtshop staged relock` 으로 다시 잠근다.
+     */
+    public static List<String> unearned(MinecraftServer server) {
+        List<String> out = new ArrayList<>();
+        if (server == null || !active()) return out;
+        Set<String> un = data(server).unlocked;
+        for (Map.Entry<String, String> e : get().structures.entrySet()) {
+            if (un.contains(e.getKey()) && !earned(server, e.getKey(), e.getValue())) out.add(e.getKey());
+        }
+        return out;
+    }
+
+    /** 진행과 상관없이 풀린 곳을 다시 잠근다. 다시 잠근 수. */
+    public static int relock(MinecraftServer server) {
+        List<String> ids = unearned(server);
+        if (ids.isEmpty()) return 0;
+        data(server).unlocked.removeAll(ids);
+        data(server).setDirty();
+        recompute(server);
+        return ids.size();
     }
 
     /** 점검용 */
