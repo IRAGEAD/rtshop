@@ -31,15 +31,29 @@ public final class PartyConfig {
      */
     public final java.util.Map<String, Double> bossHealthMul = new java.util.LinkedHashMap<>();
     /**
-     * 보스별 체력 배율의 기본값 — 사용자가 체력 표(docs/boss_health_3904.md)를 보고 정한 값 (11-30 10:4x):
-     * 선장 카스(밤의 망령) 300 → 240 (×0.8, 「라」), 위더 600 → 450 (×0.75). 나머지는 그대로 (일루저너 1,000 도 유지).
+     * 보스별 체력 배율의 기본값 — 사용자가 체력 표(docs/boss_health_3904.md)를 보고 정한 값.
+     * (11-30 10:2x) 선장 카스(밤의 망령) 300 → 240 (×0.8, 「라」), 위더 600 → 450 (×0.75), 일루저너 1,000 은 유지.
+     * (11-30 10:4x, Q-6 "1장의 보스들에 비해 후반의 보스들의 체력이 더 낮은 것 같은데" → 「다 · 뒤로 갈수록 뚜렷이」)
+     * 2장의 보스 ×2 · 3장의 보스 ×2.5 (네라키스는 방어 20 이라 그대로) · 4장의 보스 ×1.3 · 종장의 이그니스 ×1.6.
+     * 여러 장에 나오는 위더 · 워든과 엔더 드래곤 · 엘더 가디언 · 스킬라 · 월드 보스는 그대로.
      */
     public static java.util.Map<String, Double> defaultBossHealthMul() {
         java.util.Map<String, Double> m = new java.util.LinkedHashMap<>();
         m.put("bosses_of_mass_destruction:lich", 0.8);
         m.put("minecraft:wither", 0.75);
+        for (String id : CHAPTER2_BOSSES) m.put(id, 2.0);
+        for (String id : CHAPTER3_BOSSES) m.put(id, 2.5);
+        for (String id : CHAPTER4_BOSSES) m.put(id, 1.3);
+        m.put("cataclysm:ignis", 1.6);
         return m;
     }
+
+    /** 장별 보스 (이야기 퀘스트가 잡으라고 하는 순서, quests/story.json). */
+    public static final List<String> CHAPTER2_BOSSES = List.of("mowziesmobs:ferrous_wroughtnaut", "block_factorys_bosses:underworld_knight", "block_factorys_bosses:sandworm",
+            "mowziesmobs:frostmaw", "block_factorys_bosses:yeti", "mowziesmobs:sculptor", "block_factorys_bosses:infernal_dragon", "mowziesmobs:umvuthi");
+    public static final List<String> CHAPTER3_BOSSES = List.of("aquamirae:maze_mother", "aquamirae:captain_cornelia");
+    public static final List<String> CHAPTER4_BOSSES = List.of("cataclysm:netherite_monstrosity", "cataclysm:ancient_remnant", "cataclysm:the_harbinger",
+            "cataclysm:the_leviathan", "cataclysm:ender_guardian", "cataclysm:maledictus");
     /** 일반 몹 처치 목표를 함께 채우는 파티원 거리 (블록). */
     public int shareRadius = 64;
     /** 파티원끼리 PvP 피해를 막는다. */
