@@ -110,6 +110,9 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   **검토가 찾은 진짜 막다른 길 (4장)**: 4_02a · 4_03 · 4_07a · 4_08 · 4_12a · 4_13 · 4_17a · 4_21a · 4_22 · 4_24a 는 구조물 목표(STRUCTURE) 없이 결계가 걸린 건축물 **안을 살펴보라**고만 하는데,
   표식은 그 뒤 걸음에서야 받는다 → 결계(structureTick)가 밀어내 끝낼 수 없었다 (사용자가 아직 4장을 해 보지 않아 드러나지 않음). `QuestManager.questLeadsTo` 가 그 자리에서 할 일(목표의 @자리)이 있는 걸음도
   그 자리로 보낸 것으로 치게 고침 (Test3921.placeWalks).
+  **D-1 의 목록이 드러낸 구멍**: 야생 상자에서 Artifacts 43종 · Iron's Spells 반지/재료 · TaCZ 총(보너스 상자) · crittersandcompanions:clam 이 그대로 나오고 있었다 — 금지 목록(lootBan)에 든 것까지.
+  우리 전리품 수정자(rtshop:loot_rules)가 그 모드들의 "상자에 더하는" 수정자보다 **먼저** 돌았기 때문 (3.6x 부터 있던 구멍). `StructureRarity.lootRulesLast`: 가장 위에 얹는 데이터팩의
+  data/forge/loot_modifiers/global_loot_modifiers.json 에 rtshop:loot_rules 를 한 번 더 적어 목록의 끝으로 옮김 (Forge 는 다시 적힌 항목을 끝으로 옮긴다). Test3921.lootList 가 목록의 상자 아이템 전부를 규칙에 다시 대 본다.
   D-1 `LootRules.exportItems`: 규칙을 적용한 뒤 야생 상자 · 보통 몹 · 보스가 실제로 주는 아이템을 표마다 150번 열어 config/rtshop/export/loot_items.txt 로 (모드팩 시험이 ci-fullpack-screenshots 가지에 올림) — 사용자에게 파일로 보냄.
 
 - **(11-30 밤) 3.92.0 — 새 월드에서 처음부터 제대로 (B-1 · B-2 · B-3) + 전리품 · 스폰 · 히든 단서 (L-1 ~ L-6) + Q-1 + 3.91.2 V-3** (worklist 요청 11-30 21:07 ~ 21:46, 작업 가지 v5-next44).

@@ -160,7 +160,9 @@ final class Test3921 {
             return;
         }
         java.nio.file.Path f = net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get().resolve("rtshop").resolve("export").resolve("loot_items.txt");
-        boolean ok = false, books = true;
+        boolean ok = false;
+        // 끝에서 끝까지: 다른 모드의 수정자가 뒤에 더한 것까지 포함해, 상자에서 나온 것 가운데 금지된 것이 하나도 없어야 한다
+        List<String> leaked = new ArrayList<>();
         try {
             List<String> lines = java.nio.file.Files.readAllLines(f);
             ok = lines.size() > 20;
@@ -168,12 +170,19 @@ final class Test3921 {
             for (String l : lines) {
                 if (l.startsWith("## 1.")) inChests = true;
                 else if (l.startsWith("## 2.")) inChests = false;
-                if (inChests && l.startsWith("minecraft:enchanted_book")) books = false;
+                int cut = l.indexOf(" — ");
+                if (!inChests || cut <= 0 || l.startsWith("#")) continue;
+                ResourceLocation id = ResourceLocation.tryParse(l.substring(0, cut));
+                net.minecraft.world.item.Item it = id == null ? null : ForgeRegistries.ITEMS.getValue(id);
+                if (it == null || it == net.minecraft.world.item.Items.AIR) continue;
+                net.minecraft.world.item.ItemStack st = new net.minecraft.world.item.ItemStack(it);
+                if (com.rtshop.rules.ItemPolicy.chestBanned(st) || com.rtshop.rules.ItemPolicy.lootBanned(st, false)) leaked.add(id.toString());
             }
         } catch (Throwable ignored) {
         }
-        check("3.92.1 D-1 config/rtshop/export/loot_items.txt lists what wild chests, mobs and bosses really give (no enchanted books among the chest items)",
-                ok && books && n[0] > 10 && n[1] > 10, n[0] + " chest items, " + n[1] + " mob items, " + n[2] + " boss items in " + (System.currentTimeMillis() - t0) + " ms");
+        check("3.92.1 D-1 config/rtshop/export/loot_items.txt lists what wild chests, mobs and bosses really give — and nothing banned comes out of a wild chest, even what other mods' loot modifiers add (our rules run last)",
+                ok && leaked.isEmpty() && n[0] > 10 && n[1] > 10,
+                n[0] + " chest items, " + n[1] + " mob items, " + n[2] + " boss items in " + (System.currentTimeMillis() - t0) + " ms; leaked " + leaked.size() + " " + leaked.subList(0, Math.min(12, leaked.size())));
     }
 
     // ------------------------------------------------------------------ R-1: 1장의 바닐라 보스 (위더 · 워든 · 엔드)

@@ -228,6 +228,7 @@ public final class StructureRarity {
             Files.writeString(root.resolve("pack.mcmeta"),
                     "{\"pack\":{\"pack_format\":15,\"description\":\"RT Shop: 보스 구조물을 드물게 · 끈 구조물\"}}", StandardCharsets.UTF_8);
             int n = noWildPets(root);   // 3.92.1 (M-1): 구조물 설정과 상관없이
+            n += lootRulesLast(root);
             if (!c.enabled) return n;
             java.util.Set<String> mods = new java.util.LinkedHashSet<>(c.mods.keySet());
             for (String o : c.off) mods.add(o.contains(":") ? o.substring(0, o.indexOf(':')) : o);
@@ -294,6 +295,24 @@ public final class StructureRarity {
             return n;
         } catch (Exception ex) {
             RtShop.LOGGER.warn("[rtshop] 구조물 데이터팩을 만들지 못했습니다: {}", ex.toString());
+            return 0;
+        }
+    }
+
+    /**
+     * 3.92.1 (D-1 의 목록이 드러낸 구멍): RT Shop 의 전리품 규칙(rtshop:loot_rules)을 **맨 마지막**에 돌게 한다.
+     * 전리품 수정자는 global_loot_modifiers.json 에 적힌 순서대로 도는데, 우리 것이 Artifacts · Iron's Spells · TaCZ … 의 "상자에 물건을 더하는" 수정자보다 먼저 돌아
+     * 그들이 뒤에 넣은 물건(유물 · 반지 · 총 · 금지한 모드의 물건)은 걸러지지 않았다 — 금지 목록(lootBan)도, 야생 상자 규칙도.
+     * Forge 는 뒤에 읽는 팩이 같은 항목을 다시 적으면 그 항목을 목록의 끝으로 옮기므로, 가장 위에 얹는 이 데이터팩에 한 번 더 적는다. 쓴 파일 수.
+     */
+    static int lootRulesLast(Path root) {
+        try {
+            Path dest = root.resolve("data").resolve("forge").resolve("loot_modifiers").resolve("global_loot_modifiers.json");
+            Files.createDirectories(dest.getParent());
+            Files.writeString(dest, "{\"replace\":false,\"entries\":[\"rtshop:loot_rules\"]}", StandardCharsets.UTF_8);
+            return 1;
+        } catch (Throwable t) {
+            RtShop.LOGGER.warn("[rtshop] 전리품 규칙을 마지막에 돌게 하는 데이터팩을 만들지 못했습니다: {}", t.toString());
             return 0;
         }
     }
