@@ -280,7 +280,8 @@ public class LootRules extends LootModifier {
             if (path.startsWith("blocks/") || path.startsWith("entities/") || path.startsWith("gameplay/") || path.contains("archaeology")) return false;
             // 발전 과제의 보상 · 시작 꾸러미 같은 '주는' 표는 상자와 같은 모양(ORIGIN + 사람)이라 이름으로 가린다 (모드의 안내서 등이 사라지지 않게)
             if (path.contains("reward") || path.contains("advancement") || path.contains("gift") || path.contains("starter") || path.contains("grant")) return false;
-            if (id.getNamespace().equals(RtShop.MODID) || id.getNamespace().equals("spiral_abyss")) return false;
+            // RT Shop 의 표(rtshop · 층 상자 보상 rtshop_abyss …)와 나선 비경의 표는 운영자가 정한 보상이다
+            if (id.getNamespace().startsWith(RtShop.MODID) || id.getNamespace().equals("spiral_abyss")) return false;
             if (ctx.hasParam(LootContextParams.DAMAGE_SOURCE) || ctx.hasParam(LootContextParams.TOOL) || ctx.hasParam(LootContextParams.BLOCK_STATE)) return false;
             return ctx.hasParam(LootContextParams.ORIGIN);
         } catch (Throwable t) {

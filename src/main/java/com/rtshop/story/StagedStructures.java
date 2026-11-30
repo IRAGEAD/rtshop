@@ -254,7 +254,7 @@ public final class StagedStructures {
         blocked0 = BLOCKED.get();
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGHEST)
     public static void onStarted(ServerStartedEvent event) {
         askedWhileStarting = ASKED.get() - asked0;
         blockedWhileStarting = BLOCKED.get() - blocked0;

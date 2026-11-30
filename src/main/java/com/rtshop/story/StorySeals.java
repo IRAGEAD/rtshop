@@ -466,7 +466,8 @@ public final class StorySeals {
             Seal s = ofBoss(boss);
             if (s != null && !passes(p, s)) {
                 event.setCanceled(true);
-                pushAway(p, boss.position(), s);
+                if (ledTo(p, s)) tell(p, s);   // 3.92.0: 퀘스트가 그 자리로 보낸 사람은 밀어내지 않는다 (서로 다치지 않는 것은 그대로)
+                else pushAway(p, boss.position(), s);
             }
             return;
         }
@@ -497,12 +498,21 @@ public final class StorySeals {
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(40),
                     e -> e.isAlive() && live.contains(BossIntros.id(e)))) {
                 Seal s = c.byBoss.get(BossIntros.id(e));
-                if (s != null && e.distanceTo(p) < s.radius && !passes(p, s)) {
+                if (s != null && e.distanceTo(p) < s.radius && !passes(p, s) && !ledTo(p, s)) {
                     pushAway(p, e.position(), s);
                     break;
                 }
             }
         }
+    }
+
+    /**
+     * 3.92.0: 지금 퀘스트가 이 결계의 구조물로 보냈는가 (그 자리를 처음 찾아가 살펴보는 걸음). 그런 사람은 구조물에서도 보스 곁에서도 밀어내지 않는다 —
+     * 보스가 그 자리에 서 있는 건축물(Bosses'Rise 등)에서 살펴볼 것에 다가가지 못하면 걸음을 끝낼 수 없다. 보스와 서로 다치지 않는 것은 그대로다.
+     */
+    public static boolean ledTo(ServerPlayer p, Seal s) {
+        for (String st : s.structures) if (QuestManager.questLeadsTo(p, st)) return true;
+        return false;
     }
 
     /** 표식 없이 결계 구조물 안에 들어온 사람을 밖으로 민다. */

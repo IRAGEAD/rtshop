@@ -104,9 +104,14 @@ final class Test392 {
             for (StorySeals.Seal s : StorySeals.defaults().values()) {
                 for (String st : s.structures) if (!staged.contains(st)) bad.add(s.flag + ": " + st + " is not staged");
             }
+            int on = 0;
             for (StorySeals.Seal s : c.seals.values()) {
-                if (!StorySeals.active(s)) bad.add(s.id + ": the seal is off (no quest grants " + s.flag + ")");
+                // 그 보스의 모드가 없으면 그 걸음(퀘스트)도 없어 결계가 꺼져 있다 (예: 환술사 모드가 없는 기본 시험) — 모드가 있을 때만 따진다
+                String bm = s.bosses.isEmpty() ? "minecraft" : s.bosses.get(0).substring(0, s.bosses.get(0).indexOf(':'));
+                if (StorySeals.active(s)) on++;
+                else if (bm.equals("minecraft") || ModList.get().isLoaded(bm)) bad.add(s.id + ": the seal is off (no quest grants " + s.flag + ")");
             }
+            SelfTest.info("3.92 B-1 seals that are on: " + on + " / " + c.seals.size());
             for (String[] w : WALKS) {
                 StorySeals.Seal s = c.seals.get(w[0]);
                 QuestDef visit = QuestManager.loaded().quests.get(w[1]), kill = QuestManager.loaded().quests.get(w[2]);
@@ -143,6 +148,15 @@ final class Test392 {
             boolean migrated = QuestManager.migrateStory12(a), again = QuestManager.migrateStory12(a);
             boolean refilled = StorySeals.passes(a, mal);
             QuestManager.reset(a);
+            // 그 자리로 보내는 걸음을 받은 사람은 밀려나지 않는다 (ledTo) — 다른 결계의 자리는 그대로 막힌다
+            QuestManager.reset(a);
+            boolean notLed = !StorySeals.ledTo(a, mal);
+            QuestManager.forceCompleteChain(a, "story_2_24i");
+            boolean took = QuestManager.accept(a, "story_2_24j", QuestManager.loaded().quests.get("story_2_24j").giver);
+            boolean led = !ModList.get().isLoaded("fdbosses") || (took && StorySeals.ledTo(a, mal) && !StorySeals.passes(a, mal) && !StorySeals.ledTo(a, c.seals.get("geburah")));
+            String ledDetail = notLed + " " + took + " " + led;
+            QuestManager.reset(a);
+            check("3.92 B-1 a player whose quest leads to a sealed place is not pushed out of it (still cannot fight there); other sealed places stay shut", notLed && led, ledDetail);
             // Q-1: 퀘스트 완료 명령어는 앞 단계까지 함께 끝낸다 (표식 포함)
             QuestManager.reset(a);
             int chain = QuestManager.forceCompleteChain(a, "story_2_24m");
@@ -212,6 +226,14 @@ final class Test392 {
                 && ItemPolicy.chestBanned(new ItemStack(Items.ENCHANTED_BOOK)) && !ItemPolicy.chestBanned(new ItemStack(Items.DIAMOND_SWORD))
                 && !ItemPolicy.chestBanned(new ItemStack(Items.BOOK)) && !ItemPolicy.chestBanned(new ItemStack(Items.DIAMOND))
                 && (skill == null || skill == Items.AIR || ItemPolicy.chestBanned(new ItemStack(skill)));
+        // 운영자가 정한 보상 상자(나선 비경의 층 상자 rtshop_abyss:…) · 낚시 · 보상 표는 야생의 상자가 아니다
+        LootParams chest0 = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, a.position()).create(LootContextParamSets.CHEST);
+        for (String[] t : new String[][]{{"minecraft:chests/simple_dungeon", "1"}, {"fdbosses:chest/chesed_dungeon/base_chest", "1"}, {"rtshop_abyss:floor_1/chest_1", "0"},
+                {"minecraft:gameplay/fishing/treasure", "0"}, {"some_mod:rewards/first_login", "0"}, {"minecraft:entities/zombie", "0"}}) {
+            net.minecraft.world.level.storage.loot.LootContext lc = new net.minecraft.world.level.storage.loot.LootContext.Builder(chest0).create(null);
+            lc.setQueriedLootTableId(new ResourceLocation(t[0]));
+            if (LootRules.wildContainer(lc) != t[1].equals("1")) rules = false;
+        }
         // 진짜 상자 전리품: 요새 도서관(인챈트 북이 가장 흔한 상자)을 40번 열어도 인챈트 북이 없다. 낚시 · 몹 드롭은 이 규칙을 타지 않는다
         LootParams chest = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, a.position()).create(LootContextParamSets.CHEST);
         LootTable lib = server.getLootData().getLootTable(new ResourceLocation("minecraft:chests/stronghold_library"));
