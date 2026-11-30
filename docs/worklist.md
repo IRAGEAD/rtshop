@@ -1508,3 +1508,8 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   → "빈손이 전투 선호에 들어 있다"는 추론은 새 설치본에서는 확인되지 않음. 사용자의 설정 파일(epicfight-client.toml 의 ingame.combat_preferred_items)에 air 가 있을 때만 그 경로가 맞다.
   그래서 3.91.2 는 아직 올리지 않고, 모드팩 시험에서 증상 자체를 재현해 본다: 서바이벌 · 빈손으로 돌을 진짜 좌클릭 → 공격 키 이벤트가 취소되는가 · 캐기가 시작되는가 (곡괭이와 비교) — ClientSelfTest2 「3.91.2 V-3 in survival a left click with an empty hand…」.
   같은 실행의 화면 실패 2건(「the world is still ticking after the escape」 · 「3.89 N-23 …the window updates at once」)은 시간에 기대는 점검 — 다음 실행에서 다시 본다.
+- V-3 시험 결과 2 (run 46409259298, 모드팩 서버 1186 · 화면 397 · 셰이더 9 + Photon 9 모두 통과): **새 설치본에서는 증상이 나지 않는다** — 서바이벌 · 빈손으로 돌을 좌클릭하면
+  공격 키 이벤트가 취소되지 않고(event ok) 캐기가 시작되며(started true) 팔도 휘두른다. 곡괭이와 같음. (앞 실행의 화면 실패 2건은 다시 나지 않음 = 흔들림.)
+  → RT Shop 과 모드들의 기본 동작이 아니라 **사용자 쪽에 저장된 설정**(가장 유력: epicfight-client.toml 의 전투 선호 목록에 든 minecraft:air — 설정 폴더를 친구들과 같이 쓰면 "모두")이거나, 시험의 모드 목록(pack_files.json)에 없는 모드.
+  3.91.2 의 EfBareHand 는 바로 그 경우를 접속할 때 자동으로 바로잡는다. **아직 main 에 올리지 않음 (가지 v5-next44)** — 사용자가 Item Preferences 를 확인하거나 올려 달라고 하면 올린다.
+  풀리지 않으면 사용자의 config/epicfight-client.toml 과 모드 목록을 받아 본다. 시험 요령: 진짜 좌클릭 = KeyMapping.click(keyAttack.getKey()), 캐기 시작 = 화면 쪽 LeftClickBlock, 단계는 묶음의 끝에.
