@@ -110,6 +110,25 @@ final class Test3904 {
                     Math.abs(hitHalf.getAmount() - 20F) < 1e-4 && Math.abs(hitFour.getAmount() - expectFour) < 1e-3 && hitRaid.getAmount() == 10F && hitPlain.getAmount() == 10F
                             && BossScale.bossMul(raid) == 1.0,
                     hitHalf.getAmount() + " " + hitFour.getAmount() + " (" + expectFour + ") " + hitRaid.getAmount() + " " + hitPlain.getAmount());
+            // 사용자가 표를 보고 정한 기본값: 선장 카스 300 → 240 (×0.8) · 위더 600 → 450 (×0.75), 나머지는 그대로
+            java.util.Map<String, Double> def = PartyConfig.fresh().bossHealthMul;
+            net.minecraft.world.entity.boss.wither.WitherBoss wither = EntityType.WITHER.create(level);
+            float witherHit = -1F;
+            double witherMul = -1;
+            if (wither != null) {
+                try {
+                    LivingHurtEvent hitWither = new LivingHurtEvent(wither, level.damageSources().magic(), 9F);
+                    BossScale.onHurt(hitWither);
+                    witherHit = hitWither.getAmount();
+                    witherMul = BossScale.bossMul(wither);
+                } finally {
+                    wither.discard();
+                }
+            }
+            check("3.90.4 Q-1 the values the user chose from the boss health table: Captain Kas (the Night Lich) ×0.8 = 300 → 240, the Wither ×0.75 = 600 → 450 (a 9-damage hit lands as 12); "
+                            + "every other boss is unchanged (the Illusioner too)",
+                    def.size() == 2 && def.get(BomdRules.LICH) == 0.8 && def.get("minecraft:wither") == 0.75 && c.bossHealthMul.equals(def)
+                            && witherMul == 0.75 && Math.abs(witherHit - 12F) < 1e-3, def + " " + c.bossHealthMul + " " + witherMul + " " + witherHit);
         } finally {
             if (before == null) c.bossHealthMul.remove("minecraft:zombie");
             else c.bossHealthMul.put("minecraft:zombie", before);

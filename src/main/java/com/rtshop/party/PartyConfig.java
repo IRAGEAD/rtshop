@@ -30,6 +30,16 @@ public final class PartyConfig {
      * (인원별 보정과 같은 방식 — 체력 한도 1024 에 걸리지 않음). 인원별 보정과 곱해진다. 레이드 보스는 레이드의 배율만 쓴다.
      */
     public final java.util.Map<String, Double> bossHealthMul = new java.util.LinkedHashMap<>();
+    /**
+     * 보스별 체력 배율의 기본값 — 사용자가 체력 표(docs/boss_health_3904.md)를 보고 정한 값 (11-30 10:4x):
+     * 선장 카스(밤의 망령) 300 → 240 (×0.8, 「라」), 위더 600 → 450 (×0.75). 나머지는 그대로 (일루저너 1,000 도 유지).
+     */
+    public static java.util.Map<String, Double> defaultBossHealthMul() {
+        java.util.Map<String, Double> m = new java.util.LinkedHashMap<>();
+        m.put("bosses_of_mass_destruction:lich", 0.8);
+        m.put("minecraft:wither", 0.75);
+        return m;
+    }
     /** 일반 몹 처치 목표를 함께 채우는 파티원 거리 (블록). */
     public int shareRadius = 64;
     /** 파티원끼리 PvP 피해를 막는다. */
@@ -101,6 +111,7 @@ public final class PartyConfig {
         PartyConfig c = new PartyConfig();
         c.bosses.addAll(DEFAULT_BOSSES);
         c.arenaBosses.addAll(DEFAULT_ARENA_BOSSES);
+        c.bossHealthMul.putAll(defaultBossHealthMul());
         return c;
     }
 
@@ -144,6 +155,7 @@ public final class PartyConfig {
                 if (o.has("pingWindowSeconds")) c.pingWindowSeconds = Math.max(1, Math.min(60, o.get("pingWindowSeconds").getAsInt()));
                 if (o.has("bossCreditFairShare")) c.bossCreditFairShare = Math.max(0, Math.min(1, o.get("bossCreditFairShare").getAsDouble()));
                 if (o.has("bossHealthMul") && o.get("bossHealthMul").isJsonObject()) {
+                    c.bossHealthMul.clear();   // 파일에 적힌 것만 쓴다 (운영자가 지운 보스는 그대로 1배). 이 칸이 없는 옛 파일은 기본값이 한 번 적힌다
                     for (java.util.Map.Entry<String, JsonElement> e : o.getAsJsonObject("bossHealthMul").entrySet()) {
                         try {
                             c.bossHealthMul.put(e.getKey(), Math.max(0.05, Math.min(50, e.getValue().getAsDouble())));
