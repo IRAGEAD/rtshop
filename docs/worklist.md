@@ -1481,3 +1481,4 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
      **5종은 야생에 나옴**: minecraft:cat · parrot · wolf, quark:shiba · quark:foxhound (펫 모드가 아니라 차단 목록에 없음. 모두 희귀 등급).
   ② 무기 뽑기는 1장 뒤 (GachaConfig.weaponAfterChapter1 = true, Gacha.lockedFor: 뽑기 · 티켓 사기 · 조각 교환 세 곳 + StoryGates 의 무기 티켓 쓰기. 조건 = story_ch1_done 또는 story_1_41 완료, 크리에이티브는 항상 열림). 펫 · 장신구는 조건 없음 = 바로 열림. 자체 점검 「3.84 the weapon gacha … stays shut until Chapter 1」 통과.
   → 5종을 어떻게 할지 사용자에게 물음 (뽑기에서 빼기 / 야생 스폰도 막기 / 그대로). 답을 받기 전에는 바꾸지 않는다.
+- V-1 답 (11-30 18:05): 야생에 나오는 펫 5종(늑대 · 고양이 · 앵무새 · 시바견 · 폭스하운드)은 **그대로 둔다** — 뽑기에서 빼지 않고 야생 스폰도 막지 않음. 바꾼 것 없음. V-1 끝.

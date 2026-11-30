@@ -26,7 +26,7 @@
 
 [지금 상태]
 - 배포된 것은 3.91.1 까지야 (main · v5). 3.91.0 = 3.90.5(전체 점검의 오류 수정) + S-1(2장의 끝 = 말쿠트, 3장의 끝 = 게부라), 3.91.1 = 원정대원 이름 리아 → 세나.
-- 새 작업은 main 에서 새 가지 v5-next43 을 만들어서 해 줘.
+- 새 작업은 main 에서 새 가지 v5-next44 를 만들어서 해 줘.
 - 기본 시험의 화면 점검에서 늘 나오는 실패 5건(강화 룬 판 1건 · 마법 뽑기 4건)은 모드가 없는 환경이라 생기는 것이니 그대로 둬.
 
 [이번에 할 일]
@@ -51,7 +51,7 @@
 ## 2. 저장소와 올리는 법
 
 - 저장소: GitHub `IRAGEAD/rtshop` (Forge 1.20.1 모드 "RT Shop"). 배포 가지 **main** (v5 는 main 과 같게 맞춰 둠).
-- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42 → 다음은 v5-next43).
+- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만 → 다음은 v5-next44).
   시험이 다 통과하면 `git fetch origin main && git merge-base --is-ancestor FETCH_HEAD HEAD && git push origin HEAD:main` (main 이 조상인지 먼저 확인), 그다음 `git push origin HEAD:v5`.
 - 커밋 메시지 끝에는 그 세션이 알려 주는 귀속 줄(Co-Authored-By …, Claude-Session …)을 붙입니다.
 - **시험(CI)**: `.github/workflows/build.yml` — build(기본 서버·클라이언트 자체 점검, 약 12분) · integration · inspect · fullpack(모드팩 전체에서 점검 + 스크린샷, 약 30~40분).
@@ -91,6 +91,10 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   - 용어: Surveyor(조사대원), Survey Corps, the Order (of the Embers), Memory Gate, First Flame, Undying Ember, the Chronicle, Ashen Band, Captain Roran, Archivist Isabel, Elder Erwin, Oscar the Fisher, Bram the Smith, Haru the Town Clerk, name tag(명패), Hors, Helvar, Sirok, Skor, Nerakyss, Malkuth, Geburah, Chesed, Belloc, Orel, Isle of Dawn, Underworld Arena, King of the Furnace, Ignited Revenant, tomb chamber, Island of the Scale. "[모드] …" 머리와 `{key:…}` 는 그대로 둡니다.
 
 ## 4. 지금 상태
+
+- **(11-30 18:05) V-1 확인 요청 — 끝, 바꾼 것 없음** (worklist 요청 11-30 17:46). 펫 뽑기 생물 52종 가운데 펫 모드의 47종은 야생에 안 나오고(mob_rules.json noNaturalSpawn),
+  바닐라 늑대 · 고양이 · 앵무새와 Quark 시바견 · 폭스하운드 5종은 나온다 → 사용자: **그대로 둔다**. 무기 뽑기 = 1장 뒤, 펫 · 장신구 = 처음부터 (Gacha.lockedFor) 는 요청대로임을 확인.
+  이 기록은 문서만 고친 것이라 판은 3.91.1 그대로 (가지 v5-next43 을 main 에 합침 → 다음 가지는 v5-next44).
 
 - **(11-30 저녁) 3.91.1 — N-1 원정대원 「리아」→「세나」(Sena)** (worklist 요청 11-30 17:02, 작업 가지 v5-next42).
   궁수 스승 「사냥꾼 리아」(quest_hunter, Lia the Hunter)와 이름이 우연히 겹쳐서 원정대원 쪽을 바꿈 (사용자가 후보 넷 가운데 고름). 사냥꾼 리아는 그대로.
