@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-11-30 낮, 3.90.4 올린 뒤)
+# 이어받기 안내 (2026-11-30 낮, 3.90.5 올린 뒤)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -10,7 +10,7 @@
 
 [먼저 읽을 것]
 1. docs/HANDOFF.md — 1절 약속, 2절 올리는 법(시험 · 배포 · jar 받기), 3절 글 생성기, 4절 지금 상태, 7절 함정
-2. docs/worklist.md — 요청 기록 (맨 아래가 최신, 「3.90.4 에서 한 것 (2)」까지 끝남)
+2. docs/worklist.md — 요청 기록 (맨 아래가 최신, 「3.90.5 에서 한 것」까지 끝남)
 3. docs/review_checklist.md — 내가 직접 확인할 목록
 
 [약속]
@@ -24,8 +24,8 @@
 - 보조 에이전트는 쓰지 마. 칭호 패시브 수치 상향은 취소된 요청이야.
 
 [지금 상태]
-- 3.90.4 까지 배포했어 (3.90.4 = 보스별 체력 배율(카스 240 · 위더 450 · 2장 ×2 · 3장 ×2.5 · 4장 ×1.3 · 이그니스 ×1.6) · 인원별 보정 +120% · 처치 인정 기준(인원이 많으면 낮춤) · 재도전권(끝난 싸움도 표를 씀) · 월드 보스에 보정/연출/순위/알림. 3.90.3 = PvP 전용 피해 규칙. 3.90.2 = BOMD 의 나머지 세 보스를 야생의 월드 보스로).
-- main 에서 v5-next41 가지를 새로 만들어서 시작해 줘.
+- 3.90.5 까지 배포했어 (3.90.5 = 전체 점검: 이야기 보스전의 죽음은 Gold 를 잃지 않음 · 월드 보스의 부작용 둘 · 퀘스트 몹의 스폰 · 글 — 보고 docs/review_3905.md. 3.90.4 = 보스별 체력 배율(카스 240 · 위더 450 · 2장 ×2 · 3장 ×2.5 · 4장 ×1.3 · 이그니스 ×1.6) · 인원별 보정 +120% · 처치 인정 기준(인원이 많으면 낮춤) · 재도전권(끝난 싸움도 표를 씀) · 월드 보스에 보정/연출/순위/알림. 3.90.3 = PvP 전용 피해 규칙. 3.90.2 = BOMD 의 나머지 세 보스를 야생의 월드 보스로).
+- main 에서 v5-next42 가지를 새로 만들어서 시작해 줘.
 - 기본 시험의 화면 점검에서 늘 나오는 실패 5건(강화 룬 판 1건 · 마법 뽑기 4건)은 모드가 없는 환경이라 생기는 것이니 그대로 둬.
 
 [이번에 할 일]
@@ -50,7 +50,7 @@
 ## 2. 저장소와 올리는 법
 
 - 저장소: GitHub `IRAGEAD/rtshop` (Forge 1.20.1 모드 "RT Shop"). 배포 가지 **main** (v5 는 main 과 같게 맞춰 둠).
-- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.90.4 = v5-next40, 다음은 v5-next41).
+- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.90.5 = v5-next41, 다음은 v5-next42).
   시험이 다 통과하면 `git fetch origin main && git merge-base --is-ancestor FETCH_HEAD HEAD && git push origin HEAD:main` (main 이 조상인지 먼저 확인), 그다음 `git push origin HEAD:v5`.
 - 커밋 메시지 끝에는 그 세션이 알려 주는 귀속 줄(Co-Authored-By …, Claude-Session …)을 붙입니다.
 - **시험(CI)**: `.github/workflows/build.yml` — build(기본 서버·클라이언트 자체 점검, 약 12분) · integration · inspect · fullpack(모드팩 전체에서 점검 + 스크린샷, 약 30~40분).
@@ -90,6 +90,19 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   - 용어: Surveyor(조사대원), Survey Corps, the Order (of the Embers), Memory Gate, First Flame, Undying Ember, the Chronicle, Ashen Band, Captain Roran, Archivist Isabel, Elder Erwin, Oscar the Fisher, Bram the Smith, Haru the Town Clerk, name tag(명패), Hors, Helvar, Sirok, Skor, Nerakyss, Malkuth, Geburah, Chesed, Belloc, Orel, Isle of Dawn, Underworld Arena, King of the Furnace, Ignited Revenant, tomb chamber, Island of the Scale. "[모드] …" 머리와 `{key:…}` 는 그대로 둡니다.
 
 ## 4. 지금 상태
+
+- **(11-30 낮) 3.90.5 — R-1 전체 점검** (사용자 11-30 11:41, worklist 「3.90.5 에서 한 것」, 작업 가지 v5-next41, 보고 docs/review_3905.md, 점검 목록 3.90.5).
+  - **점검 도구 `python3 tools/audit_story.py`**: 퀘스트의 선행 · 순서 · 장 번호 · 닿을 수 있는가 · 표식을 주는 곳 · NPC · 목표/보상 모양 · 옛 이름. 깨끗하면 `TOTAL 0`. 이야기를 고친 뒤 돌릴 것.
+    (코드가 주는 표식 seal_ · hj_ · abyss_floor_ · story_done, 상점 NPC 는 shop_<id>, 같은 장 번호 둘 = 갈라진 길 — 도구의 CODE_FLAGS · SHOPS 에 적혀 있다.)
+  - **이야기 보스전의 죽음** = `story/BossRetry.inStoryFight(p, source)`: 기억의 문 보스전의 일원 || 결계 보스 곁(StorySeals.nearStoryBoss) || bossNear 가 찾는 보스(월드 보스 제외).
+    Economy.onDeath (Gold · 수표 손실) 와 DeathPenalty.counts (부활 후유증) 가 쓴다. 전에는 결계 보스 15종 곁에서만 면했다 — 안내서의 약속과 달랐음.
+  - **월드 보스는 보스 목록에 있지만 이야기 보스가 아니다**: Raid.countsAsFirstBoss (레이드 NPC 해금) · QuestManager 의 스킬라 단서 굴림 · inStoryFight 에서 뺀다 (BomdRules.worldBoss / OTHER_BOSSES).
+    보스 목록(PartyConfig.bosses)을 쓰는 새 코드를 짤 때 월드 보스를 넣을지 뺄지 따질 것.
+  - **퀘스트 몹의 스폰**: MobRules.questWanted — 그 몹을 잡는 KILL 목표를 진행 중인 사람의 questMobRadius(128) 칸 안에서는 자연 스폰을 줄이지 않는다 (mob_rules.json spawn.questMobsFull). 점검용 갈아 끼우기 MobRules.questWantsHook.
+  - 글: 진행 글의 "10% 이상 피해" 7곳(ch01 · ch02 · ch03 · scylla + *_en.py) · 안내서 27판 (번역 en2/p1259).
+  - 사실 바로잡음: 위더를 잡는 퀘스트는 story_1_21 · story_5_08 뿐 (위더 스켈레톤과 헷갈리지 말 것). 워든은 1 · 2장.
+  - 하지 않은 것: 이야기 본문 통독(사용자에게 "장 하나씩 읽고 보고드릴 수 있다"고 말해 둠), 엔더 드래곤의 수정 회복(setHealth 라 회복 나누기가 안 걸림).
+  시험 run RUN5 (COMMIT5): RESULT5
 
 - **(11-30 낮) 3.90.4 — 11-30 09:38 의 답 Q-1 ~ Q-5 + 10:31 · 10:43 의 Q-6 · Q-7** (worklist 「3.90.4 에서 한 것」 두 묶음, 작업 가지 v5-next40, 체력 표 docs/boss_health_3904.md, 점검 목록 3.90.4).
   전부 `config/rtshop/party.json` 과 party/BossScale · BossCredit 에 모여 있다:

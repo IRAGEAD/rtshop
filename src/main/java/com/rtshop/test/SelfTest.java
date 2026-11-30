@@ -9490,7 +9490,8 @@ public final class SelfTest {
         for (int dx = -3; dx < 16; dx++) {
             for (int dz = -3; dz < 8; dz++) {
                 level.setBlock(new BlockPos(x + dx, gy - 1, z + dz), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
-                for (int up = 0; up < 3; up++) level.setBlock(new BlockPos(x + dx, gy + up, z + dz), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+                // 3.90.5: 위로 3칸만 비우면 비탈 · 큰 나무가 있는 자리(무작위 세계)에서 남은 땅이 "둘레 길"로 재어져 점검이 흔들렸다 (run 46343592771: 82 vs 72) → 넉넉히 비운다
+                for (int up = 0; up < 40; up++) level.setBlock(new BlockPos(x + dx, gy + up, z + dz), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
             }
         }
         // 가판대를 덮는 칸: 안쪽이 모두 높은 차양(3칸 위)이어도 지면은 둘레 길 높이로 잰다 (진열대를 차양 밑 바닥에 놓을 수 있게)
