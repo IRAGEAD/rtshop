@@ -57,6 +57,8 @@ public final class ClientConfig {
     public boolean hideSidebarButtons = true;
     /** 가방 창 왼쪽 위의 Spiral Abyss 일지 단추를 숨긴다 (3.78, 사용자 11-28). 일지는 그 모드의 키로 여전히 열린다. */
     public boolean hideAbyssInventoryButton = true;
+    /** Epic Fight 가 빈손을 '전투 선호 아이템'으로 나눠 맨손으로 블록을 칠 수 없게 되는 것을 바로잡는다 (3.91.2 — EfBareHand). */
+    public boolean efBareHandMining = true;
     /** 화면보다 긴 설명 창(툴팁)을 줄여 맞추고, 그래도 넘치면 휠로 넘겨 본다 (3.78). */
     public boolean fitLongTooltips = true;
     /** Bosses'Rise 의 구르기 표시(핫바 오른쪽 초록 화살표)를 끄고 그 키를 한 번 풀어 준다 (3.78). */
@@ -291,6 +293,7 @@ public final class ClientConfig {
             o.addProperty("enhPanelScale", enhPanelScale);
             o.addProperty("hideSidebarButtons", hideSidebarButtons);
             o.addProperty("hideAbyssInventoryButton", hideAbyssInventoryButton);
+            o.addProperty("efBareHandMining", efBareHandMining);
             o.addProperty("fitLongTooltips", fitLongTooltips);
             o.addProperty("hideBossesRiseRoll", hideBossesRiseRoll);
             o.addProperty("bossesRiseKeyCleared", bossesRiseKeyCleared);
@@ -381,6 +384,7 @@ public final class ClientConfig {
                 if (o.has("enhPanelY")) c.enhPanelY = o.get("enhPanelY").getAsDouble();
                 if (o.has("hideSidebarButtons")) c.hideSidebarButtons = o.get("hideSidebarButtons").getAsBoolean();
                 if (o.has("hideAbyssInventoryButton")) c.hideAbyssInventoryButton = o.get("hideAbyssInventoryButton").getAsBoolean();
+                if (o.has("efBareHandMining")) c.efBareHandMining = o.get("efBareHandMining").getAsBoolean();
                 if (o.has("fitLongTooltips")) c.fitLongTooltips = o.get("fitLongTooltips").getAsBoolean();
                 if (o.has("hideBossesRiseRoll")) c.hideBossesRiseRoll = o.get("hideBossesRiseRoll").getAsBoolean();
                 if (o.has("bossesRiseKeyCleared")) c.bossesRiseKeyCleared = o.get("bossesRiseKeyCleared").getAsBoolean();

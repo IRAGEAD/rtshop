@@ -1496,3 +1496,11 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - V-3 답한 내용 (11-30 19:0x): RT Shop 에는 맨손 캐기만 막는 코드가 없다 (블록 깨기를 취소하는 곳: 토지 보호 LandEvents · 레이드/이야기 싸움터 · 개인 상점 · 룬 제단/강화 모루 — 모두 도구를 들어도 똑같이 막고 안내 글이 뜬다. Epic Fight 의 모드 전환은 건드리지 않음).
   → 가장 그럴듯한 까닭 = Epic Fight(20.14.17) 의 **전투 모드**: 맨손은 무기로 취급되어 좌클릭이 공격이 된다. R 키(모드 전환)로 채굴 모드로. 사용자에게 R 키 · 키 겹침 · 안내 글 유무를 확인해 달라고 함. 바꾼 것 없음.
 - V-3 이어서 (11-30 19:02): 사용자 "채광 모드를 변경해도 캐지지 않아." → Epic Fight 모드가 원인이 아님. RT Shop 쪽을 더 깊이 살핀다.
+- V-3 원인 (11-30 19:3x, 모드 파일을 들여다봄 — .github/scripts/inspect_v3.py → ci-inspect 가지의 v3-barehand.txt): **Epic Fight 20.14.17 의 `ControlEngine.Events.interactionEvent`**.
+  좌클릭(공격 키)이 블록을 향했고 손에 든 아이템이 `ClientConfig.combatPreferredItems`(설정의 Item Preferences · 전투 선호, 설정 키 `ingame.combat_preferred_items`)에 있으면,
+  그 아이템이 그 블록을 빨리 캐는 도구(파괴 속도 > 1)가 아닌 한 `setSwingHand(false)` + `setCanceled(true)` — 전투 · 채광 모드와 상관없이 (isVanillaMode 검사보다 앞).
+  목록은 처음에 자동으로 나뉜다 (`ItemsPreferenceScreen.resetItems` → `judgeItemPreference`: 기본 인스턴스의 능력이 WeaponCapability 면 전투). 빈손(minecraft:air)의 능력이 무기(주먹)면 전투 쪽으로 간다.
+  사용자가 답한 증상과 맞음: 도구로는 캐짐 · 맨손은 팔도 안 휘두름 · 어디서나 · 모두 · 모드를 바꿔도 그대로. RT Shop 의 좌클릭 가드(ClientEvents.attackGuard)는 도구도 막으므로 해당 없음. Punchy 의 캐기 믹스인은 취소하지 않음(추적용).
+  손으로 고치는 법: Epic Fight 설정 → Controls → Item Preferences 에서 air 를 Mining Preferred 로. (각자의 클라이언트 설정)
+- V-3 ✔ (3.91.2) **EfBareHand** (client): 2초마다 빈손을 전투 선호에서 빼고 채굴 선호에 넣음 (목록이 아직 비어 있으면 건드리지 않음 — 비어 있어야 그 모드가 처음에 자동으로 나눈다). client.json `efBareHandMining` (기본 켬).
+  화면 점검 「3.91.2 bare hands can break blocks…」: judge(air) · 고치기 전 상태 · 한 번이라도 전투 쪽이었는지를 함께 적는다 (모드팩 시험에서 추론을 확인하려고).

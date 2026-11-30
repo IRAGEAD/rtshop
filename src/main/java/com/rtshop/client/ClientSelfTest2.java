@@ -3111,6 +3111,14 @@ final class ClientSelfTest2 {
                     mc.options.tutorialStep == net.minecraft.client.tutorial.TutorialSteps.NONE && mc.options.joinedFirstServer && !abyssBound
                             && ("unbound".equals(QuietClient.keyForTest) || "already".equals(QuietClient.keyForTest) || "absent".equals(QuietClient.keyForTest)),
                     mc.options.tutorialStep + " " + mc.options.joinedFirstServer + " key " + QuietClient.keyForTest + " bound " + abyssBound);
+            // 3.91.2 (V-3): Epic Fight 가 빈손을 '전투 선호'로 나누면 맨손으로 블록을 칠 수 없다 → 빈손은 채굴 선호로
+            String bareJudge = EfBareHand.judgeAirForTest(), bareSizes = EfBareHand.sizesForTest();
+            boolean bareBefore = EfBareHand.airIsCombat();
+            String bareFix = EfBareHand.fix();
+            boolean efIn = net.minecraftforge.fml.ModList.get().isLoaded("epicfight");
+            check("3.91.2 bare hands can break blocks: Epic Fight's combat-preferred items never hold the empty hand (it is moved to the mining side; without Epic Fight nothing is touched)",
+                    !EfBareHand.airIsCombat() && (efIn ? ("moved".equals(bareFix) || "clean".equals(bareFix) || "not-loaded".equals(bareFix)) : "no-ef".equals(bareFix)),
+                    "ef " + efIn + " judge(air) " + bareJudge + " sizes " + bareSizes + " before " + bareBefore + " seenCombat " + EfBareHand.wasCombatForTest + " fix " + bareFix);
             // M-34 · M-37: 아이템 설명 — 바닐라 무기는 "직업 보정 없음", 지팡이는 지팡이 · 직업 규칙
             com.rtshop.job.JobConfig jc = com.rtshop.job.JobConfig.get();
             List<net.minecraft.network.chat.Component> sword = new ItemStack(Items.IRON_SWORD).getTooltipLines(mc.player, net.minecraft.world.item.TooltipFlag.NORMAL);
