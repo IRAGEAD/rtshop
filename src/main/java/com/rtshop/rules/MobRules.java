@@ -423,10 +423,18 @@ public final class MobRules {
     // ------------------------------------------------------------------ 드랍
 
     private static Set<String> questItems;
+    private static Object questItemsOf;
 
-    /** 퀘스트가 건네 달라고 하는 아이템 (몹이 떨어뜨려도 남겨 둔다). */
+    /** 3.92.0: 퀘스트가 건네 달라고 하는 아이템인가 (야생의 상자 규칙도 본다). */
+    public static boolean questItem(String itemId) {
+        return questItems().contains(itemId);
+    }
+
+    /** 퀘스트가 건네 달라고 하는 아이템 (몹이 떨어뜨려도 남겨 둔다). 퀘스트를 다시 읽으면 다시 센다 (3.92.0). */
     private static synchronized Set<String> questItems() {
-        if (questItems == null) {
+        Object now = com.rtshop.quest.QuestManager.loaded();
+        if (questItems == null || questItemsOf != now) {
+            questItemsOf = now;
             Set<String> out = new HashSet<>();
             try {
                 for (com.rtshop.quest.QuestDef q : com.rtshop.quest.QuestManager.loaded().quests.values()) {

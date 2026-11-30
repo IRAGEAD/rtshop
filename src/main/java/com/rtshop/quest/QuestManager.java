@@ -2146,6 +2146,34 @@ public final class QuestManager {
         return true;
     }
 
+    /**
+     * 3.92.0 (Q-1, 사용자 11-30 21:46 "퀘스트 클리어 명령어를 사용하면 그 전 단계의 퀘스트까지 … 클리어한 판정이 되는거지?"):
+     * 이 퀘스트와 그 앞 단계(requires 로 이어진 선행 퀘스트 전부)를 끝낸 것으로 한다. 끝낸 걸음이 주는 표식(결계 등)도 준다. 보상은 주지 않는다.
+     * 선택지로 얻는 표식은 고르지 않은 채로 둔다. 새로 끝낸 퀘스트 수 (모르는 퀘스트면 -1).
+     */
+    public static int forceCompleteChain(ServerPlayer p, String questId) {
+        if (!loaded.quests.containsKey(questId)) return -1;
+        QuestData.Progress pr = prog(p);
+        java.util.ArrayDeque<String> todo = new java.util.ArrayDeque<>(List.of(questId));
+        Set<String> seen = new HashSet<>();
+        int n = 0;
+        while (!todo.isEmpty()) {
+            String id = todo.poll();
+            QuestDef q = loaded.quests.get(id);
+            if (q == null || !seen.add(id)) continue;
+            pr.active.remove(id);
+            if (pr.completed.add(id)) n++;
+            pr.flags.addAll(q.rewardFlags);
+            todo.addAll(q.requires);
+        }
+        QuestData.get(p.server).dirty();
+        try {
+            com.rtshop.story.StagedStructures.scan(p);
+        } catch (Throwable ignored) {
+        }
+        return n;
+    }
+
     // ------------------------------------------------------------------ 이벤트
 
     @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)

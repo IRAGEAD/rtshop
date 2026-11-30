@@ -32,6 +32,6 @@ RT Shop 이 세계에 직접 세우는 건축물은 없습니다. 이야기의 �
 
 - 퀘스트 없이 기억의 문에 들어가 보기: `/rtshop arena <보스 ID> force` (OP). 예: `/rtshop arena minecraft:wither force`, `/rtshop arena cataclysm:ignis force`
 - 기억의 문에서 싸우는 보스와 방 모양: `config/rtshop/story_arenas.json` (보스별 테마 · 반지름 · 높이 · 물 채움).
-- 단계적으로 풀리는 이야기 건축물: `/rtshop staged` (목록) · `/rtshop staged unlock <건축물|all>` · `/rtshop staged lock <건축물>`. 미리 생성해 둔 세계라면 `unlock all` 을 한 번 해 두어야 뒤 장의 건축물이 생깁니다.
+- 단계적으로 풀리는 이야기 건축물: `/rtshop staged` (목록) · `/rtshop staged unlock <건축물|all>` · `/rtshop staged lock <건축물>`. **주의 (3.92.0)**: `unlock all` 을 하면 그 뒤로 만들어지는 모든 땅에 모든 보스 건축물이 처음부터 생깁니다 (들어가는 것만 결계가 막음). 잠긴 채로 미리 생성(Chunky)한 땅에는 이야기 건축물이 없고, 퀘스트의 장소는 그 바깥의 새 땅에 생깁니다 — 미리 생성은 반경을 작게.
 - 건축물 찾기: `/locate structure <ID>` 도 실제로 생긴 자리만 알려 주도록 고쳐져 있습니다.
 - 흔적은 사람마다 따로 저장됩니다. 어떤 사람의 흔적이 갈 수 없는 자리에 놓였다면 그 퀘스트를 포기했다가 다시 받으면 됩니다 (3.57: 포기하면 아직 살펴보지 않은 흔적의 자리를 잊고, 다시 받을 때 곁에 새로 나타남). HUD 의 (x, z) 가 지금 흔적의 자리입니다.

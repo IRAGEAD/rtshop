@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-11-30 저녁 — 3.91.1 까지 배포: S-1 「2장의 끝 = 말쿠트 · 3장의 끝 = 게부라」 + 3.90.5, 원정대원 리아 → 세나)
+# 이어받기 안내 (2026-11-30 밤 — 3.92.0 까지 배포: 새 월드의 첫 지형부터 보스 잠금 · 결계 23곳, 야생 상자 · 펫 생물 · 히든 단서 · 맨손 캐기)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -25,8 +25,9 @@
 - 보조 에이전트는 쓰지 마. 칭호 패시브 수치 상향은 취소된 요청이야.
 
 [지금 상태]
-- 배포된 것은 3.91.1 까지야 (main · v5). 3.91.0 = 3.90.5(전체 점검의 오류 수정) + S-1(2장의 끝 = 말쿠트, 3장의 끝 = 게부라), 3.91.1 = 원정대원 이름 리아 → 세나.
-- 새 작업은 main 에서 새 가지 v5-next44 를 만들어서 해 줘.
+- 배포된 것은 3.92.0 까지야 (main · v5). 3.92.0 = B-1/B-3(보스 건축물 잠금을 새 월드의 첫 지형부터 · Bosses'Rise 5곳 + 세피라 3곳의 잠금과 결계) + L-1 ~ L-6(야생 상자 · 펫 생물 · 히든 단서 · 천장 · 가챠 성소 · 모드 아이템) + Q-1(퀘스트 완료 명령어) + 3.91.2(맨손 캐기).
+- (그 앞) 3.91.1 까지: 3.91.0 = 3.90.5(전체 점검의 오류 수정) + S-1(2장의 끝 = 말쿠트, 3장의 끝 = 게부라), 3.91.1 = 원정대원 이름 리아 → 세나.
+- 새 작업은 main 에서 새 가지 v5-next45 를 만들어서 해 줘.
 - 기본 시험의 화면 점검에서 늘 나오는 실패 5건(강화 룬 판 1건 · 마법 뽑기 4건)은 모드가 없는 환경이라 생기는 것이니 그대로 둬.
 
 [이번에 할 일]
@@ -91,6 +92,29 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   - 용어: Surveyor(조사대원), Survey Corps, the Order (of the Embers), Memory Gate, First Flame, Undying Ember, the Chronicle, Ashen Band, Captain Roran, Archivist Isabel, Elder Erwin, Oscar the Fisher, Bram the Smith, Haru the Town Clerk, name tag(명패), Hors, Helvar, Sirok, Skor, Nerakyss, Malkuth, Geburah, Chesed, Belloc, Orel, Isle of Dawn, Underworld Arena, King of the Furnace, Ignited Revenant, tomb chamber, Island of the Scale. "[모드] …" 머리와 `{key:…}` 는 그대로 둡니다.
 
 ## 4. 지금 상태
+
+- **(11-30 밤) 3.92.0 — 새 월드에서 처음부터 제대로 (B-1 · B-2 · B-3) + 전리품 · 스폰 · 히든 단서 (L-1 ~ L-6) + Q-1 + 3.91.2 V-3** (worklist 요청 11-30 21:07 ~ 21:46, 작업 가지 v5-next44).
+  사용자 증상: "모든 보스들이 스토리 진행도와 상관 없이 바로 스폰" · 결계 없이 그냥 싸울 수 있음 · 새로 만든 월드. **확인한 원인 둘**:
+  ① 서버가 켜질 때 스폰 둘레의 지형이 잠금 계산(ServerStarted)보다 먼저 만들어져 그 땅에는 보스 건축물이 그대로 생겼다 →
+  `StagedStructures.onAboutToStart`(월드를 읽기 전)에서 목록 전부를 미리 잠그고, 다 켜지면 월드의 풀린 목록으로 다시 계산, 꺼지면 비움. 켜질 때 로그 한 줄(「이야기 건축물 단계별 생성: 켜짐 …」).
+  ② Bosses'Rise 5곳(underworld_arena · sandworm_nest · yeti_hideout · dragon_tower · kraken_ship)과 fdbosses 3곳(chesed/malkuth/geburah_arena)은 잠금 · 결계 목록에 아예 없었다 →
+  staged_structures.json 2판(옛 파일에도 한 번 넣음) · seals.json 에 결계 8개(`StorySeals.SEALS_392`: seal_helvar · sirok · skor · ashlord · nerakyss · chesed · malkuth · geburah).
+  표식은 **그 자리를 처음 찾아가는 걸음**이 준다(2_06a · 2_09a · 2_12 · 2_18a · 3_17 · 2_24c · 2_24j · 3_33a — story_ch02/03/03b.py 의 flags). 세피라 보스는 눈을 바치는 소환 자리(`*_boss_spawner`, 살아 있는 몹이 아님)도
+  누르기 · 때리기를 막는다(onUseEntity · onHitEntity). 이미 지나온 사람은 `migrateStory12`(story_v12)가 끝낸 퀘스트의 seal_* 표식을 채운다.
+  **확인하지 못한 것**: 사용자의 월드에서 모우지 · 대격변 보스까지 나온 까닭 — 코드 · 모드팩 시험에서는 재현되지 않음. 후보: 크리에이티브(결계가 걸리지 않음), 미리 생성/`unlock all`(docs/story_places.md 가 그렇게 안내했었음),
+  staged_structures.json 의 enabled false, 플레이어 초기화(wipeplayers)한 옛 월드. 새 월드에서도 나오면 `/rtshop staged` 결과 · 서버 로그의 위 한 줄 · config/rtshop/staged_structures.json 을 받는다.
+  B-2: 보스 자리 23곳은 모두 잠기고, 고대 도시 · 요새 · 엔드 시티 같은 바닐라 장소와 보스 없는 작은 던전(betterdungeons · aquamirae outpost/shelter)은 열려 있다(조사 지점은 퀘스트 중에만 나타남) — 사용자에게 막을지 물음.
+  L-1 · L-6 `ItemPolicy.chestBanned` + `LootRules.wildContainer`(피해 정보 · 도구 · 블록 상태가 없고 ORIGIN 이 있는 표, blocks/entities/gameplay/archaeology · rtshop · spiral_abyss 표 제외):
+  야생 상자에서 모든 인챈트 북 · epicfight:skillbook(chestBan) · 모드 장비 전부(보스 아이템 · keep 도, chestNoModGear) · 그 밖의 모드 아이템(chestOnlySafeModItems — 남는 것: 퀘스트 DELIVER 아이템 · lootAllow ·
+  chestKeepPlain 이면 효과 없는 음식과 블록 엔티티 없는 블록). item_policy.json 11판. 몹 드랍은 mob_rules.json 의 drops.removeModItems 가 예전부터 같은 일을 함.
+  L-2 mob_rules.json `petPoolNoNaturalSpawn`(기본 true): 펫 뽑기 목록의 생물은 모두 저절로 생기지 않음(`MobRules.petPool()` — 늑대 · 고양이 · 앵무새 · 시바견 · 폭스하운드도; V-1 의 "그대로"를 사용자가 뒤집음).
+  L-3 · L-4 scylla.json 5판: 「찢긴 뱃노래」 상자 → 폭풍(storm_height, 뇌우 · y ≥ 200 · 1분마다 0.2%), 보스 · 낚시 단서 0.02%, **천장(pity) 코드 자체를 없앰**(칸도 쓰지 않음), 상자에서는 굴리지 않음(WILD_CHESTS false).
+  사용자는 "0.02 이하"라고만 했다 → 0.02% 로 적용하고 요약에서 확인받음. 뽑기 10연 보장(tenGuarantee) · 도기 조각 보장(SherdPity)은 남겨 두고 물음.
+  L-5 spmovesets 의 가챠 구조물 = 마을 다섯(data/minecraft/worldgen/structure/village_*.json)을 type spmovesets:village + "santuario" 로 덮어써 붙이는 성소(spmovesets:gacha 블록) →
+  `StructureRarity.vanillaJigsaw`: off 에 적힌 모드가 덮어쓴 바닐라 구조물을 minecraft:jigsaw 로 되돌려 데이터팩에 넣음 (ci-inspect/req392.txt).
+  Q-1 `/rtshop quest complete` 는 이제 앞 단계(requires 사슬 전부)도 끝낸 것으로 (`QuestManager.forceCompleteChain`, 표식 포함 · 보상 없음 · 선택지는 그대로).
+  3.91.2 V-3 `client/EfBareHand`: 빈손을 Epic Fight 의 전투 선호에서 빼고 채굴 선호에 넣음(2초마다, client.json efBareHandMining) — 새 설치본에서는 증상이 재현되지 않아 사용자 설정이 원인으로 보임.
+  시험 `test/Test392.java`. 다음 가지는 v5-next45.
 
 - **(11-30 18:05) V-1 확인 요청 — 끝, 바꾼 것 없음** (worklist 요청 11-30 17:46). 펫 뽑기 생물 52종 가운데 펫 모드의 47종은 야생에 안 나오고(mob_rules.json noNaturalSpawn),
   바닐라 늑대 · 고양이 · 앵무새와 Quark 시바견 · 폭스하운드 5종은 나온다 → 사용자: **그대로 둔다**. 무기 뽑기 = 1장 뒤, 펫 · 장신구 = 처음부터 (Gacha.lockedFor) 는 요청대로임을 확인.

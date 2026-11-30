@@ -173,6 +173,22 @@ public final class StructureRarity {
         return out;
     }
 
+    private static final java.util.Set<String> JIGSAW_KEYS = java.util.Set.of("type", "biomes", "step", "spawn_overrides", "terrain_adaptation", "start_pool",
+            "start_jigsaw_name", "size", "start_height", "project_start_to_heightmap", "max_distance_from_center", "use_expansion_hack");
+
+    /**
+     * 3.92.0 (L-5, 사용자 11-30 21:32 "spmovesets의 가챠 구조물도 나오지 않게"): 끈 모드가 바닐라 구조물(마을 다섯)을 제 종류로 덮어쓴 것을 바닐라의 조각 맞춤(jigsaw) 구조물로 되돌린다.
+     * spmovesets 는 data/minecraft/worldgen/structure/village_*.json 의 type 을 spmovesets:village 로 바꾸고 "santuario" 를 적어, 마을마다 뽑기 제단(spmovesets:gacha)이 든 성소를 붙인다.
+     * 그 파일에서 type 을 minecraft:jigsaw 로, 바닐라가 모르는 칸을 빼면 바닐라 마을 그대로다. 그 모드의 종류가 아니거나 start_pool 이 없으면 null.
+     */
+    public static JsonObject vanillaJigsaw(JsonObject structure, String mod) {
+        if (!structure.has("type") || !structure.has("start_pool") || !structure.get("type").getAsString().startsWith(mod + ":")) return null;
+        JsonObject out = new JsonObject();
+        for (Map.Entry<String, JsonElement> e : structure.entrySet()) if (JIGSAW_KEYS.contains(e.getKey())) out.add(e.getKey(), e.getValue());
+        out.addProperty("type", "minecraft:jigsaw");
+        return out;
+    }
+
     /** 간격을 곱한다. 간격은 분리보다 커야 하므로 분리도 같이 늘린다. 원래 JSON 이 아니면 null. */
     public static JsonObject scale(JsonObject set, double k) {
         if (!set.has("placement") || !set.get("placement").isJsonObject()) return null;
@@ -212,6 +228,25 @@ public final class StructureRarity {
             for (String mod : mods) {
                 IModFileInfo info = ModList.get().getModFileById(mod);
                 if (info == null) continue;
+                if (c.off.contains(mod)) {   // 3.92.0 (L-5): 끈 모드가 덮어쓴 바닐라 구조물(마을의 뽑기 성소)을 바닐라로 되돌린다
+                    Path over = info.getFile().findResource("data", "minecraft", "worldgen", "structure");
+                    if (over != null && Files.isDirectory(over)) {
+                        List<Path> ofs;
+                        try (Stream<Path> w = Files.list(over)) {
+                            ofs = w.filter(p -> p.getFileName().toString().endsWith(".json")).toList();
+                        }
+                        for (Path p : ofs) {
+                            JsonObject back = vanillaJigsaw(JsonParser.parseString(Files.readString(p, StandardCharsets.UTF_8)).getAsJsonObject(), mod);
+                            if (back == null) continue;
+                            String name = p.getFileName().toString();
+                            Path dest = root.resolve("data").resolve("minecraft").resolve("worldgen").resolve("structure").resolve(name);
+                            Files.createDirectories(dest.getParent());
+                            Files.writeString(dest, back.toString(), StandardCharsets.UTF_8);
+                            LAST.put("minecraft:" + name.replace(".json", "") + " (" + mod + ")", "vanilla");
+                            n++;
+                        }
+                    }
+                }
                 Path dir = info.getFile().findResource("data", mod, "worldgen", "structure_set");
                 if (dir == null || !Files.isDirectory(dir)) continue;
                 List<Path> files;

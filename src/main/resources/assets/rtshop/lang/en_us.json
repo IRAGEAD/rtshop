@@ -2324,5 +2324,6 @@
   "rtshop.boss.obsidilith": "Obsidilith",
   "rtshop.boss.gauntlet": "Nether Gauntlet",
   "rtshop.boss.void_blossom": "Void Blossom",
-  "rtshop.worldboss.slain": "World boss %1$s has fallen — %2$s"
+  "rtshop.worldboss.slain": "World boss %1$s has fallen — %2$s",
+  "rtshop.quest.cmd_completed_chain": "Marked quest %s and every step before it as complete (%s newly completed, no rewards, choices left unmade)."
 }

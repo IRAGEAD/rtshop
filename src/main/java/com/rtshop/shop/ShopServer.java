@@ -450,9 +450,11 @@ public final class ShopServer {
                                                 .executes(ctx -> {
                                                     ServerPlayer t = EntityArgument.getPlayer(ctx, "player");
                                                     String id = StringArgumentType.getString(ctx, "quest");
-                                                    boolean ok = QuestManager.forceComplete(t, id);
-                                                    feedback(ctx.getSource(), Component.translatable(ok ? "rtshop.quest.cmd_completed" : "rtshop.quest.unknown", id));
-                                                    return ok ? 1 : 0;
+                                                    // 3.92.0 (Q-1): 앞 단계(선행 퀘스트 전부)도 함께 끝낸 것으로 한다
+                                                    int n = QuestManager.forceCompleteChain(t, id);
+                                                    feedback(ctx.getSource(), n < 0 ? Component.translatable("rtshop.quest.unknown", id)
+                                                            : Component.translatable("rtshop.quest.cmd_completed_chain", id, n));
+                                                    return n < 0 ? 0 : 1;
                                                 }))))
                         .then(Commands.literal("flag").requires(src -> src.hasPermission(2))
                                 .then(Commands.argument("player", EntityArgument.player())

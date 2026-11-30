@@ -112,6 +112,13 @@ public final class ItemPolicy {
          * 모드의 무기 · 방어구 · 도구 · 장신구가 하나도 나오지 않는다 — 보스 아이템 · keep · 상점 금지 물건이라도 (보스가 떨어뜨리는 것은 그대로).
          */
         public boolean chestNoModGear = true;
+        /**
+         * 3.92.0 (L-6, 사용자 11-30 21:43 "모든 모드 아이템들은 스토리 진행에 필요하거나 … 위배되지 않는 아이템을 제외하고는 … 모두 막아줘"):
+         * 야생의 상자에서 모드 아이템은 기본으로 나오지 않는다. 남는 것: 퀘스트가 건네 달라는 것 · lootAllow · (chestKeepPlain 이면) 효과 없는 음식과 기능 없는 블록(장식 · 식물 · 씨앗).
+         * 몹의 드랍은 mob_rules.json 의 drops.removeModItems 가 이미 같은 일을 한다 (퀘스트 아이템 · keepItems 만 남김).
+         */
+        public boolean chestOnlySafeModItems = true;
+        public boolean chestKeepPlain = true;
         /** 3.92.0 (L-1): 야생의 상자에서 빠지는 그 밖의 물건 (기본: 모든 인챈트 북 · Epic Fight 스킬북). */
         public final Set<String> chestBan = new LinkedHashSet<>();
         /** 상점 금지(shopBan) 모드의 장비는 "상점에서만" 규칙에서 빼서, 그 모드의 조합법과 전리품을 그대로 둔다. */
@@ -204,6 +211,7 @@ public final class ItemPolicy {
             help.add("shopBanGearMods (3.84): 이 모드들의 장비(무기 · 방어구 · 방패 · 활 · 도구 · 장신구)는 NPC 상점에 오르지 않는다 — 재료 · 음식 같은 다른 물건은 그대로. 기본: aquamirae.");
             help.add("tradeBan (3.82): 주민 · 떠돌이 상인의 거래에서 뺄 아이템 — 파는 것이든 값이든 이 아이템이 들어간 거래는 거래 창이 열리기 전에 빠진다. \"모드:*\" 는 NBT 에 그 모드의 ID 나 번역 키가 적힌 물건(모드가 만든 지도 등)도. 기본: spmovesets 전부.");
             help.add("shopBannedKeepOwnWays: shopBan 에 적힌 모드의 장비는 '상점에서만' 규칙에서 빠진다 (조합법·전리품 그대로). 전리품까지 막으려면 lootBan 에도 적는다.");
+            help.add("chestOnlySafeModItems · chestKeepPlain (3.92): 야생의 상자에서 모드 아이템은 기본으로 나오지 않는다 — 남는 것은 퀘스트가 건네 달라는 것, lootAllow 에 적은 것, 그리고 chestKeepPlain 이 true 면 효과 없는 음식과 기능 없는 블록(장식 · 식물 · 씨앗). 더 남기려면 lootAllow 에 적는다. 몹의 드랍은 mob_rules.json 의 drops (removeModItems · keepItems).");
             help.add("chestNoModGear · chestBan (3.92): 야생의 상자(건축물의 보관함)에서는 모드의 무기 · 방어구 · 도구 · 장신구가 하나도 나오지 않고(보스 아이템 · keep 도), chestBan 의 물건(기본: 모든 인챈트 북 · Epic Fight 스킬북)도 나오지 않는다. 몹 · 보스의 드롭과 낚시는 그대로.");
             help.add("recipeBanListedGear: 상점·뽑기에 오른 무기·장비는 만들 수 없음. modGearShopOnly: 모드의 무기·방어구·도구·장신구는 상점(뽑기)에서만 — 조합법과 전리품에서 뺌. vanillaGearToo: 바닐라 장비에도 적용. keep: 예외로 둘 아이템.");
             help.add("gearRaise (3.80): 상점의 무기 · 활 · 지팡이 · 방패 · 방어구 · 장신구의 사는 값을 올린다 — 올리기 전 값이 gearRaiseMidFrom G 미만이면 gearRaiseLow 배, gearRaiseHighFrom G 미만이면 gearRaiseMid 배, 그 이상은 gearRaiseHigh 배. "
@@ -244,6 +252,8 @@ public final class ItemPolicy {
             o.addProperty("modGearShopOnly", modGearShopOnly);
             o.addProperty("chestNoModGear", chestNoModGear);
             o.add("chestBan", arr(chestBan));
+            o.addProperty("chestOnlySafeModItems", chestOnlySafeModItems);
+            o.addProperty("chestKeepPlain", chestKeepPlain);
             o.addProperty("shopBannedKeepOwnWays", shopBannedKeepOwnWays);
             o.addProperty("vanillaGearToo", vanillaGearToo);
             o.addProperty("extremeAttack", extremeAttack);
@@ -291,6 +301,8 @@ public final class ItemPolicy {
             c.modGearShopOnly = bool(o, "modGearShopOnly", true);
             c.chestNoModGear = bool(o, "chestNoModGear", true);
             strings(o, "chestBan", c.chestBan, d.chestBan);
+            c.chestOnlySafeModItems = bool(o, "chestOnlySafeModItems", true);
+            c.chestKeepPlain = bool(o, "chestKeepPlain", true);
             c.shopBannedKeepOwnWays = bool(o, "shopBannedKeepOwnWays", true);
             c.vanillaGearToo = bool(o, "vanillaGearToo", false);
             c.extremeAttack = o.has("extremeAttack") && o.get("extremeAttack").isJsonPrimitive() ? o.get("extremeAttack").getAsDouble() : d.extremeAttack;
@@ -804,7 +816,36 @@ public final class ItemPolicy {
         ResourceLocation id = id(item);
         if (id == null || ours(id) || s.lootAllow.hit(id)) return false;
         if (s.chestBan.hit(id)) return true;
-        return s.c.chestNoModGear && !vanilla(id) && gear(item);
+        if (vanilla(id)) return false;
+        if (s.c.chestNoModGear && gear(item)) return true;
+        if (!s.c.chestOnlySafeModItems) return false;
+        if (MobRules.questItem(id.toString())) return false;   // 이야기 · 퀘스트가 건네 달라는 것
+        return !(s.c.chestKeepPlain && plain(item));
+    }
+
+    private static final Map<Item, Boolean> PLAIN = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /**
+     * 3.92.0 (L-6): 상자에서 그냥 나와도 경제 · 밸런스 · 시스템에 걸리지 않는 모드 아이템인가 — 효과가 없는 음식, 또는 기능이 없는 블록
+     * (블록 엔티티가 없는 것: 장식 · 건축 블록 · 식물 · 씨앗). 장비 · 주문서 · 열쇠 · 재료 · 작업대 · 보관함 · 효과 있는 음식은 아니다.
+     */
+    public static boolean plain(Item item) {
+        Boolean hit = PLAIN.get(item);
+        if (hit != null) return hit;
+        boolean p = false;
+        try {
+            if (!gear(item)) {
+                if (item.isEdible()) {
+                    net.minecraft.world.food.FoodProperties f = item.getFoodProperties();
+                    p = f != null && f.getEffects().isEmpty();
+                } else if (item instanceof net.minecraft.world.item.BlockItem bi) {
+                    p = !(bi.getBlock() instanceof net.minecraft.world.level.block.EntityBlock);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        PLAIN.put(item, p);
+        return p;
     }
 
     /** 뽑기에 오르면 안 되는 ID 인가 (gachaBan): 뽑기 묶음의 아이템·엔티티, 마법 뽑기의 인챈트. */

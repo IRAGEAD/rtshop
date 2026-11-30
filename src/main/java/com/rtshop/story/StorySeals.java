@@ -362,6 +362,22 @@ public final class StorySeals {
         return false;
     }
 
+    /** 점검용: 결계 하나를 잠깐 넣는다 / 뺀다. */
+    public static void putForTest(Seal s) {
+        StorySeals c = get();
+        c.seals.put(s.id, s);
+        for (String id : s.bosses) c.byBoss.put(id, s);
+        for (String id : s.blocks) c.byBlock.put(id, s);
+    }
+
+    public static void removeForTest(String id) {
+        StorySeals c = get();
+        Seal s = c.seals.remove(id);
+        if (s == null) return;
+        c.byBoss.values().removeIf(x -> x == s);
+        c.byBlock.values().removeIf(x -> x == s);
+    }
+
     public static Seal ofBoss(LivingEntity e) {
         return get().byBoss.get(BossIntros.id(e));
     }

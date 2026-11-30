@@ -2324,5 +2324,6 @@
   "rtshop.boss.obsidilith": "옵시딜리스",
   "rtshop.boss.gauntlet": "지옥의 건틀릿",
   "rtshop.boss.void_blossom": "공허의 꽃",
-  "rtshop.worldboss.slain": "월드 보스 「%1$s」 처치 — %2$s"
+  "rtshop.worldboss.slain": "월드 보스 「%1$s」 처치 — %2$s",
+  "rtshop.quest.cmd_completed_chain": "퀘스트 %s 와 그 앞 단계까지 완료 처리했습니다 (새로 끝낸 퀘스트 %s개, 보상 없음, 선택지는 고르지 않은 채로)."
 }

@@ -758,6 +758,7 @@ NEW = {
  "rtshop.quest.progress": ("퀘스트 진행: %s", "Quest progress: %s"),
  "rtshop.quest.cmd_reset": ("%s 의 퀘스트 기록을 모두 지웠습니다.", "Cleared all quest records of %s."),
  "rtshop.quest.cmd_completed": ("퀘스트 %s 를 완료 처리했습니다 (보상 없음).", "Marked quest %s as complete (no reward)."),
+ "rtshop.quest.cmd_completed_chain": ("퀘스트 %s 와 그 앞 단계까지 완료 처리했습니다 (새로 끝낸 퀘스트 %s개, 보상 없음, 선택지는 고르지 않은 채로).", "Marked quest %s and every step before it as complete (%s newly completed, no rewards, choices left unmade)."),
  "rtshop.quest.obj.deliver": ("%s 납품", "Deliver %s"),
  "rtshop.quest.obj.kill": ("%s 처치", "Defeat %s"),
  "rtshop.quest.obj.visit": ("방문: %s", "Visit: %s"),
