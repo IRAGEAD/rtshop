@@ -343,13 +343,15 @@ final class Test3921 {
         }
         // 본편은 한 줄이다: 표식 · 모드 조건이 없고, 줄기에서 벗어난 걸음은 다른 걸음을 막지 않는다
         int story = 0;
+        List<String> roots = new ArrayList<>();
         for (QuestDef q : QuestManager.loaded().quests.values()) {
             if (!q.id.startsWith("story_")) continue;
             story++;
             if (!q.requiresFlags.isEmpty() || !q.blockedByFlags.isEmpty() || !q.mod.isEmpty()) bad.add(q.id + " has a flag or mod condition on the main line");
             for (String r : q.requires) if (!QuestManager.loaded().quests.containsKey(r)) bad.add(q.id + " requires a missing quest " + r);
-            if (q.requires.isEmpty() && !q.id.equals("story_1_01")) bad.add(q.id + " has no prerequisite");
+            if (q.requires.isEmpty()) roots.add(q.id);
         }
+        if (roots.size() != 1) bad.add("the main story has " + roots.size() + " first steps " + roots);
         check("3.92.1 R-1 every quest that fights a sealed boss or works at a sealed place comes after the quest that grants the seal's flag (or itself leads there), and the main story is one unbroken line",
                 bad.isEmpty() && story > 150, "fights=" + fights + " visits=" + visits + " story=" + story + " " + bad);
     }
