@@ -1476,3 +1476,8 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 ### 요청 11-30 17:46 — V-1 확인 요청 (작업 가지 v5-next43)
 - 사용자: ① 펫 뽑기에서 나오는 생물들이 야생에서 나오지는 않는지 ② 무기 뽑기는 1장 이후에, 펫 · 장신구 뽑기는 바로 열리는지 확인해 달라.
 - 확인만 하는 요청 — 코드 · 설정 · 자체 점검으로 보고하고, 어긋난 곳이 있으면 알린 뒤 고친다.
+- V-1 확인 결과 (11-30 18:0x, 코드 + 오늘의 모드팩 시험 run 46378664460 기록으로 확인 — 인게임으로 본 것은 아님):
+  ① 펫 뽑기 묶음 = 생물 52종. **47종은 야생에 안 나옴** (mob_rules.json noNaturalSpawn = PET_MODS_384: fantasy 25 · 작은 용 10 · Critters and Companions 11 · 햄스터 1 — 자연 · 지형 생성 · 구조물 · 순찰 · 행사 스폰을 막음. 알 · 번식 · 명령어 · 뽑기는 그대로).
+     **5종은 야생에 나옴**: minecraft:cat · parrot · wolf, quark:shiba · quark:foxhound (펫 모드가 아니라 차단 목록에 없음. 모두 희귀 등급).
+  ② 무기 뽑기는 1장 뒤 (GachaConfig.weaponAfterChapter1 = true, Gacha.lockedFor: 뽑기 · 티켓 사기 · 조각 교환 세 곳 + StoryGates 의 무기 티켓 쓰기. 조건 = story_ch1_done 또는 story_1_41 완료, 크리에이티브는 항상 열림). 펫 · 장신구는 조건 없음 = 바로 열림. 자체 점검 「3.84 the weapon gacha … stays shut until Chapter 1」 통과.
+  → 5종을 어떻게 할지 사용자에게 물음 (뽑기에서 빼기 / 야생 스폰도 막기 / 그대로). 답을 받기 전에는 바꾸지 않는다.
