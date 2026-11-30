@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-11-30 오후 — 3.91.0 까지 배포: S-1 「2장의 끝 = 말쿠트 · 3장의 끝 = 게부라」 + 3.90.5)
+# 이어받기 안내 (2026-11-30 저녁 — 3.91.1 까지 배포: S-1 「2장의 끝 = 말쿠트 · 3장의 끝 = 게부라」 + 3.90.5, 원정대원 리아 → 세나)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -25,8 +25,8 @@
 - 보조 에이전트는 쓰지 마. 칭호 패시브 수치 상향은 취소된 요청이야.
 
 [지금 상태]
-- 배포된 것은 3.91.0 까지야 (main · v5). 3.90.5(전체 점검의 오류 수정)와 S-1(2장의 끝 = 말쿠트, 3장의 끝 = 게부라)이 한 판으로 들어갔어.
-- 새 작업은 main 에서 새 가지 v5-next42 를 만들어서 해 줘.
+- 배포된 것은 3.91.1 까지야 (main · v5). 3.91.0 = 3.90.5(전체 점검의 오류 수정) + S-1(2장의 끝 = 말쿠트, 3장의 끝 = 게부라), 3.91.1 = 원정대원 이름 리아 → 세나.
+- 새 작업은 main 에서 새 가지 v5-next43 을 만들어서 해 줘.
 - 기본 시험의 화면 점검에서 늘 나오는 실패 5건(강화 룬 판 1건 · 마법 뽑기 4건)은 모드가 없는 환경이라 생기는 것이니 그대로 둬.
 
 [이번에 할 일]
@@ -51,7 +51,7 @@
 ## 2. 저장소와 올리는 법
 
 - 저장소: GitHub `IRAGEAD/rtshop` (Forge 1.20.1 모드 "RT Shop"). 배포 가지 **main** (v5 는 main 과 같게 맞춰 둠).
-- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.90.4 = v5-next40, 3.91.0 = v5-next41 → 다음은 v5-next42).
+- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42 → 다음은 v5-next43).
   시험이 다 통과하면 `git fetch origin main && git merge-base --is-ancestor FETCH_HEAD HEAD && git push origin HEAD:main` (main 이 조상인지 먼저 확인), 그다음 `git push origin HEAD:v5`.
 - 커밋 메시지 끝에는 그 세션이 알려 주는 귀속 줄(Co-Authored-By …, Claude-Session …)을 붙입니다.
 - **시험(CI)**: `.github/workflows/build.yml` — build(기본 서버·클라이언트 자체 점검, 약 12분) · integration · inspect · fullpack(모드팩 전체에서 점검 + 스크린샷, 약 30~40분).
@@ -91,6 +91,11 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   - 용어: Surveyor(조사대원), Survey Corps, the Order (of the Embers), Memory Gate, First Flame, Undying Ember, the Chronicle, Ashen Band, Captain Roran, Archivist Isabel, Elder Erwin, Oscar the Fisher, Bram the Smith, Haru the Town Clerk, name tag(명패), Hors, Helvar, Sirok, Skor, Nerakyss, Malkuth, Geburah, Chesed, Belloc, Orel, Isle of Dawn, Underworld Arena, King of the Furnace, Ignited Revenant, tomb chamber, Island of the Scale. "[모드] …" 머리와 `{key:…}` 는 그대로 둡니다.
 
 ## 4. 지금 상태
+
+- **(11-30 저녁) 3.91.1 — N-1 원정대원 「리아」→「세나」(Sena)** (worklist 요청 11-30 17:02, 작업 가지 v5-next42).
+  궁수 스승 「사냥꾼 리아」(quest_hunter, Lia the Hunter)와 이름이 우연히 겹쳐서 원정대원 쪽을 바꿈 (사용자가 후보 넷 가운데 고름). 사냥꾼 리아는 그대로.
+  원정대 열한 명: 토마스 · **세나** · 브렌 · 마르코 · 이네스 · 다닐로 · 요나 · 페이 · 하윤 · 오토 · 카엘. 새 인물 이름을 지을 때는 직업 스승 · 상인 이름(job_quests.json 의 npcs, dialogue.json)과 겹치는지 먼저 찾아볼 것.
+  함정: **gen_dialogue.py 는 dialogue.json 보다 판이 낮아 돌리지 못한다** (json 을 직접 고친다). 원문 이름만 바꿀 때는 source*.json 의 원문과 en*/ 의 번역을 함께 바꾸면 extract 가 새 줄을 붙이지 않는다 (extract2 를 dialogue.json 보다 먼저 돌리면 옛 줄이 끝에 덧붙으니 걷어 낼 것).
 
 - **(11-30 오후) 3.91.0 올림 · 보냄 — S-1 「2장의 최종 보스 = 말쿠트 · 3장의 최종 보스 = 게부라」 + 3.90.5** (worklist 「3.91.0 에서 한 것」, 계획과 실제 docs/story_s1_plan.md 4절, 점검 목록 3.91.0, 작업 가지 v5-next41).
   사용자의 답 (11-30 13:4x, 새 세션 첫 글의 답 칸이 예시 그대로 비어 있어 한 번 물음): 줄거리 안 = 「그대로 진행」.
