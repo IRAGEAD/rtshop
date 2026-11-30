@@ -748,10 +748,13 @@ final class Test390 {
 
     private static void scaling(MinecraftServer server, ServerLevel level, FakePlayer a, FakePlayer b, int gx, int y, int gz) {
         PartyConfig c = PartyConfig.get();
-        check("3.90 P-5 from the second fighter on, each one adds 50% boss health and 5% boss attack (alone: unchanged; 4 = ×2.5 / ×1.15; 12 = ×6.5 / ×1.55)",
-                c.bossScale && c.bossHealthPerMember == 0.5 && c.bossDamagePerMember == 0.05 && c.bossScaleRadius == 64 && BossScale.healthMul(1) == 1.0 && BossScale.damageMul(1) == 1.0
-                        && Math.abs(BossScale.healthMul(4) - 2.5) < 1e-9 && Math.abs(BossScale.damageMul(4) - 1.15) < 1e-9
-                        && Math.abs(BossScale.healthMul(12) - 6.5) < 1e-9 && Math.abs(BossScale.damageMul(12) - 1.55) < 1e-9,
+        check("3.90 P-5 · 3.90.4 Q-4 from the second fighter on, each one adds 120% boss health and 5% boss attack (alone: unchanged; 4 = ×4.6 / ×1.15; 12 = ×14.2 / ×1.55) — "
+                        + "each fighter's share of the health is a little more than alone (2 = 110%, 12 = 118%), no longer less",
+                c.bossScale && c.bossHealthPerMember == 1.2 && c.bossDamagePerMember == 0.05 && c.bossScaleRadius == 64 && BossScale.healthMul(1) == 1.0 && BossScale.damageMul(1) == 1.0
+                        && Math.abs(BossScale.healthMul(4) - 4.6) < 1e-9 && Math.abs(BossScale.damageMul(4) - 1.15) < 1e-9
+                        && Math.abs(BossScale.healthMul(12) - 14.2) < 1e-9 && Math.abs(BossScale.damageMul(12) - 1.55) < 1e-9
+                        && BossScale.healthMul(2) / 2 > 1.0 && BossScale.healthMul(12) / 12 > BossScale.healthMul(2) / 2
+                        && PartyConfig.upgradeScale(0.5) == 1.2 && PartyConfig.upgradeScale(0.8) == 0.8,
                 BossScale.healthMul(4) + " " + BossScale.damageMul(4) + " " + BossScale.healthMul(12) + " " + BossScale.damageMul(12));
         net.minecraft.world.entity.monster.Zombie solo = net.minecraft.world.entity.EntityType.ZOMBIE.create(level), four = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
         if (solo == null || four == null) return;
@@ -770,8 +773,8 @@ final class Test390 {
             net.minecraftforge.event.entity.living.LivingHurtEvent bySolo = new net.minecraftforge.event.entity.living.LivingHurtEvent(a, level.damageSources().mobAttack(solo), 10F);
             BossScale.onHurt(byFour);
             BossScale.onHurt(bySolo);
-            check("3.90 P-5 the count is written on the boss once: a boss fought by four takes 1/2.5 of each hit and hits 15% harder, a boss fought alone is unchanged",
-                    first && !again && BossScale.members(four) == 4 && BossScale.members(solo) == 1 && Math.abs(hitFour.getAmount() - 4F) < 1e-4 && hitSolo.getAmount() == 10F
+            check("3.90 P-5 the count is written on the boss once: a boss fought by four takes 1/4.6 of each hit and hits 15% harder, a boss fought alone is unchanged",
+                    first && !again && BossScale.members(four) == 4 && BossScale.members(solo) == 1 && Math.abs(hitFour.getAmount() - 10F / 4.6F) < 1e-4 && hitSolo.getAmount() == 10F
                             && Math.abs(byFour.getAmount() - 11.5F) < 1e-4 && bySolo.getAmount() == 10F,
                     BossScale.members(four) + " " + hitFour.getAmount() + " " + hitSolo.getAmount() + " " + byFour.getAmount() + " " + bySolo.getAmount());
             // 레이드 보스 · 보스가 아닌 몹은 세지 않는다
