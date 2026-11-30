@@ -1513,3 +1513,10 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   → RT Shop 과 모드들의 기본 동작이 아니라 **사용자 쪽에 저장된 설정**(가장 유력: epicfight-client.toml 의 전투 선호 목록에 든 minecraft:air — 설정 폴더를 친구들과 같이 쓰면 "모두")이거나, 시험의 모드 목록(pack_files.json)에 없는 모드.
   3.91.2 의 EfBareHand 는 바로 그 경우를 접속할 때 자동으로 바로잡는다. **아직 main 에 올리지 않음 (가지 v5-next44)** — 사용자가 Item Preferences 를 확인하거나 올려 달라고 하면 올린다.
   풀리지 않으면 사용자의 config/epicfight-client.toml 과 모드 목록을 받아 본다. 시험 요령: 진짜 좌클릭 = KeyMapping.click(keyAttack.getKey()), 캐기 시작 = 화면 쪽 LeftClickBlock, 단계는 묶음의 끝에.
+
+### 요청 11-30 21:07 — L-1 · L-2 야생 상자의 전리품 · 펫 생물의 야생 스폰 (작업 가지 v5-next44 에 이어서, 3.91.2 와 한 판)
+- 사용자 (그대로): "야생의 상자(지하 도시, 마을 등)에서 artifacts, rpg series 및 rpg series 관련 모든 애드온, iron's spells, adorable hamster, epic fight의 스킬북, 모든 인챈트 북,
+  epic fight, weapons of miracle, nightfall, aquamirae, bosses'rise, bomd, betternether, epic fight - extra content, armory, jewelry, mowzie's mobs, tiny dragons, smallship, simplehats, spiral abyss등
+  모드들의 모든 무기들 및 장비들이 나오지 않게 하고, 야생에서 adorable hamster와 fantasy mounts, 펫 뽑기에 포함된 모든 생물들이 스폰되지 않게 해줘."
+- L-1: 야생 상자(전리품 표)에서 위 모드들의 무기 · 장비, Epic Fight 스킬북, 모든 인챈트 북이 나오지 않게.
+- L-2: 햄스터 · Fantasy Mounts · **펫 뽑기에 든 모든 생물**이 야생에 스폰되지 않게 → V-1 의 답(18:05 "5종은 그대로")을 뒤집는 새 지시: 늑대 · 고양이 · 앵무새 · 시바견 · 폭스하운드도 막는다.
