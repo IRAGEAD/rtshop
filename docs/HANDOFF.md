@@ -96,6 +96,7 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   궁수 스승 「사냥꾼 리아」(quest_hunter, Lia the Hunter)와 이름이 우연히 겹쳐서 원정대원 쪽을 바꿈 (사용자가 후보 넷 가운데 고름). 사냥꾼 리아는 그대로.
   원정대 열한 명: 토마스 · **세나** · 브렌 · 마르코 · 이네스 · 다닐로 · 요나 · 페이 · 하윤 · 오토 · 카엘. 새 인물 이름을 지을 때는 직업 스승 · 상인 이름(job_quests.json 의 npcs, dialogue.json)과 겹치는지 먼저 찾아볼 것.
   함정: **gen_dialogue.py 는 dialogue.json 보다 판이 낮아 돌리지 못한다** (json 을 직접 고친다). 원문 이름만 바꿀 때는 source*.json 의 원문과 en*/ 의 번역을 함께 바꾸면 extract 가 새 줄을 붙이지 않는다 (extract2 를 dialogue.json 보다 먼저 돌리면 옛 줄이 끝에 덧붙으니 걷어 낼 것).
+  시험 run 46378664460 (v5-next42): 모드팩 서버 1186 · 화면 395 · 셰이더 9 + Photon 9 모두 통과, 기본 build · integration 통과. 올림 · 보냄.
 
 - **(11-30 오후) 3.91.0 올림 · 보냄 — S-1 「2장의 최종 보스 = 말쿠트 · 3장의 최종 보스 = 게부라」 + 3.90.5** (worklist 「3.91.0 에서 한 것」, 계획과 실제 docs/story_s1_plan.md 4절, 점검 목록 3.91.0, 작업 가지 v5-next41).
   사용자의 답 (11-30 13:4x, 새 세션 첫 글의 답 칸이 예시 그대로 비어 있어 한 번 물음): 줄거리 안 = 「그대로 진행」.
