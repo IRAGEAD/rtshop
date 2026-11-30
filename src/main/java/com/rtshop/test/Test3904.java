@@ -37,6 +37,7 @@ final class Test3904 {
         SelfTest.section("3.90.4 (11-30 09:38 requests: boss health, kill credit, retry ticket, world bosses)");
         Test389.step("kill credit share by party size", () -> credit(server, level, a, b, gx, y, gz));
         Test389.step("per-boss health multiplier", () -> healthMul(level, a, gx, y, gz));
+        Test389.step("bosses never grow unkillable: ceiling and heal scaling", () -> safety(level, a, gx, y, gz));
         Test389.step("retry ticket is spent on a finished fight", Test3904::retry);
         Test389.step("world bosses: scaling, entrance, announcement", () -> worldBosses(server, level, a, gx, y, gz));
     }
@@ -147,6 +148,48 @@ final class Test3904 {
             half.discard();
             four.discard();
             raid.discard();
+        }
+    }
+
+    // ------------------------------------------------------------------ Q-7 잡을 수 없을 만큼 강해지지 않게
+
+    private static void safety(ServerLevel level, FakePlayer a, int gx, int y, int gz) {
+        PartyConfig c = PartyConfig.get();
+        Zombie twelve = EntityType.ZOMBIE.create(level), four = EntityType.ZOMBIE.create(level), weak = EntityType.ZOMBIE.create(level);
+        if (twelve == null || four == null || weak == null) return;
+        Double before = c.bossHealthMul.put("minecraft:zombie", 2.5);
+        double keepCap = c.bossHealthMulCap;
+        try {
+            BossScale.apply(twelve, 12, null);
+            BossScale.apply(four, 4, null);
+            double product = BossScale.healthMul(12) * 2.5, capped = BossScale.totalMul(twelve), below = BossScale.totalMul(four);
+            LivingHurtEvent hit = new LivingHurtEvent(twelve, level.damageSources().magic(), 10F);
+            BossScale.onHurt(hit);
+            c.bossHealthMulCap = 0;
+            double uncapped = BossScale.totalMul(twelve);
+            c.bossHealthMulCap = keepCap;
+            check("3.90.4 Q-7 the health multiplier has a ceiling (party.json bossHealthMulCap, 20): a ×2.5 boss fought by twelve would be ×35.5 and is held at ×20 "
+                            + "(a 10-damage hit lands as 0.5), four fighters stay at the chosen ×11.5, and 0 removes the ceiling",
+                    keepCap == 20.0 && Math.abs(product - 35.5) < 1e-9 && capped == 20.0 && Math.abs(below - 11.5) < 1e-9 && Math.abs(hit.getAmount() - 0.5F) < 1e-4
+                            && Math.abs(uncapped - 35.5) < 1e-9, product + " " + capped + " " + below + " " + hit.getAmount() + " " + uncapped);
+            net.minecraftforge.event.entity.living.LivingHealEvent healBoss = new net.minecraftforge.event.entity.living.LivingHealEvent(four, 11.5F);
+            BossScale.onHeal(healBoss);
+            c.bossHealthMul.put("minecraft:zombie", 0.5);
+            net.minecraftforge.event.entity.living.LivingHealEvent healWeak = new net.minecraftforge.event.entity.living.LivingHealEvent(weak, 4F);
+            BossScale.onHeal(healWeak);
+            net.minecraftforge.event.entity.living.LivingHealEvent healPlayer = new net.minecraftforge.event.entity.living.LivingHealEvent(a, 4F);
+            BossScale.onHeal(healPlayer);
+            check("3.90.4 Q-7 a boss whose health is multiplied heals by that much less (11.5 healed on a ×11.5 boss counts as 1), so a boss that regenerates or drains "
+                            + "cannot outheal a big party; bosses at ×1 or less and players heal as before",
+                    c.bossHealScale && Math.abs(healBoss.getAmount() - 1F) < 1e-4 && healWeak.getAmount() == 4F && healPlayer.getAmount() == 4F,
+                    healBoss.getAmount() + " " + healWeak.getAmount() + " " + healPlayer.getAmount());
+        } finally {
+            c.bossHealthMulCap = keepCap;
+            if (before == null) c.bossHealthMul.remove("minecraft:zombie");
+            else c.bossHealthMul.put("minecraft:zombie", before);
+            twelve.discard();
+            four.discard();
+            weak.discard();
         }
     }
 

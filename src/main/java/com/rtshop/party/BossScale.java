@@ -55,6 +55,33 @@ public final class BossScale {
         return v == null || v <= 0 ? 1.0 : v;
     }
 
+    /**
+     * 이 보스가 받는 피해를 나누는 수 = 인원 배율 × 보스별 배율, 천장(party.json bossHealthMulCap)까지.
+     * 3.90.4 (Q-7, 사용자 "처치가 불가능할 정도로 강하게 하진 말아줘"): 두 배율이 곱해져 끝없이 커지지 않게 천장을 둔다 (기본 20, 0 = 없음).
+     */
+    public static double totalMul(Entity boss) {
+        int n = members(boss);
+        double mul = (n > 1 ? healthMul(n) : 1.0) * bossMul(boss);
+        double cap = PartyConfig.get().bossHealthMulCap;
+        return cap > 0 && mul > cap ? cap : mul;
+    }
+
+    /**
+     * 3.90.4 (Q-7): 배율이 1 보다 큰 보스의 회복은 배율로 나눈다. 체력을 "받는 피해 ÷ 배율" 로 늘리기 때문에, 그대로 두면 보스가 스스로 채우는 양이
+     * 배율만큼 세져서(12명 = 14배) 깎는 것보다 빨리 찰 수 있다 — 흡혈 · 재생하는 보스가 잡히지 않는 일을 막는다. 배율이 1 이하면 그대로.
+     */
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onHeal(net.minecraftforge.event.entity.living.LivingHealEvent event) {
+        LivingEntity e = event.getEntity();
+        if (e.level().isClientSide() || e instanceof Player || event.getAmount() <= 0 || !PartyConfig.get().bossHealScale) return;
+        try {
+            double mul = totalMul(e);
+            if (mul > 1.0) event.setAmount((float) (event.getAmount() / mul));
+        } catch (Throwable t) {
+            RtShop.LOGGER.debug("[rtshop] boss heal scale", t);
+        }
+    }
+
     /** 이 보스에 적힌 인원 (아직 세지 않았으면 0). */
     public static int members(Entity boss) {
         return boss.getPersistentData().getInt(TAG);
@@ -110,7 +137,7 @@ public final class BossScale {
                         n = members(victim);
                     }
                 }
-                double mul = (n > 1 ? healthMul(n) : 1.0) * bossMul(victim);
+                double mul = totalMul(victim);
                 if (mul != 1.0) event.setAmount((float) (event.getAmount() / mul));
                 return;
             }

@@ -68,6 +68,14 @@ public final class PartyConfig {
      * 3.90 의 +50% 는 한 사람 몫이 2명 75% · 12명 54% 라 여럿일수록 쉬웠다. 옛 기본값(0.5) 그대로인 파일은 한 번 1.2 로 바뀐다 (bossScaleVersion 2).
      */
     public double bossHealthPerMember = 1.20, bossDamagePerMember = 0.05;
+    /**
+     * 3.90.4 (Q-7, 사용자 11-30 10:43 "처치가 불가능할 정도로 강하게 하진 말아줘") 안전장치 둘:
+     * bossHealthMulCap = 체력 배율의 천장 (인원 배율 × 보스별 배율이 이 값을 넘지 않음, 0 = 천장 없음). 기본 20 —
+     * 2장 보스(×2)는 9명부터, 3장 보스(×2.5)는 7명부터, 이그니스(×1.6)는 11명부터 걸린다. 그보다 적은 인원 · 4장 보스는 고른 수치 그대로.
+     * bossHealScale = 배율이 1 보다 큰 보스의 회복량을 배율로 나눈다 (받는 피해를 나누는 방식이라, 그대로 두면 보스의 회복이 배율만큼 세지는 것을 막음).
+     */
+    public double bossHealthMulCap = 20.0;
+    public boolean bossHealScale = true;
     public static final int BOSS_SCALE_VERSION = 2;
     public static final double OLD_BOSS_HEALTH_PER_MEMBER = 0.50;
     public int bossScaleRadius = 64;
@@ -159,6 +167,8 @@ public final class PartyConfig {
                 if (o.has("bossHealthPerMember")) c.bossHealthPerMember = Math.max(0, Math.min(10, o.get("bossHealthPerMember").getAsDouble()));
                 if (o.has("bossDamagePerMember")) c.bossDamagePerMember = Math.max(0, Math.min(10, o.get("bossDamagePerMember").getAsDouble()));
                 if (o.has("bossScaleRadius")) c.bossScaleRadius = Math.max(8, Math.min(256, o.get("bossScaleRadius").getAsInt()));
+                if (o.has("bossHealthMulCap")) c.bossHealthMulCap = Math.max(0, Math.min(1000, o.get("bossHealthMulCap").getAsDouble()));
+                if (o.has("bossHealScale")) c.bossHealScale = o.get("bossHealScale").getAsBoolean();
                 boolean scaleOld = o.has("bossHealthPerMember") && !o.has("bossScaleVersion");
                 if (scaleOld) c.bossHealthPerMember = upgradeScale(c.bossHealthPerMember);
                 if (o.has("outlines")) c.outlines = o.get("outlines").getAsBoolean();
@@ -234,6 +244,10 @@ public final class PartyConfig {
         o.addProperty("bossHealthPerMember", bossHealthPerMember);
         o.addProperty("bossDamagePerMember", bossDamagePerMember);
         o.addProperty("bossScaleVersion", BOSS_SCALE_VERSION);
+        o.addProperty("_help_safety", "3.90.4 안전장치: bossHealthMulCap = 체력 배율의 천장 (인원 배율 × 보스별 배율이 이 값을 넘지 않음, 0 = 없음). "
+                + "bossHealScale = 배율이 1 보다 큰 보스의 회복량을 배율로 나눔 (체력을 늘린 만큼 회복까지 세지는 것을 막음).");
+        o.addProperty("bossHealthMulCap", bossHealthMulCap);
+        o.addProperty("bossHealScale", bossHealScale);
         o.addProperty("bossScaleRadius", bossScaleRadius);
         o.addProperty("outlines", outlines);
         o.addProperty("pings", pings);
