@@ -41,6 +41,8 @@ final class Test3921 {
         Test389.step("pet creatures are gone from every biome's spawn list", () -> biomes(server));
         Test389.step("a strict no-wild creature that joins the world untamed is removed", () -> strict(level, a, gx, y, gz));
         Test389.step("tamed creatures and pets may be in the castle zone", () -> castlePets(level, a, gx, y, gz));
+        Test389.step("vanilla story bosses are tied to the story", () -> vanillaBosses(server, level, a, gx, y, gz));
+        Test389.step("Iron's Spells structures are switched off", Test3921::irons);
         Test389.step("story locks that are off or unearned are reported", () -> lockCheck(server, a));
         Test389.step("every seal flag comes before its boss and its place", Test3921::order);
         Test389.step("the list of items that chests and mobs really give is written", () -> lootList(level));
@@ -171,6 +173,63 @@ final class Test3921 {
         }
         check("3.92.1 D-1 config/rtshop/export/loot_items.txt lists what wild chests, mobs and bosses really give (no enchanted books among the chest items)",
                 ok && books && n[0] > 10 && n[1] > 10, n[0] + " chest items, " + n[1] + " mob items, " + n[2] + " boss items in " + (System.currentTimeMillis() - t0) + " ms");
+    }
+
+    // ------------------------------------------------------------------ R-1: 1장의 바닐라 보스 (위더 · 워든 · 엔드)
+
+    private static void vanillaBosses(MinecraftServer server, net.minecraft.server.level.ServerLevel level, FakePlayer a, int gx, int y, int gz) {
+        StorySeals c = StorySeals.get();
+        StorySeals.Seal wither = c.seals.get("wither"), warden = c.seals.get("warden"), end = c.seals.get("end");
+        boolean force = StorySeals.forceActiveForTest;
+        StorySeals.forceActiveForTest = true;
+        try {
+            if (wither == null || warden == null || end == null) {
+                check("3.92.1 R-1 the wither, the warden and the End are tied to the story", false, "missing seal");
+                return;
+            }
+            QuestManager.reset(a);
+            com.rtshop.party.Party.clearForTest(server);
+            boolean shape = wither.byQuest && wither.noSummon && warden.byQuest && warden.noSummon && end.byQuest && end.dimension.equals("minecraft:the_end")
+                    && StorySeals.questsOf(wither).contains("story_1_21") && StorySeals.questsOf(warden).contains("story_1_34") && StorySeals.questsOf(end).contains("story_1_37")
+                    && StorySeals.ofEntity(EntityType.WITHER.create(level)) == wither && StorySeals.ofEntity(EntityType.WARDEN.create(level)) == warden;
+            boolean shut = !StorySeals.passes(a, wither) && !StorySeals.passes(a, warden) && !StorySeals.passes(a, end);
+            // 엔드: 그리로 가라는 걸음(1_37)을 받으면 열린다 — 그 앞 걸음까지 끝낸 것으로는 열리지 않는다
+            int gate0 = StorySeals.gateBlockedForTest;
+            net.minecraftforge.event.entity.EntityTravelToDimensionEvent go = new net.minecraftforge.event.entity.EntityTravelToDimensionEvent(a, net.minecraft.world.level.Level.END);
+            StorySeals.onTravel(go);
+            net.minecraftforge.event.entity.EntityTravelToDimensionEvent nether = new net.minecraftforge.event.entity.EntityTravelToDimensionEvent(a, net.minecraft.world.level.Level.NETHER);
+            StorySeals.onTravel(nether);
+            boolean gate = go.isCanceled() && !nether.isCanceled() && StorySeals.gateBlockedForTest == gate0 + 1;
+            QuestManager.forceCompleteChain(a, "story_1_20");
+            boolean after20 = !StorySeals.passes(a, wither) && !StorySeals.passes(a, end);
+            boolean took21 = QuestManager.accept(a, "story_1_21", QuestManager.loaded().quests.get("story_1_21").giver);
+            boolean witherOpen = took21 && StorySeals.passes(a, wither) && !StorySeals.passes(a, warden) && !StorySeals.passes(a, end);
+            QuestManager.forceCompleteChain(a, "story_1_36");
+            boolean took37 = QuestManager.accept(a, "story_1_37", QuestManager.loaded().quests.get("story_1_37").giver);
+            net.minecraftforge.event.entity.EntityTravelToDimensionEvent go2 = new net.minecraftforge.event.entity.EntityTravelToDimensionEvent(a, net.minecraft.world.level.Level.END);
+            StorySeals.onTravel(go2);
+            boolean endOpen = took37 && StorySeals.passes(a, end) && StorySeals.passes(a, warden) && !go2.isCanceled();
+            QuestManager.reset(a);
+            check("3.92.1 R-1 the wither, the warden and the End are tied to the story: shut for a new player, the End portal turns them back, each opens when its own walk is taken (wither 1_21, warden 1_34, End 1_37) and not before",
+                    shape && shut && gate && after20 && witherOpen && endOpen,
+                    shape + " " + shut + " " + gate + " " + after20 + " " + took21 + "/" + witherOpen + " " + took37 + "/" + endOpen);
+            // 옛 seals.json 에도 들어간다 (없는 결계는 이름으로 채운다) · 다른 차원(나선 비경 등)의 같은 몹은 건드리지 않는다
+            check("3.92.1 R-1 the three seals are in the defaults (an installed seals.json gets missing seals by name), 26 seals in all",
+                    StorySeals.defaults().keySet().containsAll(List.of("wither", "warden", "end")) && StorySeals.defaults().size() == 26, StorySeals.defaults().size());
+        } finally {
+            StorySeals.forceActiveForTest = force;
+            QuestManager.reset(a);
+        }
+    }
+
+    private static void irons() {
+        StructureRarity d = StructureRarity.load();
+        StructureRarity up = StructureRarity.upgradedForTest(List.of("spmovesets"), 3), same = StructureRarity.upgradedForTest(List.of("spmovesets"), 4);
+        boolean loaded = net.minecraftforge.fml.ModList.get().isLoaded("irons_spellbooks");
+        long off = StructureRarity.LAST.entrySet().stream().filter(e -> e.getKey().startsWith("irons_spellbooks:") && "off".equals(e.getValue())).count();
+        SelfTest.info("3.92.1 R-1 Iron's Spells structure sets switched off: " + off);
+        check("3.92.1 R-1 Iron's Spells structures (the bosses outside the story) are switched off; an older structures.json gets the line once" + (loaded ? "" : " [mod not installed here]"),
+                d.off.contains("irons_spellbooks") && up.off.contains("irons_spellbooks") && !same.off.contains("irons_spellbooks") && (!loaded || off >= 5), d.off + " off sets=" + off);
     }
 
     // ------------------------------------------------------------------ R-1: 조용히 꺼진 잠금

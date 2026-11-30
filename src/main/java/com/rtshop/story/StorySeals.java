@@ -72,6 +72,15 @@ public final class StorySeals {
         transient boolean hadStructures = true;
         /** true 면 표식을 주는 퀘스트가 없어도 늘 켜져 있다. */
         public boolean always;
+        /**
+         * 3.92.1 (R-1, 사용자 12-01 "진행에 묶기"): 표식 대신 퀘스트로 여는 결계 — 이 보스를 잡으라는(KILL) 또는 이 차원으로 가라는(DIMENSION) 퀘스트를
+         * 받았거나 끝낸 사람이 지나간다. 1장의 바닐라 보스(위더 · 워든)와 엔드에 쓴다. 바닐라 차원에서만 따진다 (나선 비경 · 레이드의 같은 몹은 건드리지 않는다).
+         */
+        public boolean byQuest;
+        /** true 면 지나갈 수 있는 사람이 곁(64칸)에 없을 때 이 보스는 세계에 나타나지 못한다 (위더 소환 · 워든의 등장). */
+        public boolean noSummon;
+        /** 이 차원(예: minecraft:the_end)으로는 지나갈 수 있는 사람만 건너간다. */
+        public String dimension = "";
 
         JsonObject toJson() {
             JsonObject o = new JsonObject();
@@ -90,6 +99,9 @@ public final class StorySeals {
             }
             o.addProperty("radius", radius);
             if (always) o.addProperty("always", true);
+            if (byQuest) o.addProperty("byQuest", true);
+            if (noSummon) o.addProperty("noSummon", true);
+            if (!dimension.isEmpty()) o.addProperty("dimension", dimension);
             return o;
         }
 
@@ -104,6 +116,9 @@ public final class StorySeals {
             s.hadStructures = o.has("structures");
             if (o.has("radius")) s.radius = Math.max(4, o.get("radius").getAsInt());
             if (o.has("always")) s.always = o.get("always").getAsBoolean();
+            if (o.has("byQuest")) s.byQuest = o.get("byQuest").getAsBoolean();
+            if (o.has("noSummon")) s.noSummon = o.get("noSummon").getAsBoolean();
+            if (o.has("dimension")) s.dimension = o.get("dimension").getAsString().trim();
             return s;
         }
     }
@@ -216,6 +231,19 @@ public final class StorySeals {
             s.structures.add(r[4]);
             m.put(r[0], s);
         }
+        // 3.92.1 (R-1, 사용자 12-01 "진행에 묶기"): 1장의 바닐라 보스 — 표식이 아니라 그 걸음(퀘스트)을 받았는가로 연다
+        Seal wither = seal("", "영혼 모래가 잠잠하다. 검은 별을 부를 때가 아직 아니다.", 24, b("minecraft:wither"));
+        wither.byQuest = true;
+        wither.noSummon = true;
+        m.put("wither", wither);
+        Seal warden = seal("", "깊은 곳이 조용하다. 아직 아무도 그 이름을 부르지 않았다.", 24, b("minecraft:warden", "ydtwo:twisted_warden"));
+        warden.byQuest = true;
+        warden.noSummon = true;
+        m.put("warden", warden);
+        Seal end = seal("", "포탈이 당신을 받아들이지 않는다. 아직 저편으로 건널 때가 아니다.", 20, b());
+        end.byQuest = true;
+        end.dimension = "minecraft:the_end";
+        m.put("end", end);
         // 숨은 보스
         Seal s_scylla = seal("seal_scylla", "폭풍이 당신을 알아보지 못한다. 지워진 이름을 먼저 찾아야 한다.", 32, b("cataclysm:scylla"));
         s_scylla.structures.add("cataclysm:acropolis");
@@ -328,14 +356,55 @@ public final class StorySeals {
     }
 
     public static boolean active(Seal s) {
+        if (s.byQuest) return get().enabled && (forceActiveForTest || !questsOf(s).isEmpty());
         return get().enabled && !s.flag.isEmpty() && (s.always || forceActiveForTest || grantedByAnyQuest(s.flag) || ScyllaClues.grantsFlag(s.flag));
+    }
+
+    private static final Map<Seal, List<String>> QUESTS_OF = new java.util.concurrent.ConcurrentHashMap<>();
+    private static volatile Object questsOfFor;
+
+    /** byQuest 결계를 여는 퀘스트: 그 보스를 잡으라는(KILL) 또는 그 차원으로 가라는(DIMENSION) 걸음. 퀘스트를 다시 읽으면 다시 센다. */
+    public static List<String> questsOf(Seal s) {
+        Object now = QuestManager.loaded();
+        if (questsOfFor != now) {
+            QUESTS_OF.clear();
+            questsOfFor = now;
+        }
+        return QUESTS_OF.computeIfAbsent(s, k -> {
+            List<String> out = new ArrayList<>();
+            for (com.rtshop.quest.QuestDef q : QuestManager.loaded().quests.values()) {
+                for (com.rtshop.quest.QuestDef.Objective ob : q.objectives) {
+                    if (ob.type == com.rtshop.quest.QuestDef.Type.KILL && k.bosses.contains(ob.target)
+                            || ob.type == com.rtshop.quest.QuestDef.Type.DIMENSION && !k.dimension.isEmpty() && k.dimension.equals(ob.target)) {
+                        out.add(q.id);
+                        break;
+                    }
+                }
+            }
+            return out;
+        });
+    }
+
+    /** 이 사람이 byQuest 결계를 여는 걸음을 받았거나 끝냈는가. */
+    public static boolean walked(ServerPlayer p, Seal s) {
+        for (String id : questsOf(s)) if (QuestManager.isActive(p, id) || QuestManager.isCompleted(p, id)) return true;
+        return false;
+    }
+
+    private static boolean has(ServerPlayer p, Seal s) {
+        return s.byQuest ? walked(p, s) : QuestManager.hasFlag(p, s.flag);
+    }
+
+    private static boolean vanillaWorld(net.minecraft.world.level.Level level) {
+        return "minecraft".equals(level.dimension().location().getNamespace());
     }
 
     /** 이 사람이 결계를 지나갈 수 있는가. */
     public static boolean passes(ServerPlayer p, Seal s) {
         if (!active(s) || p.isCreative() || p.isSpectator() || p instanceof FakePlayer && !forceActiveForTest) return true;
         if (com.rtshop.raid.Raid.inArena(p)) return true; // 주간 레이드는 레이드 조건으로 따로 막는다
-        if (QuestManager.hasFlag(p, s.flag)) return true;
+        if (s.byQuest && !vanillaWorld(p.level())) return true;   // 나선 비경 · 다른 모드의 차원에 나오는 같은 몹은 이야기와 상관없다
+        if (has(p, s)) return true;
         StorySeals c = get();
         if (c.partyCarry) {
             Party.Group g = Party.of(p.server, p.getUUID());
@@ -343,7 +412,7 @@ public final class StorySeals {
                 List<ServerPlayer> members = new ArrayList<>(Party.online(p.server, g));
                 for (UUID u : g.members) if (TEST_PLAYERS.containsKey(u)) members.add(TEST_PLAYERS.get(u));
                 for (ServerPlayer m : members) {
-                    if (m != p && m.level() == p.level() && m.distanceTo(p) <= c.carryRadius && QuestManager.hasFlag(m, s.flag)) return true;
+                    if (m != p && m.level() == p.level() && m.distanceTo(p) <= c.carryRadius && has(m, s)) return true;
                 }
             }
         }
@@ -454,6 +523,47 @@ public final class StorySeals {
         if (s == null || passes(p, s) || com.rtshop.raid.Raid.inArena(event.getTarget())) return;
         event.setCanceled(true);
         tell(p, s);
+    }
+
+    /** 점검용: noSummon 으로 막은 수 · 차원 문에서 돌려보낸 수. */
+    public static int summonBlockedForTest, gateBlockedForTest;
+
+    /**
+     * 3.92.1 (R-1): noSummon 결계의 보스(위더 · 워든)는 지나갈 수 있는 사람이 곁에 없으면 세계에 나타나지 못한다.
+     * 곁(64칸)에 사람이 아예 없으면 건드리지 않는다 (사람이 부른 것이 아니다). RT Shop 이 세운 것(rtshop 태그) · 주간 레이드 · 바닐라 차원 밖은 그대로.
+     */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onSummon(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
+        try {
+            if (event.loadedFromDisk() || !(event.getLevel() instanceof ServerLevel level) || !(event.getEntity() instanceof LivingEntity e)) return;
+            Seal s = ofEntity(e);
+            if (s == null || !s.noSummon || !active(s) || !vanillaWorld(level) || com.rtshop.raid.Raid.inArena(e)) return;
+            for (String t : e.getTags()) if (t.startsWith("rtshop")) return;
+            List<ServerPlayer> near = level.getPlayers(p -> !p.isSpectator() && p.distanceToSqr(e) < 64 * 64);
+            if (near.isEmpty()) return;
+            for (ServerPlayer p : near) if (passes(p, s)) return;
+            event.setCanceled(true);
+            summonBlockedForTest++;
+            for (ServerPlayer p : near) tell(p, s);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 3.92.1 (R-1): dimension 결계 — 그 차원으로는 지나갈 수 있는 사람만 건너간다 (엔드: 그리로 가라는 걸음을 받기 전에는 포탈이 받아 주지 않는다). */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onTravel(net.minecraftforge.event.entity.EntityTravelToDimensionEvent event) {
+        try {
+            if (!(event.getEntity() instanceof ServerPlayer p)) return;
+            String to = event.getDimension().location().toString();
+            for (Seal s : get().seals.values()) {
+                if (s.dimension.isEmpty() || !s.dimension.equals(to) || passes(p, s)) continue;
+                event.setCanceled(true);
+                gateBlockedForTest++;
+                tell(p, s);
+                return;
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     /** 결계가 걸린 보스와 아직 그럴 자격이 없는 사람은 서로 다치지 않는다. */

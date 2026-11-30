@@ -52,7 +52,9 @@ public final class StructureRarity {
     /** structures.json 에 off 칸이 없던 옛 파일: 기본값을 넣어 다시 쓴다. */
     transient boolean migrated;
     /** off 의 기본값을 덧붙인 판 (2 = 3.90: Bosses of Mass Destruction, 3 = 3.90.2: 그중 리치의 탑만 끄고 나머지 셋은 드물게). */
-    public static final int OFF_VERSION = 3;
+    public static final int OFF_VERSION = 4;
+    /** 3.92.1 (R-1, 사용자 12-01 "생기지 않게 끄기"): Iron's Spells 의 건축물 9곳(Dead King 의 지하 묘지 · 성채 · 얼음 거미 굴 · 마법사 탑 …) — 이야기 밖의 보스가 있는 곳. */
+    public static final String IRONS = "irons_spellbooks";
     public static final String BOMD = "bosses_of_mass_destruction";
     public static final String BOMD_LICH_TOWER = BOMD + ":lich_tower";
     public static final List<String> BOMD_WORLD_BOSS_SETS = List.of(BOMD + ":obsidilith_arena", BOMD + ":gauntlet_arena", BOMD + ":void_blossom");
@@ -74,6 +76,7 @@ public final class StructureRarity {
         // 3.90.2 (P-18): 리치의 탑만 끄고, 나머지 셋(월드 보스의 건축물)은 간격 5배 = 원래의 약 1/25 (사용자 답 「나」)
         c.off.add(BOMD_LICH_TOWER);
         for (String set : BOMD_WORLD_BOSS_SETS) c.sets.put(set, BOMD_WORLD_BOSS_SPACING);
+        c.off.add(IRONS);
         return c;
     }
 
@@ -128,6 +131,10 @@ public final class StructureRarity {
                 c.off.add(BOMD_LICH_TOWER);
                 for (String set : BOMD_WORLD_BOSS_SETS) c.sets.putIfAbsent(set, BOMD_WORLD_BOSS_SPACING);
             }
+            changed = true;
+        }
+        if (offVersion < 4) {   // 3.92.1 (R-1): Iron's Spells 의 건축물(이야기 밖의 보스)을 끈다
+            c.off.add(IRONS);
             changed = true;
         }
         return changed;

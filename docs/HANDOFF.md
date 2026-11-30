@@ -103,8 +103,11 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   P-1 성 영역의 펫: `ZoneCreatures.keep` 에 ① 야생에 안 생기는 생물(noNaturalSpawn · 펫 목록)은 주인 표시가 없어도 남김 ② `tamedSomehow`(isTame/isTamed/getOwnerUUID … 반사 호출, 저장 자료의 Owner · Tame) 추가.
   R-1 전체 검토에서 한 것: `story/StoryLockCheck`(단계별 생성/결계가 꺼져 있음 · 진행 없이 풀린 건축물 · 표식 주는 퀘스트가 없는 결계 → 서버 로그 · 운영자 접속 · `/rtshop staged` 에 노란 경고),
   `/rtshop staged relock`(진행 없이 풀린 곳만 다시 잠금), `tools/audit_story.py`(퀘스트 사슬 감사 — 본편은 한 줄, 곁가지는 story_1_42 뿐, 문제 없음), Test3921(결계 표식이 그 보스 · 그 자리의 걸음보다 앞인지 선행 사슬로).
-  **검토에서 찾았지만 사용자 결정이 필요한 것** (요약에서 물음): 이야기 밖의 보스 — Iron's Spells 의 건축물 9곳(catacombs 의 Dead King · citadel · ice_spider_den · 마법사 탑들), BOMD 월드 보스 3종(11-29 에 드물게 남기기로 함),
-  1장의 바닐라 보스(위더 · 엔더 드래곤 · 워든 — 결계 없음, 누구나 바로 가능), 그리고 바닐라 장소(고대 도시 등)는 잠기지 않음.
+  **검토에서 찾아 사용자에게 물은 것과 답 (12-01)**: ① Iron's Spells 의 건축물 9곳(Dead King · 성채 · 얼음 거미 굴 · 마법사 탑 — 이야기 밖의 보스) → **끄기** (structures.json off 에 irons_spellbooks, offVersion 4).
+  ② 1장의 바닐라 보스 → **진행에 묶기**: seals.json 에 `wither` · `warden` · `end` (표식 없이 `byQuest` — 그 보스를 잡으라는/그 차원으로 가라는 걸음을 받았거나 끝낸 사람만; 바닐라 차원에서만 따짐).
+  `noSummon`(위더 소환 · 워든 등장: 지나갈 수 있는 사람이 64칸 안에 없으면 세계에 못 들어옴, 곁에 사람이 아예 없으면 건드리지 않음) · `dimension`(엔드: EntityTravelToDimensionEvent 취소). 여는 걸음: 위더 1_21 · 워든 1_34 · 엔드 1_37.
+  ③ BOMD 월드 보스 3종 → 그대로(드물게). ④ 바닐라 장소(고대 도시 · 요새 등) → 그대로 열어 둠.
+  D-1 `LootRules.exportItems`: 규칙을 적용한 뒤 야생 상자 · 보통 몹 · 보스가 실제로 주는 아이템을 표마다 150번 열어 config/rtshop/export/loot_items.txt 로 (모드팩 시험이 ci-fullpack-screenshots 가지에 올림) — 사용자에게 파일로 보냄.
 
 - **(11-30 밤) 3.92.0 — 새 월드에서 처음부터 제대로 (B-1 · B-2 · B-3) + 전리품 · 스폰 · 히든 단서 (L-1 ~ L-6) + Q-1 + 3.91.2 V-3** (worklist 요청 11-30 21:07 ~ 21:46, 작업 가지 v5-next44).
   사용자 증상: "모든 보스들이 스토리 진행도와 상관 없이 바로 스폰" · 결계 없이 그냥 싸울 수 있음 · 새로 만든 월드. **확인한 원인 둘**:
