@@ -82,6 +82,25 @@ public final class BossRetry {
         return best;
     }
 
+    /**
+     * 3.90.5 (R-1): 이 사람은 지금 이야기 보스전에서 쓰러지는가 — Gold 손실 · 부활 후유증을 면하는 기준.
+     * 안내서는 "이야기의 보스와 싸우다 쓰러지면 / 기억의 문 안에서 쓰러져도 Gold 를 잃지 않는다"고 하는데, 예전에는 결계(seals.json)가 있는 보스 15종 곁에서만 그랬다
+     * (선장 카스 · 위더 · 워든 · 엔더 드래곤 · 엘더 가디언 · Bosses'Rise 의 다섯 · 기억의 문 안의 다른 죽음은 Gold 를 잃었다).
+     * 이제: ① 기억의 문 보스전의 일원이거나 ② 결계 보스 곁이거나 ③ 재도전권이 "이야기 보스와 싸우다 쓰러짐"으로 적는 경우(보스 목록의 보스 · 퀘스트가 잡으라는 보스가 40칸 안).
+     * 야생의 월드 보스는 이야기 보스가 아니라 그대로 잃는다.
+     */
+    public static boolean inStoryFight(ServerPlayer p, DamageSource src) {
+        try {
+            if (StoryArena.sessionOfMember(p) != null) return true;
+            if (StorySeals.nearStoryBoss(p)) return true;
+            LivingEntity boss = bossNear(p, src);
+            return boss != null && !com.rtshop.compat.BomdRules.worldBoss(boss);
+        } catch (Throwable t) {
+            RtShop.LOGGER.debug("[rtshop] story fight check", t);
+            return false;
+        }
+    }
+
     /** 살아 있는 이야기 보스인가: 파티의 보스 목록에 있거나, 이 사람이 잡아야 하는 퀘스트 보스 (레이드 보스 · 플레이어는 아님). */
     public static boolean storyBoss(ServerPlayer p, LivingEntity l) {
         if (l instanceof Player || !l.isAlive() || l.getTags().contains(com.rtshop.raid.Raid.BOSS_TAG)) return false;

@@ -64,6 +64,12 @@ public final class MobRules {
         public final List<String> spawnExempt = new ArrayList<>();
         /** 이 모드의 몹은 줄이지 않는다. */
         public final List<String> spawnExemptMods = new ArrayList<>();
+        /**
+         * 3.90.5 (R-1): 곁(questMobRadius 칸)에 그 몹을 잡는 퀘스트를 진행 중인 사람이 있으면 그 몹의 자연 스폰은 줄이지 않는다.
+         * 모드 몹을 80% 줄이면(일부는 95%) 그로틀 · 나가 · 랜턴 · 폴리아스 · 아귀처럼 건축물 밖에서 잡아야 하는 퀘스트가 그만큼 오래 걸리기 때문.
+         */
+        public boolean questMobsFull = true;
+        public int questMobRadius = 128;
         public boolean dropsEnabled = true;
         public boolean removeWeapons = true, removeSkillBooks = true, removeEnchanted = true, removeModItems = true;
         /** 남겨 두는 아이템(ID) 또는 모드("모드ID:*"). */
@@ -90,6 +96,7 @@ public final class MobRules {
             o.addProperty("_설명", "몹 규칙. spawn: 모드 몹(바닐라가 아닌 몹)의 자연 스폰 가운데 modMobKeep 만큼만 남긴다 (0.2 = 약 80% 감소). keepByName: 이름(ID 나 영어 이름)에 그 글이 들어가는 몹의 비율. "
                     + "exempt: 이름에 그 글이 들어가면 줄이지 않는다. exemptMods: 줄이지 않는 모드. 보스·구조물 안·스포너·소환은 언제나 그대로. "
                     + "(3.84: hollow 60%, 난폭한 심연꾼 deepling_brute 5%) "
+                    + "questMobsFull (3.90.5): 곁(questMobRadius 칸)에 그 몹을 잡는 퀘스트를 진행 중인 사람이 있으면 그 몹은 줄이지 않는다. "
                     + "drops: 보스가 아닌 몹의 드랍에서 무기·스킬북·인챈트·모드 아이템을 뺀다. keepItems: 남길 아이템 ID 또는 '모드ID:*'. 퀘스트가 건네 달라는 아이템은 자동으로 남는다. "
                     + "bossHealth: 최대 체력이 이 이상이면 보스로 본다. extraBosses: 보스로 볼 몹 ID. "
                     + "neverSpawn: 세계에 아예 나오지 않게 할 몹 ID 또는 '모드ID:*' (기본: spmovesets 의 밤 상인 칸딜과 그 수레). "
@@ -104,6 +111,8 @@ public final class MobRules {
             s.add("keepByName", kb);
             s.add("exempt", arr(spawnExempt));
             s.add("exemptMods", arr(spawnExemptMods));
+            s.addProperty("questMobsFull", questMobsFull);
+            s.addProperty("questMobRadius", questMobRadius);
             o.add("spawn", s);
             JsonObject d = new JsonObject();
             d.addProperty("enabled", dropsEnabled);
@@ -188,6 +197,8 @@ public final class MobRules {
                     }
                     list(s, "exempt", c.spawnExempt);
                     list(s, "exemptMods", c.spawnExemptMods);
+                    if (s.has("questMobsFull")) c.questMobsFull = s.get("questMobsFull").getAsBoolean();
+                    if (s.has("questMobRadius")) c.questMobRadius = Math.max(16, Math.min(512, s.get("questMobRadius").getAsInt()));
                 }
                 if (o.has("drops")) {
                     JsonObject d = o.getAsJsonObject("drops");
@@ -339,6 +350,22 @@ public final class MobRules {
         return c.modMobKeep;
     }
 
+    /** 점검용: "이 사람이 이 몹을 잡는 퀘스트를 진행 중인가" 를 바꿔 끼운다. */
+    public static java.util.function.BiPredicate<net.minecraft.server.level.ServerPlayer, String> questWantsHook = com.rtshop.story.StoryArena::questWants;
+
+    /** 3.90.5: 이 몹 곁(questMobRadius 칸)에 그것을 잡는 퀘스트(KILL 목표)를 진행 중인 사람이 있는가. */
+    public static boolean questWanted(Entity e, java.util.Collection<? extends net.minecraft.server.level.ServerPlayer> players) {
+        Config c = get();
+        if (!c.questMobsFull || players == null || players.isEmpty()) return false;
+        String id = BossCredit.id(e);
+        double r = c.questMobRadius;
+        for (net.minecraft.server.level.ServerPlayer p : players) {
+            if (p.isSpectator() || p.level() != e.level() || p.distanceToSqr(e) > r * r) continue;
+            if (questWantsHook.test(p, id)) return true;
+        }
+        return false;
+    }
+
     /** 점검용: 굴림을 정한다 (음수 = 진짜 무작위). */
     public static double testRoll = -1;
 
@@ -355,6 +382,7 @@ public final class MobRules {
             double keep = keepChance(event.getEntity().getType());
             if (keep >= 1) return;
             if (event.getLevel() instanceof ServerLevel sl && sl.structureManager().hasAnyStructureAt(event.getEntity().blockPosition())) return; // 구조물 안은 그대로
+            if (event.getLevel() instanceof ServerLevel ql && questWanted(event.getEntity(), ql.players())) return; // 3.90.5: 곁의 누군가가 퀘스트로 잡아야 하는 몹은 그대로
             double r = testRoll >= 0 ? testRoll : event.getEntity().getRandom().nextDouble();
             if (r >= keep) {
                 event.setSpawnCancelled(true);

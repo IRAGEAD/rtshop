@@ -375,11 +375,21 @@ public final class Raid {
     /**
      * 이름 있는 보스를 하나라도 쓰러뜨렸는가. 처치 기록이 없던 예전 세계를 위해, 보스를 잡는 퀘스트를 마친 사람도 그렇게 본다.
      */
+    /**
+     * 이 보스의 처치는 "첫 보스"로 치는가: 보스 목록 · 함께 싸우는 보스 · 레이드의 입장 조건 보스.
+     * 3.90.5: 야생의 월드 보스(옵시딜리스 · 지옥의 건틀릿 · 공허의 꽃)는 치지 않는다 — 3.90.4 에서 보스 목록에 들면서 레이드 NPC 가 이야기와 상관없이 열리던 것.
+     */
+    public static boolean countsAsFirstBoss(String id) {
+        if (com.rtshop.compat.BomdRules.OTHER_BOSSES.contains(id)) return false;
+        com.rtshop.party.PartyConfig pc = com.rtshop.party.PartyConfig.get();
+        return pc.bosses.contains(id) || pc.arenaBosses.contains(id) || id.equals(RaidConfig.get().requireKill);
+    }
+
     public static boolean firstBossDown(ServerPlayer p) {
         RaidData.Entry e = RaidData.get(p.server).of(p.getUUID());
         com.rtshop.party.PartyConfig pc = com.rtshop.party.PartyConfig.get();
         for (Map.Entry<String, Integer> k : e.kills.entrySet()) {
-            if (k.getValue() > 0 && (pc.bosses.contains(k.getKey()) || pc.arenaBosses.contains(k.getKey()) || k.getKey().equals(RaidConfig.get().requireKill))) return true;
+            if (k.getValue() > 0 && countsAsFirstBoss(k.getKey())) return true;
         }
         com.rtshop.quest.QuestData.Progress pr = com.rtshop.quest.QuestData.get(p.server).peek(p.getUUID());
         if (pr == null) return false;

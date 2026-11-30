@@ -143,7 +143,7 @@ public final class DeathPenalty {
 
     /** 이 죽음에 후유증을 줄 것인가: 설정이 켜져 있고, 이야기 보스전이 아니다. */
     public static boolean counts(ServerPlayer sp) {
-        return EconomyConfig.get().revivalSickness && !com.rtshop.story.StorySeals.nearStoryBoss(sp);
+        return EconomyConfig.get().revivalSickness && !com.rtshop.story.BossRetry.inStoryFight(sp, null);
     }
 
     /** 쓰러질 때: 후유증을 줄지 적어 둔다 (다른 모드가 죽음을 막으면 여기까지 오지 않는다). */

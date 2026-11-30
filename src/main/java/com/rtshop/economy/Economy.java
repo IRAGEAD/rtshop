@@ -265,7 +265,7 @@ public final class Economy {
         if (!(event.getEntity() instanceof ServerPlayer sp)) {
             return;
         }
-        if (com.rtshop.story.StorySeals.nearStoryBoss(sp)) {
+        if (com.rtshop.story.BossRetry.inStoryFight(sp, event.getSource())) {   // 3.90.5: 기억의 문 안 · 결계가 없는 이야기 보스도 (전에는 결계 보스 곁만)
             // 이야기 보스와 싸우다 죽으면 Gold 를 잃지 않는다 (여러 번 도전이 기본인 보스들)
             com.rtshop.notice.Notice.send(sp, net.minecraft.network.chat.Component.translatable("rtshop.economy.death_story_boss"));
             return;

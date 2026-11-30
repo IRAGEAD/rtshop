@@ -162,7 +162,7 @@ EN = {
  "Just as Mother drew it. The dragon of the void isn't out fighting from the start. It sleeps on the pedestal, hard as stone. Place crystals on the four sides and it wakes. …Don't tell the Elder yet. I will read the last page first."),
 "story_1_39": ("The Rite of Return",
  "Waking the dragon. The archivist says it's no gatekeeper but a bound beast. Bound things are savage. They bite even the hand that frees them. Place the crystals on the four sides of the exit pedestal. The crystals on the towers heal it, break them first. The whole void is the battlefield, so the whole expedition goes. Only those who deal 10% of its health are counted. Heads… I'll count when you're back.",
- "Place the crystals to wake the dragon of the void, and put it to rest. (Deal at least 10% of its health.)",
+ "Place the crystals to wake the dragon of the void, and put it to rest. (Deal a set share of its health: 10% with up to five fighters, less with more.)",
  "It cried out as it fell? Long, once. Not like its fighting roar. …The echo shard took the sound down. It's still trembling. A leather cover came out of the dirt under the pedestal. Elena's last page. I didn't open it. The archivist reads it first."),
 "story_1_40": ("Mother's Last Line",
  "You brought the last page? …The Elder asked to see it first. No. I must read this first. Read it with me. This time I want to read to the end. After I write the dragon's name. I don't know its name, so I'll write what was seen.",

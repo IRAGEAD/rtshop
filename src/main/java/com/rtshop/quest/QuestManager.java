@@ -2198,7 +2198,8 @@ public final class QuestManager {
             // 보스: 최대 체력의 일정 비율(기본 10%) 이상을 직접 입힌 사람만 처치로 인정
             for (ServerPlayer p : com.rtshop.party.BossCredit.qualified(victim, server)) {
                 onKill(p, victim);
-                com.rtshop.story.ScyllaClues.roll(p, "boss", "", 1, null); // 이야기 보스 한 마리가 시도 한 번
+                // 이야기 보스 한 마리가 시도 한 번 (3.90.5: 야생의 월드 보스는 이야기 보스가 아니다 — 3.90.4 에서 보스 목록에 들면서 함께 굴려지던 것)
+                if (!com.rtshop.compat.BomdRules.worldBoss(victim)) com.rtshop.story.ScyllaClues.roll(p, "boss", "", 1, null);
             }
             return;
         }
