@@ -1490,3 +1490,6 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   ② 들어갈 때: 처음 놓은 문이 '단 하나의 문'으로 저장된다 (abyssPortal). 그 자리에서 24칸 밖이면 「…문은 마을에 있는 하나뿐입니다」 (WorldRules.portalAllowed). 옮기려면 새 문 앞에서 `/rtshop abyss portal here`.
   ③ 층: 1 ~ 6층은 이야기 퀘스트가 그 층을 부를 때만 (abyss.json storyOnlyFloors, AbyssFloorLockMixin). 무한 모드는 언제든. 「이 층은 이야기가 부를 때만 열립니다…」.
   OP + 크리에이티브는 ② · ③ 을 그냥 지나간다. 문틀 모양 등 Spiral Abyss 모드 자체의 조건은 이 저장소에서 확인할 수 없음 → 어떤 안내 글이 떴는지 사용자에게 물음.
+
+### 요청 11-30 18:56 — V-3 물음: 맨손으로 블록이 캐지지 않는 오류의 해결법 (작업 가지 v5-next44)
+- 사용자: "맨손으로 블럭이 캐지지 않는 오류는 어떻게 해결해?" — 까닭을 찾아 알린다.
