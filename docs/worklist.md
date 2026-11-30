@@ -1485,3 +1485,8 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 
 ### 요청 11-30 18:53 — V-2 물음: 직접 설치한 Spiral Abyss 포탈이 열리지 않는 이유 (작업 가지 v5-next44)
 - 사용자: "직접 설치한 spiral abyss 포탈이 열리지 않는 이유를 알려줘." — 먼저 까닭을 찾아 알린다. 고칠 것이 있으면 알린 뒤에.
+- V-2 답한 내용 (11-30 19:0x, 코드로 확인 — 사용자의 서버 설정 · 화면은 보지 못함): RT Shop 이 나선 비경 문을 막는 곳은 셋.
+  ① 세울 때: 여는 블록(spiral_abyss:abyss_gate_activate_block)은 **OP + 크리에이티브**일 때만 놓인다 (world_rules.json abyssPortalOpOnly, WorldRules.onPlace). 서바이벌이면 OP 라도 취소 + 「나선 비경의 문은 새로 세울 수 없습니다…」.
+  ② 들어갈 때: 처음 놓은 문이 '단 하나의 문'으로 저장된다 (abyssPortal). 그 자리에서 24칸 밖이면 「…문은 마을에 있는 하나뿐입니다」 (WorldRules.portalAllowed). 옮기려면 새 문 앞에서 `/rtshop abyss portal here`.
+  ③ 층: 1 ~ 6층은 이야기 퀘스트가 그 층을 부를 때만 (abyss.json storyOnlyFloors, AbyssFloorLockMixin). 무한 모드는 언제든. 「이 층은 이야기가 부를 때만 열립니다…」.
+  OP + 크리에이티브는 ② · ③ 을 그냥 지나간다. 문틀 모양 등 Spiral Abyss 모드 자체의 조건은 이 저장소에서 확인할 수 없음 → 어떤 안내 글이 떴는지 사용자에게 물음.
