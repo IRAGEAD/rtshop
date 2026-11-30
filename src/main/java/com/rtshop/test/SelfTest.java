@@ -6985,8 +6985,8 @@ public final class SelfTest {
         {
             java.util.Map<String, com.rtshop.story.ScyllaClues.Clue> sc378Dc = com.rtshop.story.ScyllaClues.defaultsForTest();
             com.rtshop.story.ScyllaClues.Clue sc378Coin = sc378Dc.get("storm_coin"), sc378Log = sc378Dc.get("wet_logbook");
-            check("3.78/3.79 the gacha Scylla clue is 0.05% with no pity (removed in 3.79) and the sea-fishing clue 0.1% with no pity",
-                    Math.abs(sc378Coin.chance - 0.0005) < 1e-12 && sc378Coin.pity == 0 && Math.abs(sc378Log.chance - 0.001) < 1e-12 && sc378Log.pity == 0
+            check("3.78/3.79/3.92 the gacha Scylla clue is 0.05% with no pity and the sea-fishing clue 0.02% (3.92) with no pity",
+                    Math.abs(sc378Coin.chance - 0.0005) < 1e-12 && sc378Coin.pity == 0 && Math.abs(sc378Log.chance - 0.0002) < 1e-12 && sc378Log.pity == 0
                             && "ocean".equals(sc378Log.target), sc378Coin.chance + "/" + sc378Coin.pity + " " + sc378Log.chance + "/" + sc378Log.pity);
             // 설치된 scylla.json (2판): 옛 기본값 그대로면 새 값으로, 서버 주인이 바꾼 값은 그대로
             com.rtshop.story.ScyllaClues sc378Old = com.rtshop.story.ScyllaClues.freshForTest();
@@ -7017,28 +7017,53 @@ public final class SelfTest {
             boolean sc379Again = com.rtshop.story.ScyllaClues.migrate4(sc379Old, 4);
             check("3.79 an installed scylla.json (3.78, gacha pity 300) loses the gacha clue's pity; a pity the owner changed stays",
                     sc379Mig && sc379Old.clues.get("storm_coin").pity == 0 && sc379Own.clues.get("storm_coin").pity == 120 && !sc379Again
-                            && sc379Old.version == 4 && com.rtshop.story.ScyllaClues.VERSION == 4,
+                            && sc379Old.version == com.rtshop.story.ScyllaClues.VERSION,
                     sc379Old.clues.get("storm_coin").pity + " / " + sc379Own.clues.get("storm_coin").pity);
         }
         {
             java.util.Set<String> src = new java.util.TreeSet<>();
             for (com.rtshop.story.ScyllaClues.Clue c : sc.clues.values()) src.add(c.source);
-            check("Scylla has five clues: gacha, story boss, wild chest, fishing and one from story choices",
-                    sc.needed == 5 && sc.clues.size() == 5 && src.equals(new java.util.TreeSet<>(List.of("gacha", "boss", "wild", "fish", "quest"))), src);
-            // 천장은 상자 단서(torn_hymn, 150)로 본다 — 뽑기 단서는 3.79 부터 천장이 없다
-            com.rtshop.story.ScyllaClues.Clue hymn = sc.clues.get("torn_hymn");
-            double keep = hymn.chance;
-            hymn.chance = 0;
+            check("3.92 Scylla has five clues: gacha, story boss, the storm (no longer a wild chest), fishing and one from story choices",
+                    sc.needed == 5 && sc.clues.size() == 5 && src.equals(new java.util.TreeSet<>(List.of("gacha", "boss", "storm_height", "fish", "quest")))
+                            && !com.rtshop.story.ScyllaClues.WILD_CHESTS, src);
+            // 3.92.0 (L-3 · L-4, 사용자 11-30): 천장은 어디에도 없다 · 상자에서는 나오지 않는다 · 폭풍 0.2% · 보스/낚시 0.02%
+            com.rtshop.story.ScyllaClues.Clue hymn = sc.clues.get("torn_hymn"), scale = sc.clues.get("thunder_scale"), logb = sc.clues.get("wet_logbook");
+            boolean nums = Math.abs(hymn.chance - 0.002) < 1e-12 && Math.abs(scale.chance - 0.0002) < 1e-12 && Math.abs(logb.chance - 0.0002) < 1e-12
+                    && !hymn.desc.contains("상자");
+            boolean noPityAnywhere = true;
+            for (com.rtshop.story.ScyllaClues.Clue c : sc.clues.values()) noPityAnywhere &= c.pity == 0;
+            noPityAnywhere &= !sc.toJsonForTest().toString().contains("\"pity\"");
+            double keep = scale.chance;
+            scale.chance = 0;
             com.rtshop.story.ScyllaClues.testRolls = true;
             a.getInventory().clearContent();
-            boolean early = com.rtshop.story.ScyllaClues.roll(a, "wild", "", hymn.pity - 1, null);
-            int tries = com.rtshop.story.ScyllaClues.tries(a, "torn_hymn");
-            boolean atCap = com.rtshop.story.ScyllaClues.roll(a, "wild", "", 1, null);
-            boolean held = com.rtshop.story.ScyllaClues.of(a.getInventory().getItem(0)) == hymn;
-            boolean noSecond = !com.rtshop.story.ScyllaClues.roll(a, "wild", "", hymn.pity + 5, null);
-            hymn.chance = keep;
-            check("an unlucky player still gets a luck clue at the pity cap (tries are counted, and no second copy while one is carried)",
-                    hymn.pity > 0 && !early && tries == hymn.pity - 1 && atCap && held && noSecond, early + " " + tries + " " + atCap + " " + held + " " + noSecond);
+            boolean never = !com.rtshop.story.ScyllaClues.roll(a, "boss", "", 5000, null);
+            int tries = com.rtshop.story.ScyllaClues.tries(a, "thunder_scale");
+            boolean chestNo = !com.rtshop.story.ScyllaClues.roll(a, "wild", "", 5000, null);
+            scale.chance = 1;
+            boolean luck = com.rtshop.story.ScyllaClues.roll(a, "boss", "", 1, null);
+            boolean held = com.rtshop.story.ScyllaClues.of(a.getInventory().getItem(0)) == scale;
+            boolean noSecond = !com.rtshop.story.ScyllaClues.roll(a, "boss", "", 5, null);
+            scale.chance = keep;
+            check("3.92 L-3/L-4 Scylla clues: storm clue 0.2%, boss and fishing clues 0.02%, nothing from chests, and no pity anywhere (5000 unlucky tries force nothing)",
+                    nums && noPityAnywhere && never && tries >= 5000 && chestNo && luck && held && noSecond,
+                    hymn.chance + " " + scale.chance + " " + logb.chance + " pity0=" + noPityAnywhere + " " + never + " " + tries + " " + chestNo + " " + luck + " " + held + " " + noSecond);
+            // 옛 파일(4판): 상자 단서는 폭풍으로, 보스 단서의 천장 · 확률은 내린다. 운영자가 더 낮게 적은 확률은 그대로
+            com.rtshop.story.ScyllaClues sc392Old = com.rtshop.story.ScyllaClues.freshForTest();
+            sc392Old.clues.get("torn_hymn").source = "wild";
+            sc392Old.clues.get("torn_hymn").chance = 0.006;
+            sc392Old.clues.get("torn_hymn").pity = 150;
+            sc392Old.clues.get("torn_hymn").desc = "어느 버려진 상자 바닥에 깔려 있던 악보.";
+            sc392Old.clues.get("thunder_scale").chance = 0.04;
+            sc392Old.clues.get("thunder_scale").pity = 14;
+            sc392Old.clues.get("wet_logbook").chance = 0.0001;
+            boolean sc392Mig = com.rtshop.story.ScyllaClues.migrate5(sc392Old, 4), sc392Again = com.rtshop.story.ScyllaClues.migrate5(sc392Old, 5);
+            check("3.92 an installed scylla.json (4) moves the chest clue to the storm (0.2%), lowers the boss clue to 0.02% and drops every pity; a lower chance the owner set stays",
+                    sc392Mig && !sc392Again && "storm_height".equals(sc392Old.clues.get("torn_hymn").source) && Math.abs(sc392Old.clues.get("torn_hymn").chance - 0.002) < 1e-12
+                            && sc392Old.clues.get("torn_hymn").pity == 0 && !sc392Old.clues.get("torn_hymn").desc.contains("상자")
+                            && Math.abs(sc392Old.clues.get("thunder_scale").chance - 0.0002) < 1e-12 && sc392Old.clues.get("thunder_scale").pity == 0
+                            && sc392Old.clues.get("wet_logbook").chance == 0.0001 && sc392Old.version == 5,
+                    sc392Old.clues.get("torn_hymn").source + " " + sc392Old.clues.get("torn_hymn").chance + " " + sc392Old.clues.get("thunder_scale").chance);
             a.getInventory().clearContent();
             com.rtshop.story.ScyllaClues.Clue coin = sc.clues.get("storm_coin");
             double keepCoin = coin.chance;

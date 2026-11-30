@@ -464,6 +464,8 @@ jobs:
           python3 .github/scripts/inspect_3901.py packcache /tmp/inspect/req3901.txt > /tmp/inspect/req3901.log 2>&1 || true
           # V-3 (11-30): 맨손으로 블록이 캐지지 않음 (도구로는 캐짐 · 팔도 안 휘두름) — 빈손의 좌클릭을 가로채는 모드 찾기
           python3 .github/scripts/inspect_v3.py packcache /tmp/inspect/v3-barehand.txt > /tmp/inspect/v3-barehand.log 2>&1 || true
+          # L-5 (11-30): spmovesets 의 가챠 구조물이 어떻게 세계에 놓이는가
+          python3 .github/scripts/inspect_392.py packcache /tmp/inspect/req392.txt > /tmp/inspect/req392.log 2>&1 || true
       - name: Inspect spmovesets cartographer trades (3.82)
         run: |
           # 3.82 (사용자 11-28 17:39): 지도 제작자의 원소 지도 거래가 어디서 어떻게 붙는지 (VillagerTrades 표에는 없었음)

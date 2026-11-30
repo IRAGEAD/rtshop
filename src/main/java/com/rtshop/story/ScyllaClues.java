@@ -74,7 +74,8 @@ public final class ScyllaClues {
         public double chance = 0.05;
         public boolean thunder;
         public int minY = 200;
-        /** 천장: 이만큼 시도하고도 못 얻었으면 다음 시도에서 반드시 얻는다 (0 = 없음). 시도할수록 확률도 조금씩 오른다. */
+        /** 3.92.0 (L-4, 사용자 "모든 천장을 제거"): 천장은 없다 — 옛 파일의 pity 칸은 읽지 않고, 늘 chance 그대로 굴린다. */
+        @Deprecated
         public int pity = 0;
         /** 주민 직업(ID 의 끝, 예: fisherman) 또는 "*" -> 들려줄 소문 */
         public final Map<String, List<String>> hints = new LinkedHashMap<>();
@@ -84,7 +85,7 @@ public final class ScyllaClues {
     public int needed = 5;
     public int version = VERSION;
     /** 3: 3.78 의 새 확률 (뽑기 단서 0.05%, 낚시 단서 0.1% · 천장 없음). 4: 3.79 뽑기 단서도 천장 없음 (사용자 11-28 10:34). */
-    public static final int VERSION = 4;
+    public static final int VERSION = 5;
     public String rewardItem = "cataclysm:storm_eye";
     public String grantFlag = "seal_scylla";
     /** 단서를 다 모아도 이 표식(메인 스토리의 끝)이 있어야 폭풍이 열린다. 그 표식을 주는 퀘스트가 없으면 따지지 않는다. */
@@ -118,26 +119,28 @@ public final class ScyllaClues {
         c.hints.put(who, new ArrayList<>(List.of(lines)));
     }
 
+    /** 3.92.0 (사용자 11-30): 폭풍 속의 단서 0.2% (1분마다), 보스 · 낚시 단서 0.02%. */
+    public static final double STORM_392 = 0.002, RARE_392 = 0.0002;
+
     static Map<String, Clue> defaults() {
         Map<String, Clue> m = new LinkedHashMap<>();
         // 다섯 단서 = 폭풍의 여제가 쓴 「마중의 항해일지」의 흩어진 다섯 조각. 얻는 때는 운과 선택에 따라 다르다.
-        // 보스·상자 단서는 천장이 있어 결국 얻고, 낚시 단서(3.78)와 뽑기 단서(3.79)는 천장 없이 운에만 맡긴다 (사용자가 정함 11-28).
+        // 3.92.0 (L-3 · L-4, 사용자 11-30): 천장은 어디에도 없다. 상자에서는 나오지 않는다 — 「찢긴 뱃노래」는 폭풍 속에서(뇌우 · 높은 곳 · 1분마다 0.2%),
+        // 보스 · 낚시 단서는 0.02%.
         Clue a = clue("storm_coin", "여덟 갈래 번개가 찍힌 품삯", "행운 상인의 상품 더미에 섞여 있던 낡은 은화. 앞면에 여덟 갈래 번개, 뒷면에 한 줄: \"마중 나간 날의 품삯. 돌아와서 치름.\"", "gacha", "", 0.0005);
         a.pity = 0; // 3.78: 0.2% → 0.05%, 3.79: 천장 300 → 없음 (사용자 "스킬라 단서의 천장을 없애줘")
         hint(a, "*", "그런 돈은 처음 보는데. 품삯을 '돌아와서 치른다'니, 못 돌아온 배의 돈이겠구먼.");
         hint(a, "cleric", "여덟 갈래라. 일곱이 아니고? …세어 보니 정말 여덟이군.");
         m.put(a.id, a);
-        Clue b = clue("thunder_scale", "번개 맞은 비늘", "잠든 수호자의 재 속에서 나온 비늘. 아직도 찌릿하다. 수호자의 것이 아니다. 누군가 그 곁을 다녀갔다.", "boss", "", 0.04);
-        b.pity = 14;
+        Clue b = clue("thunder_scale", "번개 맞은 비늘", "잠든 수호자의 재 속에서 나온 비늘. 아직도 찌릿하다. 수호자의 것이 아니다. 누군가 그 곁을 다녀갔다.", "boss", "", RARE_392);
         hint(b, "*", "수호자 곁에서 나왔다고? 그럼 그 폭풍이 봉인마다 들렀다는 얘기 아닌가. 뭘 찾느라고.");
         hint(b, "fisherman", "이 비늘… 물고기 것이 아니야. 훨씬 큰 것. 폭풍 속에서 딱 한 번 본 적 있네. 번개인 줄 알았지.");
         m.put(b.id, b);
-        Clue c = clue("torn_hymn", "찢긴 뱃노래", "어느 버려진 상자 바닥에 깔려 있던 악보. 제목만 온전하다: 「마중 가는 노래」. 가사에 사람 이름이 들어갈 자리만 전부 비어 있다.", "wild", "", 0.006);
-        c.pity = 150;
+        Clue c = clue("torn_hymn", "찢긴 뱃노래", "뇌우가 치던 밤, 높은 곳의 바람에 실려 날아든 악보. 제목만 온전하다: 「마중 가는 노래」. 가사에 사람 이름이 들어갈 자리만 전부 비어 있다.", "storm_height", "", STORM_392);
         hint(c, "*", "이 가락, 들어 본 것 같은데… 폭풍 치는 밤이면 바다 쪽에서 들리는 그거 아닌가?");
         hint(c, "librarian", "이름 자리만 비어 있네요. 지운 게 아니에요. 잉크가 닿은 적이 없어요. 부르려던 이름을 잊은 사람이 적은 악보예요.");
         m.put(c.id, c);
-        Clue d = clue("wet_logbook", "젖은 항해일지 조각", "바다에서 낚아 올린, 소금에 절은 종이. \"여덟 번째 함대, 폭풍의 눈 안에 닻을 내림. 제독께서 이르시길, 누가 오는지는 잊었으나 맞을 채비는 풀지 말라 하심.\"", "fish", "ocean", 0.001); // 3.78: 1% → 0.1%, 천장 없음 (예전 180)
+        Clue d = clue("wet_logbook", "젖은 항해일지 조각", "바다에서 낚아 올린, 소금에 절은 종이. \"여덟 번째 함대, 폭풍의 눈 안에 닻을 내림. 제독께서 이르시길, 누가 오는지는 잊었으나 맞을 채비는 풀지 말라 하심.\"", "fish", "ocean", RARE_392); // 3.78: 1% → 0.1%, 3.92: 0.02% 천장 없음 (예전 180)
         hint(d, "fisherman", "폭풍의 눈 안에 닻을 내린다고? 미친 소리… 라고 하고 싶은데, 눈 안은 잔잔하긴 하지. 거기 천 년 있을 수 있다면 말이야.");
         hint(d, "*", "여덟 번째 함대? 왕국은 일곱이었다던데. 여덟째 나라의 배라는 건가.");
         m.put(d.id, d);
@@ -200,7 +203,6 @@ public final class ScyllaClues {
                         if (x.has("chance")) c.chance = x.get("chance").getAsDouble();
                         if (x.has("thunder")) c.thunder = x.get("thunder").getAsBoolean();
                         if (x.has("minY")) c.minY = x.get("minY").getAsInt();
-                        if (x.has("pity")) c.pity = Math.max(0, x.get("pity").getAsInt());
                         if (x.has("hints")) {
                             for (Map.Entry<String, JsonElement> h : x.getAsJsonObject("hints").entrySet()) {
                                 List<String> lines = new ArrayList<>();
@@ -214,7 +216,8 @@ public final class ScyllaClues {
                 int ver = o.has("version") ? o.get("version").getAsInt() : 0;
                 boolean m3 = migrate3(s, ver);
                 boolean m4 = migrate4(s, ver);
-                if (m3 || m4) {
+                boolean m5 = migrate5(s, ver);
+                if (m3 || m4 || m5) {
                     Files.writeString(f, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(s.toJson()), StandardCharsets.UTF_8);
                     RtShop.LOGGER.info("[rtshop] scylla.json 을 새 판({})으로 바꿨습니다 (3.78: 뽑기 단서 0.05%, 낚시 단서 0.1% · 천장 없음 / 3.79: 뽑기 단서 천장 없음).", VERSION);
                 }
@@ -258,6 +261,29 @@ public final class ScyllaClues {
         return true;
     }
 
+    /**
+     * 3.92.0 (version 5, 사용자 11-30 L-3 · L-4): 히든 단서는 상자에서 나오지 않고, 천장은 없다.
+     * 상자 단서(source wild)는 모두 폭풍 속의 단서로 (0.2%, 설명도 — 「찢긴 뱃노래」의 옛 설명 그대로였을 때만 새 설명으로),
+     * 보스 · 낚시 단서는 0.02% 보다 높으면 0.02% 로 낮춘다. 바꾼 게 있으면(버전 포함) true.
+     */
+    public static boolean migrate5(ScyllaClues s, int ver) {
+        if (ver >= 5) return false;
+        Map<String, Clue> d = defaults();
+        for (Clue c : s.clues.values()) {
+            c.pity = 0;
+            if ("wild".equals(c.source)) {
+                c.source = "storm_height";
+                c.chance = STORM_392;
+                c.minY = 200;
+                if (d.containsKey(c.id) && c.desc.contains("버려진 상자")) c.desc = d.get(c.id).desc;
+            } else if (("boss".equals(c.source) || "fish".equals(c.source)) && c.chance > RARE_392) {
+                c.chance = RARE_392;
+            }
+        }
+        s.version = VERSION;
+        return true;
+    }
+
     private static String str(JsonObject o, String k, String d) {
         return o.has(k) ? o.get(k).getAsString() : d;
     }
@@ -283,7 +309,6 @@ public final class ScyllaClues {
             x.addProperty("chance", c.chance);
             if (c.thunder) x.addProperty("thunder", true);
             if (c.source.equals("storm_height")) x.addProperty("minY", c.minY);
-            x.addProperty("pity", c.pity);
             JsonObject h = new JsonObject();
             for (Map.Entry<String, List<String>> e : c.hints.entrySet()) {
                 JsonArray a = new JsonArray();
@@ -448,8 +473,7 @@ public final class ScyllaClues {
     }
 
     /**
-     * 운에 달린 단서를 굴린다 (뽑기 한 번, 보스 한 마리, 상자 하나, 낚시 한 번이 시도 한 번). 천장(pity)이 있는 단서는 시도할수록 확률이 오르고
-     * 천장에 닿으면 반드시 나온다. 천장이 0 인 단서(3.78 의 낚시 단서)는 늘 같은 확률이다. 얻었으면 true.
+     * 운에 달린 단서를 굴린다 (뽑기 한 번, 보스 한 마리, 낚시 한 번이 시도 한 번). 3.92.0: 천장은 없다 — 늘 같은 확률이다. 얻었으면 true.
      */
     public static boolean roll(ServerPlayer p, String source, String where, int attempts, net.minecraft.world.phys.Vec3 at) {
         ScyllaClues s = get();
@@ -463,8 +487,7 @@ public final class ScyllaClues {
             boolean hit = false;
             for (int i = 0; i < attempts && !hit; i++) {
                 t++;
-                double chance = c.pity > 0 ? c.chance * (1.0 + 3.0 * t / c.pity) : c.chance;
-                hit = (c.pity > 0 && t >= c.pity) || RNG.nextDouble() < chance;
+                hit = RNG.nextDouble() < c.chance;   // 3.92.0: 천장 없음 — 늘 같은 확률
             }
             if (hit) {
                 setTries(p, c.id, 0);
@@ -493,8 +516,11 @@ public final class ScyllaClues {
         if (!(event.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer || event.getHand() != InteractionHand.MAIN_HAND) return;
         if (!(p.level().getBlockEntity(event.getPos()) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity be)) return;
         if (!be.saveWithoutMetadata().contains("LootTable")) return;
-        roll(p, "wild", "", 1, null);
+        if (WILD_CHESTS) roll(p, "wild", "", 1, null);
     }
+
+    /** 3.92.0 (L-3, 사용자 "히든 단서도 상자나 자연적 드랍에서 나오지 않게"): 상자에서는 굴리지 않는다 (운영자가 scylla.json 에 source wild 를 적어도). */
+    public static final boolean WILD_CHESTS = false;
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onDrops(LivingDropsEvent event) {

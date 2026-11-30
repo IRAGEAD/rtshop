@@ -172,6 +172,7 @@ public final class QuestManager {
         }
         RtShop.LOGGER.info("[rtshop] 퀘스트 {}개, 퀘스트 NPC {}명을 불러왔습니다.", l.quests.size(), l.npcs.size());
         loaded = l;
+        com.rtshop.story.StagedStructures.questsReloaded();   // 3.92.0: 이야기 퀘스트가 생기거나 없어졌으면 잠금도 다시
         return l;
     }
 
@@ -838,6 +839,24 @@ public final class QuestManager {
         return n > 0;
     }
 
+    /**
+     * 3.92.0 (B-1): Bosses'Rise 의 다섯 보스 · 케세드 · 말쿠트 · 게부라에도 결계가 생겼다 (seal_helvar …). 그 자리를 처음 찾아가는 걸음을
+     * 이미 끝낸 사람은 표식이 없어 자기가 지나온 자리에서 막히므로, 끝낸 퀘스트가 주는 결계 표식(seal_*)을 한 번 채워 준다 (story_v12 표식).
+     */
+    public static boolean migrateStory12(ServerPlayer p) {
+        QuestData.Progress pr = prog(p);
+        if (pr.flags.contains("story_v12")) return false;
+        int n = 0;
+        for (String id : pr.completed) {
+            QuestDef q = loaded.quests.get(id);
+            if (q == null) continue;
+            for (String f : q.rewardFlags) if (f.startsWith("seal_") && pr.flags.add(f)) n++;
+        }
+        pr.flags.add("story_v12");
+        QuestData.get(p.server).dirty();
+        return n > 0;
+    }
+
     private static int s1Pass(QuestData.Progress pr, List<String> ids) {
         int n = 0;
         for (String id : ids) {
@@ -1016,6 +1035,7 @@ public final class QuestManager {
             migrateStory9(p);
             migrateStory10(p);
             migrateStory11(p);
+            migrateStory12(p);
         }
     }
 

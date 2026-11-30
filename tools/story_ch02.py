@@ -108,7 +108,7 @@ p = q("story_2_06a", ch(C2, 0, N2), "빈 줄의 주인", ARCH,
           ROR + "…지킬 게 이미 없어진 문이군. 그걸 누가 말해 줘야 하는데.",
       ], at=BR + ":underworld_arena", shape="scrawl", mod=BR), kill(BR + ":soul_knight_wither_skeleton", 3, "서약을 지키는 기사", BR),
        kill("minecraft:wither_skeleton", 6, "서약을 지키는 기사", "!" + BR)],
-      gold=2600, requires=[p], companion=roran(BR + ":underworld_arena"))
+      gold=2600, requires=[p], flags=["seal_helvar"], companion=roran(BR + ":underworld_arena"))
 p = q("story_2_06h2", ch(C2, 0, N2), "천 년의 당번표", CAPT,
       "투기장 안쪽을 더 봐야겠다. 놈이 천 년 동안 뭘 했는지. 싸우기 전에 상대가 어떻게 사는 놈인지 아는 건 대장 일이다. 스무 해 전엔 그걸 안 했다. 벽이든 바닥이든, 사람이 오래 산 자리에는 버릇이 남는다. 찾아봐라.",
       "저승의 투기장에서 벽의 당번표와 한가운데의 빈 받침을 살펴봐라.",
@@ -210,7 +210,7 @@ p = q("story_2_09a", ch(C2, 0, N2), "꺼진 길", CAPT,
           "\"사막의 왕 아므라트의 명. 물길을 왕의 정원까지 잇는다. 굴착은 왕의 짐승 시로크가 맡는다.\" 시로크는 옛말로 '물을 부르는 것'이다.",
           "도면의 마지막 구간, '왕의 정원'에는 발톱 자국이 없다. 그 앞 구간까지는 전부 파였다. 정원이 있던 자리는 모래 밑이다. 짐승은 닿을 수 없는 마지막 구간을 향해 천 년째 파고 있다.",
       ], at=BR + ":sandworm_nest", shape="board", mod=BR), struct("minecraft:desert_pyramid", "사막 피라미드", "!" + BR), kill("minecraft:husk", 6, "사막의 허스크", "!" + BR)],
-      gold=2600, requires=[p])
+      gold=2600, requires=[p], flags=["seal_sirok"])
 p = q("story_2_09s2", ch(C2, 0, N2), "왕의 약속", ARCH,
       "사막의 왕 아므라트요. 연대기에는 '모래 속의 눈을 받았다'는 한 줄뿐이에요. 왜 수로를 짐승한테 맡기고 떠났는지는 없어요. 원정 떠나기 전에 우리가 올라가 본 그 피라미드 있죠. 그게 무덤이 아니라 왕의 물 창고였대요. 벽에 그림이 남아 있을 거예요. 왕이 짐승에게 뭐라고 약속했는지 봐 주세요. 그리고 굴에 가실 때 물을 가져가세요. 이유는 그림을 보면 아실 거예요.",
       "사막 피라미드의 벽 그림을 살펴보고, 물 양동이 3개를 가져오세요.",
@@ -278,7 +278,7 @@ p = q("story_2_12", ch(C2, 12, N2), "세워진 사람들", CAPT,
           "줄 끝의 셋은 다른 것보다 덜 삭았다. 목에 같은 색 목도리. 조사대 것이다. 한 사람은 다른 사람의 어깨에 손을 얹은 채 얼었다.",
           ROR + "다닐로다. 요나. 페이. …페이가 요나 어깨를 잡고 있군. 끝까지 떠들고 있었겠지.",
       ], at=BR + ":yeti_hideout", shape="bones", mod=BR), kill(BR + ":frozen_skeleton", 2, "얼어붙은 해골", BR), kill("minecraft:stray", 8, "스트레이", "!" + BR)],
-      gold=2800, requires=[p], companion=roran(BR + ":yeti_hideout"))
+      gold=2800, requires=[p], flags=["seal_skor"], companion=roran(BR + ":yeti_hideout"))
 p = q("story_2_12k2", ch(C2, 0, N2), "서 있는 숲", ARCH,
       "얼어 죽은 사람을 세워 둔다는 얘기, 연대기에서 찾았어요. 서리 왕국의 장례예요. 그 나라는 땅이 얼어 무덤을 못 팠대요. 그래서 죽은 이를 세워서 얼렸어요. 마을 어귀에 줄지어. '서 있는 숲'이라고 불렀고요. 그 일을 돕던 짐승이 있었대요. 굴 가장 안쪽 벽을 봐 주세요. 그 짐승이 뭘 배웠는지 남아 있을 거예요.",
       "설원의 은신처 가장 안쪽 벽을 살펴보세요.",
@@ -356,7 +356,7 @@ p = q("story_2_18a", ch(C2, 0, N2), "발톱으로 쓴 이름", ARCH,
           "안장 끈은 풀려 있지 않다. 조여 있다. 금방이라도 탈 수 있게.",
           ROR + "(지팡이를 짚고 한참 본다.) …나는 스무 해 동안 부두에 빈 침상 열한 개를 치우지 않았다. 같은 거다.",
       ], at=BR + ":dragon_tower", shape="relic", mod=BR), kill(BR + ":dragon_guard_sword", 3, "탑의 수호병", BR), kill("minecraft:blaze", 6, "탑의 불지기", "!" + BR)],
-      gold=2800, requires=[p], companion=roran(BR + ":dragon_tower"))
+      gold=2800, requires=[p], flags=["seal_ashlord"], companion=roran(BR + ":dragon_tower"))
 p = q("story_2_18d1", ch(C2, 0, N2), "먹이 주는 사람", CAPT,
       "탑 아래층에 수호병들의 방이 있다. 죽어서도 당번을 서는 놈들이다. 용을 먹이고 깃발을 다시 거는. 놈들이 뭘 먹였는지 봐라. 짐승은 먹이 주던 손을 기억한다. 재우러 가는 길이라도, 그 짐승이 누구 손을 기다리는지는 알고 가자.",
       "용의 탑 아래층에서 수호병의 일지와 먹이통을 살펴봐라.",
@@ -506,7 +506,7 @@ p = q("story_2_24c", ch(C2, 26, N2), "첫 굴로", CAPT,
        struct("minecraft:ancient_city", "땅 밑의 옛 도시", "!" + FD), act("c2_vein_f", "웅웅거리는 암맥", "", [
           "벽을 덮은 검푸른 것 사이로 깎은 흰 돌이 비친다. 그 위에 글자 하나. 탁본의 첫 글자다.",
       ], at="minecraft:ancient_city", shape="circle", mod="!" + FD)],
-      gold=3400, requires=[p], companion=comp("order_captain", "melee", FD + ":chesed_arena", arrive=["-"]))
+      gold=3400, requires=[p], flags=["seal_chesed"], companion=comp("order_captain", "melee", FD + ":chesed_arena", arrive=["-"]))
 p = q("story_2_24d", ch(C2, 27, N2), "도끼와 거울돌", "shop_blacksmith",
       "로란한테 들었네. 땅 밑에서 벼락을 치는 돌이라고. 펠릭스가 굴 안쪽을 그려 왔더군. 수정 기둥이 솟고, 한가운데 그놈이 있고, 벽에 반들반들한 돌판이 박혀 있다고. 대장장이 눈으로 보면 그건 싸움터가 아니라 화로야. 벼락을 가두는 화로. 그러면 다루는 법이 있지. 쇠도끼 두 자루를 가져오게. 날을 수정 깨는 각으로 다시 세워 주겠네. 값은 됐어.",
       "철 도끼 2자루를 대장장이 브람에게 가져가고, 굴 안쪽을 다루는 법을 들으세요.",
@@ -610,7 +610,7 @@ p = q("story_2_24j", ch(C2, 0, N2), "청원의 벽", CAPT,
           "벽이 글씨로 덮여 있다. 청한 사람, 청한 것, 왕의 답. 끝 가까이에 스무 해 된 줄: \"조사대원 하윤, 조사대원 오토. 청: 우리 대장이 집에 닿게. 허락함. 값: 받지 않음.\"",
           "벽 앞에 서리 덮인 사람 둘이 서 있다. 안쪽을 보고. 둘의 허리가 밧줄 하나로 묶여 있다. 한 발짝도 물러가지 않았다.",
       ], at="minecraft:monument", shape="scrawl", mod="!" + FD)],
-      gold=3800, requires=[p], companion=comp("order_captain", "melee", MA, arrive=["-"]))
+      gold=3800, requires=[p], flags=["seal_malkuth"], companion=comp("order_captain", "melee", MA, arrive=["-"]))
 p = q("story_2_24k", ch(C2, 0, N2), "맞서는 청", CAPT,
       "기록관이 바닥 글의 뒷줄을 마저 읽었다. 내가 왕한테 청한다. 저 둘을 그 자리에서 물려 달라고. 그 왕은 거절을 못 한다지. 문제는 놈들의 청이 아직 살아 있다는 거다. '대장이 집에 닿게.' 놈들은 그걸 붙들고 서 있고, 나는 그만 놓으라고 한다. 두 청이 맞선다. 맞서면 겨룬다고 적혀 있다. 앉아라. 겨루는 법을 짜자.",
       "탐험대장 로란, 기록관 이사벨과 함께 겨루는 법을 짜라.",

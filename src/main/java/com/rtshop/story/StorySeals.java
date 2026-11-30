@@ -149,6 +149,18 @@ public final class StorySeals {
         return ids;
     }
 
+    private static final String BR = "block_factorys_bosses:", FD = "fdbosses:";
+    /** 3.92.0: {이름, 표식, 막혔을 때의 말, 보스(쉼표로), 구조물} — 세피라 보스는 눈을 바치는 소환 자리(…_boss_spawner)도 함께 막는다. */
+    public static final String[][] SEALS_392 = {
+            {"helvar", "seal_helvar", "투기장의 문이 열리지 않는다. 문을 지키는 이의 이름을 아직 모른다.", BR + "underworld_knight", BR + "underworld_arena"},
+            {"sirok", "seal_sirok", "모래가 발밑에서 흘러내려 굴이 닫힌다. 이 길이 어디로 이어졌는지 아직 모른다.", BR + "sandworm", BR + "sandworm_nest"},
+            {"skor", "seal_skor", "눈보라가 은신처를 감춘다. 누가 이 추위를 지키는지 아직 모른다.", BR + "yeti", BR + "yeti_hideout"},
+            {"ashlord", "seal_ashlord", "탑의 불길이 계단을 막는다. 아직 오를 때가 아니다.", BR + "infernal_dragon", BR + "dragon_tower"},
+            {"nerakyss", "seal_nerakyss", "얼음 밑의 그림자가 배를 밀어낸다. 선장이 그린 것을 아직 보지 못했다.", BR + "kraken", BR + "kraken_ship"},
+            {"chesed", "seal_chesed", "암맥이 웅웅거리며 길을 닫는다. 이 돌이 무엇을 받지 못했는지 아직 모른다.", FD + "chesed," + FD + "chesed_boss_spawner", FD + "chesed_arena"},
+            {"malkuth", "seal_malkuth", "가라앉은 성채의 문이 꿈쩍도 하지 않는다. 왕을 깨울 때가 아직 아니다.", FD + "malkuth," + FD + "malkuth_boss_spawner", FD + "malkuth_arena"},
+            {"geburah", "seal_geburah", "저울의 섬이 당신을 달아 보지 않는다. 법정에 설 차례가 아직 아니다.", FD + "geburah," + FD + "geburah_boss_spawner", FD + "geburah_arena"}};
+
     public static Map<String, Seal> defaults() {
         Map<String, Seal> m = new LinkedHashMap<>();
         // 2장: 모우지의 몹
@@ -198,6 +210,12 @@ public final class StorySeals {
                 b("cataclysm:ignis"), "cataclysm:altar_of_fire");
         s_ignis.structures.add("cataclysm:burning_arena");
         m.put("ignis", s_ignis);
+        // 3.92.0 (B-1): 2 · 3장의 Bosses'Rise 다섯 보스와 세피라 세 보스 — 그 자리를 처음 찾아가는 걸음을 끝내면 표식을 얻는다
+        for (String[] r : SEALS_392) {
+            Seal s = seal(r[1], r[2], 20, r[3].split(","));
+            s.structures.add(r[4]);
+            m.put(r[0], s);
+        }
         // 숨은 보스
         Seal s_scylla = seal("seal_scylla", "폭풍이 당신을 알아보지 못한다. 지워진 이름을 먼저 찾아야 한다.", 32, b("cataclysm:scylla"));
         s_scylla.structures.add("cataclysm:acropolis");
@@ -383,6 +401,41 @@ public final class StorySeals {
         String id = String.valueOf(ForgeRegistries.BLOCKS.getKey(event.getLevel().getBlockState(event.getPos()).getBlock()));
         Seal s = ofBlock(id);
         if (s == null || passes(p, s)) return;
+        event.setCanceled(true);
+        tell(p, s);
+    }
+
+    /** 3.92.0: 결계가 걸린 것(보스 · 눈을 바치는 소환 자리)을 표식 없이 누르거나 때릴 수 없다 (살아 있는 몹이 아닌 소환 자리는 onAttack 이 보지 못한다). */
+    public static Seal ofEntity(net.minecraft.world.entity.Entity e) {
+        if (e == null) return null;
+        net.minecraft.resources.ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
+        return id == null ? null : get().byBoss.get(id.toString());
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onUseEntity(PlayerInteractEvent.EntityInteract event) {
+        if (!(event.getEntity() instanceof ServerPlayer p)) return;
+        Seal s = ofEntity(event.getTarget());
+        if (s == null || passes(p, s)) return;
+        event.setCanceled(true);
+        event.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
+        tell(p, s);
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onUseEntityAt(PlayerInteractEvent.EntityInteractSpecific event) {
+        if (!(event.getEntity() instanceof ServerPlayer p)) return;
+        Seal s = ofEntity(event.getTarget());
+        if (s == null || passes(p, s)) return;
+        event.setCanceled(true);
+        event.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onHitEntity(net.minecraftforge.event.entity.player.AttackEntityEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer p) || event.getTarget() instanceof LivingEntity) return;   // 살아 있는 몹은 onAttack 이 본다
+        Seal s = ofEntity(event.getTarget());
+        if (s == null || passes(p, s) || com.rtshop.raid.Raid.inArena(event.getTarget())) return;
         event.setCanceled(true);
         tell(p, s);
     }

@@ -244,6 +244,11 @@ public class LootRules extends LootModifier {
                 }
                 final boolean bt = bossTable;
                 loot.removeIf(s -> ItemPolicy.lootBanned(s, bt));
+                if (wildContainer(ctx)) {   // 3.92.0 (L-1): 야생의 상자에서는 모드 장비 · 인챈트 북 · 스킬북이 나오지 않는다
+                    int before = loot.size();
+                    loot.removeIf(ItemPolicy::chestBanned);
+                    chestRemovedForTest += before - loot.size();
+                }
             } else {
                 loot.removeIf(ItemPolicy::blockDropBanned);   // 캐서 얻는 길도 막아 둔 것 (Create)
             }
@@ -259,6 +264,26 @@ public class LootRules extends LootModifier {
             RtShop.LOGGER.warn("[rtshop] 전리품 규칙 적용 실패: {}", t.toString());
         }
         return loot;
+    }
+
+    /** 점검용: 야생의 상자 규칙으로 뺀 수. */
+    public static int chestRemovedForTest;
+
+    /**
+     * 3.92.0 (L-1): 야생의 상자(건축물의 보관함 · 통 · 수레 상자 …)의 전리품인가. 몹 · 보스의 드롭(피해 정보가 있다), 낚시 · 고고학 · 블록(도구가 있다),
+     * 물물교환 · 선물 같은 gameplay 표, RT Shop 과 나선 비경의 보상 상자(야생의 것이 아니다)는 아니다.
+     */
+    public static boolean wildContainer(LootContext ctx) {
+        try {
+            ResourceLocation id = ctx.getQueriedLootTableId();
+            String path = id.getPath();
+            if (path.startsWith("blocks/") || path.startsWith("entities/") || path.startsWith("gameplay/") || path.contains("archaeology")) return false;
+            if (id.getNamespace().equals(RtShop.MODID) || id.getNamespace().equals("spiral_abyss")) return false;
+            if (ctx.hasParam(LootContextParams.DAMAGE_SOURCE) || ctx.hasParam(LootContextParams.TOOL) || ctx.hasParam(LootContextParams.BLOCK_STATE)) return false;
+            return ctx.hasParam(LootContextParams.ORIGIN);
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     // ------------------------------------------------------------------ 확률 보기 (표본 뽑기)

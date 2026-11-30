@@ -2502,7 +2502,10 @@
     }
    ],
    "reward": {
-    "gold": 2600
+    "gold": 2600,
+    "flags": [
+     "seal_helvar"
+    ]
    },
    "companion": {
     "npc": "order_captain",
@@ -2998,7 +3001,10 @@
     }
    ],
    "reward": {
-    "gold": 2600
+    "gold": 2600,
+    "flags": [
+     "seal_sirok"
+    ]
    }
   },
   {
@@ -3282,7 +3288,10 @@
     }
    ],
    "reward": {
-    "gold": 2800
+    "gold": 2800,
+    "flags": [
+     "seal_skor"
+    ]
    },
    "companion": {
     "npc": "order_captain",
@@ -3672,7 +3681,10 @@
     }
    ],
    "reward": {
-    "gold": 2800
+    "gold": 2800,
+    "flags": [
+     "seal_ashlord"
+    ]
    },
    "companion": {
     "npc": "order_captain",
@@ -4329,7 +4341,10 @@
     }
    ],
    "reward": {
-    "gold": 3400
+    "gold": 3400,
+    "flags": [
+     "seal_chesed"
+    ]
    },
    "companion": {
     "npc": "order_captain",
@@ -4680,7 +4695,10 @@
     }
    ],
    "reward": {
-    "gold": 3800
+    "gold": 3800,
+    "flags": [
+     "seal_malkuth"
+    ]
    },
    "companion": {
     "npc": "order_captain",
@@ -5727,7 +5745,10 @@
     }
    ],
    "reward": {
-    "gold": 3200
+    "gold": 3200,
+    "flags": [
+     "seal_nerakyss"
+    ]
    },
    "companion": {
     "npc": "oscar",
@@ -6585,6 +6606,7 @@
    "reward": {
     "gold": 7000,
     "flags": [
+     "seal_geburah",
      "clue_scale_open"
     ]
    },

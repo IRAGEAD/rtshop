@@ -189,7 +189,7 @@ p = q("story_3_33a", ch(C3, 0, N3), "저울의 섬", ARCH,
           ISA + "탁본을 올려 볼게요. 값을 치르겠다고 쓴 선장의 줄이요. (종이를 빈 접시에 놓는다. 저울이 돌면서 종이를 떨어낸다.) …글은 값이 아니래요. 치르겠다는 말은 치른 게 아니니까요. 맞는 말이에요. 맞는 말이라서 더 답답해요.",
       ], at=GEB3, shape="relic", after="c3_court2", mod=FD),
        kill("minecraft:shulker", 6, "허공 성채의 셜커", "!" + FD)],
-      gold=7000, requires=[p], flags=["clue_scale_open"], companion=comp("order_archivist", "none", GEB3, arrive=["-"]))
+      gold=7000, requires=[p], flags=["seal_geburah", "clue_scale_open"], companion=comp("order_archivist", "none", GEB3, arrive=["-"]))
 p = q("story_3_33b", ch(C3, 0, N3), "죄를 다는 법", CAPT,
       "저울 얘기는 기록관한테 들었다. 세울 거라면서. 들어가기 전에 내 말을 들어라. 나는 저런 것 앞에 서 봤다. 돌이 아니라 사람이었지만. 열하나를 잃고 돌아와 조사를 받았다. 무엇을 해도 죄가 되는 자리가 있다. 뛰면 도망쳤다 하고, 서 있으면 버려뒀다 한다. 그런 자리에서 살아 나오는 법은 하나다. 지금 묻는 죄가 뭔지 듣고, 그것만 하지 않는 것이다. 다 지키려 들면 못 지킨다.",
       "탐험대장 로란에게 저울 앞에서 싸우는 법을 듣고, 철 주괴 8개와 황금 사과 2개를 가져가세요.",

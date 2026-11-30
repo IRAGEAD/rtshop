@@ -85,6 +85,11 @@ public final class MobRules {
          */
         public final List<String> noNaturalSpawn = new ArrayList<>();
         /**
+         * 3.92.0 (L-2, 사용자 11-30 "펫 뽑기에 포함된 모든 생물들이 스폰되지 않게"): 펫 뽑기 목록(gacha.json 의 pet)에 든 생물은 모두 저절로 생기지 않는다
+         * — 늑대 · 고양이 · 앵무새 · 시바견 · 폭스하운드 같은 바닐라/다른 모드의 생물도. 목록이 바뀌면 따라 바뀐다. 뽑기로 부른 펫 · 새끼 · 스폰 알 · 명령어는 그대로.
+         */
+        public boolean petPoolNoNaturalSpawn = true;
+        /**
          * 3.87 (사용자 11-29 10:10 "마인크래프트 기본 몹들의 스폰률을 살짝 하향"): 한 사람 둘레에 저절로 생기는 몬스터 수 상한의 배율 (1 = 바닐라 70마리, 0.8 = 56마리).
          * 몬스터 칸은 스폰 시도가 남아돌아 늘 상한까지 차므로, 몹마다 확률로 막는 것으로는 둘레의 수가 거의 줄지 않는다 → 상한을 낮춘다.
          * 모드 몹은 이미 modMobKeep 으로 드물어 둘레의 몬스터는 거의 바닐라 몹이다 (모드 몹도 같은 상한을 쓰므로 함께 조금 줄어든다).
@@ -126,6 +131,7 @@ public final class MobRules {
             o.add("extraBosses", arr(extraBosses));
             o.add("neverSpawn", arr(neverSpawn));
             o.add("noNaturalSpawn", arr(noNaturalSpawn));
+            o.addProperty("petPoolNoNaturalSpawn", petPoolNoNaturalSpawn);
             return o;
         }
     }
@@ -213,6 +219,7 @@ public final class MobRules {
                 list(o, "extraBosses", c.extraBosses);
                 list(o, "neverSpawn", c.neverSpawn);
                 list(o, "noNaturalSpawn", c.noNaturalSpawn);
+                if (o.has("petPoolNoNaturalSpawn")) c.petPoolNoNaturalSpawn = o.get("petPoolNoNaturalSpawn").getAsBoolean();
                 if (!o.has("noNaturalSpawn")) {
                     // 3.84 앞의 파일: hollow 는 줄이지 않던 것(exempt)에서 빼고 60% 로, 난폭한 심연꾼은 5% 로 (운영자가 적은 다른 줄은 그대로)
                     c.spawnExempt.removeIf(x -> x.trim().equalsIgnoreCase("hollow"));
@@ -220,7 +227,7 @@ public final class MobRules {
                     c.keepByName.putIfAbsent("deepling_brute", 0.05);
                 }
                 boolean noCap = !o.has("spawn") || !o.getAsJsonObject("spawn").has("monsterCapScale");
-                if (!o.has("neverSpawn") || !o.has("noNaturalSpawn") || noCap) {
+                if (!o.has("neverSpawn") || !o.has("noNaturalSpawn") || noCap || !o.has("petPoolNoNaturalSpawn")) {
                     // 3.81 앞의 파일: 기본 neverSpawn 을 더해 다시 쓴다 (다른 값은 읽은 그대로). 3.84 앞의 파일: 기본 noNaturalSpawn 도. 3.87 앞의 파일: monsterCapScale 칸
                     Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(c.toJson()), StandardCharsets.UTF_8);
                 }
@@ -285,9 +292,31 @@ public final class MobRules {
     /** 이 몹은 저절로 생기지 않는가 (mob_rules.json 의 noNaturalSpawn, 3.84). */
     public static boolean noNaturalSpawn(EntityType<?> type) {
         List<String> l = get().noNaturalSpawn;
-        if (l.isEmpty()) return false;
         ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(type);
-        return id != null && (l.contains(id.toString()) || l.contains(id.getNamespace() + ":*"));
+        if (id == null) return false;
+        if (l.contains(id.toString()) || l.contains(id.getNamespace() + ":*")) return true;
+        return get().petPoolNoNaturalSpawn && petPool().contains(id.toString());
+    }
+
+    private static volatile java.util.Set<String> petPool = java.util.Set.of();
+    private static volatile Object petPoolOf;
+    private static volatile int petPoolSize = -1;
+
+    /** 3.92.0 (L-2): 펫 뽑기 목록에 든 생물의 ID (뽑기 설정이 바뀌면 다시 센다). */
+    public static java.util.Set<String> petPool() {
+        try {
+            com.rtshop.gacha.GachaConfig g = com.rtshop.gacha.GachaConfig.get();
+            List<com.rtshop.gacha.GachaConfig.Entry> pool = g.pool("pet");
+            if (g != petPoolOf || pool.size() != petPoolSize) {
+                java.util.Set<String> ids = new java.util.HashSet<>();
+                for (com.rtshop.gacha.GachaConfig.Entry e : new ArrayList<>(pool)) if (e.entity != null && !e.entity.isBlank()) ids.add(e.entity.trim());
+                petPool = ids;
+                petPoolOf = g;
+                petPoolSize = pool.size();
+            }
+        } catch (Throwable ignored) {
+        }
+        return petPool;
     }
 
     /** 저절로 생기는 방식인가 (자연 · 지형이 만들어질 때 · 구조물 · 무리 · 순찰 · 행사). */

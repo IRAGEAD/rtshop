@@ -67,7 +67,34 @@ public final class StagedStructures {
             s.structures.put(id, "");
         }
         s.structures.put("cataclysm:acropolis", "seal_scylla");
+        for (String id : ADDED_392) s.structures.put(id, "");
         return s;
+    }
+
+    /** 설정 파일의 판. 2 (3.92.0, B-1): Bosses'Rise 의 다섯 곳 · 세피라 세 보스의 자리도 단계적으로. */
+    public static final int VERSION = 2;
+    /** 3.92.0 (B-1): 이야기의 보스 자리인데 목록에 없던 건축물 — 옛 파일에도 한 번 넣는다. */
+    public static final List<String> ADDED_392 = List.of(
+            "block_factorys_bosses:underworld_arena", "block_factorys_bosses:sandworm_nest", "block_factorys_bosses:yeti_hideout",
+            "block_factorys_bosses:dragon_tower", "block_factorys_bosses:kraken_ship",
+            "fdbosses:chesed_arena", "fdbosses:malkuth_arena", "fdbosses:geburah_arena");
+
+    /** 옛 판의 목록을 지금 판으로 (바뀌었으면 true). 운영자가 적은 줄은 그대로 둔다. */
+    static boolean upgrade(StagedStructures s, int version) {
+        boolean changed = false;
+        if (version < 2) {
+            for (String id : ADDED_392) if (s.structures.putIfAbsent(id, "") == null) changed = true;
+            changed = true;
+        }
+        return changed;
+    }
+
+    /** 점검용: 옛 판(목록 · 판 번호)의 파일을 올린 결과. */
+    public static Set<String> upgradedForTest(java.util.Collection<String> old, int version) {
+        StagedStructures s = new StagedStructures();
+        for (String id : old) s.structures.put(id, "");
+        upgrade(s, version);
+        return s.structures.keySet();
     }
 
     public static synchronized StagedStructures get() {
@@ -93,23 +120,31 @@ public final class StagedStructures {
                 if (o.has("structures")) {
                     for (Map.Entry<String, JsonElement> e : o.getAsJsonObject("structures").entrySet()) s.structures.put(e.getKey(), e.getValue().getAsString());
                 }
+                if (upgrade(s, o.has("version") ? o.get("version").getAsInt() : 1)) write(f, s);
                 return s;
             }
             StagedStructures d = defaults();
-            Files.createDirectories(f.getParent());
-            JsonObject o = new JsonObject();
-            o.addProperty("_help", "이야기 건축물을 단계적으로 생성한다: 누군가 그 건축물로 가는 퀘스트를 받으면(또는 적힌 표식을 얻으면) 그때부터 새 지형에 생긴다. "
-                    + "막혀 있는 동안 처음 만들어진 지형에는 나중에도 생기지 않는다. 월드를 미리 생성하려면 enabled 를 false 로 하거나 /rtshop staged unlock all.");
-            o.addProperty("enabled", d.enabled);
-            JsonObject st = new JsonObject();
-            d.structures.forEach(st::addProperty);
-            o.add("structures", st);
-            Files.writeString(f, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(o), StandardCharsets.UTF_8);
+            write(f, d);
             return d;
         } catch (Exception ex) {
             RtShop.LOGGER.warn("[rtshop] staged_structures.json 을 읽지 못했습니다: {}", ex.toString());
             return defaults();
         }
+    }
+
+    private static void write(Path f, StagedStructures d) throws java.io.IOException {
+        Files.createDirectories(f.getParent());
+        JsonObject o = new JsonObject();
+        o.addProperty("_help", "이야기 건축물을 단계적으로 생성한다: 누군가 그 건축물로 가는 퀘스트를 받으면(또는 적힌 표식을 얻으면) 그때부터 새 지형에 생긴다. "
+                + "막혀 있는 동안 처음 만들어진 지형에는 나중에도 생기지 않는다 — Chunky 등으로 월드를 미리 생성하면 그 땅에는 이야기 건축물이 없다 "
+                + "(퀘스트의 장소는 그 바깥의 새 땅에 생긴다). 그래도 미리 생성한 땅에 넣고 싶으면 enabled 를 false 로 하거나 /rtshop staged unlock all "
+                + "(그러면 처음부터 모든 보스 건축물이 생기고, 들어가는 것만 결계가 막는다).");
+        o.addProperty("version", VERSION);
+        o.addProperty("enabled", d.enabled);
+        JsonObject st = new JsonObject();
+        d.structures.forEach(st::addProperty);
+        o.add("structures", st);
+        Files.writeString(f, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(o), StandardCharsets.UTF_8);
     }
 
     // ------------------------------------------------------------------ 월드 데이터: 풀린 건축물
@@ -199,9 +234,48 @@ public final class StagedStructures {
 
     // ------------------------------------------------------------------ 이벤트
 
+    /** 점검용: 서버가 켜지는 동안(스폰 지역이 만들어질 때) 미리 잠근 수 · 그동안 지형 생성이 물어본 횟수 / 막은 횟수. */
+    public static volatile int preLocked = -1;
+    public static volatile long askedWhileStarting = -1, blockedWhileStarting = -1;
+    private static long asked0, blocked0;
+
+    /**
+     * 3.92.0 (B-1 · B-3): 월드를 읽기 전에 목록의 건축물을 모두 잠근다. 새 월드는 서버가 다 켜지기 전에 스폰 둘레의 지형부터 만드는데,
+     * 그때는 잠금이 아직 계산되지 않아(퀘스트 · 월드 데이터를 읽기 전) 스폰 둘레에 보스 건축물이 그대로 생겼다.
+     * 서버가 다 켜지면(onStarted) 월드 데이터의 풀린 목록으로 다시 계산한다 — 이미 만들어진 월드의 스폰 지역은 새로 만들어지지 않으므로 영향이 없다.
+     */
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGHEST)
+    public static void onAboutToStart(net.minecraftforge.event.server.ServerAboutToStartEvent event) {
+        reload();
+        StagedStructures c = get();
+        locked = c.enabled ? Collections.unmodifiableSet(new LinkedHashSet<>(c.structures.keySet())) : Collections.emptySet();
+        preLocked = locked.size();
+        asked0 = ASKED.get();
+        blocked0 = BLOCKED.get();
+    }
+
     @SubscribeEvent
     public static void onStarted(ServerStartedEvent event) {
+        askedWhileStarting = ASKED.get() - asked0;
+        blockedWhileStarting = BLOCKED.get() - blocked0;
         recompute(event.getServer());
+        RtShop.LOGGER.info("[rtshop] 이야기 건축물 단계별 생성: {} (목록 {}곳 · 지금 잠긴 곳 {} · 켜지는 동안 미리 잠근 곳 {} · 그동안 막은 횟수 {}/{})",
+                active() ? "켜짐" : "꺼짐", get().structures.size(), locked.size(), preLocked, blockedWhileStarting, askedWhileStarting);
+    }
+
+    /** 서버가 꺼지면 잠금을 푼다 (싱글 플레이에서 다른 월드를 열 때 앞 월드의 잠금이 남지 않게 — 다음 월드는 onAboutToStart 가 다시 잠근다). */
+    @SubscribeEvent
+    public static void onStopped(net.minecraftforge.event.server.ServerStoppedEvent event) {
+        locked = Collections.emptySet();
+    }
+
+    /** 퀘스트를 다시 읽었을 때 (이야기 퀘스트가 생기거나 없어졌을 수 있다). */
+    public static void questsReloaded() {
+        MinecraftServer server = net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer();
+        try {
+            if (server != null && server.isRunning() && server.overworld() != null && server.getTickCount() > 0) recompute(server);
+        } catch (Throwable ignored) {
+        }
     }
 
     @SubscribeEvent
