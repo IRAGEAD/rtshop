@@ -146,5 +146,64 @@ for j in ef:
                 elif keep and re.search(r'invoke|getstatic|getfield|ldc|if[a-z_]*\s|instanceof', ln):
                     P('         ', ln.strip()[:190])
 P()
+P('== 4. Epic Fight: 전투 선호 아이템(combatPreferredItems) 이 어떻게 채워지는가 · 좌클릭 취소 조건의 전체 코드')
+for j in ef:
+    z = zipfile.ZipFile(j)
+    for n in z.namelist():
+        if not n.endswith('.class'):
+            continue
+        full = re.search(r'config/ClientConfig(\$\w+)?\.class$|gui/screen/config/ItemsPreferenceScreen(\$\w+)?\.class$', n)
+        b = z.read(n)
+        uses = b'combatPreferredItems' in b or b'miningPreferredItems' in b
+        if not (full or uses):
+            continue
+        try:
+            lines = javap(z, n)
+        except Exception as ex:
+            P('!', n, ex)
+            continue
+        P('-- [전체]' if full else '-- [쓰는 곳]', n, len(lines))
+        keep = bool(full)
+        cur = ''
+        buf = []
+        def flush():
+            if buf and (full or any('PreferredItems' in x for x in buf)):
+                P('   ', cur)
+                for x in buf[:260]:
+                    P('       ', x)
+        for ln in lines:
+            if re.match(r'^  \S', ln):
+                flush()
+                cur, buf = ln.strip(), []
+            elif re.search(r'invoke|getstatic|putstatic|getfield|putfield|ldc|if[a-z_]*\s|instanceof|fcmp|fconst|goto', ln):
+                buf.append(ln.strip()[:210])
+        flush()
+    n = 'yesman/epicfight/client/events/engine/ControlEngine$Events.class'
+    if n in z.namelist():
+        P('-- [interactionEvent 전체]')
+        on = False
+        for ln in javap(z, n):
+            if re.match(r'^  \S', ln):
+                on = 'interactionEvent' in ln
+            if on:
+                P('   ', ln.rstrip()[:200])
+P()
+P('== 5. Punchy: 캐기를 다루는 믹스인 (취소하는가)')
+for j in jars:
+    if 'punchy' not in os.path.basename(j).lower():
+        continue
+    z = zipfile.ZipFile(j)
+    for n in z.namelist():
+        if n.endswith('.toml') or n.endswith('mixins.json') or n.endswith('mods.toml'):
+            P('-- [파일]', n)
+            P(z.read(n).decode('utf-8', 'ignore')[:1500])
+    for n in ('punchy/mixin/client/MultiPlayerGameModeMiningMixin.class', 'punchy/config/PunchyTuningConfig.class'):
+        if n not in z.namelist():
+            continue
+        P('-- [코드]', n)
+        for ln in javap(z, n):
+            if re.match(r'^  \S', ln) or re.search(r'cancel|setReturnValue|ldc|isEmpty|m_41619_|ifeq|ifne', ln):
+                P('   ', ln.strip()[:200])
+P()
 P('== done')
 out.close()
