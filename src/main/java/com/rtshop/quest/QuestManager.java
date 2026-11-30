@@ -606,13 +606,16 @@ public final class QuestManager {
         return prog(p).active.containsKey(questId);
     }
 
-    /** 진행 중인 퀘스트가 이 구조물(ID 또는 #태그)로 가라고 하는가 (STRUCTURE 목표). 결계 구조물에 들어갈 수 있게 한다. */
+    /** 진행 중인 퀘스트가 이 구조물(ID 또는 #태그)로 가라고 하는가 (STRUCTURE 목표, 또는 그 자리에서 할 일이 있는 목표). 결계 구조물에 들어갈 수 있게 한다. */
     public static boolean questLeadsTo(ServerPlayer p, String structure) {
         for (String id : prog(p).active.keySet()) {
             QuestDef q = loaded.quests.get(id);
             if (q == null) continue;
             for (QuestDef.Objective ob : q.objectives) {
                 if (ob.type == QuestDef.Type.STRUCTURE && ob.target.equals(structure)) return true;
+                // 3.92.1 (R-1): 그 자리에서 할 일(살펴보기 등, 목표의 @자리)이 있는 걸음도 그 자리로 보낸 것이다 — 4장의 걸음들(4_02a · 4_03 …)은 구조물 목표 없이
+                // 결계가 걸린 건축물 안을 살펴보라고 하는데, 표식은 그 뒤 걸음에서야 받아 결계에 밀려나 끝낼 수 없었다.
+                if (!ob.at.isEmpty() && ob.at.equals(structure)) return true;
             }
         }
         return false;

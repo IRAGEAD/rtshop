@@ -107,6 +107,9 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   ② 1장의 바닐라 보스 → **진행에 묶기**: seals.json 에 `wither` · `warden` · `end` (표식 없이 `byQuest` — 그 보스를 잡으라는/그 차원으로 가라는 걸음을 받았거나 끝낸 사람만; 바닐라 차원에서만 따짐).
   `noSummon`(위더 소환 · 워든 등장: 지나갈 수 있는 사람이 64칸 안에 없으면 세계에 못 들어옴, 곁에 사람이 아예 없으면 건드리지 않음) · `dimension`(엔드: EntityTravelToDimensionEvent 취소). 여는 걸음: 위더 1_21 · 워든 1_34 · 엔드 1_37.
   ③ BOMD 월드 보스 3종 → 그대로(드물게). ④ 바닐라 장소(고대 도시 · 요새 등) → 그대로 열어 둠.
+  **검토가 찾은 진짜 막다른 길 (4장)**: 4_02a · 4_03 · 4_07a · 4_08 · 4_12a · 4_13 · 4_17a · 4_21a · 4_22 · 4_24a 는 구조물 목표(STRUCTURE) 없이 결계가 걸린 건축물 **안을 살펴보라**고만 하는데,
+  표식은 그 뒤 걸음에서야 받는다 → 결계(structureTick)가 밀어내 끝낼 수 없었다 (사용자가 아직 4장을 해 보지 않아 드러나지 않음). `QuestManager.questLeadsTo` 가 그 자리에서 할 일(목표의 @자리)이 있는 걸음도
+  그 자리로 보낸 것으로 치게 고침 (Test3921.placeWalks).
   D-1 `LootRules.exportItems`: 규칙을 적용한 뒤 야생 상자 · 보통 몹 · 보스가 실제로 주는 아이템을 표마다 150번 열어 config/rtshop/export/loot_items.txt 로 (모드팩 시험이 ci-fullpack-screenshots 가지에 올림) — 사용자에게 파일로 보냄.
 
 - **(11-30 밤) 3.92.0 — 새 월드에서 처음부터 제대로 (B-1 · B-2 · B-3) + 전리품 · 스폰 · 히든 단서 (L-1 ~ L-6) + Q-1 + 3.91.2 V-3** (worklist 요청 11-30 21:07 ~ 21:46, 작업 가지 v5-next44).

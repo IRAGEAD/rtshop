@@ -45,6 +45,7 @@ final class Test3921 {
         Test389.step("Iron's Spells structures are switched off", Test3921::irons);
         Test389.step("story locks that are off or unearned are reported", () -> lockCheck(server, a));
         Test389.step("every seal flag comes before its boss and its place", Test3921::order);
+        Test389.step("walks that work at a sealed place are led there", () -> placeWalks(a));
         Test389.step("the list of items that chests and mobs really give is written", () -> lootList(level));
     }
 
@@ -311,6 +312,41 @@ final class Test3921 {
         return s;
     }
 
+    /**
+     * 3.92.1 에서 찾은 막다른 길: 4장의 「못 자국」(4_02a) 같은 걸음은 구조물 목표 없이 결계가 걸린 건축물 안을 살펴보라고 하고, 표식은 뒤 걸음(4_04)에서야 받는다 —
+     * 결계가 밀어내 끝낼 수 없었다. 그 자리에서 할 일(목표의 @자리)이 있는 걸음을 받은 사람은 그 자리로 보낸 것으로 친다.
+     */
+    private static void placeWalks(FakePlayer a) {
+        boolean force = StorySeals.forceActiveForTest;
+        StorySeals.forceActiveForTest = true;
+        try {
+            // 모드가 없어도: 1_17 은 지옥 요새의 막사를 살펴보라고만 한다 (구조물 목표 없음)
+            QuestManager.reset(a);
+            boolean before = !QuestManager.questLeadsTo(a, "minecraft:fortress");
+            QuestManager.forceCompleteChain(a, "story_1_16");
+            boolean took = QuestManager.accept(a, "story_1_17", QuestManager.loaded().quests.get("story_1_17").giver);
+            boolean led = took && QuestManager.questLeadsTo(a, "minecraft:fortress") && !QuestManager.questLeadsTo(a, "minecraft:stronghold");
+            // 모드팩에서: 4_02a 를 받은 사람은 영혼 대장간(네더라이트 괴수의 자리)에서 밀려나지 않는다 — 표식은 아직 없고, 싸울 수도 없다
+            String detail = before + " " + took + " " + led;
+            boolean ch4 = true;
+            StorySeals.Seal mon = StorySeals.get().seals.get("netherite_monstrosity");
+            if (net.minecraftforge.fml.ModList.get().isLoaded("cataclysm") && mon != null) {
+                QuestManager.reset(a);
+                com.rtshop.party.Party.clearForTest(a.server);
+                QuestManager.forceCompleteChain(a, "story_4_02");
+                boolean took4 = QuestManager.accept(a, "story_4_02a", QuestManager.loaded().quests.get("story_4_02a").giver);
+                ch4 = took4 && StorySeals.ledTo(a, mon) && !StorySeals.passes(a, mon) && !StorySeals.ledTo(a, StorySeals.get().seals.get("ignis"));
+                detail += " ch4 " + took4 + "/" + ch4;
+            }
+            QuestManager.reset(a);
+            check("3.92.1 R-1 a walk that only has things to do at a sealed place (no 'go there' goal, flag not yet given — chapter 4's 4_02a and the like) still counts as leading there, so the seal does not push the player out",
+                    before && led && ch4, detail);
+        } finally {
+            StorySeals.forceActiveForTest = force;
+            QuestManager.reset(a);
+        }
+    }
+
     private static void order() {
         Map<String, Set<String>> memo = new HashMap<>();
         Map<String, List<String>> grants = new HashMap<>();
@@ -325,7 +361,7 @@ final class Test3921 {
                 for (QuestDef.Objective ob : q.objectives) {
                     kills |= ob.type == QuestDef.Type.KILL && s.bosses.contains(ob.target);
                     here |= s.structures.contains(ob.target) || s.structures.contains(ob.at);
-                    leads |= ob.type == QuestDef.Type.STRUCTURE && s.structures.contains(ob.target);
+                    leads |= ob.type == QuestDef.Type.STRUCTURE && s.structures.contains(ob.target) || s.structures.contains(ob.at);   // 그 자리에서 할 일이 있으면 그 걸음이 보낸 것 (questLeadsTo)
                 }
                 if (!kills && !here) continue;
                 boolean before = false;
