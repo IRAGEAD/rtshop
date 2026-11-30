@@ -97,6 +97,10 @@ public final class StoryConfig {
 
     /** 기본 보스 이야기의 판: 이야기를 다시 쓸 때 올린다. 낮은 판의 설정 파일은 이전 것을 backup 에 두고 기본 보스들의 이야기를 새로 쓴다. */
     public static final int VERSION = 3;
+    /** 3.91.0 (S-1) 에서 소개 글을 다시 쓴 두 보스와, 옛 기본 글임을 알아보는 한 줄. */
+    static final String[][] S1_OLD = {
+            {"fdbosses:malkuth", "선장의 청 \"내 배에서는 아무도 죽지 않게\"도 들어주었다. 그래서 바다가 얼었다."},
+            {"fdbosses:geburah", "왕들이 물었다. 한 이름과 세상, 어느 쪽이 무거운가."}};
 
     public static Map<String, Intro> defaults() {
         Map<String, Intro> m = new LinkedHashMap<>();
@@ -141,8 +145,8 @@ public final class StoryConfig {
                 "", "", 1,
                 "달라는 것을 다 주고 가라앉은 나라의 왕.",
                 "거절할 줄을 몰랐다. 방파제까지 내주었다.",
-                "선장의 청 \"내 배에서는 아무도 죽지 않게\"도 들어주었다. 그래서 바다가 얼었다.",
-                "마지막으로 준 것을 제 손으로 거두며, 미안하다고 전하라 했다."));
+                "스무 해 전, 조사대원 둘의 청 \"우리 대장이 집에 닿게\"를 들어주었다. 값은 받지 않았다.",
+                "말 못 하는 이들의 몫을 들고 선다. 겨룸은 공평해야 한다며 제 대포를 내준다."));
         m.put("aquamirae:captain_cornelia", in("코넬리아 선장", "얼어붙은 바다의 선장", "ghost", "9FD8FF",
                 "minecraft:entity.elder_guardian.curse,minecraft:ambient.cave", "삼백. 전원 승선. 사망 없음.", 2,
                 "스물둘에 첫 배와 선원 서른둘을 잃고 혼자 살아남은 선장.",
@@ -182,9 +186,9 @@ public final class StoryConfig {
         m.put("fdbosses:geburah", in("게부라", "기울지 않는 저울", "void", "E8D8A0",
                 "", "", 1,
                 "여덟 왕국의 다툼을 재던 저울. 얼굴을 보지 않아 믿음을 받았다.",
-                "왕들이 물었다. 한 이름과 세상, 어느 쪽이 무거운가.",
-                "저울은 기울지 않았고, 천 년 동안 같은 물음을 다시 달았다.",
-                "마지막 판결: 물은 자들이 답할 것."));
+                "값을 받지 않은 선물은 접시 한쪽이 비어 기울지 않는다.",
+                "선장의 재판을 열다섯 해 다시 달았다. 그보다 오래 단 것이 벽 밑에 있다.",
+                "닫지 못한 재판을 붙든 채, 이제는 눈앞의 무엇이든 죄로 단다."));
         m.put("cataclysm:maledictus", in("말레딕투스", "열여덟 살에 멈춘 왕", "curse", "A0C8FF",
                 "minecraft:block.bell.use,minecraft:entity.wither_skeleton.ambient", "…형?", 3,
                 "열여섯에 왕이 되고 열여덟에 여덟 왕의 회의에 앉은 서리의 왕.",
@@ -283,6 +287,15 @@ public final class StoryConfig {
                     write = true;
                     RtShop.LOGGER.info("[rtshop] 보스 이야기(story.json)를 새 판으로 바꿨습니다 (이전 파일: {}).", bk);
                 }
+                // 3.91.0 (S-1): 말쿠트는 2장의 끝, 게부라는 3장의 끝으로 옮겼다. 옛 기본 글 그대로인 두 보스의 소개만 새 글로 (운영자가 고친 글은 그대로).
+                if (!o.has("s1Moved")) {
+                    Map<String, Intro> d = defaults();
+                    for (String[] old : S1_OLD) {
+                        Intro cur = c.intros.get(old[0]);
+                        if (cur != null && cur.lore.contains(old[1])) c.intros.put(old[0], d.get(old[0]));
+                    }
+                    write = true;
+                }
             } else {
                 write = true;
             }
@@ -307,6 +320,7 @@ public final class StoryConfig {
         JsonObject o = new JsonObject();
         o.addProperty("_help", "보스 등장 연출과 보스의 이야기. bosses 의 키는 몹 ID. theme: ember|frost|sand|abyss|mech|void|curse|storm|iron|sun|ghost|stone|illusion · color: 16진수 색 · sound: 소리 ID (쉼표로 여러 개) · quote: 등장 때 한마디 · lore: 그 보스가 떨어뜨린 물건에 붙는 이야기. 저장한 뒤 /rtshop reload");
         o.addProperty("version", VERSION);
+        o.addProperty("s1Moved", true);
         o.addProperty("introEnabled", introEnabled);
         o.addProperty("introRadius", introRadius);
         o.addProperty("introShieldSeconds", introShieldSeconds);

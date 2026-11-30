@@ -805,6 +805,52 @@ public final class QuestManager {
         return n > 0;
     }
 
+    /** 3.91.0 (S-1) 에서 목표가 통째로 바뀐 걸음: 하던 진행은 새 목표와 맞지 않는다. */
+    static final List<String> S1_REWRITTEN = List.of("story_3_23", "story_3_24", "story_3_25", "story_3_26", "story_3_27", "story_3_28", "story_4_23a");
+    static final List<String> S1_KING = List.of("story_2_24g", "story_2_24h", "story_2_24i", "story_2_24j", "story_2_24k", "story_2_24l", "story_2_24m");
+    static final List<String> S1_SCALE = List.of("story_3_33a", "story_3_33b", "story_3_33c");
+
+    /**
+     * 3.91.0 (S-1): 말쿠트가 2장의 끝으로, 게부라가 3장의 끝으로 옮겨졌다. 한 번만 (story_v11 표식).
+     * - 옛 3장에서 왕과 이미 겨룬 사람(story_3_28 완료): 2장 끝에 끼워진 가라앉은 성채 걸음은 끝낸 것으로.
+     * - 아직 겨루지 않은 사람: 3장의 성채 걸음(3_23 ~ 3_28)은 '왕을 재운 뒤'의 이야기로 바뀌었으니 처음으로 되돌린다 (2장 끝의 걸음을 먼저 걷게 된다 — 3_23 의 선행).
+     * - 3장에서 「내리는 법」에 이르렀거나 장을 끝낸 사람: 저울의 섬 세 걸음은 끝낸 것으로.
+     * - 목표가 통째로 바뀐 걸음을 하던 중이면 내려놓는다 (다시 받으면 된다).
+     */
+    public static boolean migrateStory11(ServerPlayer p) {
+        QuestData.Progress pr = prog(p);
+        if (pr.flags.contains("story_v11")) return false;
+        int n = 0;
+        boolean fought = pr.completed.contains("story_3_28");
+        for (String id : S1_REWRITTEN) if (pr.active.remove(id) != null) n++;
+        if (fought) {
+            n += s1Pass(pr, S1_KING);
+        } else {
+            for (String id : S1_REWRITTEN) if (id.startsWith("story_3_") && pr.completed.remove(id)) n++;
+        }
+        boolean past3 = pr.flags.contains("story_ch3_done");
+        for (String id : List.of("story_3_34", "story_3_35", "story_3_36", "story_3_37", "story_3_38", "story_3_39")) {
+            if (pr.completed.contains(id) || pr.active.containsKey(id)) past3 = true;
+        }
+        if (past3) n += s1Pass(pr, S1_SCALE);
+        pr.flags.add("story_v11");
+        QuestData.get(p.server).dirty();
+        return n > 0;
+    }
+
+    private static int s1Pass(QuestData.Progress pr, List<String> ids) {
+        int n = 0;
+        for (String id : ids) {
+            QuestDef q = loaded.quests.get(id);
+            if (q == null || pr.completed.contains(id)) continue;
+            pr.active.remove(id);
+            pr.completed.add(id);
+            pr.flags.addAll(q.rewardFlags);
+            n++;
+        }
+        return n;
+    }
+
     /** 4장이 새로 쓰였다 (3.38): 4장 도중이던 사람은 4장의 처음부터, 끝낸 사람은 끝낸 것으로. 한 번만 (story_v7 표식). */
     public static boolean migrateStory7(ServerPlayer p) {
         QuestData.Progress pr = prog(p);
@@ -969,6 +1015,7 @@ public final class QuestManager {
             migrateStory8(p);
             migrateStory9(p);
             migrateStory10(p);
+            migrateStory11(p);
         }
     }
 

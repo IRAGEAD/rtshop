@@ -213,3 +213,15 @@ EN = {
  "Count what you have gathered with Captain Roran and Isabel the archivist.",
  "Counted? Then go. I stand outside the door. I won't draw. I hope I needn't. That man is the only one who took my side in the inquiry twenty years ago. Whether it was heart or reckoning, I don't want to know today. You find out. (Roran ties his bootlace. Slowly. And doesn't stand even when it's tied.)"),
 }
+
+# ---- 3.91.0 (S-1): 저울과의 싸움은 3장 끝으로 갔다. 4장에서는 멈춘 저울의 벽 밑동을 읽으러 간다.
+def _sub(qid, idx, old, new):
+    t = list(EN[qid]); assert old in t[idx], (qid, old); t[idx] = t[idx].replace(old, new); EN[qid] = tuple(t)
+for _k in ("story_4_23b", "story_4_23c"): EN.pop(_k, None)
+EN["story_4_23a"] = ("The Island of the Scale",
+ "The Elder stopped at the end of the bridge. 'I will not step onto the scale.' Then he sat with his back turned. We'll go ourselves. To the Island of the Scale. The court where we closed the captain's trial. The foot of the wall was too black to read then, remember. Now that the scale has stopped, no more lines are written over it. They'll have flaked away. The minutes said the question was sent to the scale. What the answer was, what was in the case Belas destroyed, will still be there at the very foot of the wall. The one who answered wouldn't have erased it. There was another stone eye where the guardian fell. Use it as a pathfinder.",
+ "Find the Island of the Scale in the void again and examine the foot of the wall of judgments and the stilled scale with Isabel. (Throwing the Eye of Geburah shows the way.)",
+ "There is no judgment. The scale couldn't answer. It didn't tip. One name and the world weighed the same. So it sent back 'no judgment', and Belas destroyed that case. Why? With no judgment, the kings had to decide. And deciding made it their crime. …But the fire was divided. So who decided? No line anywhere says anyone did. And do you remember the last line the scale wrote, the day it closed the captain's trial? 'A question that cannot be weighed shall be answered by those who asked it.' This was that question. It should have written that line a thousand years ago. Not 'none' but 'you answer'. The kings pushed it onto the scale, and for a thousand years the scale had no words to hand it back. The Elder is waiting at the end of the bridge. Let's tell him there was no answer. Then who decided? This time I'll be the one to ask. …And when you're back, get some sleep early. We read too many old things today.")
+_sub("story_4_23", 3, "The Island of the Scale is not far. It was built apart from the citadel, so that judgment would not look at the kings' faces. If you want the answer, go.",
+     "The Island of the Scale is a place you know. The court where you closed the captain's trial. It was built apart from the citadel, so that judgment would not look at the kings' faces. You could not read the foot of the wall then, I hear. Now that the scale has stopped, it will read. If you want the answer, go.")
+_sub("story_4_23d", 1, "…You closed it. I heard it from here. The pans settling. Isabel asked me", "…You read it. The foot of the wall. Isabel asked me")

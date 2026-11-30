@@ -5708,14 +5708,18 @@ public final class SelfTest {
         QuestManager.migrateStory5(a);
         boolean fin2 = QuestManager.isCompleted(a, "story_2_26") && QuestManager.hasFlag(a, "seal_umvuthi");
         check("chapter 2 progress moves over the same way", mid2 && fin2, mid2 + "/" + fin2);
-        QuestDef ner = l.quests.get("story_3_20"), orb = l.quests.get("story_3_36"), king = l.quests.get("story_3_28"), capt = l.quests.get("story_3_32");
+        QuestDef ner = l.quests.get("story_3_20"), orb = l.quests.get("story_3_36"), king = l.quests.get("story_2_24m"), capt = l.quests.get("story_3_32"), scale3 = l.quests.get("story_3_33c");
         boolean fd = net.minecraftforge.fml.ModList.get().isLoaded("fdbosses");
-        check("chapter 3 is rebuilt (the village's night, the twentieth boat, Nerakyss, the giving king under the sea, and the captain last)",
-                ner != null && orb != null && king != null && capt != null && l.quests.containsKey("story_3_39") && !l.quests.containsKey("story_3_40")
+        check("chapter 3 is rebuilt (the village's night, the twentieth boat, Nerakyss, the sleeping king's citadel, the captain, and the scale last) — 3.91: the giving king closes chapter 2",
+                ner != null && orb != null && king != null && capt != null && scale3 != null && l.quests.containsKey("story_3_39") && !l.quests.containsKey("story_3_40")
                         && l.quests.get("story_3_06").companion != null && l.quests.get("story_3_25").companion != null
                         && ner.objectives.size() == 1 && ner.objectives.get(0).target.equals(net.minecraftforge.fml.ModList.get().isLoaded("block_factorys_bosses") ? "block_factorys_bosses:kraken" : "minecraft:elder_guardian")
                         && king.objectives.size() == 1 && king.objectives.get(0).target.equals(fd ? "fdbosses:malkuth" : "minecraft:elder_guardian")
-                        && king.order < capt.order && capt.order < orb.order
+                        && king.order < l.quests.get("story_2_25").order && l.quests.get("story_3_28").objectives.stream().noneMatch(o -> o.type == QuestDef.Type.KILL)
+                        && scale3.objectives.size() == 1 && scale3.objectives.get(0).target.equals(fd ? "fdbosses:geburah" : "minecraft:shulker")
+                        && capt.order < scale3.order && scale3.order < l.quests.get("story_3_29").order && l.quests.get("story_3_29").order < l.quests.get("story_3_34").order
+                        && scale3.rewardFlags.contains("ch3_gift_withdrawn") && l.quests.get("story_3_23").requires.contains("story_2_24m")
+                        && capt.order < orb.order
                         && orb.rewardFlags.contains("clue_two_cloaks") && l.quests.get("story_3_33").rewardFlags.contains("clue_hidden_page")
                         && l.quests.get("story_3_35").choices.size() == 2 && l.quests.get("story_3_39").rewardFlags.contains("story_ch3_done")
                         && l.quests.get("story_4_01").requires.contains("story_3_39") && (!l.quests.containsKey("hidden_illusioner_0") || l.quests.get("hidden_illusioner_0").requires.contains("story_3_33")),
@@ -5723,7 +5727,7 @@ public final class SelfTest {
         QuestDef stone = l.quests.get("story_2_24f"), lamp = l.quests.get("story_3_03");
         check("chapter 2 ends under the first cave (Chesed), and some goals are things to do rather than look at (a verb, an item used, one trace after another)",
                 stone != null && stone.objectives.size() == 1 && stone.objectives.get(0).target.equals(fd ? "fdbosses:chesed" : "minecraft:warden")
-                        && l.quests.get("story_2_25").requires.contains("story_2_24f")
+                        && l.quests.get("story_2_24g").requires.contains("story_2_24f") && l.quests.get("story_2_25").requires.contains("story_2_24m")
                         && lamp.objectives.get(0).verb.equals("심지를 간다") && lamp.objectives.get(0).use.equals("minecraft:coal")
                         && (!net.minecraftforge.fml.ModList.get().isLoaded("aquamirae") || l.quests.get("story_3_08").objectives.stream().anyMatch(o -> o.after.equals("c3_wall1")))
                         && com.rtshop.party.PartyConfig.get().arenaBosses.contains("fdbosses:chesed"),
@@ -5778,13 +5782,40 @@ public final class SelfTest {
         QuestManager.migrateStory10(a);
         boolean filled = QuestManager.isCompleted(a, "story_4_01a") && QuestManager.isCompleted(a, "story_4_05a") && QuestManager.isCompleted(a, "story_4_13a")
                 && QuestManager.hasFlag(a, "clue_211th") && !QuestManager.isCompleted(a, "story_4_14a") && !QuestManager.isCompleted(a, "story_4_17a") && QuestManager.hasFlag(a, "story_v10");
-        QuestDef scale = l.quests.get("story_4_23c"), pegs = l.quests.get("story_4_02a");
-        boolean ch4more = scale != null && pegs != null && pegs.companion != null && l.quests.get("story_4_24").requires.contains("story_4_23e")
+        QuestDef scale = l.quests.get("story_4_23a"), pegs = l.quests.get("story_4_02a");   // 3.91: 저울의 섬은 4장에서 '읽으러' 간다 (싸움은 3장 끝)
+        boolean ch4more = scale != null && !l.quests.containsKey("story_4_23c") && scale.objectives.stream().noneMatch(o -> o.type == QuestDef.Type.KILL && o.target.equals("fdbosses:geburah"))
+                && scale.rewardFlags.contains("ch4_court_closed") && l.quests.get("story_4_23d").requires.contains("story_4_23a") && pegs != null && pegs.companion != null && l.quests.get("story_4_24").requires.contains("story_4_23e")
                 && l.quests.get("story_4_28").requires.contains("story_4_27a") && l.quests.get("story_4_03").requires.contains("story_4_02a")
-                && l.quests.values().stream().filter(x -> x.id.startsWith("story_4_")).count() >= 50
+                && l.quests.values().stream().filter(x -> x.id.startsWith("story_4_")).count() >= 48
                 && l.quests.values().stream().filter(x -> x.companion != null).noneMatch(x -> x.companion.toString().contains("\".\""));
         check("chapter 4 has its added steps (pegs, canal, drawers, song, the court of the scale, the cells) and steps slipped in behind a player count as walked",
                 filled && ch4more, filled + "/" + ch4more);
+        // 3.91.0 (S-1): 말쿠트 = 2장의 끝, 게부라 = 3장의 끝 — 옛 짜임으로 지나온 사람의 진행 옮기기
+        List<String> v10 = List.of("story_v4", "story_v5", "story_v6", "story_v7", "story_v8", "story_v9", "story_v10");
+        QuestManager.reset(a);
+        for (String f : v10) QuestManager.setFlag(a, f, true);
+        for (String id : List.of("story_2_24f", "story_2_25", "story_2_26", "story_3_23", "story_3_27", "story_3_28", "story_3_29", "story_3_30")) QuestManager.forceComplete(a, id);
+        QuestManager.migrateStory11(a);
+        boolean s1fought = QuestManager.isCompleted(a, "story_2_24g") && QuestManager.isCompleted(a, "story_2_24m") && QuestManager.hasFlag(a, "ch2_two_turned")
+                && QuestManager.isCompleted(a, "story_3_28") && !QuestManager.isCompleted(a, "story_3_33a") && QuestManager.hasFlag(a, "story_v11");
+        QuestManager.reset(a);
+        for (String f : v10) QuestManager.setFlag(a, f, true);
+        for (String id : List.of("story_2_24f", "story_2_25", "story_2_26", "story_3_22", "story_3_23", "story_3_24")) QuestManager.forceComplete(a, id);
+        QuestManager.migrateStory11(a);
+        boolean s1not = !QuestManager.isCompleted(a, "story_2_24g") && !QuestManager.isCompleted(a, "story_3_23") && !QuestManager.isCompleted(a, "story_3_24")
+                && QuestManager.isCompleted(a, "story_3_22") && QuestManager.isCompleted(a, "story_2_26");
+        QuestManager.reset(a);
+        for (String f : v10) QuestManager.setFlag(a, f, true);
+        for (String id : List.of("story_3_28", "story_3_33", "story_3_34")) QuestManager.forceComplete(a, id);
+        QuestManager.migrateStory11(a);
+        boolean s1past = QuestManager.isCompleted(a, "story_3_33a") && QuestManager.isCompleted(a, "story_3_33c") && QuestManager.hasFlag(a, "ch3_gift_withdrawn")
+                && QuestManager.hasFlag(a, "clue_scale_open") && QuestManager.isCompleted(a, "story_2_24m");
+        QuestManager.reset(a);
+        var s1m = com.rtshop.story.StoryConfig.defaults().get("fdbosses:malkuth");
+        var s1g = com.rtshop.story.StoryConfig.defaults().get("fdbosses:geburah");
+        check("3.91: the giving king closes chapter 2 and the scale closes chapter 3 — players who came the old way keep what they walked (fought the king: the citadel steps count; not yet: the citadel is walked again after chapter 2's end; past the lantern: the court counts), and the boss lore follows",
+                s1fought && s1not && s1past && s1m != null && s1g != null && s1m.lore.stream().anyMatch(x -> x.contains("집에 닿게")) && s1g.lore.stream().noneMatch(x -> x.contains("한 이름과 세상")),
+                s1fought + "/" + s1not + "/" + s1past);
         QuestDef ash = l.quests.get("story_5_11"), palm = l.quests.get("story_5_07");
         boolean ill = net.minecraftforge.fml.ModList.get().isLoaded("illusioner");
         check("the finale is rewritten (the empty room, ink dots, a name on a palm, the third line, one line of ash) and the mirror story ends with the name",
