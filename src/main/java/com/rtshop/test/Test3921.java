@@ -43,6 +43,7 @@ final class Test3921 {
         Test389.step("tamed creatures and pets may be in the castle zone", () -> castlePets(level, a, gx, y, gz));
         Test389.step("story locks that are off or unearned are reported", () -> lockCheck(server, a));
         Test389.step("every seal flag comes before its boss and its place", Test3921::order);
+        Test389.step("the list of items that chests and mobs really give is written", () -> lootList(level));
     }
 
     // ------------------------------------------------------------------ M-1
@@ -142,6 +143,34 @@ final class Test3921 {
                         && com.rtshop.land.ZoneCreatures.tamedSomehow(odd) && !com.rtshop.land.ZoneCreatures.tamedSomehow(cow),
                 pool + " wolf " + com.rtshop.land.ZoneCreatures.keep(wolf) + " horse " + com.rtshop.land.ZoneCreatures.keep(horse) + " odd " + com.rtshop.land.ZoneCreatures.keep(odd)
                         + " cow " + com.rtshop.land.ZoneCreatures.keep(cow) + " wildHorse " + com.rtshop.land.ZoneCreatures.keep(wildHorse) + " oddWild " + com.rtshop.land.ZoneCreatures.keep(oddWild));
+    }
+
+    // ------------------------------------------------------------------ D-1: 상자 · 몹 드랍으로 나오는 아이템 목록
+
+    private static void lootList(net.minecraft.server.level.ServerLevel level) {
+        int[] n;
+        long t0 = System.currentTimeMillis();
+        try {
+            n = com.rtshop.rules.LootRules.exportItems(level, 150);
+        } catch (Throwable t) {
+            check("3.92.1 D-1 config/rtshop/export/loot_items.txt lists what wild chests, mobs and bosses really give", false, t.toString());
+            return;
+        }
+        java.nio.file.Path f = net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get().resolve("rtshop").resolve("export").resolve("loot_items.txt");
+        boolean ok = false, books = true;
+        try {
+            List<String> lines = java.nio.file.Files.readAllLines(f);
+            ok = lines.size() > 20;
+            boolean inChests = false;
+            for (String l : lines) {
+                if (l.startsWith("## 1.")) inChests = true;
+                else if (l.startsWith("## 2.")) inChests = false;
+                if (inChests && l.startsWith("minecraft:enchanted_book")) books = false;
+            }
+        } catch (Throwable ignored) {
+        }
+        check("3.92.1 D-1 config/rtshop/export/loot_items.txt lists what wild chests, mobs and bosses really give (no enchanted books among the chest items)",
+                ok && books && n[0] > 10 && n[1] > 10, n[0] + " chest items, " + n[1] + " mob items, " + n[2] + " boss items in " + (System.currentTimeMillis() - t0) + " ms");
     }
 
     // ------------------------------------------------------------------ R-1: 조용히 꺼진 잠금

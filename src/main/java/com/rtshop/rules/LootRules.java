@@ -273,15 +273,20 @@ public class LootRules extends LootModifier {
      * 3.92.0 (L-1): 야생의 상자(건축물의 보관함 · 통 · 수레 상자 …)의 전리품인가. 몹 · 보스의 드롭(피해 정보가 있다), 낚시 · 고고학 · 블록(도구가 있다),
      * 물물교환 · 선물 같은 gameplay 표, 발전 과제의 보상 표, RT Shop 과 나선 비경의 보상 상자(야생의 것이 아니다)는 아니다.
      */
+    /** 이름만 보고: 야생의 상자일 수 있는 표인가 (wildContainer 의 앞 절반 — 목록을 뽑을 때도 쓴다). */
+    public static boolean wildPath(ResourceLocation id) {
+        String path = id.getPath();
+        if (path.startsWith("blocks/") || path.startsWith("entities/") || path.startsWith("gameplay/") || path.contains("archaeology")) return false;
+        // 발전 과제의 보상 · 시작 꾸러미 같은 '주는' 표는 상자와 같은 모양(ORIGIN + 사람)이라 이름으로 가린다 (모드의 안내서 등이 사라지지 않게)
+        if (path.contains("reward") || path.contains("advancement") || path.contains("gift") || path.contains("starter") || path.contains("grant")) return false;
+        // RT Shop 의 표(rtshop · 층 상자 보상 rtshop_abyss …)와 나선 비경의 표는 운영자가 정한 보상이다
+        return !id.getNamespace().startsWith(RtShop.MODID) && !id.getNamespace().equals("spiral_abyss");
+    }
+
     public static boolean wildContainer(LootContext ctx) {
         try {
             ResourceLocation id = ctx.getQueriedLootTableId();
-            String path = id.getPath();
-            if (path.startsWith("blocks/") || path.startsWith("entities/") || path.startsWith("gameplay/") || path.contains("archaeology")) return false;
-            // 발전 과제의 보상 · 시작 꾸러미 같은 '주는' 표는 상자와 같은 모양(ORIGIN + 사람)이라 이름으로 가린다 (모드의 안내서 등이 사라지지 않게)
-            if (path.contains("reward") || path.contains("advancement") || path.contains("gift") || path.contains("starter") || path.contains("grant")) return false;
-            // RT Shop 의 표(rtshop · 층 상자 보상 rtshop_abyss …)와 나선 비경의 표는 운영자가 정한 보상이다
-            if (id.getNamespace().startsWith(RtShop.MODID) || id.getNamespace().equals("spiral_abyss")) return false;
+            if (!wildPath(id)) return false;
             if (ctx.hasParam(LootContextParams.DAMAGE_SOURCE) || ctx.hasParam(LootContextParams.TOOL) || ctx.hasParam(LootContextParams.BLOCK_STATE)) return false;
             return ctx.hasParam(LootContextParams.ORIGIN);
         } catch (Throwable t) {
@@ -323,6 +328,11 @@ public class LootRules extends LootModifier {
 
     /** 전리품표를 n번 열어 본 결과: 아이템 -> 나온 횟수·개수. raw = 규칙 적용 전(원래), 아니면 적용 후(다른 모드 규칙 포함). */
     public static Map<String, Stat> sample(ServerLevel level, ResourceLocation table, int n, boolean raw) {
+        return sample(level, table, n, raw, null);
+    }
+
+    /** keep 을 주면 그 조건에 맞는 것만 센다 (몹이 죽을 때 한 번 더 거르는 규칙을 흉내 낼 때). */
+    public static Map<String, Stat> sample(ServerLevel level, ResourceLocation table, int n, boolean raw, java.util.function.Predicate<ItemStack> keep) {
         Map<String, Stat> out = new LinkedHashMap<>();
         LootTable lt = level.getServer().getLootData().getLootTable(table);
         // 몹 전리품표: 그 몹을 (세계에 넣지 않고) 하나 만들어 플레이어가 잡은 것처럼 연다
@@ -361,7 +371,7 @@ public class LootRules extends LootModifier {
             }
             Map<String, Integer> once = new LinkedHashMap<>();
             for (ItemStack s : got) {
-                if (!s.isEmpty()) once.merge(idOf(s), s.getCount(), Integer::sum);
+                if (!s.isEmpty() && (keep == null || keep.test(s))) once.merge(idOf(s), s.getCount(), Integer::sum);
             }
             for (Map.Entry<String, Integer> e : once.entrySet()) {
                 Stat st = out.computeIfAbsent(e.getKey(), k -> new Stat());
@@ -372,5 +382,84 @@ public class LootRules extends LootModifier {
             }
         }
         return out;
+    }
+
+    // ------------------------------------------------------------------ 3.92.1 (D-1): 상자 · 몹 드랍으로 실제로 나오는 아이템 목록
+
+    private static String nameOf(String itemId) {
+        try {
+            net.minecraft.world.item.Item it = ForgeRegistries.ITEMS.getValue(ResourceLocation.tryParse(itemId));
+            return it == null ? "" : new ItemStack(it).getHoverName().getString();
+        } catch (Throwable t) {
+            return "";
+        }
+    }
+
+    private static void section(List<String> out, String title, Map<String, java.util.Set<String>> items, String unit) {
+        Map<String, List<String>> byMod = new java.util.TreeMap<>();
+        for (String id : items.keySet()) byMod.computeIfAbsent(id.contains(":") ? id.substring(0, id.indexOf(':')) : "?", k -> new ArrayList<>()).add(id);
+        out.add("");
+        out.add("## " + title + " — 아이템 " + items.size() + "종");
+        List<String> mods = new ArrayList<>(byMod.keySet());
+        mods.sort((x, y) -> x.equals("minecraft") ? -1 : y.equals("minecraft") ? 1 : x.compareTo(y));
+        for (String mod : mods) {
+            List<String> ids = byMod.get(mod);
+            ids.sort(String::compareTo);
+            out.add("");
+            out.add("### " + mod + " (" + ids.size() + "종)");
+            for (String id : ids) {
+                java.util.Set<String> from = items.get(id);
+                out.add(id + " — " + nameOf(id) + " — " + unit + " " + from.size() + "개 (예: " + from.iterator().next() + ")");
+            }
+        }
+    }
+
+    /**
+     * 3.92.1 (D-1, 사용자 12-01 06:48 "상자와 몹 드랍으로 나오는 아이템의 항목들을 알려주는 것"): 규칙을 모두 적용한 뒤 실제로 나오는 아이템을
+     * 표마다 n번 열어 보아 모은다 → config/rtshop/export/loot_items.txt. 야생 상자 / 보통 몹 / 보스로 나눈다. 드문 것은 빠질 수 있다.
+     * {상자 아이템 수, 몹 아이템 수, 보스 아이템 수}.
+     */
+    public static int[] exportItems(ServerLevel level, int n) throws java.io.IOException {
+        MinecraftServer server = level.getServer();
+        Map<String, java.util.Set<String>> chest = new java.util.TreeMap<>(), mob = new java.util.TreeMap<>(), boss = new java.util.TreeMap<>();
+        int chestTables = 0, mobTables = 0, bossTables = 0;
+        List<ResourceLocation> ids = new ArrayList<>(server.getLootData().getKeys(LootDataType.TABLE));
+        ids.sort(java.util.Comparator.comparing(ResourceLocation::toString));
+        for (ResourceLocation id : ids) {
+            try {
+                if (id.getPath().startsWith("entities/")) {
+                    ResourceLocation eid = new ResourceLocation(id.getNamespace(), id.getPath().substring("entities/".length()));
+                    net.minecraft.world.entity.EntityType<?> type = ForgeRegistries.ENTITY_TYPES.containsKey(eid) ? ForgeRegistries.ENTITY_TYPES.getValue(eid) : null;
+                    if (type == null) continue;
+                    net.minecraft.world.entity.Entity probe = type.create(level);
+                    if (!(probe instanceof net.minecraft.world.entity.LivingEntity)) continue;
+                    boolean isBoss = MobRules.boss(probe);
+                    probe.discard();
+                    // 몹이 죽을 때 한 번 더 거르는 규칙(MobRules.dropsCleanup)까지: 보스가 아니면 dropAllowed, 모두에게 extreme · lootListed
+                    Map<String, Stat> got = sample(level, id, n, false, st -> !ItemPolicy.extreme(st) && !ItemPolicy.lootListed(st) && (isBoss || MobRules.dropAllowed(st)));
+                    if (isBoss) bossTables++;
+                    else mobTables++;
+                    for (String item : got.keySet()) (isBoss ? boss : mob).computeIfAbsent(item, k -> new java.util.TreeSet<>()).add(eid.toString());
+                } else if (wildPath(id)) {
+                    Map<String, Stat> got = sample(level, id, n, false);
+                    if (got.isEmpty()) continue;
+                    chestTables++;
+                    for (String item : got.keySet()) chest.computeIfAbsent(item, k -> new java.util.TreeSet<>()).add(id.toString());
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        List<String> out = new ArrayList<>();
+        out.add("# 상자와 몹 드랍으로 나오는 아이템 (RT Shop 의 규칙을 모두 적용한 뒤)");
+        out.add("# 전리품 표마다 " + n + "번씩 열어 본 결과입니다 — 아주 드물게 나오는 것은 빠졌을 수 있습니다.");
+        out.add("# 줄의 모양: 아이템 ID — 이름(영어) — 나오는 곳의 수 (예: 그 가운데 하나)");
+        out.add("# 여기 없는 길: 낚시 · 블록을 캐서 나오는 것 · 고고학 · 주민 선물 · 퀘스트/뽑기/상점 · 나선 비경의 층 상자. 주문 쓰는 몹은 낮은 확률로 낮은 등급 주문서를 따로 떨어뜨립니다.");
+        section(out, "1. 야생 상자 (건축물의 보관함 — 전리품 표 " + chestTables + "개)", chest, "상자 표");
+        section(out, "2. 보통 몹의 드랍 (몹 " + mobTables + "종)", mob, "몹");
+        section(out, "3. 보스의 드랍 (보스 " + bossTables + "종 — 보스는 제 아이템을 그대로 떨어뜨립니다)", boss, "보스");
+        java.nio.file.Path file = net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get().resolve("rtshop").resolve("export").resolve("loot_items.txt");
+        java.nio.file.Files.createDirectories(file.getParent());
+        java.nio.file.Files.write(file, out, java.nio.charset.StandardCharsets.UTF_8);
+        return new int[]{chest.size(), mob.size(), boss.size()};
     }
 }
