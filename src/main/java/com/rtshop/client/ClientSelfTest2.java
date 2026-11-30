@@ -3163,95 +3163,6 @@ final class ClientSelfTest2 {
             });
             waitTicks(20);
         });
-        // 3.91.2 (V-3) 재현: 서바이벌 · 빈손으로 눈앞의 돌을 좌클릭(진짜 공격 키) — 캐기가 시작되는가. 곡괭이를 든 경우와 견준다.
-        add(mc -> {
-            bareLog.setLength(0);
-            bareCancel[0] = bareCancel[1] = bareSeen[0] = bareSeen[1] = bareStart[0] = bareStart[1] = bareSwing[0] = bareSwing[1] = false;
-            onServer(mc, sp -> {
-                bareGm = sp.gameMode.getGameModeForPlayer();
-                bareHeld = sp.getMainHandItem().copy();
-                bareFrom = new double[]{sp.getX(), sp.getY(), sp.getZ(), sp.getYRot(), sp.getXRot()};
-                sp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
-                sp.getInventory().items.set(sp.getInventory().selected, net.minecraft.world.item.ItemStack.EMPTY);
-                sp.inventoryMenu.broadcastChanges();
-                net.minecraft.core.Direction d = sp.getDirection();
-                net.minecraft.core.BlockPos feet = sp.blockPosition();
-                bareWall.clear();
-                for (int up = 0; up <= 2; up++) {
-                    for (int side = -1; side <= 1; side++) {
-                        net.minecraft.core.BlockPos b = feet.relative(d, 2).relative(d.getClockWise(), side).above(up);
-                        bareWall.put(b, sp.serverLevel().getBlockState(b));
-                        sp.serverLevel().setBlockAndUpdate(b, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
-                    }
-                }
-                sp.teleportTo(sp.serverLevel(), feet.getX() + 0.5, sp.getY(), feet.getZ() + 0.5, d.toYRot(), 0F);
-            });
-            mc.setScreen(null);
-            waitTicks(80);
-        });
-        add(mc -> {
-            bareListener = e -> {
-                if (!e.isAttack()) return;
-                int k = barePhase;
-                bareSeen[k] = true;
-                bareCancel[k] = e.isCanceled();
-            };
-            net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, true,
-                    net.minecraftforge.client.event.InputEvent.InteractionKeyMappingTriggered.class, bareListener);
-            // 캐기가 시작되면 화면 쪽에서 LeftClickBlock 이 난다 (키를 누르고 있지 않으면 같은 틱에 멈추므로 isDestroying 으로는 볼 수 없다)
-            bareLeftListener = e -> {
-                if (e.getLevel().isClientSide()) bareStart[barePhase] = true;
-            };
-            net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, true,
-                    net.minecraftforge.event.entity.player.PlayerInteractEvent.LeftClickBlock.class, bareLeftListener);
-            barePhase = 0;
-            bareLog.append("hit ").append(mc.hitResult == null ? "null" : mc.hitResult.getType()).append(" hand ").append(mc.player.getMainHandItem().isEmpty() ? "empty" : mc.player.getMainHandItem().getItem())
-                    .append(" gm ").append(mc.gameMode.getPlayerMode()).append(" guard ").append(ClientEvents.attackGuard());
-            net.minecraft.client.KeyMapping.click(mc.options.keyAttack.getKey());
-            waitTicks(2);
-        });
-        add(mc -> {
-            bareSwing[0] = mc.player.swinging || mc.player.swingTime > 0;
-            waitTicks(8);
-        });
-        add(mc -> {
-            bareLog.append(" | bare: event ").append(bareSeen[0] ? (bareCancel[0] ? "CANCELED" : "ok") : "none").append(" started ").append(bareStart[0]).append(" swing ").append(bareSwing[0]);
-            mc.gameMode.stopDestroyBlock();
-            onServer(mc, sp -> {
-                sp.getInventory().items.set(sp.getInventory().selected, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE));
-                sp.inventoryMenu.broadcastChanges();
-            });
-            waitTicks(40);
-        });
-        add(mc -> {
-            barePhase = 1;
-            bareLog.append(" | hand ").append(mc.player.getMainHandItem().getItem()).append(" hit ").append(mc.hitResult == null ? "null" : mc.hitResult.getType());
-            net.minecraft.client.KeyMapping.click(mc.options.keyAttack.getKey());
-            waitTicks(2);
-        });
-        add(mc -> {
-            bareSwing[1] = mc.player.swinging || mc.player.swingTime > 0;
-            waitTicks(8);
-        });
-        add(mc -> {
-            bareLog.append(" | pickaxe: event ").append(bareSeen[1] ? (bareCancel[1] ? "CANCELED" : "ok") : "none").append(" started ").append(bareStart[1]).append(" swing ").append(bareSwing[1]);
-            mc.gameMode.stopDestroyBlock();
-            try {
-                net.minecraftforge.common.MinecraftForge.EVENT_BUS.unregister(bareListener);
-                net.minecraftforge.common.MinecraftForge.EVENT_BUS.unregister(bareLeftListener);
-            } catch (Throwable ignored) {
-            }
-            onServer(mc, sp -> {
-                bareWall.forEach((b, st) -> sp.serverLevel().setBlockAndUpdate(b, st));
-                sp.getInventory().items.set(sp.getInventory().selected, bareHeld == null ? net.minecraft.world.item.ItemStack.EMPTY : bareHeld);
-                sp.inventoryMenu.broadcastChanges();
-                if (bareGm != null) sp.setGameMode(bareGm);
-                if (bareFrom != null) sp.teleportTo(sp.serverLevel(), bareFrom[0], bareFrom[1], bareFrom[2], (float) bareFrom[3], (float) bareFrom[4]);
-            });
-            check("3.91.2 V-3 in survival a left click with an empty hand on a stone block starts breaking it, just as with a pickaxe (no mod swallows the bare-hand click)",
-                    bareSeen[0] && !bareCancel[0] && bareStart[0], bareLog.toString());
-            waitTicks(10);
-        });
         add(mc -> {
             JobScreen js = mc.screen instanceof JobScreen x ? x : null;
             String label = "";
@@ -3583,6 +3494,95 @@ final class ClientSelfTest2 {
             mc.setScreen(null);
             onServer(mc, sp -> com.rtshop.shop.ShopUnlocks.data(sp.server).forget(sp.getUUID()));
             waitTicks(3);
+        });
+        // 3.91.2 (V-3) 재현: 서바이벌 · 빈손으로 눈앞의 돌을 좌클릭(진짜 공격 키) — 캐기가 시작되는가. 곡괭이를 든 경우와 견준다.
+        add(mc -> {
+            bareLog.setLength(0);
+            bareCancel[0] = bareCancel[1] = bareSeen[0] = bareSeen[1] = bareStart[0] = bareStart[1] = bareSwing[0] = bareSwing[1] = false;
+            onServer(mc, sp -> {
+                bareGm = sp.gameMode.getGameModeForPlayer();
+                bareHeld = sp.getMainHandItem().copy();
+                bareFrom = new double[]{sp.getX(), sp.getY(), sp.getZ(), sp.getYRot(), sp.getXRot()};
+                sp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                sp.getInventory().items.set(sp.getInventory().selected, net.minecraft.world.item.ItemStack.EMPTY);
+                sp.inventoryMenu.broadcastChanges();
+                net.minecraft.core.Direction d = sp.getDirection();
+                net.minecraft.core.BlockPos feet = sp.blockPosition();
+                bareWall.clear();
+                for (int up = 0; up <= 2; up++) {
+                    for (int side = -1; side <= 1; side++) {
+                        net.minecraft.core.BlockPos b = feet.relative(d, 2).relative(d.getClockWise(), side).above(up);
+                        bareWall.put(b, sp.serverLevel().getBlockState(b));
+                        sp.serverLevel().setBlockAndUpdate(b, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+                    }
+                }
+                sp.teleportTo(sp.serverLevel(), feet.getX() + 0.5, sp.getY(), feet.getZ() + 0.5, d.toYRot(), 0F);
+            });
+            mc.setScreen(null);
+            waitTicks(80);
+        });
+        add(mc -> {
+            bareListener = e -> {
+                if (!e.isAttack()) return;
+                int k = barePhase;
+                bareSeen[k] = true;
+                bareCancel[k] = e.isCanceled();
+            };
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, true,
+                    net.minecraftforge.client.event.InputEvent.InteractionKeyMappingTriggered.class, bareListener);
+            // 캐기가 시작되면 화면 쪽에서 LeftClickBlock 이 난다 (키를 누르고 있지 않으면 같은 틱에 멈추므로 isDestroying 으로는 볼 수 없다)
+            bareLeftListener = e -> {
+                if (e.getLevel().isClientSide()) bareStart[barePhase] = true;
+            };
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, true,
+                    net.minecraftforge.event.entity.player.PlayerInteractEvent.LeftClickBlock.class, bareLeftListener);
+            barePhase = 0;
+            bareLog.append("hit ").append(mc.hitResult == null ? "null" : mc.hitResult.getType()).append(" hand ").append(mc.player.getMainHandItem().isEmpty() ? "empty" : mc.player.getMainHandItem().getItem())
+                    .append(" gm ").append(mc.gameMode.getPlayerMode()).append(" guard ").append(ClientEvents.attackGuard());
+            net.minecraft.client.KeyMapping.click(mc.options.keyAttack.getKey());
+            waitTicks(2);
+        });
+        add(mc -> {
+            bareSwing[0] = mc.player.swinging || mc.player.swingTime > 0;
+            waitTicks(8);
+        });
+        add(mc -> {
+            bareLog.append(" | bare: event ").append(bareSeen[0] ? (bareCancel[0] ? "CANCELED" : "ok") : "none").append(" started ").append(bareStart[0]).append(" swing ").append(bareSwing[0]);
+            mc.gameMode.stopDestroyBlock();
+            onServer(mc, sp -> {
+                sp.getInventory().items.set(sp.getInventory().selected, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE));
+                sp.inventoryMenu.broadcastChanges();
+            });
+            waitTicks(40);
+        });
+        add(mc -> {
+            barePhase = 1;
+            bareLog.append(" | hand ").append(mc.player.getMainHandItem().getItem()).append(" hit ").append(mc.hitResult == null ? "null" : mc.hitResult.getType());
+            net.minecraft.client.KeyMapping.click(mc.options.keyAttack.getKey());
+            waitTicks(2);
+        });
+        add(mc -> {
+            bareSwing[1] = mc.player.swinging || mc.player.swingTime > 0;
+            waitTicks(8);
+        });
+        add(mc -> {
+            bareLog.append(" | pickaxe: event ").append(bareSeen[1] ? (bareCancel[1] ? "CANCELED" : "ok") : "none").append(" started ").append(bareStart[1]).append(" swing ").append(bareSwing[1]);
+            mc.gameMode.stopDestroyBlock();
+            try {
+                net.minecraftforge.common.MinecraftForge.EVENT_BUS.unregister(bareListener);
+                net.minecraftforge.common.MinecraftForge.EVENT_BUS.unregister(bareLeftListener);
+            } catch (Throwable ignored) {
+            }
+            onServer(mc, sp -> {
+                bareWall.forEach((b, st) -> sp.serverLevel().setBlockAndUpdate(b, st));
+                sp.getInventory().items.set(sp.getInventory().selected, bareHeld == null ? net.minecraft.world.item.ItemStack.EMPTY : bareHeld);
+                sp.inventoryMenu.broadcastChanges();
+                if (bareGm != null) sp.setGameMode(bareGm);
+                if (bareFrom != null) sp.teleportTo(sp.serverLevel(), bareFrom[0], bareFrom[1], bareFrom[2], (float) bareFrom[3], (float) bareFrom[4]);
+            });
+            check("3.91.2 V-3 in survival a left click with an empty hand on a stone block starts breaking it, just as with a pickaxe (no mod swallows the bare-hand click)",
+                    bareSeen[0] && !bareCancel[0] && bareStart[0], bareLog.toString());
+            waitTicks(10);
         });
     }
 
