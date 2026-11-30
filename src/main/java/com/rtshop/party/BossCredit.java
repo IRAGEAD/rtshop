@@ -22,6 +22,7 @@ import java.util.UUID;
 
 /**
  * 보스 처치 인정: 보스 최대 체력의 일정 비율(기본 10%) 이상을 직접 입힌 플레이어만 처치한 것으로 친다.
+ * 3.90.4 (Q-2): 함께 싸운 사람이 많으면 기준이 낮아진다 — 10% 와 공평한 몫(100% ÷ 인원)의 절반 가운데 작은 쪽 (creditPercent).
  * 마법·화살·소환수·길들인 동물이 입힌 피해는 주인의 피해로 센다 (Pvp.attackerOf).
  */
 @Mod.EventBusSubscriber(modid = RtShop.MODID)
@@ -63,6 +64,24 @@ public final class BossCredit {
         return m == null ? 0 : m.getOrDefault(p.getUUID(), 0F);
     }
 
+    /**
+     * 3.90.4 (Q-2): 함께 싸운 사람이 n 명일 때의 처치 인정 기준(보스 최대 체력의 %) —
+     * bossCreditPercent 와 "공평한 몫(100 ÷ n) × bossCreditFairShare" 가운데 작은 쪽. (기본: 1 ~ 5명 10% · 6명 8.33% · 8명 6.25% · 12명 4.17%)
+     */
+    public static double creditPercent(int n) {
+        PartyConfig c = PartyConfig.get();
+        if (c.bossCreditFairShare <= 0 || n <= 1) return c.bossCreditPercent;
+        return Math.min(c.bossCreditPercent, 100.0 / n * c.bossCreditFairShare);
+    }
+
+    /** 이 보스와 함께 싸운 사람 수: 보스에 적힌 인원(인원별 보정이 센 수)과 실제로 피해를 입힌 사람 수 가운데 큰 쪽. */
+    public static int fighters(LivingEntity boss) {
+        Map<UUID, Float> m = DAMAGE.get(boss.getUUID());
+        int dealt = 0;
+        if (m != null) for (Float v : m.values()) if (v != null && v > 0) dealt++;
+        return Math.max(1, Math.max(dealt, BossScale.members(boss)));
+    }
+
     /** 처치로 인정받는 사람들 (기준 이상 피해를 입힌 접속 중인 플레이어). */
     public static List<ServerPlayer> qualified(LivingEntity boss, MinecraftServer server) {
         List<ServerPlayer> out = new ArrayList<>();
@@ -78,7 +97,7 @@ public final class BossCredit {
         }
         Map<UUID, Float> m = DAMAGE.get(boss.getUUID());
         if (m == null || server == null) return out;
-        double need = boss.getMaxHealth() * PartyConfig.get().bossCreditPercent / 100.0;
+        double need = boss.getMaxHealth() * creditPercent(fighters(boss)) / 100.0;
         for (Map.Entry<UUID, Float> en : m.entrySet()) {
             if (en.getValue() + 1e-4 < need) continue;
             ServerPlayer p = server.getPlayerList().getPlayer(en.getKey());

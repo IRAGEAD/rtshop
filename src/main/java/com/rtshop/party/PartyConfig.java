@@ -20,6 +20,16 @@ public final class PartyConfig {
     public int maxMembers = 12;
     /** 보스 최대 체력의 몇 % 이상을 직접 입혀야 처치로 인정하는가. */
     public double bossCreditPercent = 10.0;
+    /**
+     * 3.90.4 (Q-2, 사용자 11-30 09:38 "인원이 많으면 기준을 낮추는 식으로"): 처치 인정 기준 = bossCreditPercent 와
+     * "공평한 몫(100% ÷ 함께 싸운 사람 수) × bossCreditFairShare" 가운데 작은 쪽. 0.5 = 공평한 몫의 절반 (4명 10% · 8명 6.25% · 12명 4.17%). 0 = 끔 (늘 bossCreditPercent).
+     */
+    public double bossCreditFairShare = 0.5;
+    /**
+     * 3.90.4 (Q-1): 보스별 체력 배율 (엔티티 ID → 배율, 1 = 그대로 · 0.5 = 절반 · 2 = 두 배). 최대 체력을 바꾸는 대신 받는 피해를 배율로 나눈다
+     * (인원별 보정과 같은 방식 — 체력 한도 1024 에 걸리지 않음). 인원별 보정과 곱해진다. 레이드 보스는 레이드의 배율만 쓴다.
+     */
+    public final java.util.Map<String, Double> bossHealthMul = new java.util.LinkedHashMap<>();
     /** 일반 몹 처치 목표를 함께 채우는 파티원 거리 (블록). */
     public int shareRadius = 64;
     /** 파티원끼리 PvP 피해를 막는다. */
@@ -44,12 +54,18 @@ public final class PartyConfig {
             "cataclysm:the_leviathan", "cataclysm:ancient_remnant", "cataclysm:maledictus", "cataclysm:scylla",
             "illusioner:illusioner",
             "block_factorys_bosses:underworld_knight", "block_factorys_bosses:yeti", "block_factorys_bosses:kraken",
-            "block_factorys_bosses:sandworm", "block_factorys_bosses:infernal_dragon", "bosses_of_mass_destruction:lich");
+            "block_factorys_bosses:sandworm", "block_factorys_bosses:infernal_dragon", "bosses_of_mass_destruction:lich",
+            "bosses_of_mass_destruction:obsidilith", "bosses_of_mass_destruction:gauntlet", "bosses_of_mass_destruction:void_blossom");
     /** 3.33 에서 더한 보스 (Bosses'Rise): 예전 설정 파일에도 한 번 넣어 준다. */
     private static final List<String> ADDED_333 = List.of("block_factorys_bosses:underworld_knight", "block_factorys_bosses:yeti",
             "block_factorys_bosses:kraken", "block_factorys_bosses:sandworm", "block_factorys_bosses:infernal_dragon");
     /** 3.90 에서 더한 보스 (Bosses of Mass Destruction 의 Night Lich = 선장 카스): 예전 설정 파일에도 한 번 넣어 준다. */
     public static final List<String> ADDED_390 = List.of("bosses_of_mass_destruction:lich");
+    /** 3.90.4 (Q-5) 에서 더한 보스 (월드 보스: 옵시딜리스 · 지옥의 건틀릿 · 공허의 꽃): 인원별 보정 · 처치 인정 · 순위 기록을 받는다. */
+    public static final List<String> ADDED_3904 = List.of("bosses_of_mass_destruction:obsidilith", "bosses_of_mass_destruction:gauntlet",
+            "bosses_of_mass_destruction:void_blossom");
+    /** 지금 파일에 적는 bossesAdded 값. */
+    public static final int BOSSES_ADDED = 3904;
 
     /** 직접 때릴 수 없는 보스(Qliphoth Awakening): 피해량 대신 "그 자리에서 함께 싸운 사람"을 처치로 친다. */
     public static final List<String> DEFAULT_ARENA_BOSSES = List.of("fdbosses:chesed", "fdbosses:malkuth", "fdbosses:geburah");
@@ -118,10 +134,18 @@ public final class PartyConfig {
                 if (o.has("pingRange")) c.pingRange = Math.max(8, Math.min(512, o.get("pingRange").getAsInt()));
                 if (o.has("pingBurst")) c.pingBurst = Math.max(1, Math.min(20, o.get("pingBurst").getAsInt()));
                 if (o.has("pingWindowSeconds")) c.pingWindowSeconds = Math.max(1, Math.min(60, o.get("pingWindowSeconds").getAsInt()));
-                if (o.has("bosses") && (!o.has("bossesAdded") || o.get("bossesAdded").getAsInt() < 390)) {
-                    // 3.90: 새 보스(선장 카스)와 새 설정 칸을 예전 파일에도 적는다 (3.33 의 보스가 아직 없던 파일이면 그것도)
-                    if (!o.has("bossesAdded")) c.bosses.addAll(ADDED_333);
-                    c.bosses.addAll(ADDED_390);
+                if (o.has("bossCreditFairShare")) c.bossCreditFairShare = Math.max(0, Math.min(1, o.get("bossCreditFairShare").getAsDouble()));
+                if (o.has("bossHealthMul") && o.get("bossHealthMul").isJsonObject()) {
+                    for (java.util.Map.Entry<String, JsonElement> e : o.getAsJsonObject("bossHealthMul").entrySet()) {
+                        try {
+                            c.bossHealthMul.put(e.getKey(), Math.max(0.05, Math.min(50, e.getValue().getAsDouble())));
+                        } catch (Exception ignored) {
+                        }
+                    }
+                }
+                int added = o.has("bossesAdded") ? o.get("bossesAdded").getAsInt() : 0;
+                if (upgradeBosses(c.bosses, o.has("bosses"), o.has("bossesAdded"), added) || !o.has("bossCreditFairShare") || !o.has("bossHealthMul")) {
+                    // 3.90 · 3.90.4: 새 보스(선장 카스 · 월드 보스 셋)와 새 설정 칸을 예전 파일에도 적는다 (3.33 의 보스가 아직 없던 파일이면 그것도)
                     Files.writeString(f, new GsonBuilder().setPrettyPrinting().create().toJson(c.toJson()), StandardCharsets.UTF_8);
                 }
                 if (!o.has("arenaBosses")) { // 3.41: 새 항목을 예전 설정 파일에도 적어 준다
@@ -137,6 +161,15 @@ public final class PartyConfig {
         return c;
     }
 
+    /** 예전 파일의 보스 목록에 그 뒤에 더한 보스를 한 번 넣는다 (운영자가 지운 것은 다시 넣지 않게 bossesAdded 로 판을 적는다). 바뀌었으면 true. */
+    public static boolean upgradeBosses(Set<String> bosses, boolean hasBosses, boolean hasMark, int mark) {
+        if (!hasBosses || mark >= BOSSES_ADDED) return false;
+        if (!hasMark) bosses.addAll(ADDED_333);
+        if (mark < 390) bosses.addAll(ADDED_390);
+        bosses.addAll(ADDED_3904);
+        return true;
+    }
+
     public JsonObject toJson() {
         JsonObject o = new JsonObject();
         o.addProperty("_help", "파티: maxMembers 최대 인원, bossCreditPercent 보스 처치로 인정받는 최소 피해(보스 최대 체력의 %), shareRadius 일반 몹 처치를 함께 채우는 파티원 거리, bosses 보스로 다루는 몹 ID, arenaBosses 직접 때릴 수 없어 피해량 대신 arenaRadius 칸 안에서 함께 싸운 사람을 처치로 치는 보스. "
@@ -145,12 +178,19 @@ public final class PartyConfig {
         o.addProperty("version", 2);
         o.addProperty("maxMembers", maxMembers);
         o.addProperty("bossCreditPercent", bossCreditPercent);
+        o.addProperty("_help_credit", "3.90.4: 처치 인정 기준은 bossCreditPercent 와 '공평한 몫(100% ÷ 함께 싸운 사람 수) × bossCreditFairShare' 가운데 작은 쪽 "
+                + "(0.5 = 4명 10% · 8명 6.25% · 12명 4.17%, 0 = 인원과 상관없이 bossCreditPercent). "
+                + "bossHealthMul: 보스별 체력 배율 — \"엔티티 ID\": 배율 (1 = 그대로, 0.5 = 절반, 2 = 두 배). 받는 피해를 배율로 나누는 방식이라 체력 막대의 숫자는 그대로다.");
+        o.addProperty("bossCreditFairShare", bossCreditFairShare);
+        JsonObject hm = new JsonObject();
+        for (java.util.Map.Entry<String, Double> e : bossHealthMul.entrySet()) hm.addProperty(e.getKey(), e.getValue());
+        o.add("bossHealthMul", hm);
         o.addProperty("shareRadius", shareRadius);
         o.addProperty("noFriendlyFire", noFriendlyFire);
         JsonArray b = new JsonArray();
         for (String s : bosses) b.add(s);
         o.add("bosses", b);
-        o.addProperty("bossesAdded", 390);
+        o.addProperty("bossesAdded", BOSSES_ADDED);
         o.addProperty("bossScale", bossScale);
         o.addProperty("bossHealthPerMember", bossHealthPerMember);
         o.addProperty("bossDamagePerMember", bossDamagePerMember);

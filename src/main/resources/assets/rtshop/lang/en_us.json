@@ -2299,7 +2299,7 @@
   "item.rtshop.boss_retry_ticket": "Boss Retry Ticket",
   "item.rtshop.boss_retry_ticket.tip1": "Right-click within %s minutes of falling to a story boss to return to that boss's ground.",
   "item.rtshop.boss_retry_ticket.tip2": "Memory Gate: you rejoin the fight if your party is still in it. Bosses in the world: you return near where you fell.",
-  "item.rtshop.boss_retry_ticket.tip3": "If the Memory Gate fight is already over, a new one opens without spending the ticket.",
+  "item.rtshop.boss_retry_ticket.tip3": "If the Memory Gate fight is already over, the ticket is spent to open a new one.",
   "rtshop.retry.hint": "Use a Boss Retry Ticket within %2$s minutes to return to %1$s.",
   "rtshop.retry.none": "Cannot be used: you have not fallen to a story boss in the last %s minutes.",
   "rtshop.retry.inside": "You are already inside a boss fight.",
@@ -2320,5 +2320,9 @@
   "rtshop.enhui.stat_chop_pct": "Chopping speed",
   "rtshop.enhance.bonus_tool": "Enhanced +%s/%s · Mining speed +%s",
   "rtshop.enhance.bonus_tool_save": "%s chance not to use durability when mining",
-  "rtshop.enhance.bonus_axe": "Chopping speed +%s · %s chance not to use durability when chopping"
+  "rtshop.enhance.bonus_axe": "Chopping speed +%s · %s chance not to use durability when chopping",
+  "rtshop.boss.obsidilith": "Obsidilith",
+  "rtshop.boss.gauntlet": "Nether Gauntlet",
+  "rtshop.boss.void_blossom": "Void Blossom",
+  "rtshop.worldboss.slain": "World boss %1$s has fallen — %2$s"
 }

@@ -38,6 +38,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * 원래 방식대로 부른다 (옵시딜리스: 엔드의 제단에 엔더의 눈, 건틀릿: 네더 경기장의 봉인된 검은암을 캠, 공허의 꽃: 깊은 지하 동굴에 다가감).
  * 쓰러뜨리면 그 자리에 보상 한 벌 (답: Gold 수표 30,000 G + 희귀 보석 1 + 네더 보석 2 + 30% 강화 보호권 1). 그 모드의 아이템은 계속 막는다 (답 「계속 막기」).
  * 리치(선장 카스) · 영혼의 별 · 리치의 탑은 3.90 그대로.
+ * <p>3.90.4 (Q-5, 사용자 11-30 09:38 "월드 보스에 대해선 인원별 보정, 보스 등장 연출 및 소개 글, 순위, 처치 시 알림을 모두 추가"):
+ * 세 보스가 party.json 의 보스 목록에 들어간다 (인원별 보정 BossScale · 처치 인정 BossCredit · 순위 「보스 처치」 Ranks),
+ * 등장 연출과 소개 글은 story.json (StoryConfig.defaults), 쓰러뜨리면 서버 전체 알림 (announceKill).
  * 그 모드의 설정 객체는 이름으로 찾는다 (없거나 모양이 바뀌었으면 그 줄만 건너뛰고 로그에 남긴다).
  */
 @Mod.EventBusSubscriber(modid = RtShop.MODID)
@@ -62,9 +65,12 @@ public final class BomdRules {
         public int rewardRareGems = 1, rewardNetherGems = 2;
         public double rewardGuardChance = 0.3;
         public String rewardGuardItem = "rtshop:enhance_guard_full";
+        /** 3.90.4 (Q-5): 월드 보스를 쓰러뜨리면 서버 모두에게 알린다 (처치로 인정된 사람 이름과 함께). */
+        public boolean announceKill = true;
         public String _help2 = "3.90.2: noOtherBosses=false 면 옵시딜리스 · 건틀릿 · 공허의 꽃은 야생의 월드 보스 (건축물 빈도는 structures.json 의 sets). "
                 + "worldBossReward: 쓰러뜨리면 그 자리에 보상 한 벌 — rewardGold G 수표, 희귀 보석 rewardRareGems 개 · 네더 보석 rewardNetherGems 개 (enhance.json 의 gem_rare · gem_nether 에서 무작위), "
-                + "rewardGuardChance 확률로 rewardGuardItem 1개. 플레이어가 잡았을 때만.";
+                + "rewardGuardChance 확률로 rewardGuardItem 1개. 플레이어가 잡았을 때만. "
+                + "3.90.4: announceKill = 쓰러뜨리면 서버 전체 알림. 월드 보스의 인원별 보정 · 처치 인정 · 순위 기록은 party.json 의 bosses 목록에 들어 있어서 받는다 (등장 연출 · 소개 글은 story.json).";
     }
 
     public static final int VERSION = 2;
@@ -267,15 +273,69 @@ public final class BomdRules {
         return n;
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
+    // ------------------------------------------------------------------ 3.90.4 (Q-5) 월드 보스 처치 알림
+
+    /** 월드 보스의 이름 (언어 파일의 키). */
+    public static final java.util.Map<String, String> WORLD_BOSS_NAMES = java.util.Map.of(
+            MOD + ":obsidilith", "rtshop.boss.obsidilith", MOD + ":gauntlet", "rtshop.boss.gauntlet", MOD + ":void_blossom", "rtshop.boss.void_blossom");
+    public static volatile int announcedForTest;
+    private static final Set<java.util.UUID> ANNOUNCED = ConcurrentHashMap.newKeySet();
+
+    public static net.minecraft.network.chat.Component bossName(Entity boss) {
+        ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(boss.getType());
+        String key = id == null ? null : WORLD_BOSS_NAMES.get(id.toString());
+        return key == null ? boss.getType().getDescription() : net.minecraft.network.chat.Component.translatable(key);
+    }
+
+    /** 서버 전체 알림 글: 「월드 보스 %1$s 처치 — %2$s」 (who 가 비면 null). */
+    public static net.minecraft.network.chat.Component slainMessage(Entity boss, List<? extends net.minecraft.world.entity.player.Player> who) {
+        if (who == null || who.isEmpty()) return null;
+        net.minecraft.network.chat.MutableComponent names = net.minecraft.network.chat.Component.empty();
+        int shown = 0;
+        for (net.minecraft.world.entity.player.Player p : who) {
+            if (shown > 0) names.append(", ");
+            names.append(p.getName());
+            shown++;
+        }
+        return net.minecraft.network.chat.Component.translatable("rtshop.worldboss.slain",
+                        bossName(boss).copy().withStyle(net.minecraft.ChatFormatting.LIGHT_PURPLE), names.withStyle(net.minecraft.ChatFormatting.WHITE))
+                .withStyle(net.minecraft.ChatFormatting.GOLD);
+    }
+
+    /** 월드 보스를 쓰러뜨렸다고 서버 모두에게 알린다 (보스마다 한 번). 알렸으면 true. */
+    public static boolean announce(net.minecraft.world.entity.LivingEntity boss, List<? extends net.minecraft.world.entity.player.Player> who) {
+        net.minecraft.server.MinecraftServer server = boss.getServer();
+        if (server == null || !get().announceKill || !ANNOUNCED.add(boss.getUUID())) return false;
+        net.minecraft.network.chat.Component msg = slainMessage(boss, who);
+        if (msg == null) return false;
+        com.rtshop.notice.Notice.broadcast(server, msg, false);
+        announcedForTest++;
+        return true;
+    }
+
+    /**
+     * 월드 보스가 쓰러졌다: 서버 전체 알림(처치로 인정된 사람 이름) + 보상 한 벌.
+     * LOW 에서 받는다 — 처치 인정 기록(BossCredit)은 LOWEST 에서 지워지므로 그 전에 읽어야 한다.
+     */
+    @SubscribeEvent(priority = EventPriority.LOW)
     public static void onBossDeath(net.minecraftforge.event.entity.living.LivingDeathEvent event) {
         try {
             net.minecraft.world.entity.LivingEntity e = event.getEntity();
             if (e.level().isClientSide() || event.isCanceled() || !worldBoss(e)) return;
             net.minecraft.server.MinecraftServer server = e.getServer();
-            boolean byPlayer = e.getKillCredit() instanceof net.minecraft.world.entity.player.Player
-                    || (server != null && com.rtshop.pvp.Pvp.attackerOf(event.getSource(), server) != null);
+            net.minecraft.server.level.ServerPlayer hitter = server == null ? null : com.rtshop.pvp.Pvp.attackerOf(event.getSource(), server);
+            boolean byPlayer = e.getKillCredit() instanceof net.minecraft.world.entity.player.Player || hitter != null;
             if (!byPlayer) return;   // 명령 · 낙사 등으로 사라진 것은 보상 없음
+            try {
+                List<net.minecraft.world.entity.player.Player> who = new java.util.ArrayList<>(com.rtshop.party.BossCredit.qualified(e, server));
+                if (who.isEmpty()) {
+                    if (hitter != null) who.add(hitter);
+                    else if (e.getKillCredit() instanceof net.minecraft.world.entity.player.Player kp) who.add(kp);
+                }
+                announce(e, who);
+            } catch (Throwable t) {
+                RtShop.LOGGER.warn("[rtshop] 월드 보스 처치 알림을 보내지 못했습니다: {}", t.toString());
+            }
             dropReward(e, e.getRandom().nextDouble());
         } catch (Throwable t) {
             RtShop.LOGGER.warn("[rtshop] 월드 보스 보상을 떨어뜨리지 못했습니다: {}", t.toString());

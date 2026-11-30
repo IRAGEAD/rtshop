@@ -479,7 +479,8 @@ public final class Ranks {
 
     /** 처치로 인정된 사람마다 한 번 (QuestManager.onKill: 퀘스트·현상금과 같은 기준). */
     public static void onKill(ServerPlayer p, LivingEntity victim) {
-        if (!real(p) || !(victim instanceof Enemy)) return;
+        // 3.90.4 (Q-5): 보스 목록(party.json)의 보스는 Enemy 가 아니어도 센다 (다른 모드의 보스 가운데 Enemy 를 달지 않은 것이 있다 — 월드 보스 등)
+        if (!real(p) || !(victim instanceof Enemy || com.rtshop.party.BossCredit.isBoss(victim))) return;
         if (MobRules.boss(victim)) {
             add(p, BOSSES, 1);
             return;

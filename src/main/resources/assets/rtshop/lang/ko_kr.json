@@ -2299,7 +2299,7 @@
   "item.rtshop.boss_retry_ticket": "보스 재도전권",
   "item.rtshop.boss_retry_ticket.tip1": "이야기 보스와 싸우다 쓰러진 뒤 %s분 안에 우클릭하면 그 보스 구역으로 돌아갑니다.",
   "item.rtshop.boss_retry_ticket.tip2": "기억의 문: 파티가 아직 싸우는 중이면 그 싸움에 합류합니다. 세계의 보스: 쓰러진 자리 곁으로 갑니다.",
-  "item.rtshop.boss_retry_ticket.tip3": "기억의 문 보스전이 이미 끝났으면 표를 쓰지 않고 새로 엽니다.",
+  "item.rtshop.boss_retry_ticket.tip3": "기억의 문 보스전이 이미 끝났으면 표를 쓰고 문을 새로 엽니다.",
   "rtshop.retry.hint": "「보스 재도전권」을 쓰면 %2$s분 안에 %1$s 의 구역으로 돌아갈 수 있습니다.",
   "rtshop.retry.none": "쓸 수 없습니다: 최근 %s분 안에 이야기 보스에게 쓰러진 기록이 없습니다.",
   "rtshop.retry.inside": "이미 보스 구역 안에 있습니다.",
@@ -2320,5 +2320,9 @@
   "rtshop.enhui.stat_chop_pct": "벌목 속도",
   "rtshop.enhance.bonus_tool": "강화 +%s/%s · 채굴 속도 +%s",
   "rtshop.enhance.bonus_tool_save": "캘 때 내구도가 닳지 않을 확률 %s",
-  "rtshop.enhance.bonus_axe": "벌목 속도 +%s · 캘 때 내구도가 닳지 않을 확률 %s"
+  "rtshop.enhance.bonus_axe": "벌목 속도 +%s · 캘 때 내구도가 닳지 않을 확률 %s",
+  "rtshop.boss.obsidilith": "옵시딜리스",
+  "rtshop.boss.gauntlet": "지옥의 건틀릿",
+  "rtshop.boss.void_blossom": "공허의 꽃",
+  "rtshop.worldboss.slain": "월드 보스 「%1$s」 처치 — %2$s"
 }

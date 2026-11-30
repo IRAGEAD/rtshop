@@ -230,6 +230,25 @@ public final class StoryConfig {
                 "왕의 이름도, 집으로 가는 길도 잊은 백성의 노래를 물려받았다.",
                 "기억의 문 안에서는 그가 쥔 불씨 조각이 노래 속의 왕을 밤의 망령으로 세운다.",
                 "불 속으로 되돌아가 부하를 업고 나온 것도 같은 사람이다."));
+        // 3.90.4 (Q-5, 사용자 11-30 09:38 "월드 보스 … 보스 등장 연출 및 소개 글"): 야생의 월드 보스 셋 (Bosses of Mass Destruction). 이야기 본편과는 얽지 않는다.
+        m.put("bosses_of_mass_destruction:obsidilith", in("옵시딜리스", "눈을 뜨지 않는 비석", "void", "B48CFF",
+                "minecraft:block.end_portal_frame.fill,minecraft:block.beacon.activate", "", 3,
+                "끝의 섬에 홀로 선 흑요석 비석.",
+                "누가, 무엇을 묻으려 세웠는지는 어디에도 새겨져 있지 않다.",
+                "제단에 눈을 끼운 자에게만 한 번 눈을 뜬다.",
+                "감기 전에 마지막으로 본 것을, 아직 되갚는 중이다."));
+        m.put("bosses_of_mass_destruction:gauntlet", in("지옥의 건틀릿", "주인 없는 주먹", "ember", "FF4A3A",
+                "minecraft:entity.blaze.ambient,minecraft:block.basalt.break", "", 3,
+                "지옥의 검은암 경기장 바닥에 봉인된 손.",
+                "팔도, 몸도, 주인의 이름도 남지 않았다.",
+                "쥐고 있던 것을 놓지 않으려고 쥔 채로 굳었다.",
+                "봉인을 캐는 자를, 그것을 빼앗으러 온 자로 안다."));
+        m.put("bosses_of_mass_destruction:void_blossom", in("공허의 꽃", "빛 없는 곳에 핀 것", "abyss", "C86BFF",
+                "minecraft:block.spore_blossom.break,minecraft:block.sculk_shrieker.shriek", "", 2,
+                "해가 닿은 적 없는 동굴 바닥에 핀 꽃.",
+                "뿌리는 세계의 밑바닥보다 아래, 아무것도 없는 곳에 닿아 있다.",
+                "다가오는 발소리를 빗소리로 알고 꽃잎을 연다.",
+                "한 번도 비를 맞아 본 적이 없다."));
         // 두 번째 숨은 보스: 숲속 저택 아래 (The Illusioner 모드). 모드에 자체 제목·음악이 있어 소리는 비워 둔다.
         m.put("illusioner:illusioner", in("환술사", "거울 속의 필경사", "illusion", "B48CFF",
                 "", "이 이야기는… 내가 고쳐 썼다.", 1,

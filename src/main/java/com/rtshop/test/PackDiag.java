@@ -158,6 +158,34 @@ final class PackDiag {
                 out.add(rl + " | error " + t);
             }
         }
+        // 3.90.4 (Q-1): 보스별 체력 표 — 세워 본 개체의 실제 최대 체력(그 모드의 설정이 적용된 값) · 방어 · 공격력
+        out.add("== bosses (id | name | max health | armor | toughness | attack | health mul)");
+        java.util.Set<String> bossIds = new java.util.LinkedHashSet<>(com.rtshop.party.PartyConfig.DEFAULT_BOSSES);
+        bossIds.addAll(com.rtshop.party.PartyConfig.DEFAULT_ARENA_BOSSES);
+        bossIds.addAll(com.rtshop.story.StoryArena.defaults().keySet());
+        bossIds.addAll(com.rtshop.story.StoryConfig.defaults().keySet());
+        for (String id : bossIds) {
+            try {
+                ResourceLocation rl = ResourceLocation.tryParse(id);
+                EntityType<?> type = rl == null || !ForgeRegistries.ENTITY_TYPES.containsKey(rl) ? null : ForgeRegistries.ENTITY_TYPES.getValue(rl);
+                Entity e = type == null ? null : type.create(server.overworld());
+                if (e == null) {
+                    out.add(id + " | (not in this pack)");
+                    continue;
+                }
+                String line = id + " | " + type.getDescription().getString();
+                if (e instanceof LivingEntity l) {
+                    double armor = l.getAttribute(Attributes.ARMOR) == null ? 0 : l.getAttributeValue(Attributes.ARMOR);
+                    double tough = l.getAttribute(Attributes.ARMOR_TOUGHNESS) == null ? 0 : l.getAttributeValue(Attributes.ARMOR_TOUGHNESS);
+                    double atk = l.getAttribute(Attributes.ATTACK_DAMAGE) == null ? 0 : l.getAttributeValue(Attributes.ATTACK_DAMAGE);
+                    line += String.format(Locale.ROOT, " | %.1f | %.1f | %.1f | %.1f | %.2f", l.getMaxHealth(), armor, tough, atk, com.rtshop.party.BossScale.bossMul(l));
+                }
+                e.discard();
+                out.add(line);
+            } catch (Throwable t) {
+                out.add(id + " | error " + t);
+            }
+        }
         try {
             Path p = FMLPaths.CONFIGDIR.get().resolve("rtshop/export/diag.txt");
             Files.createDirectories(p.getParent());

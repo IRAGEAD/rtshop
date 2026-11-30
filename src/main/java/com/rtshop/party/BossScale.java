@@ -26,6 +26,8 @@ import java.util.List;
  * bossScaleRadius(64칸) 안에 있는 사람. 센 수는 보스에 적어 둔다 (TAG).
  * 체력 배율은 최대 체력을 늘리는 대신 "받는 피해를 그만큼 줄이는" 방식으로 건다 (게임의 최대 체력 한도 1024 에 걸리지 않게 — 레이드와 같은 방식).
  * 공격력 배율은 그 보스가(쏜 것 · 터뜨린 것도) 플레이어에게 주는 피해에 곱한다. 레이드 보스는 레이드의 배율만 쓴다.
+ * <p>3.90.4 (Q-1): 보스별 체력 배율(party.json bossHealthMul)도 같은 자리에서 건다 — 받는 피해 ÷ (인원 배율 × 보스별 배율). 혼자여도 걸린다.
+ * (Q-5) 월드 보스 셋(옵시딜리스 · 지옥의 건틀릿 · 공허의 꽃)도 보스 목록에 들어 인원별 보정을 받는다.
  */
 @Mod.EventBusSubscriber(modid = RtShop.MODID)
 public final class BossScale {
@@ -40,6 +42,16 @@ public final class BossScale {
 
     public static double damageMul(int members) {
         return 1.0 + Math.max(0, members - 1) * PartyConfig.get().bossDamagePerMember;
+    }
+
+    /**
+     * 3.90.4 (Q-1): 보스별 체력 배율 (party.json bossHealthMul, 없으면 1). 레이드 보스는 레이드의 배율만 쓴다.
+     */
+    public static double bossMul(Entity boss) {
+        java.util.Map<String, Double> m = PartyConfig.get().bossHealthMul;
+        if (m.isEmpty() || boss.getTags().contains(com.rtshop.raid.Raid.BOSS_TAG)) return 1.0;
+        Double v = m.get(BossCredit.id(boss));
+        return v == null || v <= 0 ? 1.0 : v;
     }
 
     /** 이 보스에 적힌 인원 (아직 세지 않았으면 0). */
@@ -97,7 +109,8 @@ public final class BossScale {
                         n = members(victim);
                     }
                 }
-                if (n > 1) event.setAmount((float) (event.getAmount() / healthMul(n)));
+                double mul = (n > 1 ? healthMul(n) : 1.0) * bossMul(victim);
+                if (mul != 1.0) event.setAmount((float) (event.getAmount() / mul));
                 return;
             }
             // 플레이어가 맞았다: 때린 것이 인원이 적힌 보스면 (그 보스가 쏜 것 · 터뜨린 것도) 피해를 올린다

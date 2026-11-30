@@ -809,7 +809,7 @@ final class Test390 {
         if (general != null) for (int i = 0; i < general.entries.size(); i++) if (general.entries.get(i).stack.is(ModItems.BOSS_RETRY.get())) idx = i;
         check("3.90 P-4 the general store sells the Boss Retry Ticket for 15,000 G and does not buy it back",
                 idx >= 0 && general.entries.get(idx).price == 15000 && general.entries.get(idx).buyable && !general.entries.get(idx).sellable
-                        && StoryArena.retryMinutes == 10 && StoryArena.retryFreeWhenOver, idx < 0 ? "missing" : general.entries.get(idx).price);
+                        && StoryArena.retryMinutes == 10 && !StoryArena.retryFreeWhenOver, idx < 0 ? "missing" : general.entries.get(idx).price);
         BossRetry.clear(a);
         BossRetry.clear(b);
         boolean none = BossRetry.use(a) == BossRetry.FAILED && BossRetry.secondsLeft(a) == 0;

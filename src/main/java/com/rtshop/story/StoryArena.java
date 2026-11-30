@@ -99,8 +99,12 @@ public final class StoryArena {
     public static boolean walkIn = true;
     /** 3.90 보스 재도전권: 쓰러진 뒤 이 시간(분) 안에 쓸 수 있다. */
     public static int retryMinutes = 10;
-    /** 3.90 보스 재도전권: 기억의 문 보스전이 이미 끝났으면(퀘스트 창의 [보스전 입장]으로 그냥 다시 열 수 있는 때) 표를 쓰지 않고 새로 연다. */
-    public static boolean retryFreeWhenOver = true;
+    /**
+     * 3.90 보스 재도전권: true 면 기억의 문 보스전이 이미 끝났을 때(퀘스트 창의 [보스전 입장]으로 그냥 다시 열 수 있는 때) 표를 쓰지 않고 새로 연다.
+     * 3.90.4 (Q-3, 사용자 11-30 09:38 「나」): 기본 false — 끝난 싸움을 다시 열 때도 표를 쓴다. 3.90.0 ~ 3.90.3 의 파일(retryVersion 없음)은 한 번 false 로 바뀐다.
+     */
+    public static boolean retryFreeWhenOver = false;
+    public static final int RETRY_VERSION = 2;
     /** 3.90: 보스 구역에서는 폭발이 블록을 부수지 않는다 (리치의 혜성 · 위더의 폭발에 바닥이 뚫리지 않게). */
     public static boolean explosionProof = true;
     /** 깨어나는 연출의 길이 (틱). */
@@ -157,7 +161,7 @@ public final class StoryArena {
         waitSeconds = 45;
         walkIn = true;
         retryMinutes = 10;
-        retryFreeWhenOver = true;
+        retryFreeWhenOver = false;
         explosionProof = true;
         try {
             Path f = file();
@@ -171,7 +175,9 @@ public final class StoryArena {
                 if (o.has("retryMinutes")) retryMinutes = Math.max(1, Math.min(120, o.get("retryMinutes").getAsInt()));
                 if (o.has("retryFreeWhenOver")) retryFreeWhenOver = o.get("retryFreeWhenOver").getAsBoolean();
                 if (o.has("explosionProof")) explosionProof = o.get("explosionProof").getAsBoolean();
-                if (!o.has("partyRange") || !o.has("waitSeconds") || !o.has("retryMinutes")) {
+                boolean retryOld = retryUpgrade(o);
+                if (retryOld) retryFreeWhenOver = false;
+                if (!o.has("partyRange") || !o.has("waitSeconds") || !o.has("retryMinutes") || retryOld) {
                     // 3.58: 새 항목을 예전 파일에 덧붙인다 (보스별 설정은 그대로)
                     gateKeys(o);
                     Files.writeString(f, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(o), StandardCharsets.UTF_8);
@@ -211,6 +217,14 @@ public final class StoryArena {
         specs = m;
     }
 
+    /** 3.90.4 (Q-3): 3.90.0 ~ 3.90.3 의 파일(retryVersion 없음)이면 retryFreeWhenOver 를 한 번 false 로 고친다. 고쳤으면 true. */
+    public static boolean retryUpgrade(JsonObject o) {
+        if (o.has("retryVersion") || !o.has("retryMinutes")) return false;   // retryMinutes 도 없으면 3.90 전의 파일 — gateKeys 가 새 기본값으로 적는다
+        o.addProperty("retryFreeWhenOver", false);
+        o.addProperty("retryVersion", RETRY_VERSION);
+        return true;
+    }
+
     private static void gateKeys(JsonObject o) {
         o.addProperty("_help_gate", "walkIn: 단추를 누르면 그 자리 앞에 문이 열리고 걸어 들어가야 넘어간다 (false = 누르는 즉시 이동). gateSeconds: 문이 열려 있는 시간(초). "
                 + "partyRange: 문을 연 사람이 들어갈 때 함께 넘어가는 파티원의 거리(칸); 그 뒤에도 보스가 깨어나기 전까지는 파티원이 문으로 걸어 들어와 합류할 수 있다. "
@@ -219,10 +233,11 @@ public final class StoryArena {
         if (!o.has("gateSeconds")) o.addProperty("gateSeconds", gateSeconds);
         if (!o.has("partyRange")) o.addProperty("partyRange", partyRange);
         if (!o.has("waitSeconds")) o.addProperty("waitSeconds", waitSeconds);
-        o.addProperty("_help_retry", "보스 재도전권(3.90): retryMinutes 분 안에 쓰면 쓰러진 보스 구역으로 돌아간다. retryFreeWhenOver: 기억의 문 보스전이 이미 끝났으면 표를 쓰지 않고 새로 연다 "
-                + "(false = 표를 쓰고 엶). explosionProof: 보스 구역의 블록은 폭발에 부서지지 않는다.");
+        o.addProperty("_help_retry", "보스 재도전권(3.90): retryMinutes 분 안에 쓰면 쓰러진 보스 구역으로 돌아간다. retryFreeWhenOver: true 면 기억의 문 보스전이 이미 끝났을 때 표를 쓰지 않고 새로 연다 "
+                + "(기본 false = 끝난 싸움을 다시 열 때도 표를 씀, 3.90.4). explosionProof: 보스 구역의 블록은 폭발에 부서지지 않는다.");
         if (!o.has("retryMinutes")) o.addProperty("retryMinutes", retryMinutes);
         if (!o.has("retryFreeWhenOver")) o.addProperty("retryFreeWhenOver", retryFreeWhenOver);
+        if (!o.has("retryVersion")) o.addProperty("retryVersion", RETRY_VERSION);
         if (!o.has("explosionProof")) o.addProperty("explosionProof", explosionProof);
     }
 
