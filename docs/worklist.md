@@ -1472,3 +1472,7 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - 고칠 곳: tools/story_ch02.py (머리말 · 2_01 · 2_02 · 2_10 · 2_24c ~ f), src/main/resources/rtshop_defaults/dialogue.json(로란), tools/gen_readables.py(명단), 영어(ch02_en.py · en3 · 대사의 en), docs/story_bible_pointer.md.
 - N-1 ✔ (3.91.1) 답(17:0x): 새 이름 = **세나** (영어 Sena). 원정대원 「리아」→「세나」: story_ch02.py 15곳 · dialogue.json(로란의 창 이야기 2줄, json 직접 — gen_dialogue.py 는 판이 낮아 못 돌림) · gen_readables.py(명단 2곳) · 영어(ch02_en · en · en2 · en3) · source 1 ~ 3 의 원문 · story_bible_pointer.
   사냥꾼 리아(Lia the Hunter)는 그대로. 겸해서 영어의 Tomas → Thomas 한 가지로 통일. 조사는 둘 다 받침 없는 이름이라 그대로 맞음.
+
+### 요청 11-30 17:46 — V-1 확인 요청 (작업 가지 v5-next43)
+- 사용자: ① 펫 뽑기에서 나오는 생물들이 야생에서 나오지는 않는지 ② 무기 뽑기는 1장 이후에, 펫 · 장신구 뽑기는 바로 열리는지 확인해 달라.
+- 확인만 하는 요청 — 코드 · 설정 · 자체 점검으로 보고하고, 어긋난 곳이 있으면 알린 뒤 고친다.
