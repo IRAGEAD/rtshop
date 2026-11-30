@@ -10189,7 +10189,7 @@ public final class SelfTest {
         oldTen.addProperty("tenGuarantee", "rare");
         check("3.92.1 M-3 the 10-pull guarantee is gone: ten pulls are ten single pulls (no forced rare), and an old gacha.json's tenGuarantee is neither read nor written",
                 noRareInNormalSingles && noGuarantee && !com.rtshop.gacha.Gacha.TEN_GUARANTEE && !t.toJson().has("tenGuarantee")
-                        && com.rtshop.gacha.GachaConfig.fromJson(oldTen).tenGuarantee.isEmpty() && com.rtshop.gacha.GachaConfig.defaults().tenGuarantee.isEmpty());
+                        && com.rtshop.gacha.GachaConfig.fromJson(oldTen).tenGuarantee.isEmpty() && new com.rtshop.gacha.GachaConfig().tenGuarantee.isEmpty());
 
         // 실제 플레이어
         clear(a);
