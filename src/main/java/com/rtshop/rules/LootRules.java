@@ -304,7 +304,7 @@ public class LootRules extends LootModifier {
 
     /**
      * 3.94.1 (FL-1, 사용자 12-01 22:48 "낚시 등의 방법에서 낚시와 관련이 없는 아이템(인챈트 북, 스킬북 등)이 나오지 않도록"):
-     * 상자도 몹도 블록도 아닌 전리품인가 — 채집 표(gatherPath), 또는 어느 표든 도구(낚싯대)를 들고 블록 없이 여는 것.
+     * 상자도 몹도 블록도 아닌 전리품인가 — 채집 표(gatherPath), 또는 어느 표든 낚싯대를 든 사람이 낚시 조건으로 여는 것 (fishingRoll).
      * Starcatcher 는 낚시의 보물을 데이터 팩이 가리키는 아무 표(바닐라의 낚시 보물, 상자 표 …)에서 낚시 조건(도구 + 낚는 사람)으로 뽑는다.
      */
     public static boolean gathered(LootContext ctx) {
@@ -320,16 +320,29 @@ public class LootRules extends LootModifier {
         }
     }
 
-    /** 낚시로 뽑는 것인가: 낚시 표, 낚시찌가 여는 표, 도구를 들고(블록 · 피해 없이) 여는 표. */
+    /**
+     * 낚시로 뽑는 것인가: 낚시 표, 낚시찌가 여는 표, 낚싯대를 든(또는 낚시 중인) 사람이 도구 조건으로 여는 표 (Starcatcher 의 보물 — 도구 칸에는 다른 손의 물건이 들어갈 수 있어
+     * 도구가 아니라 사람의 손을 본다). 도구만 있다고 낚시로 보지 않는다 — Spelunkery 의 숫돌 갈기 · 사금 채취 같은 모드의 표도 도구를 넣어 연다.
+     */
     public static boolean fishingRoll(LootContext ctx) {
         try {
             if (ctx.getQueriedLootTableId().getPath().contains("fishing")) return true;
-            if (ctx.hasParam(LootContextParams.DAMAGE_SOURCE) || ctx.hasParam(LootContextParams.BLOCK_STATE)) return false;
-            if (ctx.hasParam(LootContextParams.TOOL)) return true;
-            return ctx.hasParam(LootContextParams.THIS_ENTITY) && ctx.getParam(LootContextParams.THIS_ENTITY) instanceof net.minecraft.world.entity.projectile.FishingHook;
+            if (ctx.hasParam(LootContextParams.DAMAGE_SOURCE) || ctx.hasParam(LootContextParams.BLOCK_STATE) || !ctx.hasParam(LootContextParams.THIS_ENTITY)) return false;
+            net.minecraft.world.entity.Entity e = ctx.getParam(LootContextParams.THIS_ENTITY);
+            if (e instanceof net.minecraft.world.entity.projectile.FishingHook) return true;
+            return ctx.hasParam(LootContextParams.TOOL) && e instanceof net.minecraft.world.entity.player.Player p
+                    && (p.fishing != null || rod(p.getMainHandItem()) || rod(p.getOffhandItem()));
         } catch (Throwable t) {
             return false;
         }
+    }
+
+    /** 낚싯대인가 (바닐라 · 모드의 낚싯대, Starcatcher 의 낚싯대). */
+    public static boolean rod(ItemStack s) {
+        if (s == null || s.isEmpty()) return false;
+        if (s.getItem() instanceof net.minecraft.world.item.FishingRodItem) return true;
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(s.getItem());
+        return id != null && (id.getPath().contains("fishing_rod") || (id.getNamespace().equals("starcatcher") && id.getPath().contains("rod")));
     }
 
     /** 채집 표를 n번 열어 본 결과 (규칙 적용 뒤). fishing = 낚싯대를 들고 여는 것처럼(Starcatcher 의 보물), 아니면 선물 · 물물교환처럼 도구 없이. */
@@ -338,22 +351,29 @@ public class LootRules extends LootModifier {
         LootTable lt = level.getServer().getLootData().getLootTable(table);
         net.minecraftforge.common.util.FakePlayer who = net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(level);
         LootParams.Builder b = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, who.position()).withParameter(LootContextParams.THIS_ENTITY, who);
-        if (fishing) b.withParameter(LootContextParams.TOOL, new ItemStack(net.minecraft.world.item.Items.FISHING_ROD));
+        ItemStack rod = new ItemStack(net.minecraft.world.item.Items.FISHING_ROD);
+        if (fishing) b.withParameter(LootContextParams.TOOL, rod);
         LootParams params = b.create(fishing ? LootContextParamSets.FISHING : LootContextParamSets.GIFT);
-        for (int i = 0; i < n; i++) {
-            List<ItemStack> got;
-            try {
-                got = lt.getRandomItems(params);
-            } catch (Throwable t) {
-                break;
+        ItemStack held = who.getMainHandItem();
+        if (fishing) who.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, rod);   // 낚싯대를 든 사람이 여는 것처럼
+        try {
+            for (int i = 0; i < n; i++) {
+                List<ItemStack> got;
+                try {
+                    got = lt.getRandomItems(params);
+                } catch (Throwable t) {
+                    break;
+                }
+                Map<String, Integer> once = new LinkedHashMap<>();
+                for (ItemStack st : got) if (!st.isEmpty()) once.merge(idOf(st), st.getCount(), Integer::sum);
+                for (Map.Entry<String, Integer> e : once.entrySet()) {
+                    Stat st = out.computeIfAbsent(e.getKey(), k -> new Stat());
+                    st.hits++;
+                    st.total += e.getValue();
+                }
             }
-            Map<String, Integer> once = new LinkedHashMap<>();
-            for (ItemStack st : got) if (!st.isEmpty()) once.merge(idOf(st), st.getCount(), Integer::sum);
-            for (Map.Entry<String, Integer> e : once.entrySet()) {
-                Stat st = out.computeIfAbsent(e.getKey(), k -> new Stat());
-                st.hits++;
-                st.total += e.getValue();
-            }
+        } finally {
+            if (fishing) who.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, held);
         }
         return out;
     }

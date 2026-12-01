@@ -76,15 +76,26 @@ final class Test3941 {
                 {"minecraft:archaeology/desert_pyramid", chest, true, false},
                 {"rtshop:quest/reward", fish, false, true}, {"rtshop_abyss:floor_1/chest_1", fish, false, true},
                 {"minecraft:entities/zombie", fish, false, true}, {"minecraft:blocks/stone", fish, false, true}};
-        for (Object[] c : cases) {
-            LootContext lc = ctx((LootParams) c[1], (String) c[0]);
-            boolean g = LootRules.gathered(lc);
-            if (g != (Boolean) c[2] || (g && LootRules.fishingRoll(lc) != (Boolean) c[3])) wrong.add((String) c[0]);
+        ItemStack held = a.getMainHandItem();
+        a.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, rod);   // 낚싯대를 든 사람
+        try {
+            for (Object[] c : cases) {
+                LootContext lc = ctx((LootParams) c[1], (String) c[0]);
+                boolean g = LootRules.gathered(lc);
+                if (g != (Boolean) c[2] || (g && LootRules.fishingRoll(lc) != (Boolean) c[3])) wrong.add((String) c[0]);
+            }
+            // 상자를 그냥 여는 것은 여전히 야생 상자 규칙 쪽이다
+            if (!LootRules.wildContainer(ctx(chest, "minecraft:chests/simple_dungeon")) || LootRules.wildContainer(ctx(fish, "minecraft:chests/simple_dungeon"))) wrong.add("wild");
+            // 낚싯대를 들지 않은 사람이 도구 조건으로 여는 모드의 표(숫돌 갈기 · 사금 채취 …)는 낚시가 아니다 — 그 모드의 물건이 그대로 나와야 한다
+            a.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_PICKAXE));
+            LootContext sluice = ctx(fish, "spelunkery:gameplay/sluice/water/dirt"), other = ctx(fish, "some_mod:machines/polishing");
+            if (!LootRules.gathered(sluice) || LootRules.fishingRoll(sluice) || LootRules.gathered(other) || LootRules.fishingRoll(other)) wrong.add("tool without a rod");
+            if (!LootRules.rod(rod) || LootRules.rod(new ItemStack(Items.IRON_PICKAXE)) || LootRules.rod(ItemStack.EMPTY)) wrong.add("rod");
+        } finally {
+            a.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, held);
         }
-        // 상자를 그냥 여는 것은 여전히 야생 상자 규칙 쪽이다
-        if (!LootRules.wildContainer(ctx(chest, "minecraft:chests/simple_dungeon")) || LootRules.wildContainer(ctx(fish, "minecraft:chests/simple_dungeon"))) wrong.add("wild");
         check("3.94.1 FL-1 the gathering rule: enchanted books, skill books and mod gear are banned from fishing, bartering, gifts and archaeology (vanilla catches stay); "
-                        + "a roll counts as fishing when it is a fishing table or any table opened with a tool and no block; chests, mobs, blocks and RT Shop's own tables are left alone",
+                        + "a roll counts as fishing when it is a fishing table or any table a player holding a fishing rod opens the fishing way (a tool alone is not fishing — mods polish and sift with tools); chests, mobs, blocks and RT Shop's own tables are left alone",
                 rules && wrong.isEmpty(), "rules " + rules + " skillbook " + hasSkill + " wrong " + wrong);
 
         // 진짜 굴림

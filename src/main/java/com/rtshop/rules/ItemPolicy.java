@@ -127,7 +127,7 @@ public final class ItemPolicy {
         /**
          * 3.94.1 (FL-1): 낚시 · 물물교환 · 선물 · 고고학 같은 채집 표(상자도 몹도 블록도 아닌 전리품)에서 빠지는 것 (기본: 모든 인챈트 북 · Epic Fight 스킬북).
          * gatherNoModGear: 그런 표에서 모드의 무기 · 방어구 · 도구 · 장신구도 하나도 나오지 않는다.
-         * fishingOnlyRelated: 낚시로 뽑는 표(낚시 표, 낚싯대를 들고 여는 아무 표 — Starcatcher 의 보물)에서는 모드 아이템이 낚시와 관계있는 것만 나온다 —
+         * fishingOnlyRelated: 낚시로 뽑는 표(낚시 표, 낚싯대를 든 사람이 낚시 조건으로 여는 아무 표 — Starcatcher 의 보물)에서는 모드 아이템이 낚시와 관계있는 것만 나온다 —
          * 먹을 것 · 물고기 태그 · 기능 없는 블록 · 퀘스트 아이템 · lootAllow · fishingKeep.
          */
         public final Set<String> gatherBan = new LinkedHashSet<>();
