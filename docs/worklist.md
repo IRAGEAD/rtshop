@@ -1648,3 +1648,5 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   → RT Shop 에 "정품 UUID ↔ 오프라인 UUID" 기록 옮기기를 만든다. 꼭 옮길 것: RT Shop 의 모든 진행 기록 · 가방/엔더 상자(playerdata) · 발전 과제 · 통계 · 화이트리스트/OP. 서버가 켜질 때(월드를 읽기 전) 한 번, 백업을 뜬 뒤.
   online-mode 를 다시 true 로 돌려도 거꾸로 따라오게 한다 (친구의 인증이 풀리면 되돌릴 수 있게).
 - (19:13) UM-1 물음: 사용자 "그리고 만약 내가 online mode를 다시 true로 변경해도 데이터가 그대로 남는지 알려줘." → 남게 만든다고 답함 (서버가 켜질 때 지금의 모드에 맞는 UUID 쪽으로 옮김 — 양방향, 옮기기 전 파일은 백업 폴더에).
+- UM-1 ✔ (3.94.0) rules/UuidMigrate — 전용 서버가 켜질 때 지금의 online-mode 에 맞는 UUID 로 옮김 (양방향): 파일 이름 · NBT 안의 UUID · 화이트리스트/OP(아는 짝 모두) · config/rtshop 의 json · 청크 안의 주인 · 이름 캐시. 백업 <월드>/rtshop_uuid_backup/<시각>/.
+  오프라인 모드에서 이름으로 더한 화이트리스트 · OP 도 5초 안에 오프라인 UUID 로 맞춤. `/rtshop uuid` · `/rtshop uuid add <이름> <정품 UUID>`. 자세한 것은 HANDOFF 4절 맨 위.
