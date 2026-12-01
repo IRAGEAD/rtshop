@@ -1633,3 +1633,6 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - (19:03) TP-5 이어서: 사용자가 콘솔의 「[Server thread/WARN] [minecraft/Connection]: handleDisconnection() called twice」 를 알려 옴 → 접속이 거절된 뒤 따라 나오는 바닐라의 경고(원인이 아니라 결과)임을 답하고, 그 바로 윗줄(이름 · UUID · 거절 사유)을 달라고 함.
 - (19:03) TP-5 원인: 사용자가 준 거절 줄의 UUID 1a9cd21c-ded3-3ead-88e4-610cd8778582 = "OfflinePlayer:IM_HUMAN_" 의 오프라인 UUID(3판, 계산으로 확인) → 서버가 지금 online-mode=false 로 돌고 있고 whitelist.json 에는 다른(정품) UUID 가 적혀 있는 것.
   online-mode 를 전과 같게 되돌리라고 답함 — 그대로 오프라인 UUID 로 들어가면 가방 · Gold · 퀘스트 · 토지 · OP 가 모두 다른 사람으로 잡힌다 (기록이 UUID 로 묶여 있음).
+- (19:05) TP-6 물음: 사용자 "내가 변경했는데, online mode가 true였던 때의 모든 플레이어 데이터들을 online mode false로 그대로 가져올 순 없을까?" (online-mode 를 false 로 바꾼 것은 사용자 본인)
+  → 가능하지만 UUID 가 박힌 곳(playerdata · advancements · stats · whitelist/ops · data/rtshop_*.dat · 펫/진열대의 주인 · 다른 모드의 기록)을 모두 옛 UUID → 오프라인 UUID 로 바꿔야 함. 손으로는 어렵고 변환 기능을 만들어야 한다고 답함.
+  오프라인 모드의 위험(이름만 알면 누구든 그 사람 · 운영자로 접속 — 화이트리스트가 막지 못함)을 알리고, ① online-mode 를 true 로 되돌리기 ② 변환 기능 만들기 가운데 고르게 함. 고르기 전에는 만들지 않는다.
