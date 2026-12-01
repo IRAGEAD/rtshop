@@ -238,7 +238,8 @@ public final class ShopLoader {
             "food+food_potions@1",   // 3.87 (M-23 · M-65): 식품 상인의 「물약」 구분 (요리사의 물약 — 식당 메뉴로)
             "general+general_revival@1",   // 3.88 (N-17): 잡화점의 부활 회복약 5,000 G
             "food+food_potions@2",   // 3.88 (N-16): 신속의 물약 둘 (이미 있는 물약은 그대로)
-            "general+general_retry@1"};   // 3.90 (P-4): 잡화점의 보스 재도전권 15,000 G
+            "general+general_retry@1",   // 3.90 (P-4): 잡화점의 보스 재도전권 15,000 G
+            "blacksmith+blacksmith_rough@1"};   // 3.94.3 (SU-1): 장비 상인의 광물 칸에 Spelunkery 의 거친 진사 240 G · 거친 청금석 48 G (64개 납품 뒤 구매)
 
     /** 한 번만 하는 상점 파일 고치기 (3.74.0 부터): 이름 → 할 일. 기록(added_shops.txt)에 이름이 없을 때 한 번. */
     public static final String[] MIGRATED = {"food-skip-farmer@1", "food-skip-fisher@1",

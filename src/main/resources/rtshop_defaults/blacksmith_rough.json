@@ -1,0 +1,17 @@
+{
+  "_설명": "3.94.3 (사용자 12-02 02:44 \"거친 진사와 거친 청금석도 장비 상인의 상품에 추가하고, 다른 광물들과 같이 64개씩 똑같이 납품하는 형식으로\"): 장비 상점의 광물 칸에 덧붙이는 Spelunkery 의 거친 진사 · 거친 청금석 (레드스톤 · 청금석 광석을 캐면 나오는 것). 값은 사용자가 고름 — 가공품의 80% (진사 300 → 240 G, 청금석 60 → 48 G), 매입가는 그 절반. 광물 칸이라 한 묶음(64개)을 납품해야 살 수 있습니다 (shop_unlocks.json). 이미 있는 품목은 건드리지 않습니다.",
+  "items": [
+    {
+      "item": "spelunkery:rough_cinnabar",
+      "price": 240,
+      "sellPrice": 120,
+      "category": "mineral"
+    },
+    {
+      "item": "spelunkery:rough_lazurite",
+      "price": 48,
+      "sellPrice": 24,
+      "category": "mineral"
+    }
+  ]
+}
