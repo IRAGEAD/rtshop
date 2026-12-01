@@ -3,6 +3,8 @@
 
 python3 tools/rewrite_job_quests_387.py
 rtshop_defaults/quests/job_quests.json 을 고쳐 쓴다 (ID · 순서 · 주는 사람 · 선행 · 골드 · 표식은 그대로).
+**주의 (3.93.1)**: job_quests.json 에는 이 도구 뒤에 직접 고친 글이 있다 (3.89 의 「납품한 뒤부터 판다」 — 2단계 다섯 퀘스트). 이 도구를 그대로 돌리면 그 글이 옛것으로 돌아간다.
+돌린 뒤에는 git diff 로 바뀐 퀘스트를 보고, 고치려던 것이 아닌 퀘스트는 되돌린다 (worklist 12-01 JQ-1 에 한 방법이 있다).
 새 목표 종류: CRAFT 만들기 · BUY 사기 · SELL 팔기 · HARVEST 거두기 · MINE 캐기 · FISH 낚기 · CAST 주문 · ENDURE 버티기, KILL 의 with(무기).
 """
 import json, os
@@ -28,7 +30,8 @@ def both(intro, tips=()):
 Q = {}
 
 # ---------------------------------------------------------------- 검사 (검술 교관 레온)
-EF_SWITCH = "[epicfight] {key:key.epicfight.switch_mode} 키로 전투 모드로 바꾸면, 공격을 이어서 누를 때 연속 베기가 나간다. 블록을 캘 때는 같은 키로 채광 모드로 돌아가라."
+# 3.93.1 (사용자 12-01 JQ-1 「나. 말과 조작을 나눔」): 스승의 대사(intro)에는 키 · 클릭 · 창 이야기를 넣지 않는다. 조작은 말투 없는 짧은 "[모드] …" 도움말 줄로 따로 적는다.
+EF_SWITCH = "[epicfight] 전투 모드 ↔ 채광 모드: {key:key.epicfight.switch_mode} 키. 전투 모드에서 공격을 이어 누르면 연속 베기가 나갑니다. 블록을 캘 때는 채광 모드로 돌아갑니다."
 Q['job_swordsman_2'] = dict(
     title="검을 쥐는 법",
     intro="검사는 자기 검을 스스로 마련할 줄 알아야 한다. 장비 상인에게 가서 검 한 자루를 사 와라. 값이 싸다고 무딘 날을 고르지는 마라.",
@@ -38,36 +41,36 @@ Q['job_swordsman_2'] = dict(
     objectives=[o("BUY", "weapon:sword", 1, at="blacksmith", text="검 한 자루")])
 Q['job_swordsman_3'] = dict(
     title="기초 수련",
-    intro="검은 휘두른 만큼 손에 붙는다. 그 검으로 몬스터 8마리를 베어라. 다른 무기로 잡은 것은 세지 않는다.",
+    intro="검은 휘두른 만큼 손에 붙는다. 그 검으로 몬스터 8마리를 베어라. 다른 무기로 잡은 것은 세지 않는다. 싸울 때는 먼저 자세부터 잡아라. 자세가 잡히면 베기가 끊기지 않고 이어진다.",
     tips=[EF_SWITCH],
     progress="검으로 몬스터 8마리를 처치해라.",
     done="기본기가 몸에 붙기 시작했군.",
     objectives=[o("KILL", "*", 8, **{"with": "sword"})])
 Q['job_swordsman_4'] = dict(
     title="구르기",
-    intro="스켈레톤은 멀리서 화살을 쏜다. 화살을 피하며 파고들어 검으로 4마리를 베어라. 끝내면 구르기를 익히는 책을 주마.",
-    tips=["[epicfight] 화살이 날아오면 {key:key.epicfight.dodge} 키로 몸을 굴려 피해라. 구르기에도 기력이 드니 아껴 써라."],
+    intro="스켈레톤은 멀리서 화살을 쏜다. 화살이 날아오면 몸을 굴려 피하고, 파고들어 검으로 4마리를 베어라. 구르는 데도 기력이 드니 아껴 써라. 끝내면 구르기를 익히는 책을 주마.",
+    tips=["[epicfight] 구르기: {key:key.epicfight.dodge} 키 (기력을 씁니다)"],
     progress="검으로 스켈레톤 4마리를 처치해라.",
     done="화살 사이를 파고드는 법을 알았군. 이 책으로 구르기를 익혀라.",
     objectives=[o("KILL", "minecraft:skeleton", 4, **{"with": "sword"})])
 Q['job_swordsman_5'] = dict(
     title="검 손질",
-    intro="검사는 검을 아낄 줄 알아야 한다. 숫돌을 하나 직접 만들어라. 돌 반 블록 하나, 막대기 둘, 나무판자 둘이면 된다. 날을 세우는 법은 내가 보여 주마.",
-    tips=["[epicfight] {key:key.epicfight.skill_gui} 키를 누르면 기술 편집 창이 열린다. 스킬북을 손에 들고 쓰면 새 기술을 배우고, 이 창에서 끼워 쓸 수 있다."],
+    intro="검사는 검을 아낄 줄 알아야 한다. 숫돌을 하나 직접 만들어라. 돌 반 블록 하나, 막대기 둘, 나무판자 둘이면 된다. 날을 세우는 법은 내가 보여 주마. 기술도 날과 같다. 책으로 익힌 기술은 네 손에 맞게 골라 써라.",
+    tips=["[epicfight] 기술 편집 창: {key:key.epicfight.skill_gui} 키. 스킬북은 손에 들고 사용하면 배우고, 배운 기술은 이 창에서 끼웁니다."],
     progress="숫돌 하나를 만들어라 (돌 반 블록 1 · 막대기 2 · 나무판자 2).",
     done="숫돌이 손에 맞는군. 날이 서야 검이 산다.",
     objectives=[o("CRAFT", "minecraft:grindstone", 1)])
 Q['job_swordsman_6'] = dict(
     title="빠르게, 정확하게",
-    intro="크리퍼는 망설이면 터진다. 검으로 크리퍼 3마리와 거미 4마리를 처치해라. 빠른 판단이 검사의 무기다.",
-    tips=["[epicfight] 무기마다 고유 기술이 있다. 적을 몇 번 베어 기술 게이지를 채운 뒤 {key:key.epicfight.weapon_innate_skill} 키로 써 봐라."],
+    intro="크리퍼는 망설이면 터진다. 검으로 크리퍼 3마리와 거미 4마리를 처치해라. 빠른 판단이 검사의 무기다. 무기마다 그 무기만의 기술이 있다. 몇 번 베어 기세가 오르면 아끼지 말고 써라.",
+    tips=["[epicfight] 무기 고유 기술: {key:key.epicfight.weapon_innate_skill} 키 (적을 공격해 기술 게이지를 채운 뒤)"],
     progress="검으로 크리퍼 3마리와 거미 4마리를 처치해라.",
     done="손이 생각보다 먼저 나가는군. 좋다.",
     objectives=[o("KILL", "minecraft:creeper", 3, **{"with": "sword"}), o("KILL", "minecraft:spider", 4, **{"with": "sword"})])
 Q['job_swordsman_7'] = dict(
     title="검사의 증표",
-    intro="마지막이다. 버려진 광산을 찾아 들어가, 어둠 속의 몬스터 6마리를 검으로 베어라. 그러면 너를 검사로 인정하마.",
-    tips=["[epicfight] {key:key.epicfight.lock_on} 키로 눈앞의 적을 붙잡아 두면, 여럿과 싸울 때도 한 놈에게 집중할 수 있다."],
+    intro="마지막이다. 버려진 광산을 찾아 들어가, 어둠 속의 몬스터 6마리를 검으로 베어라. 여럿이 덤벼도 한 놈에게서 눈을 떼지 마라. 한 놈씩 끝내는 거다. 그러면 너를 검사로 인정하마.",
+    tips=["[epicfight] 대상 고정: {key:key.epicfight.lock_on} 키 (눈앞의 적 하나에게 시선을 고정합니다)"],
     progress="버려진 광산에 들어가고, 검으로 몬스터 6마리를 처치해라.",
     done="좋다. 오늘부터 너는 검사다. 직업 안내인에게 가서 검사를 골라라.",
     objectives=[o("STRUCTURE", "minecraft:mineshaft", 1, text="버려진 광산"), o("KILL", "*", 6, **{"with": "sword"})])
@@ -82,15 +85,15 @@ Q['job_warrior_2'] = dict(
     objectives=[o("BUY", "weapon:axe", 1, at="blacksmith", text="도끼 한 자루")])
 Q['job_warrior_3'] = dict(
     title="힘 자랑",
-    intro="도끼는 힘으로 휘두르는 거다! 그 도끼로 좀비 8마리를 쓰러뜨려 와라. 다른 무기로 잡으면 안 쳐준다!",
-    tips=["[epicfight] {key:key.epicfight.switch_mode} 키로 전투 모드로 바꾸고 공격을 이어서 눌러 봐라. 무거운 무기일수록 한 방이 묵직하다!"],
+    intro="도끼는 힘으로 휘두르는 거다! 그 도끼로 좀비 8마리를 쓰러뜨려 와라. 다른 무기로 잡으면 안 쳐준다! 자세를 잡고 쉬지 말고 몰아쳐라. 무거운 무기일수록 한 방이 묵직하다!",
+    tips=["[epicfight] 전투 모드 ↔ 채광 모드: {key:key.epicfight.switch_mode} 키. 전투 모드에서 공격을 이어 누르면 연속 공격이 나갑니다."],
     progress="도끼로 좀비 8마리를 처치하라.",
     done="땀 좀 흘렸겠군! 좋아.",
     objectives=[o("KILL", "minecraft:zombie", 8, **{"with": "axe"})])
 Q['job_warrior_4'] = dict(
     title="정면 돌파",
-    intro="전사는 피하지 않는다. 도끼로 크리퍼 2마리와 스켈레톤 3마리를 쓰러뜨려 와라. 크리퍼는 터지기 전에 끝내는 게 요령이다! 끝내면 막는 법을 적은 책을 주지.",
-    tips=["[epicfight] {key:key.epicfight.guard} 키를 누르고 있으면 무기로 공격을 막는다. 막는 데도 기력이 드니 무작정 버티지는 마라!"],
+    intro="전사는 피하지 않는다. 도끼로 크리퍼 2마리와 스켈레톤 3마리를 쓰러뜨려 와라. 크리퍼는 터지기 전에 끝내는 게 요령이다! 피하지 않는다고 맞고만 있으란 말은 아니다. 무기로 받아 내라! 막는 데도 기력이 드니 무작정 버티지는 마라! 끝내면 막는 법을 적은 책을 주지.",
+    tips=["[epicfight] 막기: {key:key.epicfight.guard} 키를 누르고 있기 (기력을 씁니다)"],
     progress="도끼로 크리퍼 2마리와 스켈레톤 3마리를 처치하라.",
     done="몸 성히 왔군! 역시 내 눈이 틀리지 않았어. 이 책으로 가드를 익혀라!",
     objectives=[o("KILL", "minecraft:creeper", 2, **{"with": "axe"}), o("KILL", "minecraft:skeleton", 3, **{"with": "axe"})])
@@ -103,8 +106,8 @@ Q['job_warrior_5'] = dict(
     objectives=[o("CRAFT", "minecraft:iron_chestplate", 1), o("CRAFT", "minecraft:iron_helmet", 1)])
 Q['job_warrior_6'] = dict(
     title="난전",
-    intro="전장은 늘 어지럽지. 도끼 하나로 몬스터 10마리를 상대해 봐라! 끝내면 빠져나오는 법을 적은 책도 주지.",
-    tips=["[epicfight] 둘러싸이면 {key:key.epicfight.dodge} 키로 빠져나온 뒤 다시 몰아쳐라!"],
+    intro="전장은 늘 어지럽지. 도끼 하나로 몬스터 10마리를 상대해 봐라! 둘러싸이면 몸을 굴려 빠져나온 뒤 다시 몰아쳐라! 끝내면 빠져나오는 법을 적은 책도 주지.",
+    tips=["[epicfight] 구르기: {key:key.epicfight.dodge} 키 (기력을 씁니다)"],
     progress="도끼로 몬스터 10마리를 처치하라.",
     done="하하! 이제 진짜 전사 같구나! 이 책으로 구르기도 익혀 둬라.",
     objectives=[o("KILL", "*", 10, **{"with": "axe"})])
@@ -133,8 +136,8 @@ Q['job_tank_3'] = dict(
     objectives=[o("CRAFT", "minecraft:iron_chestplate", 1)])
 Q['job_tank_4'] = dict(
     title="버티기",
-    intro="방패를 들고 몬스터 앞에 서라. 막아 내거나 받아 낸 피해가 하트 열 칸이 될 때까지 버텨라. 끝내면 막는 법을 적은 책을 주마.",
-    tips=["[epicfight] 전투 모드에서는 {key:key.epicfight.guard} 키로 방패를 들어 막는다. 막을 때마다 기력이 줄어드니 틈을 보아 반격해라."],
+    intro="방패를 들고 몬스터 앞에 서라. 막아 내든 몸으로 받아 내든, 네 목숨 하나만큼의 매를 버텨 내라. 막을 때마다 기력이 줄어드니 틈을 보아 반격해라. 끝내면 막는 법을 적은 책을 주마.",
+    tips=["[epicfight] 방패 막기: 전투 모드에서 {key:key.epicfight.guard} 키 (막을 때마다 기력이 줄어듭니다)"],
     progress="방패를 든 채 몬스터의 공격을 버텨라 (피해 20 = 하트 10칸).",
     done="물러서지 않았군. 이 책으로 가드를 익혀라.",
     objectives=[o("ENDURE", "*", 20)])
@@ -228,8 +231,8 @@ Q['job_mage_4'] = dict(
     objectives=[o("CRAFT", "irons_spellbooks:inscription_table", 1, mod="irons_spellbooks"), o("CRAFT", "minecraft:bookshelf", 1, mod="!irons_spellbooks")])
 Q['job_mage_5'] = dict(
     title="첫 시전",
-    intro="받은 두루마리를 주문서에 새기고, 주문을 다섯 번 써 보렴. 처음엔 손이 떨려도 괜찮단다.",
-    tips=["[irons_spellbooks] 주문서를 장신구의 주문서 칸에 끼우고 {key:key.irons_spellbooks.spell_wheel} 키로 주문을 고른 뒤 {key:key.irons_spellbooks.spellbook_cast} 키로 시전하렴.",
+    intro="받은 두루마리를 주문서에 새기고, 주문을 다섯 번 써 보렴. 주문서는 늘 몸에 지니고, 쓸 주문을 먼저 고른 다음 풀어 놓는 거란다. 처음엔 손이 떨려도 괜찮단다.",
+    tips=["[irons_spellbooks] 주문서는 장신구의 주문서 칸에 끼웁니다. 주문 고르기: {key:key.irons_spellbooks.spell_wheel} 키 · 시전: {key:key.irons_spellbooks.spellbook_cast} 키",
           "[irons_spellbooks] 마법사가 아니면 아직 주문 위력이 약하단다. 마법사가 되면 제 힘이 나지."],
     progress="주문을 다섯 번 쓰렴.",
     done="마력이 손끝에서 흘러나가는 게 느껴졌지?",
@@ -253,8 +256,8 @@ Q['job_mage_7'] = dict(
 KC_SCARECROW = "[kaleidoscope_cookery] 밭 옆에 허수아비를 세우면 주변 농지를 지켜 줘요. 밀짚모자, 짚 묶음, 호박, 막대기로 만들 수 있어요. 밀짚모자는 장비 상인이 팔아요."
 Q['job_farmer_2'] = dict(
     title="첫 밭",
-    intro="씨앗은 저한테서 사서 심어야 자라요. 밀 씨앗을 사서 심고, 다 자란 밀을 8번 거둬 보세요! 다 자란 밀을 오른쪽 클릭하면 거두고 바로 다시 심어요.",
-    tips=[],
+    intro="씨앗은 저한테서 사서 심어야 자라요. 밀 씨앗을 사서 심고, 다 자란 밀을 8번 거둬 보세요! 다 자란 밀은 손으로 거두면 그 자리에 바로 다시 심겨요.",
+    tips=["[rtshop] 수확: 다 자란 작물을 오른쪽 클릭 (거두고 바로 다시 심습니다)"],
     progress="저에게서 밀 씨앗을 사고, 다 자란 밀을 8번 거두세요.",
     done="잘 여물었네요! 농사에 소질이 있어요.",
     objectives=[o("BUY", "minecraft:wheat_seeds", 4, at="farmer"), o("HARVEST", "minecraft:wheat", 8, text="다 자란 밀")])
@@ -295,18 +298,18 @@ Q['job_farmer_7'] = dict(
     objectives=[o("CRAFT", "minecraft:hay_block", 4), o("SELL", "*", 32, at="farmer", text="농작물")])
 
 # ---------------------------------------------------------------- 어부 (수산물 상인)
-SC_GAME = "[starcatcher] 보통 낚싯대로는 흔한 물고기만 낚이오. 스타캐쳐의 낚싯대로 찌가 물리면 원판이 뜨는데, 돌아가는 바늘이 초록 칸(스위트스팟)에 겹칠 때 {key:key.starcatcher.minigame_hit} 키를 눌러 줄을 감으시오."
+SC_GAME = "[starcatcher] 스타캐쳐 낚싯대: 찌가 물리면 원판이 뜹니다. 돌아가는 바늘이 초록 칸에 겹칠 때 {key:key.starcatcher.minigame_hit} 키를 눌러 줄을 감습니다."
 Q['job_fisher_2'] = dict(
     title="첫 낚시",
-    intro="낚시는 기다림이오. 아무 물고기나 5마리 낚아 보시오. 낚싯대는 저한테서 사도 되오.",
+    intro="낚시는 기다림이오. 아무 물고기나 5마리 낚아 보시오. 낚싯대는 저한테서 사도 되오. 보통 낚싯대로는 흔한 물고기만 낚이오. 좋은 낚싯대를 쥐면 물고기와 줄다리기를 하게 되는데, 줄이 팽팽해지는 때를 놓치지 말고 감으시오.",
     tips=[SC_GAME],
     progress="물고기 5마리를 낚으시오.",
     done="오, 손맛을 봤구려.",
     objectives=[o("FISH", FISHES, 5, text="물고기")])
 Q['job_fisher_3'] = dict(
     title="물때를 읽다",
-    intro="물고기는 시간과 장소에 따라 달라지오. 이번엔 10마리를 낚아 보시오.",
-    tips=["[starcatcher] 끝내면 낚시 안내서를 주겠소. 손에 들고 열거나 {key:key.starcatcher.open_guide} 키로 열면, 물고기마다 잡히는 곳·시간·날씨가 적혀 있소."],
+    intro="물고기는 시간과 장소에 따라 달라지오. 이번엔 10마리를 낚아 보시오. 끝내면 낚시 안내서를 주겠소. 물고기마다 잡히는 곳·시간·날씨를 적어 둔 책이오.",
+    tips=["[starcatcher] 낚시 안내서: 손에 들고 사용하거나 {key:key.starcatcher.open_guide} 키로 엽니다."],
     progress="물고기 10마리를 낚으시오.",
     done="꾸준하구려. 그게 어부의 덕목이오.",
     objectives=[o("FISH", FISHES, 10, text="물고기")])
@@ -343,8 +346,8 @@ Q['job_fisher_7'] = dict(
 # ---------------------------------------------------------------- 광부 (장비 상인)
 Q['job_miner_2'] = dict(
     title="곡괭이질",
-    intro="광부의 시작은 석탄과 철이지. 석탄 광석 8개와 철 광석 4개를 캐 보게.",
-    tips=["[epicfight] 전투 모드에서는 곡괭이질이 불편하다네. {key:key.epicfight.switch_mode} 키로 채광 모드로 바꾸고 캐게."],
+    intro="광부의 시작은 석탄과 철이지. 석탄 광석 8개와 철 광석 4개를 캐 보게. 싸울 때의 자세로는 곡괭이질이 안 된다네. 힘을 빼고 캐는 자세로 바꾸게.",
+    tips=["[epicfight] 채광 모드로 바꾸기: {key:key.epicfight.switch_mode} 키 (전투 모드에서는 블록이 잘 캐지지 않습니다)"],
     progress="석탄 광석 8개와 철 광석 4개를 캐게.",
     done="좋아, 손에 물집 좀 잡혔겠군.",
     objectives=[o("MINE", "#forge:ores/coal", 8, text="석탄 광석"), o("MINE", "#forge:ores/iron", 4, text="철 광석")])
@@ -404,8 +407,8 @@ Q['job_cook_3'] = dict(
     objectives=[o("CRAFT", "minecraft:cooked_beef", 4)])
 Q['job_cook_4'] = dict(
     title="팬 요리",
-    intro="이번엔 팬에 볶는 요리예요. 감자 4개와 설탕 2개로 맛탕을 하나 만들어 보세요. 다 볶이면 그릇을 들고 팬을 오른쪽 클릭해서 담으면 돼요.",
-    tips=KC_WOK + ["[farmersdelight] 조리용 냄비를 불 위(난로나 모닥불)에 올리고 재료를 넣으면 요리가 끓어요."],
+    intro="이번엔 팬에 볶는 요리예요. 감자 4개와 설탕 2개로 맛탕을 하나 만들어 보세요. 다 볶이면 그릇에 옮겨 담으면 돼요.",
+    tips=KC_WOK + ["[kaleidoscope_cookery] 담기: 그릇을 든 채 팬을 오른쪽 클릭", "[farmersdelight] 조리용 냄비를 불 위(난로나 모닥불)에 올리고 재료를 넣으면 요리가 끓어요."],
     progress="맛탕 하나를 만드세요.",
     done="달콤하게 잘 볶였네요!",
     objectives=[o("CRAFT", "kaleidoscope_cookery:candied_potato", 1, mod="kaleidoscope_cookery"),
