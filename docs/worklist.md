@@ -1650,3 +1650,6 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - (19:13) UM-1 물음: 사용자 "그리고 만약 내가 online mode를 다시 true로 변경해도 데이터가 그대로 남는지 알려줘." → 남게 만든다고 답함 (서버가 켜질 때 지금의 모드에 맞는 UUID 쪽으로 옮김 — 양방향, 옮기기 전 파일은 백업 폴더에).
 - UM-1 ✔ (3.94.0) rules/UuidMigrate — 전용 서버가 켜질 때 지금의 online-mode 에 맞는 UUID 로 옮김 (양방향): 파일 이름 · NBT 안의 UUID · 화이트리스트/OP(아는 짝 모두) · config/rtshop 의 json · 청크 안의 주인 · 이름 캐시. 백업 <월드>/rtshop_uuid_backup/<시각>/.
   오프라인 모드에서 이름으로 더한 화이트리스트 · OP 도 5초 안에 오프라인 UUID 로 맞춤. `/rtshop uuid` · `/rtshop uuid add <이름> <정품 UUID>`. 자세한 것은 HANDOFF 4절 맨 위.
+
+## 12-01 밤 요청 (작업 가지 v5-next51)
+- SK-1 (21:15) 오프라인 모드로 바꾼 뒤 내 스킨이 기본 스킨으로 바뀜 — 적용한 스킨으로 돌아가는 법을 알려 달라. → 답: 원인(online-mode=false 면 서버가 모장에서 스킨을 받아 오지 않음)과 방법(스킨 모드 / online-mode 되돌리기 / RT Shop 에 넣기 제안)을 안내. RT Shop 에 넣을지는 사용자의 답을 기다림.
