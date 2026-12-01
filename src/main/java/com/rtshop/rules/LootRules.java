@@ -249,6 +249,11 @@ public class LootRules extends LootModifier {
                     int before = loot.size();
                     loot.removeIf(ItemPolicy::chestBanned);
                     chestRemovedForTest += before - loot.size();
+                } else if (!gatherOff && gathered(ctx)) {   // 3.94.1 (FL-1): 낚시 · 물물교환 · 선물 · 고고학 — 인챈트 북 · 스킬북 · 모드 장비, 낚시에서는 관계없는 모드 아이템도
+                    final boolean fishing = fishingRoll(ctx);
+                    int before = loot.size();
+                    loot.removeIf(s -> ItemPolicy.gatherBanned(s, fishing));
+                    gatherRemovedForTest += before - loot.size();
                 }
             } else {
                 loot.removeIf(ItemPolicy::blockDropBanned);   // 캐서 얻는 길도 막아 둔 것 (Create)
@@ -282,6 +287,126 @@ public class LootRules extends LootModifier {
         if (path.contains("reward") || path.contains("advancement") || path.contains("gift") || path.contains("starter") || path.contains("grant")) return false;
         // RT Shop 의 표(rtshop · 층 상자 보상 rtshop_abyss …)와 나선 비경의 표는 운영자가 정한 보상이다
         return !id.getNamespace().startsWith(RtShop.MODID) && !id.getNamespace().equals("spiral_abyss");
+    }
+
+    /** 점검용: 채집 표 규칙으로 뺀 수. */
+    public static int gatherRemovedForTest;
+    /** 목록을 뽑을 때만: 채집 표 규칙을 잠깐 끈다 (이 규칙이 무엇을 뺐는지 견주어 보려고). */
+    public static volatile boolean gatherOff;
+
+    /** 이름만 보고: 채집 표인가 — 낚시 · 물물교환 · 선물 · 스니퍼(gameplay/…), 모드의 낚시 표, 고고학. RT Shop 과 나선 비경의 표는 아니다. */
+    public static boolean gatherPath(ResourceLocation id) {
+        if (id.getNamespace().startsWith(RtShop.MODID) || id.getNamespace().equals("spiral_abyss")) return false;
+        String path = id.getPath();
+        if (path.startsWith("blocks/") || path.startsWith("entities/")) return false;
+        return path.startsWith("gameplay/") || path.contains("fishing") || path.contains("archaeology");
+    }
+
+    /**
+     * 3.94.1 (FL-1, 사용자 12-01 22:48 "낚시 등의 방법에서 낚시와 관련이 없는 아이템(인챈트 북, 스킬북 등)이 나오지 않도록"):
+     * 상자도 몹도 블록도 아닌 전리품인가 — 채집 표(gatherPath), 또는 어느 표든 도구(낚싯대)를 들고 블록 없이 여는 것.
+     * Starcatcher 는 낚시의 보물을 데이터 팩이 가리키는 아무 표(바닐라의 낚시 보물, 상자 표 …)에서 낚시 조건(도구 + 낚는 사람)으로 뽑는다.
+     */
+    public static boolean gathered(LootContext ctx) {
+        try {
+            ResourceLocation id = ctx.getQueriedLootTableId();
+            if (id.getNamespace().startsWith(RtShop.MODID) || id.getNamespace().equals("spiral_abyss")) return false;
+            String path = id.getPath();
+            if (path.startsWith("blocks/") || path.startsWith("entities/")) return false;
+            if (ctx.hasParam(LootContextParams.DAMAGE_SOURCE) || ctx.hasParam(LootContextParams.BLOCK_STATE)) return false;
+            return gatherPath(id) || fishingRoll(ctx);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /** 낚시로 뽑는 것인가: 낚시 표, 낚시찌가 여는 표, 도구를 들고(블록 · 피해 없이) 여는 표. */
+    public static boolean fishingRoll(LootContext ctx) {
+        try {
+            if (ctx.getQueriedLootTableId().getPath().contains("fishing")) return true;
+            if (ctx.hasParam(LootContextParams.DAMAGE_SOURCE) || ctx.hasParam(LootContextParams.BLOCK_STATE)) return false;
+            if (ctx.hasParam(LootContextParams.TOOL)) return true;
+            return ctx.hasParam(LootContextParams.THIS_ENTITY) && ctx.getParam(LootContextParams.THIS_ENTITY) instanceof net.minecraft.world.entity.projectile.FishingHook;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /** 채집 표를 n번 열어 본 결과 (규칙 적용 뒤). fishing = 낚싯대를 들고 여는 것처럼(Starcatcher 의 보물), 아니면 선물 · 물물교환처럼 도구 없이. */
+    public static Map<String, Stat> sampleGather(ServerLevel level, ResourceLocation table, int n, boolean fishing) {
+        Map<String, Stat> out = new LinkedHashMap<>();
+        LootTable lt = level.getServer().getLootData().getLootTable(table);
+        net.minecraftforge.common.util.FakePlayer who = net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(level);
+        LootParams.Builder b = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, who.position()).withParameter(LootContextParams.THIS_ENTITY, who);
+        if (fishing) b.withParameter(LootContextParams.TOOL, new ItemStack(net.minecraft.world.item.Items.FISHING_ROD));
+        LootParams params = b.create(fishing ? LootContextParamSets.FISHING : LootContextParamSets.GIFT);
+        for (int i = 0; i < n; i++) {
+            List<ItemStack> got;
+            try {
+                got = lt.getRandomItems(params);
+            } catch (Throwable t) {
+                break;
+            }
+            Map<String, Integer> once = new LinkedHashMap<>();
+            for (ItemStack st : got) if (!st.isEmpty()) once.merge(idOf(st), st.getCount(), Integer::sum);
+            for (Map.Entry<String, Integer> e : once.entrySet()) {
+                Stat st = out.computeIfAbsent(e.getKey(), k -> new Stat());
+                st.hits++;
+                st.total += e.getValue();
+            }
+        }
+        return out;
+    }
+
+    /**
+     * Starcatcher 가 낚시의 보물로 쓰는 것 (데이터 팩의 data_maps/…/treasures.json): {전리품 표들, 표 없이 바로 주는 아이템들}.
+     * 바로 주는 아이템은 전리품이 아니라서 이 규칙이 닿지 않는다 — 목록에 적어 운영자가 볼 수 있게 한다.
+     */
+    public static List<Set<String>> starcatcherTreasure(MinecraftServer server) {
+        Set<String> tables = new java.util.TreeSet<>(), stacks = new java.util.TreeSet<>();
+        try {
+            for (Map.Entry<ResourceLocation, List<net.minecraft.server.packs.resources.Resource>> e
+                    : server.getResourceManager().listResourceStacks("data_maps", r -> r.getPath().endsWith("treasures.json")).entrySet()) {
+                for (net.minecraft.server.packs.resources.Resource res : e.getValue()) {
+                    try (java.io.Reader in = res.openAsReader()) {
+                        collectTreasure(JsonParser.parseReader(in), null, tables, stacks);
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return List.of(tables, stacks);
+    }
+
+    private static void collectTreasure(JsonElement el, String key, Set<String> tables, Set<String> stacks) {
+        if (el == null) return;
+        if (el.isJsonObject()) {
+            for (Map.Entry<String, JsonElement> e : el.getAsJsonObject().entrySet()) {
+                if (e.getKey().equals("blacklist")) continue;
+                if (e.getKey().equals("stacks")) {
+                    collectStacks(e.getValue(), stacks);
+                    continue;
+                }
+                collectTreasure(e.getValue(), e.getKey(), tables, stacks);
+            }
+        } else if (el.isJsonArray()) {
+            for (JsonElement x : el.getAsJsonArray()) collectTreasure(x, key, tables, stacks);
+        } else if ("loot_table".equals(key) && el.isJsonPrimitive()) {
+            tables.add(el.getAsString());
+        }
+    }
+
+    private static void collectStacks(JsonElement el, Set<String> stacks) {
+        if (el == null) return;
+        if (el.isJsonObject()) {
+            for (Map.Entry<String, JsonElement> e : el.getAsJsonObject().entrySet()) {
+                if ((e.getKey().equals("id") || e.getKey().equals("item")) && e.getValue().isJsonPrimitive()) stacks.add(e.getValue().getAsString());
+                else collectStacks(e.getValue(), stacks);
+            }
+        } else if (el.isJsonArray()) {
+            for (JsonElement x : el.getAsJsonArray()) collectStacks(x, stacks);
+        }
     }
 
     public static boolean wildContainer(LootContext ctx) {
@@ -450,17 +575,55 @@ public class LootRules extends LootModifier {
             } catch (Throwable ignored) {
             }
         }
+        // 3.94.1 (FL-1): 낚시 · 물물교환 · 선물 · 고고학 — 규칙을 켠 채와 끈 채로 열어 보아, 나오는 것과 이 규칙이 뺀 것을 함께 적는다
+        Map<String, java.util.Set<String>> gather = new java.util.TreeMap<>(), gone = new java.util.TreeMap<>();
+        int gatherTables = 0;
+        List<Set<String>> sc = starcatcherTreasure(server);
+        Set<String> fishTables = new java.util.TreeSet<>(sc.get(0));
+        for (ResourceLocation id : ids) if (gatherPath(id)) fishTables.add(id.toString());
+        for (String t : fishTables) {
+            ResourceLocation id = ResourceLocation.tryParse(t);
+            if (id == null || !server.getLootData().getKeys(LootDataType.TABLE).contains(id)) continue;
+            boolean fishing = id.getPath().contains("fishing") || sc.get(0).contains(t);
+            try {
+                Map<String, Stat> got = sampleGather(level, id, n * 2, fishing);
+                Map<String, Stat> raw;
+                gatherOff = true;
+                try {
+                    raw = sampleGather(level, id, n * 2, fishing);
+                } finally {
+                    gatherOff = false;
+                }
+                if (got.isEmpty() && raw.isEmpty()) continue;
+                gatherTables++;
+                for (String item : got.keySet()) gather.computeIfAbsent(item, k -> new java.util.TreeSet<>()).add(t);
+                for (String item : raw.keySet()) {
+                    ResourceLocation iid = ResourceLocation.tryParse(item);
+                    Item it = iid == null ? null : ForgeRegistries.ITEMS.getValue(iid);
+                    if (it != null && ItemPolicy.gatherBanned(new ItemStack(it), fishing)) gone.computeIfAbsent(item, k -> new java.util.TreeSet<>()).add(t);
+                }
+            } catch (Throwable ignored) {
+            } finally {
+                gatherOff = false;
+            }
+        }
         List<String> out = new ArrayList<>();
         out.add("# 상자와 몹 드랍으로 나오는 아이템 (RT Shop 의 규칙을 모두 적용한 뒤)");
         out.add("# 전리품 표마다 " + n + "번씩 열어 본 결과입니다 — 아주 드물게 나오는 것은 빠졌을 수 있습니다.");
         out.add("# 줄의 모양: 아이템 ID — 이름(영어) — 나오는 곳의 수 (예: 그 가운데 하나)");
-        out.add("# 여기 없는 길: 낚시 · 블록을 캐서 나오는 것 · 고고학 · 주민 선물 · 퀘스트/뽑기/상점 · 나선 비경의 층 상자. 주문 쓰는 몹은 낮은 확률로 낮은 등급 주문서를 따로 떨어뜨립니다.");
+        out.add("# 여기 없는 길: 블록을 캐서 나오는 것 · 퀘스트/뽑기/상점 · 나선 비경의 층 상자 · Starcatcher 가 낚시 놀이로 바로 주는 물고기. 주문 쓰는 몹은 낮은 확률로 낮은 등급 주문서를 따로 떨어뜨립니다.");
         section(out, "1. 야생 상자 (건축물의 보관함 — 전리품 표 " + chestTables + "개)", chest, "상자 표");
         section(out, "2. 보통 몹의 드랍 (몹 " + mobTables + "종)", mob, "몹");
         section(out, "3. 보스의 드랍 (보스 " + bossTables + "종 — 보스는 제 아이템을 그대로 떨어뜨립니다. 인챈트 북 · 스킬북은 3.93 부터 빠집니다)", boss, "보스");
+        section(out, "4. 낚시 · 물물교환 · 선물 · 고고학 (채집 표 " + gatherTables + "개 — 3.94.1 부터 인챈트 북 · 스킬북 · 모드 장비가 빠지고, 낚시에서는 낚시와 관계없는 모드 아이템도 빠집니다)", gather, "표");
+        section(out, "5. 4번의 표에서 3.94.1 의 규칙이 뺀 것 (item_policy.json 의 gatherBan · gatherNoModGear · fishingOnlyRelated)", gone, "표");
+        out.add("");
+        out.add("## Starcatcher 의 낚시 보물");
+        out.add("보물을 뽑는 전리품 표: " + (sc.get(0).isEmpty() ? "(데이터를 찾지 못함)" : String.join(", ", sc.get(0))));
+        out.add("표 없이 바로 주는 아이템 (전리품 규칙이 닿지 않음): " + (sc.get(1).isEmpty() ? "없음" : String.join(", ", sc.get(1))));
         java.nio.file.Path file = net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get().resolve("rtshop").resolve("export").resolve("loot_items.txt");
         java.nio.file.Files.createDirectories(file.getParent());
         java.nio.file.Files.write(file, out, java.nio.charset.StandardCharsets.UTF_8);
-        return new int[]{chest.size(), mob.size(), boss.size()};
+        return new int[]{chest.size(), mob.size(), boss.size(), gather.size(), gone.size()};
     }
 }

@@ -73,8 +73,10 @@ public final class ItemPolicy {
          *     Nightfall Enhance · Small Ships 의 조합법 · 전리품 · 몹/블록 드롭 금지, Epic Fight 스킬북(epicfight:skillbook) 조합 금지,
          *     Aquamirae 의 장비(무기 · 방어구 · 도구 · 장신구)는 NPC 상점에 오르지 않는다 (shopBanGearMods).
          *  10 (3.90.0, 사용자 11-29 17:45 "bodm 모드와 관련된 모든 조합법들은 스토리 진행에 필요한 것이 아니라면 모두 막아줘"):
-         *     Bosses of Mass Destruction 의 모든 아이템 — NPC 상점 · 뽑기 · 조합법(일곱 가지 모두, 이야기에 쓰는 것이 없다) · 전리품 · 몹/블록 드롭 금지. */
-        public static final int VERSION = 11;
+         *     Bosses of Mass Destruction 의 모든 아이템 — NPC 상점 · 뽑기 · 조합법(일곱 가지 모두, 이야기에 쓰는 것이 없다) · 전리품 · 몹/블록 드롭 금지.
+         *  12 (3.94.1, 사용자 12-01 22:48 "낚시 등의 방법에서 낚시와 관련이 없는 아이템(인챈트 북, 스킬북 등)이 나오지 않도록"):
+         *     낚시 · 물물교환 · 선물 · 고고학 같은 채집 표의 새 칸 (gatherBan · gatherNoModGear · fishingOnlyRelated · fishingKeep). */
+        public static final int VERSION = 12;
         /** 읽어 온 파일이 예전 판이라 고쳐 썼는가 (다시 저장한다). */
         transient boolean migrated;
         public boolean enabled = true;
@@ -121,6 +123,16 @@ public final class ItemPolicy {
         public boolean chestKeepPlain = true;
         /** 3.92.0 (L-1): 야생의 상자에서 빠지는 그 밖의 물건 (기본: 모든 인챈트 북 · Epic Fight 스킬북). */
         public final Set<String> chestBan = new LinkedHashSet<>();
+        /**
+         * 3.94.1 (FL-1): 낚시 · 물물교환 · 선물 · 고고학 같은 채집 표(상자도 몹도 블록도 아닌 전리품)에서 빠지는 것 (기본: 모든 인챈트 북 · Epic Fight 스킬북).
+         * gatherNoModGear: 그런 표에서 모드의 무기 · 방어구 · 도구 · 장신구도 하나도 나오지 않는다.
+         * fishingOnlyRelated: 낚시로 뽑는 표(낚시 표, 낚싯대를 들고 여는 아무 표 — Starcatcher 의 보물)에서는 모드 아이템이 낚시와 관계있는 것만 나온다 —
+         * 먹을 것 · 물고기 태그 · 기능 없는 블록 · 퀘스트 아이템 · lootAllow · fishingKeep.
+         */
+        public final Set<String> gatherBan = new LinkedHashSet<>();
+        public boolean gatherNoModGear = true;
+        public boolean fishingOnlyRelated = true;
+        public final Set<String> fishingKeep = new LinkedHashSet<>();
         /** 상점 금지(shopBan) 모드의 장비는 "상점에서만" 규칙에서 빼서, 그 모드의 조합법과 전리품을 그대로 둔다. */
         public boolean shopBannedKeepOwnWays = true;
         public boolean vanillaGearToo = false;
@@ -173,6 +185,8 @@ public final class ItemPolicy {
             c.lootBan.addAll(NEW_MODS_384);
             c.lootBan.add(BOMD_390 + ":*");
             c.chestBan.addAll(CHEST_BAN_392);
+            c.gatherBan.addAll(CHEST_BAN_392);
+            c.fishingKeep.add("starcatcher:*");
             c.blockDropBan.addAll(List.of("create:*", "betternether:*", "spmovesets:*"));
             c.blockDropBan.addAll(NEW_MODS_384);
             c.blockDropBan.add(BOMD_390 + ":*");
@@ -212,7 +226,8 @@ public final class ItemPolicy {
             help.add("tradeBan (3.82): 주민 · 떠돌이 상인의 거래에서 뺄 아이템 — 파는 것이든 값이든 이 아이템이 들어간 거래는 거래 창이 열리기 전에 빠진다. \"모드:*\" 는 NBT 에 그 모드의 ID 나 번역 키가 적힌 물건(모드가 만든 지도 등)도. 기본: spmovesets 전부.");
             help.add("shopBannedKeepOwnWays: shopBan 에 적힌 모드의 장비는 '상점에서만' 규칙에서 빠진다 (조합법·전리품 그대로). 전리품까지 막으려면 lootBan 에도 적는다.");
             help.add("chestOnlySafeModItems · chestKeepPlain (3.92): 야생의 상자에서 모드 아이템은 기본으로 나오지 않는다 — 남는 것은 퀘스트가 건네 달라는 것, lootAllow 에 적은 것, 그리고 chestKeepPlain 이 true 면 효과 없는 음식과 기능 없는 블록(장식 · 식물 · 씨앗). 더 남기려면 lootAllow 에 적는다. 몹의 드랍은 mob_rules.json 의 drops (removeModItems · keepItems).");
-            help.add("chestNoModGear · chestBan (3.92): 야생의 상자(건축물의 보관함)에서는 모드의 무기 · 방어구 · 도구 · 장신구가 하나도 나오지 않고(보스 아이템 · keep 도), chestBan 의 물건(기본: 모든 인챈트 북 · Epic Fight 스킬북)도 나오지 않는다. 몹 · 보스의 드롭과 낚시는 그대로.");
+            help.add("chestNoModGear · chestBan (3.92): 야생의 상자(건축물의 보관함)에서는 모드의 무기 · 방어구 · 도구 · 장신구가 하나도 나오지 않고(보스 아이템 · keep 도), chestBan 의 물건(기본: 모든 인챈트 북 · Epic Fight 스킬북)도 나오지 않는다. 몹 · 보스의 드롭은 mob_rules.json, 낚시 · 채집은 아래 gatherBan 쪽.");
+            help.add("gatherBan · gatherNoModGear · fishingOnlyRelated · fishingKeep (3.94.1): 낚시 · 물물교환(피글린) · 선물 · 고고학 같은 채집 표에서는 gatherBan 의 물건(기본: 모든 인챈트 북 · Epic Fight 스킬북)과 모드 장비가 나오지 않는다. 낚시로 뽑는 표(낚싯대를 들고 여는 표 — Starcatcher 의 보물 포함)에서는 모드 아이템이 낚시와 관계있는 것만 나온다: 먹을 것 · 물고기 · 기능 없는 블록 · 퀘스트 아이템 · lootAllow · fishingKeep(기본: starcatcher 의 물건). 바닐라 아이템은 gatherBan 에 적은 것만 빠진다.");
             help.add("recipeBanListedGear: 상점·뽑기에 오른 무기·장비는 만들 수 없음. modGearShopOnly: 모드의 무기·방어구·도구·장신구는 상점(뽑기)에서만 — 조합법과 전리품에서 뺌. vanillaGearToo: 바닐라 장비에도 적용. keep: 예외로 둘 아이템.");
             help.add("gearRaise (3.80): 상점의 무기 · 활 · 지팡이 · 방패 · 방어구 · 장신구의 사는 값을 올린다 — 올리기 전 값이 gearRaiseMidFrom G 미만이면 gearRaiseLow 배, gearRaiseHighFrom G 미만이면 gearRaiseMid 배, 그 이상은 gearRaiseHigh 배. "
                     + "초당 피해(DPS)가 gearRaiseStrongDps 이상인 근접 무기는 값과 상관없이 gearRaiseHigh 배. 상점이 사 주는 값(매입가)은 그대로. 도구 · 낚싯대는 빼고, priceFactor 와 겹치면 큰 쪽. false 면 끔.");
@@ -252,6 +267,10 @@ public final class ItemPolicy {
             o.addProperty("modGearShopOnly", modGearShopOnly);
             o.addProperty("chestNoModGear", chestNoModGear);
             o.add("chestBan", arr(chestBan));
+            o.add("gatherBan", arr(gatherBan));
+            o.addProperty("gatherNoModGear", gatherNoModGear);
+            o.addProperty("fishingOnlyRelated", fishingOnlyRelated);
+            o.add("fishingKeep", arr(fishingKeep));
             o.addProperty("chestOnlySafeModItems", chestOnlySafeModItems);
             o.addProperty("chestKeepPlain", chestKeepPlain);
             o.addProperty("shopBannedKeepOwnWays", shopBannedKeepOwnWays);
@@ -301,6 +320,10 @@ public final class ItemPolicy {
             c.modGearShopOnly = bool(o, "modGearShopOnly", true);
             c.chestNoModGear = bool(o, "chestNoModGear", true);
             strings(o, "chestBan", c.chestBan, d.chestBan);
+            strings(o, "gatherBan", c.gatherBan, d.gatherBan);
+            c.gatherNoModGear = bool(o, "gatherNoModGear", true);
+            c.fishingOnlyRelated = bool(o, "fishingOnlyRelated", true);
+            strings(o, "fishingKeep", c.fishingKeep, d.fishingKeep);
             c.chestOnlySafeModItems = bool(o, "chestOnlySafeModItems", true);
             c.chestKeepPlain = bool(o, "chestKeepPlain", true);
             c.shopBannedKeepOwnWays = bool(o, "shopBannedKeepOwnWays", true);
@@ -317,6 +340,7 @@ public final class ItemPolicy {
             c.gearRaiseHighFrom = (int) num(o, "gearRaiseHighFrom", d.gearRaiseHighFrom);
             c.gearRaiseStrongDps = num(o, "gearRaiseStrongDps", d.gearRaiseStrongDps);
             int v = v0(o);
+            if (v < 12) c.migrated = true;   // 3.94.1: 채집 표 규칙의 새 칸(gatherBan · fishingKeep …)을 파일에 적는다
             if (v < 11) c.migrated = true;   // 3.92.0: 야생의 상자 규칙의 새 칸(chestNoModGear · chestBan)을 파일에 적는다
             if (v < 10) {   // 3.90.0: Bosses of Mass Destruction 의 아이템은 사거나 뽑거나 만들거나 줍거나 캐서 얻지 못한다 (운영자가 적은 다른 줄은 그대로)
                 c.shopBan.add(BOMD_390 + ":*");
@@ -461,7 +485,7 @@ public final class ItemPolicy {
     /** 한 번 읽은 규칙과 거기서 셈한 것. 바꿀 때는 통째로 갈아 끼운다 (전리품은 다른 스레드에서도 묻는다). */
     private static final class State {
         final Config c;
-        final Pat shopBan, bossItems, notBoss, lootBan, lootAllow, recipeBan, keep, blockDropBan, gachaBan, tradeBan, chestBan;
+        final Pat shopBan, bossItems, notBoss, lootBan, lootAllow, recipeBan, keep, blockDropBan, gachaBan, tradeBan, chestBan, gatherBan, fishingKeep;
         /** tradeBan 의 "모드:*" 에서 뽑은 "모드:" 와 ".모드." (번역 키) — NBT 글에 들어 있으면 그 모드의 물건으로 본다. */
         final List<String> tradeBanTags = new ArrayList<>();
         final List<Map.Entry<Pat, Double>> factors = new ArrayList<>();
@@ -483,6 +507,8 @@ public final class ItemPolicy {
             gachaBan = new Pat(c.gachaBan);
             tradeBan = new Pat(c.tradeBan);
             chestBan = new Pat(c.chestBan);
+            gatherBan = new Pat(c.gatherBan);
+            fishingKeep = new Pat(c.fishingKeep);
             for (String t : c.tradeBan) {
                 String v = t.trim().toLowerCase(Locale.ROOT);
                 if (v.endsWith(":*") && v.indexOf('*') == v.length() - 1 && v.length() > 2) {
@@ -821,6 +847,49 @@ public final class ItemPolicy {
         if (!s.c.chestOnlySafeModItems) return false;
         if (MobRules.questItem(id.toString())) return false;   // 이야기 · 퀘스트가 건네 달라는 것
         return !(s.c.chestKeepPlain && plain(item));
+    }
+
+    /**
+     * 3.94.1 (FL-1): 낚시 · 물물교환 · 선물 · 고고학 같은 채집 표에서 빠져야 하는가 — gatherBan 의 물건(모든 인챈트 북 · 스킬북), 모드 장비,
+     * 그리고 낚시로 뽑는 표(fishing)에서는 낚시와 관계없는 모드 아이템. 바닐라 아이템은 gatherBan 에 적힌 것만 빠진다. RT Shop 의 물건과 lootAllow 는 그대로.
+     */
+    public static boolean gatherBanned(ItemStack stack, boolean fishing) {
+        State s = st();
+        if (!s.c.enabled || stack.isEmpty()) return false;
+        Item item = stack.getItem();
+        ResourceLocation id = id(item);
+        if (id == null || ours(id) || s.lootAllow.hit(id)) return false;
+        if (s.gatherBan.hit(id)) return true;
+        if (vanilla(id)) return false;
+        if (s.c.gatherNoModGear && gear(item)) return true;
+        if (!fishing || !s.c.fishingOnlyRelated) return false;
+        if (s.fishingKeep.hit(id) || MobRules.questItem(id.toString())) return false;
+        return !fishy(item);
+    }
+
+    private static final Map<Item, Boolean> FISHY = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** 낚시와 관계있는 모드 아이템인가: 먹을 것(물고기 · 해산물), 물고기 태그가 붙은 것, 기능 없는 블록(수초 · 조개 장식 같은 것). */
+    public static boolean fishy(Item item) {
+        Boolean hit = FISHY.get(item);
+        if (hit != null) return hit;
+        boolean f = false;
+        try {
+            if (!gear(item)) {
+                f = item.isEdible() || plain(item);
+                if (!f) {
+                    for (TagKey<Item> t : item.builtInRegistryHolder().tags().toList()) {
+                        if (t.location().getPath().contains("fish")) {
+                            f = true;
+                            break;
+                        }
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        FISHY.put(item, f);
+        return f;
     }
 
     private static final Map<Item, Boolean> PLAIN = new java.util.concurrent.ConcurrentHashMap<>();
