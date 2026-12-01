@@ -1636,3 +1636,8 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - (19:05) TP-6 물음: 사용자 "내가 변경했는데, online mode가 true였던 때의 모든 플레이어 데이터들을 online mode false로 그대로 가져올 순 없을까?" (online-mode 를 false 로 바꾼 것은 사용자 본인)
   → 가능하지만 UUID 가 박힌 곳(playerdata · advancements · stats · whitelist/ops · data/rtshop_*.dat · 펫/진열대의 주인 · 다른 모드의 기록)을 모두 옛 UUID → 오프라인 UUID 로 바꿔야 함. 손으로는 어렵고 변환 기능을 만들어야 한다고 답함.
   오프라인 모드의 위험(이름만 알면 누구든 그 사람 · 운영자로 접속 — 화이트리스트가 막지 못함)을 알리고, ① online-mode 를 true 로 되돌리기 ② 변환 기능 만들기 가운데 고르게 함. 고르기 전에는 만들지 않는다.
+- (19:07) TP-6 이어서: 사용자 "정품이지만 설정이 꼬여 인증이 제대로 되지 않는 친구가 있어서 그래. 변환 기능을 rtshop에 만들면 빠지는 데이터들은 어느 것들이 있어?"
+  → 모드팩 시험의 월드 파일 목록(ci-fullpack-screenshots/world-files*.txt)으로 답함. UUID 가 든 곳: playerdata · advancements · stats(파일 이름), data/rtshop_*.dat,
+  다른 모드: data/spiral_abyss_players.dat · puffish_skills.dat · roulettecasino/derby_credits.dat · tournaments.dat · extraquests_features.dat · ftbquests/<uuid>.snbt · ftbteams/…, entities 의 펫 주인, 월드 상자 속 아이템의 주인 표시.
+  빠질 수 있는 것: 표준 꼴이 아닌 방식으로 UUID 를 적는 모드 기록 · 월드 곳곳의 상자 속 주인 귀속 아이템 · 스킨(오프라인 모드 자체의 한계) · 닉네임을 바꾸면 다시 새 사람이 됨.
+  친구 한 명의 인증 문제를 고치는 쪽이 훨씬 싸고 안전하다고 권하고, 그 친구에게 뜨는 오류 문구를 물음. 변환 기능은 사용자가 만들라고 하면 만든다.
