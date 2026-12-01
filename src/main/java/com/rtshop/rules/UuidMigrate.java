@@ -74,6 +74,7 @@ public final class UuidMigrate {
     }
 
     public static final String BACKUP = "rtshop_uuid_backup";
+    static final String[] LISTS = {"whitelist.json", "ops.json", "banned-players.json"};
     private static final List<String[]> NOTES = new CopyOnWriteArrayList<>();
 
     public static UUID offline(String name) {
@@ -501,7 +502,7 @@ public final class UuidMigrate {
             else if (low.endsWith(".json") || low.endsWith(".snbt") || low.endsWith(".txt")) textFile(file, world, backup, map, r);
         }
         if (serverRoot != null) {
-            for (String f : new String[]{"whitelist.json", "ops.json", "banned-players.json"}) {
+            for (String f : LISTS) {
                 Path p = serverRoot.resolve(f);
                 if (Files.isRegularFile(p)) textFile(p, serverRoot, backup.resolve("_server"), map, r);
             }
@@ -554,12 +555,24 @@ public final class UuidMigrate {
                         unknown.size() + " player record(s) with an online UUID have no known name (" + ids + "). Use /rtshop uuid add <name> <UUID> and restart to move them.");
             }
         }
-        if (map.isEmpty()) {
-            if (found > 0) save(cfg, s);
-            return new Report();
-        }
         String stamp = new SimpleDateFormat("yyyyMMdd-HHmmss").format(new Date());
         Path backup = world.resolve(BACKUP).resolve(stamp);
+        // 화이트리스트 · OP · 차단 목록은 기록이 없는 사람(아직 한 번도 안 들어온 사람)까지 지금의 모드에 맞는 UUID 로 — 안 그러면 그 사람은 들어오지 못한다
+        Report lists = new Report();
+        Map<UUID, UUID> all = new LinkedHashMap<>();
+        for (Pair p : s.pairs.values()) {
+            UUID want = onlineMode ? p.online : p.offline, other = onlineMode ? p.offline : p.online;
+            if (!want.equals(other)) all.put(other, want);
+        }
+        for (String f : LISTS) {
+            Path p = serverRoot.resolve(f);
+            if (Files.isRegularFile(p)) textFile(p, serverRoot, backup.resolve("_server"), all, lists);
+        }
+        if (lists.textFiles > 0) RtShop.LOGGER.info("[rtshop] UUID 옮기기: 화이트리스트 · OP 목록 {}개를 {} UUID 로 맞췄습니다.", lists.textFiles, onlineMode ? "정품" : "오프라인");
+        if (map.isEmpty()) {
+            if (found > 0 || lists.textFiles > 0) save(cfg, s);
+            return lists;
+        }
         RtShop.LOGGER.info("[rtshop] UUID 옮기기: online-mode={} → {}명의 기록을 {} UUID 로 옮깁니다. 백업: {}", onlineMode, map.size(), onlineMode ? "정품" : "오프라인", backup);
         save(cfg, s);   // 짝부터 적어 둔다 (도중에 멈춰도 정품 UUID 를 잃지 않게)
         Report r = migrate(world, serverRoot, cfg.getParent(), map, backup, s.scanChunks);
@@ -584,6 +597,80 @@ public final class UuidMigrate {
                 "Player records were moved to " + (onlineMode ? "online" : "offline") + " UUIDs: " + String.join(", ", names) + ". The files as they were: " + BACKUP + "/" + stamp + " in the world folder"
                         + (r.skipped.isEmpty() ? "" : " — " + r.skipped.size() + " skipped file(s) are listed in the server log"));
         return r;
+    }
+
+    // ------------------------------------------------------------------ 오프라인 모드로 도는 동안: 이름으로 더한 화이트리스트 · OP
+
+    /**
+     * 오프라인 모드에서도 `whitelist add 이름` · `op 이름` 은 그 이름이 정품 계정이면 Mojang 의 정품 UUID 를 적는다 — 그런데 접속은 오프라인 UUID 로 하므로 그 사람은 거절된다.
+     * 목록 파일의 정품(4판) UUID 를 그 이름의 오프라인 UUID 로 바꾼다 (짝은 적어 둔다). 바꿨으면 true.
+     */
+    public static boolean offlineList(Path file, State s) {
+        try {
+            if (!Files.isRegularFile(file)) return false;
+            JsonElement root = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8));
+            if (!root.isJsonArray()) return false;
+            boolean changed = false;
+            for (JsonElement e : root.getAsJsonArray()) {
+                if (!e.isJsonObject()) continue;
+                JsonObject o = e.getAsJsonObject();
+                if (!o.has("uuid") || !o.has("name")) continue;
+                UUID id;
+                try {
+                    id = UUID.fromString(o.get("uuid").getAsString());
+                } catch (Exception bad) {
+                    continue;
+                }
+                String name = o.get("name").getAsString();
+                if (id.version() != 4 || name.isBlank()) continue;
+                if (!s.pairs.containsKey(id)) {
+                    Pair pr = new Pair();
+                    pr.name = name;
+                    pr.online = id;
+                    pr.offline = offline(name);
+                    s.pairs.put(id, pr);
+                }
+                o.addProperty("uuid", s.pairs.get(id).offline.toString());
+                changed = true;
+            }
+            if (changed) Files.writeString(file, new GsonBuilder().setPrettyPrinting().create().toJson(root), StandardCharsets.UTF_8);
+            return changed;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    private static int tick;
+    private static long wlSeen = -1, opSeen = -1;
+
+    @SubscribeEvent
+    public static void onTick(net.minecraftforge.event.TickEvent.ServerTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END || ++tick % 100 != 0) return;
+        MinecraftServer server = event.getServer();
+        if (!(server instanceof DedicatedServer) || server.usesAuthentication()) return;
+        if (Boolean.getBoolean("rtshop.selftest") || Boolean.getBoolean("rtshop.clienttest")) return;
+        try {
+            Path root = Path.of("").toAbsolutePath().normalize(), wl = root.resolve("whitelist.json"), op = root.resolve("ops.json");
+            long w = Files.exists(wl) ? Files.getLastModifiedTime(wl).toMillis() : 0, o = Files.exists(op) ? Files.getLastModifiedTime(op).toMillis() : 0;
+            if (w == wlSeen && o == opSeen) return;
+            State s = load(cfgPath());
+            if (s.enabled) {
+                int before = s.pairs.size();
+                if (w != wlSeen && offlineList(wl, s)) {
+                    server.getPlayerList().reloadWhiteList();
+                    RtShop.LOGGER.info("[rtshop] UUID 옮기기: 화이트리스트에 정품 UUID 로 적힌 이름을 오프라인 UUID 로 맞췄습니다 (online-mode=false).");
+                }
+                if (o != opSeen && offlineList(op, s)) {
+                    server.getPlayerList().getOps().load();
+                    RtShop.LOGGER.info("[rtshop] UUID 옮기기: OP 목록에 정품 UUID 로 적힌 이름을 오프라인 UUID 로 맞췄습니다 (online-mode=false).");
+                }
+                if (s.pairs.size() != before) save(cfgPath(), s);
+            }
+            wlSeen = Files.exists(wl) ? Files.getLastModifiedTime(wl).toMillis() : 0;
+            opSeen = Files.exists(op) ? Files.getLastModifiedTime(op).toMillis() : 0;
+        } catch (Throwable t) {
+            RtShop.LOGGER.debug("[rtshop] uuid lists", t);
+        }
     }
 
     /** 짝을 모르는 정품(4판) UUID 의 playerdata. */

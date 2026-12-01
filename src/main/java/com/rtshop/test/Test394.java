@@ -72,7 +72,8 @@ final class Test394 {
             d.put("data", data);
             Path dat = world.resolve("data").resolve("rtshop_test.dat");
             NbtIo.writeCompressed(d, dat.toFile());
-            Files.writeString(root.resolve("whitelist.json"), "[{\"uuid\":\"" + on + "\",\"name\":\"" + name + "\"}]", StandardCharsets.UTF_8);
+            UUID on3 = UUID.fromString("3c2b1a09-8f7e-4d6c-a5b4-c3d2e1f00112");   // 화이트리스트에는 있지만 아직 한 번도 안 들어온 사람
+            Files.writeString(root.resolve("whitelist.json"), "[{\"uuid\":\"" + on + "\",\"name\":\"" + name + "\"},{\"uuid\":\"" + on3 + "\",\"name\":\"NoData\"}]", StandardCharsets.UTF_8);
             Files.writeString(root.resolve("ops.json"), "[{\"uuid\":\"" + on + "\",\"name\":\"" + name + "\",\"level\":4,\"bypassesPlayerLimit\":false}]", StandardCharsets.UTF_8);
             Path mca = world.resolve("entities").resolve("r.0.0.mca");
             try (RegionFile rf = new RegionFile(mca, mca.getParent(), false)) {
@@ -103,7 +104,16 @@ final class Test394 {
                     && d1.getString("owner").equals(off.toString()) && d1.getLong("OwnerMost") == off.getMostSignificantBits() && d1.getLong("OwnerLeast") == off.getLeastSignificantBits()
                     && la.length == 2 && la[0] == off.getMostSignificantBits() && la[1] == off.getLeastSignificantBits() && d1.getUUID("other").equals(other);
             String wl = Files.readString(root.resolve("whitelist.json")), ops = Files.readString(root.resolve("ops.json"));
-            boolean lists = wl.contains(off.toString()) && !wl.contains(on.toString()) && ops.contains(off.toString()) && ops.contains("\"level\":4");
+            boolean lists = wl.contains(off.toString()) && !wl.contains(on.toString()) && ops.contains(off.toString()) && ops.contains("\"level\":4")
+                    && wl.contains(UuidMigrate.offline("NoData").toString()) && !wl.contains(on3.toString());
+            // 오프라인 모드에서 이름으로 더한 사람(정품 UUID 가 적힘)도 오프라인 UUID 로 맞춘다
+            UUID on4 = UUID.fromString("77665544-3322-4110-9fee-ddccbbaa0099");
+            Path late = root.resolve("late.json");
+            Files.writeString(late, "[{\"uuid\":\"" + on4 + "\",\"name\":\"Late\"},{\"uuid\":\"" + off + "\",\"name\":\"" + name + "\"}]", StandardCharsets.UTF_8);
+            UuidMigrate.State ls = new UuidMigrate.State();
+            boolean lateFix = UuidMigrate.offlineList(late, ls) && Files.readString(late).contains(UuidMigrate.offline("Late").toString()) && !Files.readString(late).contains(on4.toString())
+                    && Files.readString(late).contains(off.toString()) && ls.pairs.containsKey(on4) && !UuidMigrate.offlineList(late, ls);
+            lists = lists && lateFix;
             CompoundTag c35 = chunk(mca, 3, 5), c11 = chunk(mca, 1, 1);
             boolean chunks = c35 != null && c35.getList("Entities", 10).getCompound(0).getUUID("Owner").equals(off) && c11 != null && c11.getUUID("Owner").equals(other) && r1.chunks == 1;
             boolean backup;

@@ -1036,6 +1036,29 @@ jobs:
           grep -E "적자|자동으로 올렸|레시피 파일|해당 품목|손해|식품 상인|올린 음식" config/rtshop/export/audit.txt | cut -c1-3000 || true
           sed -n '/사서 만들어 팔 때 손해인 조리법/,/재료비 차이가 큰 음식:/p' config/rtshop/export/audit.txt | head -n 120 | cut -c1-300 || true
           grep -q "RESULT: ALL PASS" rtshop-selftest.txt
+      - name: UUID migration on a real dedicated server start (3.94 UM-1)
+        # 자체 점검은 임시 폴더에서 옮겨 본다. 여기서는 모드팩 전체가 든 진짜 전용 서버(online-mode=false)를 한 번 더 켜서, 서버가 켜지는 길(월드를 읽기 전)에서 실제로 옮겨지는지 본다.
+        run: |
+          cd server
+          python3 ../.github/scripts/uuid_seed.py seed .
+          cp user_jvm_args.txt user_jvm_args.bak
+          echo "-Xmx10G" > user_jvm_args.txt
+          bash run.sh nogui > uuid.log 2>&1 &
+          for i in $(seq 1 60); do
+            sleep 10
+            if grep -q "Done (" uuid.log 2>/dev/null; then echo "server up after $((i*10))s"; break; fi
+            if grep -q "Failed to start the minecraft server" uuid.log 2>/dev/null; then echo "failed to start"; break; fi
+            if ! pgrep -x java > /dev/null; then echo "server exited"; break; fi
+          done
+          sleep 5
+          pkill -x java || true
+          for i in $(seq 1 12); do pgrep -x java > /dev/null || break; sleep 5; done
+          pkill -9 -x java || true
+          cp user_jvm_args.bak user_jvm_args.txt
+          mkdir -p ../extra
+          grep -n "UUID 옮기기" uuid.log | cut -c1-400 | head -n 20 | tee ../extra/uuid-test.txt
+          python3 ../.github/scripts/uuid_seed.py check . | tee -a ../extra/uuid-test.txt
+          test "${PIPESTATUS[0]}" = "0"
       - name: Client screen test inside the whole pack
         # 모드팩의 모든 모드(클라이언트 전용 포함)와 날개 모드를 넣은 실제 클라이언트에서 화면 점검을 돌린다
         # (서버 자체 점검이 실패해도 화면 점검은 돌린다: 한쪽 실패가 다른 쪽 결과를 가리지 않게)
@@ -1124,6 +1147,7 @@ jobs:
         run: |
           mkdir -p /tmp/fpshots/extra-mods
           cp extra/report.txt extra/inspect.txt extra/try.log extra/server-with-extras.log extra/client-with-extras.log /tmp/fpshots/extra-mods/ 2>/dev/null || true
+          cp extra/uuid-test.txt /tmp/fpshots/uuid-test.txt 2>/dev/null || true
           cp -r extra/crash /tmp/fpshots/extra-mods/ 2>/dev/null || true
           ls -la extra/server extra/client extra/held > /tmp/fpshots/extra-mods/files.txt 2>&1 || true
           tail -n 60 extra/report.txt 2>/dev/null | cut -c1-300 || true
