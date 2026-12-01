@@ -1667,3 +1667,7 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 
 ## 12-02 새벽 요청 (작업 가지 v5-next52)
 - CP-1 (01:12) 퀘스트를 완료하지 않았으면 조사대 나침반이 위치를 계속 알려 주게 — 지금은 한 번 찾아서 가까이 가면 위치가 다시는 뜨지 않아 불편함.
+- SP-1 ✔ 답 (시험 Test3942.polish 로 확인): 가공을 막는 규칙은 없음 — 토지 보호가 OP 없는 사람의 숫돌 사용을 막는 것. 숫돌을 보고 `/rtshop plot use`, 또는 land.json castleZoneUsable 에 "spelunkery:diamond_grindstone". 기본값으로 넣을지는 사용자의 답을 기다림.
+- CP-1 ✔ (3.94.2) 구조물 목표를 이룬 자리를 적어 두고, 나침반이 못 찾은 곳이 없으면 다녀온 곳을 퀘스트가 끝날 때까지 다시 가리킴.
+- DH-1 ✔ 답: 서버 목록의 서버 이름을 영어 · 숫자로(한글 · § 코드가 들면 DH 가 폴더를 못 연다는 보고 — DH GitLab #1284), `.minecraft/Distant_Horizons_server_data/<서버 이름>` 폴더 지우기, 안 되면 latest.log.
+- IK-1 ✔ 답: 영웅 잉크 = 몬스터 처치마다 0.15% (보스 1.5%), item_policy.json mobDrops. 수치는 바꾸지 않음.

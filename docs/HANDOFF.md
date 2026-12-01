@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-12-02 새벽 — 3.94.1 까지 배포: 낚시 · 채집에서 인챈트 북 · 스킬북 · 관계없는 모드 아이템 제거, 야생 상자 · 낚시에서 인챈트 붙은 물건 제거, 햄스터 야생 스폰을 제대로 막기 / 그 앞 3.94.0: online-mode 를 바꿔도 플레이어 기록이 따라오게 / 3.93.x: 보스 드랍의 책 · 나선 비경 문 · 검토 보고)
+# 이어받기 안내 (2026-12-02 새벽 — 3.94.2 까지 배포: 조사대 나침반이 다녀온 곳을 퀘스트가 끝날 때까지 다시 가리킴 · 숫돌 가공이 막힌 까닭 확인 / 3.94.1: 낚시 · 채집에서 인챈트 북 · 스킬북 · 관계없는 모드 아이템 제거, 야생 상자 · 낚시에서 인챈트 붙은 물건 제거, 햄스터 야생 스폰 막기 / 3.94.0: online-mode 를 바꿔도 플레이어 기록이 따라오게)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -10,7 +10,7 @@
 
 [먼저 읽을 것]
 1. docs/HANDOFF.md — 1절 약속, 2절 올리는 법(시험 · 배포 · jar 받기), 3절 글 생성기, 4절 지금 상태, 7절 함정
-2. docs/worklist.md — 요청 기록 (맨 아래가 최신: 「12-01 밤 요청」 = 3.94.1)
+2. docs/worklist.md — 요청 기록 (맨 아래가 최신: 「12-02 새벽 요청」 = 3.94.2)
 2-1. docs/review_3931.md — 오류가 나기 쉬운 곳 열 가지와 검토 결과 (RV-1)
 3-0. docs/story_s1_plan.md — S-1 (3.91.0) 에서 이야기를 어떻게 바꿨는지 (4절 = 실제로 쓴 것)
 3. docs/review_checklist.md — 내가 직접 확인할 목록
@@ -26,7 +26,7 @@
 - 보조 에이전트는 쓰지 마. 칭호 패시브 수치 상향은 취소된 요청이야.
 
 [지금 상태]
-- 배포된 것은 3.94.1 까지야 (main · v5). 3.94.1 = 낚시 · 물물교환 · 선물 · 고고학에서 인챈트 북 · 스킬북 · 모드 장비가 안 나오고(낚시에서는 낚시와 관계없는 모드 아이템도), 야생의 상자 · 낚시에서 인챈트가 붙은 물건이 안 나오고, 햄스터가 야생으로 남지 않게 함. 3.94.0 = server.properties 의 online-mode 를 바꿔도(나는 인증이 안 되는 친구 때문에 false 로 바꿨어) 서버가 켜질 때 플레이어 기록이 새 UUID 로 따라오게 함 — 다시 true 로 돌려도 거꾸로 따라옴. 3.93.2 = 서버가 켜질 때 옛 월드의 좌표(강화 모루 · 룬 제단 · 나선 비경의 문)를 가려내 풀고, 마을의 기준 자리가 땅속 · 허공이면 운영자에게 알림 + 오류가 나기 쉬운 곳 검토. 3.93.1 = 직업 선행 퀘스트의 조작 안내를 내가 고른 「나. 말과 조작을 나눔」으로 (스승의 말에는 키 · 클릭이 없고, 조작은 짧은 도움말 줄). 그 앞 12-01 낮의 3.93.0:
+- 배포된 것은 3.94.2 까지야 (main · v5). 3.94.2 = 조사대 나침반이 이미 다녀온 곳도 퀘스트를 끝낼 때까지 다시 가리킴. 3.94.1 = 낚시 · 물물교환 · 선물 · 고고학에서 인챈트 북 · 스킬북 · 모드 장비가 안 나오고(낚시에서는 낚시와 관계없는 모드 아이템도), 야생의 상자 · 낚시에서 인챈트가 붙은 물건이 안 나오고, 햄스터가 야생으로 남지 않게 함. 3.94.0 = server.properties 의 online-mode 를 바꿔도(나는 인증이 안 되는 친구 때문에 false 로 바꿨어) 서버가 켜질 때 플레이어 기록이 새 UUID 로 따라오게 함 — 다시 true 로 돌려도 거꾸로 따라옴. 3.93.2 = 서버가 켜질 때 옛 월드의 좌표(강화 모루 · 룬 제단 · 나선 비경의 문)를 가려내 풀고, 마을의 기준 자리가 땅속 · 허공이면 운영자에게 알림 + 오류가 나기 쉬운 곳 검토. 3.93.1 = 직업 선행 퀘스트의 조작 안내를 내가 고른 「나. 말과 조작을 나눔」으로 (스승의 말에는 키 · 클릭이 없고, 조작은 짧은 도움말 줄). 그 앞 12-01 낮의 3.93.0:
   보스 드랍에서도 인챈트 북 · Epic Fight 스킬북 제거 + 나선 비경 문을 짓거나 고쳐서 여는 명령어(/rtshop abyss portal build)와 설치 안내
   + 히든 직업 점검(도구를 잃으면 스승에게서 다시 받기) + 새 모드 3개(Fancy World Animations · Punchy! x Tiny Takeover · Cinematic Cookery) 확인
 - 새 모드 3개는 **클라이언트에만** 넣어야 해 (Cinematic Cookery 는 전용 서버에 넣으면 서버가 켜지지 않아). 시험 목록은 .github/scripts/pack_extra.json.
@@ -35,7 +35,7 @@
   ② 히든 직업의 자리(직업마다 2명)를 오래 접속하지 않는 사람에게서 비울지 ③ 키 · 클릭이 없는 나머지 도움말(어디서 사는지 · 무엇으로 만드는지)도 말투 없는 글로 바꿀지
   ④ 술 · 칵테일의 이익 폭(재료를 사서 만들어 팔면 1.5 ~ 2.35배, review_3931.md 8번)을 그대로 둘지 ⑤ Iron's Spells 의 주문 두루마리도 보스 드랍에서 뺄지 (지금은 그 보스를 만날 수 없음)
 - 마을은 MCA Selector 로 새 월드의 같은 좌표에 옮겼어 (방법 · 유의점 docs/town_transplant.md).
-- 새 작업은 main 에서 새 가지 v5-next52 를 만들어서 해 줘.
+- 새 작업은 main 에서 새 가지 v5-next53 을 만들어서 해 줘.
 - 기본 시험의 화면 점검에서 늘 나오는 실패 5건(강화 룬 판 1건 · 마법 뽑기 4건)은 모드가 없는 환경이라 생기는 것이니 그대로 둬.
 - 모드팩 전체 시험의 화면 점검은 가끔 한 건이 시간 때문에 떨어져 (12-01 에 「녹인 항해일지」 읽기 창 · 「진홍의 달」 기력 유지가 한 번씩 — 다시 돌리면 통과). 같은 항목이 두 번 연달아 떨어질 때만 원인을 찾아 줘.
 
@@ -61,7 +61,7 @@
 ## 2. 저장소와 올리는 법
 
 - 저장소: GitHub `IRAGEAD/rtshop` (Forge 1.20.1 모드 "RT Shop"). 배포 가지 **main** (v5 는 main 과 같게 맞춰 둠).
-- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만, 3.92.0 = v5-next44, 3.92.1 = v5-next45, 3.92.2 = v5-next46, 3.93.0 = v5-next47, 3.93.1 = v5-next48, 3.93.2 = v5-next49, 3.94.0 = v5-next50, 3.94.1 = v5-next51 → 다음은 v5-next52. v5-test-noextra 는 비교 시험용 가지 — main 에 합치지 않는다).
+- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만, 3.92.0 = v5-next44, 3.92.1 = v5-next45, 3.92.2 = v5-next46, 3.93.0 = v5-next47, 3.93.1 = v5-next48, 3.93.2 = v5-next49, 3.94.0 = v5-next50, 3.94.1 = v5-next51, 3.94.2 = v5-next52 → 다음은 v5-next53. v5-test-noextra 는 비교 시험용 가지 — main 에 합치지 않는다).
   시험이 다 통과하면 `git fetch origin main && git merge-base --is-ancestor FETCH_HEAD HEAD && git push origin HEAD:main` (main 이 조상인지 먼저 확인), 그다음 `git push origin HEAD:v5`.
 - 커밋 메시지 끝에는 그 세션이 알려 주는 귀속 줄(Co-Authored-By …, Claude-Session …)을 붙입니다.
 - **시험(CI)**: `.github/workflows/build.yml` — build(기본 서버·클라이언트 자체 점검, 약 12분) · integration · inspect · fullpack(모드팩 전체에서 점검 + 스크린샷, 약 30~40분).
@@ -101,6 +101,16 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   - 용어: Surveyor(조사대원), Survey Corps, the Order (of the Embers), Memory Gate, First Flame, Undying Ember, the Chronicle, Ashen Band, Captain Roran, Archivist Isabel, Elder Erwin, Oscar the Fisher, Bram the Smith, Haru the Town Clerk, name tag(명패), Hors, Helvar, Sirok, Skor, Nerakyss, Malkuth, Geburah, Chesed, Belloc, Orel, Isle of Dawn, Underworld Arena, King of the Furnace, Ignited Revenant, tomb chamber, Island of the Scale. "[모드] …" 머리와 `{key:…}` 는 그대로 둡니다.
 
 ## 4. 지금 상태
+
+- **(12-02 새벽) 3.94.2 — CP-1 · SP-1** (worklist 「12-02 새벽 요청」, 작업 가지 v5-next52, 시험 Test3942).
+  **CP-1 조사대 나침반** (사용자 01:12 "퀘스트를 완료하지 않았으면 … 위치를 계속해서 알려주게"): 구조물 목표를 이루는 순간(`QuestManager.checkVisits`) 그 자리를 플레이어의 죽어도 남는 NBT
+  (`rtshop_found_places` → "퀘스트ID#목표번호" = {dim, x, y, z})에 적는다 (`rememberFound` · `foundPlace`, 끝났거나 그만둔 퀘스트의 것은 다음에 적을 때 치움).
+  `SurveyCompassItem.pickTarget` 은 못 찾은 목표가 없으면 아직 끝내지 않은 퀘스트의 **다녀온 곳**을 돌려준다 ({구조물, 이름, "1", 퀘스트 ID, 목표 번호}) → 적어 둔 자리의 방향 · 거리
+  (again · again_town · 24칸 안이면 again_here · 다른 차원이면 again_dim). 적어 둔 자리가 없으면(3.94.2 앞에 다녀온 곳) 가장 가까운 그 건축물(Cataclysm 보스 건축물은 눈 안내).
+  **SP-1 거친 다이아몬드의 숫돌 가공** (사용자 00:02 "막힌 이유를 찾아줘. 그리고 다시 허용하는 방법도"): 모드팩에서 실제로 눌러 보는 시험(Test3942.polish)을 만들어 확인 —
+  가공을 막는 규칙은 없다(토지 밖 · 주인은 됨). **토지 보호가 OP 없는 사람의 숫돌 사용을 막는 것** (마을에서 누구나 쓰는 블록 목록 land.json castleZoneUsable 에 숫돌이 없다).
+  푸는 법: 숫돌을 보고 `/rtshop plot use`, 또는 castleZoneUsable 에 "spelunkery:diamond_grindstone" 추가 + `/rtshop reload` — **기본값으로 넣을지는 답을 기다림**.
+  처음에 「손에 든 아이템 사용을 막는 규칙」을 의심해 풀어 주는 코드를 넣었다가, 시험이 "옛 규칙으로도 숫돌만 풀면 가공된다"고 보여 주어 되돌렸다 (Spelunkery 의 가공은 블록 사용 쪽이다).
 
 - **(12-02 새벽) 3.94.1 — FL-1 · WC-1 · HS-1** (worklist 「12-01 밤 요청」, 작업 가지 v5-next51, 시험 Test3941).
   **FL-1 낚시 등에서 관계없는 물건** (사용자 22:48): `LootRules.gathered` — 상자도 몹도 블록도 아닌 전리품 = 채집 표(`gatherPath`: gameplay/… · 이름에 fishing · archaeology, RT Shop · 나선 비경의 표는 제외).
@@ -738,6 +748,11 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 - 강화 정보 창의 "+13% → +17%" 는 모드팩 전체의 스크린샷(81_enhance_ready.png)에서 더하기표가 제대로 보이는 것을 확인.
 
 ## 7. 알아 둘 함정
+
+- **12-02 (3.94.2) 에서 배운 것**:
+  - **"왜 안 되지"는 추정으로 답하지 말고 모드팩에서 실제로 눌러 보는 시험부터.** FakePlayer 로 `p.gameMode.useItemOn(…)` 을 부르면 다른 모드의 블록 · 아이템 상호작용(믹스인 · 이벤트 포함)이 그대로 돈다 — 결과는 손에 남은 수와 둘레에 생긴 ItemEntity 로 본다 (Test3942.tryPolish).
+  - Spelunkery(0.3.16)의 숫돌 가공 표(gameplay/diamond_grindstone_polishing/…)에는 결과물 말고도 minecraft:experience_bottle(경험치) · minecraft:bedrock(숫돌이 닳을 확률의 표시)이 들어 있다 — 전리품 목록에 베드락이 보여도 실제로 나오는 것이 아니다.
+  - main 의 빌드에서 화면 점검 단계가 24분 넘게 멈춘 적이 있다 (보통 8분). 단계에 시간 제한이 없으니 오래 걸리면 `gh run cancel` 뒤 `gh run rerun` — 다시 돌리니 정상.
 
 - **12-02 (3.94.1) 에서 배운 것**:
   - **지형이 만들어질 때 넣은 엔티티는 EntityJoinLevelEvent 에 loadedFromDisk = true 로 온다** (`PersistentEntitySectionManager.addWorldGenChunkEntities`). "디스크에서 온 것은 건드리지 않는다"는 예외는 월드 생성으로 들어오는 것을 통째로 놓친다.
