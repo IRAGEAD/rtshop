@@ -1641,3 +1641,9 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   다른 모드: data/spiral_abyss_players.dat · puffish_skills.dat · roulettecasino/derby_credits.dat · tournaments.dat · extraquests_features.dat · ftbquests/<uuid>.snbt · ftbteams/…, entities 의 펫 주인, 월드 상자 속 아이템의 주인 표시.
   빠질 수 있는 것: 표준 꼴이 아닌 방식으로 UUID 를 적는 모드 기록 · 월드 곳곳의 상자 속 주인 귀속 아이템 · 스킨(오프라인 모드 자체의 한계) · 닉네임을 바꾸면 다시 새 사람이 됨.
   친구 한 명의 인증 문제를 고치는 쪽이 훨씬 싸고 안전하다고 권하고, 그 친구에게 뜨는 오류 문구를 물음. 변환 기능은 사용자가 만들라고 하면 만든다.
+
+## 12-01 저녁 요청 (가지 v5-next50, 3.94.0)
+- (19:12) UM-1: 사용자 "나선 비경 진행, 카지노 크레딧, 스킬, 토너먼트, 펫 등에 대해선 우리 모두 진행한 것이 없어서 상관이 없어. 다만 rtshop과 관련된 진행 상황과 인벤토리, 발전 과제 등은 모두 그대로 옮겨와야 하기 때문에, 이것이 가능하다면 변환 기능을 만들어줘."
+  (까닭 19:07: 정품이지만 설정이 꼬여 인증이 되지 않는 친구가 있어 online-mode 를 false 로 바꿈.)
+  → RT Shop 에 "정품 UUID ↔ 오프라인 UUID" 기록 옮기기를 만든다. 꼭 옮길 것: RT Shop 의 모든 진행 기록 · 가방/엔더 상자(playerdata) · 발전 과제 · 통계 · 화이트리스트/OP. 서버가 켜질 때(월드를 읽기 전) 한 번, 백업을 뜬 뒤.
+  online-mode 를 다시 true 로 돌려도 거꾸로 따라오게 한다 (친구의 인증이 풀리면 되돌릴 수 있게).
