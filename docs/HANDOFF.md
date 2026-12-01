@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-12-01 밤 — 3.94.0 까지 배포: online-mode 를 바꿔도 플레이어 기록이 따라오게(정품 UUID ↔ 오프라인 UUID 옮기기) / 그 앞 3.93.2: 옛 월드의 좌표 가려내기 · 검토 보고 / 3.93.1: 직업 퀘스트 조작 안내 / 3.93.0: 보스 드랍의 책 · 나선 비경 문 · 히든 직업 도구 · 새 모드 3개)
+# 이어받기 안내 (2026-12-02 새벽 — 3.94.1 까지 배포: 낚시 · 채집에서 인챈트 북 · 스킬북 · 관계없는 모드 아이템 제거, 야생 상자 · 낚시에서 인챈트 붙은 물건 제거, 햄스터 야생 스폰을 제대로 막기 / 그 앞 3.94.0: online-mode 를 바꿔도 플레이어 기록이 따라오게 / 3.93.x: 보스 드랍의 책 · 나선 비경 문 · 검토 보고)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -10,7 +10,7 @@
 
 [먼저 읽을 것]
 1. docs/HANDOFF.md — 1절 약속, 2절 올리는 법(시험 · 배포 · jar 받기), 3절 글 생성기, 4절 지금 상태, 7절 함정
-2. docs/worklist.md — 요청 기록 (맨 아래가 최신: 「12-01 저녁 요청」 = 3.94.0)
+2. docs/worklist.md — 요청 기록 (맨 아래가 최신: 「12-01 밤 요청」 = 3.94.1)
 2-1. docs/review_3931.md — 오류가 나기 쉬운 곳 열 가지와 검토 결과 (RV-1)
 3-0. docs/story_s1_plan.md — S-1 (3.91.0) 에서 이야기를 어떻게 바꿨는지 (4절 = 실제로 쓴 것)
 3. docs/review_checklist.md — 내가 직접 확인할 목록
@@ -26,7 +26,7 @@
 - 보조 에이전트는 쓰지 마. 칭호 패시브 수치 상향은 취소된 요청이야.
 
 [지금 상태]
-- 배포된 것은 3.94.0 까지야 (main · v5). 3.94.0 = server.properties 의 online-mode 를 바꿔도(나는 인증이 안 되는 친구 때문에 false 로 바꿨어) 서버가 켜질 때 플레이어 기록이 새 UUID 로 따라오게 함 — 다시 true 로 돌려도 거꾸로 따라옴. 3.93.2 = 서버가 켜질 때 옛 월드의 좌표(강화 모루 · 룬 제단 · 나선 비경의 문)를 가려내 풀고, 마을의 기준 자리가 땅속 · 허공이면 운영자에게 알림 + 오류가 나기 쉬운 곳 검토. 3.93.1 = 직업 선행 퀘스트의 조작 안내를 내가 고른 「나. 말과 조작을 나눔」으로 (스승의 말에는 키 · 클릭이 없고, 조작은 짧은 도움말 줄). 그 앞 12-01 낮의 3.93.0:
+- 배포된 것은 3.94.1 까지야 (main · v5). 3.94.1 = 낚시 · 물물교환 · 선물 · 고고학에서 인챈트 북 · 스킬북 · 모드 장비가 안 나오고(낚시에서는 낚시와 관계없는 모드 아이템도), 야생의 상자 · 낚시에서 인챈트가 붙은 물건이 안 나오고, 햄스터가 야생으로 남지 않게 함. 3.94.0 = server.properties 의 online-mode 를 바꿔도(나는 인증이 안 되는 친구 때문에 false 로 바꿨어) 서버가 켜질 때 플레이어 기록이 새 UUID 로 따라오게 함 — 다시 true 로 돌려도 거꾸로 따라옴. 3.93.2 = 서버가 켜질 때 옛 월드의 좌표(강화 모루 · 룬 제단 · 나선 비경의 문)를 가려내 풀고, 마을의 기준 자리가 땅속 · 허공이면 운영자에게 알림 + 오류가 나기 쉬운 곳 검토. 3.93.1 = 직업 선행 퀘스트의 조작 안내를 내가 고른 「나. 말과 조작을 나눔」으로 (스승의 말에는 키 · 클릭이 없고, 조작은 짧은 도움말 줄). 그 앞 12-01 낮의 3.93.0:
   보스 드랍에서도 인챈트 북 · Epic Fight 스킬북 제거 + 나선 비경 문을 짓거나 고쳐서 여는 명령어(/rtshop abyss portal build)와 설치 안내
   + 히든 직업 점검(도구를 잃으면 스승에게서 다시 받기) + 새 모드 3개(Fancy World Animations · Punchy! x Tiny Takeover · Cinematic Cookery) 확인
 - 새 모드 3개는 **클라이언트에만** 넣어야 해 (Cinematic Cookery 는 전용 서버에 넣으면 서버가 켜지지 않아). 시험 목록은 .github/scripts/pack_extra.json.
@@ -35,7 +35,7 @@
   ② 히든 직업의 자리(직업마다 2명)를 오래 접속하지 않는 사람에게서 비울지 ③ 키 · 클릭이 없는 나머지 도움말(어디서 사는지 · 무엇으로 만드는지)도 말투 없는 글로 바꿀지
   ④ 술 · 칵테일의 이익 폭(재료를 사서 만들어 팔면 1.5 ~ 2.35배, review_3931.md 8번)을 그대로 둘지 ⑤ Iron's Spells 의 주문 두루마리도 보스 드랍에서 뺄지 (지금은 그 보스를 만날 수 없음)
 - 마을은 MCA Selector 로 새 월드의 같은 좌표에 옮겼어 (방법 · 유의점 docs/town_transplant.md).
-- 새 작업은 main 에서 새 가지 v5-next51 을 만들어서 해 줘.
+- 새 작업은 main 에서 새 가지 v5-next52 를 만들어서 해 줘.
 - 기본 시험의 화면 점검에서 늘 나오는 실패 5건(강화 룬 판 1건 · 마법 뽑기 4건)은 모드가 없는 환경이라 생기는 것이니 그대로 둬.
 - 모드팩 전체 시험의 화면 점검은 가끔 한 건이 시간 때문에 떨어져 (12-01 에 「녹인 항해일지」 읽기 창 · 「진홍의 달」 기력 유지가 한 번씩 — 다시 돌리면 통과). 같은 항목이 두 번 연달아 떨어질 때만 원인을 찾아 줘.
 
@@ -61,7 +61,7 @@
 ## 2. 저장소와 올리는 법
 
 - 저장소: GitHub `IRAGEAD/rtshop` (Forge 1.20.1 모드 "RT Shop"). 배포 가지 **main** (v5 는 main 과 같게 맞춰 둠).
-- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만, 3.92.0 = v5-next44, 3.92.1 = v5-next45, 3.92.2 = v5-next46, 3.93.0 = v5-next47, 3.93.1 = v5-next48, 3.93.2 = v5-next49, 3.94.0 = v5-next50 → 다음은 v5-next51. v5-test-noextra 는 비교 시험용 가지 — main 에 합치지 않는다).
+- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만, 3.92.0 = v5-next44, 3.92.1 = v5-next45, 3.92.2 = v5-next46, 3.93.0 = v5-next47, 3.93.1 = v5-next48, 3.93.2 = v5-next49, 3.94.0 = v5-next50, 3.94.1 = v5-next51 → 다음은 v5-next52. v5-test-noextra 는 비교 시험용 가지 — main 에 합치지 않는다).
   시험이 다 통과하면 `git fetch origin main && git merge-base --is-ancestor FETCH_HEAD HEAD && git push origin HEAD:main` (main 이 조상인지 먼저 확인), 그다음 `git push origin HEAD:v5`.
 - 커밋 메시지 끝에는 그 세션이 알려 주는 귀속 줄(Co-Authored-By …, Claude-Session …)을 붙입니다.
 - **시험(CI)**: `.github/workflows/build.yml` — build(기본 서버·클라이언트 자체 점검, 약 12분) · integration · inspect · fullpack(모드팩 전체에서 점검 + 스크린샷, 약 30~40분).
@@ -101,6 +101,20 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   - 용어: Surveyor(조사대원), Survey Corps, the Order (of the Embers), Memory Gate, First Flame, Undying Ember, the Chronicle, Ashen Band, Captain Roran, Archivist Isabel, Elder Erwin, Oscar the Fisher, Bram the Smith, Haru the Town Clerk, name tag(명패), Hors, Helvar, Sirok, Skor, Nerakyss, Malkuth, Geburah, Chesed, Belloc, Orel, Isle of Dawn, Underworld Arena, King of the Furnace, Ignited Revenant, tomb chamber, Island of the Scale. "[모드] …" 머리와 `{key:…}` 는 그대로 둡니다.
 
 ## 4. 지금 상태
+
+- **(12-02 새벽) 3.94.1 — FL-1 · WC-1 · HS-1** (worklist 「12-01 밤 요청」, 작업 가지 v5-next51, 시험 Test3941).
+  **FL-1 낚시 등에서 관계없는 물건** (사용자 22:48): `LootRules.gathered` — 상자도 몹도 블록도 아닌 전리품 = 채집 표(`gatherPath`: gameplay/… · 이름에 fishing · archaeology, RT Shop · 나선 비경의 표는 제외).
+  거기서 `ItemPolicy.gatherBanned` 가 뺀다: gatherBan(기본 모든 인챈트 북 · epicfight:skillbook) · 인챈트가 붙은 물건(gatherNoEnchanted) · 모드 장비(gatherNoModGear).
+  **낚시로 뽑는 것**(`fishingRoll`: 이름에 fishing 이 든 표, 낚시찌가 여는 표, 낚싯대를 든 사람이 도구 조건으로 여는 아무 표)에서는 fishingOnlyRelated — 모드 아이템은 먹을 것 · 물고기 태그 · 기능 없는 블록 · 퀘스트 아이템 · lootAllow · fishingKeep(starcatcher:*)만 남는다. 바닐라 아이템은 그대로(책 · 인챈트 붙은 것만 빠짐).
+  이 모드팩의 낚시 = **Starcatcher**: 물고기는 코드가 바로 주고(전리품 아님), 보물은 data_maps 의 treasures.json 이 가리키는 표(지금은 minecraft:gameplay/fishing/treasure 하나)를 낚시 조건(도구 + 사람)으로 100번까지 다시 굴려 뽑는다 →
+  책 · 인챈트 활 · 인챈트 낚싯대가 빠지면 이름표 · 안장 · 앵무조개 껍데기만 남는다. 표 없이 바로 주는 보물(스킨 대장장이 형판 9종)은 전리품 규칙이 닿지 않는다.
+  loot_items.txt(자체 점검 때 뽑는 목록)에 4절(낚시 · 채집으로 나오는 것) · 5절(이 규칙이 뺀 것) · Starcatcher 의 보물 표가 더해짐. 모드팩에서 실제로 빠진 것: 인챈트 북, supplementaries:antique_ink(낚시 잡동사니).
+  **WC-1 야생 상자의 인챈트 장비** (사용자 23:07): `chestBanned` 에 chestNoEnchanted — 인챈트가 붙은 물건은 바닐라 장비라도 물건째로 빠진다 (몹 드랍의 drops.removeEnchanted 와 같은 방식. 인챈트만 떼고 물건을 남기는 방식은 아님 — 사용자에게 알림).
+  **HS-1 햄스터** (사용자 23:15 "아직 그대로 스폰돼. 제대로 막아줘"): 3.92.1 의 strictNoWild 가 놓친 두 길 — ① `event.loadedFromDisk()` 면 건드리지 않았다: 지형이 만들어질 때 모드가 넣은 것은 「디스크에서 온 것」으로 들어오고(addWorldGenChunkEntities),
+  이미 저장돼 있던 야생의 것 · MCA Selector 로 옮겨 온 지형의 것도 그렇다. ② 새끼는 무조건 남겼다. → 이제 불러올 때도 보고, 새끼는 기르는 것 12칸 안에 있거나(표시해 다 커서도 남음) 기르는 것끼리 낳았을 때(BabyEntitySpawnEvent)만 남긴다. 줄에 묶인 것은 남김. TamableAnimal → Animal.
+  설정: item_policy.json 12판 (gatherBan · gatherNoEnchanted · gatherNoModGear · fishingOnlyRelated · fishingKeep · chestNoEnchanted — 모두 기본 켜짐, false 로 끄면 예전대로).
+  TU-1 (질문): 마을에서 OP 없는 사람도 쓰게 할 블록 = 그 블록을 바라보고 `/rtshop plot use` (list · clear) — 3.84 부터 있던 것을 안내.
+  SK-1 (질문): 오프라인 모드에서 스킨이 기본으로 보임 → Skin Restorer(서버 모드) · CustomSkinLoader(클라이언트) · online-mode 되돌리기를 안내, RT Shop 에 넣을지는 **답을 기다림**.
 
 - **(12-01 밤) 3.94.0 — UM-1 정품 UUID ↔ 오프라인 UUID 사이에서 플레이어 기록 옮기기** (worklist 「12-01 저녁 요청」, 작업 가지 v5-next50, 시험 Test394 + CI 의 uuid_seed.py).
   사정: 사용자가 정품인데 인증이 안 되는 친구 때문에 server.properties 의 online-mode 를 false 로 바꿈 → 같은 이름이라도 UUID 가 달라져(정품 4판 → "OfflinePlayer:이름" 의 3판) 화이트리스트에서 거절되고, 들어가도 기록이 남의 것이 됨.
@@ -724,6 +738,13 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 - 강화 정보 창의 "+13% → +17%" 는 모드팩 전체의 스크린샷(81_enhance_ready.png)에서 더하기표가 제대로 보이는 것을 확인.
 
 ## 7. 알아 둘 함정
+
+- **12-02 (3.94.1) 에서 배운 것**:
+  - **지형이 만들어질 때 넣은 엔티티는 EntityJoinLevelEvent 에 loadedFromDisk = true 로 온다** (`PersistentEntitySectionManager.addWorldGenChunkEntities`). "디스크에서 온 것은 건드리지 않는다"는 예외는 월드 생성으로 들어오는 것을 통째로 놓친다.
+  - **전리품 조건에 TOOL 이 있다고 낚시가 아니다** — Spelunkery 의 숫돌 갈기 · 사금 채취(gameplay/grindstone_polishing · sluice …)처럼 모드가 제 기계의 표를 도구 조건으로 연다. 낚시는 표 이름 · 낚시찌 · 낚싯대를 든 사람으로 가린다.
+    Starcatcher(1.20.1)는 도구 칸에 `forge:rods`(막대기 태그) 를 든 손을 넣으려다 보통은 다른 손의 물건(빈 칸일 수도)을 넣는다 — 도구 칸의 물건을 믿지 말 것.
+  - Starcatcher 의 소스는 github.com/wdiscute/starcatcher (가지 1.20.1) — 작업 환경에서 바로 받아 읽을 수 있다 (CurseForge 는 막혀 있어도 GitHub 은 열려 있다).
+  - 전체 모드팩의 화면 점검은 이번에도 한 번 2개가 흔들렸다 (P-14 Crimson Moon 게이지 · V-3 맨손 클릭 — 둘 다 「hit MISS」 꼴의 타이밍 문제, 전리품과 무관).
 
 - **12-01 (3.94.0) 에서 배운 것**:
   - **화이트리스트 · OP · 플레이어 기록은 이름이 아니라 UUID 로 묶인다.** online-mode 가 바뀌면 UUID 가 바뀐다 — 거절 줄의 UUID 셋째 묶음이 4 로 시작하면 정품, 3 이면 오프라인(`UUID.nameUUIDFromBytes("OfflinePlayer:" + 이름)`).
