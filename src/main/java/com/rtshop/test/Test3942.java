@@ -1,7 +1,6 @@
 package com.rtshop.test;
 
 import com.rtshop.land.LandData;
-import com.rtshop.land.LandEvents;
 import com.rtshop.land.LandManager;
 import com.rtshop.rules.LootRules;
 import net.minecraft.core.BlockPos;
@@ -20,11 +19,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.common.util.FakePlayerFactory;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
@@ -36,16 +32,16 @@ import static com.rtshop.test.SelfTest.check;
 
 /**
  * 3.94.2 자체 점검 (사용자 12-02 00:02 SP-1 "rough diamond를 diamond grinder에서 가공하는 방법이 막힌 이유를 찾아줘. 그리고 다시 허용하는 방법도"):
- * 운영자가 /rtshop plot use 로 풀어 준 블록에는 손에 든 것을 쓰는 것도 되는가 (놓거나 붓거나 불을 붙이는 것은 여전히 막히는가),
- * 모드팩에서는 거친 다이아몬드를 다이아몬드 숫돌에 실제로 써 본다 — 토지 밖 / 남의 토지 / 풀어 준 뒤(옛 규칙 · 새 규칙).
+ * 모드팩에서 거친 다이아몬드를 다이아몬드 숫돌에 실제로 써 본다 — 토지 밖 / 남의 토지 / 운영자가 /rtshop plot use 로 풀어 준 뒤 / 주인.
+ * 결과(12-02): 가공을 막는 규칙은 없고 토지 보호가 숫돌 사용을 막는 것이었다 — 숫돌을 풀어 주면 된다 (손에 든 아이템 사용 규칙과는 무관).
+ * CP-1 (01:12): 조사대 나침반이 다녀온 곳을 퀘스트가 끝날 때까지 다시 가리키는가.
  */
 final class Test3942 {
     private Test3942() {
     }
 
     static void run(MinecraftServer server, ServerLevel level, FakePlayer a) {
-        SelfTest.section("3.94.2 (12-02: a hand-held item used on a block the operator opened)");
-        Test389.step("items can be used on an opened block", () -> opened(server, level, a));
+        SelfTest.section("3.94.2 (12-02: polishing on an opened grindstone, the survey compass points to visited places)");
         Test389.step("rough diamonds are polished on a diamond grindstone", () -> polish(server, level, a));
         Test389.step("the survey compass keeps pointing to a visited place until the quest is done", () -> compass(level, a));
     }
@@ -120,55 +116,6 @@ final class Test3942 {
         return l;
     }
 
-    /** {취소됨, 블록 사용 막힘, 아이템 사용 막힘} */
-    private static boolean[] click(FakePlayer p, BlockPos pos, ItemStack hand) {
-        p.setItemInHand(InteractionHand.MAIN_HAND, hand);
-        PlayerInteractEvent.RightClickBlock ev = new PlayerInteractEvent.RightClickBlock(p, InteractionHand.MAIN_HAND, pos,
-                new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
-        LandEvents.onRightClickBlock(ev);
-        p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-        return new boolean[]{ev.isCanceled(), ev.getUseBlock() == Event.Result.DENY, ev.getUseItem() == Event.Result.DENY};
-    }
-
-    private static void opened(MinecraftServer server, ServerLevel level, FakePlayer a) {
-        FakePlayer p = other(level);
-        LandData data = LandData.get(server);
-        String dim = LandManager.dim(level);
-        BlockPos pos = a.blockPosition().offset(300, 3, 300);
-        LandData.Land l = land(server, level, a, pos);
-        level.setBlock(pos.below(), Blocks.STONE.defaultBlockState(), 2);
-        level.setBlock(pos, Blocks.GRINDSTONE.defaultBlockState(), 2);
-        try {
-            boolean[] shut = click(p, pos, new ItemStack(Items.STICK));
-            data.setUsable(dim, pos, true);
-            boolean[] stick = click(p, pos, new ItemStack(Items.STICK)), block = click(p, pos, new ItemStack(Items.COBBLESTONE)), bucket = click(p, pos, new ItemStack(Items.WATER_BUCKET)),
-                    flint = click(p, pos, new ItemStack(Items.FLINT_AND_STEEL)), egg = click(p, pos, new ItemStack(Items.COW_SPAWN_EGG)), bare = click(p, pos, ItemStack.EMPTY);
-            boolean[] next = click(p, pos.east(), new ItemStack(Items.STICK));   // 풀어 준 자리 바로 옆은 그대로 막힌다
-            LandEvents.usableItemUseOffForTest = true;
-            boolean[] old;
-            try {
-                old = click(p, pos, new ItemStack(Items.STICK));
-            } finally {
-                LandEvents.usableItemUseOffForTest = false;
-            }
-            boolean[] owner = click(a, pos, new ItemStack(Items.COBBLESTONE));
-            boolean ok = (shut[0] || (shut[1] && shut[2]))
-                    && !stick[0] && !stick[1] && !stick[2] && !bare[0] && !bare[1]
-                    && block[2] && bucket[2] && flint[2] && egg[2] && !block[1]
-                    && (next[0] || next[2]) && old[2] && !owner[0] && !owner[1] && !owner[2];
-            check("3.94.2 SP-1 on a block the operator opened (/rtshop plot use) a visitor may also use what is in the hand on it (polishing on a grindstone) — "
-                            + "but placing blocks, pouring buckets, lighting fires and spawn eggs stay denied, and the block next to it stays shut",
-                    ok, "shut " + java.util.Arrays.toString(shut) + " stick " + java.util.Arrays.toString(stick) + " block " + java.util.Arrays.toString(block) + " bucket "
-                            + java.util.Arrays.toString(bucket) + " flint " + java.util.Arrays.toString(flint) + " egg " + java.util.Arrays.toString(egg) + " next " + java.util.Arrays.toString(next)
-                            + " old " + java.util.Arrays.toString(old) + " owner " + java.util.Arrays.toString(owner));
-        } finally {
-            data.setUsable(dim, pos, false);
-            level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
-            level.setBlock(pos.below(), Blocks.AIR.defaultBlockState(), 2);
-            data.removeLand(l);
-        }
-    }
-
     /** 거친 다이아몬드를 들고 숫돌을 눌러 본다: "결과 | 손에 남은 수 | 새로 생긴 것". 갈렸으면 앞에 OK. */
     private static String tryPolish(ServerLevel level, FakePlayer p, BlockPos pos, Item rough, boolean sneak) {
         AABB box = new AABB(pos).inflate(5);
@@ -218,7 +165,7 @@ final class Test3942 {
         BlockPos wild = a.blockPosition().offset(320, 3, 300), home = a.blockPosition().offset(300, 3, 320);
         List<String> out = new ArrayList<>();
         LandData.Land l = null;
-        boolean okWild = false, okShut = false, okOpen = false, okOld = false, okOwner = false;
+        boolean okWild = false, okShut = false, okOpen = false, okOwner = false;
         try {
             for (BlockPos pos : List.of(wild, home)) {
                 level.setBlock(pos.below(), Blocks.STONE.defaultBlockState(), 2);
@@ -245,15 +192,6 @@ final class Test3942 {
             okShut = !shut.startsWith("OK");
             out.add("shut " + shut);
             data.setUsable(dim, home, true);
-            LandEvents.usableItemUseOffForTest = true;
-            String old;
-            try {
-                old = tryPolish(level, p, home, rough, sneak);
-            } finally {
-                LandEvents.usableItemUseOffForTest = false;
-            }
-            okOld = old.startsWith("OK");
-            out.add("opened, old rule " + old);
             String open = tryPolish(level, p, home, rough, sneak);
             okOpen = open.startsWith("OK");
             out.add("opened " + open);
@@ -264,7 +202,6 @@ final class Test3942 {
         } catch (Throwable t) {
             out.add("error " + t);
         } finally {
-            LandEvents.usableItemUseOffForTest = false;
             data.setUsable(dim, home, false);
             for (BlockPos pos : List.of(wild, home)) {
                 level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
@@ -272,6 +209,6 @@ final class Test3942 {
             }
             if (l != null) data.removeLand(l);
         }
-        check(name, okWild && okShut && okOpen && okOwner, "wild " + okWild + " shut " + okShut + " openedOld " + okOld + " opened " + okOpen + " owner " + okOwner + " | " + String.join(" | ", out));
+        check(name, okWild && okShut && okOpen && okOwner, "wild " + okWild + " shut " + okShut + " opened " + okOpen + " owner " + okOwner + " | " + String.join(" | ", out));
     }
 }

@@ -282,30 +282,13 @@ public final class LandEvents {
             }
         }
         if (!itemOk && !event.getItemStack().isEmpty()) {
-            // 3.94.2 (SP-1, 사용자 12-02 00:02 "rough diamond를 diamond grinder에서 가공하는 방법이 막힌 이유"): 운영자가 /rtshop plot use 로 풀어 준 블록에는
-            // 손에 든 것을 '쓰는' 것도 된다 — Spelunkery 의 숫돌 가공처럼 아이템을 들고 블록에 쓰는 방식. 놓거나 붓거나 불을 붙이거나 블록을 바꾸는 아이템은 여전히 막는다.
-            boolean opened = !usableItemUseOffForTest && land != null && ZoneUse.picked(level, pos) && handUseOk(event.getItemStack());
-            if (!opened) event.setUseItem(Event.Result.DENY);
+            event.setUseItem(Event.Result.DENY);
         }
         if (storage && land != null) {
             LAST_STORAGE.put(sp.getUUID(), new long[]{pos.getX(), pos.getY(), pos.getZ(), level.getGameTime()});
         } else {
             LAST_STORAGE.remove(sp.getUUID());
         }
-    }
-
-    /** 점검용: 3.94.2 앞처럼 — 풀어 준 블록에도 손에 든 아이템의 사용을 막는다. */
-    public static boolean usableItemUseOffForTest;
-
-    /** 풀어 준 블록에 써도 되는 손의 아이템인가: 무언가를 놓거나(블록 · 생물 · 탈것 · 액자) 붓거나 불을 붙이거나 블록을 바꾸는(도구 · 뼛가루 · 밀랍 · 물병 · 솔) 것이 아닌 것. */
-    public static boolean handUseOk(ItemStack stack) {
-        net.minecraft.world.item.Item i = stack.getItem();
-        return !(i instanceof net.minecraft.world.item.BlockItem || i instanceof BucketItem || i instanceof net.minecraft.world.item.SpawnEggItem
-                || i instanceof net.minecraft.world.item.HangingEntityItem || i instanceof net.minecraft.world.item.ArmorStandItem || i instanceof net.minecraft.world.item.MinecartItem
-                || i instanceof net.minecraft.world.item.BoatItem || i instanceof net.minecraft.world.item.EndCrystalItem || i instanceof net.minecraft.world.item.FlintAndSteelItem
-                || i instanceof net.minecraft.world.item.FireChargeItem || i instanceof net.minecraft.world.item.BoneMealItem || i instanceof net.minecraft.world.item.DiggerItem
-                || i instanceof net.minecraft.world.item.ShearsItem || i instanceof net.minecraft.world.item.HoneycombItem || i instanceof net.minecraft.world.item.PotionItem
-                || i instanceof net.minecraft.world.item.BrushItem || i instanceof net.minecraft.world.item.LeadItem);
     }
 
     /** 문·스위치처럼 눌러서 쓰는 블록인가 (거부 안내를 띄울지 판단하는 용도). */
