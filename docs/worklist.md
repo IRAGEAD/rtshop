@@ -1629,3 +1629,4 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   → 3.93.2 시험이 끝난 뒤 답한다. 기존 안내 docs/town_transplant.md 를 바탕으로, RT Shop 의 설정 · 월드 기록 가운데 함께 옮겨야 하는 것 / 옮기면 안 되는 것을 정리한다.
 - (17:36) TP-3: 사용자 "옮길 범위 설정 파일을 보내줘." → docs/transplant_chunks_island.csv(섬 전체, 권장) · transplant_chunks_wide.csv(마을 + 북쪽 큰 산) · 범위 그림을 파일로 보냄.
 - (18:39) TP-4: 사용자 "진행 기록과 npc 배치 등을 옮기는 방법" → 답함 (세 갈래: 청크와 함께 오는 것 / config/rtshop / 월드 폴더의 data/rtshop_*.dat · playerdata · advancements · stats). docs/town_transplant.md 끝에 적음.
+- (19:01) TP-5 물음: 사용자 "맵과 데이터 파일만 교체한 후 화이트리스트에 있는 내가 서버에 접속하려고 하니 화이트리스트에 없다고 뜨는 오류의 원인이 뭐야?" → RT Shop 은 화이트리스트를 건드리지 않음을 코드로 확인하고, 서버 쪽 원인 후보(whitelist.json 의 UUID 와 접속 UUID 불일치 · 파일이 바뀜/비어 있음 · 서버가 켜진 채 고침)와 확인 방법을 답함.
