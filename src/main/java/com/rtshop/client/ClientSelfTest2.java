@@ -2064,7 +2064,7 @@ final class ClientSelfTest2 {
             shot(mc, "127a_titles");
             mc.setScreen(null);
             onServer(mc, sp -> com.rtshop.rank.Ranks.openRanks(sp));
-            waitTicks(15);
+            waitTicks(40);   // 3.93.2: 15틱으로는 느린 기계에서 창이 뜨기 전에 다음 걸음이 돌았다 (run 46575401450)
         });
         add(mc -> {
             if (mc.screen instanceof RankScreen r) {

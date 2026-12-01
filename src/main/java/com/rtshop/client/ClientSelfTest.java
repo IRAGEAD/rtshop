@@ -513,7 +513,7 @@ public final class ClientSelfTest {
                         check("right-clicking the enhance anvil does not crash", false, t);
                     }
                 }
-                wait = net.minecraftforge.fml.ModList.get().isLoaded("cinematic") ? 120 : 20;
+                wait = net.minecraftforge.fml.ModList.get().isLoaded("cinematic") ? 200 : 20;   // 3.93.2: 120틱으로는 느린 기계에서 장면이 끝나기 전에 다음 걸음이 돌았다 (run 46581449668)
             }
             case 2 -> {
                 boolean open = mc.player.containerMenu instanceof com.rtshop.enhance.EnhanceMenu;

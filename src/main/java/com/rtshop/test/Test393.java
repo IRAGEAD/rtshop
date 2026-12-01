@@ -45,6 +45,7 @@ final class Test393 {
         Test389.step("bosses drop no enchanted books or skill books", () -> bossBooks(level, a));
         Test389.step("the abyss gate is built, repaired and reported", () -> gate(level, a));
         Test389.step("a lost hidden-job tool is handed out again", () -> tools(a));
+        Test389.step("stale one-of-a-kind spots are cleared when the server starts", () -> worldCheck(server, level));
     }
 
     private static void bossBooks(ServerLevel level, FakePlayer a) {
@@ -154,6 +155,56 @@ final class Test393 {
                     BlockPos p = base.offset(x, y, z);
                     if (!level.getBlockState(p).isAir()) level.setBlock(p, Blocks.AIR.defaultBlockState(), 3);
                 }
+    }
+
+    /** 3.93.2 (RV-1): 정해 둔 자리에 모루 · 제단이 없으면(새 월드의 옛 좌표) 지정이 풀리고, 있으면 그대로다. 기준 자리가 블록 속 · 허공이면 알아본다. */
+    private static void worldCheck(MinecraftServer server, ServerLevel level) {
+        WorldRules wr0 = WorldRules.get();
+        WorldRules wr = WorldRules.defaults();
+        WorldRules.setForTest(wr);
+        BlockPos sp = level.getSharedSpawnPos();
+        BlockPos pos = new BlockPos(sp.getX() + 3, Math.min(level.getMaxBuildHeight() - 40, 170), sp.getZ() - 5), side = pos.offset(3, 0, 0);
+        String dim = level.dimension().location().toString();
+        try {
+            for (int y = -9; y <= 22; y++) {
+                level.setBlock(pos.above(y), Blocks.AIR.defaultBlockState(), 3);
+                level.setBlock(side.above(y), Blocks.AIR.defaultBlockState(), 3);
+            }
+            level.setBlock(pos.above(2), com.rtshop.magic.MagicRegistry.ORB.get().defaultBlockState(), 3);
+            wr.anvilSet = true;
+            wr.anvilDim = dim;
+            wr.anvilX = pos.getX();
+            wr.anvilY = pos.getY();
+            wr.anvilZ = pos.getZ();
+            wr.altarSet = true;
+            wr.altarDim = dim;
+            wr.altarX = pos.getX();
+            wr.altarY = pos.getY() + 2;
+            wr.altarZ = pos.getZ();
+            boolean told = com.rtshop.rules.WorldCheck.run(server).stream().anyMatch(n -> n[0].contains("강화 모루") && n[1].contains("Enhancement Anvil"));
+            boolean cleared = !WorldRules.get().anvilSet && WorldRules.get().altarSet;
+            level.setBlock(pos, com.rtshop.enhance.ModEnhance.ANVIL.get().defaultBlockState(), 3);
+            WorldRules.get().anvilSet = true;
+            boolean quiet = com.rtshop.rules.WorldCheck.run(server).stream().noneMatch(n -> n[0].contains("강화 모루") || n[0].contains("룬 제단"));
+            boolean kept = WorldRules.get().anvilSet && WorldRules.get().altarSet;
+            // 기준 자리: 모루 위에 선 자리는 괜찮고, 발밑이 빈 허공 · 돌 두 칸 속은 위험하다
+            level.setBlock(side, Blocks.STONE.defaultBlockState(), 3);
+            level.setBlock(side.above(), Blocks.STONE.defaultBlockState(), 3);
+            boolean stand = !com.rtshop.rules.WorldCheck.unsafe(level, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5);
+            boolean midair = com.rtshop.rules.WorldCheck.unsafe(level, pos.getX() + 0.5, pos.getY() + 20, pos.getZ() + 0.5);
+            boolean buried = com.rtshop.rules.WorldCheck.unsafe(level, side.getX() + 0.5, side.getY(), side.getZ() + 0.5);
+            check("3.93.2 RV-1 at server start a chosen anvil/altar spot with no such block there (a new world's old coordinates) is cleared and the operators are told; a spot that still holds it stays; a town spawn inside blocks or in mid-air is noticed",
+                    told && cleared && quiet && kept && stand && midair && buried,
+                    "told " + told + " cleared " + cleared + " quiet " + quiet + " kept " + kept + " stand " + stand + " midair " + midair + " buried " + buried);
+        } finally {
+            for (int y = -1; y <= 3; y++) {
+                level.setBlock(pos.above(y), Blocks.AIR.defaultBlockState(), 3);
+                level.setBlock(side.above(y), Blocks.AIR.defaultBlockState(), 3);
+            }
+            com.rtshop.rules.WorldCheck.notes().clear();
+            WorldRules.setForTest(wr0);
+            WorldRules.save(wr0);
+        }
     }
 
     private static void tools(FakePlayer a) {
