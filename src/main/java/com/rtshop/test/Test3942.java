@@ -44,6 +44,7 @@ final class Test3942 {
         SelfTest.section("3.94.2 (12-02: polishing on an opened grindstone, the survey compass points to visited places)");
         Test389.step("rough diamonds are polished on a diamond grindstone", () -> polish(server, level, a));
         Test389.step("the survey compass keeps pointing to a visited place until the quest is done", () -> compass(level, a));
+        Test389.step("creatures kept from spawning are also removed when they are already in the world", () -> otters(level, a));
     }
 
     /** CP-1 (사용자 12-02 01:12 "퀘스트를 완료하지 않았으면 조사대 나침반이 위치를 계속해서 알려주게"). */
@@ -91,6 +92,94 @@ final class Test3942 {
             com.rtshop.quest.QuestManager.loaded().quests.remove(q.id);
             com.rtshop.quest.QuestManager.reset(a);
         }
+    }
+
+    /** OT-1 (사용자 12-02 01:24 "수달과 같은 동물들이 야생에서 아예 나오지 않도록"): 저절로 생기지 않게 한 생물은 이미 세계에 있던 것도 불러올 때 지운다. */
+    private static void otters(ServerLevel level, FakePlayer a) {
+        com.rtshop.rules.MobRules.Config c = com.rtshop.rules.MobRules.get();
+        boolean def = com.rtshop.rules.MobRules.fresh().strictAllNoNatural;
+        boolean was = c.strictAllNoNatural, hadCat = c.noNaturalSpawn.contains("minecraft:cat");
+        List<net.minecraft.world.entity.Entity> made = new ArrayList<>();
+        try {
+            c.strictAllNoNatural = true;
+            if (!hadCat) c.noNaturalSpawn.add("minecraft:cat");
+            com.rtshop.rules.MobRules.strictSweep(0);
+            net.minecraft.world.entity.EntityType<net.minecraft.world.entity.animal.Cat> C = net.minecraft.world.entity.EntityType.CAT;
+            net.minecraft.world.entity.animal.Cat wild = C.create(level), pet = C.create(level), named = C.create(level);
+            BlockPos at = a.blockPosition();
+            int i = 0;
+            for (net.minecraft.world.entity.animal.Cat k : List.of(wild, pet, named)) {
+                k.moveTo(at.getX() + 30.5 + 20 * i++, at.getY() + 2, at.getZ() + 0.5, 0F, 0F);
+                made.add(k);
+            }
+            pet.tame(a);
+            named.setCustomName(net.minecraft.network.chat.Component.literal("Tom"));
+            boolean strict = com.rtshop.rules.MobRules.strict(C) && !com.rtshop.rules.MobRules.strict(net.minecraft.world.entity.EntityType.COW);
+            // 저장돼 있던 것을 불러오는 길
+            for (net.minecraft.world.entity.Entity k : made) {
+                com.rtshop.rules.MobRules.onStrictJoin(new net.minecraftforge.event.entity.EntityJoinLevelEvent(k, level, true));
+            }
+            int gone = com.rtshop.rules.MobRules.strictSweep(0);
+            c.strictAllNoNatural = false;
+            boolean off = !com.rtshop.rules.MobRules.strict(C) || c.strictNoWild.contains("minecraft:cat") || c.strictNoWild.contains("minecraft:*");
+            check("3.94.2 OT-1 a creature that is kept from spawning on its own (the pet mods' animals, the pet gacha's creatures) is also removed when a wild one is already in the world "
+                            + "and gets loaded; tamed and named ones stay; mob_rules.json strictAllNoNatural turns it off",
+                    def && strict && gone == 1 && wild.isRemoved() && !pet.isRemoved() && !named.isRemoved() && off,
+                    "default " + def + " strict " + strict + " gone " + gone + " wild " + wild.isRemoved() + " pet kept " + !pet.isRemoved() + " named kept " + !named.isRemoved() + " off " + off);
+        } finally {
+            c.strictAllNoNatural = was;
+            if (!hadCat) c.noNaturalSpawn.remove("minecraft:cat");
+            for (net.minecraft.world.entity.Entity k : made) k.discard();
+        }
+
+        // 모드팩: 진짜 수달 (Critters and Companions)
+        net.minecraft.world.entity.EntityType<?> otter = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation("crittersandcompanions:otter"));
+        String name = "3.94.2 OT-1 the real otter (only in the pack): a wild one loaded with the world is removed, a tamed one stays";
+        if (otter == null || !ForgeRegistries.ENTITY_TYPES.containsKey(new ResourceLocation("crittersandcompanions:otter"))) {
+            check(name, true, "(Critters and Companions not present)");
+            return;
+        }
+        List<net.minecraft.world.entity.Entity> real = new ArrayList<>();
+        String detail = "";
+        boolean ok = false;
+        try {
+            // 그 모드의 생물이 모두 이 규칙을 타는가
+            List<String> not = new ArrayList<>();
+            int kinds = 0;
+            for (net.minecraft.world.entity.EntityType<?> t : ForgeRegistries.ENTITY_TYPES) {
+                ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(t);
+                if (id == null || !id.getNamespace().equals("crittersandcompanions")) continue;
+                net.minecraft.world.entity.Entity e = t.create(level);
+                if (e instanceof net.minecraft.world.entity.Mob) {
+                    kinds++;
+                    if (!com.rtshop.rules.MobRules.strict(t)) not.add(id.getPath());
+                }
+                if (e != null) e.discard();
+            }
+            com.rtshop.rules.MobRules.strictSweep(0);
+            BlockPos at = a.blockPosition();
+            net.minecraft.world.entity.Entity wild = otter.create(level), fresh = otter.create(level), pet = otter.create(level);
+            wild.moveTo(at.getX() + 26.5, at.getY() + 2, at.getZ() + 6.5, 0F, 0F);
+            fresh.moveTo(at.getX() + 26.5, at.getY() + 2, at.getZ() + 10.5, 0F, 0F);
+            pet.moveTo(at.getX() + 26.5, at.getY() + 2, at.getZ() + 40.5, 0F, 0F);
+            real.addAll(List.of(wild, fresh, pet));
+            boolean tamed = false;
+            if (pet instanceof net.minecraft.world.entity.TamableAnimal t) {
+                t.tame(a);
+                tamed = true;
+            }
+            level.addFreshEntity(fresh);
+            level.addFreshEntity(pet);
+            com.rtshop.rules.MobRules.onStrictJoin(new net.minecraftforge.event.entity.EntityJoinLevelEvent(wild, level, true));
+            int gone = com.rtshop.rules.MobRules.strictSweep(0);
+            ok = not.isEmpty() && kinds > 0 && wild.isRemoved() && fresh.isRemoved() && (!tamed || !pet.isRemoved());
+            detail = kinds + " kinds, not strict " + not + " | wild " + wild.isRemoved() + " fresh " + fresh.isRemoved() + " tamed " + tamed + " pet kept " + !pet.isRemoved() + " gone " + gone;
+        } catch (Throwable t) {
+            detail += " | " + t;
+        } finally {
+            for (net.minecraft.world.entity.Entity e : real) e.discard();
+        }
+        check(name, ok, detail);
     }
 
     private static FakePlayer other(ServerLevel level) {

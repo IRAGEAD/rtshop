@@ -88,6 +88,7 @@ final class Test3921 {
         boolean had = c.strictNoWild.contains("minecraft:wolf");
         if (!had) c.strictNoWild.add("minecraft:wolf");
         List<net.minecraft.world.entity.Entity> made = new ArrayList<>();
+        MobRules.strictSweep(0);   // 3.94.2: 앞의 점검이 남긴 것부터 비운다 (이제 펫 뽑기의 생물이 모두 이 규칙을 탄다)
         try {
             // 모드의 소환기가 하는 대로: 만들어서 그냥 세계에 넣는다 (스폰 이벤트 없음)
             net.minecraft.world.entity.animal.Wolf wild = EntityType.WOLF.create(level), pet = EntityType.WOLF.create(level), egg = EntityType.WOLF.create(level),

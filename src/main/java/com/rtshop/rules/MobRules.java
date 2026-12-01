@@ -102,6 +102,12 @@ public final class MobRules {
          */
         public final List<String> strictNoWild = new ArrayList<>(List.of("adorablehamsterpets:*"));
         /**
+         * 3.94.2 (OT-1, 사용자 12-02 01:24 "수달과 같은 동물들이 야생에서 아예 나오지 않도록"): true 면 저절로 생기지 않게 한 생물 전부(noNaturalSpawn 의 펫 모드 생물 +
+         * 펫 뽑기 목록의 생물)를 strictNoWild 처럼 다룬다 — 스폰을 막는 것만으로는 이미 만들어진 지형 · 옮겨 온 지형에 저장돼 있던 것과 지형 생성 때 들어온 것이 남았다.
+         * 세계에 들어오는(불러오는) 순간 주인 없는 야생의 것을 지운다. 남는 것은 strictNoWild 와 같다 (기르는 것 · 뽑기 펫 · 스폰 알 · 양동이 · 이름표 · 줄 …).
+         */
+        public boolean strictAllNoNatural = true;
+        /**
          * 3.87 (사용자 11-29 10:10 "마인크래프트 기본 몹들의 스폰률을 살짝 하향"): 한 사람 둘레에 저절로 생기는 몬스터 수 상한의 배율 (1 = 바닐라 70마리, 0.8 = 56마리).
          * 몬스터 칸은 스폰 시도가 남아돌아 늘 상한까지 차므로, 몹마다 확률로 막는 것으로는 둘레의 수가 거의 줄지 않는다 → 상한을 낮춘다.
          * 모드 몹은 이미 modMobKeep 으로 드물어 둘레의 몬스터는 거의 바닐라 몹이다 (모드 몹도 같은 상한을 쓰므로 함께 조금 줄어든다).
@@ -118,6 +124,7 @@ public final class MobRules {
                     + "bossHealth: 최대 체력이 이 이상이면 보스로 본다. extraBosses: 보스로 볼 몹 ID. "
                     + "neverSpawn: 세계에 아예 나오지 않게 할 몹 ID 또는 '모드ID:*' (기본: spmovesets 의 밤 상인 칸딜과 그 수레). "
                     + "noNaturalSpawn (3.84): 저절로는 생기지 않는 몹 — 펫 모드의 생물 (뽑기 펫 · 새끼 · 스폰 알 · 명령어는 그대로). "
+                    + "strictNoWild (3.92.1) · strictAllNoNatural (3.94.2): strictNoWild 의 생물과, strictAllNoNatural 이 true 면 noNaturalSpawn · 펫 뽑기의 생물 전부는 이미 세계에 있던 야생의 것도 불러올 때 지운다 (기르는 것 · 뽑기 펫 · 스폰 알 · 양동이로 옮긴 것 · 이름표 붙인 것 · 줄에 묶인 것 · 기르는 것 곁의 새끼는 남음). "
                     + "spawn.monsterCapScale (3.87): 한 사람 둘레에 저절로 생기는 몬스터 수 상한의 배율 (1 = 바닐라 70마리, 0.8 = 56마리 — 바닐라 몹이 약 20% 덜 보임). 고친 뒤 /rtshop reload.");
             JsonObject s = new JsonObject();
             s.addProperty("enabled", spawnEnabled);
@@ -146,6 +153,7 @@ public final class MobRules {
             o.add("noNaturalSpawn", arr(noNaturalSpawn));
             o.addProperty("petPoolNoNaturalSpawn", petPoolNoNaturalSpawn);
             o.add("strictNoWild", arr(strictNoWild));
+            o.addProperty("strictAllNoNatural", strictAllNoNatural);
             return o;
         }
     }
@@ -239,6 +247,7 @@ public final class MobRules {
                     c.strictNoWild.clear();
                     list(o, "strictNoWild", c.strictNoWild);
                 }
+                if (o.has("strictAllNoNatural")) c.strictAllNoNatural = o.get("strictAllNoNatural").getAsBoolean();
                 if (!o.has("noNaturalSpawn")) {
                     // 3.84 앞의 파일: hollow 는 줄이지 않던 것(exempt)에서 빼고 60% 로, 난폭한 심연꾼은 5% 로 (운영자가 적은 다른 줄은 그대로)
                     c.spawnExempt.removeIf(x -> x.trim().equalsIgnoreCase("hollow"));
@@ -246,7 +255,7 @@ public final class MobRules {
                     c.keepByName.putIfAbsent("deepling_brute", 0.05);
                 }
                 boolean noCap = !o.has("spawn") || !o.getAsJsonObject("spawn").has("monsterCapScale");
-                if (!o.has("neverSpawn") || !o.has("noNaturalSpawn") || noCap || !o.has("petPoolNoNaturalSpawn") || !o.has("strictNoWild")) {
+                if (!o.has("neverSpawn") || !o.has("noNaturalSpawn") || noCap || !o.has("petPoolNoNaturalSpawn") || !o.has("strictNoWild") || !o.has("strictAllNoNatural")) {
                     // 3.81 앞의 파일: 기본 neverSpawn 을 더해 다시 쓴다 (다른 값은 읽은 그대로). 3.84 앞의 파일: 기본 noNaturalSpawn 도. 3.87 앞의 파일: monsterCapScale 칸
                     Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(c.toJson()), StandardCharsets.UTF_8);
                 }
@@ -322,15 +331,18 @@ public final class MobRules {
     public static final String SPAWN_OK = "rtshop_spawn_ok";
 
     public static boolean strict(EntityType<?> type) {
-        List<String> l = get().strictNoWild;
-        if (l.isEmpty()) return false;
+        Config c = get();
+        List<String> l = c.strictNoWild;
         ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(type);
-        return id != null && (l.contains(id.toString()) || l.contains(id.getNamespace() + ":*"));
+        if (id == null) return false;
+        if (!l.isEmpty() && (l.contains(id.toString()) || l.contains(id.getNamespace() + ":*"))) return true;
+        return c.strictAllNoNatural && noNaturalSpawn(type);   // 3.94.2 (OT-1): 저절로 생기지 않게 한 생물 전부
     }
 
     /** 이 생물은 야생이 아닌 길로 왔는가 (strictNoWild 가 들여보내는 것). */
     public static boolean strictAllowed(net.minecraft.world.entity.Mob m) {
         if (m.getPersistentData().getBoolean(SPAWN_OK) || m.hasCustomName() || m.isNoAi() || m.isPassenger() || m.isVehicle() || m.isLeashed()) return true;
+        if (m instanceof net.minecraft.world.entity.animal.Bucketable b && b.fromBucket()) return true;   // 양동이로 옮겨 풀어 준 것
         for (String t : m.getTags()) if (t.startsWith("rtshop")) return true;
         if (strictOwned(m)) return true;
         // 3.94.1 (HS-1): 새끼라고 그냥 두지 않는다 (야생의 새끼가 그대로 자랐다) — 주인 있는 같은 종 곁에서 태어난 새끼만 남기고, 다 커서도 남도록 표시한다
@@ -372,14 +384,15 @@ public final class MobRules {
      * 3.92.1 (M-1): strictNoWild 의 생물이 세계에 새로 들어오는 순간.
      * 3.94.1 (HS-1, 사용자 12-01 23:15 "햄스터도 아직 그대로 스폰돼. 제대로 막아줘"): 저장돼 있던 것을 불러올 때도 본다 — 지형이 만들어질 때 모드가 넣은 것은
      * 「디스크에서 불러온 것」으로 들어오고(addWorldGenChunkEntities), 3.92.1 앞에 이미 생겨 있던 야생의 것 · 옮겨 온 지형에 들어 있던 것도 그렇다.
-     * TamableAnimal 이 아니어도 동물(Animal)이면 본다 (그 모드의 숨바꼭질 · 던지기용 보조 엔티티는 동물이 아니라 건드리지 않는다).
+     * TamableAnimal 이 아니어도 Mob 이면 본다 (그 모드의 숨바꼭질 · 던지기용 보조 엔티티는 Mob 이 아니라 건드리지 않는다).
      * 그 자리에서 막지 않고 잠깐(5틱) 뒤에 다시 본다 — 그 모드가 펫을 다시 만들어 내면서(던졌다 받기 · 어깨에서 내려놓기 · 숨바꼭질) 주인을 조금 늦게 적어도
      * 사람의 펫이 사라지지 않게. 그때도 주인이 없고 야생이면 지운다 (떨어뜨리는 것 없이).
      */
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onStrictJoin(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
         try {
-            if (event.getLevel().isClientSide() || !(event.getEntity() instanceof net.minecraft.world.entity.animal.Animal m)) return;
+            // 3.94.2 (OT-1): 동물(Animal)만이 아니라 물속 생물(잉어 · 문어 …)도 — 햄스터 모드의 숨바꼭질 · 던지기용 보조 엔티티는 Mob 이 아니라 여전히 건드리지 않는다
+            if (event.getLevel().isClientSide() || !(event.getEntity() instanceof net.minecraft.world.entity.Mob m)) return;
             if (!strict(m.getType()) || strictAllowed(m)) return;
             STRICT_PENDING.add(m);
         } catch (Throwable ignored) {
