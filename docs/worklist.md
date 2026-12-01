@@ -1664,3 +1664,6 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - DH-1 (23:46) "distant horizon: client level loading failed" 오류를 해결하는 방법을 알려 달라. (질문)
 - IK-1 (23:52) 영웅 잉크의 드랍률을 알려 달라. (질문)
 - SP-1 (12-02 00:02) rough diamond 를 diamond grinder(Spelunkery 의 다이아몬드 숫돌)에서 가공하는 방법이 막힌 이유를 찾고, 다시 허용하는 방법을 알려 달라.
+
+## 12-02 새벽 요청 (작업 가지 v5-next52)
+- CP-1 (01:12) 퀘스트를 완료하지 않았으면 조사대 나침반이 위치를 계속 알려 주게 — 지금은 한 번 찾아서 가까이 가면 위치가 다시는 뜨지 않아 불편함.
