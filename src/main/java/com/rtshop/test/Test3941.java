@@ -36,6 +36,7 @@ final class Test3941 {
         Test389.step("fishing, bartering and gifts give no enchanted books or skill books", () -> gather(server, level, a));
         Test389.step("wild chests and fishing give nothing enchanted", () -> enchanted(server, level, a));
         Test389.step("the item list shows what fishing gives", Test3941::list);
+        Test389.step("wild hamsters are removed however they come", () -> hamsters(level, a));
     }
 
     private static LootContext ctx(LootParams p, String table) {
@@ -160,6 +161,118 @@ final class Test3941 {
                         + "the item is taken out whole, plain gear and everything else still comes",
                 rules && bad == 0 && items > 100 && removed > 0 && fishBad == 0 && fishItems > 50,
                 "rules " + rules + " chest items " + items + " enchanted " + bad + " " + seen + " removed " + removed + " | fishing items " + fishItems + " enchanted " + fishBad);
+    }
+
+    /**
+     * HS-1 (사용자 12-01 23:15 "햄스터도 아직 그대로 스폰돼. 제대로 막아줘"): 엄격히 막는 생물은 저장된 것을 불러올 때도(지형이 만들어질 때 모드가 넣은 것이 그렇게 들어온다),
+     * 새끼여도 야생이면 지운다. 기르는 것 · 기르는 것 곁의 새끼 · 기르는 것끼리 낳은 새끼는 남는다. 모드팩에서는 진짜 햄스터로도 본다.
+     */
+    private static void hamsters(ServerLevel level, FakePlayer a) {
+        com.rtshop.rules.MobRules.Config c = com.rtshop.rules.MobRules.get();
+        boolean had = c.strictNoWild.contains("minecraft:wolf");
+        if (!had) c.strictNoWild.add("minecraft:wolf");
+        List<net.minecraft.world.entity.Entity> made = new ArrayList<>();
+        try {
+            net.minecraft.core.BlockPos at = a.blockPosition();
+            net.minecraft.world.entity.EntityType<net.minecraft.world.entity.animal.Wolf> W = net.minecraft.world.entity.EntityType.WOLF;
+            net.minecraft.world.entity.animal.Wolf disk = W.create(level), petDisk = W.create(level), pup = W.create(level), pupHome = W.create(level), born = W.create(level),
+                    mother = W.create(level);
+            // 멀리 떨어진 곳: 디스크에서 온 야생의 어른, 야생의 새끼 / 집: 기르는 어미, 그 곁의 새끼, 디스크에서 온 기르는 것
+            disk.moveTo(at.getX() + 24.5, at.getY() + 2, at.getZ() + 0.5, 0F, 0F);
+            pup.moveTo(at.getX() + 20.5, at.getY() + 2, at.getZ() + 0.5, 0F, 0F);
+            born.moveTo(at.getX() + 28.5, at.getY() + 2, at.getZ() + 20.5, 0F, 0F);
+            mother.moveTo(at.getX() + 0.5, at.getY() + 2, at.getZ() + 2.5, 0F, 0F);
+            pupHome.moveTo(at.getX() + 1.5, at.getY() + 2, at.getZ() + 2.5, 0F, 0F);
+            petDisk.moveTo(at.getX() + 2.5, at.getY() + 2, at.getZ() + 2.5, 0F, 0F);
+            pup.setBaby(true);
+            pupHome.setBaby(true);
+            born.setBaby(true);
+            mother.tame(a);
+            petDisk.tame(a);
+            // 기르는 것끼리 낳은 새끼 (번식 이벤트) — 부모에게서 멀리 떨어져 있어도 남는다
+            com.rtshop.rules.MobRules.onStrictBaby(new net.minecraftforge.event.entity.living.BabyEntitySpawnEvent(mother, petDisk, born));
+            for (net.minecraft.world.entity.Entity w : List.of(disk, petDisk, pup, pupHome, born, mother)) {
+                made.add(w);
+                level.addFreshEntity(w);
+            }
+            com.rtshop.rules.MobRules.strictSweep(0);   // 새로 넣을 때 걸린 것부터 치운다 (disk · petDisk 는 아래에서 '불러온 것'으로 다시 넣는다)
+            boolean freshGone = disk.isRemoved();
+            net.minecraft.world.entity.animal.Wolf disk2 = W.create(level), petDisk2 = W.create(level);
+            disk2.moveTo(at.getX() + 24.5, at.getY() + 2, at.getZ() + 4.5, 0F, 0F);
+            petDisk2.moveTo(at.getX() + 24.5, at.getY() + 2, at.getZ() + 8.5, 0F, 0F);
+            petDisk2.tame(a);
+            made.add(disk2);
+            made.add(petDisk2);
+            // 저장된 것을 불러오는 길: 세계에 들어오는 이벤트가 loadedFromDisk = true 로 온다
+            for (net.minecraft.world.entity.Entity w : List.of(disk2, petDisk2)) {
+                com.rtshop.rules.MobRules.onStrictJoin(new net.minecraftforge.event.entity.EntityJoinLevelEvent(w, level, true));
+            }
+            int gone = com.rtshop.rules.MobRules.strictSweep(0);
+            boolean ok = freshGone && pup.isRemoved() && disk2.isRemoved() && gone == 1
+                    && !petDisk.isRemoved() && !petDisk2.isRemoved() && !mother.isRemoved() && !pupHome.isRemoved() && !born.isRemoved()
+                    && pupHome.getPersistentData().getBoolean(com.rtshop.rules.MobRules.SPAWN_OK) && born.getPersistentData().getBoolean(com.rtshop.rules.MobRules.SPAWN_OK);
+            check("3.94.1 HS-1 a strict no-wild creature is removed when it is loaded from disk too (what a mod's world generation puts in arrives that way) and when it is a wild baby; "
+                            + "tamed ones, a baby beside a tamed one and a baby bred from tamed parents stay (and stay once grown)",
+                    ok, "fresh " + freshGone + " pup " + pup.isRemoved() + " disk " + disk2.isRemoved() + " gone " + gone + " | kept pet " + !petDisk.isRemoved() + " petDisk " + !petDisk2.isRemoved()
+                            + " mother " + !mother.isRemoved() + " pupHome " + !pupHome.isRemoved() + " born " + !born.isRemoved());
+        } finally {
+            for (net.minecraft.world.entity.Entity w : made) w.discard();
+            if (!had) c.strictNoWild.remove("minecraft:wolf");
+        }
+
+        // 모드팩: 진짜 햄스터
+        List<String> kinds = new ArrayList<>();
+        net.minecraft.world.entity.EntityType<?> ham = null;
+        for (net.minecraft.world.entity.EntityType<?> t : ForgeRegistries.ENTITY_TYPES) {
+            ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(t);
+            if (id == null || !id.getNamespace().equals("adorablehamsterpets")) continue;
+            String kind = "?";
+            try {
+                net.minecraft.world.entity.Entity e = t.create(level);
+                kind = e == null ? "null" : (e instanceof net.minecraft.world.entity.TamableAnimal ? "tamable" : e instanceof net.minecraft.world.entity.animal.Animal ? "animal"
+                        : e instanceof net.minecraft.world.entity.Mob ? "mob" : "entity");
+                if (e instanceof net.minecraft.world.entity.animal.Animal && ham == null) ham = t;
+                if (e != null) e.discard();
+            } catch (Throwable th) {
+                kind = "error " + th;
+            }
+            kinds.add(id.getPath() + "=" + kind);
+        }
+        if (kinds.isEmpty()) {
+            check("3.94.1 HS-1 the real hamster (only in the pack): a wild one put into the world or loaded from disk is removed, a tamed one stays", true, "(hamster mod not present)");
+            return;
+        }
+        List<net.minecraft.world.entity.Entity> real = new ArrayList<>();
+        String detail = String.valueOf(kinds);
+        boolean ok = false;
+        try {
+            if (ham != null && com.rtshop.rules.MobRules.strict(ham)) {
+                net.minecraft.core.BlockPos at = a.blockPosition();
+                net.minecraft.world.entity.Entity wild = ham.create(level), wildDisk = ham.create(level), pet = ham.create(level);
+                wild.moveTo(at.getX() + 22.5, at.getY() + 2, at.getZ() + 0.5, 0F, 0F);
+                wildDisk.moveTo(at.getX() + 22.5, at.getY() + 2, at.getZ() + 4.5, 0F, 0F);
+                pet.moveTo(at.getX() + 22.5, at.getY() + 2, at.getZ() + 30.5, 0F, 0F);
+                real.addAll(List.of(wild, wildDisk, pet));
+                boolean tamed = false;
+                if (pet instanceof net.minecraft.world.entity.TamableAnimal t) {
+                    t.tame(a);
+                    tamed = true;
+                }
+                level.addFreshEntity(wild);
+                level.addFreshEntity(pet);
+                com.rtshop.rules.MobRules.onStrictJoin(new net.minecraftforge.event.entity.EntityJoinLevelEvent(wildDisk, level, true));
+                int gone = com.rtshop.rules.MobRules.strictSweep(0);
+                ok = wild.isRemoved() && wildDisk.isRemoved() && (!tamed || !pet.isRemoved());
+                detail += " | wild " + wild.isRemoved() + " disk " + wildDisk.isRemoved() + " tamed " + tamed + " pet kept " + !pet.isRemoved() + " gone " + gone;
+            } else {
+                detail += " | no animal type or not on the strict list";
+            }
+        } catch (Throwable th) {
+            detail += " | " + th;
+        } finally {
+            for (net.minecraft.world.entity.Entity w : real) w.discard();
+        }
+        check("3.94.1 HS-1 the real hamster (only in the pack): a wild one put into the world or loaded from disk is removed, a tamed one stays", ok, detail);
     }
 
     private static void leaks(Map<String, LootRules.Stat> got, boolean fishing, List<String> leaked) {
