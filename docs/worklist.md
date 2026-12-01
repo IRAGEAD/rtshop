@@ -1671,3 +1671,5 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - CP-1 ✔ (3.94.2) 구조물 목표를 이룬 자리를 적어 두고, 나침반이 못 찾은 곳이 없으면 다녀온 곳을 퀘스트가 끝날 때까지 다시 가리킴.
 - DH-1 ✔ 답: 서버 목록의 서버 이름을 영어 · 숫자로(한글 · § 코드가 들면 DH 가 폴더를 못 연다는 보고 — DH GitLab #1284), `.minecraft/Distant_Horizons_server_data/<서버 이름>` 폴더 지우기, 안 되면 latest.log.
 - IK-1 ✔ 답: 영웅 잉크 = 몬스터 처치마다 0.15% (보스 1.5%), item_policy.json mobDrops. 수치는 바꾸지 않음.
+- SU-1 (01:24) rough cinnabar · rough lazurite 같은 아이템은 64개씩 납품해야 구매할 수 있는데, 상인에게 팔 수가 없어서 구매가 아예 막힘 — 해결.
+- OT-1 (01:24) 수달과 같은 동물들이 야생에서 아예 나오지 않게.
