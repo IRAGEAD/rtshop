@@ -1631,3 +1631,5 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - (18:39) TP-4: 사용자 "진행 기록과 npc 배치 등을 옮기는 방법" → 답함 (세 갈래: 청크와 함께 오는 것 / config/rtshop / 월드 폴더의 data/rtshop_*.dat · playerdata · advancements · stats). docs/town_transplant.md 끝에 적음.
 - (19:01) TP-5 물음: 사용자 "맵과 데이터 파일만 교체한 후 화이트리스트에 있는 내가 서버에 접속하려고 하니 화이트리스트에 없다고 뜨는 오류의 원인이 뭐야?" → RT Shop 은 화이트리스트를 건드리지 않음을 코드로 확인하고, 서버 쪽 원인 후보(whitelist.json 의 UUID 와 접속 UUID 불일치 · 파일이 바뀜/비어 있음 · 서버가 켜진 채 고침)와 확인 방법을 답함.
 - (19:03) TP-5 이어서: 사용자가 콘솔의 「[Server thread/WARN] [minecraft/Connection]: handleDisconnection() called twice」 를 알려 옴 → 접속이 거절된 뒤 따라 나오는 바닐라의 경고(원인이 아니라 결과)임을 답하고, 그 바로 윗줄(이름 · UUID · 거절 사유)을 달라고 함.
+- (19:03) TP-5 원인: 사용자가 준 거절 줄의 UUID 1a9cd21c-ded3-3ead-88e4-610cd8778582 = "OfflinePlayer:IM_HUMAN_" 의 오프라인 UUID(3판, 계산으로 확인) → 서버가 지금 online-mode=false 로 돌고 있고 whitelist.json 에는 다른(정품) UUID 가 적혀 있는 것.
+  online-mode 를 전과 같게 되돌리라고 답함 — 그대로 오프라인 UUID 로 들어가면 가방 · Gold · 퀘스트 · 토지 · OP 가 모두 다른 사람으로 잡힌다 (기록이 UUID 로 묶여 있음).
