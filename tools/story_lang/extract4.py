@@ -11,7 +11,7 @@ done = json.load(open(os.path.join(root, 'src', 'main', 'resources', 'rtshop_def
 SOURCES = [
     ('story/StoryConfig.java', None),
     ('story/BossIntros.java', None),
-    ('story/StorySeals.java', ('seal(', '"seal_')),
+    ('story/StorySeals.java', ('seal(', '"seal_', '"minecraft:')),
     ('story/ScyllaClues.java', ('clue(', 'hint(', '"speaker"', '"text"')),
     ('raid/RaidConfig.java', ('t.put(',)),
     ('raid/AbyssWeekly.java', ('t.put(',)),

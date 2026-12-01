@@ -102,6 +102,7 @@ final class Test392 {
         try {
             // 결계가 걸린 구조물은 모두 단계적으로 생기고, 결계는 모두 진짜로 켜져 있다 (표식을 주는 퀘스트가 있다)
             for (StorySeals.Seal s : StorySeals.defaults().values()) {
+                if (s.byQuest) continue;   // 3.92.2: 바닐라의 큰 던전(고대 도시 등)은 생성은 그대로 두고 들어가는 것만 막는다
                 for (String st : s.structures) if (!staged.contains(st)) bad.add(s.flag + ": " + st + " is not staged");
             }
             int on = 0;

@@ -81,6 +81,8 @@ public final class StorySeals {
         public boolean noSummon;
         /** 이 차원(예: minecraft:the_end)으로는 지나갈 수 있는 사람만 건너간다. */
         public String dimension = "";
+        /** 3.92.2: byQuest 결계를 여는 걸음을 직접 적는다 (목표에서 찾은 것에 더해 — 모드팩에서는 그 장소로 보내는 목표가 없는 바다 신전처럼). */
+        public final List<String> openBy = new ArrayList<>();
 
         JsonObject toJson() {
             JsonObject o = new JsonObject();
@@ -102,6 +104,11 @@ public final class StorySeals {
             if (byQuest) o.addProperty("byQuest", true);
             if (noSummon) o.addProperty("noSummon", true);
             if (!dimension.isEmpty()) o.addProperty("dimension", dimension);
+            if (!openBy.isEmpty()) {
+                JsonArray ob = new JsonArray();
+                openBy.forEach(ob::add);
+                o.add("openBy", ob);
+            }
             return o;
         }
 
@@ -119,6 +126,7 @@ public final class StorySeals {
             if (o.has("byQuest")) s.byQuest = o.get("byQuest").getAsBoolean();
             if (o.has("noSummon")) s.noSummon = o.get("noSummon").getAsBoolean();
             if (o.has("dimension")) s.dimension = o.get("dimension").getAsString().trim();
+            if (o.has("openBy")) for (JsonElement e : o.getAsJsonArray("openBy")) s.openBy.add(e.getAsString());
             return s;
         }
     }
@@ -175,6 +183,13 @@ public final class StorySeals {
             {"chesed", "seal_chesed", "암맥이 웅웅거리며 길을 닫는다. 이 돌이 무엇을 받지 못했는지 아직 모른다.", FD + "chesed," + FD + "chesed_boss_spawner", FD + "chesed_arena"},
             {"malkuth", "seal_malkuth", "가라앉은 성채의 문이 꿈쩍도 하지 않는다. 왕을 깨울 때가 아직 아니다.", FD + "malkuth," + FD + "malkuth_boss_spawner", FD + "malkuth_arena"},
             {"geburah", "seal_geburah", "저울의 섬이 당신을 달아 보지 않는다. 법정에 설 차례가 아직 아니다.", FD + "geburah," + FD + "geburah_boss_spawner", FD + "geburah_arena"}};
+
+    /** 3.92.2 (G-1): {이름, 구조물, 막혔을 때의 말, 여는 걸음} — 사용자가 고른 큰 던전 (지옥 요새는 지옥 차원과 함께 열린다: 지옥의 첫 걸음 1_14 가 블레이즈 막대를 요구한다). */
+    public static final String[][] PLACES_3922 = {
+            {"ancient_city", "minecraft:ancient_city", "어둠이 발을 붙든다. 깊은 도시가 아직 당신을 들이지 않는다.", "story_1_31"},
+            {"stronghold", "minecraft:stronghold", "돌문이 닫혀 있다. 이 서가에 들어설 때가 아직 아니다.", "story_1_36"},
+            // 바다 신전: 모드팩에서는 그리로 보내는 목표가 없다(세피라 모드가 없을 때의 대체 장소일 뿐) — 2장의 「가라앉은 성채」 걸음(2_24j)으로 연다
+            {"monument", "minecraft:monument", "물길이 당신을 밀어낸다. 가라앉은 신전에 들어설 때가 아직 아니다.", "story_2_24j"}};
 
     public static Map<String, Seal> defaults() {
         Map<String, Seal> m = new LinkedHashMap<>();
@@ -244,6 +259,19 @@ public final class StorySeals {
         end.byQuest = true;
         end.dimension = "minecraft:the_end";
         m.put("end", end);
+        // 3.92.2 (G-1, 사용자 12-01 10:04 "네더, 엔드, 고대 도시 등은 관련 퀘스트를 받아야만 진입"): 지옥 차원과 큰 던전 — 그리로 보내는 걸음을 받아야 들어간다
+        Seal nether = seal("", "포탈이 차갑다. 아직 불의 바다로 내려갈 때가 아니다.", 20, b());
+        nether.byQuest = true;
+        nether.dimension = "minecraft:the_nether";
+        nether.openBy.add("story_1_14");
+        m.put("nether", nether);
+        for (String[] r : PLACES_3922) {
+            Seal ps = seal("", r[2], 20, b());
+            ps.byQuest = true;
+            ps.structures.add(r[1]);
+            ps.openBy.add(r[3]);
+            m.put(r[0], ps);
+        }
         // 숨은 보스
         Seal s_scylla = seal("seal_scylla", "폭풍이 당신을 알아보지 못한다. 지워진 이름을 먼저 찾아야 한다.", 32, b("cataclysm:scylla"));
         s_scylla.structures.add("cataclysm:acropolis");
@@ -363,7 +391,7 @@ public final class StorySeals {
     private static final Map<Seal, List<String>> QUESTS_OF = new java.util.concurrent.ConcurrentHashMap<>();
     private static volatile Object questsOfFor;
 
-    /** byQuest 결계를 여는 퀘스트: 그 보스를 잡으라는(KILL) 또는 그 차원으로 가라는(DIMENSION) 걸음. 퀘스트를 다시 읽으면 다시 센다. */
+    /** byQuest 결계를 여는 퀘스트: 그 보스를 잡으라는(KILL) · 그 차원으로 가라는(DIMENSION) · 그 구조물로 가라는(STRUCTURE, @자리) 걸음. 퀘스트를 다시 읽으면 다시 센다. */
     public static List<String> questsOf(Seal s) {
         Object now = QuestManager.loaded();
         if (questsOfFor != now) {
@@ -372,10 +400,14 @@ public final class StorySeals {
         }
         return QUESTS_OF.computeIfAbsent(s, k -> {
             List<String> out = new ArrayList<>();
+            for (String id : k.openBy) if (QuestManager.loaded().quests.containsKey(id)) out.add(id);
             for (com.rtshop.quest.QuestDef q : QuestManager.loaded().quests.values()) {
+                if (out.contains(q.id)) continue;
                 for (com.rtshop.quest.QuestDef.Objective ob : q.objectives) {
                     if (ob.type == com.rtshop.quest.QuestDef.Type.KILL && k.bosses.contains(ob.target)
-                            || ob.type == com.rtshop.quest.QuestDef.Type.DIMENSION && !k.dimension.isEmpty() && k.dimension.equals(ob.target)) {
+                            || ob.type == com.rtshop.quest.QuestDef.Type.DIMENSION && !k.dimension.isEmpty() && k.dimension.equals(ob.target)
+                            || ob.type == com.rtshop.quest.QuestDef.Type.STRUCTURE && k.structures.contains(ob.target)
+                            || !ob.at.isEmpty() && k.structures.contains(ob.at)) {   // 3.92.2: 그 구조물로 가라는 · 그 자리에서 할 일이 있는 걸음
                         out.add(q.id);
                         break;
                     }
@@ -625,21 +657,93 @@ public final class StorySeals {
         return false;
     }
 
-    /** 표식 없이 결계 구조물 안에 들어온 사람을 밖으로 민다. */
+    /** 이 사람이 지금 들어가면 안 되는 결계 구조물 안에 서 있으면 그 결계 (지나갈 수 있거나, 퀘스트가 그 자리로 보냈으면 null). */
+    public static Seal blockedHere(ServerPlayer p) {
+        if (p.isCreative() || p.isSpectator()) return null;
+        try {
+            if (p.serverLevel().getChunk(p.blockPosition()).getAllReferences().isEmpty()) return null;   // 이 청크에 걸친 구조물이 없다 (대부분의 자리)
+        } catch (Throwable ignored) {
+        }
+        for (Seal s : get().seals.values()) {
+            if (s.structures.isEmpty() || !active(s) || passes(p, s)) continue;
+            if (structureBox(p, s) == null || ledTo(p, s)) continue;
+            return s;
+        }
+        return null;
+    }
+
+    private static final Map<UUID, double[]> LAST_OUT = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final Map<UUID, String> LAST_OUT_DIM = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final Map<UUID, Integer> INSIDE = new java.util.concurrent.ConcurrentHashMap<>();
+    /** 점검용: 밖으로 돌려보낸 수. */
+    public static int sentBackForTest;
+
+    /** 결계 밖의 땅에 서 있던 마지막 자리를 적어 둔다 (돌려보낼 곳). */
+    public static void noteOutside(ServerPlayer p) {
+        if (!p.onGround()) return;
+        LAST_OUT.put(p.getUUID(), new double[]{p.getX(), p.getY(), p.getZ()});
+        LAST_OUT_DIM.put(p.getUUID(), p.level().dimension().location().toString());
+        INSIDE.remove(p.getUUID());
+    }
+
+    /**
+     * 들어가면 안 되는 결계 구조물 안에 있는 사람을 내보낸다 (1초에 한 번). 먼저 가운데에서 바깥쪽으로 민다.
+     * 3.92.2 (G-1): 미는 것으로 안 나가는 곳(땅속의 고대 도시 · 요새 · 물속의 신전 — 벽에 막힌다)에서는 세 번째(3초)부터 결계 밖에 서 있던 마지막 자리로 돌려보낸다.
+     * 돌려보냈으면 true.
+     */
+    public static boolean eject(ServerPlayer p, net.minecraft.world.level.levelgen.structure.BoundingBox box, Seal s) {
+        net.minecraft.core.BlockPos ctr = box.getCenter();
+        pushAway(p, new Vec3(ctr.getX() + 0.5, p.getY(), ctr.getZ() + 0.5), s);
+        int n = INSIDE.merge(p.getUUID(), 1, Integer::sum);
+        double[] at = LAST_OUT.get(p.getUUID());
+        if (n < 3 || at == null || !p.level().dimension().location().toString().equals(LAST_OUT_DIM.get(p.getUUID()))) return false;
+        if (box.inflatedBy(2).isInside(net.minecraft.core.BlockPos.containing(at[0], at[1], at[2]))) return false;
+        p.stopRiding();
+        p.teleportTo(at[0], at[1], at[2]);
+        if (p.distanceToSqr(at[0], at[1], at[2]) > 4) p.setPos(at[0], at[1], at[2]);   // 접속이 없는 시험용 플레이어
+        p.setDeltaMovement(Vec3.ZERO);
+        p.fallDistance = 0;
+        INSIDE.remove(p.getUUID());
+        sentBackForTest++;
+        return true;
+    }
+
+    /** 표식 없이 결계 구조물 안에 들어온 사람을 밖으로 내보낸다. */
     private static void structureTick(MinecraftServer server, StorySeals c) {
-        for (Seal s : c.seals.values()) {
-            if (s.structures.isEmpty() || !active(s)) continue;
-            for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-                if (p.isCreative() || p.isSpectator() || passes(p, s)) continue;
-                net.minecraft.world.level.levelgen.structure.BoundingBox box = structureBox(p, s);
-                if (box == null) continue;
-                // 지금 퀘스트가 이 구조물로 보냈다면 들어갈 수 있다 (도착 목표·안의 몹 처치 목표)
-                boolean led = false;
-                for (String st : s.structures) led |= QuestManager.questLeadsTo(p, st);
-                if (led) continue;
-                net.minecraft.core.BlockPos ctr = box.getCenter();
-                pushAway(p, new Vec3(ctr.getX() + 0.5, p.getY(), ctr.getZ() + 0.5), s);
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            if (p.isCreative() || p.isSpectator()) continue;
+            Seal s = blockedHere(p);
+            if (s == null) {
+                noteOutside(p);
+                continue;
             }
+            net.minecraft.world.level.levelgen.structure.BoundingBox box = structureBox(p, s);
+            if (box != null) eject(p, box, s);
+        }
+    }
+
+    /** 3.92.2 (G-1): 들어가면 안 되는 결계 구조물 안에서는 블록을 쓰지도(상자 열기) 부수지도 못한다 — 밀려나는 사이에 털어 가지 못하게. */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onUseInside(PlayerInteractEvent.RightClickBlock event) {
+        try {
+            if (!(event.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer && !forceActiveForTest) return;
+            Seal s = blockedHere(p);
+            if (s == null) return;
+            event.setCanceled(true);
+            tell(p, s);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onBreakInside(net.minecraftforge.event.level.BlockEvent.BreakEvent event) {
+        try {
+            if (!(event.getPlayer() instanceof ServerPlayer p) || p instanceof FakePlayer && !forceActiveForTest) return;
+            Seal s = blockedHere(p);
+            if (s == null) return;
+            event.setCanceled(true);
+            tell(p, s);
+        } catch (Throwable ignored) {
         }
     }
 

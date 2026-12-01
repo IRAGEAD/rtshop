@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-12-01 아침 — 3.92.1 까지 배포: 햄스터 직접 소환 차단 · 히든 단서 확률 · 10연 보장 제거 · 성의 펫 · 잠금 건강 점검 / 그 앞 3.92.0: 새 월드의 첫 지형부터 보스 잠금 · 결계 23곳, 야생 상자 · 펫 생물 · 히든 단서 · 맨손 캐기)
+# 이어받기 안내 (2026-12-01 낮 — 3.92.2 까지 배포: 지옥 차원 · 고대 도시 · 요새 · 바다 신전은 그 퀘스트를 받아야 진입 / 그 앞 3.92.1: 햄스터 직접 소환 차단 · 히든 단서 확률 · 10연 보장 제거 · 성의 펫 · 잠금 건강 점검 / 그 앞 3.92.0: 새 월드의 첫 지형부터 보스 잠금 · 결계 23곳, 야생 상자 · 펫 생물 · 히든 단서 · 맨손 캐기)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -27,7 +27,7 @@
 [지금 상태]
 - 배포된 것은 3.92.0 까지야 (main · v5). 3.92.0 = B-1/B-3(보스 건축물 잠금을 새 월드의 첫 지형부터 · Bosses'Rise 5곳 + 세피라 3곳의 잠금과 결계) + L-1 ~ L-6(야생 상자 · 펫 생물 · 히든 단서 · 천장 · 가챠 성소 · 모드 아이템) + Q-1(퀘스트 완료 명령어) + 3.91.2(맨손 캐기).
 - (그 앞) 3.91.1 까지: 3.91.0 = 3.90.5(전체 점검의 오류 수정) + S-1(2장의 끝 = 말쿠트, 3장의 끝 = 게부라), 3.91.1 = 원정대원 이름 리아 → 세나.
-- 새 작업은 main 에서 새 가지 v5-next46 을 만들어서 해 줘.
+- 새 작업은 main 에서 새 가지 v5-next47 을 만들어서 해 줘.
 - 기본 시험의 화면 점검에서 늘 나오는 실패 5건(강화 룬 판 1건 · 마법 뽑기 4건)은 모드가 없는 환경이라 생기는 것이니 그대로 둬.
 
 [이번에 할 일]
@@ -92,6 +92,12 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   - 용어: Surveyor(조사대원), Survey Corps, the Order (of the Embers), Memory Gate, First Flame, Undying Ember, the Chronicle, Ashen Band, Captain Roran, Archivist Isabel, Elder Erwin, Oscar the Fisher, Bram the Smith, Haru the Town Clerk, name tag(명패), Hors, Helvar, Sirok, Skor, Nerakyss, Malkuth, Geburah, Chesed, Belloc, Orel, Isle of Dawn, Underworld Arena, King of the Furnace, Ignited Revenant, tomb chamber, Island of the Scale. "[모드] …" 머리와 `{key:…}` 는 그대로 둡니다.
 
 ## 4. 지금 상태
+
+- **(12-01 낮) 3.92.2 — G-1 「네더, 엔드, 고대 도시 등은 관련 퀘스트를 받아야만 진입」** (worklist 12-01 10:04, 작업 가지 v5-next46). 아침의 답("바닐라 장소는 그대로")을 사용자가 뒤집음; 범위는 물어서 "큰 던전 4곳".
+  seals.json 에 byQuest 결계 넷 추가 (모두 30개): `nether`(dimension minecraft:the_nether — 1_14 「지옥」을 받아야 포탈이 받아 줌), `ancient_city`(1_31) · `stronghold`(1_36) · `monument`(2_24j) — 구조물 결계(생성은 그대로, 들어가는 것만 막음).
+  지옥 요새는 따로 두지 않음: 지옥의 첫 걸음 1_14 가 블레이즈 막대를 요구해 지옥과 함께 열려야 한다. 바다 신전은 모드팩에서는 그리로 보내는 목표가 없어(세피라 모드가 없을 때의 대체 장소) 새 칸 `openBy`(여는 걸음을 직접 적음)로 2_24j 를 적음.
+  `questsOf` 는 이제 STRUCTURE 목표 · 목표의 @자리도 본다. 구조물 결계의 내보내기를 고침: 미는 것으로 안 나가는 곳(땅속 · 물속)에서는 3초째부터 결계 밖에 서 있던 마지막 자리로 돌려보냄(`StorySeals.eject` · `noteOutside`),
+  들어가면 안 되는 결계 구조물 안에서는 블록 쓰기(상자) · 부수기도 막음(`blockedHere` · onUseInside · onBreakInside) — 보스 건축물의 결계에도 똑같이 적용된다. 엔드는 3.92.1 의 `end`(1_37) 그대로. 시험 Test3922.
 
 - **(12-01 아침) 3.92.1 — M-1 ~ M-3 · P-1 · R-1** (worklist 12-01 06:34 ~ 06:44, 작업 가지 v5-next45).
   M-1 햄스터: adorablehamsterpets 는 바이옴 스폰 말고도 **제 소환기(world/gen/CaveHamsterSpawner)** 로 동굴에 직접 넣는다 — 스폰 이벤트(FinalizeSpawn)를 거치지 않아 3.84 의 noNaturalSpawn 이 못 막았다 (ci-inspect/req3921.txt).

@@ -207,8 +207,8 @@ final class Test3921 {
             int gate0 = StorySeals.gateBlockedForTest;
             net.minecraftforge.event.entity.EntityTravelToDimensionEvent go = new net.minecraftforge.event.entity.EntityTravelToDimensionEvent(a, net.minecraft.world.level.Level.END);
             StorySeals.onTravel(go);
-            net.minecraftforge.event.entity.EntityTravelToDimensionEvent nether = new net.minecraftforge.event.entity.EntityTravelToDimensionEvent(a, net.minecraft.world.level.Level.NETHER);
-            StorySeals.onTravel(nether);
+            net.minecraftforge.event.entity.EntityTravelToDimensionEvent nether = new net.minecraftforge.event.entity.EntityTravelToDimensionEvent(a, net.minecraft.world.level.Level.OVERWORLD);
+            StorySeals.onTravel(nether);   // 3.92.2 부터 지옥도 잠긴다 — 잠기지 않은 차원(오버월드)은 그대로
             boolean gate = go.isCanceled() && !nether.isCanceled() && StorySeals.gateBlockedForTest == gate0 + 1;
             QuestManager.forceCompleteChain(a, "story_1_20");
             boolean after20 = !StorySeals.passes(a, wither) && !StorySeals.passes(a, end);
@@ -224,8 +224,8 @@ final class Test3921 {
                     shape && shut && gate && after20 && witherOpen && endOpen,
                     shape + " " + shut + " " + gate + " " + after20 + " " + took21 + "/" + witherOpen + " " + took37 + "/" + endOpen);
             // 옛 seals.json 에도 들어간다 (없는 결계는 이름으로 채운다) · 다른 차원(나선 비경 등)의 같은 몹은 건드리지 않는다
-            check("3.92.1 R-1 the three seals are in the defaults (an installed seals.json gets missing seals by name), 26 seals in all",
-                    StorySeals.defaults().keySet().containsAll(List.of("wither", "warden", "end")) && StorySeals.defaults().size() == 26, StorySeals.defaults().size());
+            check("3.92.1 R-1 the three seals are in the defaults (an installed seals.json gets missing seals by name), 30 seals in all (3.92.2 adds four)",
+                    StorySeals.defaults().keySet().containsAll(List.of("wither", "warden", "end")) && StorySeals.defaults().size() == 30, StorySeals.defaults().size());
         } finally {
             StorySeals.forceActiveForTest = force;
             QuestManager.reset(a);
