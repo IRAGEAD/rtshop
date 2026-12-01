@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-12-01 낮 — 3.92.2 까지 배포: 지옥 차원 · 고대 도시 · 요새 · 바다 신전은 그 퀘스트를 받아야 진입 / 그 앞 3.92.1: 햄스터 직접 소환 차단 · 히든 단서 확률 · 10연 보장 제거 · 성의 펫 · 잠금 건강 점검 / 그 앞 3.92.0: 새 월드의 첫 지형부터 보스 잠금 · 결계 23곳, 야생 상자 · 펫 생물 · 히든 단서 · 맨손 캐기)
+# 이어받기 안내 (2026-12-01 오후 — 3.93.0 까지 배포: 보스 드랍의 인챈트 북 · 스킬북 제거 · 나선 비경 문 짓기/고치기 명령어 · 히든 직업 도구 다시 받기 · 새 모드 3개 확인 / 그 앞 3.92.2: 지옥 차원 · 고대 도시 · 요새 · 바다 신전은 그 퀘스트를 받아야 진입)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -10,7 +10,7 @@
 
 [먼저 읽을 것]
 1. docs/HANDOFF.md — 1절 약속, 2절 올리는 법(시험 · 배포 · jar 받기), 3절 글 생성기, 4절 지금 상태, 7절 함정
-2. docs/worklist.md — 요청 기록 (맨 아래가 최신: 「12-01 오전 요청」 = 3.92.2)
+2. docs/worklist.md — 요청 기록 (맨 아래가 최신: 「12-01 낮 요청」 = 3.93.0)
 3-0. docs/story_s1_plan.md — S-1 (3.91.0) 에서 이야기를 어떻게 바꿨는지 (4절 = 실제로 쓴 것)
 3. docs/review_checklist.md — 내가 직접 확인할 목록
 
@@ -25,14 +25,14 @@
 - 보조 에이전트는 쓰지 마. 칭호 패시브 수치 상향은 취소된 요청이야.
 
 [지금 상태]
-- 배포된 것은 3.92.2 까지야 (main · v5). 11-30 밤 ~ 12-01 낮에 세 판을 냈어:
-  3.92.0 = 보스 건축물 잠금을 새 월드의 첫 지형부터 + Bosses'Rise 5곳 · 세피라 3곳의 잠금과 결계 + 야생 상자 · 펫 생물 · 히든 단서 · 가챠 성소 + 퀘스트 완료 명령어(앞 단계까지) + 맨손 캐기
-  3.92.1 = 햄스터 모드의 직접 소환 차단 · 히든 단서 확률(보스 1% · 낚시 0.1% · 폭풍 0.8%/분 · 높이 100) · 10연 보장 제거 · 성 영역의 펫 · 전체 검토(4장의 막다른 길 · 전리품 규칙 순서 · 잠금 경고 · 위더/워든/엔드 · Iron's Spells 건축물 끄기) · 상자/몹 드랍 아이템 목록
-  3.92.2 = 지옥 차원 · 고대 도시 · 요새 · 바다 신전은 그 퀘스트를 받아야 진입 + NPC 의 시스템 말투 대사 수정
-- 나는 문제 때문에 월드를 새로 만들 예정이야. 새 월드에서 내가 확인한 결과를 알려 주면 거기서부터 이어 가 줘 (docs/review_checklist.md 의 3.92.x 항목).
-- 아직 내 답을 기다리는 것: ① 인챈트 북 · Epic Fight 스킬북을 보스 드랍에서도 뺄지 ② 직업 선행 퀘스트의 조작 안내(「○○ 키를 누르면」 「오른쪽 클릭」)도 세계 안의 말투로 바꿀지
-  ③ 나선 비경 포탈을 직접 설치했을 때 뜬 안내가 무엇이었는지(V-2) ④ 모우지 · 대격변 보스가 진행과 상관없이 나왔던 까닭은 끝내 확인하지 못했어 — 새 월드에서도 나오면 /rtshop staged 결과와 서버 로그를 줄게.
-- 새 작업은 main 에서 새 가지 v5-next47 을 만들어서 해 줘.
+- 배포된 것은 3.93.0 까지야 (main · v5). 12-01 낮에 낸 3.93.0:
+  보스 드랍에서도 인챈트 북 · Epic Fight 스킬북 제거 + 나선 비경 문을 짓거나 고쳐서 여는 명령어(/rtshop abyss portal build)와 설치 안내
+  + 히든 직업 점검(도구를 잃으면 스승에게서 다시 받기) + 새 모드 3개(Fancy World Animations · Punchy! x Tiny Takeover · Cinematic Cookery) 확인
+- 새 모드 3개는 **클라이언트에만** 넣어야 해 (Cinematic Cookery 는 전용 서버에 넣으면 서버가 켜지지 않아). 시험 목록은 .github/scripts/pack_extra.json.
+- 나는 문제 때문에 월드를 새로 만들 예정이야. 새 월드에서 내가 확인한 결과를 알려 주면 거기서부터 이어 가 줘 (docs/review_checklist.md 의 3.93.0 · 3.92.x 항목).
+- 아직 내 답을 기다리는 것: ① 직업 선행 퀘스트의 조작 안내 문구 — 제시안 네 가지(가 · 나 · 다 · 라)를 받았고 내가 고르면 그대로 바꿔 줘 (worklist JQ-1)
+  ② 모우지 · 대격변 보스가 진행과 상관없이 나왔던 까닭은 끝내 확인하지 못했어 — 새 월드에서도 나오면 /rtshop staged 결과와 서버 로그를 줄게.
+- 새 작업은 main 에서 새 가지 v5-next48 을 만들어서 해 줘.
 - 기본 시험의 화면 점검에서 늘 나오는 실패 5건(강화 룬 판 1건 · 마법 뽑기 4건)은 모드가 없는 환경이라 생기는 것이니 그대로 둬.
 - 모드팩 전체 시험의 화면 점검은 가끔 한 건이 시간 때문에 떨어져 (12-01 에 「녹인 항해일지」 읽기 창 · 「진홍의 달」 기력 유지가 한 번씩 — 다시 돌리면 통과). 같은 항목이 두 번 연달아 떨어질 때만 원인을 찾아 줘.
 
@@ -58,7 +58,7 @@
 ## 2. 저장소와 올리는 법
 
 - 저장소: GitHub `IRAGEAD/rtshop` (Forge 1.20.1 모드 "RT Shop"). 배포 가지 **main** (v5 는 main 과 같게 맞춰 둠).
-- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만, 3.92.0 = v5-next44, 3.92.1 = v5-next45, 3.92.2 = v5-next46 → 다음은 v5-next47).
+- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만, 3.92.0 = v5-next44, 3.92.1 = v5-next45, 3.92.2 = v5-next46, 3.93.0 = v5-next47 → 다음은 v5-next48).
   시험이 다 통과하면 `git fetch origin main && git merge-base --is-ancestor FETCH_HEAD HEAD && git push origin HEAD:main` (main 이 조상인지 먼저 확인), 그다음 `git push origin HEAD:v5`.
 - 커밋 메시지 끝에는 그 세션이 알려 주는 귀속 줄(Co-Authored-By …, Claude-Session …)을 붙입니다.
 - **시험(CI)**: `.github/workflows/build.yml` — build(기본 서버·클라이언트 자체 점검, 약 12분) · integration · inspect · fullpack(모드팩 전체에서 점검 + 스크린샷, 약 30~40분).
@@ -98,6 +98,26 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   - 용어: Surveyor(조사대원), Survey Corps, the Order (of the Embers), Memory Gate, First Flame, Undying Ember, the Chronicle, Ashen Band, Captain Roran, Archivist Isabel, Elder Erwin, Oscar the Fisher, Bram the Smith, Haru the Town Clerk, name tag(명패), Hors, Helvar, Sirok, Skor, Nerakyss, Malkuth, Geburah, Chesed, Belloc, Orel, Isle of Dawn, Underworld Arena, King of the Furnace, Ignited Revenant, tomb chamber, Island of the Scale. "[모드] …" 머리와 `{key:…}` 는 그대로 둡니다.
 
 ## 4. 지금 상태
+
+- **(12-01 오후) 3.93.0 — 새 세션의 「이번에 할 일」 다섯 가지** (worklist 「12-01 낮 요청」, 작업 가지 v5-next47, 시험 Test393).
+  **BD-1 보스 드랍**: mob_rules.json `drops.bossNoBooks`(기본 true, 옛 파일에도 그대로 적용) — `MobRules.bossBook`(EnchantedBookItem · epicfight:skillbook)을 보스의 LivingDropsEvent(dropsCleanup)와
+  보스의 전리품표(LootRules.doApply 의 bossTable)에서 뺀다. 보스의 다른 전리품 · 몹이 주운 물건은 그대로. export/loot_items.txt 의 보스 절도 같은 규칙으로 거른다.
+  남겨 둔 것(요청에 없음): 직업 퀘스트 보상의 스킬북(3.86 구르기 · 가드) · 상점/뽑기/마법 뽑기 · 나선 비경의 층 상자(운영자가 정하는 보상).
+  **SA-1 나선 비경의 문**: 사용자가 본 안내 = 「이 문을 … 단 하나의 문으로 정했습니다」(운영자가 여는 블록을 놓으면 뜨던 초록 글) — 즉 놓기는 통과했는데 문이 열리지 않았다.
+  그 모드(ci-inspect 의 src-spiral, AbyssPortalFrame)는 **여는 블록을 놓는 순간에만**, 틀 열여섯 칸의 블록 · 방향 · 위아래가 정확할 때만 연다. 틀 모양을 보여 주던 일지 창은 3.84 부터 꺼 두었다.
+  모드팩 시험으로 확인: 틀이 맞으면 손으로 놓아도(Forge 의 놓기 이벤트 · RT Shop 의 보호를 거쳐) 열린다 → RT Shop 이 막는 것이 아니라 틀이 어긋났던 것으로 본다 (사용자의 월드는 보지 못함).
+  고침: `rules/AbyssGate`(그 모드의 클래스를 부르지 않고 블록 이름 · 속성 글자로) + `/rtshop abyss portal build` — 곁 8칸에 여는 블록이 있으면 그 문의 틀을 고쳐 열고, 없으면 바라보는 쪽 세 칸 앞에 새 문을 지어 연다(바닥 줄은 땅을 갈아 끼움).
+  `WorldRules.operatorPlaced`: 놓은 뒤 열렸는지 보고 알린다 — 열리지 않았으면 노란 안내(명령어 · 직접 짓는 법)만 하고 **단 하나의 문으로 정하지 않는다**, 열렸으면 정한다,
+  정해 둔 문이 따로 살아 있으면 알리기만, 정해 둔 자리에 문이 없으면(치웠거나 다른 월드의 기록 — world_rules.json 은 월드가 아니라 config 에 있다) 새 문으로 옮긴다(`goneAt`).
+  **HJ-1 히든 직업 점검**: 갈림길(4_16 · hidden_jobs_0) → 숨은 때의 확률 → 값 · 시험(이레) → 도구 · 해금 → 인원 한도 → 위조 · 감정 · 거래소 판정까지 코드 · 퀘스트 사슬(audit_story 0) · 자체 점검(3.76 의 12개)이 모두 이어져 있다.
+  찾은 구멍 하나: 도구(위조 도구 꾸러미 · 감정 돋보기)는 마지막 퀘스트의 보상으로 한 번만 받아서 잃어버리면 그 직업의 일을 못 했다 → `HiddenJobs.reissue`(그 길을 끝낸 사람이 도구 없이 럭키/이사벨과 이야기하면 하루 한 번 다시 받음).
+  고치지 않고 알린 것: 인원 한도(2)는 접속하지 않는 사람이 자리를 쥐고 있어도 풀리지 않는다 (jobs.json hiddenJobCap 로 조절) — 사용자가 바라면 "오래 접속하지 않으면 자리를 비움"을 만든다.
+  **MC-1 새 모드 3개** (.github/scripts/pack_extra.json + try_mods.py: 이름으로 찾아 받아 모드팩 시험에 함께 넣고, 켜지지 않으면 빼고 다시 돌리며 extra-mods/report.txt 에 적는다):
+  Fancy World Animations 1.3.10 [1452982, 9777663] 클라이언트 전용 · Punchy! x Tiny Takeover 2.0.5 (모드 ID punchy_puppies) [1580396, 9501569] mods.toml clientSideOnly ·
+  Cinematic Cookery 0.3.0 [1768926, 9492377] — **클라이언트 모드인데 clientSideOnly 표시가 없어 전용 서버에 넣으면 서버가 켜지지 않는다** (NoClassDefFoundError: net/minecraft/client/renderer/MultiBufferSource).
+  세 모드를 넣은 클라이언트의 화면 점검 397 · 셰이더 9 모두 통과. RT Shop 의 코드는 이 모드들 때문에 고친 것이 없다.
+  **JQ-1 조작 안내 문구**: 제시안 네 가지를 사용자에게 보냄 — 고르기 전에는 바꾸지 않는다 (대상: gen_job_quests.py 의 tips 가운데 {key:…} 가 든 12줄 + 대사의 「오른쪽 클릭」 2줄).
+  시험 run 46566812023 (v5-next47): 기본 서버 1121 통과 · 화면 늘 그런 5건, integration 통과, 모드팩 서버 1218 · 화면 397 · 셰이더 9 모두 통과.
 
 - **(12-01 낮) 3.92.2 — G-1 「네더, 엔드, 고대 도시 등은 관련 퀘스트를 받아야만 진입」** (worklist 12-01 10:04, 작업 가지 v5-next46). 아침의 답("바닐라 장소는 그대로")을 사용자가 뒤집음; 범위는 물어서 "큰 던전 4곳".
   seals.json 에 byQuest 결계 넷 추가 (모두 30개): `nether`(dimension minecraft:the_nether — 1_14 「지옥」을 받아야 포탈이 받아 줌), `ancient_city`(1_31) · `stronghold`(1_36) · `monument`(2_24j) — 구조물 결계(생성은 그대로, 들어가는 것만 막음).
@@ -671,6 +691,14 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 - 강화 정보 창의 "+13% → +17%" 는 모드팩 전체의 스크린샷(81_enhance_ready.png)에서 더하기표가 제대로 보이는 것을 확인.
 
 ## 7. 알아 둘 함정
+
+- **12-01 (3.93.0) 에서 배운 것**:
+  - **모드팩에 아직 없는 모드를 시험할 때**: `.github/scripts/pack_extra.json` 에 이름(CurseForge 주소 이름 · Modrinth 이름)을 적으면 모드팩 시험이 받아서 넣는다. 결과는 ci-fullpack-screenshots 의 `extra-mods/report.txt`
+    (어디서 받았는지 · pack_files 에 옮길 [프로젝트, 파일] 번호 · 필요한 모드 · Mixin 대상 · 켜지지 않았으면 그 까닭) 와 `extra-mods/inspect.txt`(바이트코드). 사용자가 모드팩 목록을 다시 주면 pack_files.json 으로 옮기고 pack_extra.json 을 비운다.
+  - **클라이언트 모드가 전용 서버를 죽일 수 있다**: mods.toml 에 `clientSideOnly=true` 가 없는 클라이언트 모드(Cinematic Cookery 0.3.0)는 서버 mods 폴더에 넣으면 켜지다 멈춘다. 새 모드는 서버에도 넣어도 되는지 report.txt 로 먼저 본다.
+  - **이 작업 환경에서는 cfwidget · CurseForge 를 직접 열 수 없다** (사용자의 승인이 필요한데 자리에 없으면 막힌다). 모드 파일을 들여다볼 일은 CI(inspect job · 위의 try_mods.py)에 시킨다.
+  - **다른 모드의 블록을 코드로 놓을 때**: 그 모드의 클래스를 부르지 않고 `getStateDefinition().getProperty(이름)` · `Property.getValue(글자)` 로 상태를 만든다 (`rules/AbyssGate.with`). 블록이 스스로 하는 일(문 열기)은 바닐라 메서드 `setPlacedBy` 를 불러 시킨다.
+  - world_rules.json(단 하나의 문 · 모루 · 제단의 자리)은 **config 폴더**에 있어 월드를 새로 만들어도 옛 좌표가 남는다. 문은 `goneAt` 으로 풀리지만 모루 · 제단은 운영자가 새 것 곁에서 `/rtshop anvil here` · `/rtshop altar here` 를 쳐야 한다.
 
 - **11-30 ~ 12-01 (3.92.x) 에서 배운 것**:
   - 이 작업 환경의 `javac` 문법 점검은 마인크래프트 클래스를 몰라 **형식 오류를 못 잡는다** (정적이 아닌 메서드를 정적으로 부른 것 등) — 진짜 컴파일은 CI 의 build 뿐이다. 새 자바 코드는 한 번에 많이 쌓지 말고 CI 를 일찍 돌린다.
