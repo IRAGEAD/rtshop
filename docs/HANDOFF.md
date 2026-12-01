@@ -103,6 +103,9 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   규칙: **스승의 대사에는 키 · 클릭 · 창 이야기를 넣지 않는다. 조작은 `[모드ID] 이름: {key:…} 키 (덧말)` 꼴의 말투 없는 도움말 줄로 따로.** 새 직업 퀘스트 · 도움말을 쓸 때도 이 규칙을 따른다.
   원본은 `tools/rewrite_job_quests_387.py`(gen_job_quests.py 는 낡아서 돌지 않는다). 열다섯 퀘스트의 intro · 도움말 · 영어(en2/p1260.py). 자바 코드는 바꾸지 않음 (판 번호만).
   그 도구를 돌릴 때의 함정은 7절.
+  시험 run 46575401450 (v5-next48): 기본 서버 통과 · 화면 늘 그런 5건, integration 통과, 모드팩 서버 1218 · 셰이더 9 모두 통과, 화면 397 중 396 —
+  실패 하나는 「the ranking clerk's screen lists every category…」: 순위 창을 열라고 한 뒤 15틱 안에 창이 뜨지 않은 것(그때 지형 생성 경고가 몰림, 바로 다음의 순위 창 점검 넷은 통과). 자바 코드는 3.93.0 과 같고 3.93.0 의 실행에서는 통과 → 시간 때문에 흔들린 것으로 봄.
+  같은 항목이 다음 실행에서도 떨어지면 `ClientSelfTest2` 의 그 걸음 앞 기다림(waitTicks 15)을 늘린다.
 
 - **(12-01 오후) 3.93.0 — 새 세션의 「이번에 할 일」 다섯 가지** (worklist 「12-01 낮 요청」, 작업 가지 v5-next47, 시험 Test393).
   **BD-1 보스 드랍**: mob_rules.json `drops.bossNoBooks`(기본 true, 옛 파일에도 그대로 적용) — `MobRules.bossBook`(EnchantedBookItem · epicfight:skillbook)을 보스의 LivingDropsEvent(dropsCleanup)와
