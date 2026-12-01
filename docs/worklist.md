@@ -1628,3 +1628,4 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - (16:22) TP-2: 사용자 "그리고 마을을 새 맵으로 옮길 때 유의할 점들도 알려줘. 마을은 기존과 같은 좌표에 옮길 예정이야."
   → 3.93.2 시험이 끝난 뒤 답한다. 기존 안내 docs/town_transplant.md 를 바탕으로, RT Shop 의 설정 · 월드 기록 가운데 함께 옮겨야 하는 것 / 옮기면 안 되는 것을 정리한다.
 - (17:36) TP-3: 사용자 "옮길 범위 설정 파일을 보내줘." → docs/transplant_chunks_island.csv(섬 전체, 권장) · transplant_chunks_wide.csv(마을 + 북쪽 큰 산) · 범위 그림을 파일로 보냄.
+- (18:39) TP-4: 사용자 "진행 기록과 npc 배치 등을 옮기는 방법" → 답함 (세 갈래: 청크와 함께 오는 것 / config/rtshop / 월드 폴더의 data/rtshop_*.dat · playerdata · advancements · stats). docs/town_transplant.md 끝에 적음.
