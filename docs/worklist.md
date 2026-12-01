@@ -1663,3 +1663,4 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - HS-1 ✔ (3.94.1) strictNoWild 가 저장된 것을 불러올 때도 보고(지형 생성 때 모드가 넣은 것 · 이미 있던 것 · 옮겨 온 지형의 것), 야생의 새끼도 지움. 기르는 것 곁의 새끼 · 기르는 것끼리 낳은 새끼 · 줄에 묶인 것은 남김.
 - DH-1 (23:46) "distant horizon: client level loading failed" 오류를 해결하는 방법을 알려 달라. (질문)
 - IK-1 (23:52) 영웅 잉크의 드랍률을 알려 달라. (질문)
+- SP-1 (12-02 00:02) rough diamond 를 diamond grinder(Spelunkery 의 다이아몬드 숫돌)에서 가공하는 방법이 막힌 이유를 찾고, 다시 허용하는 방법을 알려 달라.
