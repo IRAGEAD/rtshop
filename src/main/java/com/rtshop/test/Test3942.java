@@ -47,6 +47,54 @@ final class Test3942 {
         SelfTest.section("3.94.2 (12-02: a hand-held item used on a block the operator opened)");
         Test389.step("items can be used on an opened block", () -> opened(server, level, a));
         Test389.step("rough diamonds are polished on a diamond grindstone", () -> polish(server, level, a));
+        Test389.step("the survey compass keeps pointing to a visited place until the quest is done", () -> compass(level, a));
+    }
+
+    /** CP-1 (사용자 12-02 01:12 "퀘스트를 완료하지 않았으면 조사대 나침반이 위치를 계속해서 알려주게"). */
+    private static void compass(ServerLevel level, FakePlayer a) {
+        com.rtshop.quest.QuestManager.reset(a);
+        com.rtshop.quest.QuestDef q = com.rtshop.quest.QuestDef.parse(com.google.gson.JsonParser.parseString(
+                "{\"id\":\"t_compass3942\",\"giver\":\"quest_guide\",\"objectives\":[{\"type\":\"STRUCTURE\",\"target\":\"minecraft:stronghold\",\"text\":\"Hold\"},"
+                        + "{\"type\":\"KILL\",\"target\":\"minecraft:zombie\",\"count\":3}],\"reward\":{\"gold\":1}}").getAsJsonObject());
+        com.rtshop.quest.QuestManager.loaded().quests.put(q.id, q);
+        double x = a.getX(), y = a.getY(), z = a.getZ();
+        ItemStack held = a.getMainHandItem();
+        Item compass = com.rtshop.item.ModItems.SURVEY_COMPASS.get();
+        try {
+            boolean took = com.rtshop.quest.QuestManager.accept(a, q.id, "quest_guide");
+            String[] first = com.rtshop.item.SurveyCompassItem.pickTarget(a);
+            // 그곳에 다녀왔다 (목표는 찼지만 퀘스트는 아직 끝나지 않았다)
+            int[] pg = com.rtshop.quest.QuestManager.progressOf(a, q.id);
+            if (pg != null) pg[0] = 1;
+            com.rtshop.quest.QuestManager.rememberFound(a, q.id, 0);
+            net.minecraft.nbt.CompoundTag place = com.rtshop.quest.QuestManager.foundPlace(a, q.id, 0);
+            String[] again = com.rtshop.item.SurveyCompassItem.pickTarget(a);
+            a.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(compass));
+            a.getCooldowns().removeCooldown(compass);
+            compass.use(level, a, InteractionHand.MAIN_HAND);
+            String here = com.rtshop.item.SurveyCompassItem.lastKeyForTest;
+            a.moveTo(x + 400, y, z, 0F, 0F);   // 멀리 떨어져서 다시 쓴다
+            a.getCooldowns().removeCooldown(compass);
+            compass.use(level, a, InteractionHand.MAIN_HAND);
+            String far = com.rtshop.item.SurveyCompassItem.lastKeyForTest;
+            a.moveTo(x, y, z, 0F, 0F);
+            // 퀘스트를 그만두면(끝내면) 더는 가리키지 않는다
+            com.rtshop.quest.QuestManager.abandon(a, q.id);
+            String[] after = com.rtshop.item.SurveyCompassItem.pickTarget(a);
+            boolean ok = took && first != null && "".equals(first[2]) && again != null && "1".equals(again[2]) && q.id.equals(again[3]) && "0".equals(again[4])
+                    && place != null && place.getInt("x") == net.minecraft.util.Mth.floor(x) && "item.rtshop.survey_compass.again_here".equals(here)
+                    && far.startsWith("item.rtshop.survey_compass.again") && !far.endsWith("_here") && !far.endsWith("_dim") && after == null;
+            check("3.94.2 CP-1 the survey compass keeps pointing to a place already visited while its quest is not finished (the spot is remembered when the objective is met), "
+                            + "and stops once the quest is over",
+                    ok, "took " + took + " first " + (first == null ? "null" : first[2].isEmpty()) + " again " + (again == null ? "null" : again[2]) + " place " + place + " here " + here
+                            + " far " + far + " after " + (after == null));
+        } finally {
+            a.moveTo(x, y, z, 0F, 0F);
+            a.setItemInHand(InteractionHand.MAIN_HAND, held);
+            a.getCooldowns().removeCooldown(compass);
+            com.rtshop.quest.QuestManager.loaded().quests.remove(q.id);
+            com.rtshop.quest.QuestManager.reset(a);
+        }
     }
 
     private static FakePlayer other(ServerLevel level) {

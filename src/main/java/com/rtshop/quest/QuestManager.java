@@ -2105,6 +2105,7 @@ public final class QuestManager {
                 if (pg[i] < ob.count && ob.type != QuestDef.Type.VISIT && reached(p, ob, dim)) {
                     pg[i] = ob.count;
                     touched = true;
+                    if (ob.type == QuestDef.Type.STRUCTURE) rememberFound(p, q.id, i);   // 3.94.2 (CP-1): 나침반이 퀘스트가 끝날 때까지 다시 가리키게
                     continue;
                 }
                 if (ob.type != QuestDef.Type.VISIT || pg[i] >= ob.count || !ob.target.equals(dim)) {
@@ -2217,6 +2218,41 @@ public final class QuestManager {
     /** 아직 꾸지 않은 꿈들 (오래된 것부터). 죽어도 남는 자리에 둔다. */
     public static final String DREAMS = "rtshop_dreams";
     private static final int DREAMS_MAX = 12;
+
+    /** 3.94.2 (CP-1): 찾아간 장소(구조물 목표를 이룬 자리) — "퀘스트ID#목표번호" → {dim, x, y, z}. 죽어도 남는 자리에 둔다. */
+    public static final String FOUND_PLACES = "rtshop_found_places";
+
+    /** 지금 선 자리를 이 구조물 목표의 장소로 적어 둔다. 이미 끝났거나 그만둔 퀘스트의 것은 이때 치운다. */
+    public static void rememberFound(ServerPlayer p, String questId, int index) {
+        try {
+            net.minecraft.nbt.CompoundTag root = persisted(p);
+            net.minecraft.nbt.CompoundTag all = root.getCompound(FOUND_PLACES);
+            Set<String> active = prog(p).active.keySet();
+            for (String k : new ArrayList<>(all.getAllKeys())) {
+                int cut = k.lastIndexOf('#');
+                if (cut <= 0 || !active.contains(k.substring(0, cut))) all.remove(k);
+            }
+            net.minecraft.nbt.CompoundTag t = new net.minecraft.nbt.CompoundTag();
+            t.putString("dim", p.level().dimension().location().toString());
+            t.putInt("x", p.blockPosition().getX());
+            t.putInt("y", p.blockPosition().getY());
+            t.putInt("z", p.blockPosition().getZ());
+            all.put(questId + "#" + index, t);
+            root.put(FOUND_PLACES, all);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 이 구조물 목표를 이룬 자리 {dim, x, y, z} — 적어 둔 것이 없으면(3.94.2 앞에 다녀온 곳) null. */
+    public static net.minecraft.nbt.CompoundTag foundPlace(ServerPlayer p, String questId, int index) {
+        try {
+            net.minecraft.nbt.CompoundTag all = persisted(p).getCompound(FOUND_PLACES);
+            String k = questId + "#" + index;
+            return all.contains(k) ? all.getCompound(k) : null;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
 
     private static net.minecraft.nbt.CompoundTag persisted(ServerPlayer p) {
         net.minecraft.nbt.CompoundTag root = p.getPersistentData();
