@@ -192,7 +192,7 @@ EN = [
     "· The more of you fight, the stronger the boss (see 'Parties'). When you fall, a Boss Retry Ticket can take you back.\n"
     "· The Codex records the stats and drops of bosses you have beaten.",
     # 1239-1240 초보 퀘스트 「첫 사냥」
-    "Monsters come out at night. First, stop by the Equipment Merchant and say hello. I'll mark where the merchant is on the quest notice in the corner of your screen and on your map. The Equipment Merchant only sells gear after you have crafted one yourself and delivered it, so make your first weapon with your own hands. Then defeat 5 monsters and come back. Don't push yourself. There's no shame in running when it's dangerous.",
+    "Monsters come out at night. First, stop by the Equipment Merchant and say hello. I'll tell you the way. The Equipment Merchant only sells gear after you have crafted one yourself and delivered it, so make your first weapon with your own hands. Then defeat 5 monsters and come back. Don't push yourself. There's no shame in running when it's dangerous.",
     "Stop by the Equipment Merchant, then defeat 5 monsters. Any kind will do.",
     # 1241-1250 직업 선행 퀘스트 (장비 상인은 직접 만들어 납품한 장비부터 판다)
     "A swordsman must be able to provide his own blade. Go to the Equipment Merchant and buy a sword. He only sells a sword after you have crafted one yourself and delivered it. Wooden or stone, make one and hand it over first, then buy. Don't pick a dull edge just because it's cheap.\n"

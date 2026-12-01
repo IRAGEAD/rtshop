@@ -1,8 +1,8 @@
 START = 984
 EN = [
     # 984-987 3.85 처음 안내: 「첫 수확」 · 「첫 사냥」 앞에 상인을 찾아가는 목표 (M-32 · M-33)
-    "Next is farming. First, go and find the Crop Merchant. I'll mark where the merchant is on the quest notice in the corner of your screen and on your map. Buy wheat seeds from the merchant, plant them in a field, then harvest the grown wheat and bring it to me. Mind that only seeds bought at the shop can be planted.",
-    "Buy wheat seeds from the Crop Merchant, grow them and bring 8 wheat. The quest notice and your map show where the merchant is.",
+    "Next is farming. First, go and find the Crop Merchant. I'll tell you the way. Buy wheat seeds from the merchant, plant them in a field, then harvest the grown wheat and bring it to me. Mind that only seeds bought at the shop can be planted.",
+    "Buy wheat seeds from the Crop Merchant, grow them and bring 8 wheat. The merchant is where I told you.",
     "Monsters come out at night. First, stop by the Equipment Merchant and get yourself a weapon. I'll mark where the merchant is on the quest notice in the corner of your screen and on your map. Then defeat 5 monsters and come back. Don't push yourself. There's no shame in running when it's dangerous.",
     "Stop by the Equipment Merchant for a weapon, then defeat 5 monsters. Any kind will do.",
     # 988-1007 3.85 직업 선행 퀘스트: 막아 둔 조합법을 알려 주던 글 → 상인에게서 산다 (M-7), 요리사: 식당의 조리 도구 (M-43)
