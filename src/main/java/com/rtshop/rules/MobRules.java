@@ -72,6 +72,11 @@ public final class MobRules {
         public int questMobRadius = 128;
         public boolean dropsEnabled = true;
         public boolean removeWeapons = true, removeSkillBooks = true, removeEnchanted = true, removeModItems = true;
+        /**
+         * 3.93.0 (사용자 12-01 "모든 스킬북과 인챈트북을 보스 드랍에서도 제거"): 보스도 인챈트 북 · Epic Fight 스킬북은 떨어뜨리지 않는다.
+         * 보스의 다른 전리품(제 무기 · 재료)은 그대로. 플레이어가 떨어뜨려 몹이 주운 것은 지우지 않는다.
+         */
+        public boolean bossNoBooks = true;
         /** 남겨 두는 아이템(ID) 또는 모드("모드ID:*"). */
         public final List<String> keepItems = new ArrayList<>();
         /** 최대 체력이 이 값 이상이면 보스로 친다 (0 = 쓰지 않음). */
@@ -108,7 +113,7 @@ public final class MobRules {
                     + "exempt: 이름에 그 글이 들어가면 줄이지 않는다. exemptMods: 줄이지 않는 모드. 보스·구조물 안·스포너·소환은 언제나 그대로. "
                     + "(3.84: hollow 60%, 난폭한 심연꾼 deepling_brute 5%) "
                     + "questMobsFull (3.90.5): 곁(questMobRadius 칸)에 그 몹을 잡는 퀘스트를 진행 중인 사람이 있으면 그 몹은 줄이지 않는다. "
-                    + "drops: 보스가 아닌 몹의 드랍에서 무기·스킬북·인챈트·모드 아이템을 뺀다. keepItems: 남길 아이템 ID 또는 '모드ID:*'. 퀘스트가 건네 달라는 아이템은 자동으로 남는다. "
+                    + "drops: 보스가 아닌 몹의 드랍에서 무기·스킬북·인챈트·모드 아이템을 뺀다. bossNoBooks (3.93): 보스의 드랍에서도 인챈트 북과 Epic Fight 스킬북은 뺀다. keepItems: 남길 아이템 ID 또는 '모드ID:*'. 퀘스트가 건네 달라는 아이템은 자동으로 남는다. "
                     + "bossHealth: 최대 체력이 이 이상이면 보스로 본다. extraBosses: 보스로 볼 몹 ID. "
                     + "neverSpawn: 세계에 아예 나오지 않게 할 몹 ID 또는 '모드ID:*' (기본: spmovesets 의 밤 상인 칸딜과 그 수레). "
                     + "noNaturalSpawn (3.84): 저절로는 생기지 않는 몹 — 펫 모드의 생물 (뽑기 펫 · 새끼 · 스폰 알 · 명령어는 그대로). "
@@ -131,6 +136,7 @@ public final class MobRules {
             d.addProperty("removeSkillBooks", removeSkillBooks);
             d.addProperty("removeEnchanted", removeEnchanted);
             d.addProperty("removeModItems", removeModItems);
+            d.addProperty("bossNoBooks", bossNoBooks);
             d.add("keepItems", arr(keepItems));
             o.add("drops", d);
             o.addProperty("bossHealth", bossHealth);
@@ -220,6 +226,7 @@ public final class MobRules {
                     if (d.has("removeSkillBooks")) c.removeSkillBooks = d.get("removeSkillBooks").getAsBoolean();
                     if (d.has("removeEnchanted")) c.removeEnchanted = d.get("removeEnchanted").getAsBoolean();
                     if (d.has("removeModItems")) c.removeModItems = d.get("removeModItems").getAsBoolean();
+                    if (d.has("bossNoBooks")) c.bossNoBooks = d.get("bossNoBooks").getAsBoolean();
                     list(d, "keepItems", c.keepItems);
                 }
                 if (o.has("bossHealth")) c.bossHealth = Math.max(0, o.get("bossHealth").getAsDouble());
@@ -528,6 +535,14 @@ public final class MobRules {
                 && s.getMaxStackSize() == 1 && !(s.getItem() instanceof net.minecraft.world.item.ArmorItem) && !(s.getItem() instanceof net.minecraft.world.item.ShieldItem);
     }
 
+    /** 3.93.0: 보스도 떨어뜨리지 않는 책인가 (인챈트 북 · Epic Fight 스킬북). drops.bossNoBooks 가 꺼져 있으면 언제나 false. */
+    public static boolean bossBook(ItemStack s) {
+        if (s.isEmpty() || !get().bossNoBooks) return false;
+        if (s.getItem() instanceof EnchantedBookItem) return true;
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(s.getItem());
+        return id != null && id.toString().equals(com.rtshop.magic.MagicSkills.BOOK);
+    }
+
     /** 보스가 아닌 몹이 이 물건을 떨어뜨려도 되는가. */
     public static boolean dropAllowed(ItemStack s) {
         Config c = get();
@@ -593,6 +608,9 @@ public final class MobRules {
         }
     }
 
+    /** 점검용: 보스의 드랍에서 뺀 책의 수. */
+    public static int bossBooksRemovedForTest;
+
     private static void dropsCleanup(LivingDropsEvent event) {
         try {
             LivingEntity e = event.getEntity();
@@ -611,6 +629,12 @@ public final class MobRules {
             }
             final List<ItemStack> pickedNow = picked0 == null ? List.of() : picked0;
             event.getDrops().removeIf(d -> ItemPolicy.lootListed(d.getItem()) && pickedNow.stream().noneMatch(h -> ItemStack.isSameItemSameTags(h, d.getItem())));
+            // 3.93.0: 보스도 인챈트 북 · 스킬북은 떨어뜨리지 않는다 (전리품표든 코드든). 몹이 주운 물건(플레이어의 것)은 그대로.
+            if (isBoss) {
+                int before = event.getDrops().size();
+                event.getDrops().removeIf(d -> bossBook(d.getItem()) && pickedNow.stream().noneMatch(h -> ItemStack.isSameItemSameTags(h, d.getItem())));
+                bossBooksRemovedForTest += before - event.getDrops().size();
+            }
             if (!get().dropsEnabled || isBoss) return;
             List<ItemStack> held;
             synchronized (PICKED) {

@@ -948,6 +948,26 @@ jobs:
           key: pack-${{ hashFiles('.github/scripts/pack_files.json', '.github/scripts/pack_overrides.json') }}-v2
       - name: Download the pack's mods
         run: python3 .github/scripts/fullpack.py .github/scripts/pack_files.json packcache server/mods "$SKIP_MODS" .github/scripts/pack_overrides.json
+      - name: Extra mods the user is adding (3.93 MC-1, pack_extra.json)
+        # 모드팩 목록에 아직 없는 모드를 이름으로 찾아 받아 함께 시험한다. 서버 · 클라이언트가 이 모드들 때문에 켜지지 않으면 빼고 다시 돌린다 (extra/report.txt 에 적음).
+        run: |
+          mkdir -p extra
+          python3 .github/scripts/try_mods.py .github/scripts/pack_extra.json packcache extra > extra/try.log 2>&1 || echo "try_mods failed"
+          cat extra/report.txt 2>/dev/null | cut -c1-400 | head -n 200 || cat extra/try.log
+          cp extra/server/*.jar server/mods/ 2>/dev/null || true
+          # 들여다보기: 서버 쪽 · 패킷 · 이벤트 · Mixin 클래스의 바이트코드
+          {
+            for J in extra/client/*.jar extra/held/*.jar; do
+              [ -f "$J" ] || continue
+              echo "################ $J"
+              rm -rf /tmp/xj && mkdir -p /tmp/xj && (cd /tmp/xj && unzip -q -o "$GITHUB_WORKSPACE/$J" 2>/dev/null || true)
+              (cd /tmp/xj && find . -name '*.class' | sort | head -n 600)
+              for c in $(cd /tmp/xj && find . -name '*.class' | grep -i -E 'network|packet|payload|server|mixin|event|handler|carry|pickup|pick_up|station|scene|common|compat' | sort | head -n 90); do
+                echo "######## $c"; (cd /tmp/xj && javap -p -c -constants "$c" 2>&1 | grep -E 'class |interface |Method|Field|invoke|ldc|^  [a-z].*\(' | cut -c1-230 | head -n 160)
+              done
+            done
+          } > extra/inspect.txt 2>&1 || true
+          wc -c extra/inspect.txt || true
       - name: Install Forge server
         run: |
           cd server
@@ -972,6 +992,24 @@ jobs:
           done
           sleep 20
           pkill -x java || true
+          # 3.93 MC-1: 더한 모드 때문에 서버가 켜지지 않았으면 (결과 파일이 없음) 그 까닭을 적고, 더한 모드를 빼고 한 번 더 돌린다
+          if ! grep -q "^RESULT" rtshop-selftest.txt 2>/dev/null && ls ../extra/server/*.jar > /dev/null 2>&1; then
+            { echo ""; echo "==== SERVER did not finish with the extra mods — removed them and ran again. What the log said:"; grep -A18 "Loading errors encountered\|Missing or unsupported mandatory dependencies\|Failed to start the minecraft server\|Mod loading has failed" server.log | grep -v "^\s*at " | cut -c1-300 | head -n 60; grep -n -i "Exception\|Caused by" server.log | cut -c1-300 | head -n 40; } >> ../extra/report.txt
+            cp server.log ../extra/server-with-extras.log
+            for f in ../extra/server/*.jar; do rm -f "mods/$(basename "$f")"; done
+            rm -rf world rtshop-selftest.txt
+            bash run.sh nogui > server.log 2>&1 &
+            for i in $(seq 1 90); do
+              sleep 10
+              if grep -q "^RESULT" rtshop-selftest.txt 2>/dev/null; then echo "self-test (without the extra mods) finished after $((i*10))s"; break; fi
+              if grep -q "Failed to start the minecraft server" server.log 2>/dev/null; then break; fi
+              if ! pgrep -x java > /dev/null; then break; fi
+            done
+            sleep 20
+            pkill -x java || true
+          elif ls ../extra/server/*.jar > /dev/null 2>&1; then
+            { echo ""; echo "==== SERVER: started and ran the self-test with the extra mods ($(ls ../extra/server | tr '\n' ' '))"; grep -n -i -E "fwa|punchy|tiny.?takeover|cinematic.?cook" server.log | grep -i -E "error|exception|warn|fail|conflict" | cut -c1-300 | head -n 60; } >> ../extra/report.txt
+          fi
           echo "----- loading errors -----"
           grep -A14 "Loading errors encountered" server.log | grep -v "^\s*at " | cut -c1-260 | head -n 24 || true
           echo "----- self-test -----"
@@ -993,6 +1031,7 @@ jobs:
           # Chunky 도 넣는다: Distant Horizons 와 함께 세계를 열 때 튕기던 것을 RT Shop 3.70.0 이 막는다 (전에는 모드팩의 dhcompat 이 막았다)
           while IFS= read -r f; do [ -n "$f" ] && cp "packcache/$f" client/mods/; done < packcache/client_mods.txt
           cp jar/*.jar client/mods/
+          cp extra/client/*.jar client/mods/ 2>/dev/null || true   # 3.93 MC-1: 사용자가 더하는 모드
           cp -r server/world client/saves/rtshoptest
           rm -f client/saves/rtshoptest/session.lock
           printf 'onboardAccessibility:false\ntutorialStep:none\nskipMultiplayerWarning:true\njoinedFirstServer:true\npauseOnLostFocus:false\nguiScale:3\nrenderDistance:2\nsimulationDistance:5\nmaxFps:30\ngraphicsMode:0\nao:false\nnarrator:0\nsoundCategory_master:0.0\nlang:ko_kr\n' > client/options.txt
@@ -1000,6 +1039,19 @@ jobs:
           (sleep 1700; pkill -9 -f "rtshop.clienttest"; pkill -9 -f Xvfb; pkill -9 -f xvfb-run) > /dev/null 2>&1 &   # 감시: 시간 제한이 듣지 않고 멈춰 버리는 일이 있었다
           (timeout -k 20 1500 xvfb-run -a -s "-screen 0 1280x720x24" portablemc --main-dir "$PWD/mc" --work-dir "$PWD/client" start forge:$FORGE_VER -u Dev --jvm "$JAVA_HOME/bin/java" --jvm-args "-Xmx9G -Drtshop.clienttest=true" --resolution 1280x720 > client.log 2>&1) || echo "client exit code $?"
           pkill -9 -f "rtshop.clienttest" || true
+          # 3.93 MC-1: 더한 모드를 넣은 클라이언트가 결과를 하나도 남기지 못했으면 (켜지다 튕김) 까닭을 적고, 빼고 한 번 더
+          if [ ! -s client/rtshop-clienttest.txt ] && ls extra/client/*.jar > /dev/null 2>&1; then
+            { echo ""; echo "==== CLIENT left no result with the extra mods — removed them and ran again. What the logs said:"; tail -n 40 client/logs/latest.log 2>/dev/null | cut -c1-300; for f in client/crash-reports/*.txt; do [ -f "$f" ] && grep -E "^Description:|^java\.|^net\.|^Caused by|Suspected Mods|Mod File:|Failure message:|Exception message:|^\tat " "$f" | cut -c1-240 | head -n 40; done; grep -A14 "Loading errors encountered\|Missing or unsupported mandatory" client/logs/latest.log 2>/dev/null | grep -v "^\s*at " | cut -c1-300 | head -n 40; } >> extra/report.txt
+            cp client/logs/latest.log extra/client-with-extras.log 2>/dev/null || true
+            mkdir -p extra/crash && mv client/crash-reports/*.txt extra/crash/ 2>/dev/null || true
+            for f in extra/client/*.jar; do rm -f "client/mods/$(basename "$f")"; done
+            pkill -f "sleep 1700" || true
+            (sleep 1700; pkill -9 -f "rtshop.clienttest"; pkill -9 -f Xvfb; pkill -9 -f xvfb-run) > /dev/null 2>&1 &
+            (timeout -k 20 1500 xvfb-run -a -s "-screen 0 1280x720x24" portablemc --main-dir "$PWD/mc" --work-dir "$PWD/client" start forge:$FORGE_VER -u Dev --jvm "$JAVA_HOME/bin/java" --jvm-args "-Xmx9G -Drtshop.clienttest=true" --resolution 1280x720 > client.log 2>&1) || echo "client exit code $?"
+            pkill -9 -f "rtshop.clienttest" || true
+          elif ls extra/client/*.jar > /dev/null 2>&1; then
+            { echo ""; echo "==== CLIENT: ran the screen test with the extra mods ($(ls extra/client | tr '\n' ' ')) — $(head -n 1 client/rtshop-clienttest.txt | cut -c1-200)"; grep -n -i -E "fwa|fancy.?world|punchy|tiny.?takeover|cinematic.?cook" client/logs/latest.log | grep -i -E "error|exception|fail|conflict|crash" | cut -c1-300 | head -n 80; } >> extra/report.txt
+          fi
           echo "----- last lines of the client log -----"
           tail -n 25 client/logs/latest.log 2>/dev/null | cut -c1-300 || tail -n 25 client.log | cut -c1-300
           echo "----- client result -----"
@@ -1050,6 +1102,14 @@ jobs:
             client/logs/shadertest-*.log
             client/crash-reports
           if-no-files-found: ignore
+      - name: Extra mods report (3.93 MC-1)
+        if: always()
+        run: |
+          mkdir -p /tmp/fpshots/extra-mods
+          cp extra/report.txt extra/inspect.txt extra/try.log extra/server-with-extras.log extra/client-with-extras.log /tmp/fpshots/extra-mods/ 2>/dev/null || true
+          cp -r extra/crash /tmp/fpshots/extra-mods/ 2>/dev/null || true
+          ls -la extra/server extra/client extra/held > /tmp/fpshots/extra-mods/files.txt 2>&1 || true
+          tail -n 60 extra/report.txt 2>/dev/null | cut -c1-300 || true
       - name: Share full-pack screenshots (test branches only)
         if: always() && github.ref != 'refs/heads/main'
         run: |

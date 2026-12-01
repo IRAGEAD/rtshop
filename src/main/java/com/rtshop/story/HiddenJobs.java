@@ -47,7 +47,7 @@ public final class HiddenJobs {
     public static final String FORGER_TRIAL = "hidden_forger_2", INSPECTOR_TRIAL = "hidden_inspector_2";
     /** 선택을 하는 퀘스트 (4장의 받침대 · 그 전에 마친 사람의 기록관 퀘스트). */
     public static final String CHOICE_QUEST = "story_4_16", MAKEUP_QUEST = "hidden_jobs_0";
-    private static final String NIGHT_TAG = "rtshop_hj_night", RAIN_TAG = "rtshop_hj_rain", FAIL_TAG = "rtshop_hj_fail_";
+    private static final String NIGHT_TAG = "rtshop_hj_night", RAIN_TAG = "rtshop_hj_rain", FAIL_TAG = "rtshop_hj_fail_", TOOL_TAG = "rtshop_hj_tool_";
     private static final Random RNG = new Random();
     /** 점검용: 다음 굴림 (null = 무작위) · 시계를 미는 몫(ms). */
     public static volatile Double testRoll;
@@ -163,6 +163,10 @@ public final class HiddenJobs {
 
     /** 밝힘을 고른 사람: 비 오는 날 기록관과 이야기하면 하루에 한 번 굴린다 (Dialogue 가 부른다). */
     public static boolean talkedTo(ServerPlayer p, String npcKey) {
+        try {
+            reissue(p, npcKey);   // 3.93.0: 잃어버린 도구
+        } catch (Throwable ignored) {
+        }
         if (!"quest_order_archivist".equals(npcKey) || !QuestManager.hasFlag(p, REVEAL) || QuestManager.hasFlag(p, INSPECTOR_SEEN)) return false;
         if (!p.server.overworld().getLevelData().isRaining()) return false;   // 비가 오는 날 (빗줄기가 짙어지기를 기다리지 않는다)
         long day = Math.floorDiv(now(), 86_400_000L);
@@ -170,6 +174,32 @@ public final class HiddenJobs {
         p.getPersistentData().putLong(RAIN_TAG, day + 1);
         if (roll() >= JobConfig.get().hiddenRainChance) return false;
         return inspectorSeen(p);
+    }
+
+    /**
+     * 3.93.0 (HJ-1 점검에서 찾은 구멍): 위조 도구 꾸러미 · 감정 돋보기는 마지막 퀘스트의 보상으로 한 번만 받았다 — 잃어버리면(죽음 · 용암 · 버림) 그 직업의 일을 다시는 할 수 없었다.
+     * 그 길을 끝낸 사람(unlock_job_* 표식)이 도구 없이 그 길의 스승(위조자: 행운 상인 · 조사관: 기록관)과 이야기하면 다시 받는다 — 가방 · 엔더 상자에 없을 때만, 하루 한 번.
+     * 도구는 그 직업인 사람 손에서만 듣기 때문에 여벌이 돌아다녀도 해가 없다.
+     */
+    public static boolean reissue(ServerPlayer p, String npcKey) {
+        boolean forger;
+        if ("gacha".equals(npcKey)) forger = true;
+        else if ("quest_order_archivist".equals(npcKey)) forger = false;
+        else return false;
+        if (!QuestManager.hasFlag(p, forger ? "unlock_job_forger" : "unlock_job_investigator")) return false;
+        net.minecraft.world.item.Item tool = forger ? com.rtshop.item.ModItems.FORGER_KIT.get() : com.rtshop.item.ModItems.APPRAISAL_LOUPE.get();
+        if (p.getInventory().countItem(tool) > 0 || p.getEnderChestInventory().countItem(tool) > 0) return false;
+        String tag = TOOL_TAG + (forger ? "forger" : "inspector");
+        long day = Math.floorDiv(now(), 86_400_000L);
+        if (p.getPersistentData().getLong(tag) == day + 1) return false;
+        p.getPersistentData().putLong(tag, day + 1);
+        net.minecraft.world.item.ItemStack st = new net.minecraft.world.item.ItemStack(tool);
+        if (!p.getInventory().add(st)) p.drop(st, false);
+        say(p, StoryText.pick(p, forger ? "(럭키가 서랍 셋째 칸에서 꾸러미를 하나 더 꺼낸다. \"잃어버렸어? 그 사람이 여벌을 남겨 뒀다구. 이번엔 잘 챙기라구!\")"
+                        : "(이사벨이 서랍 안쪽에서 돋보기를 하나 더 꺼낸다. \"기록관은 늘 여벌을 둬요. 이번엔 잃어버리지 마세요.\")",
+                forger ? "(Lucky takes another roll out of the third drawer. \"Lost it? That one left a spare, y'know. Hold on to it this time!\")"
+                        : "(Isabel takes another loupe from the back of the drawer. \"An archivist always keeps a spare. Please don't lose this one.\")"), ChatFormatting.GOLD);
+        return true;
     }
 
     /** 밝힘을 고른 사람이 거래소의 봉랍 확인으로 위조 증서를 처음 밝혀냈다 (Forgery.check 가 부른다). */

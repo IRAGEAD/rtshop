@@ -1,0 +1,5 @@
+[
+ {"name": "Fancy World Animations", "curseforge": ["fwa"], "modrinth": ["IAzUFvS6", "fwa"], "side": "client"},
+ {"name": "Punchy! x Tiny Takeover", "curseforge": ["punchy-x-tiny-takeover", "tiny-takeover-x-punchy", "punchy-tiny-takeover", "punchy-puppies"], "modrinth": ["tiny-takeover-x-punchy"], "side": "both"},
+ {"name": "Cinematic Cookery", "curseforge": ["cinematic-cookery"], "modrinth": ["cinematic-cookery"], "side": "both"}
+]

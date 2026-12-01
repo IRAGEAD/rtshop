@@ -244,6 +244,7 @@ public class LootRules extends LootModifier {
                 }
                 final boolean bt = bossTable;
                 loot.removeIf(s -> ItemPolicy.lootBanned(s, bt));
+                if (bt) loot.removeIf(MobRules::bossBook);   // 3.93.0: 보스의 전리품표에서도 인챈트 북 · 스킬북은 뺀다
                 if (wildContainer(ctx)) {   // 3.92.0 (L-1): 야생의 상자에서는 모드 장비 · 인챈트 북 · 스킬북이 나오지 않는다
                     int before = loot.size();
                     loot.removeIf(ItemPolicy::chestBanned);
@@ -436,7 +437,7 @@ public class LootRules extends LootModifier {
                     boolean isBoss = MobRules.boss(probe);
                     probe.discard();
                     // 몹이 죽을 때 한 번 더 거르는 규칙(MobRules.dropsCleanup)까지: 보스가 아니면 dropAllowed, 모두에게 extreme · lootListed
-                    Map<String, Stat> got = sample(level, id, n, false, st -> !ItemPolicy.extreme(st) && !ItemPolicy.lootListed(st) && (isBoss || MobRules.dropAllowed(st)));
+                    Map<String, Stat> got = sample(level, id, n, false, st -> !ItemPolicy.extreme(st) && !ItemPolicy.lootListed(st) && (isBoss ? !MobRules.bossBook(st) : MobRules.dropAllowed(st)));
                     if (isBoss) bossTables++;
                     else mobTables++;
                     for (String item : got.keySet()) (isBoss ? boss : mob).computeIfAbsent(item, k -> new java.util.TreeSet<>()).add(eid.toString());
@@ -456,7 +457,7 @@ public class LootRules extends LootModifier {
         out.add("# 여기 없는 길: 낚시 · 블록을 캐서 나오는 것 · 고고학 · 주민 선물 · 퀘스트/뽑기/상점 · 나선 비경의 층 상자. 주문 쓰는 몹은 낮은 확률로 낮은 등급 주문서를 따로 떨어뜨립니다.");
         section(out, "1. 야생 상자 (건축물의 보관함 — 전리품 표 " + chestTables + "개)", chest, "상자 표");
         section(out, "2. 보통 몹의 드랍 (몹 " + mobTables + "종)", mob, "몹");
-        section(out, "3. 보스의 드랍 (보스 " + bossTables + "종 — 보스는 제 아이템을 그대로 떨어뜨립니다)", boss, "보스");
+        section(out, "3. 보스의 드랍 (보스 " + bossTables + "종 — 보스는 제 아이템을 그대로 떨어뜨립니다. 인챈트 북 · 스킬북은 3.93 부터 빠집니다)", boss, "보스");
         java.nio.file.Path file = net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get().resolve("rtshop").resolve("export").resolve("loot_items.txt");
         java.nio.file.Files.createDirectories(file.getParent());
         java.nio.file.Files.write(file, out, java.nio.charset.StandardCharsets.UTF_8);

@@ -219,7 +219,7 @@ public final class WorldRules {
         help.add("vanillaBoatSpeed (3.84): true 면 Small Ships 가 바닐라 보트를 느리게 만드는 설정(vanilla boat slowdown)을 서버가 켜질 때 끈다.");
         help.add("welcomeShulker (3.84): true 면 처음 들어온 사람(이미 놀던 사람은 이 판에서 처음 들어올 때)에게 무작위 색의 셜커 상자를 하나씩 준다 (한 사람에 한 번).");
         help.add("spellItemCostOff (3.84): true 면 RPG 주문(Spell Engine)이 룬 같은 물건을 값으로 치르지 않는다 — 모드팩에 Runes 모드가 없어 '공기 부족'으로 주문이 막히던 것. 주문 값은 Iron's 마나(spell_mana.json).");
-        help.add("abyssPortal: 나선 비경으로 들어갈 수 있는 단 하나의 문. 게임 안에서 문 앞에 서서 /rtshop abyss portal here (OP). abyssPortalOpOnly: 문은 운영자(크리에이티브)만 세울 수 있음.");
+        help.add("abyssPortal: 나선 비경으로 들어갈 수 있는 단 하나의 문. 게임 안에서 문 앞에 서서 /rtshop abyss portal here (OP). 문을 짓거나 틀이 맞지 않아 열리지 않는 문을 고치려면 /rtshop abyss portal build (3.93). abyssPortalOpOnly: 문은 운영자(크리에이티브)만 세울 수 있음.");
         help.add("enhanceAnvil: 쓸 수 있는 단 하나의 강화 모루. 운영자가 처음 놓은 것이 자동으로 정해지고, 바꾸려면 새 모루 곁에서 /rtshop anvil here (풀기: /rtshop anvil clear). enhanceAnvilOpOnly: 운영자(크리에이티브)만 놓고 치울 수 있음.");
         help.add("runeAltar: 쓸 수 있는 단 하나의 룬 제단(별빛 수정 구체). 운영자가 처음 놓은 것이 자동으로 정해지고, 바꾸려면 새 제단 곁에서 /rtshop altar here. runeAltarOpOnly: 운영자(크리에이티브)만 놓을 수 있음.");
         help.add("이미 만들어진 지형에 있는 건축물은 사라지지 않습니다. 고친 뒤 /rtshop reload.");
@@ -476,12 +476,66 @@ public final class WorldRules {
                 com.rtshop.notice.Notice.send(p, Component.literal(com.rtshop.story.StoryText.t(p, w.textPortalBuild)).withStyle(ChatFormatting.YELLOW));
                 return;
             }
-            if (op && !w.abyssPortalSet && event.getLevel() instanceof Level l) {
-                setPortal(l, event.getPos());
-                p.sendSystemMessage(Component.literal(com.rtshop.story.StoryText.pick(p, "이 문을 나선 비경으로 가는 단 하나의 문으로 정했습니다. (바꾸려면 새 문 앞에서 /rtshop abyss portal here)", "This portal is now the only way into the Spiral Abyss. (To change it, stand at the new portal and use /rtshop abyss portal here)")).withStyle(ChatFormatting.GREEN));
-            }
+            if (op && event.getLevel() instanceof Level l) operatorPlaced(p, l, event.getPos());
         } catch (Throwable ignored) {
         }
+    }
+
+    /**
+     * 3.93.0 (SA-1): 운영자가 여는 블록을 놓은 뒤 — 그 모드가 문을 실제로 열었는지 보고 알린다. 열리지 않은 문은 '단 하나의 문'으로 정하지 않는다
+     * (전에는 틀이 맞지 않아 열리지 않았어도 「정했습니다」만 떠서 까닭을 알 수 없었다). 돌려주는 글은 점검용: unopened · set · same · other.
+     */
+    public static String operatorPlaced(ServerPlayer p, Level l, BlockPos pos) {
+        WorldRules w = get();
+        if (!AbyssGate.open(l, pos)) {
+            p.sendSystemMessage(Component.literal(com.rtshop.story.StoryText.pick(p,
+                    "문틀이 맞지 않아 나선 비경의 문이 열리지 않았습니다. 이 블록 곁에 선 채로 /rtshop abyss portal build 를 치면 틀을 바로잡아 엽니다. "
+                            + "(직접 지으려면: 가로 5 · 세로 6칸의 틀, 안쪽 3 × 4칸은 비우고, 이 블록은 맨 위 가운데에 마지막으로 놓습니다. 오버월드에서만 열립니다.)",
+                    "The frame is not right, so the Spiral Abyss portal did not open. Stand by this block and use /rtshop abyss portal build to fix the frame and open it. "
+                            + "(By hand: a frame 5 wide and 6 tall, the inner 3 x 4 left empty, this block placed last at the top centre. Overworld only.)")).withStyle(ChatFormatting.YELLOW));
+            return "unopened";
+        }
+        String dim = l.dimension().location().toString();
+        boolean stale = w.abyssPortalSet && dim.equals(w.abyssPortalDim) && goneAt(l, new BlockPos(w.abyssPortalX, w.abyssPortalY, w.abyssPortalZ));
+        if (!w.abyssPortalSet || stale) {
+            setPortal(l, pos);
+            p.sendSystemMessage(Component.literal(com.rtshop.story.StoryText.pick(p, "문이 열렸습니다. 이 문을 나선 비경으로 가는 단 하나의 문으로 정했습니다. (바꾸려면 새 문 앞에서 /rtshop abyss portal here)", "The portal is open. It is now the only way into the Spiral Abyss. (To change it, stand at the new portal and use /rtshop abyss portal here)")).withStyle(ChatFormatting.GREEN));
+            return "set";
+        }
+        double dx = pos.getX() - w.abyssPortalX, dy = pos.getY() - w.abyssPortalY, dz = pos.getZ() - w.abyssPortalZ;
+        if (dim.equals(w.abyssPortalDim) && dx * dx + dz * dz <= (double) w.abyssPortalRadius * w.abyssPortalRadius && Math.abs(dy) <= w.abyssPortalRadius) return "same";
+        p.sendSystemMessage(Component.literal(com.rtshop.story.StoryText.pick(p,
+                "문은 열렸지만, 이미 정해 둔 문이 따로 있습니다 (" + w.abyssPortalX + " " + w.abyssPortalY + " " + w.abyssPortalZ + "). 다른 사람은 그 문으로만 들어갈 수 있습니다. 이 문으로 바꾸려면 여기서 /rtshop abyss portal here",
+                "The portal is open, but another portal is already the chosen one (" + w.abyssPortalX + " " + w.abyssPortalY + " " + w.abyssPortalZ + "). Players can only enter through that one. To switch to this portal, use /rtshop abyss portal here")).withStyle(ChatFormatting.YELLOW));
+        return "other";
+    }
+
+    /** 정해 둔 문의 자리가 읽혀 있는데 그 곁에 여는 블록이 없다 = 치웠거나 다른 월드의 기록이다. 읽히지 않은 자리는 알 수 없으니 false. */
+    static boolean goneAt(Level l, BlockPos recorded) {
+        try {
+            return AbyssGate.modPresent() && l.isLoaded(recorded) && AbyssGate.nearest(l, recorded.below(AbyssGate.TOP)) == null && AbyssGate.nearest(l, recorded) == null;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /** 3.93.0 (SA-1) /rtshop abyss portal build: 곁(8칸)에 여는 블록이 있으면 그 문의 틀을 고쳐 열고, 없으면 바라보는 쪽 세 칸 앞에 새 문을 지어 연다. */
+    public static AbyssGate.Result buildCommand(ServerPlayer p) {
+        if (!(p.level() instanceof net.minecraft.server.level.ServerLevel sl)) return AbyssGate.Result.FAILED;
+        BlockPos near = AbyssGate.nearest(sl, p.blockPosition());
+        AbyssGate.Result r;
+        BlockPos gate;
+        if (near != null) {
+            gate = near;
+            r = AbyssGate.repair(sl, near, p);
+        } else {
+            net.minecraft.core.Direction look = p.getDirection();
+            BlockPos base = p.blockPosition().relative(look, 3).below();
+            gate = base.above(AbyssGate.TOP);
+            r = AbyssGate.build(sl, base, look.getOpposite(), p);
+        }
+        if (r == AbyssGate.Result.OPENED) setPortal(sl, gate);
+        return r;
     }
 
     /** 룬 제단은 운영자(크리에이티브)만 치울 수 있다. */
@@ -601,7 +655,7 @@ public final class WorldRules {
                             WorldRules w = get();
                             ctx.getSource().sendSuccess(() -> Component.literal(w.abyssPortalSet
                                     ? "나선 비경의 문: " + w.abyssPortalDim + " " + w.abyssPortalX + " " + w.abyssPortalY + " " + w.abyssPortalZ + " (반경 " + w.abyssPortalRadius + "칸 안에서만 입장)"
-                                    : "나선 비경의 문이 아직 정해지지 않았습니다. 문 앞에서 /rtshop abyss portal here"), false);
+                                    : "나선 비경의 문이 아직 정해지지 않았습니다. 문을 세울 자리를 바라보고 /rtshop abyss portal build (이미 열린 문이 있으면 그 앞에서 /rtshop abyss portal here)"), false);
                             return 1;
                         })
                         .then(Commands.literal("here").executes(ctx -> {
@@ -609,6 +663,41 @@ public final class WorldRules {
                             setPortal(p.level(), p.blockPosition());
                             ctx.getSource().sendSuccess(() -> Component.literal(com.rtshop.story.StoryText.pick(ctx.getSource(), "여기를 나선 비경으로 가는 단 하나의 문으로 정했습니다. 다른 곳의 문으로는 들어갈 수 없습니다.", "This spot is now the only portal into the Spiral Abyss. Portals anywhere else will not let anyone in.")).withStyle(ChatFormatting.GREEN), true);
                             return 1;
+                        }))
+                        .then(Commands.literal("build").executes(ctx -> {
+                            ServerPlayer p = ctx.getSource().getPlayerOrException();
+                            AbyssGate.Result r = buildCommand(p);
+                            String ko, en;
+                            switch (r) {
+                                case OPENED -> {
+                                    ko = "나선 비경의 문을 열었습니다. 이 문을 단 하나의 문으로 정했습니다.";
+                                    en = "The Spiral Abyss portal is open and is now the only way in.";
+                                }
+                                case NO_MOD -> {
+                                    ko = "Spiral Abyss 모드가 없어 문을 지을 수 없습니다.";
+                                    en = "The Spiral Abyss mod is not installed.";
+                                }
+                                case NOT_OVERWORLD -> {
+                                    ko = "나선 비경의 문은 오버월드에서만 열립니다.";
+                                    en = "The Spiral Abyss portal only opens in the Overworld.";
+                                }
+                                case BLOCKED -> {
+                                    ko = "바라보는 쪽 세 칸 앞에 문을 세울 자리(가로 5 · 높이 6칸)가 비어 있지 않습니다. 빈 곳을 바라보고 다시 쳐 주세요.";
+                                    en = "There is no room for the portal (5 wide, 6 tall) three blocks ahead. Face an empty spot and try again.";
+                                }
+                                case TOO_HIGH -> {
+                                    ko = "이 높이에는 문을 세울 수 없습니다.";
+                                    en = "The portal cannot be built at this height.";
+                                }
+                                default -> {
+                                    ko = "문을 열지 못했습니다. 서버 로그를 확인해 주세요.";
+                                    en = "The portal could not be opened. Check the server log.";
+                                }
+                            }
+                            final String msg = com.rtshop.story.StoryText.pick(ctx.getSource(), ko, en);
+                            if (r == AbyssGate.Result.OPENED) ctx.getSource().sendSuccess(() -> Component.literal(msg).withStyle(ChatFormatting.GREEN), true);
+                            else ctx.getSource().sendFailure(Component.literal(msg));
+                            return r == AbyssGate.Result.OPENED ? 1 : 0;
                         }))
                         .then(Commands.literal("clear").executes(ctx -> {
                             WorldRules w = get();
