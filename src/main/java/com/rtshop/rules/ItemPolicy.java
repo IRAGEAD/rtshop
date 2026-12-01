@@ -75,7 +75,8 @@ public final class ItemPolicy {
          *  10 (3.90.0, 사용자 11-29 17:45 "bodm 모드와 관련된 모든 조합법들은 스토리 진행에 필요한 것이 아니라면 모두 막아줘"):
          *     Bosses of Mass Destruction 의 모든 아이템 — NPC 상점 · 뽑기 · 조합법(일곱 가지 모두, 이야기에 쓰는 것이 없다) · 전리품 · 몹/블록 드롭 금지.
          *  12 (3.94.1, 사용자 12-01 22:48 "낚시 등의 방법에서 낚시와 관련이 없는 아이템(인챈트 북, 스킬북 등)이 나오지 않도록"):
-         *     낚시 · 물물교환 · 선물 · 고고학 같은 채집 표의 새 칸 (gatherBan · gatherNoModGear · fishingOnlyRelated · fishingKeep). */
+         *     낚시 · 물물교환 · 선물 · 고고학 같은 채집 표의 새 칸 (gatherBan · gatherNoModGear · fishingOnlyRelated · fishingKeep).
+         *     같은 날 23:07 "야생의 상자에서 인챈트가 발린 장비가 나오지 않도록": chestNoEnchanted · gatherNoEnchanted. */
         public static final int VERSION = 12;
         /** 읽어 온 파일이 예전 판이라 고쳐 썼는가 (다시 저장한다). */
         transient boolean migrated;
@@ -130,6 +131,12 @@ public final class ItemPolicy {
          * 먹을 것 · 물고기 태그 · 기능 없는 블록 · 퀘스트 아이템 · lootAllow · fishingKeep.
          */
         public final Set<String> gatherBan = new LinkedHashSet<>();
+        /**
+         * 3.94.1 (WC-1, 사용자 12-01 23:07 "야생의 상자에서 인챈트가 발린 장비가 나오지 않도록"): 야생의 상자에서 인챈트가 붙은 물건은 (바닐라 장비라도) 나오지 않는다.
+         * 몹의 드랍은 mob_rules.json 의 drops.removeEnchanted 가 이미 같은 일을 한다. gatherNoEnchanted 는 낚시 · 채집 표에서 같은 일 (낚시 보물의 인챈트 활 · 낚싯대).
+         */
+        public boolean chestNoEnchanted = true;
+        public boolean gatherNoEnchanted = true;
         public boolean gatherNoModGear = true;
         public boolean fishingOnlyRelated = true;
         public final Set<String> fishingKeep = new LinkedHashSet<>();
@@ -227,6 +234,7 @@ public final class ItemPolicy {
             help.add("shopBannedKeepOwnWays: shopBan 에 적힌 모드의 장비는 '상점에서만' 규칙에서 빠진다 (조합법·전리품 그대로). 전리품까지 막으려면 lootBan 에도 적는다.");
             help.add("chestOnlySafeModItems · chestKeepPlain (3.92): 야생의 상자에서 모드 아이템은 기본으로 나오지 않는다 — 남는 것은 퀘스트가 건네 달라는 것, lootAllow 에 적은 것, 그리고 chestKeepPlain 이 true 면 효과 없는 음식과 기능 없는 블록(장식 · 식물 · 씨앗). 더 남기려면 lootAllow 에 적는다. 몹의 드랍은 mob_rules.json 의 drops (removeModItems · keepItems).");
             help.add("chestNoModGear · chestBan (3.92): 야생의 상자(건축물의 보관함)에서는 모드의 무기 · 방어구 · 도구 · 장신구가 하나도 나오지 않고(보스 아이템 · keep 도), chestBan 의 물건(기본: 모든 인챈트 북 · Epic Fight 스킬북)도 나오지 않는다. 몹 · 보스의 드롭은 mob_rules.json, 낚시 · 채집은 아래 gatherBan 쪽.");
+            help.add("chestNoEnchanted · gatherNoEnchanted (3.94.1): 야생의 상자 / 낚시 · 채집 표에서 인챈트가 붙은 물건은 바닐라 장비라도 나오지 않는다 (물건째로 빠진다). false 로 바꾸면 예전처럼 나온다.");
             help.add("gatherBan · gatherNoModGear · fishingOnlyRelated · fishingKeep (3.94.1): 낚시 · 물물교환(피글린) · 선물 · 고고학 같은 채집 표에서는 gatherBan 의 물건(기본: 모든 인챈트 북 · Epic Fight 스킬북)과 모드 장비가 나오지 않는다. 낚시로 뽑는 표(낚싯대를 들고 여는 표 — Starcatcher 의 보물 포함)에서는 모드 아이템이 낚시와 관계있는 것만 나온다: 먹을 것 · 물고기 · 기능 없는 블록 · 퀘스트 아이템 · lootAllow · fishingKeep(기본: starcatcher 의 물건). 바닐라 아이템은 gatherBan 에 적은 것만 빠진다.");
             help.add("recipeBanListedGear: 상점·뽑기에 오른 무기·장비는 만들 수 없음. modGearShopOnly: 모드의 무기·방어구·도구·장신구는 상점(뽑기)에서만 — 조합법과 전리품에서 뺌. vanillaGearToo: 바닐라 장비에도 적용. keep: 예외로 둘 아이템.");
             help.add("gearRaise (3.80): 상점의 무기 · 활 · 지팡이 · 방패 · 방어구 · 장신구의 사는 값을 올린다 — 올리기 전 값이 gearRaiseMidFrom G 미만이면 gearRaiseLow 배, gearRaiseHighFrom G 미만이면 gearRaiseMid 배, 그 이상은 gearRaiseHigh 배. "
@@ -267,7 +275,9 @@ public final class ItemPolicy {
             o.addProperty("modGearShopOnly", modGearShopOnly);
             o.addProperty("chestNoModGear", chestNoModGear);
             o.add("chestBan", arr(chestBan));
+            o.addProperty("chestNoEnchanted", chestNoEnchanted);
             o.add("gatherBan", arr(gatherBan));
+            o.addProperty("gatherNoEnchanted", gatherNoEnchanted);
             o.addProperty("gatherNoModGear", gatherNoModGear);
             o.addProperty("fishingOnlyRelated", fishingOnlyRelated);
             o.add("fishingKeep", arr(fishingKeep));
@@ -320,7 +330,9 @@ public final class ItemPolicy {
             c.modGearShopOnly = bool(o, "modGearShopOnly", true);
             c.chestNoModGear = bool(o, "chestNoModGear", true);
             strings(o, "chestBan", c.chestBan, d.chestBan);
+            c.chestNoEnchanted = bool(o, "chestNoEnchanted", true);
             strings(o, "gatherBan", c.gatherBan, d.gatherBan);
+            c.gatherNoEnchanted = bool(o, "gatherNoEnchanted", true);
             c.gatherNoModGear = bool(o, "gatherNoModGear", true);
             c.fishingOnlyRelated = bool(o, "fishingOnlyRelated", true);
             strings(o, "fishingKeep", c.fishingKeep, d.fishingKeep);
@@ -842,6 +854,7 @@ public final class ItemPolicy {
         ResourceLocation id = id(item);
         if (id == null || ours(id) || s.lootAllow.hit(id)) return false;
         if (s.chestBan.hit(id)) return true;
+        if (s.c.chestNoEnchanted && stack.isEnchanted()) return true;   // 3.94.1 (WC-1): 인챈트가 붙은 것은 바닐라 장비라도
         if (vanilla(id)) return false;
         if (s.c.chestNoModGear && gear(item)) return true;
         if (!s.c.chestOnlySafeModItems) return false;
@@ -860,6 +873,7 @@ public final class ItemPolicy {
         ResourceLocation id = id(item);
         if (id == null || ours(id) || s.lootAllow.hit(id)) return false;
         if (s.gatherBan.hit(id)) return true;
+        if (s.c.gatherNoEnchanted && stack.isEnchanted()) return true;
         if (vanilla(id)) return false;
         if (s.c.gatherNoModGear && gear(item)) return true;
         if (!fishing || !s.c.fishingOnlyRelated) return false;

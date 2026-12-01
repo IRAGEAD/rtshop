@@ -34,6 +34,7 @@ final class Test3941 {
     static void run(MinecraftServer server, ServerLevel level, FakePlayer a) {
         SelfTest.section("3.94.1 (12-01: fishing and other gathering give no books or unrelated items)");
         Test389.step("fishing, bartering and gifts give no enchanted books or skill books", () -> gather(server, level, a));
+        Test389.step("wild chests and fishing give nothing enchanted", () -> enchanted(server, level, a));
         Test389.step("the item list shows what fishing gives", Test3941::list);
     }
 
@@ -111,6 +112,54 @@ final class Test3941 {
                 leaked.isEmpty() && still && (removed > 0 || !raw.containsKey(book)),
                 "leaked " + leaked + " removed " + removed + " rawBook " + (raw.containsKey(book) ? raw.get(book).hits : 0) + " treasure " + t.keySet() + " casts " + all.size()
                         + " library " + lib.size() + " barter " + barter.size());
+    }
+
+    /** WC-1 (사용자 12-01 23:07 "야생의 상자에서 인챈트가 발린 장비가 나오지 않도록"): 인챈트가 붙은 물건은 야생의 상자 · 낚시에서 물건째로 빠진다. */
+    private static void enchanted(MinecraftServer server, ServerLevel level, FakePlayer a) {
+        ItemPolicy.Config d = ItemPolicy.Config.defaults();
+        ItemStack sword = new ItemStack(Items.DIAMOND_SWORD), bow = new ItemStack(Items.BOW), boots = new ItemStack(Items.LEATHER_BOOTS);
+        sword.enchant(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS, 3);
+        bow.enchant(net.minecraft.world.item.enchantment.Enchantments.POWER_ARROWS, 2);
+        boots.enchant(net.minecraft.world.item.enchantment.Enchantments.BINDING_CURSE, 1);
+        boolean rules = d.chestNoEnchanted && d.gatherNoEnchanted
+                && ItemPolicy.chestBanned(sword) && ItemPolicy.chestBanned(bow) && ItemPolicy.chestBanned(boots)
+                && ItemPolicy.gatherBanned(bow, true) && ItemPolicy.gatherBanned(sword, false)
+                && !ItemPolicy.chestBanned(new ItemStack(Items.DIAMOND_SWORD)) && !ItemPolicy.chestBanned(new ItemStack(Items.IRON_CHESTPLATE))
+                && !ItemPolicy.gatherBanned(new ItemStack(Items.BOW), true) && !ItemPolicy.gatherBanned(new ItemStack(Items.FISHING_ROD), true);
+        // 진짜 상자: 엔드 시티(장비가 늘 인챈트되어 나오는 상자)를 60번, 보루 보물 상자를 40번 열어도 인챈트가 붙은 것이 없다 — 다른 것은 여전히 나온다
+        LootParams chest = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, a.position()).create(LootContextParamSets.CHEST);
+        int before = LootRules.chestRemovedForTest, bad = 0, items = 0;
+        List<String> seen = new ArrayList<>();
+        for (String[] t : new String[][]{{"minecraft:chests/end_city_treasure", "60"}, {"minecraft:chests/bastion_treasure", "40"}, {"minecraft:chests/simple_dungeon", "40"}}) {
+            net.minecraft.world.level.storage.loot.LootTable lt = server.getLootData().getLootTable(new ResourceLocation(t[0]));
+            for (int i = 0; i < Integer.parseInt(t[1]); i++) {
+                for (ItemStack st : lt.getRandomItems(chest)) {
+                    if (st.isEmpty()) continue;
+                    items++;
+                    if (st.isEnchanted() || st.is(Items.ENCHANTED_BOOK)) {
+                        bad++;
+                        if (seen.size() < 6) seen.add(String.valueOf(ForgeRegistries.ITEMS.getKey(st.getItem())));
+                    }
+                }
+            }
+        }
+        int removed = LootRules.chestRemovedForTest - before;
+        // 낚시의 보물: 인챈트 활 · 인챈트 낚싯대도 빠진다
+        LootParams fish = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, a.position()).withParameter(LootContextParams.TOOL, new ItemStack(Items.FISHING_ROD))
+                .withParameter(LootContextParams.THIS_ENTITY, a).create(LootContextParamSets.FISHING);
+        net.minecraft.world.level.storage.loot.LootTable tr = server.getLootData().getLootTable(new ResourceLocation("minecraft:gameplay/fishing/treasure"));
+        int fishBad = 0, fishItems = 0;
+        for (int i = 0; i < 300; i++) {
+            for (ItemStack st : tr.getRandomItems(fish)) {
+                if (st.isEmpty()) continue;
+                fishItems++;
+                if (st.isEnchanted() || st.is(Items.ENCHANTED_BOOK)) fishBad++;
+            }
+        }
+        check("3.94.1 WC-1 nothing enchanted comes out of a wild chest (end city, bastion and dungeon chests opened 140 times) or out of fishing treasure (300 rolls) — "
+                        + "the item is taken out whole, plain gear and everything else still comes",
+                rules && bad == 0 && items > 100 && removed > 0 && fishBad == 0 && fishItems > 50,
+                "rules " + rules + " chest items " + items + " enchanted " + bad + " " + seen + " removed " + removed + " | fishing items " + fishItems + " enchanted " + fishBad);
     }
 
     private static void leaks(Map<String, LootRules.Stat> got, boolean fishing, List<String> leaked) {
