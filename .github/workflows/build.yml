@@ -331,6 +331,8 @@ jobs:
         run: |
           mkdir -p /tmp/inspect
           python3 .github/scripts/inspect_recipes.py packcache "kaleidoscope_tavern:shaker,kaleidoscope_cookery:teapot,kaleidoscope_cookery:oil_pot,kaleidoscope_cookery:enamel_basin,better_farming_plus:sprinkler,minecraft:bucket,minecraft:water_bucket,minecraft:milk_bucket,minecraft:cake,farmersdelight:cake_slice,kaleidoscope_tavern:rum,kaleidoscope_cookery:sticky_candy" > /tmp/inspect/price-recipes.txt 2>&1 || true
+          # 3.94.5 (CK-1): 칵테일 값이 기준보다 높은 까닭 — 셰이커 조리법과 재료가 되는 술의 조리법
+          python3 .github/scripts/inspect_recipes.py packcache "kaleidoscope_tavern:bloody_mary,kaleidoscope_tavern:allium_garden,kaleidoscope_tavern:screwdriver,kaleidoscope_tavern:brass_heart,kaleidoscope_tavern:white_lady,kaleidoscope_tavern:mojito,kaleidoscope_tavern:vodka,kaleidoscope_tavern:rum,kaleidoscope_tavern:whiskey,kaleidoscope_tavern:brandy" > /tmp/inspect/cocktail-recipes.txt 2>&1 || true
       - name: Inspect Fantasy Mounts world settings and Cataclysm eyes
         run: |
           # 3.74.0 (사용자 W-19 "월드 세팅 중 quests 기본값을 off"): 세계 설정이 어느 파일의 어떤 키인지, 기본값을 어디서 읽는지
