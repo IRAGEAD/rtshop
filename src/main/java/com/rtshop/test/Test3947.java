@@ -563,9 +563,10 @@ final class Test3947 {
         double on, off;
         try {
             com.rtshop.shop.RecipeSolver.setTypical(id -> id.equals("minecraft:rabbit_stew"), java.util.Set.of("minecraft:beef", "minecraft:carrot"));
-            on = com.rtshop.shop.RecipeSolver.purchaseCosts(sup, List.of(chop, stew), env, cfg).getOrDefault("minecraft:rabbit_stew", -1.0);
+            // 요리의 하한은 손질한 재료를 직접 손질하는 값으로 센다 (purchaseCostsMin — 가장 싼 길이 여기서 나왔다)
+            on = com.rtshop.shop.RecipeSolver.purchaseCostsMin(sup, List.of(chop, stew), env, cfg, id -> true).getOrDefault("minecraft:rabbit_stew", -1.0);
             com.rtshop.shop.RecipeSolver.setTypical(null, java.util.Set.of());
-            off = com.rtshop.shop.RecipeSolver.purchaseCosts(sup, List.of(chop, stew), env, cfg).getOrDefault("minecraft:rabbit_stew", -1.0);
+            off = com.rtshop.shop.RecipeSolver.purchaseCostsMin(sup, List.of(chop, stew), env, cfg, id -> true).getOrDefault("minecraft:rabbit_stew", -1.0);
         } finally {
             com.rtshop.shop.RecipeSolver.restoreTypicalForTest(was);
         }

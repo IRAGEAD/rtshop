@@ -7778,7 +7778,10 @@ public final class SelfTest {
             check("bread pays at least 110% of its 3 wheat — unless dough can be baked (3.87: the dough cost +10%) or it is only crafted at a table (3.88 C: just the 3 wheat)",
                     bread != null && wheatP != null
                     && (breadBaked ? bread.sellUnit < 3 * wheatP.price
-                    : breadInstant ? Math.abs(bread.sellUnit - 3 * wheatP.price) < 1.0
+                    // 3.94.7 (GA-5): 조합대 빵은 밀을 그냥 팔 때의 값 3개분
+                    : breadInstant ? (ShopLoader.lastInstantCapForTest.containsKey("minecraft:bread")
+                        ? Math.abs(bread.sellUnit - 3 * (wheatP.sellableSomewhere && wheatP.sellUnit >= 0 ? wheatP.sellUnit : wheatP.price * 0.5)) < 1.0
+                        : Math.abs(bread.sellUnit - 3 * wheatP.price) < 1.0)
                     // 3.88 (경제 A 가): 반죽으로 굽는 길이 더 싸면(요리 모드) 그 길의 값 (+10%) — 밀 3개 조합대 빵은 지켜 주지 않는다
                     : bread.purchaseNeed > 0 && bread.purchaseNeed + 1e-6 < 3 * wheatP.price ? bread.sellUnit < 3 * wheatP.price && bread.sellUnit + 1e-6 >= bread.purchaseNeed
                     : bread.sellUnit + 1e-6 >= 3 * wheatP.price * (1 + margin)),
@@ -8974,10 +8977,13 @@ public final class SelfTest {
             // 빵을 만드는 가장 싼 방법 기준. 바닐라만 있으면 밀 3개, 요리 모드가 있으면 더 싼 반죽 조리법이 기준이 된다
             boolean vanillaOnly = !ModList.get().isLoaded("farmersdelight") && !ModList.get().isLoaded("farm_and_charm");
             double hm = 1.0 + com.rtshop.shop.PricingConfig.get().handCookedMargin;
-            // 3.88 (경제 C 가): 조합대로 바로 만드는 빵(밀 3개)은 재료비 그대로 — 손요리 마진 없음
-            double breadWant = 3.0 * wheat.price * (bread.instant ? 1.0 : hm);
+            // 3.88 (경제 C 가): 조합대로 바로 만드는 빵(밀 3개)은 재료비 그대로 — 손요리 마진 없음.
+            // 3.94.7 (GA-5): 조합대로 만드는 음식은 재료를 그냥 팔 때의 값 (밀 매입가 × 3)
+            double wheatSell = wheat.sellableSomewhere && wheat.sellUnit >= 0 ? wheat.sellUnit : wheat.price * 0.5;
+            boolean ga5 = com.rtshop.shop.PricingConfig.get().instantSellCap && ShopLoader.lastInstantCapForTest.containsKey("minecraft:bread");
+            double breadWant = ga5 ? 3.0 * wheatSell : 3.0 * wheat.price * (bread.instant ? 1.0 : hm);
             check("bread made from bought wheat sells for its ingredients (3.88: just the wheat when it is only crafted at a table, plus the hand-made margin when it is cooked)",
-                    bread.sellUnit <= 3.0 * wheat.price * hm + 1.0e-6 && bread.sellUnit >= wheat.price * 0.9
+                    bread.sellUnit <= 3.0 * wheat.price * hm + 1.0e-6 && bread.sellUnit >= Math.min(wheat.price * 0.9, 3.0 * wheatSell - 1.0e-6)
                             && (!vanillaOnly || Math.abs(bread.sellUnit - breadWant) < 1.0e-6),
                     bread.sellUnit + " (wheat " + wheat.price + ", " + bread.basis + ", instant " + bread.instant + ")");
             check("...and costs at least twice that to buy back", bread.price >= 2 * bread.sellUnit - 1.0e-6, bread.price);

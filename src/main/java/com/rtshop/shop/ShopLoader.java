@@ -2341,7 +2341,7 @@ public final class ShopLoader {
 
     /**
      * 3.94.7 (GA-5, 사용자 12-03 02:03 "황금사과와 같은 음식들도 재료비와 판매가의 밸런스를 조정해줘" → 고른 것 「조합대로 만드는 음식 전부」):
-     * 조합대(작업대 · 요리사 조합법)로 만들 수 있는 음식은 그 재료를 그냥 팔 때 받는 값의 합까지만 사 준다 (CP-1 과 같은 셈을 음식에도).
+     * 조합대(작업대, 누구나 쓰는 조합법 — 요리사 조합법은 빼고)로 만들 수 있는 음식은 그 재료를 그냥 팔 때 받는 값의 합까지만 사 준다 (CP-1 과 같은 셈을 음식에도).
      * 예) 금 주괴 8 + 사과 → 황금 사과: 2,450 → 약 1,225 G. 냄비 · 프라이팬 · 통 · 셰이커 같은 조리 도구로만 만드는 요리는 그대로.
      * 상점 · 식당 판매가도 새 매입가의 foodBuyMultiplier 배까지 내린다. 손요리가 아니므로(instant) 요리사 판매 보너스 · 식당 덧값은 붙지 않는다.
      * 매입가를 직접 적은 것(fixedSell)은 그대로, 올리는 일은 없다. pricing.json 의 instantSellCap false = 끄기.
@@ -2376,7 +2376,8 @@ public final class ShopLoader {
                 double best = -1;
                 String by = null;
                 for (RecipeSolver.Recipe r : rs) {
-                    if (!instantRecipe(r)) {
+                    // 누구나 쓰는 조합대 조합법만 (요리사 조합법 rtshop:job_shapeless 는 요리사의 일이라 빼다 — 요리사 물약 등)
+                    if (r == null || r.type == null || !r.type.startsWith("minecraft:crafting")) {
                         continue;
                     }
                     double v = RecipeSolver.purchaseRequirement(r, id, pcost, scan.env, cfg, null);
