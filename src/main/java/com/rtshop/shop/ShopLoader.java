@@ -2186,8 +2186,25 @@ public final class ShopLoader {
         return best;
     }
 
+    /**
+     * 재료 값의 합으로 매입가를 내릴 대상인가: 음식이 아니고, 꼬리표가 없고, NPC 가 사 주고, 운영자가 매입가를 직접 적지 않았고(fixedSell — 빈 양동이의 보증금 등),
+     * **기준 광물이 아닌 것**(anchor: 구분이 mineral 이거나 광석에서 나오는 것 — 주괴 · 다이아 · 석탄 · 진사. 광물 값은 다른 모든 값의 기준이라 가공 모드의 조합법으로 내리지 않는다).
+     */
+    static boolean craftCapTarget(Price p, RecipeSolver.Result res) {
+        return isPlain(p.stack) && p.sellableSomewhere && !p.fixedSell && !p.anchor && nonFood(p, res);
+    }
+
     /** 점검용: 지금 가격표에서 아직 재료 값의 합보다 비싸게 사 주는 제작품 ("아이템 매입가>상한 (조합법)"). 비어 있어야 한다. */
     public static List<String> craftCapLeft(Loaded l) {
+        return craftCapOver(l, false);
+    }
+
+    /** 대상에서 뺀 것(기준 광물 · 매입가를 직접 적은 것) 가운데, 재료 값의 합보다 비싸게 사 주는 것 — 운영자가 볼 목록 (export/craft_cap.txt 의 둘째 묶음). */
+    public static List<String> craftCapExempt(Loaded l) {
+        return craftCapOver(l, true);
+    }
+
+    private static List<String> craftCapOver(Loaded l, boolean exempt) {
         List<String> left = new ArrayList<>();
         PricingConfig pc = PricingConfig.get();
         if (l == null || l.scan == null || l.scan.env == null) {
@@ -2200,7 +2217,8 @@ public final class ShopLoader {
         RecipeSolver.setRefunds(refunds(l.prices, pc));
         Map<String, Double> pcost = RecipeSolver.purchaseCosts(sellSupply(l.prices, ratio), inGameRecipes(l.scan), l.scan.env, cfg);
         for (Price p : l.prices.values()) {
-            if (!isPlain(p.stack) || !p.sellableSomewhere || p.fixedSell || !nonFood(p, l.solved)) {
+            boolean target = craftCapTarget(p, l.solved);
+            if (exempt ? target || !isPlain(p.stack) || !p.sellableSomewhere || !nonFood(p, l.solved) : !target) {
                 continue;
             }
             String id = itemId(p.stack);
@@ -2208,9 +2226,11 @@ public final class ShopLoader {
             double best = craftBest(p, id, makers, pcost, l.scan, cfg, l.solved, ratio, by);
             double now = p.sellUnit >= 0 ? p.sellUnit : p.price * ratio;
             if (best >= 0 && now > best * mul + 0.02) {
-                left.add(String.format(Locale.ROOT, "%s %.2f>%.2f (%s)", id, now, best * mul, by[0]));
+                left.add(exempt ? String.format(Locale.ROOT, "%s 매입가 %.1f · 재료 값의 합 %.1f (%s) — %s", id, now, best * mul, by[0], p.anchor ? "기준 광물" : "매입가를 직접 적음")
+                        : String.format(Locale.ROOT, "%s %.2f>%.2f (%s)", id, now, best * mul, by[0]));
             }
         }
+        java.util.Collections.sort(left);
         return left;
     }
 
@@ -2220,7 +2240,7 @@ public final class ShopLoader {
      * 지금까지는 완제품(장비 · 도구 · 잡화)을 "재료를 상점에서 사는 값"만큼 사 줬다(사서 만들어 팔면 본전). 재료는 그냥 팔면 그 절반이라, 캐거나 주운 재료로 만들어 팔면 두 배가 됐다.
      * - 재료의 값: NPC 가 사 주는 것은 그 매입가, 사 주지 않는 것은 상점가 × sellRatio, 값이 없는 중간 재료는 그 재료의 합. 돌려받는 그릇은 뺀다.
      * - 값을 모르는 재료가 섞여 길이 없는 물건은, 매입가를 조합법 원가에서 정한 것이면 그 원가(추정 포함) × sellRatio.
-     * - 운영자가 매입가를 직접 적은 것(fixedSell) · 음식 · 꼬리표가 붙은 물건은 건드리지 않는다. 올리는 일은 없다. 상점 판매가도 그대로.
+     * - 운영자가 매입가를 직접 적은 것(fixedSell) · 기준 광물(anchor) · 음식 · 꼬리표가 붙은 물건은 건드리지 않는다 (craftCapTarget). 올리는 일은 없다. 상점 판매가도 그대로.
      * - 만든 것이 다시 재료가 되는 사슬(다이아 곡괭이 → 네더라이트 곡괭이)을 위해 값이 멈출 때까지 되풀이하되, 한 물건을 세 번 넘게 내리지 않는다
      *   (재료가 되돌아 늘어나는 고리에서 값이 0 으로 내려가지 않게).
      */
@@ -2244,7 +2264,7 @@ public final class ShopLoader {
             Map<String, Double> pcost = RecipeSolver.purchaseCosts(sell, usable, scan.env, cfg);
             int n = 0;
             for (Price p : out.prices.values()) {
-                if (!isPlain(p.stack) || !p.sellableSomewhere || p.fixedSell || !nonFood(p, res)) {
+                if (!craftCapTarget(p, res)) {
                     continue;
                 }
                 String id = itemId(p.stack);
@@ -2955,6 +2975,16 @@ public final class ShopLoader {
                 + "# 아이템 원래 매입가→지금 매입가 (기준 조합법), 많이 내린 순. pricing.json 의 craftCap false = 끄기, craftMargin = 만든 수고비\n");
         for (String line : lastCraftCapLines) {
             cc.append(line).append('\n');
+        }
+        try {
+            List<String> ex = craftCapExempt(loaded);
+            cc.append("\n# 그대로 둔 것 (").append(ex.size()).append("종): 기준 광물(구분 mineral · 광석에서 나오는 것)과 매입가를 직접 적은 것은 내리지 않았습니다.\n"
+                    + "# 이 가운데 가공해서 팔면 재료보다 더 받는 것 — 값을 맞추려면 상점 파일에서 그 품목의 값(price · sellPrice)을 고칩니다\n");
+            for (String line : ex) {
+                cc.append("- ").append(line).append('\n');
+            }
+        } catch (Throwable t) {
+            cc.append("\n# 그대로 둔 것의 목록을 만들지 못했습니다: ").append(t).append('\n');
         }
         Files.writeString(dir.resolve("craft_cap.txt"), cc.toString(), StandardCharsets.UTF_8);
         // 점검 보고서: 음식의 매입가가 재료 원가보다 낮은 경우가 있는지

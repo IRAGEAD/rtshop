@@ -79,9 +79,12 @@ final class Test3947 {
         for (var e : ShopLoader.lastCraftCapForTest.entrySet()) {
             Item it = ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(e.getKey()));
             ShopLoader.Price p = it == null ? null : plain(l, it);
-            if (p == null || it.isEdible() || p.dynamicFood || p.fixedSell || e.getValue()[1] > e.getValue()[0] || e.getValue()[1] <= 0) wrong.add(e.getKey());
+            if (p == null || it.isEdible() || p.dynamicFood || p.fixedSell || p.anchor || e.getValue()[1] > e.getValue()[0] || e.getValue()[1] <= 0) wrong.add(e.getKey());
         }
-        check("3.94.7 CP-1 only non-food items without a hand-written sell price were lowered, none was raised or set to nothing", wrong.isEmpty(), wrong);
+        check("3.94.7 CP-1 only non-food items without a hand-written sell price were lowered, no reference mineral (ingots, diamonds, coal) was touched, none was raised or set to nothing",
+                wrong.isEmpty() && !ShopLoader.lastCraftCapForTest.containsKey("minecraft:diamond") && !ShopLoader.lastCraftCapForTest.containsKey("minecraft:coal")
+                        && !ShopLoader.lastCraftCapForTest.containsKey("minecraft:netherite_ingot") && !ShopLoader.lastCraftCapForTest.containsKey("spelunkery:cinnabar"), wrong);
+        SelfTest.info("craft cap left alone (reference minerals and hand-written sell prices that still sell above their materials): " + ShopLoader.craftCapExempt(l));
         if (bread != null && wheat != null) {
             check("3.94.7 CP-1 food is left alone: bread still sells for at least what its bought ingredients cost",
                     bread.sellUnit >= wheat.price * 0.9 && !ShopLoader.lastCraftCapForTest.containsKey("minecraft:bread"), bread.sellUnit + " wheat " + wheat.price);
@@ -91,7 +94,7 @@ final class Test3947 {
         Path f = FMLPaths.CONFIGDIR.get().resolve("rtshop").resolve("export").resolve("craft_cap.txt");
         String txt = Files.exists(f) ? Files.readString(f, StandardCharsets.UTF_8) : "";
         check("3.94.7 CP-1 /rtshop export writes craft_cap.txt with every lowered item", txt.contains("minecraft:iron_pickaxe ")
-                && txt.lines().filter(x -> !x.startsWith("#") && !x.isBlank()).count() == ShopLoader.lastCraftCapForTest.size(), txt.length());
+                && txt.lines().filter(x -> !x.startsWith("#") && !x.startsWith("- ") && !x.isBlank()).count() == ShopLoader.lastCraftCapForTest.size(), txt.length());
         SelfTest.info("craft cap: " + ShopLoader.lastCraftCapForTest.size() + " items lowered; biggest: "
                 + ShopLoader.lastCraftCapLines.subList(0, Math.min(6, ShopLoader.lastCraftCapLines.size())));
         // 끄면 예전 값, 수고비를 주면 그만큼
