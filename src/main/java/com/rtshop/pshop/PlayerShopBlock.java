@@ -80,6 +80,15 @@ public class PlayerShopBlock extends HorizontalDirectionalBlock implements Entit
 
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        try {
+            return use$safe(state, level, pos, player, hand, hit);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PlayerShopBlock.use", rtshop$t);
+            return InteractionResult.PASS;
+        }
+    }
+
+    private InteractionResult use$safe(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (player instanceof ServerPlayer sp && hand == InteractionHand.MAIN_HAND) {
             PlayerShops.open(sp, pos);

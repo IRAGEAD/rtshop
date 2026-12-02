@@ -66,6 +66,15 @@ public class DeedItem extends Item {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        try {
+            return use$safe(level, player, hand);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("DeedItem.use", rtshop$t);
+            return InteractionResultHolder.pass(player.getItemInHand(hand));
+        }
+    }
+
+    private InteractionResultHolder<ItemStack> use$safe(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!level.isClientSide && player instanceof ServerPlayer sp) {
             LandManager.useDeed(sp, stack, type);
@@ -75,6 +84,15 @@ public class DeedItem extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext ctx) {
+        try {
+            return useOn$safe(ctx);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("DeedItem.useOn", rtshop$t);
+            return InteractionResult.PASS;
+        }
+    }
+
+    private InteractionResult useOn$safe(UseOnContext ctx) {
         if (!ctx.getLevel().isClientSide && ctx.getPlayer() instanceof ServerPlayer sp) {
             LandManager.useDeed(sp, ctx.getItemInHand(), type);
         }

@@ -74,6 +74,15 @@ public class CheckItem extends Item {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        try {
+            return use$safe(level, player, hand);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("CheckItem.use", rtshop$t);
+            return InteractionResultHolder.pass(player.getItemInHand(hand));
+        }
+    }
+
+    private InteractionResultHolder<ItemStack> use$safe(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!level.isClientSide && player instanceof ServerPlayer sp) {
             Economy.redeemCheck(sp, stack);

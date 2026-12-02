@@ -44,6 +44,15 @@ public class PlotWandItem extends Item {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        try {
+            return use$safe(level, player, hand);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PlotWandItem.use", rtshop$t);
+            return InteractionResultHolder.pass(player.getItemInHand(hand));
+        }
+    }
+
+    private InteractionResultHolder<ItemStack> use$safe(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!level.isClientSide && player instanceof ServerPlayer sp && hand == InteractionHand.MAIN_HAND) {
             PlotManager.onRightClick(sp, null);
@@ -53,6 +62,15 @@ public class PlotWandItem extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext ctx) {
+        try {
+            return useOn$safe(ctx);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PlotWandItem.useOn", rtshop$t);
+            return InteractionResult.PASS;
+        }
+    }
+
+    private InteractionResult useOn$safe(UseOnContext ctx) {
         if (!ctx.getLevel().isClientSide && ctx.getPlayer() instanceof ServerPlayer sp && ctx.getHand() == InteractionHand.MAIN_HAND) {
             PlotManager.onRightClick(sp, ctx.getClickedPos());
         }

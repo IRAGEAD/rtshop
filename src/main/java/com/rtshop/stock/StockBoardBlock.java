@@ -48,6 +48,15 @@ public class StockBoardBlock extends HorizontalDirectionalBlock {
     @Override
     @SuppressWarnings("deprecation")
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        try {
+            return use$safe(state, level, pos, player, hand, hit);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StockBoardBlock.use", rtshop$t);
+            return InteractionResult.PASS;
+        }
+    }
+
+    private InteractionResult use$safe(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!level.isClientSide && player instanceof ServerPlayer sp) {
             Stocks.open(sp, false, null, null, true);
         }

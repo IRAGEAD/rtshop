@@ -41,6 +41,15 @@ public class ArcaneOrbBlock extends BaseEntityBlock {
 
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        try {
+            return use$safe(state, level, pos, player, hand, hit);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ArcaneOrbBlock.use", rtshop$t);
+            return InteractionResult.PASS;
+        }
+    }
+
+    private InteractionResult use$safe(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         if (!level.isClientSide && player instanceof ServerPlayer sp) {
             if (com.rtshop.rules.WorldRules.refuseAltar(sp, pos)) return InteractionResult.CONSUME; // 마을의 제단 하나만 쓴다

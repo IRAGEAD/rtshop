@@ -118,6 +118,15 @@ public class LeaderboardBlock extends BaseEntityBlock {
     @Override
     @SuppressWarnings("deprecation")
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        try {
+            return use$safe(state, level, pos, player, hand, hit);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LeaderboardBlock.use", rtshop$t);
+            return InteractionResult.PASS;
+        }
+    }
+
+    private InteractionResult use$safe(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         if (!level.isClientSide && player instanceof ServerPlayer sp) Ranks.openRanks(sp);
         return InteractionResult.sidedSuccess(level.isClientSide);

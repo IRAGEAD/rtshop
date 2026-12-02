@@ -142,6 +142,15 @@ public class TravelTicketItem extends Item {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        try {
+            return use$safe(level, player, hand);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("TravelTicketItem.use", rtshop$t);
+            return InteractionResultHolder.pass(player.getItemInHand(hand));
+        }
+    }
+
+    private InteractionResultHolder<ItemStack> use$safe(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (player instanceof ServerPlayer sp) {
             Component no = refusal(sp, kind);
@@ -166,6 +175,15 @@ public class TravelTicketItem extends Item {
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {
+        try {
+            return finishUsingItem$safe(stack, level, user);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("TravelTicketItem.finishUsingItem", rtshop$t);
+            return stack;
+        }
+    }
+
+    private ItemStack finishUsingItem$safe(ItemStack stack, Level level, LivingEntity user) {
         if (user instanceof ServerPlayer sp) {
             Component no = refusal(sp, kind);
             TownSpawn.Arrival to = no == null ? destination(sp, kind) : null;

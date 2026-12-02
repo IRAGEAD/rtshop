@@ -175,6 +175,15 @@ public final class CookPotions {
 
         @Override
         public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
+            try {
+                return finishUsingItem$safe(stack, level, entity);
+            } catch (Throwable rtshop$t) {
+                com.rtshop.util.Safe.report("CookPotions.finishUsingItem", rtshop$t);
+                return stack;
+            }
+        }
+
+        private ItemStack finishUsingItem$safe(ItemStack stack, Level level, LivingEntity entity) {
             if (!level.isClientSide) drink(entity, kind, lasting);
             if (entity instanceof ServerPlayer sp) sp.awardStat(Stats.ITEM_USED.get(this));
             if (entity instanceof Player pl && !pl.getAbilities().instabuild) {
@@ -198,6 +207,15 @@ public final class CookPotions {
 
         @Override
         public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+            try {
+                return use$safe(level, player, hand);
+            } catch (Throwable rtshop$t) {
+                com.rtshop.util.Safe.report("CookPotions.use", rtshop$t);
+                return InteractionResultHolder.pass(player.getItemInHand(hand));
+            }
+        }
+
+        private InteractionResultHolder<ItemStack> use$safe(Level level, Player player, InteractionHand hand) {
             return ItemUtils.startUsingInstantly(level, player, hand);
         }
 

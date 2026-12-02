@@ -54,6 +54,15 @@ public class ReturnTicketItem extends Item {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        try {
+            return use$safe(level, player, hand);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ReturnTicketItem.use", rtshop$t);
+            return InteractionResultHolder.pass(player.getItemInHand(hand));
+        }
+    }
+
+    private InteractionResultHolder<ItemStack> use$safe(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (player instanceof ServerPlayer sp) {
             Component no = refusal(sp, premium);
@@ -78,6 +87,15 @@ public class ReturnTicketItem extends Item {
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {
+        try {
+            return finishUsingItem$safe(stack, level, user);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ReturnTicketItem.finishUsingItem", rtshop$t);
+            return stack;
+        }
+    }
+
+    private ItemStack finishUsingItem$safe(ItemStack stack, Level level, LivingEntity user) {
         if (user instanceof ServerPlayer sp) {
             Component no = refusal(sp, premium);
             if (no != null) {

@@ -46,6 +46,15 @@ public class ForgeryToolItem extends Item {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        try {
+            return use$safe(level, player, hand);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ForgeryToolItem.use", rtshop$t);
+            return InteractionResultHolder.pass(player.getItemInHand(hand));
+        }
+    }
+
+    private InteractionResultHolder<ItemStack> use$safe(Level level, Player player, InteractionHand hand) {
         ItemStack tool = player.getItemInHand(hand);
         if (level.isClientSide) return InteractionResultHolder.success(tool);
         if (!(player instanceof ServerPlayer sp)) return InteractionResultHolder.pass(tool);

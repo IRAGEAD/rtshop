@@ -87,6 +87,15 @@ public final class DeathPenalty {
 
         @Override
         public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+            try {
+                return use$safe(level, player, hand);
+            } catch (Throwable rtshop$t) {
+                com.rtshop.util.Safe.report("DeathPenalty.use", rtshop$t);
+                return InteractionResultHolder.pass(player.getItemInHand(hand));
+            }
+        }
+
+        private InteractionResultHolder<ItemStack> use$safe(Level level, Player player, InteractionHand hand) {
             if (!player.hasEffect(SICKNESS.get())) {
                 if (!level.isClientSide) player.displayClientMessage(Component.translatable("rtshop.revival.not_sick").withStyle(ChatFormatting.GRAY), true);
                 return InteractionResultHolder.fail(player.getItemInHand(hand));
@@ -96,6 +105,15 @@ public final class DeathPenalty {
 
         @Override
         public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
+            try {
+                return finishUsingItem$safe(stack, level, entity);
+            } catch (Throwable rtshop$t) {
+                com.rtshop.util.Safe.report("DeathPenalty.finishUsingItem", rtshop$t);
+                return stack;
+            }
+        }
+
+        private ItemStack finishUsingItem$safe(ItemStack stack, Level level, LivingEntity entity) {
             if (!level.isClientSide && entity.hasEffect(SICKNESS.get())) {
                 entity.removeEffect(SICKNESS.get());
                 level.playSound(null, entity.getX(), entity.getY(), entity.getZ(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.4F, 1.6F);

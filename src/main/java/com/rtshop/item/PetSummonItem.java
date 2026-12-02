@@ -123,6 +123,15 @@ public class PetSummonItem extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext ctx) {
+        try {
+            return useOn$safe(ctx);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PetSummonItem.useOn", rtshop$t);
+            return InteractionResult.PASS;
+        }
+    }
+
+    private InteractionResult useOn$safe(UseOnContext ctx) {
         if (ctx.getLevel().isClientSide() || !(ctx.getPlayer() instanceof ServerPlayer sp)) {
             return InteractionResult.SUCCESS;
         }
@@ -132,6 +141,15 @@ public class PetSummonItem extends Item {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        try {
+            return use$safe(level, player, hand);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PetSummonItem.use", rtshop$t);
+            return InteractionResultHolder.pass(player.getItemInHand(hand));
+        }
+    }
+
+    private InteractionResultHolder<ItemStack> use$safe(Level level, Player player, InteractionHand hand) {
         ItemStack s = player.getItemInHand(hand);
         if (level.isClientSide() || !(player instanceof ServerPlayer sp)) {
             return InteractionResultHolder.success(s);

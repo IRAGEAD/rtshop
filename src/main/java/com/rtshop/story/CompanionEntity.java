@@ -359,6 +359,15 @@ public class CompanionEntity extends PathfinderMob implements VillagerDataHolder
 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        try {
+            return mobInteract$safe(player, hand);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("CompanionEntity.mobInteract", rtshop$t);
+            return InteractionResult.PASS;
+        }
+    }
+
+    private InteractionResult mobInteract$safe(Player player, InteractionHand hand) {
         if (!level().isClientSide && hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer sp) {
             String quest = player.getUUID().equals(ownerId) ? questId : guests.get(player.getUUID());
             if (quest != null) Companions.sayTo(this, sp, quest, "talk"); // 말을 건 사람에게만, 그 사람의 퀘스트에 맞는 말을

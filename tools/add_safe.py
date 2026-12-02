@@ -5,6 +5,7 @@
 - @SubscribeEvent 가 붙은 처리기 `public [static] void 이름(이벤트 e) {` 바로 밑에 try/catch 껍데기를 넣고, 원래 몸통은 `이름$safe` 로 내려보낸다.
   껍데기는 예외를 Safe.report("클래스.이름", t) 에 넘기고 삼킨다 → 서버가 꺼지거나 접속이 끊기지 않는다.
 - 패킷의 `enqueueWork(일)` 은 `enqueueWork(Safe.task("클래스", 일))` 로 → 조용히 사라지던 예외가 적힌다.
+- 아이템 · 블록 · NPC 의 쓰기 동작(use · useOn · finishUsingItem · mobInteract)도 같은 식으로 감싼다 (실패하면 "아무 일도 없었다"를 돌려줌).
 - 이미 감싼 곳은 건너뛴다 (여러 번 돌려도 같다). 새 처리기를 더한 뒤에 한 번 돌리면 된다.
 - 감싸지 않는 것: 모드 버스(Bus.MOD — 등록 · 설정은 켜질 때 크게 실패해야 한다), 시험 코드(test/ · Client*Test*), Safe 자신.
 - --check: 고치지 않고, 감싸지 않은 처리기가 있으면 목록을 찍고 1 로 끝난다 (모양이 달라 스스로 감싸지 못한 것도 여기에 나온다).
@@ -67,6 +68,49 @@ def wrap_handlers(path, lines, report):
             i = j + 1
             continue
         i += 1
+    return out, changed
+
+
+# 아이템 · 블록 · NPC 의 "쓰기" 동작: 게임이 직접 부르므로 이벤트가 아니다. 예외가 나면 적고 "아무 일도 없었다"를 돌려준다.
+#   (서명 정규식, 실패했을 때 돌려줄 식 — {rt} 돌려주는 형(꺾쇠 뺀 것), {0} {1} … 인자 이름)
+ACTIONS = [
+    (re.compile(r'^(\s*)(public|protected) ([\w.]*InteractionResultHolder<ItemStack>) (use)\(Level (\w+), Player (\w+), InteractionHand (\w+)\) \{\s*$'),
+     '{rt}.pass({1}.getItemInHand({2}))'),
+    (re.compile(r'^(\s*)(public|protected) ([\w.]*InteractionResult) (useOn)\(UseOnContext (\w+)\) \{\s*$'), '{rt}.PASS'),
+    (re.compile(r'^(\s*)(public|protected) (ItemStack) (finishUsingItem)\(ItemStack (\w+), Level (\w+), LivingEntity (\w+)\) \{\s*$'), '{0}'),
+    (re.compile(r'^(\s*)(public|protected) ([\w.]*InteractionResult) (use)\(BlockState (\w+), Level (\w+), BlockPos (\w+), Player (\w+), InteractionHand (\w+), BlockHitResult (\w+)\) \{\s*$'),
+     '{rt}.PASS'),
+    (re.compile(r'^(\s*)(public|protected) ([\w.]*InteractionResult) (mobInteract)\(Player (\w+), InteractionHand (\w+)\) \{\s*$'), '{rt}.PASS'),
+]
+PARAMS = re.compile(r'\((.*)\) \{\s*$')
+
+
+def wrap_actions(path, lines, report):
+    cls = os.path.basename(path)[:-5]
+    out = []
+    changed = 0
+    for i, line in enumerate(lines):
+        out.append(line)
+        for rx, fallback in ACTIONS:
+            m = rx.match(line)
+            if not m:
+                continue
+            if i + 2 < len(lines) and 'try {' in lines[i + 1] and (m.group(4) + '$safe(') in lines[i + 2]:
+                break
+            ind, rt, name = m.group(1), m.group(3), m.group(4)
+            names = list(m.groups()[4:])
+            params = PARAMS.search(line).group(1)
+            changed += 1
+            out.append('%s    try {\n' % ind)
+            out.append('%s        return %s$safe(%s);\n' % (ind, name, ', '.join(names)))
+            out.append('%s    } catch (Throwable rtshop$t) {\n' % ind)
+            out.append('%s        com.rtshop.util.Safe.report("%s.%s", rtshop$t);\n' % (ind, cls, name))
+            out.append('%s        return %s;\n' % (ind, fallback.format(*names, rt=rt.split('<')[0])))
+            out.append('%s    }\n' % ind)
+            out.append('%s}\n' % ind)
+            out.append('\n')
+            out.append('%sprivate %s %s$safe(%s) {\n' % (ind, rt, name, params))
+            break
     return out, changed
 
 
@@ -141,6 +185,8 @@ def main():
         with open(path, encoding='utf-8') as f:
             lines = f.readlines()
         new, h = wrap_handlers(rel, lines, report)
+        new, ac = wrap_actions(rel, new, report)
+        h += ac
         text, t = wrap_tasks(rel, ''.join(new), report)
         if h or t:
             total_h += h
