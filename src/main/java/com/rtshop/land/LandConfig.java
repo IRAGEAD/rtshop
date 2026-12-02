@@ -90,6 +90,14 @@ public final class LandConfig {
      * 물은 줄지 않는다 (분수 · 우물 · 수로가 마르지 않게 그 칸은 그대로 두고 양동이만 채운다). 물을 붓는 것은 그대로 막는다.
      */
     public boolean castleZoneWater = true;
+    /**
+     * 3.94.7 (TP-1, 사용자 12-03 02:33 "마을 내에서도 kaleidoscope tavern의 쉐이커나 병 등을 설치하여 이용할 수 있도록"): 성 영역(산 토지 밖)에
+     * OP 가 아닌 사람도 놓을 수 있는 블록 (아이템 ID 나 놓이는 블록 ID 가 맞으면). 적는 법은 castleZoneUsable 과 같다.
+     * 놓은 사람과 OP 만 다시 부술(집을) 수 있고 (land/ZonePlaced 가 자리와 놓은 사람을 적어 둔다), 쓰기는 castleZoneUsableStorage 대로 누구나.
+     */
+    public final List<String> castleZonePlaceable = new ArrayList<>(List.of("kaleidoscope_tavern:*", "starcatcher:*tackle_box"));
+    /** 3.94.7 (TP-1): 한 사람이 마을에 놓아 둘 수 있는 그런 블록의 수 (0 = 끝없이). */
+    public int castleZonePlaceMax = 48;
     /** 3.82 (사용자 11-28 "마을 안에서만 번지지 않게 해줘"): 성 영역(+ 둘레 1칸)에서는 불이 번지거나 블록을 태우지 않는다 — 불은 첫 틱에 꺼지고
      *  지옥암 · 마그마 위의 불(벽난로)은 그대로, 용암도 불을 붙이지 않는다. 마을 밖은 doFireTick 그대로. */
     public boolean castleNoFireSpread = true;
@@ -242,6 +250,11 @@ public final class LandConfig {
                 if (o.has("plotMerchantRange")) c.plotMerchantRange = Math.max(2, o.get("plotMerchantRange").getAsInt());
                 if (o.has("castleZoneProtect")) c.castleZoneProtect = o.get("castleZoneProtect").getAsBoolean();
                 if (o.has("castleZoneWater")) c.castleZoneWater = o.get("castleZoneWater").getAsBoolean();
+                if (o.has("castleZonePlaceable")) {
+                    c.castleZonePlaceable.clear();
+                    c.castleZonePlaceable.addAll(strings(o.get("castleZonePlaceable")));
+                }
+                if (o.has("castleZonePlaceMax")) c.castleZonePlaceMax = Math.max(0, o.get("castleZonePlaceMax").getAsInt());
                 if (o.has("castleNoFireSpread")) c.castleNoFireSpread = o.get("castleNoFireSpread").getAsBoolean();
                 if (o.has("castleZoneUsable")) {
                     c.castleZoneUsable.clear();
@@ -288,6 +301,15 @@ public final class LandConfig {
                     c.castleZoneUsable.forEach(a::add);
                     o.add("castleZoneUsable", a);
                     o.addProperty("castleZoneUsableRev", ZONE_USABLE_REV);
+                    Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(o), StandardCharsets.UTF_8);
+                }
+                if (o.has("castlePlotPrice") && !o.has("castleZonePlaceable")) {
+                    // 3.94.7 (TW-3 · TP-1) 이전 파일: 값은 그대로 두고 마을 물 · 마을에 놓는 블록 설정만 덧붙인다
+                    if (!o.has("castleZoneWater")) {
+                        o.addProperty("_마을물_설명", WATER_HELP);
+                        o.addProperty("castleZoneWater", c.castleZoneWater);
+                    }
+                    addZonePlaceKeys(o, c);
                     Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(o), StandardCharsets.UTF_8);
                 }
                 if (!o.has("castleNoFireSpread") && o.has("castlePlotPrice")) {
@@ -358,7 +380,8 @@ public final class LandConfig {
         o.addProperty("plotMerchantRange", c.plotMerchantRange);
         o.addProperty("castleZoneProtect", c.castleZoneProtect);
         o.addProperty("castleZoneWater", c.castleZoneWater);
-        o.addProperty("_마을물_설명", "castleZoneWater (3.94.7): true 면 성 영역(산 토지 밖)의 물을 누구나 빈 양동이로 길을 수 있습니다. 물은 줄지 않고, 물을 붓는 것은 그대로 막힙니다");
+        o.addProperty("_마을물_설명", WATER_HELP);
+        addZonePlaceKeys(o, c);
         o.addProperty("_불번짐_설명", FIRE_HELP);
         o.addProperty("castleNoFireSpread", c.castleNoFireSpread);
         addZoneUseKeys(o, c);
@@ -378,6 +401,20 @@ public final class LandConfig {
         JsonArray k = new JsonArray();
         c.castleCreatureKeep.forEach(k::add);
         o.add("castleCreatureKeep", k);
+    }
+
+    static final String WATER_HELP = "castleZoneWater (3.94.7): true 면 성 영역(산 토지 밖)의 물을 누구나 빈 양동이로 길을 수 있습니다. 물은 줄지 않고, 물을 붓는 것은 그대로 막힙니다";
+
+    static final String PLACE_HELP = "castleZonePlaceable (3.94.7): 마을(성 영역, 산 토지 밖)에 OP 가 아닌 사람도 놓을 수 있는 블록 — 기본은 Kaleidoscope Tavern 전부(셰이커 · 술병 · 술통 …)와 Starcatcher 의 태클 박스. "
+            + "적는 법은 castleZoneUsable 과 같다 (아이템 ID 나 놓이는 블록 ID). 놓은 사람과 OP 만 다시 부술(집을) 수 있고, 놓은 사람은 보관함(태클 박스)이라도 연다. 남은 castleZoneUsable(Storage) 대로 (Tavern 은 누구나, 태클 박스는 놓은 사람만). "
+            + "castleZonePlaceMax: 한 사람이 마을에 놓아 둘 수 있는 수 (0 = 끝없이). 비우면 ([]) 예전처럼 아무것도 놓을 수 없다";
+
+    private static void addZonePlaceKeys(JsonObject o, LandConfig c) {
+        o.addProperty("_마을에놓는블록_설명", PLACE_HELP);
+        JsonArray a = new JsonArray();
+        c.castleZonePlaceable.forEach(a::add);
+        o.add("castleZonePlaceable", a);
+        o.addProperty("castleZonePlaceMax", c.castleZonePlaceMax);
     }
 
     static final String CREATURE_HELP = "castleNoCreatures (3.84): true 면 마을(성 영역의 공용 구역)에는 플레이어 · RT Shop NPC · 동료 · 주인 있는 펫과 탈것 · 목줄에 묶인 것 · 탄 것 · 이름표 붙인 것 · "

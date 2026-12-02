@@ -57,6 +57,7 @@ import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.joml.Vector3f;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -103,6 +104,37 @@ public final class LandEvents {
                 || b instanceof net.minecraft.world.level.block.FenceGateBlock || b instanceof net.minecraft.world.level.block.ButtonBlock
                 || st.is(net.minecraft.tags.BlockTags.BUTTONS) || st.is(net.minecraft.tags.BlockTags.DOORS) || st.is(net.minecraft.tags.BlockTags.TRAPDOORS)
                 || st.is(net.minecraft.tags.BlockTags.FENCE_GATES);
+    }
+
+    /** 3.94.7 (TP-1 · TP-2): 마을(성 영역)에 누구나 놓을 수 있는 블록인가 (land.json castleZonePlaceable — 기본 Kaleidoscope Tavern · Starcatcher 태클 박스). */
+    public static boolean zonePlaceBlock(BlockState st) {
+        if (st == null || st.isAir()) return false;
+        ResourceLocation id = ForgeRegistries.BLOCKS.getKey(st.getBlock());
+        return id != null && ZoneUse.match(LandConfig.get().castleZonePlaceable, id);
+    }
+
+    /** 3.94.7 (TP-1): 손에 든 것이 마을에 놓을 수 있는 것인가 (아이템 ID 나 놓이는 블록 ID). */
+    public static boolean zonePlaceItem(ItemStack s) {
+        if (s == null || s.isEmpty()) return false;
+        List<String> l = LandConfig.get().castleZonePlaceable;
+        if (ZoneUse.match(l, ForgeRegistries.ITEMS.getKey(s.getItem()))) return true;
+        return s.getItem() instanceof net.minecraft.world.item.BlockItem bi && ZoneUse.match(l, ForgeRegistries.BLOCKS.getKey(bi.getBlock()));
+    }
+
+    /** 3.94.7 (TP-1 · TP-2): 마을에 이 사람이 놓은 블록인가 — 놓은 사람은 다시 집고(부수고), 보관함(태클 박스)이라도 연다. */
+    public static boolean zoneOwn(ServerLevel level, BlockPos pos, Land land, ServerPlayer sp) {
+        return land == LandManager.ZONE && zonePlaceBlock(level.getBlockState(pos)) && ZonePlaced.get(level.getServer()).ownedBy(level, pos, sp.getUUID());
+    }
+
+    private static boolean zonePlaceOk(Land land, ItemStack held) {
+        return land == LandManager.ZONE && zonePlaceItem(held);
+    }
+
+    /** 3.94.7 (TP-1): 마을의 빈 칸(공기)에 놓을 수 있는 블록이 놓였는가. 풀 · 꽃 같은 마을 장식을 덮어쓰지는 않는다. */
+    private static boolean zonePlaceAt(ServerLevel level, Land land, BlockSnapshot snap) {
+        if (land != LandManager.ZONE || !zonePlaceBlock(level.getBlockState(snap.getPos()))) return false;
+        BlockState was = snap.getReplacedBlock();
+        return was == null || was.isAir();
     }
 
     private static boolean allowed(ServerPlayer p, Land land, int perm) {
@@ -163,10 +195,15 @@ public final class LandEvents {
             return;
         }
         if (!allowed(sp, land, LandData.BREAK)) {
+            if (zoneOwn(level, pos, land, sp)) {
+                ZonePlaced.get(level.getServer()).forget(level, pos);   // 3.94.7 (TP-1): 마을에 내가 놓은 것은 내가 다시 집는다
+                return;
+            }
             event.setCanceled(true);
             deny(sp, land);
             return;
         }
+        if (land == LandManager.ZONE) ZonePlaced.get(level.getServer()).forget(level, pos);
         if (LandManager.hasPin(level, pos)) {
             if (!LandManager.isOwner(sp, land) && !LandManager.bypass(sp)) {
                 event.setCanceled(true);
@@ -192,10 +229,17 @@ public final class LandEvents {
         }
         boolean denied = false;
         Land deniedLand = null;
+        // 3.94.7 (TP-1 · TP-2): 마을(성 영역)에 누구나 놓을 수 있는 블록으로 허락한 자리 · 마을 안에 놓인 모든 자리
+        List<BlockPos> zoneNew = new ArrayList<>(), zoneAll = new ArrayList<>();
         if (event instanceof BlockEvent.EntityMultiPlaceEvent multi) {
             for (BlockSnapshot snap : multi.getReplacedBlockSnapshots()) {
                 Land land = LandManager.guardAt(level, snap.getPos());
+                if (land == LandManager.ZONE) zoneAll.add(snap.getPos());
                 if (!allowed(sp, land, LandData.PLACE)) {
+                    if (zonePlaceAt(level, land, snap)) {
+                        zoneNew.add(snap.getPos());
+                        continue;
+                    }
                     denied = true;
                     deniedLand = land;
                     break;
@@ -203,9 +247,14 @@ public final class LandEvents {
             }
         } else {
             Land land = LandManager.guardAt(level, event.getPos());
+            if (land == LandManager.ZONE) zoneAll.add(event.getPos());
             if (!allowed(sp, land, LandData.PLACE)) {
-                denied = true;
-                deniedLand = land;
+                if (zonePlaceAt(level, land, event.getBlockSnapshot())) {
+                    zoneNew.add(event.getPos());
+                } else {
+                    denied = true;
+                    deniedLand = land;
+                }
             }
         }
         // 남의 보관함 옆에 호퍼를 붙여 아이템을 빼가는 것을 막는다
@@ -253,6 +302,26 @@ public final class LandEvents {
             event.setCanceled(true);
             deny(sp, deniedLand);
             sp.inventoryMenu.sendAllDataToRemote();
+            return;
+        }
+        if (!zoneAll.isEmpty()) {
+            ZonePlaced zp = ZonePlaced.get(level.getServer());
+            if (!zoneNew.isEmpty()) {
+                int max = LandConfig.get().castleZonePlaceMax;
+                int have = max > 0 ? zp.count(level.getServer(), sp.getUUID()) : 0;
+                if (max > 0 && have + zoneNew.size() > max) {
+                    event.setCanceled(true);
+                    sp.inventoryMenu.sendAllDataToRemote();
+                    com.rtshop.notice.Notice.send(sp, Component.literal(com.rtshop.story.StoryText.pick(sp,
+                            "마을에는 한 사람이 이런 것을 " + max + "개까지 놓아 둘 수 있습니다. 먼저 놓은 것을 다시 집어 주세요.",
+                            "You can keep up to " + max + " of these in town. Pick one of yours up first.")).withStyle(ChatFormatting.RED), true);
+                    return;
+                }
+            }
+            for (BlockPos q : zoneAll) {
+                if (zoneNew.contains(q)) zp.put(level, q, sp.getUUID());
+                else zp.forget(level, q);   // OP 처럼 놓을 수 있는 사람이 놓은 자리: 예전 기록을 지운다
+            }
         }
     }
 
@@ -302,11 +371,13 @@ public final class LandEvents {
         Direction face = event.getFace();
         BlockPos front = face == null ? pos : pos.relative(face);
         Land frontLand = LandManager.guardAt(level, front);
-        boolean itemOk = allowed(sp, land, LandData.PLACE) && allowed(sp, frontLand, LandData.PLACE);
+        // 3.94.7 (TP-1 · TP-2): 마을에 누구나 놓을 수 있는 것(Tavern · 태클 박스)은 마을 칸을 겨눠도 손에 든 것을 쓸 수 있다 (놓는 자리는 onPlace 가 본다)
+        ItemStack heldNow = event.getItemStack();
+        boolean itemOk = (allowed(sp, land, LandData.PLACE) || zonePlaceOk(land, heldNow)) && (allowed(sp, frontLand, LandData.PLACE) || zonePlaceOk(frontLand, heldNow));
         if (land != null) {
             int perm = storage ? LandData.CONTAINER : LandData.USE;
             // 3.84: 운영자가 고른 블록 · 마을에서 누구나 쓰는 블록(작업대 · 강화 모루 · 룬 제단 · 조리 도구 · 의자 · 카지노)은 쓸 수 있다 (부수기 · 놓기는 그대로 막힘)
-            if (!allowed(sp, land, perm) && !ZoneUse.usable(level, pos, land, level.getBlockState(pos), storage)) {
+            if (!allowed(sp, land, perm) && !ZoneUse.usable(level, pos, land, level.getBlockState(pos), storage) && !zoneOwn(level, pos, land, sp)) {
                 BlockState st = level.getBlockState(pos);
                 if (storage || st.getMenuProvider(level, pos) != null || interactive(st)) {
                     deny(sp, land);

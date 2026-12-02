@@ -24,6 +24,7 @@ import static com.rtshop.test.SelfTest.check;
  * 3.94.7 자체 점검 (사용자 12-02 23:06 "철 주괴 하나를 npc에게 팔았을 때 75gold이지만, 철 곡괭이를 제작하여 팔았을 때에는 452gold를 줘서 이윤이 두배 이상 남는 문제가 있어.
  * 이런 종류의 모든 문제를 해결해줘" → 고른 것 「재료 값과 같게」 · 「음식은 그대로」):
  * CP-1 — 음식이 아닌 제작품은 그 재료를 그냥 팔 때 받는 값의 합보다 비싸게 사 주지 않는다.
+ * 12-03: LB-2 칩 환전은 수익 종목에서 뺌 · TW-3 마을 물 · TP-1 · TP-2 마을에 놓기 · IG-1 이글루 도착 · CK-4 · GA-5 · CK-5 음식 · DC-6 접속 기록.
  */
 final class Test3947 {
     private Test3947() {
@@ -34,6 +35,8 @@ final class Test3947 {
         Test389.step("craft cap", () -> cap(server));
         Test389.step("casino chips are not earnings", () -> casino(server, level));
         Test389.step("town water", () -> water(server, level));
+        Test389.step("town placing", () -> place(server, level));
+        Test389.step("igloo arrival", () -> igloo(server, level));
     }
 
     private static ShopLoader.Price plain(ShopLoader.Loaded l, Item item) {
@@ -230,6 +233,191 @@ final class Test3947 {
                 level.setBlock(q.below(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
             }
             p.getInventory().clearContent();
+        }
+    }
+
+    private static boolean placeEv(ServerLevel level, FakePlayer p, net.minecraft.core.BlockPos at, net.minecraft.world.level.block.state.BlockState st) {
+        net.minecraftforge.common.util.BlockSnapshot snap = net.minecraftforge.common.util.BlockSnapshot.create(level.dimension(), level, at);
+        level.setBlock(at, st, 2);
+        net.minecraftforge.event.level.BlockEvent.EntityPlaceEvent ev = new net.minecraftforge.event.level.BlockEvent.EntityPlaceEvent(snap,
+                net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), p);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(ev);
+        if (ev.isCanceled()) level.setBlock(at, snap.getReplacedBlock(), 2);
+        return ev.isCanceled();
+    }
+
+    private static boolean breakEv(ServerLevel level, FakePlayer p, net.minecraft.core.BlockPos at) {
+        net.minecraftforge.event.level.BlockEvent.BreakEvent ev = new net.minecraftforge.event.level.BlockEvent.BreakEvent(level, at, level.getBlockState(at), p);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(ev);
+        return ev.isCanceled();
+    }
+
+    /** 우클릭이 막혔는가 (이벤트 취소 또는 블록 쓰기 거부). */
+    private static boolean clickDenied(FakePlayer p, net.minecraft.core.BlockPos at, ItemStack held) {
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, held);
+        net.minecraft.world.phys.BlockHitResult hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(at), net.minecraft.core.Direction.UP, at, false);
+        var ev = net.minecraftforge.common.ForgeHooks.onRightClickBlock(p, net.minecraft.world.InteractionHand.MAIN_HAND, at, hit);
+        return ev.isCanceled() || ev.getUseBlock() == net.minecraftforge.eventbus.api.Event.Result.DENY;
+    }
+
+    /**
+     * TP-1 · TP-2 (사용자 12-03 02:33 "마을 내에서도 kaleidoscope tavern의 쉐이커나 병 등을 설치하여 이용할 수 있도록" · 02:40 "starcatcher 모드의 tackle box도"):
+     * 마을(성 영역)의 빈 칸에 목록의 블록을 놓을 수 있고, 다시 집는 것은 놓은 사람만, 놓은 사람은 보관함이라도 연다. 다른 블록 · 장식 덮어쓰기 · 한 사람당 수는 그대로 막힌다.
+     * 바닐라 블록(등불 · 통)을 목록에 잠깐 넣어 기본 시험에서도 돈다.
+     */
+    private static void place(MinecraftServer server, ServerLevel level) {
+        com.rtshop.land.LandData data = com.rtshop.land.LandData.get(server);
+        com.rtshop.land.LandConfig lc = com.rtshop.land.LandConfig.get();
+        int before = data.castleInstalled;
+        List<String> oldList = new ArrayList<>(lc.castleZonePlaceable);
+        int oldMax = lc.castleZonePlaceMax;
+        net.minecraft.core.BlockPos pos = new net.minecraft.core.BlockPos(-24360, 70, -5426), grass = pos.east(2), stone = pos.west(2), box = pos.south(2), more = pos.north(2);
+        net.minecraft.core.BlockPos[] all = {pos, grass, stone, box, more};
+        FakePlayer p = Test386.fresh(level, "t3947_place"), q = Test386.fresh(level, "t3947_other");
+        com.rtshop.land.ZonePlaced zp = com.rtshop.land.ZonePlaced.get(server);
+        data.castleInstalled = com.rtshop.land.CastlePlots.VERSION;
+        try {
+            // 기본 목록: Tavern 전부 · 태클 박스 (배는 아님). 모드팩에서는 그 블록이 실제로 맞는지까지
+            boolean defaults = com.rtshop.land.ZoneUse.match(oldList, new net.minecraft.resources.ResourceLocation("kaleidoscope_tavern:shaker"))
+                    && com.rtshop.land.ZoneUse.match(oldList, new net.minecraft.resources.ResourceLocation("kaleidoscope_tavern:empty_bottle"))
+                    && com.rtshop.land.ZoneUse.match(oldList, new net.minecraft.resources.ResourceLocation("starcatcher:tackle_box"))
+                    && !com.rtshop.land.ZoneUse.match(oldList, new net.minecraft.resources.ResourceLocation("starcatcher:oak_tackle_box_boat"))
+                    && !com.rtshop.land.ZoneUse.match(oldList, new net.minecraft.resources.ResourceLocation("minecraft:stone"));
+            StringBuilder modInfo = new StringBuilder();
+            boolean modsOk = true;
+            for (String id : new String[]{"kaleidoscope_tavern:shaker", "kaleidoscope_tavern:empty_bottle", "starcatcher:tackle_box"}) {
+                Item it = ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(id));
+                if (it == null || it == Items.AIR) continue;
+                boolean itemOk = com.rtshop.land.LandEvents.zonePlaceItem(new ItemStack(it));
+                boolean blockOk = !(it instanceof net.minecraft.world.item.BlockItem bi) || com.rtshop.land.LandEvents.zonePlaceBlock(bi.getBlock().defaultBlockState());
+                String blockId = it instanceof net.minecraft.world.item.BlockItem bi2 ? String.valueOf(ForgeRegistries.BLOCKS.getKey(bi2.getBlock())) : "-";
+                modInfo.append(' ').append(id).append("→").append(blockId).append(itemOk && blockOk ? " ok" : " NO");
+                modsOk &= itemOk && blockOk;
+            }
+            lc.castleZonePlaceable.clear();
+            lc.castleZonePlaceable.add("minecraft:lantern");
+            lc.castleZonePlaceable.add("minecraft:barrel");
+            lc.castleZonePlaceMax = 48;
+            for (net.minecraft.core.BlockPos b : all) {
+                level.setBlock(b.below(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2);
+                level.setBlock(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+                zp.forget(level, b);
+            }
+            level.setBlock(grass, net.minecraft.world.level.block.Blocks.GRASS.defaultBlockState(), 2);
+            boolean zone = true;
+            for (net.minecraft.core.BlockPos b : all) {
+                var l = com.rtshop.land.LandManager.guardAt(level, b);
+                zone &= l == com.rtshop.land.LandManager.ZONE && com.rtshop.land.LandManager.perms(p, l) == 0 && com.rtshop.land.LandManager.perms(q, l) == 0;
+            }
+            var lantern = net.minecraft.world.level.block.Blocks.LANTERN.defaultBlockState();
+            // 마을 칸을 겨눠도 손에 든 등불은 쓸 수 있다 (놓기), 돌은 그대로 막힌다
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.LANTERN));
+            var ev1 = net.minecraftforge.common.ForgeHooks.onRightClickBlock(p, net.minecraft.world.InteractionHand.MAIN_HAND, stone.below(),
+                    new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(stone.below()), net.minecraft.core.Direction.UP, stone.below(), false));
+            boolean lanternItemOk = !ev1.isCanceled() && ev1.getUseItem() != net.minecraftforge.eventbus.api.Event.Result.DENY;
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.STONE));
+            var ev2 = net.minecraftforge.common.ForgeHooks.onRightClickBlock(p, net.minecraft.world.InteractionHand.MAIN_HAND, stone.below(),
+                    new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(stone.below()), net.minecraft.core.Direction.UP, stone.below(), false));
+            boolean stoneItemDenied = ev2.isCanceled() || ev2.getUseItem() == net.minecraftforge.eventbus.api.Event.Result.DENY;
+            boolean placed = !placeEv(level, p, pos, lantern) && level.getBlockState(pos).is(net.minecraft.world.level.block.Blocks.LANTERN);
+            boolean recorded = zp.ownedBy(level, pos, p.getUUID());
+            boolean otherBreak = breakEv(level, q, pos);
+            boolean ownBreak = !breakEv(level, p, pos) && !zp.ownedBy(level, pos, p.getUUID());
+            boolean stoneDenied = placeEv(level, p, stone, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            boolean grassDenied = placeEv(level, p, grass, lantern) && level.getBlockState(grass).is(net.minecraft.world.level.block.Blocks.GRASS);
+            // 보관함(통 = 태클 박스 자리): 놓은 사람은 열고, 남은 못 연다
+            boolean boxPlaced = !placeEv(level, p, box, net.minecraft.world.level.block.Blocks.BARREL.defaultBlockState());
+            boolean ownerOpens = !clickDenied(p, box, ItemStack.EMPTY);
+            boolean otherBlocked = clickDenied(q, box, ItemStack.EMPTY);
+            // 한 사람당 수: 1 이면 두 번째는 막힌다 (통 하나가 이미 있다)
+            lc.castleZonePlaceMax = 1;
+            boolean capDenied = placeEv(level, p, more, lantern);
+            lc.castleZonePlaceMax = 0;
+            boolean noCap = !placeEv(level, p, more, lantern);
+            breakEv(level, p, more);
+            level.setBlock(more, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+            // 집은 뒤의 기록은 수를 셀 때 지워진다
+            level.setBlock(box, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+            boolean pruned = zp.count(server, p.getUUID()) == 0;
+            check("3.94.7 TP-1 · TP-2 in the town (castle zone) anyone may place a listed block (default: every Kaleidoscope Tavern block and the Starcatcher tackle box, not its boats) "
+                            + "on an empty spot; only the one who placed it (or an OP) can pick it up again, the placer may open it even when it is storage while others may not, "
+                            + "other blocks and covering grass or flowers are still refused, and castleZonePlaceMax limits how many one person keeps",
+                    defaults && modsOk && zone && lanternItemOk && stoneItemDenied && placed && recorded && otherBreak && ownBreak && stoneDenied && grassDenied
+                            && boxPlaced && ownerOpens && otherBlocked && capDenied && noCap && pruned,
+                    "defaults " + defaults + " mods" + modInfo + " zone " + zone + " item " + lanternItemOk + "/" + stoneItemDenied + " placed " + placed + " recorded " + recorded
+                            + " otherBreak " + otherBreak + " ownBreak " + ownBreak + " stone " + stoneDenied + " grass " + grassDenied + " box " + boxPlaced + "/" + ownerOpens + "/" + otherBlocked
+                            + " cap " + capDenied + "/" + noCap + " pruned " + pruned);
+        } finally {
+            lc.castleZonePlaceable.clear();
+            lc.castleZonePlaceable.addAll(oldList);
+            lc.castleZonePlaceMax = oldMax;
+            data.castleInstalled = before;
+            for (net.minecraft.core.BlockPos b : all) {
+                level.setBlock(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+                level.setBlock(b.below(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+                zp.forget(level, b);
+            }
+            p.getInventory().clearContent();
+            q.getInventory().clearContent();
+        }
+    }
+
+    /**
+     * IG-1 (사용자 12-03 02:49 "1장 초반의 이글루 퀘스트가 진행되지 않는 문제" → "이글루에 가도 도착이 안 됨"): 바닐라 생성기로 이글루의 시작 정보를 만들어
+     * 월드 생성처럼 청크에 적어 두고, 그 이글루 자리의 땅 위에 선 사람이 「이글루」에 도착한 것으로 쳐지는지 (40칸 떨어지면 아님) 본다.
+     */
+    private static void igloo(MinecraftServer server, ServerLevel level) {
+        var reg = server.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+        net.minecraft.world.level.levelgen.structure.Structure s = reg.get(new net.minecraft.resources.ResourceLocation("minecraft:igloo"));
+        if (s == null) {
+            check("3.94.7 IG-1 the igloo structure exists", false, "no minecraft:igloo");
+            return;
+        }
+        var gen = level.getChunkSource().getGenerator();
+        net.minecraft.world.level.ChunkPos cp = new net.minecraft.world.level.ChunkPos((level.getSharedSpawnPos().getX() >> 4) + 40, (level.getSharedSpawnPos().getZ() >> 4) - 37);
+        net.minecraft.world.level.chunk.LevelChunk chunk = level.getChunk(cp.x, cp.z);
+        net.minecraft.world.level.levelgen.structure.StructureStart st = null;
+        for (int i = 0; i < 8 && (st == null || !st.isValid()); i++) {
+            st = s.generate(server.registryAccess(), gen, gen.getBiomeSource(), level.getChunkSource().randomState(), level.getStructureManager(),
+                    level.getSeed() + 31L * i, cp, 0, level, b -> true);
+        }
+        if (st == null || !st.isValid()) {
+            check("3.94.7 IG-1 an igloo can be assembled for the test", false, "generate gave nothing");
+            return;
+        }
+        java.util.Map<net.minecraft.world.level.levelgen.structure.Structure, net.minecraft.world.level.levelgen.structure.StructureStart> oldStarts = new java.util.HashMap<>(chunk.getAllStarts());
+        // 월드 생성처럼: 시작 정보는 그 청크에, 참조는 범위가 걸치는 모든 청크에 (STRUCTURE_REFERENCES 단계와 같게)
+        net.minecraft.world.level.levelgen.structure.BoundingBox box0 = st.getBoundingBox();
+        java.util.Map<net.minecraft.world.level.chunk.LevelChunk, java.util.Map<net.minecraft.world.level.levelgen.structure.Structure, it.unimi.dsi.fastutil.longs.LongSet>> oldRefs = new java.util.HashMap<>();
+        for (int cx = box0.minX() >> 4; cx <= box0.maxX() >> 4; cx++) {
+            for (int cz = box0.minZ() >> 4; cz <= box0.maxZ() >> 4; cz++) {
+                net.minecraft.world.level.chunk.LevelChunk c = level.getChunk(cx, cz);
+                java.util.Map<net.minecraft.world.level.levelgen.structure.Structure, it.unimi.dsi.fastutil.longs.LongSet> copy = new java.util.HashMap<>();
+                c.getAllReferences().forEach((k, v) -> copy.put(k, new it.unimi.dsi.fastutil.longs.LongOpenHashSet(v)));
+                oldRefs.put(c, copy);
+            }
+        }
+        FakePlayer p = Test386.fresh(level, "t3947_igloo");
+        try {
+            chunk.setStartForStructure(s, st);
+            for (net.minecraft.world.level.chunk.LevelChunk c : oldRefs.keySet()) c.addReferenceForStructure(s, cp.toLong());
+            net.minecraft.world.level.levelgen.structure.BoundingBox bb = st.getBoundingBox();
+            int x = (bb.minX() + bb.maxX()) / 2, z = (bb.minZ() + bb.maxZ()) / 2;
+            int ground = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z);
+            p.setPos(x + 0.5, ground, z + 0.5);
+            boolean insideBox = bb.isInside(p.blockPosition());
+            boolean at = com.rtshop.quest.QuestManager.atStructure(p, "minecraft:igloo");
+            p.setPos(x + 2.5, ground + 30, z + 1.5);
+            boolean above = com.rtshop.quest.QuestManager.atStructure(p, "minecraft:igloo");
+            p.setPos(x + 40.5, ground, z + 0.5);
+            boolean far = !com.rtshop.quest.QuestManager.atStructure(p, "minecraft:igloo");
+            SelfTest.info("igloo box " + bb + " pieces " + st.getPieces().size() + ", ground at the igloo y=" + ground + ", box holds a player on the ground: " + insideBox);
+            check("3.94.7 IG-1 standing at an igloo counts as arriving there (vanilla keeps the igloo's box at the height-90 placeholder, so the box alone missed players "
+                            + "standing in the igloo); 40 blocks away does not count",
+                    at && above && far, "at " + at + " above " + above + " far " + far + " box " + bb + " ground " + ground);
+        } finally {
+            chunk.setAllStarts(oldStarts);
+            oldRefs.forEach((c, m) -> c.setAllReferences(m));
         }
     }
 }

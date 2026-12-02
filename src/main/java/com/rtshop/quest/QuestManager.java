@@ -2032,7 +2032,7 @@ public final class QuestManager {
                                 net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.STRUCTURE, new ResourceLocation(ob.target.substring(1)));
                         if (sm.getStructureWithPieceAt(pos, tag).isValid()) return true;
                         for (net.minecraft.world.level.levelgen.structure.Structure s : sm.getAllStructuresAt(pos).keySet()) {
-                            if (reg.wrapAsHolder(s).is(tag) && near(sm, pos, s)) return true;
+                            if (reg.wrapAsHolder(s).is(tag) && (near(sm, pos, s) || column(level, pos, s, reg))) return true;
                         }
                         return false;
                     }
@@ -2040,12 +2040,12 @@ public final class QuestManager {
                         String ns = ob.target.substring(0, ob.target.length() - 2);
                         for (net.minecraft.world.level.levelgen.structure.Structure s : sm.getAllStructuresAt(pos).keySet()) {
                             ResourceLocation key = reg.getKey(s);
-                            if (key != null && key.getNamespace().equals(ns) && (sm.getStructureWithPieceAt(pos, s).isValid() || near(sm, pos, s))) return true;
+                            if (key != null && key.getNamespace().equals(ns) && (sm.getStructureWithPieceAt(pos, s).isValid() || near(sm, pos, s) || column(level, pos, s, reg))) return true;
                         }
                         return false;
                     }
                     net.minecraft.world.level.levelgen.structure.Structure s = reg.get(new ResourceLocation(ob.target));
-                    return s != null && (sm.getStructureWithPieceAt(pos, s).isValid() || near(sm, pos, s));
+                    return s != null && (sm.getStructureWithPieceAt(pos, s).isValid() || near(sm, pos, s) || column(level, pos, s, reg));
                 }
                 default:
                     return false;
@@ -2108,6 +2108,33 @@ public final class QuestManager {
         }
         if (any) QuestData.get(p.server).dirty();
         return any;
+    }
+
+    /**
+     * 3.94.7 (IG-1, 사용자 12-03 02:49 "1장 초반의 이글루 퀘스트가 진행되지 않는 문제" → 고른 답 "이글루에 가도 도착이 안 됨"):
+     * 바닐라 이글루는 조각을 높이 90 의 임시 자리에 둔 채로 지형에 짓는다 (IglooPieces 가 블록을 놓는 동안만 땅 높이로 옮겼다가 되돌린다).
+     * 그래서 이글루의 범위 상자는 실제 이글루보다 수십 칸 위의 공중에 있고 (지하실이 있으면 아래로 길게 늘어진다), 이글루 안에 서도 상자 안이 아니었다.
+     * 이런 건축물은 높이를 보지 않고 가로 · 세로 범위(+8칸)만 본다.
+     */
+    static final java.util.Set<String> COLUMN = java.util.Set.of("minecraft:igloo");
+
+    static boolean column(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos pos,
+                          net.minecraft.world.level.levelgen.structure.Structure s,
+                          net.minecraft.core.Registry<net.minecraft.world.level.levelgen.structure.Structure> reg) {
+        ResourceLocation key = reg.getKey(s);
+        if (key == null || !COLUMN.contains(key.toString())) return false;
+        it.unimi.dsi.fastutil.longs.LongSet refs = level.structureManager().getAllStructuresAt(pos).get(s);
+        if (refs == null || refs.isEmpty()) return false;
+        it.unimi.dsi.fastutil.longs.LongIterator it = refs.iterator();
+        while (it.hasNext()) {
+            net.minecraft.world.level.ChunkPos cp = new net.minecraft.world.level.ChunkPos(it.nextLong());
+            net.minecraft.world.level.chunk.ChunkAccess c = level.getChunk(cp.x, cp.z, net.minecraft.world.level.chunk.ChunkStatus.STRUCTURE_STARTS);
+            net.minecraft.world.level.levelgen.structure.StructureStart st = c == null ? null : c.getStartForStructure(s);
+            if (st == null || !st.isValid()) continue;
+            net.minecraft.world.level.levelgen.structure.BoundingBox b = st.getBoundingBox();
+            if (pos.getX() >= b.minX() - 8 && pos.getX() <= b.maxX() + 8 && pos.getZ() >= b.minZ() - 8 && pos.getZ() <= b.maxZ() + 8) return true;
+        }
+        return false;
     }
 
     /** 구조물 곁 (작은 구조물은 조각 안에 딱 서기 어렵다: 전체 범위를 8칸 넓혀 본다). */
