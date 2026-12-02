@@ -1226,6 +1226,7 @@ public final class ShopLoader {
             RtShop.LOGGER.info("[rtshop] {}", out.notes.get(out.notes.size() - 1));
         }
         applySellCap(scan, pc, out, res);
+        applyCraftCap(scan, pc, out, res);   // 3.94.7 (CP-1): 만들어 팔아도 재료를 그냥 판 값까지만
         if (pc.purchaseFloor) {
             applyPurchaseFloor(scan, pc, out);
         }
@@ -2131,6 +2132,162 @@ public final class ShopLoader {
         }
     }
 
+    /** 3.94.7 점검용: 마지막으로 매입가를 내린 제작품 (아이템 ID → {원래 매입가, 내린 매입가}). */
+    public static final Map<String, double[]> lastCraftCapForTest = new java.util.concurrent.ConcurrentHashMap<>();
+    /** 3.94.7: 그 목록을 사람이 읽는 줄로 ("아이템 원래→지금 (조합법)", 많이 내린 순). /rtshop export 와 모드팩 시험이 파일로 쓴다. */
+    public static final List<String> lastCraftCapLines = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /**
+     * 값이 있는 모든 일반 아이템의 "그냥 팔 때 받는 값": NPC 가 사 주면 그 매입가(가장 잘 쳐 주는 값), 사 주지 않는 것(막대기 · 판자)은 상점가 × ratio.
+     */
+    static Map<String, Double> sellSupply(Map<String, Price> prices, double ratio) {
+        Map<String, Double> m = new HashMap<>();
+        for (Price p : prices.values()) {
+            if (!isPlain(p.stack)) {
+                continue;
+            }
+            double v = p.sellableSomewhere && p.sellUnit >= 0 ? p.sellUnit : p.price * ratio;
+            if (v > 0) {
+                m.merge(itemId(p.stack), v, Math::max);
+            }
+        }
+        return m;
+    }
+
+    /**
+     * 이 물건을 만드는 재료를 그냥 팔 때 받는 값의 합 (조합법 가운데 가장 작은 것, 1개당). 길이 없으면 조합법 원가 × ratio, 그것도 없으면 -1. by[0] = 근거.
+     */
+    private static double craftBest(Price p, String id, Map<String, List<RecipeSolver.Recipe>> makers, Map<String, Double> pcost, RecipeScan.Scan scan,
+                                    RecipeSolver.Config cfg, RecipeSolver.Result res, double ratio, String[] by) {
+        double best = -1;
+        List<RecipeSolver.Recipe> rs = makers.get(id);
+        if (rs != null) {
+            for (RecipeSolver.Recipe r : rs) {
+                if (isFlexRecipe(r)) {
+                    continue;
+                }
+                double c = RecipeSolver.purchaseRequirement(r, id, pcost, scan.env, cfg, null);
+                if (c >= 0.005 && (best < 0 || c < best)) {
+                    best = c;
+                    by[0] = r.id;
+                }
+            }
+        }
+        if (best < 0) {
+            Double c = res == null ? null : res.cost.get(id);
+            if (c == null || c < 0.005 || p.basis.isEmpty() || p.purchaseBasis) {
+                return -1;
+            }
+            best = c * ratio;
+            by[0] = p.basis + " (값을 모르는 재료는 추정)";
+        }
+        return best;
+    }
+
+    /** 점검용: 지금 가격표에서 아직 재료 값의 합보다 비싸게 사 주는 제작품 ("아이템 매입가>상한 (조합법)"). 비어 있어야 한다. */
+    public static List<String> craftCapLeft(Loaded l) {
+        List<String> left = new ArrayList<>();
+        PricingConfig pc = PricingConfig.get();
+        if (l == null || l.scan == null || l.scan.env == null) {
+            return left;
+        }
+        double ratio = pc.sellRatio > 0 ? pc.sellRatio : 0.5;
+        double mul = 1.0 + Math.max(0, pc.craftMargin);
+        RecipeSolver.Config cfg = new RecipeSolver.Config();
+        Map<String, List<RecipeSolver.Recipe>> makers = byOutput(l.scan, Set.of());
+        RecipeSolver.setRefunds(refunds(l.prices, pc));
+        Map<String, Double> pcost = RecipeSolver.purchaseCosts(sellSupply(l.prices, ratio), inGameRecipes(l.scan), l.scan.env, cfg);
+        for (Price p : l.prices.values()) {
+            if (!isPlain(p.stack) || !p.sellableSomewhere || p.fixedSell || !nonFood(p, l.solved)) {
+                continue;
+            }
+            String id = itemId(p.stack);
+            String[] by = {null};
+            double best = craftBest(p, id, makers, pcost, l.scan, cfg, l.solved, ratio, by);
+            double now = p.sellUnit >= 0 ? p.sellUnit : p.price * ratio;
+            if (best >= 0 && now > best * mul + 0.02) {
+                left.add(String.format(Locale.ROOT, "%s %.2f>%.2f (%s)", id, now, best * mul, by[0]));
+            }
+        }
+        return left;
+    }
+
+    /**
+     * 3.94.7 (CP-1, 사용자 12-02 23:06 "철 주괴 하나 … 75gold이지만, 철 곡괭이를 제작하여 팔았을 때에는 452gold … 이윤이 두배 이상 남는 문제 … 이런 종류의 모든 문제를 해결해줘"
+     * → 「재료 값과 같게」 · 「음식은 그대로」): 음식이 아닌 물건은, 게임에 있는 어느 조합법으로 만들든 **그 재료를 그냥 팔 때 받는 값의 합**보다 비싸게 사 주지 않는다.
+     * 지금까지는 완제품(장비 · 도구 · 잡화)을 "재료를 상점에서 사는 값"만큼 사 줬다(사서 만들어 팔면 본전). 재료는 그냥 팔면 그 절반이라, 캐거나 주운 재료로 만들어 팔면 두 배가 됐다.
+     * - 재료의 값: NPC 가 사 주는 것은 그 매입가, 사 주지 않는 것은 상점가 × sellRatio, 값이 없는 중간 재료는 그 재료의 합. 돌려받는 그릇은 뺀다.
+     * - 값을 모르는 재료가 섞여 길이 없는 물건은, 매입가를 조합법 원가에서 정한 것이면 그 원가(추정 포함) × sellRatio.
+     * - 운영자가 매입가를 직접 적은 것(fixedSell) · 음식 · 꼬리표가 붙은 물건은 건드리지 않는다. 올리는 일은 없다. 상점 판매가도 그대로.
+     * - 만든 것이 다시 재료가 되는 사슬(다이아 곡괭이 → 네더라이트 곡괭이)을 위해 값이 멈출 때까지 되풀이하되, 한 물건을 세 번 넘게 내리지 않는다
+     *   (재료가 되돌아 늘어나는 고리에서 값이 0 으로 내려가지 않게).
+     */
+    private static void applyCraftCap(RecipeScan.Scan scan, PricingConfig pc, Loaded out, RecipeSolver.Result res) {
+        lastCraftCapForTest.clear();
+        lastCraftCapLines.clear();
+        if (scan == null || scan.env == null || !pc.craftCap) {
+            return;
+        }
+        double ratio = pc.sellRatio > 0 ? pc.sellRatio : 0.5;
+        double mul = 1.0 + Math.max(0, pc.craftMargin);
+        RecipeSolver.Config cfg = new RecipeSolver.Config();   // 마진 · 수고비 · 추가 원가 없이: 재료 값의 합만
+        List<RecipeSolver.Recipe> usable = inGameRecipes(scan);
+        Map<String, List<RecipeSolver.Recipe>> makers = byOutput(scan, Set.of());
+        Map<String, double[]> changed = new LinkedHashMap<>();
+        Map<String, String> why = new HashMap<>();
+        Map<String, Integer> times = new HashMap<>();
+        for (int pass = 0; pass < 8; pass++) {
+            Map<String, Double> sell = sellSupply(out.prices, ratio);
+            RecipeSolver.setRefunds(refunds(out.prices, pc));
+            Map<String, Double> pcost = RecipeSolver.purchaseCosts(sell, usable, scan.env, cfg);
+            int n = 0;
+            for (Price p : out.prices.values()) {
+                if (!isPlain(p.stack) || !p.sellableSomewhere || p.fixedSell || !nonFood(p, res)) {
+                    continue;
+                }
+                String id = itemId(p.stack);
+                if (times.getOrDefault(id, 0) >= 3) {
+                    continue;
+                }
+                double now = p.sellUnit >= 0 ? p.sellUnit : p.price * ratio;
+                String[] by0 = {null};
+                double best = craftBest(p, id, makers, pcost, scan, cfg, res, ratio, by0);
+                if (best < 0) {
+                    continue;
+                }
+                String by = by0[0];
+                double cap = best * mul;
+                if (now <= cap + 0.01) {
+                    continue;
+                }
+                p.sellUnit = cap;
+                double[] old = changed.get(id);
+                changed.put(id, new double[]{old == null ? now : old[0], cap});
+                why.put(id, by);
+                times.merge(id, 1, Integer::sum);
+                n++;
+            }
+            if (n == 0) {
+                break;
+            }
+        }
+        if (changed.isEmpty()) {
+            return;
+        }
+        lastCraftCapForTest.putAll(changed);
+        List<Map.Entry<String, double[]>> rows = new ArrayList<>(changed.entrySet());
+        rows.sort((a, b) -> Double.compare(b.getValue()[0] - b.getValue()[1], a.getValue()[0] - a.getValue()[1]));
+        List<String> lines = new ArrayList<>();
+        for (Map.Entry<String, double[]> e : rows) {
+            lines.add(String.format(Locale.ROOT, "%s %.1f→%.1f (%s)", e.getKey(), e.getValue()[0], e.getValue()[1], why.get(e.getKey())));
+        }
+        lastCraftCapLines.addAll(lines);
+        out.notes.add("만들어 팔면 재료를 그냥 팔 때보다 많이 받던 제작품 " + lines.size() + "종의 매입가를 재료 값의 합"
+                + (pc.craftMargin > 0 ? "(+" + Math.round(pc.craftMargin * 100) + "%)" : "") + "으로 내렸습니다: "
+                + String.join(", ", lines.subList(0, Math.min(40, lines.size()))));
+        RtShop.LOGGER.info("[rtshop] {}", out.notes.get(out.notes.size() - 1));
+    }
+
     /** 3.87: 굽기로 끝나는 조리법 (화로 · 훈연기 · 용광로 · 모닥불). */
     static final Set<String> BAKE_TYPES = Set.of("minecraft:smelting", "minecraft:smoking", "minecraft:blasting", "minecraft:campfire_cooking");
 
@@ -2788,6 +2945,13 @@ public final class ShopLoader {
             }
             Files.writeString(dir.resolve(d.id + ".txt"), sb.toString(), StandardCharsets.UTF_8);
         }
+        // 3.94.7 (CP-1): 재료를 그냥 판 값의 합으로 매입가를 내린 제작품
+        StringBuilder cc = new StringBuilder("# 만들어 팔면 재료를 그냥 팔 때보다 많이 받던 제작품 — 매입가를 재료 값의 합으로 내림 (" + lastCraftCapLines.size() + "종)\n"
+                + "# 아이템 원래 매입가→지금 매입가 (기준 조합법), 많이 내린 순. pricing.json 의 craftCap false = 끄기, craftMargin = 만든 수고비\n");
+        for (String line : lastCraftCapLines) {
+            cc.append(line).append('\n');
+        }
+        Files.writeString(dir.resolve("craft_cap.txt"), cc.toString(), StandardCharsets.UTF_8);
         // 점검 보고서: 음식의 매입가가 재료 원가보다 낮은 경우가 있는지
         StringBuilder audit = new StringBuilder("# RT Shop 가격 점검\n");
         for (String n : loaded.notes) {

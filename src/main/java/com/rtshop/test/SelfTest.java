@@ -1739,6 +1739,11 @@ public final class SelfTest {
             crash("3.94.6", t);
         }
         try {
+            Test3947.run(server, level, a);
+        } catch (Throwable t) {
+            crash("3.94.7", t);
+        }
+        try {
             cleanup(server, level, a, b, gx, y, gz);
         } catch (Throwable t) {
             RtShop.LOGGER.warn("[rtshop-selftest] cleanup failed", t);
@@ -8981,8 +8986,10 @@ public final class SelfTest {
         }
         if (ingot != null && rawIron != null && sword != null) {
             check("smelting does not add value", ingot.price == rawIron.price, ingot.price + " / " + rawIron.price);
-            check("an iron sword sells for the value of its materials", sword.sellUnit >= 2.0 * ingot.price - 1.0e-6
-                    && sword.sellUnit <= 2.0 * ingot.price + 10 && sword.price >= 2 * sword.sellUnit - 1.0e-6,
+            // 3.94.7 (CP-1): 재료를 상점에서 사는 값이 아니라, 재료를 그냥 팔 때 받는 값 (주괴 2개의 매입가 + 막대기)
+            double ingotSell = ingot.sellUnit >= 0 ? ingot.sellUnit : ingot.price * com.rtshop.shop.PricingConfig.get().sellRatio;
+            check("an iron sword sells for what its materials sell for (3.94.7: two ingots' sell value and a stick)", sword.sellUnit >= 2.0 * ingotSell - 1.0e-6
+                    && sword.sellUnit <= 2.0 * ingotSell + 10 && sword.price >= 2 * sword.sellUnit - 1.0e-6,
                     sword.sellUnit + " (shop " + sword.price + ") cost=" + sword.cost + " basis=" + sword.basis
                             + " exact=" + (l.solved != null && l.solved.exact.contains("minecraft:iron_sword"))
                             + " ingotCost=" + ingot.cost + " via=" + (l.solved == null ? null : l.solved.costRecipe.get("minecraft:iron_ingot")));

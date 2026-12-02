@@ -61,6 +61,13 @@ public final class PricingConfig {
      */
     public double bakeMargin = 0.10;
     /**
+     * 3.94.7 (CP-1, 사용자 12-02 23:06 "철 주괴 하나를 npc에게 팔았을 때 75gold이지만, 철 곡괭이를 제작하여 팔았을 때에는 452gold … 이런 종류의 모든 문제를 해결해줘"
+     * → 고른 것 「재료 값과 같게」 · 「음식은 그대로」): 음식이 아닌 제작품은 그 재료를 그냥 팔 때 받는 값의 합 × (1 + craftMargin) 보다 비싸게 사 주지 않는다.
+     * craftCap false = 예전처럼 재료를 상점에서 사는 값만큼 사 준다. 상점 판매가는 바꾸지 않는다.
+     */
+    public boolean craftCap = true;
+    public double craftMargin = 0.0;
+    /**
      * 3.88 (사용자 11-29 14:20 경제 A "가"): 요리의 매입가 하한을 셀 때 손질한 재료(반죽 · 생선 조각 · 손질한 고기 등)는 상점에서 사는 값과
      * 재료를 사서 직접 손질하는 값 가운데 싼 쪽으로 센다 (화로 길을 막으려고 올린 상점가 · 식당 메뉴 값으로 세면 그 재료를 쓰는 요리가 설계값보다 비쌌다).
      */
@@ -266,6 +273,8 @@ public final class PricingConfig {
                 }
                 if (o.has("handCookedMargin")) c.handCookedMargin = Math.max(0, Math.min(1, o.get("handCookedMargin").getAsDouble()));
                 if (o.has("bakeMargin")) c.bakeMargin = Math.max(-1, Math.min(1, o.get("bakeMargin").getAsDouble()));
+                if (o.has("craftCap")) c.craftCap = o.get("craftCap").getAsBoolean();
+                if (o.has("craftMargin")) c.craftMargin = Math.max(0, Math.min(1, o.get("craftMargin").getAsDouble()));
                 if (o.has("trueIntermediateCost")) c.trueIntermediateCost = o.get("trueIntermediateCost").getAsBoolean();
                 if (o.has("dishBonusCap")) c.dishBonusCap = o.get("dishBonusCap").getAsDouble();
                 if (o.has("instantAtCost")) c.instantAtCost = o.get("instantAtCost").getAsBoolean();
@@ -324,6 +333,8 @@ public final class PricingConfig {
                 help.add("flexDishPricing: 자유 조리법(Kaleidoscope Cookery 의 flex 냄비, 품질 꼬리표가 붙는 요리)으로 만든 요리는 재료 한 벌 값 + 손 조리 이익으로 삽니다. 최상급(Superb)만 정식 조리법과 같은 값");
                 help.add("defaultIngredientValue: 가격표에 없는 재료의 추정가(낮게 유지 권장) · edibleEstimateFactor: 먹을 수 있는 재료의 추정가 배율");
                 help.add("handCookedMargin: 손으로 만든 요리를 팔 때 재료비 위로 더 받는 몫 (0.10 = 10%). 화로에 바로 구울 수 있는 음식은 자동화 때문에 본전");
+                help.add("craftCap · craftMargin (3.94.7): 음식이 아닌 제작품(장비 · 도구 · 잡화)은 그 재료를 그냥 팔 때 받는 값의 합 × (1 + craftMargin) 까지만 삽니다 "
+                        + "(철 주괴 75 G × 3 + 막대기 → 철 곡괭이 약 226 G). craftMargin 0.10 = 만든 수고비 10%. craftCap false = 예전처럼 재료를 상점에서 사는 값만큼. 상점 판매가는 바뀌지 않습니다");
                 help.add("bakeMargin (3.87): 손질(도마 · 반죽) 뒤 화로 · 훈연기 · 모닥불로 끝나는 음식은 상점 재료로 손질까지 한 가장 싼 값 × (1 + 이 값) 까지만 삽니다 (0.10 = 10%, 음수 = 끔)");
                 help.add("trueIntermediateCost (3.88): 요리의 매입가 하한에서 손질한 재료는 사는 값과 직접 손질하는 값 가운데 싼 쪽 · dishBonusCap: 요리사 판매 보너스의 한 개당 상한(G, 음수 = 끝없음) · instantAtCost: 조합대로 바로 만드는 음식은 재료비 그대로 (마진 · 요리사 보너스 · 식당 덧값 없음)");
                 help.add("purchaseFloor: 재료를 모두 상점에서 사서 만들어 팔아도 손해가 없도록 음식 매입가를 올림 · autoListFoodIngredients/autoIngredientPrice: 상점에 없는 요리 재료를 식품 상인에 자동으로 올림");
@@ -343,6 +354,8 @@ public final class PricingConfig {
             o.add("notForSaleMods", nfs);
                 o.addProperty("handCookedMargin", c.handCookedMargin);
                 o.addProperty("bakeMargin", c.bakeMargin);
+                o.addProperty("craftCap", c.craftCap);
+                o.addProperty("craftMargin", c.craftMargin);
                 o.addProperty("trueIntermediateCost", c.trueIntermediateCost);
                 o.addProperty("dishBonusCap", c.dishBonusCap);
                 o.addProperty("instantAtCost", c.instantAtCost);
