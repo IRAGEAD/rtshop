@@ -187,6 +187,18 @@ public final class Safe {
         try {
             event.getDispatcher().register(Commands.literal("rtshop").then(Commands.literal("errors").requires(s -> s.hasPermission(2)).executes(ctx -> {
                 List<String> ls = lines();
+                int shown = 0;
+                try {
+                    com.rtshop.rules.DataGuard.recheckConfigs();
+                    boolean en = !com.rtshop.story.StoryText.pick(ctx.getSource(), "k", "e").equals("k");
+                    for (String[] w : com.rtshop.rules.DataGuard.notes()) {
+                        String l = w[en ? 1 : 0];
+                        ctx.getSource().sendSuccess(() -> Component.literal("[RT Shop] ⚠ " + l).withStyle(ChatFormatting.YELLOW), false);
+                        shown++;
+                    }
+                } catch (Throwable ignored) {
+                }
+                if (ls.isEmpty() && shown > 0) return shown;
                 if (ls.isEmpty()) {
                     ctx.getSource().sendSuccess(() -> Component.literal(com.rtshop.story.StoryText.pick(ctx.getSource(),
                             "서버가 켜진 뒤 RT Shop 이 막은 오류가 없습니다.", "RT Shop has caught no errors since the server started.")), false);

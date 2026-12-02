@@ -1,6 +1,9 @@
 package com.rtshop.test;
 
+import com.rtshop.rules.DataGuard;
 import com.rtshop.util.Safe;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtIo;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraftforge.common.util.FakePlayer;
@@ -9,6 +12,7 @@ import net.minecraftforge.fml.loading.FMLPaths;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import static com.rtshop.test.SelfTest.check;
@@ -26,6 +30,8 @@ final class Test3946 {
         SelfTest.section("3.94.6 (12-02: the safety net — a handler that throws is written down and the game goes on; nothing threw during this whole test)");
         Test389.step("nothing threw so far", Test3946::clean);
         Test389.step("the safety net", Test3946::net);
+        Test389.step("record files are guarded", Test3946::records);
+        Test389.step("broken settings files are reported", Test3946::configs);
     }
 
     private static void clean() {
@@ -71,5 +77,99 @@ final class Test3946 {
         check("3.94.6 SG-1 the /rtshop errors command exists", cmd);
         Safe.clearForTest();
         check("3.94.6 SG-1 the made-up errors are cleared again", Safe.total() == 0 && Safe.lines().isEmpty());
+    }
+
+    private static void write(Path f, String value) throws Exception {
+        CompoundTag t = new CompoundTag();
+        CompoundTag d = new CompoundTag();
+        d.putString("v", value);
+        t.put("data", d);
+        NbtIo.writeCompressed(t, f.toFile());
+    }
+
+    private static String read(Path f) {
+        try {
+            return NbtIo.readCompressed(f.toFile()).getCompound("data").getString("v");
+        } catch (Throwable t) {
+            return "?";
+        }
+    }
+
+    private static void records() throws Exception {
+        Path dir = Files.createTempDirectory("rtshop-dataguard");
+        Path data = dir.resolve("data"), b = data.resolve(DataGuard.BACKUP);
+        Files.createDirectories(data);
+        LocalDateTime day1 = LocalDateTime.of(2026, 12, 2, 10, 0), day2 = LocalDateTime.of(2026, 12, 3, 10, 0);
+        Path eco = data.resolve("rtshop_economy.dat"), land = data.resolve("rtshop_land.dat"), other = data.resolve("raids.dat");
+        write(eco, "first");
+        write(other, "vanilla");
+        // 1. 읽히는 파일은 백업으로 (다른 모드 · 바닐라의 파일은 건드리지 않는다)
+        List<String[]> n1 = DataGuard.sweep(data, true, day1);
+        boolean made = "first".equals(read(b.resolve("rtshop_economy.1.dat"))) && "first".equals(read(b.resolve("rtshop_economy.day-20261202.dat")))
+                && !Files.exists(b.resolve("raids.1.dat"));
+        // 2. 바뀌지 않았으면 다시 돌리지 않는다
+        DataGuard.sweep(data, false, day1);
+        boolean still = !Files.exists(b.resolve("rtshop_economy.2.dat"));
+        // 3. 바뀌면 한 칸씩 밀린다 (세 개까지), 다음 날의 첫 사본은 따로
+        write(eco, "second-longer");
+        DataGuard.sweep(data, false, day1);
+        write(eco, "third-even-longer");
+        DataGuard.sweep(data, false, day2);
+        write(eco, "fourth-and-the-longest-one");
+        DataGuard.sweep(data, false, day2);
+        boolean rolled = "fourth-and-the-longest-one".equals(read(b.resolve("rtshop_economy.1.dat"))) && "third-even-longer".equals(read(b.resolve("rtshop_economy.2.dat")))
+                && "second-longer".equals(read(b.resolve("rtshop_economy.3.dat"))) && !Files.exists(b.resolve("rtshop_economy.4.dat"))
+                && "third-even-longer".equals(read(b.resolve("rtshop_economy.day-20261203.dat"))) && "first".equals(read(b.resolve("rtshop_economy.day-20261202.dat")));
+        check("3.94.6 DG-2 a readable rtshop_*.dat is copied to data/rtshop_backup (other files are left alone), an unchanged file is not copied again, "
+                + "changes roll through three copies and each day's first copy is kept", n1.isEmpty() && made && still && rolled, n1.size() + " " + made + " " + still + " " + rolled);
+        // 4. 켜져 있는 동안 잘린 파일은 건드리지 않는다 (백업에도 넣지 않는다)
+        Files.write(eco, new byte[]{31, -117, 8, 0, 0});
+        List<String[]> n2 = DataGuard.sweep(data, false, day2);
+        boolean left = n2.isEmpty() && Files.size(eco) == 5 && "fourth-and-the-longest-one".equals(read(b.resolve("rtshop_economy.1.dat")));
+        // 5. 서버가 켜질 때: 잘린 파일은 치우고 가장 새 백업을 되돌린다. 백업이 없는 깨진 파일은 치우기만 한다
+        Files.write(land, new byte[0]);
+        List<String[]> n3 = DataGuard.sweep(data, true, day2);
+        boolean restored = "fourth-and-the-longest-one".equals(read(eco)) && !Files.exists(land) && n3.size() == 2;
+        int broken = 0;
+        try (var ds = Files.newDirectoryStream(b, "*.broken-*.dat")) {
+            for (Path x : ds) broken++;
+        }
+        boolean told = n3.size() == 2 && n3.get(0)[0].contains("rtshop_economy.dat") && n3.get(0)[0].contains("되돌렸습니다") && n3.get(0)[1].contains("restored")
+                && n3.get(1)[0].contains("rtshop_land.dat") && n3.get(1)[0].contains("백업이 없습니다");
+        check("3.94.6 DG-2 a cut-off record file is left alone while the server runs; at the next start it is moved aside and the newest readable backup is put back "
+                + "(the operator is told), and a damaged file without a backup is only moved aside", left && restored && broken == 2 && told,
+                left + " " + restored + " " + broken + " " + told + " " + (n3.isEmpty() ? "" : n3.get(0)[0]));
+        // 6. 가장 새 백업도 깨졌으면 그다음 것으로
+        Files.write(b.resolve("rtshop_economy.1.dat"), new byte[]{1, 2, 3});
+        Files.write(eco, new byte[]{9});
+        DataGuard.sweep(data, true, day2);
+        boolean second = "third-even-longer".equals(read(eco));
+        // 7. 제자리 파일이 없는 이름의 백업은 옛것으로 치운다 (지운 기록이 되살아나지 않게)
+        Files.delete(eco);
+        DataGuard.sweep(data, true, day2.plusMinutes(1));
+        boolean stale = !Files.exists(b.resolve("rtshop_economy.2.dat")) && !Files.exists(eco);
+        int old = 0;
+        try (var ds = Files.newDirectoryStream(b, "old-*")) {
+            for (Path x : ds) old++;
+        }
+        check("3.94.6 DG-2 when the newest backup is damaged too the next one is used, and backups of a record that was removed on purpose (a wipe) are put away, never restored",
+                second && stale && old == 1, second + " " + stale + " " + old);
+    }
+
+    private static void configs() throws Exception {
+        Path cfg = Files.createTempDirectory("rtshop-cfgcheck");
+        Files.createDirectories(cfg.resolve("quests"));
+        Files.createDirectories(cfg.resolve("export"));
+        Files.writeString(cfg.resolve("good.json"), "{\"a\": [1, 2]}", StandardCharsets.UTF_8);
+        Files.writeString(cfg.resolve("bad.json"), "{\"a\": [1, 2}", StandardCharsets.UTF_8);
+        Files.writeString(cfg.resolve("empty.json"), "", StandardCharsets.UTF_8);
+        Files.writeString(cfg.resolve("quests").resolve("story.json"), "{\"quests\": [", StandardCharsets.UTF_8);
+        Files.writeString(cfg.resolve("export").resolve("x.json"), "{", StandardCharsets.UTF_8);
+        Files.writeString(cfg.resolve("notes.txt"), "{", StandardCharsets.UTF_8);
+        List<String> bad = DataGuard.brokenConfigs(cfg);
+        check("3.94.6 DG-2 settings files with broken JSON are found (bad, empty, in a sub-folder) — good ones, exports and other files are not",
+                bad.equals(List.of("bad.json", "empty.json", "quests/story.json")), bad);
+        List<String> real = DataGuard.brokenConfigs(FMLPaths.CONFIGDIR.get().resolve("rtshop"));
+        check("3.94.6 DG-2 every settings file RT Shop wrote on this server is valid JSON", real.isEmpty(), real);
     }
 }
