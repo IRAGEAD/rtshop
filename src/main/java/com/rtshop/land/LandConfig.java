@@ -94,7 +94,7 @@ public final class LandConfig {
      * "모드:블록", "모드:*", "*낱말*" (블록 ID 에 그 낱말이 든 것). 보관함(물건을 넣는 블록)은 여기 적어도 열리지 않는다 — 그런 블록은 castleZoneUsableStorage 에.
      * 부수기 · 놓기는 언제나 막힌다.
      */
-    public final List<String> castleZoneUsable = new ArrayList<>(ZONE_USABLE_384);
+    public final List<String> castleZoneUsable = new ArrayList<>(zoneUsableDefaults());
     /** 3.84: 물건을 넣는 블록이라도 성 영역에서 누구나 쓸 수 있는 것 (조리 도구 · 카지노). 같은 적는 법. */
     public final List<String> castleZoneUsableStorage = new ArrayList<>(ZONE_USABLE_STORAGE_384);
     /**
@@ -108,6 +108,20 @@ public final class LandConfig {
     public static final List<String> ZONE_USABLE_384 = List.of(
             "minecraft:crafting_table", "rtshop:enhance_anvil", "rtshop:arcane_orb",
             "*chair*", "*stool*", "*bench*", "*sofa*", "*couch*", "*seat*", "*throne*");
+    /**
+     * 3.94.4 (DG-1, 사용자 12-02 08:59 "다이아몬드 숫돌을 마을에서 누구나 쓰는 블록의 기본값에 추가"): Spelunkery 의 다이아몬드 숫돌 — 거친 다이아몬드 · 진사 · 청금석을 갈아야
+     * 광물 납품을 채울 수 있는데 마을에서는 OP 없는 사람이 숫돌을 쓰지 못했다 (3.94.2 SP-1).
+     */
+    public static final List<String> ZONE_USABLE_ADDED_3944 = List.of("spelunkery:diamond_grindstone");
+    /** castleZoneUsable 기본 목록의 판 — 파일의 castleZoneUsableRev 가 이보다 낮으면 그 사이에 더해진 기본값을 한 번 덧붙인다 (운영자가 나중에 지운 것은 다시 넣지 않는다). */
+    public static final int ZONE_USABLE_REV = 2;
+
+    public static List<String> zoneUsableDefaults() {
+        List<String> l = new ArrayList<>(ZONE_USABLE_384);
+        l.addAll(ZONE_USABLE_ADDED_3944);
+        return l;
+    }
+
     public static final List<String> ZONE_USABLE_STORAGE_384 = List.of(
             "kaleidoscope_cookery:*", "kaleidoscope_tavern:*",
             "farmersdelight:stove", "farmersdelight:cooking_pot", "farmersdelight:skillet", "farmersdelight:cutting_board",
@@ -261,6 +275,14 @@ public final class LandConfig {
                     // 3.84 이전 파일: 값은 그대로 두고 마을에서 쓸 수 있는 블록 목록만 덧붙인다
                     addZoneUseKeys(o, c);
                     Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(o), StandardCharsets.UTF_8);
+                } else if (o.has("castleZoneUsable") && (!o.has("castleZoneUsableRev") || o.get("castleZoneUsableRev").getAsInt() < ZONE_USABLE_REV)) {
+                    // 3.94.4 (DG-1): 그 사이에 더해진 기본값(다이아몬드 숫돌)을 한 번 덧붙인다 — 나머지 목록은 운영자가 고친 그대로
+                    for (String add : ZONE_USABLE_ADDED_3944) if (!c.castleZoneUsable.contains(add)) c.castleZoneUsable.add(add);
+                    JsonArray a = new JsonArray();
+                    c.castleZoneUsable.forEach(a::add);
+                    o.add("castleZoneUsable", a);
+                    o.addProperty("castleZoneUsableRev", ZONE_USABLE_REV);
+                    Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(o), StandardCharsets.UTF_8);
                 }
                 if (!o.has("castleNoFireSpread") && o.has("castlePlotPrice")) {
                     // 3.82 이전 파일: 값은 그대로 두고 불 번짐 설정만 덧붙인다
@@ -339,6 +361,7 @@ public final class LandConfig {
         JsonArray a = new JsonArray();
         c.castleZoneUsable.forEach(a::add);
         o.add("castleZoneUsable", a);
+        o.addProperty("castleZoneUsableRev", ZONE_USABLE_REV);
         JsonArray b = new JsonArray();
         c.castleZoneUsableStorage.forEach(b::add);
         o.add("castleZoneUsableStorage", b);
