@@ -206,10 +206,36 @@ final class Test3946 {
         SelfTest.info("story structures built in this world (pieces): " + built);
         SelfTest.info("story structures NOT built in this world (flat test terrain can be the reason): " + not);
         check("3.94.6 RV-3 assembling each staged story structure the way /place structure does throws nothing", threw.isEmpty(), threw);
-        boolean has = reg.containsKey(new net.minecraft.resources.ResourceLocation("fdbosses", "malkuth_arena"));
-        if (has) {
-            check("3.94.6 RV-3 full pack: the sunken citadel (fdbosses:malkuth_arena) can be assembled — its start piece has the start jigsaw",
-                    built.stream().anyMatch(x -> x.startsWith("fdbosses:malkuth_arena(")), not);
+        // 시작 풀 고치기: 풀에서 그 조각 하나만 남긴 새 풀과, 그 풀을 가리키는 건축물 설정
+        com.google.gson.JsonObject st = com.google.gson.JsonParser.parseString("{\"type\":\"x:arena\",\"biomes\":\"#minecraft:is_deep_ocean\",\"start_pool\":\"x:arena\",\"step\":\"top_layer_modification\"}").getAsJsonObject();
+        com.google.gson.JsonObject pool = com.google.gson.JsonParser.parseString("{\"fallback\":\"minecraft:empty\",\"elements\":["
+                + "{\"weight\":150,\"element\":{\"projection\":\"rigid\",\"element_type\":\"minecraft:single_pool_element\",\"location\":\"x:arena/part_1\",\"processors\":\"minecraft:empty\"}},"
+                + "{\"weight\":150,\"element\":{\"projection\":\"rigid\",\"element_type\":\"minecraft:single_pool_element\",\"location\":\"x:arena/part_2\",\"processors\":\"minecraft:empty\"}}]}").getAsJsonObject();
+        com.google.gson.JsonObject[] fx = com.rtshop.story.StructureRarity.startFix(st, pool, "x:arena/part_1", "rtshop:start/x_arena");
+        boolean fixed = fx != null && "rtshop:start/x_arena".equals(fx[0].get("start_pool").getAsString()) && "x:arena".equals(fx[0].get("type").getAsString())
+                && fx[0].has("biomes") && "x:arena".equals(st.get("start_pool").getAsString())
+                && fx[1].getAsJsonArray("elements").size() == 1 && "minecraft:empty".equals(fx[1].get("fallback").getAsString())
+                && "x:arena/part_1".equals(fx[1].getAsJsonArray("elements").get(0).getAsJsonObject().getAsJsonObject("element").get("location").getAsString());
+        boolean none = com.rtshop.story.StructureRarity.startFix(st, pool, "x:arena/part_9", "rtshop:start/x_arena") == null
+                && com.rtshop.story.StructureRarity.startFix(fx == null ? st : fx[0], fx == null ? pool : fx[1], "x:arena/part_1", "rtshop:start/x_arena") == null
+                && com.rtshop.story.StructureRarity.startFix(new com.google.gson.JsonObject(), pool, "x:arena/part_1", "rtshop:start/x_arena") == null;
+        check("3.94.6 RV-3 a structure whose start pool holds every piece gets a start pool with only the piece that carries the start jigsaw "
+                + "(the rest of the structure file is kept); a pool without that piece, a pool that is already one piece and a structure without a start pool are left alone", fixed && none, fixed + " " + none);
+        net.minecraft.world.level.levelgen.structure.Structure mk = reg.get(new net.minecraft.resources.ResourceLocation("fdbosses", "malkuth_arena"));
+        if (mk != null) {
+            // 고치기 전에는 시작 조각을 16개 가운데서 뽑아 네 번에 세 번꼴로 지어지지 않았다 ("No starting jigsaw …") — 이제는 매번 지어져야 한다
+            int valid = 0, tries = 12;
+            for (int i = 0; i < tries; i++) {
+                try {
+                    net.minecraft.world.level.levelgen.structure.StructureStart ss = mk.generate(server.registryAccess(), gen, gen.getBiomeSource(),
+                            level.getChunkSource().randomState(), level.getStructureManager(), level.getSeed() * 31 + i * 7919L,
+                            new net.minecraft.world.level.ChunkPos(-1200 + i * 41, 1500 + i * 29), 0, level, b -> true);
+                    if (ss != null && ss.isValid()) valid++;
+                } catch (Throwable ignored) {
+                }
+            }
+            check("3.94.6 RV-3 full pack: the sunken citadel (fdbosses:malkuth_arena) is assembled every time (12 of 12 places) — its start pool is now the one piece that has the start jigsaw",
+                    valid == tries && com.rtshop.story.StructureRarity.LAST.containsKey("fdbosses:malkuth_arena (start)"), valid + "/" + tries + " " + com.rtshop.story.StructureRarity.LAST.get("fdbosses:malkuth_arena (start)"));
         }
     }
 }

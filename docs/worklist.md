@@ -1699,3 +1699,5 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - RV-3 (14:04) "모드팩의 그 어느 부분에서도 오류가 나오지 않도록 전체적인 검토를 진행해줘." — 모드팩 전체(다른 모드 포함)의 로그 · 설정 · 퀘스트 · 상점 · 전리품 · 번역 · 연동 코드를 검토. 고칠 수 있는 것은 고치고, 수치는 사용자가 고른 뒤에만. 보고 docs/review_3945.md.
 - SG-1 (RV-3 에서 찾음) 안전망: Forge 는 이벤트 처리기의 예외를 다시 던져 서버가 꺼지거나(틱) 접속이 끊긴다(로그인). 패킷 처리(enqueueWork)는 거꾸로 예외를 말없이 삼킨다 → RT Shop 의 처리기 415개 · 패킷 일 56개를 util/Safe 로 감쌈 (tools/add_safe.py, 빌드에서 --check). 로그 + logs/rtshop-errors.log + 운영자 알림 + /rtshop errors.
 - DG-2 (RV-3 에서 찾음) 기록 지킴이: 1.20.1 은 data/*.dat 를 제자리에 덮어써서 쓰는 도중 꺼지면 파일이 잘리고 다음에 빈 기록으로 시작한다 → rules/DataGuard 가 켜질 때 rtshop_*.dat 를 읽어 보고 깨졌으면 백업으로 되돌림, 30분마다 · 꺼진 뒤 data/rtshop_backup 에 3벌 + 날짜별 5일. config/rtshop 의 문법이 깨진 json 은 운영자에게 알림.
+- (RV-3 에서 찾음) 전용 서버 로그: 마법 뽑기가 스킬 ID 를 찾을 때 스킬 클래스마다 getMethod 를 불러 화면 쪽 형을 읽으려다 오류 180여 줄 (동작은 멀쩡) → 바탕 클래스에서 한 번 찾은 메서드 · 등록부를 먼저.
+- MK-1 (RV-3 에서 찾음) 「가라앉은 성채」(fdbosses:malkuth_arena): 시작 풀에 조각 16개가 모두 들어 있어 아무 조각이나 시작으로 뽑고, part_1 이 아니면 "No starting jigsaw" 로 지어지지 않음 (로그로 확인, ci-inspect 의 start-jigsaws.txt). 2 · 3장이 찾아가는 건축물 → StructureRarity.fixStarts 가 시작 풀을 part_1 하나로 바꾼 설정을 데이터팩에 얹음 (structures.json fixStartPieces, 새 땅에만).

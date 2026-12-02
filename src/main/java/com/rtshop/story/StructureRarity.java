@@ -49,6 +49,10 @@ public final class StructureRarity {
     public final Map<String, Double> sets = new LinkedHashMap<>();
     /** 3.80: 아예 생기지 않게 할 구조물 — "모드" (그 모드의 모든 구조물 세트) 또는 "모드:세트". */
     public final java.util.Set<String> off = new java.util.LinkedHashSet<>();
+    /**
+     * 3.94.6 (RV-3): 시작 조각을 잘못 고르는 건축물을 고친다 (START_FIX). false 면 그 모드가 만든 그대로.
+     */
+    public boolean fixStartPieces = true;
     /** structures.json 에 off 칸이 없던 옛 파일: 기본값을 넣어 다시 쓴다. */
     transient boolean migrated;
     /** off 의 기본값을 덧붙인 판 (2 = 3.90: Bosses of Mass Destruction, 3 = 3.90.2: 그중 리치의 탑만 끄고 나머지 셋은 드물게). */
@@ -96,6 +100,7 @@ public final class StructureRarity {
                 JsonObject o = JsonParser.parseString(Files.readString(f, StandardCharsets.UTF_8)).getAsJsonObject();
                 StructureRarity c = new StructureRarity();
                 if (o.has("enabled")) c.enabled = o.get("enabled").getAsBoolean();
+                if (o.has("fixStartPieces")) c.fixStartPieces = o.get("fixStartPieces").getAsBoolean();
                 if (o.has("mods")) for (Map.Entry<String, JsonElement> e : o.getAsJsonObject("mods").entrySet()) c.mods.put(e.getKey(), e.getValue().getAsDouble());
                 if (o.has("sets")) for (Map.Entry<String, JsonElement> e : o.getAsJsonObject("sets").entrySet()) c.sets.put(e.getKey(), e.getValue().getAsDouble());
                 if (o.has("off") && o.get("off").isJsonArray()) {
@@ -154,6 +159,7 @@ public final class StructureRarity {
         o.addProperty("_help", "보스 구조물을 드물게: mods 는 모드별 구조물 간격 배율(1.8 이면 1.8배 멀리), sets 는 구조물 세트별 배율(우선). "
                 + "1 은 그대로. off (3.80): 아예 생기지 않게 할 구조물 — \"모드\" 또는 \"모드:세트\" (기본 spmovesets · bosses_of_mass_destruction:lich_tower — 3.90.2 부터 그 모드의 나머지 셋은 sets 의 5배로 드물게). 새로 만들어지는 땅에만 적용되며 서버를 다시 켜야 바뀐다.");
         o.addProperty("enabled", c.enabled);
+        o.addProperty("fixStartPieces", c.fixStartPieces);
         JsonObject m = new JsonObject();
         c.mods.forEach(m::addProperty);
         o.add("mods", m);
@@ -229,6 +235,7 @@ public final class StructureRarity {
                     "{\"pack\":{\"pack_format\":15,\"description\":\"RT Shop: 보스 구조물을 드물게 · 끈 구조물\"}}", StandardCharsets.UTF_8);
             int n = noWildPets(root);   // 3.92.1 (M-1): 구조물 설정과 상관없이
             n += lootRulesLast(root);
+            if (c.fixStartPieces) n += fixStarts(root);
             if (!c.enabled) return n;
             java.util.Set<String> mods = new java.util.LinkedHashSet<>(c.mods.keySet());
             for (String o : c.off) mods.add(o.contains(":") ? o.substring(0, o.indexOf(':')) : o);
@@ -297,6 +304,85 @@ public final class StructureRarity {
             RtShop.LOGGER.warn("[rtshop] 구조물 데이터팩을 만들지 못했습니다: {}", ex.toString());
             return 0;
         }
+    }
+
+    /**
+     * 3.94.6 (RV-3, 사용자 12-02 "모드팩의 그 어느 부분에서도 오류가 나오지 않도록"): 시작 조각을 잘못 고르는 건축물.
+     * {건축물 ID, 시작 직소가 든 조각}. Bosses'Rise(fdbosses 3.2)의 「가라앉은 성채」(malkuth_arena)는 코드가 시작 직소로
+     * fdbosses:malkuth_arena_part_1 을 요구하는데, 시작 풀(fdbosses:malkuth_arena)에는 성채의 조각 16개가 모두 들어 있어 그 가운데 아무 조각이나 뽑는다.
+     * part_1 이 아닌 조각이 뽑히면 "No starting jigsaw … found in start pool" 오류만 남기고 그 자리에는 성채가 생기지 않는다 (모드팩 시험의 로그에서 확인).
+     * 이야기의 2장 · 3장이 이 성채를 찾아가므로, 시작 풀을 "part_1 하나"로 바꾼 건축물 설정을 데이터팩에 얹는다. 이어 붙는 조각은 원래 풀을 그대로 쓴다.
+     */
+    public static final String[][] START_FIX = {{"fdbosses:malkuth_arena", "fdbosses:malkuth_arena/malkuth_arena_part_1"}};
+
+    /**
+     * 건축물 JSON 과 그 시작 풀 JSON 에서, 시작 풀을 piece 하나만 든 새 풀(newPool)로 바꾼 {건축물 JSON, 새 풀 JSON} 을 만든다.
+     * start_pool 이 없거나, 풀에 그 조각이 없거나, 풀에 그 조각뿐이면(고칠 것이 없음) null.
+     */
+    public static JsonObject[] startFix(JsonObject structure, JsonObject pool, String piece, String newPool) {
+        try {
+            if (!structure.has("start_pool") || !structure.get("start_pool").isJsonPrimitive()) return null;
+            if (!pool.has("elements") || !pool.get("elements").isJsonArray()) return null;
+            JsonObject hit = null;
+            int count = 0;
+            for (JsonElement e : pool.getAsJsonArray("elements")) {
+                if (!e.isJsonObject() || !e.getAsJsonObject().has("element") || !e.getAsJsonObject().get("element").isJsonObject()) continue;
+                count++;
+                JsonObject el = e.getAsJsonObject().getAsJsonObject("element");
+                if (el.has("location") && el.get("location").isJsonPrimitive() && piece.equals(el.get("location").getAsString())) hit = el;
+            }
+            if (hit == null || count <= 1) return null;
+            JsonObject st = structure.deepCopy();
+            st.addProperty("start_pool", newPool);
+            JsonObject np = new JsonObject();
+            np.addProperty("fallback", "minecraft:empty");
+            com.google.gson.JsonArray els = new com.google.gson.JsonArray();
+            JsonObject one = new JsonObject();
+            one.addProperty("weight", 1);
+            one.add("element", hit.deepCopy());
+            els.add(one);
+            np.add("elements", els);
+            return new JsonObject[]{st, np};
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** START_FIX 의 건축물을 고친 파일을 데이터팩에 쓴다. 쓴 건축물 수. */
+    static int fixStarts(Path root) {
+        int n = 0;
+        for (String[] f : START_FIX) {
+            try {
+                int c = f[0].indexOf(':');
+                String mod = f[0].substring(0, c), name = f[0].substring(c + 1);
+                IModFileInfo info = ModList.get().getModFileById(mod);
+                if (info == null) continue;
+                Path sp = info.getFile().findResource("data", mod, "worldgen", "structure", name + ".json");
+                if (sp == null || !Files.exists(sp)) continue;
+                JsonObject st = JsonParser.parseString(Files.readString(sp, StandardCharsets.UTF_8)).getAsJsonObject();
+                if (!st.has("start_pool") || !st.get("start_pool").isJsonPrimitive()) continue;
+                String pool = st.get("start_pool").getAsString();
+                int pc = pool.indexOf(':');
+                if (pc <= 0) continue;
+                Path pp = info.getFile().findResource("data", pool.substring(0, pc), "worldgen", "template_pool", pool.substring(pc + 1) + ".json");
+                if (pp == null || !Files.exists(pp)) continue;
+                JsonObject pj = JsonParser.parseString(Files.readString(pp, StandardCharsets.UTF_8)).getAsJsonObject();
+                String newName = "start/" + mod + "_" + name.replace('/', '_');
+                JsonObject[] out = startFix(st, pj, f[1], RtShop.MODID + ":" + newName);
+                if (out == null) continue;
+                Path sd = root.resolve("data").resolve(mod).resolve("worldgen").resolve("structure").resolve(name + ".json");
+                Path pd = root.resolve("data").resolve(RtShop.MODID).resolve("worldgen").resolve("template_pool").resolve(newName + ".json");
+                Files.createDirectories(sd.getParent());
+                Files.createDirectories(pd.getParent());
+                Files.writeString(pd, out[1].toString(), StandardCharsets.UTF_8);
+                Files.writeString(sd, out[0].toString(), StandardCharsets.UTF_8);
+                LAST.put(f[0] + " (start)", f[1]);
+                n++;
+            } catch (Throwable t) {
+                RtShop.LOGGER.warn("[rtshop] 건축물 {} 의 시작 조각을 고치지 못했습니다: {}", f[0], t.toString());
+            }
+        }
+        return n;
     }
 
     /**
