@@ -1153,6 +1153,19 @@ jobs:
           cp -r extra/crash /tmp/fpshots/extra-mods/ 2>/dev/null || true
           ls -la extra/server extra/client extra/held > /tmp/fpshots/extra-mods/files.txt 2>&1 || true
           tail -n 60 extra/report.txt 2>/dev/null | cut -c1-300 || true
+      - name: Whole-pack log review (3.94.6 RV-3)
+        # 서버 자체 점검 로그 · 점검 속성 없이 켠 진짜 서버 로그 · 클라이언트 로그의 예외 묶음을 통째로 모은다 (지금까지는 클라이언트 로그의 줄 수만 셌다)
+        if: always()
+        run: |
+          mkdir -p /tmp/fpshots/logs
+          python3 .github/scripts/log_summary.py server/server.log /tmp/fpshots/logs/server-summary.txt || true
+          python3 .github/scripts/log_summary.py server/uuid.log /tmp/fpshots/logs/server-plain-start-summary.txt || true
+          python3 .github/scripts/log_review.py server/server.log server/uuid.log client/logs/latest.log > /tmp/fpshots/logs/review.txt 2>&1 || true
+          ls -la server/crash-reports client/crash-reports > /tmp/fpshots/logs/crash-reports.txt 2>&1 || true
+          for f in server/crash-reports/*.txt; do [ -f "$f" ] || continue; head -n 120 "$f" | cut -c1-300 >> /tmp/fpshots/logs/crash-reports.txt; done
+          grep -n "Done (\|Preparing spawn area\|Stopping server\|Saving chunks\|ThreadedAnvilChunkStorage" server/uuid.log | cut -c1-200 | head -n 40 > /tmp/fpshots/logs/server-plain-start-marks.txt 2>&1 || true
+          wc -l server/server.log server/uuid.log client/logs/latest.log | tee -a /tmp/fpshots/logs/crash-reports.txt || true
+          head -n 60 /tmp/fpshots/logs/review.txt | cut -c1-300 || true
       - name: Share full-pack screenshots (test branches only)
         if: always() && github.ref != 'refs/heads/main'
         run: |
