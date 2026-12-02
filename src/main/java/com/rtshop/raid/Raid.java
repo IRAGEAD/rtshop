@@ -417,6 +417,14 @@ public final class Raid {
     /** 레이드 관련 NPC 는 첫 보스를 쓰러뜨리기 전에는 상호작용(대화·상점·입장 창) 자체가 열리지 않는다. */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onLockedNpc(PlayerInteractEvent.EntityInteract event) {
+        try {
+            onLockedNpc$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Raid.onLockedNpc", rtshop$t);
+        }
+    }
+
+    private static void onLockedNpc$safe(PlayerInteractEvent.EntityInteract event) {
         if (event.getLevel().isClientSide() || !raidNpc(event.getTarget())) return;
         if (!(event.getEntity() instanceof ServerPlayer sp) || !npcLocked(sp)) return;
         event.setCanceled(true);
@@ -429,6 +437,14 @@ public final class Raid {
 
     @SubscribeEvent
     public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
+        try {
+            onEntityInteract$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Raid.onEntityInteract", rtshop$t);
+        }
+    }
+
+    private static void onEntityInteract$safe(PlayerInteractEvent.EntityInteract event) {
         if (event.getLevel().isClientSide() || !event.getTarget().getTags().contains(GUIDE_TAG)) {
             return;
         }
@@ -782,6 +798,14 @@ public final class Raid {
 
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
+        try {
+            onServerTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Raid.onServerTick", rtshop$t);
+        }
+    }
+
+    private static void onServerTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.getServer() == null) return;
         runEscapes(event.getServer());
         if (event.getServer().getTickCount() % 10 != 0) {
@@ -840,6 +864,14 @@ public final class Raid {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onDeath(LivingDeathEvent event) {
+        try {
+            onDeath$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Raid.onDeath", rtshop$t);
+        }
+    }
+
+    private static void onDeath$safe(LivingDeathEvent event) {
         LivingEntity e = event.getEntity();
         if (e.level().isClientSide()) return;
         MinecraftServer server = e.getServer();
@@ -903,6 +935,14 @@ public final class Raid {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onDrops(LivingDropsEvent event) {
+        try {
+            onDrops$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Raid.onDrops", rtshop$t);
+        }
+    }
+
+    private static void onDrops$safe(LivingDropsEvent event) {
         if (isBoss(event.getEntity())) {
             event.setCanceled(true); // 레이드 보스의 보상은 보상 표로만 준다
         }
@@ -910,6 +950,14 @@ public final class Raid {
 
     @SubscribeEvent
     public static void onHurt(LivingHurtEvent event) {
+        try {
+            onHurt$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Raid.onHurt", rtshop$t);
+        }
+    }
+
+    private static void onHurt$safe(LivingHurtEvent event) {
         if (isBoss(event.getEntity())) {
             event.setAmount((float) (event.getAmount() / Math.max(0.1, RaidConfig.get().healthMultiplier)));
             return;
@@ -925,6 +973,14 @@ public final class Raid {
     /** 서버를 껐다 켠 뒤 남아 있는 예전 레이드 보스는 지운다. */
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent event) {
+        try {
+            onJoin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Raid.onJoin", rtshop$t);
+        }
+    }
+
+    private static void onJoin$safe(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide()) return;
         Entity e = event.getEntity();
         if (isBoss(e) && !(state == ACTIVE && e.getUUID().equals(bossId))) {
@@ -940,6 +996,14 @@ public final class Raid {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onBreak(BlockEvent.BreakEvent event) {
+        try {
+            onBreak$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Raid.onBreak", rtshop$t);
+        }
+    }
+
+    private static void onBreak$safe(BlockEvent.BreakEvent event) {
         BlockPos p = event.getPos();
         if (event.getPlayer() != null && inArena(event.getPlayer().level(), p.getX() + 0.5, p.getY(), p.getZ() + 0.5) && !builder(event.getPlayer())) {
             event.setCanceled(true);
@@ -948,6 +1012,14 @@ public final class Raid {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onPlace(BlockEvent.EntityPlaceEvent event) {
+        try {
+            onPlace$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Raid.onPlace", rtshop$t);
+        }
+    }
+
+    private static void onPlace$safe(BlockEvent.EntityPlaceEvent event) {
         BlockPos p = event.getPos();
         if (event.getLevel() instanceof net.minecraft.world.level.Level l && inArena(l, p.getX() + 0.5, p.getY(), p.getZ() + 0.5) && !builder(event.getEntity())) {
             event.setCanceled(true);
@@ -956,6 +1028,14 @@ public final class Raid {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onBucket(FillBucketEvent event) {
+        try {
+            onBucket$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Raid.onBucket", rtshop$t);
+        }
+    }
+
+    private static void onBucket$safe(FillBucketEvent event) {
         if (event.getTarget() != null && inArena(event.getLevel(), event.getTarget().getLocation().x, event.getTarget().getLocation().y, event.getTarget().getLocation().z)
                 && !builder(event.getEntity())) {
             event.setCanceled(true);
@@ -964,11 +1044,27 @@ public final class Raid {
 
     @SubscribeEvent
     public static void onExplosion(ExplosionEvent.Detonate event) {
+        try {
+            onExplosion$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Raid.onExplosion", rtshop$t);
+        }
+    }
+
+    private static void onExplosion$safe(ExplosionEvent.Detonate event) {
         event.getAffectedBlocks().removeIf(p -> inArena(event.getLevel(), p.getX() + 0.5, p.getY(), p.getZ() + 0.5));
     }
 
     @SubscribeEvent
     public static void onGrief(EntityMobGriefingEvent event) {
+        try {
+            onGrief$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Raid.onGrief", rtshop$t);
+        }
+    }
+
+    private static void onGrief$safe(EntityMobGriefingEvent event) {
         if (event.getEntity() != null && inArena(event.getEntity())) {
             event.setResult(Event.Result.DENY);
         }
@@ -976,6 +1072,14 @@ public final class Raid {
 
     @SubscribeEvent
     public static void onSpawnCheck(MobSpawnEvent.SpawnPlacementCheck event) {
+        try {
+            onSpawnCheck$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Raid.onSpawnCheck", rtshop$t);
+        }
+    }
+
+    private static void onSpawnCheck$safe(MobSpawnEvent.SpawnPlacementCheck event) {
         BlockPos p = event.getPos();
         if (inArena(event.getLevel().getLevel(), p.getX() + 0.5, p.getY(), p.getZ() + 0.5)) {
             event.setResult(Event.Result.DENY);
@@ -985,6 +1089,14 @@ public final class Raid {
     /** 구역 안의 블록은 누르거나 열 수 없다 (제단 제외). 손에 든 아이템(음식·탈출권 등)은 그대로 쓸 수 있다. */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onLeftBlock(PlayerInteractEvent.LeftClickBlock event) {
+        try {
+            onLeftBlock$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Raid.onLeftBlock", rtshop$t);
+        }
+    }
+
+    private static void onLeftBlock$safe(PlayerInteractEvent.LeftClickBlock event) {
         BlockPos p = event.getPos();
         if (!event.getLevel().isClientSide() && inArena(event.getLevel(), p.getX() + 0.5, p.getY(), p.getZ() + 0.5) && !builder(event.getEntity())) {
             event.setCanceled(true);
@@ -993,6 +1105,14 @@ public final class Raid {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onUseBlock(PlayerInteractEvent.RightClickBlock event) {
+        try {
+            onUseBlock$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Raid.onUseBlock", rtshop$t);
+        }
+    }
+
+    private static void onUseBlock$safe(PlayerInteractEvent.RightClickBlock event) {
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof ServerPlayer sp)) return;
         BlockPos bp = event.getPos();
         boolean altar = RaidConfig.get().enabled && Pvp.dim(event.getLevel()).equals(RaidConfig.get().arenaDim) && bp.equals(altarPos());
@@ -1020,6 +1140,14 @@ public final class Raid {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Raid.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer p && (flagged(p) || downed(p))) {
             sendHome(p); // 레이드 중에 나갔다 들어오면 마을에서 시작한다
         }
@@ -1027,6 +1155,14 @@ public final class Raid {
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        try {
+            onLogout$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Raid.onLogout", rtshop$t);
+        }
+    }
+
+    private static void onLogout$safe(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof ServerPlayer p) {
             SESSIONS.remove(p.getUUID());
             VOTED.remove(p.getUUID());
@@ -1036,6 +1172,14 @@ public final class Raid {
 
     @SubscribeEvent
     public static void onStopped(ServerStoppedEvent event) {
+        try {
+            onStopped$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Raid.onStopped", rtshop$t);
+        }
+    }
+
+    private static void onStopped$safe(ServerStoppedEvent event) {
         state = IDLE;
         bossId = null;
         VOTED.clear();

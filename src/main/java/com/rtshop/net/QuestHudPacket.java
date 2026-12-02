@@ -65,7 +65,7 @@ public final class QuestHudPacket {
     }
 
     public static void handle(QuestHudPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientQuestHud.set(msg.entries)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("QuestHudPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientQuestHud.set(msg.entries))));
         ctx.get().setPacketHandled(true);
     }
 }

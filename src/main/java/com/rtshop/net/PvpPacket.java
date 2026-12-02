@@ -33,7 +33,7 @@ public final class PvpPacket {
     }
 
     public static void handle(PvpPacket m, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.PvpHud.set(m.enabled, m.on, m.area, m.lock)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("PvpPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.PvpHud.set(m.enabled, m.on, m.area, m.lock))));
         ctx.get().setPacketHandled(true);
     }
 }

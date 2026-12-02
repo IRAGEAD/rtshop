@@ -312,11 +312,27 @@ public final class AbyssFloors {
 
     @SubscribeEvent
     public static void onStarted(ServerStartedEvent event) {
+        try {
+            onStarted$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("AbyssFloors.onStarted", rtshop$t);
+        }
+    }
+
+    private static void onStarted$safe(ServerStartedEvent event) {
         apply(event.getServer());
     }
 
     @SubscribeEvent
     public static void onTick(TickEvent.ServerTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("AbyssFloors.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.getServer().getTickCount() % 40 != 23) return;
         if (!AbyssWeekly.detected()) return;
         if (stale(event.getServer())) apply(event.getServer());
@@ -385,6 +401,14 @@ public final class AbyssFloors {
 
     @SubscribeEvent
     public static void onCommands(RegisterCommandsEvent event) {
+        try {
+            onCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("AbyssFloors.onCommands", rtshop$t);
+        }
+    }
+
+    private static void onCommands$safe(RegisterCommandsEvent event) {
         init();
         event.getDispatcher().register(Commands.literal("rtshop").then(Commands.literal("abyss").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("floor")

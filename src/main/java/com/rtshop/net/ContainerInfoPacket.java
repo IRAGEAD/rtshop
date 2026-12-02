@@ -39,8 +39,8 @@ public final class ContainerInfoPacket {
     }
 
     public static void handle(ContainerInfoPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-                () -> () -> ClientHooks.containerInfo(msg.containerId, msg.pos, msg.canSet, msg.hasPin)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("ContainerInfoPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+                () -> () -> ClientHooks.containerInfo(msg.containerId, msg.pos, msg.canSet, msg.hasPin))));
         ctx.get().setPacketHandled(true);
     }
 }

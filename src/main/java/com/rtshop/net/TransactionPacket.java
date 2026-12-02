@@ -46,12 +46,12 @@ public final class TransactionPacket {
 
     public static void handle(TransactionPacket msg, Supplier<NetworkEvent.Context> ctx) {
         NetworkEvent.Context c = ctx.get();
-        c.enqueueWork(() -> {
+        c.enqueueWork(com.rtshop.util.Safe.task("TransactionPacket", () -> {
             ServerPlayer sender = c.getSender();
             if (sender != null) {
                 ShopServer.handleTransaction(sender, msg.shopId, msg.dataVersion, msg.entryIndex, msg.sell, msg.amount, msg.variantKey);
             }
-        });
+        }));
         c.setPacketHandled(true);
     }
 }

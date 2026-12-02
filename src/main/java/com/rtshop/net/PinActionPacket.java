@@ -39,7 +39,7 @@ public final class PinActionPacket {
 
     public static void handle(PinActionPacket msg, Supplier<NetworkEvent.Context> ctx) {
         NetworkEvent.Context c = ctx.get();
-        c.enqueueWork(() -> {
+        c.enqueueWork(com.rtshop.util.Safe.task("PinActionPacket", () -> {
             ServerPlayer sender = c.getSender();
             if (sender == null) {
                 return;
@@ -55,7 +55,7 @@ public final class PinActionPacket {
                 default -> {
                 }
             }
-        });
+        }));
         c.setPacketHandled(true);
     }
 }

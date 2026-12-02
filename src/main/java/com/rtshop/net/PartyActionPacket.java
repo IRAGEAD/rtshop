@@ -55,10 +55,10 @@ public final class PartyActionPacket {
     }
 
     public static void handle(PartyActionPacket m, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> {
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("PartyActionPacket", () -> {
             ServerPlayer p = ctx.get().getSender();
             if (p != null) com.rtshop.party.Party.handleAction(p, m);
-        });
+        }));
         ctx.get().setPacketHandled(true);
     }
 }

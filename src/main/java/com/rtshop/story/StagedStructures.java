@@ -246,6 +246,14 @@ public final class StagedStructures {
      */
     @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGHEST)
     public static void onAboutToStart(net.minecraftforge.event.server.ServerAboutToStartEvent event) {
+        try {
+            onAboutToStart$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StagedStructures.onAboutToStart", rtshop$t);
+        }
+    }
+
+    private static void onAboutToStart$safe(net.minecraftforge.event.server.ServerAboutToStartEvent event) {
         reload();
         StagedStructures c = get();
         locked = c.enabled ? Collections.unmodifiableSet(new LinkedHashSet<>(c.structures.keySet())) : Collections.emptySet();
@@ -256,6 +264,14 @@ public final class StagedStructures {
 
     @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGHEST)
     public static void onStarted(ServerStartedEvent event) {
+        try {
+            onStarted$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StagedStructures.onStarted", rtshop$t);
+        }
+    }
+
+    private static void onStarted$safe(ServerStartedEvent event) {
         askedWhileStarting = ASKED.get() - asked0;
         blockedWhileStarting = BLOCKED.get() - blocked0;
         recompute(event.getServer());
@@ -266,6 +282,14 @@ public final class StagedStructures {
     /** 서버가 꺼지면 잠금을 푼다 (싱글 플레이에서 다른 월드를 열 때 앞 월드의 잠금이 남지 않게 — 다음 월드는 onAboutToStart 가 다시 잠근다). */
     @SubscribeEvent
     public static void onStopped(net.minecraftforge.event.server.ServerStoppedEvent event) {
+        try {
+            onStopped$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StagedStructures.onStopped", rtshop$t);
+        }
+    }
+
+    private static void onStopped$safe(net.minecraftforge.event.server.ServerStoppedEvent event) {
         locked = Collections.emptySet();
     }
 
@@ -280,11 +304,27 @@ public final class StagedStructures {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StagedStructures.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer p) scan(p);
     }
 
     @SubscribeEvent
     public static void onTick(TickEvent.ServerTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StagedStructures.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.getServer().getTickCount() % 100 != 17) return;
         if (locked.isEmpty()) return;
         for (ServerPlayer p : event.getServer().getPlayerList().getPlayers()) scan(p);
@@ -292,6 +332,14 @@ public final class StagedStructures {
 
     @SubscribeEvent
     public static void onCommands(RegisterCommandsEvent event) {
+        try {
+            onCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StagedStructures.onCommands", rtshop$t);
+        }
+    }
+
+    private static void onCommands$safe(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("rtshop").then(Commands.literal("staged").requires(s -> s.hasPermission(2))
                 .executes(ctx -> {
                     MinecraftServer server = ctx.getSource().getServer();

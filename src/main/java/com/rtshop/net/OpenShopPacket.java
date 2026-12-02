@@ -26,8 +26,8 @@ public final class OpenShopPacket {
     }
 
     public static void handle(OpenShopPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() ->
-                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.openShop(msg.data)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("OpenShopPacket", () ->
+                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.openShop(msg.data))));
         ctx.get().setPacketHandled(true);
     }
 }

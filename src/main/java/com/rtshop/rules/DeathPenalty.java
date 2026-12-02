@@ -149,6 +149,14 @@ public final class DeathPenalty {
     /** 쓰러질 때: 후유증을 줄지 적어 둔다 (다른 모드가 죽음을 막으면 여기까지 오지 않는다). */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onDeath(LivingDeathEvent e) {
+        try {
+            onDeath$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("DeathPenalty.onDeath", rtshop$t);
+        }
+    }
+
+    private static void onDeath$safe(LivingDeathEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer sp) || sp instanceof FakePlayer) return;
         if (!counts(sp)) return;
         CompoundTag keep = sp.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
@@ -159,6 +167,14 @@ public final class DeathPenalty {
     /** 다시 일어날 때: 적어 둔 것이 있으면 후유증. (엔드에서 돌아오는 것은 죽음이 아니다) */
     @SubscribeEvent
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent e) {
+        try {
+            onRespawn$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("DeathPenalty.onRespawn", rtshop$t);
+        }
+    }
+
+    private static void onRespawn$safe(PlayerEvent.PlayerRespawnEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer sp) || e.isEndConquered()) return;
         CompoundTag keep = sp.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
         if (!keep.getBoolean(TAG)) return;

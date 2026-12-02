@@ -32,6 +32,14 @@ public final class EconomyGuards {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onDrops(LivingDropsEvent event) {
+        try {
+            onDrops$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EconomyGuards.onDrops", rtshop$t);
+        }
+    }
+
+    private static void onDrops$safe(LivingDropsEvent event) {
         LivingEntity e = event.getEntity();
         if (e.level().isClientSide || event.isRecentlyHit()) {
             return;
@@ -65,6 +73,14 @@ public final class EconomyGuards {
 
     @SubscribeEvent(priority = EventPriority.NORMAL)
     public static void onVillagerInteract(PlayerInteractEvent.EntityInteract event) {
+        try {
+            onVillagerInteract$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EconomyGuards.onVillagerInteract", rtshop$t);
+        }
+    }
+
+    private static void onVillagerInteract$safe(PlayerInteractEvent.EntityInteract event) {
         if (!(event.getTarget() instanceof AbstractVillager villager) || event.getLevel().isClientSide
                 || !(event.getEntity() instanceof ServerPlayer player) || ShopServer.isNpc(villager)) {
             return;

@@ -241,12 +241,28 @@ public final class MobPortrait {
 
         @net.minecraftforge.eventbus.api.SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGHEST)
         public static void first(net.minecraftforge.client.event.RenderLivingEvent.Pre<?, ?> ev) {
+            try {
+                first$safe(ev);
+            } catch (Throwable rtshop$t) {
+                com.rtshop.util.Safe.report("MobPortrait.first", rtshop$t);
+            }
+        }
+
+        private static void first$safe(net.minecraftforge.client.event.RenderLivingEvent.Pre<?, ?> ev) {
             LivingEntity e = drawing;
             if (e != null && ev.getEntity() == e) ev.setCanceled(true);
         }
 
         @net.minecraftforge.eventbus.api.SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST, receiveCanceled = true)
         public static void last(net.minecraftforge.client.event.RenderLivingEvent.Pre<?, ?> ev) {
+            try {
+                last$safe(ev);
+            } catch (Throwable rtshop$t) {
+                com.rtshop.util.Safe.report("MobPortrait.last", rtshop$t);
+            }
+        }
+
+        private static void last$safe(net.minecraftforge.client.event.RenderLivingEvent.Pre<?, ?> ev) {
             LivingEntity e = drawing;
             if (e != null && ev.getEntity() == e && ev.isCanceled()) {
                 ev.setCanceled(false);

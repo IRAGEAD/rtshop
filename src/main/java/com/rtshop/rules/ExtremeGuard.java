@@ -30,6 +30,14 @@ public final class ExtremeGuard {
 
     @SubscribeEvent
     public static void onPickup(EntityItemPickupEvent e) {
+        try {
+            onPickup$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ExtremeGuard.onPickup", rtshop$t);
+        }
+    }
+
+    private static void onPickup$safe(EntityItemPickupEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || exempt(p)) {
             return;
         }
@@ -43,6 +51,14 @@ public final class ExtremeGuard {
 
     @SubscribeEvent
     public static void onTick(TickEvent.PlayerTickEvent e) {
+        try {
+            onTick$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ExtremeGuard.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayer p) || p.tickCount % 100 != 37 || exempt(p)) {
             return;
         }

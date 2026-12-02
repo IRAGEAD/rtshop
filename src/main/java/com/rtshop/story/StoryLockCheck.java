@@ -71,11 +71,27 @@ public final class StoryLockCheck {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onStarted(ServerStartedEvent event) {
+        try {
+            onStarted$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StoryLockCheck.onStarted", rtshop$t);
+        }
+    }
+
+    private static void onStarted$safe(ServerStartedEvent event) {
         for (String[] w : problems(event.getServer())) RtShop.LOGGER.warn("[rtshop] 이야기 잠금: {}", w[0]);
     }
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StoryLockCheck.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !com.rtshop.util.Perm.op(p)) return;
         for (String[] w : problems(p.server)) {
             p.sendSystemMessage(Component.literal("[RT Shop] ⚠ " + w[StoryText.en(p) ? 1 : 0]).withStyle(ChatFormatting.YELLOW));

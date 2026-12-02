@@ -37,12 +37,12 @@ public final class QuestEditActionPacket {
 
     public static void handle(QuestEditActionPacket msg, Supplier<NetworkEvent.Context> ctx) {
         NetworkEvent.Context c = ctx.get();
-        c.enqueueWork(() -> {
+        c.enqueueWork(com.rtshop.util.Safe.task("QuestEditActionPacket", () -> {
             ServerPlayer sender = c.getSender();
             if (sender != null) {
                 QuestEditor.handle(sender, msg.action, msg.origId, msg.json);
             }
-        });
+        }));
         c.setPacketHandled(true);
     }
 }

@@ -39,6 +39,14 @@ public final class DhViewGuard {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ClientTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("DhViewGuard.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.getConnection() == null || mc.hasSingleplayerServer()) return;
@@ -61,6 +69,14 @@ public final class DhViewGuard {
 
     @SubscribeEvent
     public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
+        try {
+            onLogout$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("DhViewGuard.onLogout", rtshop$t);
+        }
+    }
+
+    private static void onLogout$safe(ClientPlayerNetworkEvent.LoggingOut event) {
         restore(Minecraft.getInstance());
         told = false;
         serverView = -1;

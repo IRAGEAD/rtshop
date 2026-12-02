@@ -28,7 +28,7 @@ public final class StoryPacket {
     }
 
     public static void handle(StoryPacket m, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.StoryClient.receive(m.kind, m.json)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("StoryPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.StoryClient.receive(m.kind, m.json))));
         ctx.get().setPacketHandled(true);
     }
 }

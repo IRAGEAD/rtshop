@@ -379,6 +379,14 @@ public final class MobRules {
     @SubscribeEvent
     public static void onStrictBaby(net.minecraftforge.event.entity.living.BabyEntitySpawnEvent event) {
         try {
+            onStrictBaby$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("MobRules.onStrictBaby", rtshop$t);
+        }
+    }
+
+    private static void onStrictBaby$safe(net.minecraftforge.event.entity.living.BabyEntitySpawnEvent event) {
+        try {
             net.minecraft.world.entity.AgeableMob child = event.getChild();
             if (child == null || !strict(child.getType())) return;
             if (event.getCausedByPlayer() != null || strictOwned(event.getParentA()) || strictOwned(event.getParentB())) child.getPersistentData().putBoolean(SPAWN_OK, true);
@@ -399,6 +407,14 @@ public final class MobRules {
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onStrictJoin(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
         try {
+            onStrictJoin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("MobRules.onStrictJoin", rtshop$t);
+        }
+    }
+
+    private static void onStrictJoin$safe(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
+        try {
             // 3.94.2 (OT-1): 동물(Animal)만이 아니라 물속 생물(잉어 · 문어 …)도 — 햄스터 모드의 숨바꼭질 · 던지기용 보조 엔티티는 Mob 이 아니라 여전히 건드리지 않는다
             if (event.getLevel().isClientSide() || !(event.getEntity() instanceof net.minecraft.world.entity.Mob m)) return;
             if (!strict(m.getType()) || strictAllowed(m)) return;
@@ -409,6 +425,14 @@ public final class MobRules {
 
     @SubscribeEvent
     public static void onStrictTick(net.minecraftforge.event.TickEvent.ServerTickEvent event) {
+        try {
+            onStrictTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("MobRules.onStrictTick", rtshop$t);
+        }
+    }
+
+    private static void onStrictTick$safe(net.minecraftforge.event.TickEvent.ServerTickEvent event) {
         if (event.phase != net.minecraftforge.event.TickEvent.Phase.END || STRICT_PENDING.isEmpty()) return;
         strictSweep(5);
     }
@@ -477,6 +501,14 @@ public final class MobRules {
     /** 생기려는 순간(소환 · 자연 스폰 · 모드의 등장) 막고, 저장돼 있던 것은 청크를 불러올 때 넣지 않아 지워진다. */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onJoin(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
+        try {
+            onJoin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("MobRules.onJoin", rtshop$t);
+        }
+    }
+
+    private static void onJoin$safe(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || !neverSpawn(event.getEntity().getType())) return;
         event.setCanceled(true);
         neverBlockedForTest++;
@@ -534,6 +566,14 @@ public final class MobRules {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onSpawn(MobSpawnEvent.FinalizeSpawn event) {
+        try {
+            onSpawn$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("MobRules.onSpawn", rtshop$t);
+        }
+    }
+
+    private static void onSpawn$safe(MobSpawnEvent.FinalizeSpawn event) {
         try {
             MobSpawnType t = event.getSpawnType();
             if (!naturalWay(t) && strict(event.getEntity().getType())) event.getEntity().getPersistentData().putBoolean(SPAWN_OK, true);   // 3.92.1: 스폰 알 · 명령어 · 번식 …
@@ -638,6 +678,14 @@ public final class MobRules {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onDeath(net.minecraftforge.event.entity.living.LivingDeathEvent event) {
+        try {
+            onDeath$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("MobRules.onDeath", rtshop$t);
+        }
+    }
+
+    private static void onDeath$safe(net.minecraftforge.event.entity.living.LivingDeathEvent event) {
         if (event.getEntity() instanceof net.minecraft.world.entity.Mob m && !m.level().isClientSide() && get().dropsEnabled) {
             List<ItemStack> held = pickedUp(m);
             if (!held.isEmpty()) {
@@ -650,6 +698,14 @@ public final class MobRules {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onDrops(LivingDropsEvent event) {
+        try {
+            onDrops$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("MobRules.onDrops", rtshop$t);
+        }
+    }
+
+    private static void onDrops$safe(LivingDropsEvent event) {
         net.minecraft.world.entity.item.ItemEntity scroll = null;
         try {
             LivingEntity e0 = event.getEntity();

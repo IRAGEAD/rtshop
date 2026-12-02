@@ -85,6 +85,14 @@ public final class MapMarkClient {
 
     @SubscribeEvent
     public static void onLogout(net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) {
+        try {
+            onLogout$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("MapMarkClient.onLogout", rtshop$t);
+        }
+    }
+
+    private static void onLogout$safe(net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) {
         KNOWN_NPCS.clear();
         radarKnownOnly = false;
     }
@@ -148,6 +156,14 @@ public final class MapMarkClient {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ClientTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("MapMarkClient.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END || PENDING.isEmpty()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) {

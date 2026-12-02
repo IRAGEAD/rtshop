@@ -178,6 +178,14 @@ public final class PlayerWipe {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onAboutToStart(ServerAboutToStartEvent event) {
+        try {
+            onAboutToStart$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PlayerWipe.onAboutToStart", rtshop$t);
+        }
+    }
+
+    private static void onAboutToStart$safe(ServerAboutToStartEvent event) {
         MinecraftServer server = event.getServer();
         try {
             Path root = root(server);
@@ -214,6 +222,14 @@ public final class PlayerWipe {
 
     @SubscribeEvent
     public static void onStarted(ServerStartedEvent event) {
+        try {
+            onStarted$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PlayerWipe.onStarted", rtshop$t);
+        }
+    }
+
+    private static void onStarted$safe(ServerStartedEvent event) {
         if (!landPending) return;
         landPending = false;
         MinecraftServer server = event.getServer();
@@ -315,16 +331,40 @@ public final class PlayerWipe {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PlayerWipe.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer sp) sendMapId(sp);
     }
 
     @SubscribeEvent
     public static void onChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+        try {
+            onChangedDimension$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PlayerWipe.onChangedDimension", rtshop$t);
+        }
+    }
+
+    private static void onChangedDimension$safe(PlayerEvent.PlayerChangedDimensionEvent event) {
         if (event.getEntity() instanceof ServerPlayer sp) sendMapId(sp);
     }
 
     @SubscribeEvent
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        try {
+            onRespawn$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PlayerWipe.onRespawn", rtshop$t);
+        }
+    }
+
+    private static void onRespawn$safe(PlayerEvent.PlayerRespawnEvent event) {
         if (event.getEntity() instanceof ServerPlayer sp) sendMapId(sp);
     }
 
@@ -373,6 +413,14 @@ public final class PlayerWipe {
 
     @SubscribeEvent
     public static void onCommands(RegisterCommandsEvent event) {
+        try {
+            onCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PlayerWipe.onCommands", rtshop$t);
+        }
+    }
+
+    private static void onCommands$safe(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("rtshop").then(Commands.literal("wipeplayers").requires(s -> s.hasPermission(2))
                 .executes(ctx -> {
                     CommandSourceStack src = ctx.getSource();

@@ -41,6 +41,14 @@ public final class TradeGuard {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onInteract(PlayerInteractEvent.EntityInteract event) {
+        try {
+            onInteract$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("TradeGuard.onInteract", rtshop$t);
+        }
+    }
+
+    private static void onInteract$safe(PlayerInteractEvent.EntityInteract event) {
         if (event.getLevel().isClientSide() || !(event.getTarget() instanceof AbstractVillager merchant)) return;
         try {
             strip(merchant);
@@ -52,6 +60,14 @@ public final class TradeGuard {
     /** 거래 창이 열리는 순간 (상호작용 뒤에 모드가 거래를 붙여도): 이 사람과 거래 중인 상인을 찾아 뺀다. 거래 목록은 이 뒤에 화면으로 보내진다. */
     @SubscribeEvent
     public static void onOpen(net.minecraftforge.event.entity.player.PlayerContainerEvent.Open event) {
+        try {
+            onOpen$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("TradeGuard.onOpen", rtshop$t);
+        }
+    }
+
+    private static void onOpen$safe(net.minecraftforge.event.entity.player.PlayerContainerEvent.Open event) {
         if (!(event.getContainer() instanceof net.minecraft.world.inventory.MerchantMenu) || event.getEntity().level().isClientSide()) return;
         try {
             for (AbstractVillager m : event.getEntity().level().getEntitiesOfClass(AbstractVillager.class,
@@ -65,6 +81,14 @@ public final class TradeGuard {
 
     @SubscribeEvent
     public static void onTrade(TradeWithVillagerEvent event) {
+        try {
+            onTrade$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("TradeGuard.onTrade", rtshop$t);
+        }
+    }
+
+    private static void onTrade$safe(TradeWithVillagerEvent event) {
         try {
             strip(event.getAbstractVillager());
         } catch (Throwable t) {

@@ -589,6 +589,14 @@ public final class Party {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ServerTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Party.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.getServer() == null || event.getServer().getTickCount() % 10 != 0) return;
         try {
             for (Group g : new ArrayList<>(Data.get(event.getServer()).groups.values())) sync(event.getServer(), g);
@@ -599,6 +607,14 @@ public final class Party {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Party.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer p) {
             Group g = of(p.server, p.getUUID());
             if (g != null) {
@@ -613,6 +629,14 @@ public final class Party {
     /** 파티원끼리는 서로 다치게 하지 않는다. */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onAttack(LivingAttackEvent event) {
+        try {
+            onAttack$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Party.onAttack", rtshop$t);
+        }
+    }
+
+    private static void onAttack$safe(LivingAttackEvent event) {
         if (!PartyConfig.get().noFriendlyFire || !(event.getEntity() instanceof ServerPlayer victim)) return;
         ServerPlayer attacker = com.rtshop.pvp.Pvp.attackerOf(event.getSource(), victim.server);
         if (attacker != null && attacker != victim && together(victim.server, attacker.getUUID(), victim.getUUID())) {
@@ -624,6 +648,14 @@ public final class Party {
 
     @SubscribeEvent
     public static void onCommands(RegisterCommandsEvent event) {
+        try {
+            onCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Party.onCommands", rtshop$t);
+        }
+    }
+
+    private static void onCommands$safe(RegisterCommandsEvent event) {
         CommandDispatcher<CommandSourceStack> d = event.getDispatcher();
         d.register(Commands.literal("party")
                 .executes(c -> {

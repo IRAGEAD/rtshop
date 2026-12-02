@@ -115,6 +115,14 @@ public final class SpellEngineTweaks {
 
     @SubscribeEvent
     public static void onServerStarted(net.minecraftforge.event.server.ServerStartedEvent event) {
+        try {
+            onServerStarted$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("SpellEngineTweaks.onServerStarted", rtshop$t);
+        }
+    }
+
+    private static void onServerStarted$safe(net.minecraftforge.event.server.ServerStartedEvent event) {
         String r = itemCostOff();
         if (!r.equals("absent")) RtShop.LOGGER.info("[rtshop] RPG 주문의 룬 값을 껐습니다 (모드팩에 Runes 모드가 없어 '공기 부족'으로 막히던 것): {}", r);
     }
@@ -129,11 +137,27 @@ public final class SpellEngineTweaks {
 
         @SubscribeEvent
         public static void onLogin(ClientPlayerNetworkEvent.LoggingIn event) {
+            try {
+                onLogin$safe(event);
+            } catch (Throwable rtshop$t) {
+                com.rtshop.util.Safe.report("SpellEngineTweaks.onLogin", rtshop$t);
+            }
+        }
+
+        private static void onLogin$safe(ClientPlayerNetworkEvent.LoggingIn event) {
             again = 40;
         }
 
         @SubscribeEvent
         public static void onTick(TickEvent.ClientTickEvent event) {
+            try {
+                onTick$safe(event);
+            } catch (Throwable rtshop$t) {
+                com.rtshop.util.Safe.report("SpellEngineTweaks.onTick", rtshop$t);
+            }
+        }
+
+        private static void onTick$safe(TickEvent.ClientTickEvent event) {
             if (event.phase != TickEvent.Phase.END || again <= 0) return;
             if (--again == 0) {
                 try {

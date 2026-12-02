@@ -94,6 +94,14 @@ public final class ItemStats {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onAttributes(ItemAttributeModifierEvent e) {
+        try {
+            onAttributes$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ItemStats.onAttributes", rtshop$t);
+        }
+    }
+
+    private static void onAttributes$safe(ItemAttributeModifierEvent e) {
         ItemStack s = e.getItemStack();
         if (s.isEmpty()) return;
         boolean clientSide = net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient()
@@ -261,16 +269,40 @@ public final class ItemStats {
 
     @SubscribeEvent
     public static void onStarting(net.minecraftforge.event.server.ServerStartingEvent event) {
+        try {
+            onStarting$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ItemStats.onStarting", rtshop$t);
+        }
+    }
+
+    private static void onStarting$safe(net.minecraftforge.event.server.ServerStartingEvent event) {
         load();
     }
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ItemStats.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer sp) sync(sp);
     }
 
     @SubscribeEvent
     public static void onCommands(RegisterCommandsEvent event) {
+        try {
+            onCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ItemStats.onCommands", rtshop$t);
+        }
+    }
+
+    private static void onCommands$safe(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("rtshop").then(Commands.literal("itemstats").requires(s -> s.hasPermission(2))
                 .executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();

@@ -55,6 +55,14 @@ public final class KeepSkills {
 
     @SubscribeEvent
     public static void onStarted(ServerStartedEvent event) {
+        try {
+            onStarted$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("KeepSkills.onStarted", rtshop$t);
+        }
+    }
+
+    private static void onStarted$safe(ServerStartedEvent event) {
         apply(event.getServer());
     }
 }

@@ -37,12 +37,12 @@ public final class GachaActionPacket {
     }
 
     public static void handle(GachaActionPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> {
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("GachaActionPacket", () -> {
             ServerPlayer p = ctx.get().getSender();
             if (p != null) {
                 Gacha.handleAction(p, msg.action, msg.arg);
             }
-        });
+        }));
         ctx.get().setPacketHandled(true);
     }
 }

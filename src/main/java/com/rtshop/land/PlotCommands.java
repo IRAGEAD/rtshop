@@ -116,6 +116,14 @@ public final class PlotCommands {
 
     @SubscribeEvent
     public static void onRegisterCommands(RegisterCommandsEvent event) {
+        try {
+            onRegisterCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PlotCommands.onRegisterCommands", rtshop$t);
+        }
+    }
+
+    private static void onRegisterCommands$safe(RegisterCommandsEvent event) {
         CommandDispatcher<CommandSourceStack> d = event.getDispatcher();
         d.register(Commands.literal("rtshop").then(Commands.literal("plot")
                 // ---- 누구나

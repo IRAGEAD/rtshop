@@ -168,6 +168,14 @@ public final class BgmClient {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ClientTickEvent e) {
+        try {
+            onTick$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BgmClient.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ClientTickEvent e) {
         if (e.phase != TickEvent.Phase.END) return;
         ticks++;
         Minecraft mc = Minecraft.getInstance();
@@ -270,6 +278,14 @@ public final class BgmClient {
     /** 게임 본래의 배경 음악은 막고, 다른 모드의 음악 · 주크박스는 기억해 두었다가 그동안 쉰다. (보스 음악 막기가 먼저 정한 뒤에 본다) */
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onSound(PlaySoundEvent e) {
+        try {
+            onSound$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BgmClient.onSound", rtshop$t);
+        }
+    }
+
+    private static void onSound$safe(PlaySoundEvent e) {
         SoundInstance s = e.getSound();
         if (s == null || s instanceof Track) return;
         try {
@@ -296,6 +312,14 @@ public final class BgmClient {
     /** 아래 오른쪽(완료 단추 옆)에 「배경 음악 (RT)」 슬라이더를 붙인다. 자리가 좁으면 위 오른쪽. */
     @SubscribeEvent
     public static void onScreenInit(ScreenEvent.Init.Post e) {
+        try {
+            onScreenInit$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BgmClient.onScreenInit", rtshop$t);
+        }
+    }
+
+    private static void onScreenInit$safe(ScreenEvent.Init.Post e) {
         try {
             Screen s = e.getScreen();
             if (!isSoundOptions(s)) return;
@@ -353,6 +377,14 @@ public final class BgmClient {
 
     @SubscribeEvent
     public static void onCommands(RegisterClientCommandsEvent event) {
+        try {
+            onCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BgmClient.onCommands", rtshop$t);
+        }
+    }
+
+    private static void onCommands$safe(RegisterClientCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("bgm")
                 .executes(ctx -> status())
                 .then(Commands.literal("on").executes(ctx -> {

@@ -33,12 +33,12 @@ public final class AttendanceActionPacket {
     }
 
     public static void handle(AttendanceActionPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> {
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("AttendanceActionPacket", () -> {
             ServerPlayer p = ctx.get().getSender();
             if (p != null) {
                 Attendance.handleAction(p, msg.action, msg.arg);
             }
-        });
+        }));
         ctx.get().setPacketHandled(true);
     }
 }

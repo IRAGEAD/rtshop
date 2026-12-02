@@ -412,6 +412,14 @@ public final class AbyssWeekly {
 
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
+        try {
+            onServerTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("AbyssWeekly.onServerTick", rtshop$t);
+        }
+    }
+
+    private static void onServerTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.getServer() == null || event.getServer().getTickCount() % 10 != 5) return;
         if (!config().enabled || !probe()) return;
         try {
@@ -440,6 +448,14 @@ public final class AbyssWeekly {
 
     @SubscribeEvent
     public static void onStopped(ServerStoppedEvent event) {
+        try {
+            onStopped$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("AbyssWeekly.onStopped", rtshop$t);
+        }
+    }
+
+    private static void onStopped$safe(ServerStoppedEvent event) {
         LAST.clear();
     }
 

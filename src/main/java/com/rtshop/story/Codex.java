@@ -405,6 +405,14 @@ public final class Codex {
 
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        try {
+            onPlayerTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Codex.onPlayerTick", rtshop$t);
+        }
+    }
+
+    private static void onPlayerTick$safe(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer p)) return;
         int t = p.tickCount + (p.getId() & 31);
         if (t % 40 != 0 || !real(p) || p.isSpectator()) return;
@@ -424,6 +432,14 @@ public final class Codex {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Codex.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !real(p) || !get().giveOnFirstJoin) return;
         Rec r = rec(p);
         if (r.given) return;
@@ -545,6 +561,14 @@ public final class Codex {
 
     @SubscribeEvent
     public static void onCommands(RegisterCommandsEvent event) {
+        try {
+            onCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Codex.onCommands", rtshop$t);
+        }
+    }
+
+    private static void onCommands$safe(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("rtshop").then(Commands.literal("codex")
                 .executes(ctx -> {
                     ServerPlayer p = ctx.getSource().getPlayerOrException();

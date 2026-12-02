@@ -776,6 +776,14 @@ public final class Hunts {
 
     @SubscribeEvent
     public static void onCommands(RegisterCommandsEvent event) {
+        try {
+            onCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Hunts.onCommands", rtshop$t);
+        }
+    }
+
+    private static void onCommands$safe(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("bounty").executes(ctx -> {
             showBounties(ctx.getSource().getPlayerOrException());
             return 1;

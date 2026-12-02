@@ -58,6 +58,14 @@ public final class TooltipFit {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onTooltip(RenderTooltipEvent.Pre e) {
+        try {
+            onTooltip$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("TooltipFit.onTooltip", rtshop$t);
+        }
+    }
+
+    private static void onTooltip$safe(RenderTooltipEvent.Pre e) {
         if (drawing) return;
         try {
             if (!ClientConfig.get().fitLongTooltips) return;
@@ -138,6 +146,14 @@ public final class TooltipFit {
     /** 긴 설명 창이 떠 있는 동안 마우스 휠은 그 창을 넘긴다 (뒤의 화면은 넘기지 않음). */
     @SubscribeEvent
     public static void onScroll(ScreenEvent.MouseScrolled.Pre e) {
+        try {
+            onScroll$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("TooltipFit.onScroll", rtshop$t);
+        }
+    }
+
+    private static void onScroll$safe(ScreenEvent.MouseScrolled.Pre e) {
         if (scrollMax <= 0 || System.currentTimeMillis() - lastTallMs > 150) return;
         int step = 12;
         scroll = Math.max(0, Math.min(scrollMax, scroll - (int) Math.signum(e.getScrollDelta()) * step));

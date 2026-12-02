@@ -30,8 +30,8 @@ public final class OpenBankPacket {
     }
 
     public static void handle(OpenBankPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() ->
-                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.openBank(msg.lossMin, msg.lossMax)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("OpenBankPacket", () ->
+                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.openBank(msg.lossMin, msg.lossMax))));
         ctx.get().setPacketHandled(true);
     }
 }

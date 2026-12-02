@@ -26,12 +26,12 @@ public final class RaidActionPacket {
     }
 
     public static void handle(RaidActionPacket m, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> {
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("RaidActionPacket", () -> {
             ServerPlayer p = ctx.get().getSender();
             if (p != null) {
                 com.rtshop.raid.Raid.handle(p, m.action, m.payload);
             }
-        });
+        }));
         ctx.get().setPacketHandled(true);
     }
 }

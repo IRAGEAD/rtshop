@@ -201,6 +201,14 @@ public final class NoticeHud {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onScreen(ScreenEvent.Render.Post e) {
+        try {
+            onScreen$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NoticeHud.onScreen", rtshop$t);
+        }
+    }
+
+    private static void onScreen$safe(ScreenEvent.Render.Post e) {
         boolean hidden = ClientEvents.hideHud();
         advance(hidden);
         if (hidden || ACTIVE.isEmpty()) return;

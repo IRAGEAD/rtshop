@@ -170,6 +170,14 @@ public final class CookMade {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onUseBlock(PlayerInteractEvent.RightClickBlock event) {
+        try {
+            onUseBlock$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("CookMade.onUseBlock", rtshop$t);
+        }
+    }
+
+    private static void onUseBlock$safe(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getEntity() instanceof ServerPlayer sp) || event.getLevel().isClientSide()) return;
         BlockState st = event.getLevel().getBlockState(event.getPos());
         ResourceLocation id = ForgeRegistries.BLOCKS.getKey(st.getBlock());
@@ -181,6 +189,14 @@ public final class CookMade {
     /** 오른쪽 클릭을 처리한 뒤(다음 서버 틱)에 늘어난 음식을 본다. */
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
+        try {
+            onServerTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("CookMade.onServerTick", rtshop$t);
+        }
+    }
+
+    private static void onServerTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || PENDING.isEmpty()) return;
         MinecraftServer server = event.getServer();
         Map<UUID, Snap> todo = new HashMap<>(PENDING);
@@ -221,6 +237,14 @@ public final class CookMade {
 
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        try {
+            onPlayerTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("CookMade.onPlayerTick", rtshop$t);
+        }
+    }
+
+    private static void onPlayerTick$safe(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer sp)) return;
         AbstractContainerMenu m = sp.containerMenu;
         if (m == null || m == sp.inventoryMenu) {

@@ -100,7 +100,7 @@ public final class QuestOpenPacket {
     }
 
     public static void handle(QuestOpenPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.openQuest(msg)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("QuestOpenPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.openQuest(msg))));
         ctx.get().setPacketHandled(true);
     }
 }

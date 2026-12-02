@@ -56,6 +56,14 @@ public final class MagicGacha {
 
     @SubscribeEvent
     public static void onStarting(ServerStartingEvent event) {
+        try {
+            onStarting$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("MagicGacha.onStarting", rtshop$t);
+        }
+    }
+
+    private static void onStarting$safe(ServerStartingEvent event) {
         MagicConfig.reload(event.getServer());
     }
 

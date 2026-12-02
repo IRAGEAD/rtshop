@@ -98,6 +98,14 @@ public final class SpotClient {
 
     @SubscribeEvent
     public static void onRender(RenderLevelStageEvent event) {
+        try {
+            onRender$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("SpotClient.onRender", rtshop$t);
+        }
+    }
+
+    private static void onRender$safe(RenderLevelStageEvent event) {
         // 3.64.2: AFTER_TRANSLUCENT_BLOCKS 대신 AFTER_ENTITIES — Embeddium + Oculus 에서 셰이더(Photon 등)를 켜면 반투명 지형 단계에서 그린 것이
         // 보이지 않았다 (사용자: Photon 에서 강화 모루의 빛이 안 들어옴). Cinematic Interactions 의 장면(마법진 · 룬석)이 그리는 단계라 셰이더에서도 보이는 것이 확인된 곳이다.
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || SPOTS.isEmpty()) return;
@@ -197,6 +205,14 @@ public final class SpotClient {
     /** 「살펴보기」 안내 (조준점 아래). */
     @SubscribeEvent
     public static void onGui(RenderGuiEvent.Post event) {
+        try {
+            onGui$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("SpotClient.onGui", rtshop$t);
+        }
+    }
+
+    private static void onGui$safe(RenderGuiEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         Spot s = aimed;
         if (s == null || mc.screen != null || mc.options.hideGui || !SPOTS.contains(s)) return;
@@ -217,6 +233,14 @@ public final class SpotClient {
 
     @SubscribeEvent
     public static void onUse(InputEvent.InteractionKeyMappingTriggered event) {
+        try {
+            onUse$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("SpotClient.onUse", rtshop$t);
+        }
+    }
+
+    private static void onUse$safe(InputEvent.InteractionKeyMappingTriggered event) {
         Minecraft mc = Minecraft.getInstance();
         if (!event.isUseItem() || event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND || mc.player == null) return;
         Spot s = pick(mc);

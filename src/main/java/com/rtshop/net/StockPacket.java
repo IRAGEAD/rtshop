@@ -36,12 +36,12 @@ public final class StockPacket {
 
     public static void handle(StockPacket msg, Supplier<NetworkEvent.Context> ctx) {
         NetworkEvent.Context c = ctx.get();
-        c.enqueueWork(() -> {
+        c.enqueueWork(com.rtshop.util.Safe.task("StockPacket", () -> {
             ServerPlayer sender = c.getSender();
             if (sender != null) {
                 com.rtshop.stock.Stocks.fromScreen(sender, msg.action, msg.union, msg.arg, msg.serial);
             }
-        });
+        }));
         c.setPacketHandled(true);
     }
 }

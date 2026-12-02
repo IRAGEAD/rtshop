@@ -584,6 +584,14 @@ public final class Ranks {
 
     @SubscribeEvent
     public static void onName(PlayerEvent.NameFormat event) {
+        try {
+            onName$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Ranks.onName", rtshop$t);
+        }
+    }
+
+    private static void onName$safe(PlayerEvent.NameFormat event) {
         if (!(event.getEntity() instanceof ServerPlayer p)) return;
         Component t = shownTitle(p);
         if (t != null) event.setDisplayname(Component.empty().append(t).append(event.getDisplayname()));
@@ -591,6 +599,14 @@ public final class Ranks {
 
     @SubscribeEvent
     public static void onTabName(PlayerEvent.TabListNameFormat event) {
+        try {
+            onTabName$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Ranks.onTabName", rtshop$t);
+        }
+    }
+
+    private static void onTabName$safe(PlayerEvent.TabListNameFormat event) {
         if (!(event.getEntity() instanceof ServerPlayer p)) return;
         Component t = shownTitle(p);
         if (t == null) return;
@@ -601,6 +617,14 @@ public final class Ranks {
     /** 칭호 효과: 몬스터·보스에게 주는 피해. */
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onHurt(LivingHurtEvent event) {
+        try {
+            onHurt$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Ranks.onHurt", rtshop$t);
+        }
+    }
+
+    private static void onHurt$safe(LivingHurtEvent event) {
         Entity src = event.getSource().getEntity();
         if (!(src instanceof ServerPlayer p) || !(event.getEntity() instanceof Enemy)) return;
         double pct = effect(p, MobRules.boss(event.getEntity()) ? "boss_damage" : "mob_damage");
@@ -719,6 +743,14 @@ public final class Ranks {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ServerTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Ranks.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || ++tick % 200 != 0) return;
         MinecraftServer server = event.getServer();
         try {
@@ -731,6 +763,14 @@ public final class Ranks {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Ranks.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !real(p) || !get().enabled) return;
         rec(p);
         touchGold(p);
@@ -741,11 +781,27 @@ public final class Ranks {
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        try {
+            onLogout$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Ranks.onLogout", rtshop$t);
+        }
+    }
+
+    private static void onLogout$safe(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof ServerPlayer p) touchGold(p);
     }
 
     @SubscribeEvent
     public static void onClone(PlayerEvent.Clone event) {
+        try {
+            onClone$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Ranks.onClone", rtshop$t);
+        }
+    }
+
+    private static void onClone$safe(PlayerEvent.Clone event) {
         if (event.getEntity() instanceof ServerPlayer p && real(p)) applyHealth(p);
     }
 
@@ -868,6 +924,14 @@ public final class Ranks {
 
     @SubscribeEvent
     public static void onCommands(RegisterCommandsEvent event) {
+        try {
+            onCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Ranks.onCommands", rtshop$t);
+        }
+    }
+
+    private static void onCommands$safe(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("rtshop")
                 .then(Commands.literal("rank")
                         .executes(ctx -> {

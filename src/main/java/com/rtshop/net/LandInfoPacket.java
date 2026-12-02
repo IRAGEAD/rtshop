@@ -170,8 +170,8 @@ public final class LandInfoPacket {
     }
 
     public static void handle(LandInfoPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() ->
-                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.openLand(msg.views, msg.currentId)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("LandInfoPacket", () ->
+                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.openLand(msg.views, msg.currentId))));
         ctx.get().setPacketHandled(true);
     }
 }

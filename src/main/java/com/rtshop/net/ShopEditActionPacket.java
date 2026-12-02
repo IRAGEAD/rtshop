@@ -32,9 +32,9 @@ public final class ShopEditActionPacket {
     public static void handle(ShopEditActionPacket msg, Supplier<NetworkEvent.Context> ctx) {
         NetworkEvent.Context c = ctx.get();
         ServerPlayer p = c.getSender();
-        c.enqueueWork(() -> {
+        c.enqueueWork(com.rtshop.util.Safe.task("ShopEditActionPacket", () -> {
             if (p != null) ShopEditor.handle(p, msg.action, msg.id, msg.json);
-        });
+        }));
         c.setPacketHandled(true);
     }
 }

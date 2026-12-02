@@ -32,9 +32,9 @@ public final class RulesActionPacket {
     public static void handle(RulesActionPacket msg, Supplier<NetworkEvent.Context> ctx) {
         NetworkEvent.Context c = ctx.get();
         ServerPlayer p = c.getSender();
-        c.enqueueWork(() -> {
+        c.enqueueWork(com.rtshop.util.Safe.task("RulesActionPacket", () -> {
             if (p != null) RulesEditor.handle(p, msg.action, msg.key, msg.json);
-        });
+        }));
         c.setPacketHandled(true);
     }
 }

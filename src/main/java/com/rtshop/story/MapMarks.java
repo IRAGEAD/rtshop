@@ -426,6 +426,14 @@ public final class MapMarks {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
     public static void onInteract(PlayerInteractEvent.EntityInteract event) {
+        try {
+            onInteract$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("MapMarks.onInteract", rtshop$t);
+        }
+    }
+
+    private static void onInteract$safe(PlayerInteractEvent.EntityInteract event) {
         if (event.getLevel().isClientSide() || event.getHand() != InteractionHand.MAIN_HAND || !(event.getEntity() instanceof ServerPlayer p)) return;
         try {
             talked(p, event.getTarget());
@@ -451,6 +459,14 @@ public final class MapMarks {
 
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        try {
+            onPlayerTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("MapMarks.onPlayerTick", rtshop$t);
+        }
+    }
+
+    private static void onPlayerTick$safe(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer p) || p.tickCount % 20 != 7) return;
         if (p instanceof net.minecraftforge.common.util.FakePlayer) return;
         try {
@@ -462,6 +478,14 @@ public final class MapMarks {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("MapMarks.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer p) sendAll(p, false);
     }
 
@@ -496,6 +520,14 @@ public final class MapMarks {
 
     @SubscribeEvent
     public static void onCommands(RegisterCommandsEvent event) {
+        try {
+            onCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("MapMarks.onCommands", rtshop$t);
+        }
+    }
+
+    private static void onCommands$safe(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("rtshop").then(Commands.literal("mapmark")
                 .then(Commands.literal("add").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("radius", IntegerArgumentType.integer(1, 256))

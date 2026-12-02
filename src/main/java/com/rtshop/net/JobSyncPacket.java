@@ -123,7 +123,7 @@ public final class JobSyncPacket {
     }
 
     public static void handle(JobSyncPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> {
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("JobSyncPacket", () -> {
             ClientJobCache.mineSpeed = msg.mineSpeed;
             ClientJobCache.combat = msg.combat;
             ClientJobCache.life = msg.life;
@@ -143,7 +143,7 @@ public final class JobSyncPacket {
             com.rtshop.rules.FoodScale.clientChefBonus = msg.chefBonus;
             com.rtshop.rules.FoodScale.clientChefTime = msg.chefTime;
             com.rtshop.rules.FoodScale.clientSynced = true;
-        });
+        }));
         ctx.get().setPacketHandled(true);
     }
 }

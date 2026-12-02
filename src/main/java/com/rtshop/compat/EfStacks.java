@@ -344,6 +344,14 @@ public final class EfStacks {
 
     @SubscribeEvent
     public static void onTick(TickEvent.PlayerTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EfStacks.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.side.isClient()) return;
         if (event.player instanceof ServerPlayer sp && !(sp instanceof FakePlayer) && com.rtshop.rules.WorldRules.get().keepSkillStacks && ready()) step(sp);
     }
@@ -351,11 +359,27 @@ public final class EfStacks {
     /** 죽으면 처음부터 (되살아난 뒤에 옛 스택이 돌아오지 않게). */
     @SubscribeEvent
     public static void onClone(PlayerEvent.Clone event) {
+        try {
+            onClone$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EfStacks.onClone", rtshop$t);
+        }
+    }
+
+    private static void onClone$safe(PlayerEvent.Clone event) {
         if (event.isWasDeath()) STATES.remove(event.getEntity().getUUID());
     }
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        try {
+            onLogout$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EfStacks.onLogout", rtshop$t);
+        }
+    }
+
+    private static void onLogout$safe(PlayerEvent.PlayerLoggedOutEvent event) {
         STATES.remove(event.getEntity().getUUID());
     }
 }

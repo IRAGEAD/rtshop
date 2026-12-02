@@ -348,12 +348,28 @@ public final class Companions {
 
     @SubscribeEvent
     public static void onTick(TickEvent.PlayerTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Companions.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.side.isClient()) return;
         if (event.player instanceof ServerPlayer sp && sp.tickCount % 20 == 13) update(sp);
     }
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        try {
+            onLogout$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Companions.onLogout", rtshop$t);
+        }
+    }
+
+    private static void onLogout$safe(PlayerEvent.PlayerLoggedOutEvent event) {
         UUID id = event.getEntity().getUUID();
         Map<String, CompanionEntity> m = LIVE.remove(id);
         if (m != null) m.values().forEach(c -> {

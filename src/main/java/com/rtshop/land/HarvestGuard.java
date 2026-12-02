@@ -57,6 +57,14 @@ public final class HarvestGuard {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onRightClick(PlayerInteractEvent.RightClickBlock event) {
+        try {
+            onRightClick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("HarvestGuard.onRightClick", rtshop$t);
+        }
+    }
+
+    private static void onRightClick$safe(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getEntity() instanceof ServerPlayer sp) || !(event.getLevel() instanceof ServerLevel level)) return;
         BlockPos pos = event.getPos();
         if (!crop(level.getBlockState(pos)) || mayHarvest(sp, level, pos)) return;

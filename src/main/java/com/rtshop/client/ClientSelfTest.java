@@ -2208,6 +2208,9 @@ public final class ClientSelfTest {
     }
 
     static void finish(Minecraft mc) {
+        // 3.94.6 SG-1: 화면 점검이 도는 동안 안전망이 막은 오류가 없어야 한다 (화면 쪽 처리기 · 패킷 처리 · 함께 도는 서버 쪽 모두)
+        check("3.94.6 SG-1 no RT Shop event handler or packet task threw during the whole screen test (the safety net caught nothing)",
+                com.rtshop.util.Safe.total() == 0, com.rtshop.util.Safe.lines());
         List<String> out = new ArrayList<>();
         out.add(SHADER_ONLY ? "RT Shop client self-test (shader on: " + ClientShaderTest.shaderState() + ")" : "RT Shop client self-test");
         out.addAll(LINES);

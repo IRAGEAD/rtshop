@@ -43,6 +43,14 @@ public final class Later {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ServerTickEvent e) {
+        try {
+            onTick$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Later.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ServerTickEvent e) {
         if (e.phase != TickEvent.Phase.END) return;
         MinecraftServer server = e.getServer();
         if (server == null) return;
@@ -71,6 +79,14 @@ public final class Later {
 
     @SubscribeEvent
     public static void onStopped(ServerStoppedEvent e) {
+        try {
+            onStopped$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Later.onStopped", rtshop$t);
+        }
+    }
+
+    private static void onStopped$safe(ServerStoppedEvent e) {
         synchronized (Later.class) {
             JOBS.clear();
         }

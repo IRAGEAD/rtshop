@@ -81,7 +81,7 @@ public final class QuestEditorPacket {
     }
 
     public static void handle(QuestEditorPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.openQuestEditor(msg)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("QuestEditorPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.openQuestEditor(msg))));
         ctx.get().setPacketHandled(true);
     }
 }

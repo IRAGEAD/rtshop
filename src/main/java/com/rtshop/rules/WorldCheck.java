@@ -43,6 +43,14 @@ public final class WorldCheck {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onStarted(ServerStartedEvent event) {
+        try {
+            onStarted$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("WorldCheck.onStarted", rtshop$t);
+        }
+    }
+
+    private static void onStarted$safe(ServerStartedEvent event) {
         if (Boolean.getBoolean("rtshop.selftest") || Boolean.getBoolean("rtshop.clienttest")) return;   // 점검은 직접 부른다
         try {
             run(event.getServer());
@@ -53,6 +61,14 @@ public final class WorldCheck {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("WorldCheck.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || NOTES.isEmpty() || !com.rtshop.util.Perm.op(p)) return;
         for (String[] n : NOTES) p.sendSystemMessage(Component.literal("[RT Shop] ⚠ " + n[StoryText.en(p) ? 1 : 0]).withStyle(ChatFormatting.YELLOW));
     }

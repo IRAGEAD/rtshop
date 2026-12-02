@@ -49,6 +49,14 @@ public final class DragonRite {
 
     @SubscribeEvent
     public static void onTick(TickEvent.PlayerTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("DragonRite.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.side.isClient()) return;
         if (event.player instanceof ServerPlayer sp && sp.tickCount % 40 == 21 && sp.level().dimension() == Level.END) {
             settle(sp.serverLevel());

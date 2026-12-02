@@ -178,6 +178,14 @@ public final class SeedRules {
 
     @SubscribeEvent
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+        try {
+            onRightClickBlock$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("SeedRules.onRightClickBlock", rtshop$t);
+        }
+    }
+
+    private static void onRightClickBlock$safe(PlayerInteractEvent.RightClickBlock event) {
         FarmConfig cfg = FarmConfig.get();
         if (!cfg.requireShopSeeds) {
             return;
@@ -204,6 +212,14 @@ public final class SeedRules {
 
     @SubscribeEvent
     public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
+        try {
+            onRightClickItem$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("SeedRules.onRightClickItem", rtshop$t);
+        }
+    }
+
+    private static void onRightClickItem$safe(PlayerInteractEvent.RightClickItem event) {
         ItemStack stack = event.getItemStack();
         if (FarmConfig.get().blockEatingShopSeeds && isLicensed(stack) && stack.isEdible() && !event.getEntity().isCreative()) {
             event.setCanceled(true);
@@ -216,6 +232,14 @@ public final class SeedRules {
 
     @SubscribeEvent
     public static void onUseStart(LivingEntityUseItemEvent.Start event) {
+        try {
+            onUseStart$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("SeedRules.onUseStart", rtshop$t);
+        }
+    }
+
+    private static void onUseStart$safe(LivingEntityUseItemEvent.Start event) {
         ItemStack stack = event.getItem();
         if (FarmConfig.get().blockEatingShopSeeds && isLicensed(stack) && stack.isEdible()
                 && !(event.getEntity() instanceof Player p && p.isCreative())) {

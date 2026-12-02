@@ -246,6 +246,14 @@ public final class StructureFinder {
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onCommand(CommandEvent event) {
         try {
+            onCommand$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StructureFinder.onCommand", rtshop$t);
+        }
+    }
+
+    private static void onCommand$safe(CommandEvent event) {
+        try {
             String in = event.getParseResults().getReader().getString().trim();
             if (in.startsWith("/")) in = in.substring(1);
             String[] parts = in.split("\\s+");

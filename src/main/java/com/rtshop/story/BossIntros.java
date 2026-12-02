@@ -123,6 +123,14 @@ public final class BossIntros {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ServerTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BossIntros.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ServerTickEvent event) {
         MinecraftServer server = event.getServer();
         if (event.phase != TickEvent.Phase.END || server == null || server.getTickCount() % 10 != 5) return;
         StoryConfig c = StoryConfig.get();
@@ -146,6 +154,14 @@ public final class BossIntros {
     /** 보스가 떨어뜨린 물건에 그 보스의 이야기를 붙인다. */
     @SubscribeEvent
     public static void onDrops(LivingDropsEvent event) {
+        try {
+            onDrops$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BossIntros.onDrops", rtshop$t);
+        }
+    }
+
+    private static void onDrops$safe(LivingDropsEvent event) {
         LivingEntity e = event.getEntity();
         if (e.level().isClientSide()) return;
         String id = id(e);
@@ -163,6 +179,14 @@ public final class BossIntros {
     /** 접속할 때 보스 이야기 목록을 보낸다 (물건에 붙은 표식 → 이야기 줄). */
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BossIntros.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer p) {
             sendLore(p);
             StoryGates.sync(p);

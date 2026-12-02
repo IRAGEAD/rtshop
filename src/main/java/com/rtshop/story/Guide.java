@@ -116,6 +116,14 @@ public final class Guide {
     /** 처음 들어온 사람에게 안내서를 한 권 준다 (도감과 같은 장부에 적는다). */
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Guide.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer || !Codex.get().giveOnFirstJoin) return;
         MinecraftServer server = p.server;
         Codex.Rec r = Codex.data(server).of(p.getUUID());
@@ -129,6 +137,14 @@ public final class Guide {
     /** 3.75.0 (사용자 W-3): 조사 수첩도 한 권 준다. 예전부터 하던 사람도 다음에 들어올 때 한 번 받는다. */
     @SubscribeEvent
     public static void onLoginNotebook(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLoginNotebook$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Guide.onLoginNotebook", rtshop$t);
+        }
+    }
+
+    private static void onLoginNotebook$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer || !Codex.get().giveOnFirstJoin) return;
         giveNotebook(p);
     }

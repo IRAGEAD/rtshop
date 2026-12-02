@@ -28,7 +28,7 @@ public final class RaidPacket {
     }
 
     public static void handle(RaidPacket m, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.RaidClient.receive(m.kind, m.json)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("RaidPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.RaidClient.receive(m.kind, m.json))));
         ctx.get().setPacketHandled(true);
     }
 }

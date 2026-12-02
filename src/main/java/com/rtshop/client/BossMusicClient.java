@@ -189,6 +189,14 @@ public final class BossMusicClient {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ClientTickEvent e) {
+        try {
+            onTick$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BossMusicClient.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ClientTickEvent e) {
         if (e.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getInstance();
         ticks++;
@@ -225,6 +233,14 @@ public final class BossMusicClient {
      */
     @SubscribeEvent
     public static void onOtherMusic(PlaySoundEvent e) {
+        try {
+            onOtherMusic$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BossMusicClient.onOtherMusic", rtshop$t);
+        }
+    }
+
+    private static void onOtherMusic$safe(PlaySoundEvent e) {
         SoundInstance snd = e.getSound();
         if (snd == null || snd == current) return;
         try {

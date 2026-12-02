@@ -44,6 +44,14 @@ public final class BossCredit {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onDamage(LivingDamageEvent event) {
+        try {
+            onDamage$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BossCredit.onDamage", rtshop$t);
+        }
+    }
+
+    private static void onDamage$safe(LivingDamageEvent event) {
         LivingEntity e = event.getEntity();
         if (e.level().isClientSide() || event.isCanceled() || event.getAmount() <= 0 || !isBoss(e)) return;
         MinecraftServer server = e.getServer();
@@ -112,6 +120,14 @@ public final class BossCredit {
     /** 죽음 처리(퀘스트·레이드)가 모두 끝난 뒤 기록을 지운다. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onDeath(net.minecraftforge.event.entity.living.LivingDeathEvent event) {
+        try {
+            onDeath$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BossCredit.onDeath", rtshop$t);
+        }
+    }
+
+    private static void onDeath$safe(net.minecraftforge.event.entity.living.LivingDeathEvent event) {
         if (!event.getEntity().level().isClientSide() && !event.isCanceled()) DAMAGE.remove(event.getEntity().getUUID());
     }
 
@@ -121,6 +137,14 @@ public final class BossCredit {
 
     @SubscribeEvent
     public static void onLeave(EntityLeaveLevelEvent event) {
+        try {
+            onLeave$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BossCredit.onLeave", rtshop$t);
+        }
+    }
+
+    private static void onLeave$safe(EntityLeaveLevelEvent event) {
         if (!event.getLevel().isClientSide() && !(event.getEntity() instanceof LivingEntity l && l.isDeadOrDying())) {
             // 사라진 보스(언로드·디스폰)의 기록은 지운다. 죽은 보스는 처치 처리 뒤 지운다.
             if (DAMAGE.containsKey(event.getEntity().getUUID()) && event.getEntity().isRemoved()

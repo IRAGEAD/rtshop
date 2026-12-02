@@ -25,12 +25,12 @@ public final class JobChoosePacket {
 
     public static void handle(JobChoosePacket msg, Supplier<NetworkEvent.Context> ctx) {
         NetworkEvent.Context c = ctx.get();
-        c.enqueueWork(() -> {
+        c.enqueueWork(com.rtshop.util.Safe.task("JobChoosePacket", () -> {
             ServerPlayer sp = c.getSender();
             if (sp != null) {
                 Jobs.handleChoose(sp, msg.jobId);
             }
-        });
+        }));
         c.setPacketHandled(true);
     }
 }

@@ -60,6 +60,14 @@ public final class SmallShipsBoats {
 
     @SubscribeEvent
     public static void onServerStarted(ServerStartedEvent event) {
+        try {
+            onServerStarted$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("SmallShipsBoats.onServerStarted", rtshop$t);
+        }
+    }
+
+    private static void onServerStarted$safe(ServerStartedEvent event) {
         apply();
     }
 }

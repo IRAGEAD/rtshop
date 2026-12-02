@@ -29,7 +29,7 @@ public final class NoticePacket {
     }
 
     public static void handle(NoticePacket m, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.NoticeHud.push(m.text, m.status)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("NoticePacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.NoticeHud.push(m.text, m.status))));
         ctx.get().setPacketHandled(true);
     }
 }

@@ -439,6 +439,14 @@ public final class WorldRules {
     @SubscribeEvent
     public static void onPlace(BlockEvent.EntityPlaceEvent event) {
         try {
+            onPlace$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("WorldRules.onPlace", rtshop$t);
+        }
+    }
+
+    private static void onPlace$safe(BlockEvent.EntityPlaceEvent event) {
+        try {
             ResourceLocation rl = ForgeRegistries.BLOCKS.getKey(event.getPlacedBlock().getBlock());
             if (rl != null && rl.toString().equals(ALTAR_KEY)) {
                 WorldRules wa = get();
@@ -542,6 +550,14 @@ public final class WorldRules {
     @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent event) {
         try {
+            onBreak$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("WorldRules.onBreak", rtshop$t);
+        }
+    }
+
+    private static void onBreak$safe(BlockEvent.BreakEvent event) {
+        try {
             ResourceLocation rl = ForgeRegistries.BLOCKS.getKey(event.getState().getBlock());
             if (rl != null && rl.toString().equals(ANVIL_KEY) && get().anvilOpOnly) { // 강화 모루도 운영자(크리에이티브)만 치운다
                 if (event.getPlayer() instanceof ServerPlayer p && p.isCreative() && com.rtshop.util.Perm.op(p)) {
@@ -572,6 +588,14 @@ public final class WorldRules {
     @SubscribeEvent
     public static void onTravel(EntityTravelToDimensionEvent event) {
         try {
+            onTravel$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("WorldRules.onTravel", rtshop$t);
+        }
+    }
+
+    private static void onTravel$safe(EntityTravelToDimensionEvent event) {
+        try {
             if (!(event.getEntity() instanceof ServerPlayer p)) return;
             if (!event.getDimension().location().toString().equals(ABYSS_DIM)) return;
             if (refusePortal(p)) event.setCanceled(true);
@@ -581,6 +605,14 @@ public final class WorldRules {
 
     @SubscribeEvent
     public static void onAnvilCommands(RegisterCommandsEvent event) {
+        try {
+            onAnvilCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("WorldRules.onAnvilCommands", rtshop$t);
+        }
+    }
+
+    private static void onAnvilCommands$safe(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("rtshop").then(Commands.literal("anvil").requires(s -> s.hasPermission(2))
                 .executes(ctx -> {
                     WorldRules w = get();
@@ -615,6 +647,14 @@ public final class WorldRules {
 
     @SubscribeEvent
     public static void onAltarCommands(RegisterCommandsEvent event) {
+        try {
+            onAltarCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("WorldRules.onAltarCommands", rtshop$t);
+        }
+    }
+
+    private static void onAltarCommands$safe(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("rtshop").then(Commands.literal("altar").requires(s -> s.hasPermission(2))
                 .executes(ctx -> {
                     WorldRules w = get();
@@ -649,6 +689,14 @@ public final class WorldRules {
 
     @SubscribeEvent
     public static void onCommands(RegisterCommandsEvent event) {
+        try {
+            onCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("WorldRules.onCommands", rtshop$t);
+        }
+    }
+
+    private static void onCommands$safe(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("rtshop").then(Commands.literal("abyss").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("portal")
                         .executes(ctx -> {

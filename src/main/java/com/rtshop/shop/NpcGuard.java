@@ -44,6 +44,14 @@ public final class NpcGuard {
     /** NPC 는 보트·광산 수레 같은 탈것에 타지 않는다 (밀려서 실려 가는 일이 없게). 동행 NPC 도 같다. */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onMount(net.minecraftforge.event.entity.EntityMountEvent e) {
+        try {
+            onMount$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcGuard.onMount", rtshop$t);
+        }
+    }
+
+    private static void onMount$safe(net.minecraftforge.event.entity.EntityMountEvent e) {
         if (e.isMounting() && !e.getLevel().isClientSide() && (isNpc(e.getEntityMounting()) || e.getEntityMounting() instanceof com.rtshop.story.CompanionEntity)) {
             e.setCanceled(true);
         }
@@ -52,6 +60,14 @@ public final class NpcGuard {
     /** 이미 탈것에 실려 있는 NPC 는 내려놓는다 (이 규칙이 생기기 전에 탄 경우). */
     @SubscribeEvent
     public static void onNpcTick(LivingEvent.LivingTickEvent e) {
+        try {
+            onNpcTick$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcGuard.onNpcTick", rtshop$t);
+        }
+    }
+
+    private static void onNpcTick$safe(LivingEvent.LivingTickEvent e) {
         LivingEntity v = e.getEntity();
         if (!v.level().isClientSide() && v.tickCount % 40 == 17 && v.isPassenger() && isNpc(v)) {
             v.stopRiding();
@@ -64,6 +80,14 @@ public final class NpcGuard {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onAttack(LivingAttackEvent e) {
+        try {
+            onAttack$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcGuard.onAttack", rtshop$t);
+        }
+    }
+
+    private static void onAttack$safe(LivingAttackEvent e) {
         if (isNpc(e.getEntity()) && !allowed(e.getSource())) {
             e.setCanceled(true);
         }
@@ -71,6 +95,14 @@ public final class NpcGuard {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onHurt(LivingHurtEvent e) {
+        try {
+            onHurt$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcGuard.onHurt", rtshop$t);
+        }
+    }
+
+    private static void onHurt$safe(LivingHurtEvent e) {
         if (isNpc(e.getEntity()) && !allowed(e.getSource())) {
             e.setAmount(0);
             e.setCanceled(true);
@@ -79,6 +111,14 @@ public final class NpcGuard {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onDamage(LivingDamageEvent e) {
+        try {
+            onDamage$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcGuard.onDamage", rtshop$t);
+        }
+    }
+
+    private static void onDamage$safe(LivingDamageEvent e) {
         if (isNpc(e.getEntity()) && !allowed(e.getSource())) {
             e.setAmount(0);
             e.setCanceled(true);
@@ -87,6 +127,14 @@ public final class NpcGuard {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onDeath(LivingDeathEvent e) {
+        try {
+            onDeath$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcGuard.onDeath", rtshop$t);
+        }
+    }
+
+    private static void onDeath$safe(LivingDeathEvent e) {
         LivingEntity v = e.getEntity();
         if (isNpc(v) && !allowed(e.getSource())) {
             e.setCanceled(true);
@@ -96,6 +144,14 @@ public final class NpcGuard {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onKnockBack(LivingKnockBackEvent e) {
+        try {
+            onKnockBack$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcGuard.onKnockBack", rtshop$t);
+        }
+    }
+
+    private static void onKnockBack$safe(LivingKnockBackEvent e) {
         if (isNpc(e.getEntity())) {
             e.setCanceled(true);
         }
@@ -103,6 +159,14 @@ public final class NpcGuard {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onLightning(EntityStruckByLightningEvent e) {
+        try {
+            onLightning$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcGuard.onLightning", rtshop$t);
+        }
+    }
+
+    private static void onLightning$safe(EntityStruckByLightningEvent e) {
         if (isNpc(e.getEntity())) {
             e.setCanceled(true);
         }
@@ -110,6 +174,14 @@ public final class NpcGuard {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onConvert(LivingConversionEvent.Pre e) {
+        try {
+            onConvert$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcGuard.onConvert", rtshop$t);
+        }
+    }
+
+    private static void onConvert$safe(LivingConversionEvent.Pre e) {
         if (isNpc(e.getEntity())) {
             e.setCanceled(true);
         }
@@ -122,6 +194,14 @@ public final class NpcGuard {
      */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onClientInteract(net.minecraftforge.event.entity.player.PlayerInteractEvent.EntityInteract e) {
+        try {
+            onClientInteract$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcGuard.onClientInteract", rtshop$t);
+        }
+    }
+
+    private static void onClientInteract$safe(net.minecraftforge.event.entity.player.PlayerInteractEvent.EntityInteract e) {
         if (e.getLevel().isClientSide() && e.getTarget() instanceof net.minecraft.world.entity.npc.AbstractVillager) {
             e.setCanceled(true);
             e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
@@ -131,6 +211,14 @@ public final class NpcGuard {
     /** 서버 쪽: 일반 주민의 거래 목록을 만들다 다른 모드 오류가 나면 서버가 멈추지 않도록, 그 상호작용만 막고 알린다. */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onServerVillagerInteract(net.minecraftforge.event.entity.player.PlayerInteractEvent.EntityInteract e) {
+        try {
+            onServerVillagerInteract$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcGuard.onServerVillagerInteract", rtshop$t);
+        }
+    }
+
+    private static void onServerVillagerInteract$safe(net.minecraftforge.event.entity.player.PlayerInteractEvent.EntityInteract e) {
         if (e.getLevel().isClientSide() || !(e.getTarget() instanceof net.minecraft.world.entity.npc.AbstractVillager v) || isNpc(v)) {
             return;
         }
@@ -148,6 +236,14 @@ public final class NpcGuard {
     /** 피해 이벤트를 거치지 않고 체력을 직접 깎는 모드가 있어도 매 초 체력을 되돌린다. */
     @SubscribeEvent
     public static void onTick(LivingEvent.LivingTickEvent e) {
+        try {
+            onTick$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcGuard.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(LivingEvent.LivingTickEvent e) {
         LivingEntity v = e.getEntity();
         if (v.level().isClientSide() || v.tickCount % 20 != 0 || !isNpc(v)) {
             return;

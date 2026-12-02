@@ -119,6 +119,14 @@ public final class WildSpawns {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onFinalizeSpawn(MobSpawnEvent.FinalizeSpawn event) {
+        try {
+            onFinalizeSpawn$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("WildSpawns.onFinalizeSpawn", rtshop$t);
+        }
+    }
+
+    private static void onFinalizeSpawn$safe(MobSpawnEvent.FinalizeSpawn event) {
         if (event.isSpawnCancelled()) return;
         MobSpawnType t = event.getSpawnType();
         if (t != MobSpawnType.NATURAL && t != MobSpawnType.CHUNK_GENERATION) return;

@@ -167,6 +167,14 @@ public final class BomdRules {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onJoin(EntityJoinLevelEvent event) {
+        try {
+            onJoin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BomdRules.onJoin", rtshop$t);
+        }
+    }
+
+    private static void onJoin$safe(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide()) return;
         String why;
         try {
@@ -207,6 +215,14 @@ public final class BomdRules {
 
     @SubscribeEvent
     public static void onServer(ServerAboutToStartEvent event) {
+        try {
+            onServer$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BomdRules.onServer", rtshop$t);
+        }
+    }
+
+    private static void onServer$safe(ServerAboutToStartEvent event) {
         apply();
     }
 
@@ -319,6 +335,14 @@ public final class BomdRules {
      */
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onBossDeath(net.minecraftforge.event.entity.living.LivingDeathEvent event) {
+        try {
+            onBossDeath$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BomdRules.onBossDeath", rtshop$t);
+        }
+    }
+
+    private static void onBossDeath$safe(net.minecraftforge.event.entity.living.LivingDeathEvent event) {
         try {
             net.minecraft.world.entity.LivingEntity e = event.getEntity();
             if (e.level().isClientSide() || event.isCanceled() || !worldBoss(e)) return;

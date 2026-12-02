@@ -49,7 +49,7 @@ public final class ShopLocksPacket {
     }
 
     public static void handle(ShopLocksPacket m, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.ClientHooks.shopLocks(m.shopId, m.version, m.index, m.notes)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("ShopLocksPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.ClientHooks.shopLocks(m.shopId, m.version, m.index, m.notes))));
         ctx.get().setPacketHandled(true);
     }
 }

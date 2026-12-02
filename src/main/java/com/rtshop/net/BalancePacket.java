@@ -30,8 +30,8 @@ public final class BalancePacket {
     }
 
     public static void handle(BalancePacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() ->
-                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.setBalance(msg.wallet, msg.bank)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("BalancePacket", () ->
+                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.setBalance(msg.wallet, msg.bank))));
         ctx.get().setPacketHandled(true);
     }
 }

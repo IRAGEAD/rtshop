@@ -66,6 +66,14 @@ public final class JobBadge {
 
     @SubscribeEvent
     public static void onRender(ScreenEvent.Render.Post e) {
+        try {
+            onRender$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("JobBadge.onRender", rtshop$t);
+        }
+    }
+
+    private static void onRender$safe(ScreenEvent.Render.Post e) {
         if (!(e.getScreen() instanceof InventoryScreen s)) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.player.isSpectator()) return;
@@ -87,6 +95,14 @@ public final class JobBadge {
 
     @SubscribeEvent
     public static void onClick(ScreenEvent.MouseButtonPressed.Pre e) {
+        try {
+            onClick$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("JobBadge.onClick", rtshop$t);
+        }
+    }
+
+    private static void onClick$safe(ScreenEvent.MouseButtonPressed.Pre e) {
         if (!(e.getScreen() instanceof InventoryScreen s) || e.getButton() != 0) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.player.isSpectator() || spot(s)[1] < 2 || !over(s, e.getMouseX(), e.getMouseY())) return;

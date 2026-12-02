@@ -319,6 +319,14 @@ public final class NpcLayout extends SavedData {
 
     @SubscribeEvent
     public static void onLeave(EntityLeaveLevelEvent event) {
+        try {
+            onLeave$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcLayout.onLeave", rtshop$t);
+        }
+    }
+
+    private static void onLeave$safe(EntityLeaveLevelEvent event) {
         Entity e = event.getEntity();
         if (event.getLevel().isClientSide() || !(e instanceof Villager) || e.getServer() == null) return;
         if (e.getRemovalReason() == null || !e.getRemovalReason().shouldDestroy()) return;   // 청크가 내려간 것은 없어진 게 아니다
@@ -435,6 +443,14 @@ public final class NpcLayout extends SavedData {
 
     @SubscribeEvent
     public static void onStarted(ServerStartedEvent event) {
+        try {
+            onStarted$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcLayout.onStarted", rtshop$t);
+        }
+    }
+
+    private static void onStarted$safe(ServerStartedEvent event) {
         if (!live()) return;
         try {
             int dropped = dropStandIns(event.getServer());
@@ -451,6 +467,14 @@ public final class NpcLayout extends SavedData {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ServerTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcLayout.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         MinecraftServer server = event.getServer();
         int t = server.getTickCount();
@@ -477,6 +501,14 @@ public final class NpcLayout extends SavedData {
 
     @SubscribeEvent
     public static void onCommands(RegisterCommandsEvent event) {
+        try {
+            onCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcLayout.onCommands", rtshop$t);
+        }
+    }
+
+    private static void onCommands$safe(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("rtshop").then(Commands.literal("npc").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("layout")
                         .executes(ctx -> {

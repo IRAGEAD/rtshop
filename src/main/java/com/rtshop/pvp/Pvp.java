@@ -283,6 +283,14 @@ public final class Pvp {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onAttack(LivingAttackEvent event) {
+        try {
+            onAttack$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Pvp.onAttack", rtshop$t);
+        }
+    }
+
+    private static void onAttack$safe(LivingAttackEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer victim) || victim instanceof FakePlayer) {
             return;
         }
@@ -311,6 +319,14 @@ public final class Pvp {
 
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
+        try {
+            onServerTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Pvp.onServerTick", rtshop$t);
+        }
+    }
+
+    private static void onServerTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.getServer().getTickCount() % 10 != 0) {
             return;
         }
@@ -375,6 +391,14 @@ public final class Pvp {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Pvp.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer p) {
             STATE.remove(p.getUUID());
             sync(p);
@@ -383,6 +407,14 @@ public final class Pvp {
 
     @SubscribeEvent
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        try {
+            onRespawn$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Pvp.onRespawn", rtshop$t);
+        }
+    }
+
+    private static void onRespawn$safe(PlayerEvent.PlayerRespawnEvent event) {
         if (event.getEntity() instanceof ServerPlayer p) {
             sync(p);
         }
@@ -390,6 +422,14 @@ public final class Pvp {
 
     @SubscribeEvent
     public static void onChangeDim(PlayerEvent.PlayerChangedDimensionEvent event) {
+        try {
+            onChangeDim$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Pvp.onChangeDim", rtshop$t);
+        }
+    }
+
+    private static void onChangeDim$safe(PlayerEvent.PlayerChangedDimensionEvent event) {
         if (event.getEntity() instanceof ServerPlayer p) {
             sync(p);
         }
@@ -397,6 +437,14 @@ public final class Pvp {
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        try {
+            onLogout$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Pvp.onLogout", rtshop$t);
+        }
+    }
+
+    private static void onLogout$safe(PlayerEvent.PlayerLoggedOutEvent event) {
         UUID id = event.getEntity().getUUID();
         STATE.remove(id);
         POS1.remove(id);
@@ -406,6 +454,14 @@ public final class Pvp {
 
     @SubscribeEvent
     public static void onServerStarted(ServerStartedEvent event) {
+        try {
+            onServerStarted$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Pvp.onServerStarted", rtshop$t);
+        }
+    }
+
+    private static void onServerStarted$safe(ServerStartedEvent event) {
         PvpConfig cfg = PvpConfig.reload();
         MinecraftServer server = event.getServer();
         if (cfg.enabled && cfg.manageServerPvp && !server.isPvpAllowed()) {
@@ -416,6 +472,14 @@ public final class Pvp {
 
     @SubscribeEvent
     public static void onServerStopped(ServerStoppedEvent event) {
+        try {
+            onServerStopped$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Pvp.onServerStopped", rtshop$t);
+        }
+    }
+
+    private static void onServerStopped$safe(ServerStoppedEvent event) {
         STATE.clear();
         POS1.clear();
         POS2.clear();

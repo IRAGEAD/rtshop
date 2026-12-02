@@ -556,6 +556,14 @@ public final class Petitions {
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Petitions.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
             if (!(event.getEntity() instanceof ServerPlayer p)) return;
             Data d = data(p.server);
             boolean dirty = false;
@@ -661,6 +669,14 @@ public final class Petitions {
 
     @SubscribeEvent
     public static void onCommands(RegisterCommandsEvent event) {
+        try {
+            onCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Petitions.onCommands", rtshop$t);
+        }
+    }
+
+    private static void onCommands$safe(RegisterCommandsEvent event) {
         LiteralArgumentBuilder<CommandSourceStack> report = Commands.literal("report")
                 .executes(Petitions::help)
                 .then(Commands.literal("write").executes(Petitions::write).then(Commands.argument("text", StringArgumentType.greedyString()).executes(Petitions::write)))

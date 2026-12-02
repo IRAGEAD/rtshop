@@ -24,7 +24,7 @@ public final class PShopDataPacket {
     }
 
     public static void handle(PShopDataPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.PlayerShopScreen.onData(msg.json)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("PShopDataPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.PlayerShopScreen.onData(msg.json))));
         ctx.get().setPacketHandled(true);
     }
 }

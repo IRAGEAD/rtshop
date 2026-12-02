@@ -32,6 +32,14 @@ public final class FpsCheckClient {
 
     @SubscribeEvent
     public static void onCommands(RegisterClientCommandsEvent event) {
+        try {
+            onCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("FpsCheckClient.onCommands", rtshop$t);
+        }
+    }
+
+    private static void onCommands$safe(RegisterClientCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("fpscheck")
                 .executes(ctx -> start(30))
                 .then(Commands.argument("seconds", IntegerArgumentType.integer(5, 300)).executes(ctx -> start(IntegerArgumentType.getInteger(ctx, "seconds")))));

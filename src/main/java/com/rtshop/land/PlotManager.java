@@ -154,11 +154,27 @@ public final class PlotManager {
 
     @SubscribeEvent
     public static void onServerStopped(ServerStoppedEvent event) {
+        try {
+            onServerStopped$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PlotManager.onServerStopped", rtshop$t);
+        }
+    }
+
+    private static void onServerStopped$safe(ServerStoppedEvent event) {
         clearRuntime();
     }
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        try {
+            onLogout$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PlotManager.onLogout", rtshop$t);
+        }
+    }
+
+    private static void onLogout$safe(PlayerEvent.PlayerLoggedOutEvent event) {
         UUID id = event.getEntity().getUUID();
         SEL.remove(id);
         LAST_PLOT.remove(id);
@@ -477,6 +493,14 @@ public final class PlotManager {
     /** 좌클릭은 서버에서만 가로챈다 (클라이언트에서 막으면 서버로 클릭이 전달되지 않음). 블록은 canAttackBlock 이 지킨다. */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onLeftClickBlock(PlayerInteractEvent.LeftClickBlock event) {
+        try {
+            onLeftClickBlock$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PlotManager.onLeftClickBlock", rtshop$t);
+        }
+    }
+
+    private static void onLeftClickBlock$safe(PlayerInteractEvent.LeftClickBlock event) {
         if (!event.getItemStack().is(ModItems.PLOT_WAND.get()) || !(event.getEntity() instanceof ServerPlayer sp)) {
             return;
         }
@@ -490,6 +514,14 @@ public final class PlotManager {
      */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+        try {
+            onRightClickBlock$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PlotManager.onRightClickBlock", rtshop$t);
+        }
+    }
+
+    private static void onRightClickBlock$safe(PlayerInteractEvent.RightClickBlock event) {
         if (!event.getItemStack().is(ModItems.PLOT_WAND.get()) || event.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND
                 || !com.rtshop.util.Perm.op(event.getEntity())) {
             return;

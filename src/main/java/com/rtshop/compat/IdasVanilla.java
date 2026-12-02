@@ -36,6 +36,14 @@ public final class IdasVanilla {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onAboutToStart(ServerAboutToStartEvent event) {
+        try {
+            onAboutToStart$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("IdasVanilla.onAboutToStart", rtshop$t);
+        }
+    }
+
+    private static void onAboutToStart$safe(ServerAboutToStartEvent event) {
         apply(false);
     }
 

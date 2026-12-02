@@ -37,6 +37,14 @@ public final class EnhanceOverlay {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onRender(ScreenEvent.Render.Post e) {
+        try {
+            onRender$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EnhanceOverlay.onRender", rtshop$t);
+        }
+    }
+
+    private static void onRender$safe(ScreenEvent.Render.Post e) {
         Screen s = e.getScreen();
         if (!active(s)) {
             table = false;
@@ -55,6 +63,14 @@ public final class EnhanceOverlay {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onClick(ScreenEvent.MouseButtonPressed.Pre e) {
+        try {
+            onClick$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EnhanceOverlay.onClick", rtshop$t);
+        }
+    }
+
+    private static void onClick$safe(ScreenEvent.MouseButtonPressed.Pre e) {
         Screen s = e.getScreen();
         if (!active(s)) return;
         if (table) {
@@ -74,6 +90,14 @@ public final class EnhanceOverlay {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onScroll(ScreenEvent.MouseScrolled.Pre e) {
+        try {
+            onScroll$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EnhanceOverlay.onScroll", rtshop$t);
+        }
+    }
+
+    private static void onScroll$safe(ScreenEvent.MouseScrolled.Pre e) {
         Screen s = e.getScreen();
         if (active(s) && EnhancePanel.scroll(rect(s), e.getMouseX(), e.getMouseY(), e.getScrollDelta())) {
             e.setCanceled(true);

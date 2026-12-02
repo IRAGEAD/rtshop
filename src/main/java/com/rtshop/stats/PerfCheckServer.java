@@ -33,6 +33,14 @@ public final class PerfCheckServer {
 
     @SubscribeEvent
     public static void onCommands(RegisterCommandsEvent event) {
+        try {
+            onCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PerfCheckServer.onCommands", rtshop$t);
+        }
+    }
+
+    private static void onCommands$safe(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("rtshop").then(Commands.literal("perfcheck").requires(s -> s.hasPermission(2))
                 .executes(ctx -> start(ctx.getSource(), 30))
                 .then(Commands.argument("seconds", IntegerArgumentType.integer(5, 300)).executes(ctx -> start(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "seconds"))))));

@@ -532,6 +532,14 @@ public final class ScyllaClues {
 
     @SubscribeEvent
     public static void onFish(ItemFishedEvent event) {
+        try {
+            onFish$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ScyllaClues.onFish", rtshop$t);
+        }
+    }
+
+    private static void onFish$safe(ItemFishedEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer) return;
         String biome = p.level().getBiome(p.blockPosition()).unwrapKey().map(k -> k.location().getPath()).orElse("");
         roll(p, "fish", biome, 1, null);
@@ -540,6 +548,14 @@ public final class ScyllaClues {
     /** 야생의 상자: 아직 아무도 열지 않은(전리품이 정해지지 않은) 상자를 여는 것이 시도 한 번. */
     @SubscribeEvent
     public static void onOpenChest(PlayerInteractEvent.RightClickBlock event) {
+        try {
+            onOpenChest$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ScyllaClues.onOpenChest", rtshop$t);
+        }
+    }
+
+    private static void onOpenChest$safe(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer || event.getHand() != InteractionHand.MAIN_HAND) return;
         if (!(p.level().getBlockEntity(event.getPos()) instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity be)) return;
         if (!be.saveWithoutMetadata().contains("LootTable")) return;
@@ -551,6 +567,14 @@ public final class ScyllaClues {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onDrops(LivingDropsEvent event) {
+        try {
+            onDrops$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ScyllaClues.onDrops", rtshop$t);
+        }
+    }
+
+    private static void onDrops$safe(LivingDropsEvent event) {
         if (!(event.getSource().getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer) return;
         ScyllaClues s = get();
         if (!s.enabled) return;
@@ -567,6 +591,14 @@ public final class ScyllaClues {
 
     @SubscribeEvent
     public static void onLootLoad(LootTableLoadEvent event) {
+        try {
+            onLootLoad$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ScyllaClues.onLootLoad", rtshop$t);
+        }
+    }
+
+    private static void onLootLoad$safe(LootTableLoadEvent event) {
         ScyllaClues s = get();
         if (!s.enabled) return;
         for (Clue c : s.clues.values()) {
@@ -580,6 +612,14 @@ public final class ScyllaClues {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ServerTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ScyllaClues.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.getServer().getTickCount() % 1200 != 600) return;
         ScyllaClues s = get();
         if (!s.enabled) return;
@@ -595,6 +635,14 @@ public final class ScyllaClues {
     /** 단서를 들고 주민에게 말을 건다 → 소문. */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onTalk(PlayerInteractEvent.EntityInteract event) {
+        try {
+            onTalk$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ScyllaClues.onTalk", rtshop$t);
+        }
+    }
+
+    private static void onTalk$safe(PlayerInteractEvent.EntityInteract event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !(event.getTarget() instanceof Villager v)) return;
         if (v.getTags().contains("rtshop_npc") || com.rtshop.shop.NpcGuard.isNpc(v)) return;
         Clue c = of(p.getItemInHand(event.getHand()));

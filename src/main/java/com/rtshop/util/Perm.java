@@ -64,6 +64,14 @@ public final class Perm {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onCommand(CommandEvent event) {
         try {
+            onCommand$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Perm.onCommand", rtshop$t);
+        }
+    }
+
+    private static void onCommand$safe(CommandEvent event) {
+        try {
             CommandSourceStack src = event.getParseResults().getContext().getSource();
             if (!(src.getEntity() instanceof ServerPlayer p) || !lockedOp(p)) return;
             String input = event.getParseResults().getReader().getString();

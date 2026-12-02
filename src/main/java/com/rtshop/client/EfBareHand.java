@@ -37,6 +37,14 @@ public final class EfBareHand {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ClientTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EfBareHand.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END || missing) return;
         if (tick++ % 40 != 0) return;
         try {

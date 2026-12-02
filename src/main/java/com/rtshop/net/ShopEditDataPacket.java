@@ -27,7 +27,7 @@ public final class ShopEditDataPacket {
     }
 
     public static void handle(ShopEditDataPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.ShopEditScreen.open(msg.id, msg.json)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("ShopEditDataPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.ShopEditScreen.open(msg.id, msg.json))));
         ctx.get().setPacketHandled(true);
     }
 }

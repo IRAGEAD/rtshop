@@ -98,6 +98,14 @@ public final class ClientEvents {
     /** Spiral Abyss 층 선택 화면: 열릴 때 주간 보상 정보를 받아 오고, 화면 왼쪽 아래에 그린다. */
     @SubscribeEvent
     public static void onAbyssScreenInit(ScreenEvent.Init.Post event) {
+        try {
+            onAbyssScreenInit$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ClientEvents.onAbyssScreenInit", rtshop$t);
+        }
+    }
+
+    private static void onAbyssScreenInit$safe(ScreenEvent.Init.Post event) {
         if (AbyssPanel.isFloorScreen(event.getScreen())) {
             try {
                 AbyssPanel.request();
@@ -109,6 +117,14 @@ public final class ClientEvents {
     /** 층 선택 화면의 주간 보상 카드에서 [자세히 보기] 를 누르면 상세 창을 연다. */
     @SubscribeEvent
     public static void onAbyssScreenClick(ScreenEvent.MouseButtonPressed.Pre event) {
+        try {
+            onAbyssScreenClick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ClientEvents.onAbyssScreenClick", rtshop$t);
+        }
+    }
+
+    private static void onAbyssScreenClick$safe(ScreenEvent.MouseButtonPressed.Pre event) {
         if (AbyssPanel.isFloorScreen(event.getScreen()) && event.getButton() == 0) {
             try {
                 if (AbyssPanel.click(event.getScreen(), event.getMouseX(), event.getMouseY())) event.setCanceled(true);
@@ -119,6 +135,14 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void onAbyssScreenRender(ScreenEvent.Render.Post event) {
+        try {
+            onAbyssScreenRender$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ClientEvents.onAbyssScreenRender", rtshop$t);
+        }
+    }
+
+    private static void onAbyssScreenRender$safe(ScreenEvent.Render.Post event) {
         if (AbyssPanel.isFloorScreen(event.getScreen())) {
             try {
                 AbyssPanel.render(event.getGuiGraphics(), event.getScreen().width, event.getScreen().height, event.getMouseX(), event.getMouseY());
@@ -130,6 +154,14 @@ public final class ClientEvents {
     /** Fantasy Mounts 퀘스트 대화창이 저절로 뜨지 않게 한다 (탈것을 처음 볼 때마다 뜨던 것). 설정에서 켤 수 있다. */
     @SubscribeEvent
     public static void onFantasyQuestPopup(ScreenEvent.Opening event) {
+        try {
+            onFantasyQuestPopup$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ClientEvents.onFantasyQuestPopup", rtshop$t);
+        }
+    }
+
+    private static void onFantasyQuestPopup$safe(ScreenEvent.Opening event) {
         if (event.getNewScreen() != null && !ClientConfig.get().fantasyQuestPopups
                 && event.getNewScreen().getClass().getName().equals("com.bonfyre.fantasy.client.gui.QuestDialogueScreen")) {
             event.setCanceled(true);
@@ -138,6 +170,14 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void onScreenInit(ScreenEvent.Init.Post event) {
+        try {
+            onScreenInit$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ClientEvents.onScreenInit", rtshop$t);
+        }
+    }
+
+    private static void onScreenInit$safe(ScreenEvent.Init.Post event) {
         if (event.getScreen() instanceof AbstractContainerScreen<?> acs) {
             event.addListener(new PinButton(acs));
         }
@@ -162,6 +202,14 @@ public final class ClientEvents {
      */
     @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
     public static void onScreenInitLast(ScreenEvent.Init.Post event) {
+        try {
+            onScreenInitLast$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ClientEvents.onScreenInitLast", rtshop$t);
+        }
+    }
+
+    private static void onScreenInitLast$safe(ScreenEvent.Init.Post event) {
         try {
             if (!(event.getScreen() instanceof net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen<?>)) return;
             ClientConfig cc = ClientConfig.get();
@@ -198,11 +246,27 @@ public final class ClientEvents {
     /** 접속하면 내 스토리 언어를 서버에 알린다. */
     @SubscribeEvent
     public static void onLogin(ClientPlayerNetworkEvent.LoggingIn event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ClientEvents.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(ClientPlayerNetworkEvent.LoggingIn event) {
         HudLang.sendStoryLang();
     }
 
     @SubscribeEvent
     public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
+        try {
+            onLogout$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ClientEvents.onLogout", rtshop$t);
+        }
+    }
+
+    private static void onLogout$safe(ClientPlayerNetworkEvent.LoggingOut event) {
         com.rtshop.story.Examine.clientClear();
         ClientLand.clear();
         ClientQuestHud.clear();
@@ -238,6 +302,14 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void onGuardTick(TickEvent.ClientTickEvent event) {
+        try {
+            onGuardTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ClientEvents.onGuardTick", rtshop$t);
+        }
+    }
+
+    private static void onGuardTick$safe(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.START) return;
         Minecraft mc = Minecraft.getInstance();
         if (ours(mc.screen) || hideHud()) uiSeenAt = System.currentTimeMillis();
@@ -255,12 +327,28 @@ public final class ClientEvents {
 
     @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGHEST)
     public static void onGuardMouse(net.minecraftforge.client.event.InputEvent.MouseButton.Pre event) {
+        try {
+            onGuardMouse$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ClientEvents.onGuardMouse", rtshop$t);
+        }
+    }
+
+    private static void onGuardMouse$safe(net.minecraftforge.client.event.InputEvent.MouseButton.Pre event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.screen == null && mc.player != null && event.getButton() == 0 && event.getAction() == 1 && attackGuard()) event.setCanceled(true);
     }
 
     @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGHEST)
     public static void onGuardAttack(net.minecraftforge.client.event.InputEvent.InteractionKeyMappingTriggered event) {
+        try {
+            onGuardAttack$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ClientEvents.onGuardAttack", rtshop$t);
+        }
+    }
+
+    private static void onGuardAttack$safe(net.minecraftforge.client.event.InputEvent.InteractionKeyMappingTriggered event) {
         if (event.isAttack() && attackGuard()) {
             event.setSwingHand(false);
             event.setCanceled(true);
@@ -269,6 +357,14 @@ public final class ClientEvents {
 
     @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGHEST)
     public static void onGuardOpening(ScreenEvent.Opening event) {
+        try {
+            onGuardOpening$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ClientEvents.onGuardOpening", rtshop$t);
+        }
+    }
+
+    private static void onGuardOpening$safe(ScreenEvent.Opening event) {
         if (!holdScreens || !Cinematic.holdsScreens() || !ours(event.getNewScreen())) return;
         deferredScreen = event.getNewScreen();
         event.setCanceled(true);
@@ -287,6 +383,14 @@ public final class ClientEvents {
 
     @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGHEST)
     public static void onGuiPre(net.minecraftforge.client.event.RenderGuiEvent.Pre event) {
+        try {
+            onGuiPre$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ClientEvents.onGuiPre", rtshop$t);
+        }
+    }
+
+    private static void onGuiPre$safe(net.minecraftforge.client.event.RenderGuiEvent.Pre event) {
         if (!hideHud()) return;
         // 화면 표시 전체를 건너뛰되, 이야기 장면만은 직접 그린다
         int sw = event.getWindow().getGuiScaledWidth(), sh = event.getWindow().getGuiScaledHeight();
@@ -297,6 +401,14 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void onOverlayPre(net.minecraftforge.client.event.RenderGuiOverlayEvent.Pre event) {
+        try {
+            onOverlayPre$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ClientEvents.onOverlayPre", rtshop$t);
+        }
+    }
+
+    private static void onOverlayPre$safe(net.minecraftforge.client.event.RenderGuiOverlayEvent.Pre event) {
         if (!Cinematic.active()) return;
         net.minecraft.resources.ResourceLocation id = event.getOverlay().id();
         if (id.getNamespace().equals("rtshop") && id.getPath().equals("cinematic")) return;
@@ -306,11 +418,27 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void onRenderHand(net.minecraftforge.client.event.RenderHandEvent event) {
+        try {
+            onRenderHand$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ClientEvents.onRenderHand", rtshop$t);
+        }
+    }
+
+    private static void onRenderHand$safe(net.minecraftforge.client.event.RenderHandEvent event) {
         if (Cinematic.active()) event.setCanceled(true);
     }
 
     @SubscribeEvent
     public static void onCameraAngles(net.minecraftforge.client.event.ViewportEvent.ComputeCameraAngles event) {
+        try {
+            onCameraAngles$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ClientEvents.onCameraAngles", rtshop$t);
+        }
+    }
+
+    private static void onCameraAngles$safe(net.minecraftforge.client.event.ViewportEvent.ComputeCameraAngles event) {
         float[] s = Cinematic.shake();
         if (s[0] != 0 || s[1] != 0) {
             event.setYaw(event.getYaw() + s[0]);
@@ -320,6 +448,14 @@ public final class ClientEvents {
 
     @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOW)
     public static void onLoreTooltip(ItemTooltipEvent event) {
+        try {
+            onLoreTooltip$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ClientEvents.onLoreTooltip", rtshop$t);
+        }
+    }
+
+    private static void onLoreTooltip$safe(ItemTooltipEvent event) {
         try {
             // 무기 분류 (전투 직업의 무기 상성 기준)
             if (ClientConfig.get().weaponTypeTooltip) {
@@ -400,6 +536,14 @@ public final class ClientEvents {
     @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
     public static void onExamineTooltip(ItemTooltipEvent event) {
         try {
+            onExamineTooltip$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ClientEvents.onExamineTooltip", rtshop$t);
+        }
+    }
+
+    private static void onExamineTooltip$safe(ItemTooltipEvent event) {
+        try {
             if (!com.rtshop.story.Examine.clientUnknown(event.getItemStack())) return;
             List<Component> tips = event.getToolTip();
             tips.clear();
@@ -414,6 +558,14 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void onTooltip(ItemTooltipEvent event) {
+        try {
+            onTooltip$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ClientEvents.onTooltip", rtshop$t);
+        }
+    }
+
+    private static void onTooltip$safe(ItemTooltipEvent event) {
         try {
             ItemStack s = event.getItemStack();
             if (s.isEmpty()) {
@@ -447,11 +599,27 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void onRenderTick(TickEvent.RenderTickEvent event) {
+        try {
+            onRenderTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ClientEvents.onRenderTick", rtshop$t);
+        }
+    }
+
+    private static void onRenderTick$safe(TickEvent.RenderTickEvent event) {
         if (event.phase == TickEvent.Phase.START) MagicClient.frame(event.renderTickTime);
     }
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
+        try {
+            onClientTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ClientEvents.onClientTick", rtshop$t);
+        }
+    }
+
+    private static void onClientTick$safe(TickEvent.ClientTickEvent event) {
         if (event.phase == TickEvent.Phase.END) MagicClient.tick();
         if (event.phase != TickEvent.Phase.END) {
             return;

@@ -231,11 +231,27 @@ public final class Enhance {
 
     @SubscribeEvent
     public static void onLoginGuard(PlayerEvent.PlayerLoggedInEvent e) {
+        try {
+            onLoginGuard$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Enhance.onLoginGuard", rtshop$t);
+        }
+    }
+
+    private static void onLoginGuard$safe(PlayerEvent.PlayerLoggedInEvent e) {
         if (e.getEntity() instanceof ServerPlayer sp && !(sp instanceof net.minecraftforge.common.util.FakePlayer)) refundLegacyGuard(sp);
     }
 
     @SubscribeEvent
     public static void onClone(PlayerEvent.Clone e) {
+        try {
+            onClone$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Enhance.onClone", rtshop$t);
+        }
+    }
+
+    private static void onClone$safe(PlayerEvent.Clone e) {
         int m = e.getOriginal().getPersistentData().getInt(GUARD_KEY);
         if (m != 0) e.getEntity().getPersistentData().putInt(GUARD_KEY, m);
     }
@@ -595,6 +611,14 @@ public final class Enhance {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onAttributes(ItemAttributeModifierEvent e) {
+        try {
+            onAttributes$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Enhance.onAttributes", rtshop$t);
+        }
+    }
+
+    private static void onAttributes$safe(ItemAttributeModifierEvent e) {
         ItemStack s = e.getItemStack();
         int lv = level(s);
         if (lv <= 0) return;
@@ -657,6 +681,14 @@ public final class Enhance {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Enhance.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer sp) {
             sync(sp);
             setActiveGuard(sp, activeGuard(sp));

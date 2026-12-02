@@ -34,7 +34,7 @@ public final class GachaPacket {
     }
 
     public static void handle(GachaPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.openGacha(msg)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("GachaPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.openGacha(msg))));
         ctx.get().setPacketHandled(true);
     }
 }

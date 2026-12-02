@@ -81,6 +81,14 @@ public final class PvpBalance {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onHurt(LivingHurtEvent event) {
         try {
+            onHurt$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PvpBalance.onHurt", rtshop$t);
+        }
+    }
+
+    private static void onHurt$safe(LivingHurtEvent event) {
+        try {
             PvpConfig c = PvpConfig.get();
             if (!c.enabled || !c.balance || event.isCanceled() || event.getAmount() <= 0) return;
             ServerPlayer a = pvpAttacker(event.getEntity(), event.getSource());
@@ -96,6 +104,14 @@ public final class PvpBalance {
     /** 방어구 · 보호 효과를 거친 뒤: 한 방 상한. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onDamage(LivingDamageEvent event) {
+        try {
+            onDamage$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PvpBalance.onDamage", rtshop$t);
+        }
+    }
+
+    private static void onDamage$safe(LivingDamageEvent event) {
         try {
             PvpConfig c = PvpConfig.get();
             if (!c.enabled || !c.balance || event.isCanceled() || event.getAmount() <= 0) return;

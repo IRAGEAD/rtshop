@@ -546,6 +546,14 @@ public final class Attendance {
 
     @SubscribeEvent
     public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
+        try {
+            onEntityInteract$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Attendance.onEntityInteract", rtshop$t);
+        }
+    }
+
+    private static void onEntityInteract$safe(PlayerInteractEvent.EntityInteract event) {
         if (event.getLevel().isClientSide() || !event.getTarget().getTags().contains(NPC_TAG)) {
             return;
         }
@@ -560,6 +568,14 @@ public final class Attendance {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Attendance.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer sp) {
             refresh(sp);
             remind(sp, true);
@@ -568,6 +584,14 @@ public final class Attendance {
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        try {
+            onLogout$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Attendance.onLogout", rtshop$t);
+        }
+    }
+
+    private static void onLogout$safe(PlayerEvent.PlayerLoggedOutEvent event) {
         SESSIONS.remove(event.getEntity().getUUID());
     }
 
@@ -598,6 +622,14 @@ public final class Attendance {
 
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
+        try {
+            onServerTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Attendance.onServerTick", rtshop$t);
+        }
+    }
+
+    private static void onServerTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.getServer() == null || event.getServer().getTickCount() % 600 != 300) {
             return;
         }

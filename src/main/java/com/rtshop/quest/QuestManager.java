@@ -501,6 +501,14 @@ public final class QuestManager {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onStandInJoin(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
+        try {
+            onStandInJoin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("QuestManager.onStandInJoin", rtshop$t);
+        }
+    }
+
+    private static void onStandInJoin$safe(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof Villager v)) return;
         for (String tag : v.getTags()) {
             if (!tag.startsWith(QUEST_TAG_PREFIX)) continue;
@@ -940,6 +948,14 @@ public final class QuestManager {
 
     @SubscribeEvent
     public static void onLoginStale(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLoginStale$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("QuestManager.onLoginStale", rtshop$t);
+        }
+    }
+
+    private static void onLoginStale$safe(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !com.rtshop.util.Perm.op(p)) return;
         List<String> stale = new ArrayList<>(STALE_DEFAULTS);
         if (com.rtshop.story.Dialogue.stale) stale.add("dialogue.json");
@@ -959,6 +975,14 @@ public final class QuestManager {
 
     @SubscribeEvent
     public static void onDefaultsCommand(net.minecraftforge.event.RegisterCommandsEvent event) {
+        try {
+            onDefaultsCommand$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("QuestManager.onDefaultsCommand", rtshop$t);
+        }
+    }
+
+    private static void onDefaultsCommand$safe(net.minecraftforge.event.RegisterCommandsEvent event) {
         event.getDispatcher().register(net.minecraft.commands.Commands.literal("rtshop").then(net.minecraft.commands.Commands.literal("defaults").requires(s -> s.hasPermission(2))
                 .executes(ctx -> {
                     List<String> stale = new ArrayList<>(STALE_DEFAULTS);
@@ -1020,6 +1044,14 @@ public final class QuestManager {
 
     @SubscribeEvent
     public static void onLoginMigrate(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLoginMigrate$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("QuestManager.onLoginMigrate", rtshop$t);
+        }
+    }
+
+    private static void onLoginMigrate$safe(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer lp) {
             fitProgress(lp);
             try {
@@ -2182,6 +2214,14 @@ public final class QuestManager {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true)
     public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
+        try {
+            onEntityInteract$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("QuestManager.onEntityInteract", rtshop$t);
+        }
+    }
+
+    private static void onEntityInteract$safe(PlayerInteractEvent.EntityInteract event) {
         if (event.getLevel().isClientSide()) {
             return;
         }
@@ -2312,6 +2352,14 @@ public final class QuestManager {
     /** 침대에서 잠이 들면(잠든 지 1.5초) 쌓아 둔 꿈을 하나 꾼다. 하룻밤에 하나. */
     @SubscribeEvent
     public static void onSleepTick(net.minecraftforge.event.TickEvent.PlayerTickEvent event) {
+        try {
+            onSleepTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("QuestManager.onSleepTick", rtshop$t);
+        }
+    }
+
+    private static void onSleepTick$safe(net.minecraftforge.event.TickEvent.PlayerTickEvent event) {
         if (event.phase != net.minecraftforge.event.TickEvent.Phase.END || !(event.player instanceof ServerPlayer p)) return;
         if (!p.isSleeping() || p.getSleepTimer() != 30) return;
         showDream(p);
@@ -2319,6 +2367,14 @@ public final class QuestManager {
 
     @SubscribeEvent
     public static void onKillEvent(LivingDeathEvent event) {
+        try {
+            onKillEvent$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("QuestManager.onKillEvent", rtshop$t);
+        }
+    }
+
+    private static void onKillEvent$safe(LivingDeathEvent event) {
         if (event.getEntity().level().isClientSide()) {
             return;
         }
@@ -2359,6 +2415,14 @@ public final class QuestManager {
 
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        try {
+            onPlayerTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("QuestManager.onPlayerTick", rtshop$t);
+        }
+    }
+
+    private static void onPlayerTick$safe(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.side.isClient()) {
             return;
         }
@@ -2551,6 +2615,14 @@ public final class QuestManager {
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        try {
+            onLogout$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("QuestManager.onLogout", rtshop$t);
+        }
+    }
+
+    private static void onLogout$safe(PlayerEvent.PlayerLoggedOutEvent event) {
         SESSIONS.remove(event.getEntity().getUUID());
         HUD_SENT.remove(event.getEntity().getUUID());
     }

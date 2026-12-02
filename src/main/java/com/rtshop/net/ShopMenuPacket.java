@@ -30,7 +30,7 @@ public final class ShopMenuPacket {
     }
 
     public static void handle(ShopMenuPacket m, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.ClientHooks.shopMenu(m.shopId, m.version, m.buyable)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("ShopMenuPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.ClientHooks.shopMenu(m.shopId, m.version, m.buyable))));
         ctx.get().setPacketHandled(true);
     }
 }

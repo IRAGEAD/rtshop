@@ -318,6 +318,14 @@ public final class PartyClient {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ClientTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PartyClient.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) {
@@ -369,6 +377,14 @@ public final class PartyClient {
 
     @SubscribeEvent
     public static void onLevel(RenderLevelStageEvent event) {
+        try {
+            onLevel$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PartyClient.onLevel", rtshop$t);
+        }
+    }
+
+    private static void onLevel$safe(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES) return;
         proj = new Matrix4f(event.getProjectionMatrix());
         view = new Matrix4f(event.getPoseStack().last().pose());

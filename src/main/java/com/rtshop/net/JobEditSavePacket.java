@@ -26,12 +26,12 @@ public final class JobEditSavePacket {
 
     public static void handle(JobEditSavePacket msg, Supplier<NetworkEvent.Context> ctx) {
         NetworkEvent.Context c = ctx.get();
-        c.enqueueWork(() -> {
+        c.enqueueWork(com.rtshop.util.Safe.task("JobEditSavePacket", () -> {
             ServerPlayer sp = c.getSender();
             if (sp != null) {
                 JobEditor.handleSave(sp, msg.json);
             }
-        });
+        }));
         c.setPacketHandled(true);
     }
 }

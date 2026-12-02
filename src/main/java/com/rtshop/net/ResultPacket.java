@@ -31,8 +31,8 @@ public final class ResultPacket {
     }
 
     public static void handle(ResultPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() ->
-                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.onResult(msg.message, msg.success)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("ResultPacket", () ->
+                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.onResult(msg.message, msg.success))));
         ctx.get().setPacketHandled(true);
     }
 }

@@ -295,6 +295,14 @@ public final class RecipeRules {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onTags(TagsUpdatedEvent event) {
+        try {
+            onTags$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("RecipeRules.onTags", rtshop$t);
+        }
+    }
+
+    private static void onTags$safe(TagsUpdatedEvent event) {
         if (event.getUpdateCause() != TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD) return;
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
         if (server != null && server.getRecipeManager() != null) {
@@ -305,6 +313,14 @@ public final class RecipeRules {
 
     @SubscribeEvent
     public static void onStarting(ServerStartingEvent event) {
+        try {
+            onStarting$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("RecipeRules.onStarting", rtshop$t);
+        }
+    }
+
+    private static void onStarting$safe(ServerStartingEvent event) {
         reload();
         apply(event.getServer(), get());
     }

@@ -33,7 +33,7 @@ public final class RulesDataPacket {
     }
 
     public static void handle(RulesDataPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.RulesScreens.onData(msg.kind, msg.json)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("RulesDataPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.RulesScreens.onData(msg.kind, msg.json))));
         ctx.get().setPacketHandled(true);
     }
 }

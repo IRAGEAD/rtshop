@@ -100,6 +100,14 @@ public final class Stocks {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ServerTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Stocks.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.getServer().getTickCount() % 100 != 37) return;
         try {
             MinecraftServer server = event.getServer();
@@ -709,6 +717,14 @@ public final class Stocks {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onDrops(LivingDropsEvent event) {
+        try {
+            onDrops$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Stocks.onDrops", rtshop$t);
+        }
+    }
+
+    private static void onDrops$safe(LivingDropsEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer && !testing) return;
         ListTag keep = new ListTag();
         Iterator<ItemEntity> it = event.getDrops().iterator();
@@ -728,6 +744,14 @@ public final class Stocks {
 
     @SubscribeEvent
     public static void onClone(PlayerEvent.Clone event) {
+        try {
+            onClone$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Stocks.onClone", rtshop$t);
+        }
+    }
+
+    private static void onClone$safe(PlayerEvent.Clone event) {
         if (!(event.getEntity() instanceof ServerPlayer p)) return;
         ListTag keep = event.getOriginal().getPersistentData().getList(KEEP, Tag.TAG_COMPOUND);
         if (keep.isEmpty()) return;
@@ -742,6 +766,14 @@ public final class Stocks {
 
     @SubscribeEvent
     public static void onCommands(net.minecraftforge.event.RegisterCommandsEvent event) {
+        try {
+            onCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Stocks.onCommands", rtshop$t);
+        }
+    }
+
+    private static void onCommands$safe(net.minecraftforge.event.RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("rtshop").then(command()));
     }
 

@@ -69,6 +69,14 @@ public final class VoidGuard {
 
     @SubscribeEvent
     public static void onTick(TickEvent.PlayerTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("VoidGuard.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer p) || p.isSpectator()) return;
         ServerLevel level = p.serverLevel();
         if (!guarded(level)) return;
@@ -86,6 +94,14 @@ public final class VoidGuard {
     /** 혹시 공허 피해가 들어오면 막고 구한다. */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onAttack(LivingAttackEvent event) {
+        try {
+            onAttack$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("VoidGuard.onAttack", rtshop$t);
+        }
+    }
+
+    private static void onAttack$safe(LivingAttackEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !guarded(p.serverLevel())) return;
         if (event.getSource().is(DamageTypes.FELL_OUT_OF_WORLD) || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY) && p.getY() < p.serverLevel().getMinBuildHeight()) {
             event.setCanceled(true);

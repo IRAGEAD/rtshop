@@ -84,6 +84,14 @@ public final class FireGuard {
     @SubscribeEvent
     public static void onFluidPlace(BlockEvent.FluidPlaceBlockEvent event) {
         try {
+            onFluidPlace$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("FireGuard.onFluidPlace", rtshop$t);
+        }
+    }
+
+    private static void onFluidPlace$safe(BlockEvent.FluidPlaceBlockEvent event) {
+        try {
             if (!(event.getLevel() instanceof ServerLevel level) || !(event.getNewState().getBlock() instanceof BaseFireBlock)) return;
             if (!level.getGameRules().getBoolean(GameRules.RULE_DOFIRETICK) || !guarded(level, event.getPos())) return;
             event.setNewState(event.getOriginalState());

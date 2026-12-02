@@ -93,6 +93,14 @@ public final class JobPassives {
 
     @SubscribeEvent
     public static void onShieldBlock(net.minecraftforge.event.entity.living.ShieldBlockEvent event) {
+        try {
+            onShieldBlock$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("JobPassives.onShieldBlock", rtshop$t);
+        }
+    }
+
+    private static void onShieldBlock$safe(net.minecraftforge.event.entity.living.ShieldBlockEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer tank) || event.isCanceled()) {
             return;
         }
@@ -111,6 +119,14 @@ public final class JobPassives {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onHurt(LivingHurtEvent event) {
+        try {
+            onHurt$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("JobPassives.onHurt", rtshop$t);
+        }
+    }
+
+    private static void onHurt$safe(LivingHurtEvent event) {
         if (event.getEntity().level().isClientSide()) {
             return;
         }
@@ -132,6 +148,14 @@ public final class JobPassives {
 
     @SubscribeEvent
     public static void onCrit(CriticalHitEvent event) {
+        try {
+            onCrit$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("JobPassives.onCrit", rtshop$t);
+        }
+    }
+
+    private static void onCrit$safe(CriticalHitEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer sp) || !"sword".equals(JobConfig.get().weaponType(sp.getMainHandItem()))) {
             return;
         }
@@ -144,6 +168,14 @@ public final class JobPassives {
     /** 궁수: 일정 확률로 쏜 화살을 돌려받는다 (돌려받은 화살은 땅에서 다시 주울 수 없게 해서 복사되지 않게). */
     @SubscribeEvent
     public static void onArrow(EntityJoinLevelEvent event) {
+        try {
+            onArrow$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("JobPassives.onArrow", rtshop$t);
+        }
+    }
+
+    private static void onArrow$safe(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || event.loadedFromDisk() || !(event.getEntity() instanceof AbstractArrow arrow)) {
             return;
         }
@@ -170,6 +202,14 @@ public final class JobPassives {
 
     @SubscribeEvent
     public static void onBreakSpeed(PlayerEvent.BreakSpeed event) {
+        try {
+            onBreakSpeed$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("JobPassives.onBreakSpeed", rtshop$t);
+        }
+    }
+
+    private static void onBreakSpeed$safe(PlayerEvent.BreakSpeed event) {
         if (event.getEntity() instanceof ServerPlayer sp) {
             double bonus = Jobs.stat(sp, "mineSpeed");
             if (bonus > 0) {
@@ -186,6 +226,14 @@ public final class JobPassives {
 
     @SubscribeEvent
     public static void onEat(LivingEntityUseItemEvent.Finish event) {
+        try {
+            onEat$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("JobPassives.onEat", rtshop$t);
+        }
+    }
+
+    private static void onEat$safe(LivingEntityUseItemEvent.Finish event) {
         if (!(event.getEntity() instanceof ServerPlayer sp)) {
             return;
         }
@@ -209,6 +257,14 @@ public final class JobPassives {
 
     @SubscribeEvent
     public static void onFished(ItemFishedEvent event) {
+        try {
+            onFished$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("JobPassives.onFished", rtshop$t);
+        }
+    }
+
+    private static void onFished$safe(ItemFishedEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer sp)) {
             return;
         }

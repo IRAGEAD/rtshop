@@ -64,6 +64,14 @@ public final class PotionBrew {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onUseBlock(PlayerInteractEvent.RightClickBlock event) {
+        try {
+            onUseBlock$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PotionBrew.onUseBlock", rtshop$t);
+        }
+    }
+
+    private static void onUseBlock$safe(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getEntity() instanceof ServerPlayer sp) || event.getLevel().isClientSide()) return;
         if (!brewBlock(event.getLevel().getBlockState(event.getPos()))) return;
         PENDING.putIfAbsent(sp.getUUID(), counts(sp));
@@ -72,6 +80,14 @@ public final class PotionBrew {
     /** 오른쪽 클릭을 처리한 뒤(다음 서버 틱)에 늘어난 물약을 본다. */
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
+        try {
+            onServerTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PotionBrew.onServerTick", rtshop$t);
+        }
+    }
+
+    private static void onServerTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || PENDING.isEmpty()) return;
         MinecraftServer server = event.getServer();
         Map<UUID, Map<Item, Integer>> todo = new HashMap<>(PENDING);

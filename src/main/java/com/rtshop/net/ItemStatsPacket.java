@@ -34,15 +34,15 @@ public final class ItemStatsPacket {
         NetworkEvent.Context c = ctx.get();
         if (m.kind == SAVE) {
             var p = c.getSender();
-            c.enqueueWork(() -> {
+            c.enqueueWork(com.rtshop.util.Safe.task("ItemStatsPacket", () -> {
                 if (p != null) com.rtshop.stats.ItemStats.saveFromEditor(p, m.item, m.json);
-            });
+            }));
         } else {
-            c.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
+            c.enqueueWork(com.rtshop.util.Safe.task("ItemStatsPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
                 com.rtshop.stats.ItemStats.setClient(m.json);
                 if (m.kind == OPEN) com.rtshop.client.ItemStatsScreen.open(m.item);
                 else com.rtshop.client.ItemStatsScreen.refresh();
-            }));
+            })));
         }
         c.setPacketHandled(true);
     }

@@ -31,7 +31,7 @@ public final class AttendancePacket {
     }
 
     public static void handle(AttendancePacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.openAttendance(msg)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("AttendancePacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.openAttendance(msg))));
         ctx.get().setPacketHandled(true);
     }
 }

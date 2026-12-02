@@ -197,6 +197,14 @@ public final class NpcLooks {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ServerTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcLooks.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ServerTickEvent event) {
         MinecraftServer server = event.getServer();
         if (event.phase != TickEvent.Phase.END || server == null || server.getTickCount() % 20 != 7) return;
         try {
@@ -229,11 +237,27 @@ public final class NpcLooks {
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        try {
+            onLogout$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcLooks.onLogout", rtshop$t);
+        }
+    }
+
+    private static void onLogout$safe(PlayerEvent.PlayerLoggedOutEvent event) {
         SENT.remove(event.getEntity().getUUID());
     }
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcLooks.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         SENT.remove(event.getEntity().getUUID());
         // 다시 들어온 화면은 앞서 받은 것을 잊었다: 처음부터 다시 알린다 (reset 표시와 함께)
         if (event.getEntity() instanceof ServerPlayer p && !(p instanceof FakePlayer) && p.connection != null) {
@@ -245,6 +269,14 @@ public final class NpcLooks {
 
     @SubscribeEvent
     public static void onCommands(RegisterCommandsEvent event) {
+        try {
+            onCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcLooks.onCommands", rtshop$t);
+        }
+    }
+
+    private static void onCommands$safe(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("rtshop").then(Commands.literal("npclooks").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("reload").executes(ctx -> {
                     reload();

@@ -598,6 +598,14 @@ public final class StoryArena {
 
     @SubscribeEvent
     public static void onUseBlock(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) {
+        try {
+            onUseBlock$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StoryArena.onUseBlock", rtshop$t);
+        }
+    }
+
+    private static void onUseBlock$safe(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) {
         if (SESSIONS.isEmpty() || event.getLevel().isClientSide() || !(event.getEntity() instanceof ServerPlayer p)) return;
         Session s = sessionOf(p);
         if (s == null || s.state != WAIT || !s.members.contains(p.getUUID()) || !ember(p.server, s, event.getPos())) return;
@@ -609,6 +617,14 @@ public final class StoryArena {
     /** 불씨와 받침은 부술 수 없다 (부수려 해도 건드린 것으로 친다). */
     @SubscribeEvent
     public static void onBreakBlock(net.minecraftforge.event.level.BlockEvent.BreakEvent event) {
+        try {
+            onBreakBlock$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StoryArena.onBreakBlock", rtshop$t);
+        }
+    }
+
+    private static void onBreakBlock$safe(net.minecraftforge.event.level.BlockEvent.BreakEvent event) {
         if (SESSIONS.isEmpty() || !(event.getPlayer() instanceof ServerPlayer p)) return;
         Session s = sessionOf(p);
         if (s == null || s.state != WAIT || !ember(p.server, s, event.getPos())) return;
@@ -794,6 +810,14 @@ public final class StoryArena {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ServerTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StoryArena.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         now++;
         if (SESSIONS.isEmpty() && GATES.isEmpty()) return;
@@ -984,6 +1008,14 @@ public final class StoryArena {
     /** 보스 구역에서는 폭발이 블록을 부수지 않는다 (피해는 그대로). 리치의 혜성(세기 4) · 위더의 폭발에 바닥과 벽이 뚫리면 싸움이 망가진다. */
     @SubscribeEvent
     public static void onExplosion(net.minecraftforge.event.level.ExplosionEvent.Detonate event) {
+        try {
+            onExplosion$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StoryArena.onExplosion", rtshop$t);
+        }
+    }
+
+    private static void onExplosion$safe(net.minecraftforge.event.level.ExplosionEvent.Detonate event) {
         if (!explosionProof || event.getLevel().isClientSide() || SESSIONS.isEmpty() && event.getLevel().dimension() != DIM) return;
         if (event.getLevel().dimension() == DIM) {
             event.getAffectedBlocks().clear();
@@ -1026,12 +1058,28 @@ public final class StoryArena {
     /** 경기장 안에서는 몹이 저절로 생기지 않는다. */
     @SubscribeEvent
     public static void onSpawn(MobSpawnEvent.FinalizeSpawn event) {
+        try {
+            onSpawn$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StoryArena.onSpawn", rtshop$t);
+        }
+    }
+
+    private static void onSpawn$safe(MobSpawnEvent.FinalizeSpawn event) {
         if (event.getLevel().getLevel().dimension() == DIM && event.getSpawnType() == MobSpawnType.NATURAL) event.setSpawnCancelled(true);
     }
 
     /** 경기장에 남은 채로 접속을 끊었다가 들어오면 (서버가 다시 켜졌거나 싸움이 끝났으면) 돌려보낸다. */
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StoryArena.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || p.level().dimension() != DIM) return;
         for (Session s : SESSIONS.values()) if (s.members.contains(p.getUUID()) && inSlot(p, s)) return;
         sendHome(p);
@@ -1040,6 +1088,14 @@ public final class StoryArena {
     /** 경기장에서 쓰러지면 다시 태어난 뒤 그대로 (경기장 차원에 다시 태어나지 않도록) 돌아간 자리. */
     @SubscribeEvent
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        try {
+            onRespawn$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StoryArena.onRespawn", rtshop$t);
+        }
+    }
+
+    private static void onRespawn$safe(PlayerEvent.PlayerRespawnEvent event) {
         if (event.getEntity() instanceof ServerPlayer p && p.level().dimension() == DIM) sendHome(p);
     }
 

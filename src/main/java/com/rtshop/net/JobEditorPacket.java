@@ -25,7 +25,7 @@ public final class JobEditorPacket {
     }
 
     public static void handle(JobEditorPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.openJobEditor(msg)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("JobEditorPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.openJobEditor(msg))));
         ctx.get().setPacketHandled(true);
     }
 }

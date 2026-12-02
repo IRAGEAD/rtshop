@@ -110,6 +110,14 @@ public final class BossRetry {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onDeath(LivingDeathEvent event) {
+        try {
+            onDeath$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BossRetry.onDeath", rtshop$t);
+        }
+    }
+
+    private static void onDeath$safe(LivingDeathEvent event) {
         if (event.isCanceled() || !(event.getEntity() instanceof ServerPlayer p) || p.level().isClientSide()) return;
         try {
             record(p, event.getSource());

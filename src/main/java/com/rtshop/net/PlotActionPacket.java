@@ -29,11 +29,11 @@ public final class PlotActionPacket {
     public static void handle(PlotActionPacket msg, Supplier<NetworkEvent.Context> ctx) {
         NetworkEvent.Context c = ctx.get();
         ServerPlayer p = c.getSender();
-        c.enqueueWork(() -> {
+        c.enqueueWork(com.rtshop.util.Safe.task("PlotActionPacket", () -> {
             if (p != null) {
                 PlotBrowser.handle(p, msg.action, msg.id);
             }
-        });
+        }));
         c.setPacketHandled(true);
     }
 }

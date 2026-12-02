@@ -144,6 +144,14 @@ public final class ZoneCreatures {
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onFinalize(MobSpawnEvent.FinalizeSpawn event) {
         try {
+            onFinalize$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ZoneCreatures.onFinalize", rtshop$t);
+        }
+    }
+
+    private static void onFinalize$safe(MobSpawnEvent.FinalizeSpawn event) {
+        try {
             if (!on()) return;
             var t = event.getSpawnType();
             if (t == net.minecraft.world.entity.MobSpawnType.SPAWN_EGG || t == net.minecraft.world.entity.MobSpawnType.COMMAND
@@ -163,6 +171,14 @@ public final class ZoneCreatures {
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onJoin(EntityJoinLevelEvent event) {
         try {
+            onJoin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ZoneCreatures.onJoin", rtshop$t);
+        }
+    }
+
+    private static void onJoin$safe(EntityJoinLevelEvent event) {
+        try {
             if (event.loadedFromDisk() || !on() || !(event.getLevel() instanceof ServerLevel sl) || !(event.getEntity() instanceof Mob mob)) return;
             if (mob.isBaby() && unwanted(sl, mob)) {
                 event.setCanceled(true);
@@ -174,6 +190,14 @@ public final class ZoneCreatures {
 
     @SubscribeEvent
     public static void onTick(TickEvent.LevelTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ZoneCreatures.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.LevelTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel sl) || sl.getGameTime() % 20 != 7) return;
         try {
             if (!on() || !CastlePlots.zoneActive(sl.getServer()) || !LandManager.dim(sl).equals(CastlePlots.def().dim)) return;

@@ -162,6 +162,14 @@ public final class FoodRules {
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onEat(LivingEntityUseItemEvent.Finish event) {
         try {
+            onEat$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("FoodRules.onEat", rtshop$t);
+        }
+    }
+
+    private static void onEat$safe(LivingEntityUseItemEvent.Finish event) {
+        try {
             if (!(event.getEntity() instanceof ServerPlayer sp)) return;
             if (FoodScale.mixed()) return;   // 3.84: 음식 값 자체가 줄어 있다 (먹는 순간 · 설명이 같은 값)
             ItemStack used = event.getItem();
@@ -180,6 +188,14 @@ public final class FoodRules {
     /** 케이크: 한 조각이 2칸 대신 줄어든 만큼만 찬다. 서버가 직접 한 조각을 먹인다. */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onCake(PlayerInteractEvent.RightClickBlock event) {
+        try {
+            onCake$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("FoodRules.onCake", rtshop$t);
+        }
+    }
+
+    private static void onCake$safe(PlayerInteractEvent.RightClickBlock event) {
         try {
             if (event.getLevel().isClientSide() || !(event.getEntity() instanceof ServerPlayer sp)) return;
             BlockState st = event.getLevel().getBlockState(event.getPos());

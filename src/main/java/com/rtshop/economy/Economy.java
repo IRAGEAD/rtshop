@@ -243,6 +243,14 @@ public final class Economy {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Economy.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer sp) {
             EconomyData d = data(sp);
             if (!d.has(sp.getUUID())) {
@@ -254,6 +262,14 @@ public final class Economy {
 
     @SubscribeEvent
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        try {
+            onRespawn$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Economy.onRespawn", rtshop$t);
+        }
+    }
+
+    private static void onRespawn$safe(PlayerEvent.PlayerRespawnEvent event) {
         if (event.getEntity() instanceof ServerPlayer sp) {
             sync(sp);
         }
@@ -262,6 +278,14 @@ public final class Economy {
     /** 사망 시 소지금의 5%~50%(설정 가능)를 무작위로 잃습니다. 예금은 영향 없음. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onDeath(LivingDeathEvent event) {
+        try {
+            onDeath$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Economy.onDeath", rtshop$t);
+        }
+    }
+
+    private static void onDeath$safe(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer sp)) {
             return;
         }

@@ -94,6 +94,14 @@ public final class PetGuard {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onAttack(LivingAttackEvent event) {
+        try {
+            onAttack$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PetGuard.onAttack", rtshop$t);
+        }
+    }
+
+    private static void onAttack$safe(LivingAttackEvent event) {
         LivingEntity victim = event.getEntity();
         if (victim.level().isClientSide() || victim instanceof Player) return;
         if (downed(victim)) {
@@ -118,6 +126,14 @@ public final class PetGuard {
     /** 남의 손에 죽으려는 펫: 죽지 않고 빈사 상태로. */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onDeath(LivingDeathEvent event) {
+        try {
+            onDeath$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PetGuard.onDeath", rtshop$t);
+        }
+    }
+
+    private static void onDeath$safe(LivingDeathEvent event) {
         LivingEntity pet = event.getEntity();
         if (pet.level().isClientSide() || !pet(pet)) return;
         PvpConfig cfg = PvpConfig.get();
@@ -158,6 +174,14 @@ public final class PetGuard {
     /** 빈사 상태가 끝난 펫을 일으킨다 (1초마다, 플레이어 곁의 것만). */
     @SubscribeEvent
     public static void onTick(TickEvent.ServerTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PetGuard.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.getServer().getTickCount() % 20 != 7) return;
         long now = event.getServer().getTickCount();
         try {

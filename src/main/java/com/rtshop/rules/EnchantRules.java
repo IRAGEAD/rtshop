@@ -72,6 +72,14 @@ public final class EnchantRules {
     @SubscribeEvent
     public static void onTableLevel(EnchantmentLevelSetEvent event) {
         try {
+            onTableLevel$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EnchantRules.onTableLevel", rtshop$t);
+        }
+    }
+
+    private static void onTableLevel$safe(EnchantmentLevelSetEvent event) {
+        try {
             if (cfg().enabled && cfg().noEnchantTable) event.setEnchantLevel(0);
         } catch (Throwable ignored) {
         }
@@ -83,6 +91,14 @@ public final class EnchantRules {
      */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onUseTable(PlayerInteractEvent.RightClickBlock event) {
+        try {
+            onUseTable$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EnchantRules.onUseTable", rtshop$t);
+        }
+    }
+
+    private static void onUseTable$safe(PlayerInteractEvent.RightClickBlock event) {
         try {
             if (event.getLevel().isClientSide() || !(event.getEntity() instanceof ServerPlayer sp)) return;
             if (!cfg().enabled || !cfg().noEnchantTable) return;
@@ -96,6 +112,14 @@ public final class EnchantRules {
 
     @SubscribeEvent
     public static void onOpen(PlayerContainerEvent.Open event) {
+        try {
+            onOpen$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EnchantRules.onOpen", rtshop$t);
+        }
+    }
+
+    private static void onOpen$safe(PlayerContainerEvent.Open event) {
         try {
             if (!(event.getContainer() instanceof EnchantmentMenu) || !(event.getEntity() instanceof ServerPlayer sp)) return;
             if (!cfg().enabled || !cfg().noEnchantTable) return;
@@ -111,6 +135,14 @@ public final class EnchantRules {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onAnvil(AnvilUpdateEvent event) {
+        try {
+            onAnvil$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EnchantRules.onAnvil", rtshop$t);
+        }
+    }
+
+    private static void onAnvil$safe(AnvilUpdateEvent event) {
         try {
             if (!cfg().enabled || !cfg().noEnchantAnvil || !enchanted(event.getRight())) return;
             event.setCanceled(true);
@@ -135,6 +167,14 @@ public final class EnchantRules {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onVillagerInteract(PlayerInteractEvent.EntityInteract event) {
+        try {
+            onVillagerInteract$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EnchantRules.onVillagerInteract", rtshop$t);
+        }
+    }
+
+    private static void onVillagerInteract$safe(PlayerInteractEvent.EntityInteract event) {
         try {
             if (!(event.getTarget() instanceof AbstractVillager villager) || event.getLevel().isClientSide) return;
             if (!cfg().enabled || !cfg().noEnchantTrades) return;
@@ -169,6 +209,14 @@ public final class EnchantRules {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onVillagerTrades(VillagerTradesEvent event) {
         try {
+            onVillagerTrades$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EnchantRules.onVillagerTrades", rtshop$t);
+        }
+    }
+
+    private static void onVillagerTrades$safe(VillagerTradesEvent event) {
+        try {
             for (List<VillagerTrades.ItemListing> l : event.getTrades().values()) wrapAll(l);
         } catch (Throwable t) {
             RtShop.LOGGER.warn("[rtshop] 주민 거래의 인챈트 막기를 걸지 못했습니다: {}", t.toString());
@@ -177,6 +225,14 @@ public final class EnchantRules {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onWandererTrades(WandererTradesEvent event) {
+        try {
+            onWandererTrades$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EnchantRules.onWandererTrades", rtshop$t);
+        }
+    }
+
+    private static void onWandererTrades$safe(WandererTradesEvent event) {
         try {
             wrapAll(event.getGenericTrades());
             wrapAll(event.getRareTrades());

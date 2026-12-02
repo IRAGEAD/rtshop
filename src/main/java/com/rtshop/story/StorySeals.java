@@ -514,6 +514,14 @@ public final class StorySeals {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onUseBlock(PlayerInteractEvent.RightClickBlock event) {
+        try {
+            onUseBlock$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StorySeals.onUseBlock", rtshop$t);
+        }
+    }
+
+    private static void onUseBlock$safe(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getEntity() instanceof ServerPlayer p)) return;
         String id = String.valueOf(ForgeRegistries.BLOCKS.getKey(event.getLevel().getBlockState(event.getPos()).getBlock()));
         Seal s = ofBlock(id);
@@ -531,6 +539,14 @@ public final class StorySeals {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onUseEntity(PlayerInteractEvent.EntityInteract event) {
+        try {
+            onUseEntity$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StorySeals.onUseEntity", rtshop$t);
+        }
+    }
+
+    private static void onUseEntity$safe(PlayerInteractEvent.EntityInteract event) {
         if (!(event.getEntity() instanceof ServerPlayer p)) return;
         Seal s = ofEntity(event.getTarget());
         if (s == null || passes(p, s)) return;
@@ -541,6 +557,14 @@ public final class StorySeals {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onUseEntityAt(PlayerInteractEvent.EntityInteractSpecific event) {
+        try {
+            onUseEntityAt$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StorySeals.onUseEntityAt", rtshop$t);
+        }
+    }
+
+    private static void onUseEntityAt$safe(PlayerInteractEvent.EntityInteractSpecific event) {
         if (!(event.getEntity() instanceof ServerPlayer p)) return;
         Seal s = ofEntity(event.getTarget());
         if (s == null || passes(p, s)) return;
@@ -550,6 +574,14 @@ public final class StorySeals {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onHitEntity(net.minecraftforge.event.entity.player.AttackEntityEvent event) {
+        try {
+            onHitEntity$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StorySeals.onHitEntity", rtshop$t);
+        }
+    }
+
+    private static void onHitEntity$safe(net.minecraftforge.event.entity.player.AttackEntityEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || event.getTarget() instanceof LivingEntity) return;   // 살아 있는 몹은 onAttack 이 본다
         Seal s = ofEntity(event.getTarget());
         if (s == null || passes(p, s) || com.rtshop.raid.Raid.inArena(event.getTarget())) return;
@@ -566,6 +598,14 @@ public final class StorySeals {
      */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onSummon(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
+        try {
+            onSummon$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StorySeals.onSummon", rtshop$t);
+        }
+    }
+
+    private static void onSummon$safe(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
         try {
             if (event.loadedFromDisk() || !(event.getLevel() instanceof ServerLevel level) || !(event.getEntity() instanceof LivingEntity e)) return;
             Seal s = ofEntity(e);
@@ -585,6 +625,14 @@ public final class StorySeals {
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onTravel(net.minecraftforge.event.entity.EntityTravelToDimensionEvent event) {
         try {
+            onTravel$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StorySeals.onTravel", rtshop$t);
+        }
+    }
+
+    private static void onTravel$safe(net.minecraftforge.event.entity.EntityTravelToDimensionEvent event) {
+        try {
             if (!(event.getEntity() instanceof ServerPlayer p)) return;
             String to = event.getDimension().location().toString();
             for (Seal s : get().seals.values()) {
@@ -601,6 +649,14 @@ public final class StorySeals {
     /** 결계가 걸린 보스와 아직 그럴 자격이 없는 사람은 서로 다치지 않는다. */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onAttack(LivingAttackEvent event) {
+        try {
+            onAttack$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StorySeals.onAttack", rtshop$t);
+        }
+    }
+
+    private static void onAttack$safe(LivingAttackEvent event) {
         LivingEntity victim = event.getEntity();
         MinecraftServer server = victim.getServer();
         if (server == null) return;
@@ -624,6 +680,14 @@ public final class StorySeals {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ServerTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StorySeals.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         MinecraftServer server = event.getServer();
         if (server.getTickCount() % 10 != 3) return;
@@ -726,6 +790,14 @@ public final class StorySeals {
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onUseInside(PlayerInteractEvent.RightClickBlock event) {
         try {
+            onUseInside$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StorySeals.onUseInside", rtshop$t);
+        }
+    }
+
+    private static void onUseInside$safe(PlayerInteractEvent.RightClickBlock event) {
+        try {
             if (!(event.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer && !forceActiveForTest) return;
             Seal s = blockedHere(p);
             if (s == null) return;
@@ -737,6 +809,14 @@ public final class StorySeals {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onBreakInside(net.minecraftforge.event.level.BlockEvent.BreakEvent event) {
+        try {
+            onBreakInside$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StorySeals.onBreakInside", rtshop$t);
+        }
+    }
+
+    private static void onBreakInside$safe(net.minecraftforge.event.level.BlockEvent.BreakEvent event) {
         try {
             if (!(event.getPlayer() instanceof ServerPlayer p) || p instanceof FakePlayer && !forceActiveForTest) return;
             Seal s = blockedHere(p);

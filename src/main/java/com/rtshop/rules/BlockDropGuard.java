@@ -39,11 +39,27 @@ public final class BlockDropGuard {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onBreak(BlockEvent.BreakEvent e) {
+        try {
+            onBreak$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BlockDropGuard.onBreak", rtshop$t);
+        }
+    }
+
+    private static void onBreak$safe(BlockEvent.BreakEvent e) {
         if (!e.isCanceled() && e.getLevel() instanceof ServerLevel sl) mark(sl, e.getPos());
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onExplode(ExplosionEvent.Detonate e) {
+        try {
+            onExplode$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BlockDropGuard.onExplode", rtshop$t);
+        }
+    }
+
+    private static void onExplode$safe(ExplosionEvent.Detonate e) {
         if (e.getLevel() instanceof ServerLevel sl) {
             for (BlockPos p : e.getAffectedBlocks()) mark(sl, p);
         }
@@ -51,6 +67,14 @@ public final class BlockDropGuard {
 
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent e) {
+        try {
+            onJoin$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BlockDropGuard.onJoin", rtshop$t);
+        }
+    }
+
+    private static void onJoin$safe(EntityJoinLevelEvent e) {
         if (e.loadedFromDisk() || !(e.getEntity() instanceof ItemEntity ie) || !(e.getLevel() instanceof ServerLevel sl)) return;
         Map<BlockPos, Long> m = RECENT.get(sl.dimension());
         if (m == null || m.isEmpty() || !ItemPolicy.blockDropBanned(ie.getItem())) return;
@@ -68,6 +92,14 @@ public final class BlockDropGuard {
 
     @SubscribeEvent
     public static void onTick(TickEvent.LevelTickEvent e) {
+        try {
+            onTick$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BlockDropGuard.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.LevelTickEvent e) {
         if (e.phase != TickEvent.Phase.END || !(e.level instanceof ServerLevel sl)) return;
         Map<BlockPos, Long> m = RECENT.get(sl.dimension());
         if (m != null && !m.isEmpty()) {

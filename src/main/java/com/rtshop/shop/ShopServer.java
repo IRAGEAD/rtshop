@@ -139,11 +139,27 @@ public final class ShopServer {
 
     @SubscribeEvent
     public static void onServerStarting(ServerStartingEvent event) {
+        try {
+            onServerStarting$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ShopServer.onServerStarting", rtshop$t);
+        }
+    }
+
+    private static void onServerStarting$safe(ServerStartingEvent event) {
         reload(event.getServer());
     }
 
     @SubscribeEvent
     public static void onServerStarted(ServerStartedEvent event) {
+        try {
+            onServerStarted$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ShopServer.onServerStarted", rtshop$t);
+        }
+    }
+
+    private static void onServerStarted$safe(ServerStartedEvent event) {
         try {
             LandManager.extendClaimsToSky(event.getServer());
         } catch (Throwable t) {
@@ -161,11 +177,27 @@ public final class ShopServer {
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        try {
+            onLogout$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ShopServer.onLogout", rtshop$t);
+        }
+    }
+
+    private static void onLogout$safe(PlayerEvent.PlayerLoggedOutEvent event) {
         SESSIONS.remove(event.getEntity().getUUID());
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
+        try {
+            onEntityInteract$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ShopServer.onEntityInteract", rtshop$t);
+        }
+    }
+
+    private static void onEntityInteract$safe(PlayerInteractEvent.EntityInteract event) {
         if (event.getLevel().isClientSide()) {
             return; // 엔티티 태그는 서버에만 있음
         }
@@ -217,6 +249,14 @@ public final class ShopServer {
 
     @SubscribeEvent
     public static void onRegisterCommands(RegisterCommandsEvent event) {
+        try {
+            onRegisterCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ShopServer.onRegisterCommands", rtshop$t);
+        }
+    }
+
+    private static void onRegisterCommands$safe(RegisterCommandsEvent event) {
         CommandDispatcher<CommandSourceStack> d = event.getDispatcher();
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("rtshop")
                 .then(Commands.literal("balance").executes(ctx -> {

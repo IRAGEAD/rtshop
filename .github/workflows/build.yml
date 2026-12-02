@@ -32,6 +32,8 @@ jobs:
       - name: Build
         run: |
           chmod +x gradlew
+          # 3.94.6 SG-1: 모든 Forge 이벤트 처리기 · 패킷 처리가 안전망(Safe)으로 감싸여 있는지 (새 처리기를 더했으면 python3 tools/add_safe.py)
+          python3 tools/add_safe.py --check
           ./gradlew build --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:

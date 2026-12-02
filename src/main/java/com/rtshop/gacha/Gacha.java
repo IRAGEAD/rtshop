@@ -257,6 +257,14 @@ public final class Gacha {
     /** 예전에 뽑아 둔 장비도 가방에 들어오면 보호한다 (2초마다 가방만 훑음). */
     @SubscribeEvent
     public static void onPlayerTick(net.minecraftforge.event.TickEvent.PlayerTickEvent event) {
+        try {
+            onPlayerTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Gacha.onPlayerTick", rtshop$t);
+        }
+    }
+
+    private static void onPlayerTick$safe(net.minecraftforge.event.TickEvent.PlayerTickEvent event) {
         if (event.phase != net.minecraftforge.event.TickEvent.Phase.END || event.player.level().isClientSide()
                 || (event.player.tickCount + event.player.getId()) % 40 != 0) {
             return;
@@ -784,6 +792,14 @@ public final class Gacha {
 
     @SubscribeEvent
     public static void onLoginGrades(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLoginGrades$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Gacha.onLoginGrades", rtshop$t);
+        }
+    }
+
+    private static void onLoginGrades$safe(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer sp) syncGrades(sp);
     }
 
@@ -836,6 +852,14 @@ public final class Gacha {
 
     @SubscribeEvent
     public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
+        try {
+            onEntityInteract$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Gacha.onEntityInteract", rtshop$t);
+        }
+    }
+
+    private static void onEntityInteract$safe(PlayerInteractEvent.EntityInteract event) {
         if (event.getLevel().isClientSide() || !event.getTarget().getTags().contains(NPC_TAG)) {
             return;
         }
@@ -849,6 +873,14 @@ public final class Gacha {
     /** 예전 이름표의 오타('릭키')를 고친다. */
     @SubscribeEvent
     public static void onJoin(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
+        try {
+            onJoin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Gacha.onJoin", rtshop$t);
+        }
+    }
+
+    private static void onJoin$safe(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
         Entity e = event.getEntity();
         if (event.getLevel().isClientSide() || !e.getTags().contains(NPC_TAG) || e.getCustomName() == null) return;
         String n = e.getCustomName().getString();
@@ -857,6 +889,14 @@ public final class Gacha {
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        try {
+            onLogout$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Gacha.onLogout", rtshop$t);
+        }
+    }
+
+    private static void onLogout$safe(PlayerEvent.PlayerLoggedOutEvent event) {
         SESSIONS.remove(event.getEntity().getUUID());
     }
 }

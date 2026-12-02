@@ -118,6 +118,14 @@ public final class UiFont {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onInit(ScreenEvent.Init.Pre event) {
+        try {
+            onInit$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("UiFont.onInit", rtshop$t);
+        }
+    }
+
+    private static void onInit$safe(ScreenEvent.Init.Pre event) {
         Screen s = event.getScreen();
         if (!ours(s)) return;
         try {

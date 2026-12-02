@@ -392,6 +392,14 @@ public final class ShopLots {
 
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent e) {
+        try {
+            onServerTick$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ShopLots.onServerTick", rtshop$t);
+        }
+    }
+
+    private static void onServerTick$safe(TickEvent.ServerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || e.getServer() == null) return;
         long now = System.currentTimeMillis();
         if (now - lastTickMs < 60_000L) return;   // 1분에 한 번
@@ -405,6 +413,14 @@ public final class ShopLots {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
+        try {
+            onLogin$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ShopLots.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent e) {
         if (e.getEntity() instanceof ServerPlayer sp) {
             try {
                 tick(sp.server);

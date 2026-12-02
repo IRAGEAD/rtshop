@@ -21,7 +21,7 @@ public final class OpenHudEditorPacket {
     }
 
     public static void handle(OpenHudEditorPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.openHudEditor()));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("OpenHudEditorPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.openHudEditor())));
         ctx.get().setPacketHandled(true);
     }
 }

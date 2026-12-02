@@ -72,6 +72,14 @@ public final class BossScale {
      */
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onHeal(net.minecraftforge.event.entity.living.LivingHealEvent event) {
+        try {
+            onHeal$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BossScale.onHeal", rtshop$t);
+        }
+    }
+
+    private static void onHeal$safe(net.minecraftforge.event.entity.living.LivingHealEvent event) {
         LivingEntity e = event.getEntity();
         if (e.level().isClientSide() || e instanceof Player || event.getAmount() <= 0 || !PartyConfig.get().bossHealScale) return;
         try {
@@ -121,6 +129,14 @@ public final class BossScale {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onHurt(LivingHurtEvent event) {
+        try {
+            onHurt$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BossScale.onHurt", rtshop$t);
+        }
+    }
+
+    private static void onHurt$safe(LivingHurtEvent event) {
         LivingEntity victim = event.getEntity();
         if (victim.level().isClientSide() || event.getAmount() <= 0) return;
         try {

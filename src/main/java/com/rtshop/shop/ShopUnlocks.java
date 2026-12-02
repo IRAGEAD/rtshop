@@ -534,6 +534,14 @@ public final class ShopUnlocks {
 
     @SubscribeEvent
     public static void onCommands(RegisterCommandsEvent event) {
+        try {
+            onCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ShopUnlocks.onCommands", rtshop$t);
+        }
+    }
+
+    private static void onCommands$safe(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("rtshop").then(Commands.literal("unlocks").requires(s -> s.hasPermission(2))
                 .then(Commands.argument("player", EntityArgument.player())
                         .executes(ctx -> {

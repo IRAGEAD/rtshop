@@ -33,9 +33,9 @@ public final class PShopActionPacket {
     public static void handle(PShopActionPacket msg, Supplier<NetworkEvent.Context> ctx) {
         NetworkEvent.Context c = ctx.get();
         ServerPlayer p = c.getSender();
-        c.enqueueWork(() -> {
+        c.enqueueWork(com.rtshop.util.Safe.task("PShopActionPacket", () -> {
             if (p != null) PlayerShops.handle(p, msg.pos, msg.action, msg.json);
-        });
+        }));
         c.setPacketHandled(true);
     }
 }

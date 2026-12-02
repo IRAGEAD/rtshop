@@ -45,7 +45,7 @@ public final class PlotPreviewPacket {
     }
 
     public static void handle(PlotPreviewPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.PlotBrowserScreen.onPreview(msg)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("PlotPreviewPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.PlotBrowserScreen.onPreview(msg))));
         ctx.get().setPacketHandled(true);
     }
 }

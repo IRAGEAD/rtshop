@@ -223,11 +223,27 @@ public final class EnhanceFx {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onScreen(ScreenEvent.Render.Post e) {
+        try {
+            onScreen$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EnhanceFx.onScreen", rtshop$t);
+        }
+    }
+
+    private static void onScreen$safe(ScreenEvent.Render.Post e) {
         if (active()) render(e.getGuiGraphics(), e.getScreen().width, e.getScreen().height);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onHud(RenderGuiEvent.Post e) {
+        try {
+            onHud$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EnhanceFx.onHud", rtshop$t);
+        }
+    }
+
+    private static void onHud$safe(RenderGuiEvent.Post e) {
         if (active() && Minecraft.getInstance().screen == null) {
             render(e.getGuiGraphics(), e.getWindow().getGuiScaledWidth(), e.getWindow().getGuiScaledHeight());
         }

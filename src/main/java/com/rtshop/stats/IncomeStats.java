@@ -131,6 +131,14 @@ public final class IncomeStats extends SavedData {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ServerTickEvent e) {
+        try {
+            onTick$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("IncomeStats.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ServerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || ++ticks < SAMPLE_TICKS) return;
         ticks = 0;
         MinecraftServer server = net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer();
@@ -305,6 +313,14 @@ public final class IncomeStats extends SavedData {
 
     @SubscribeEvent
     public static void onCommands(RegisterCommandsEvent event) {
+        try {
+            onCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("IncomeStats.onCommands", rtshop$t);
+        }
+    }
+
+    private static void onCommands$safe(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("rtshop").then(Commands.literal("income")
                 .executes(c -> c.getSource().hasPermission(2) ? report(c) : me(c))
                 .then(Commands.literal("me").executes(IncomeStats::me))

@@ -404,6 +404,14 @@ public final class Employees {
 
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
+        try {
+            onServerTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Employees.onServerTick", rtshop$t);
+        }
+    }
+
+    private static void onServerTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         MinecraftServer server = event.getServer();
         if (server == null) return;
@@ -446,6 +454,14 @@ public final class Employees {
     /** 진열대가 없는 직원(진열대가 다른 방법으로 사라짐)이나 겹쳐 생긴 직원은 내보낸다. */
     @SubscribeEvent
     public static void onTick(LivingEvent.LivingTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Employees.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(LivingEvent.LivingTickEvent event) {
         Entity v = event.getEntity();
         if (v.level().isClientSide() || v.tickCount % 100 != 7 || !isEmployee(v) || !(v.level() instanceof ServerLevel level)) return;
         BlockPos pos = BlockPos.of(v.getPersistentData().getLong(STAND));
@@ -457,6 +473,14 @@ public final class Employees {
 
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent event) {
+        try {
+            onJoin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Employees.onJoin", rtshop$t);
+        }
+    }
+
+    private static void onJoin$safe(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() || !isEmployee(event.getEntity()) || !(event.getLevel() instanceof ServerLevel level)) return;
         BlockPos pos = BlockPos.of(event.getEntity().getPersistentData().getLong(STAND));
         Entry e = data(level.getServer()).entries.get(key(dimOf(level), pos));
@@ -467,6 +491,14 @@ public final class Employees {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onInteract(PlayerInteractEvent.EntityInteract event) {
+        try {
+            onInteract$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Employees.onInteract", rtshop$t);
+        }
+    }
+
+    private static void onInteract$safe(PlayerInteractEvent.EntityInteract event) {
         if (event.getLevel().isClientSide() || !isEmployee(event.getTarget())) return;
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
@@ -477,6 +509,14 @@ public final class Employees {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Employees.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer sp)) return;
         Data d = data(sp.server);
         List<String> msgs = d.pending.remove(sp.getUUID());

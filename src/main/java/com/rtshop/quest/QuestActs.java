@@ -43,6 +43,14 @@ public final class QuestActs {
     /** 조합대 · 작업대 칸에서 꺼낸 것 (한 번 만들 때마다). */
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onCrafted(PlayerEvent.ItemCraftedEvent event) {
+        try {
+            onCrafted$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("QuestActs.onCrafted", rtshop$t);
+        }
+    }
+
+    private static void onCrafted$safe(PlayerEvent.ItemCraftedEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer sp) || event.getCrafting().isEmpty()) return;
         com.rtshop.job.CookMade.onMade(sp, event.getCrafting(), event.getEntity().containerMenu.getCarried() == event.getCrafting());
         made(sp, event.getCrafting(), event.getCrafting().getCount());
@@ -51,6 +59,14 @@ public final class QuestActs {
     /** 화로 · 훈연기 · 용광로의 결과 칸에서 꺼낸 것. */
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onSmelted(PlayerEvent.ItemSmeltedEvent event) {
+        try {
+            onSmelted$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("QuestActs.onSmelted", rtshop$t);
+        }
+    }
+
+    private static void onSmelted$safe(PlayerEvent.ItemSmeltedEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer sp) || event.getSmelting().isEmpty()) return;
         com.rtshop.job.CookMade.onMade(sp, event.getSmelting(), event.getEntity().containerMenu.getCarried() == event.getSmelting());
         made(sp, event.getSmelting(), event.getSmelting().getCount());
@@ -77,6 +93,14 @@ public final class QuestActs {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onBreak(BlockEvent.BreakEvent event) {
+        try {
+            onBreak$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("QuestActs.onBreak", rtshop$t);
+        }
+    }
+
+    private static void onBreak$safe(BlockEvent.BreakEvent event) {
         if (event.isCanceled() || !(event.getPlayer() instanceof ServerPlayer sp) || sp.isCreative()) return;
         BlockState state = event.getState();
         if (ripe(state)) harvested(sp, state);
@@ -107,6 +131,14 @@ public final class QuestActs {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onFished(ItemFishedEvent event) {
+        try {
+            onFished$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("QuestActs.onFished", rtshop$t);
+        }
+    }
+
+    private static void onFished$safe(ItemFishedEvent event) {
         if (event.isCanceled() || !(event.getEntity() instanceof ServerPlayer sp)) return;
         for (ItemStack s : event.getDrops()) fished(sp, s);
     }
@@ -180,6 +212,14 @@ public final class QuestActs {
     /** 방패로 막았다 (막은 피해만큼). */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onShield(ShieldBlockEvent event) {
+        try {
+            onShield$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("QuestActs.onShield", rtshop$t);
+        }
+    }
+
+    private static void onShield$safe(ShieldBlockEvent event) {
         if (event.isCanceled() || !(event.getEntity() instanceof ServerPlayer sp)) return;
         if (!(event.getDamageSource().getEntity() instanceof Enemy)) return;
         endured(sp, event.getBlockedDamage());
@@ -188,6 +228,14 @@ public final class QuestActs {
     /** 방패를 든 채 몬스터에게 맞았다 (받은 피해만큼 — Epic Fight 의 막기처럼 바닐라 막기를 거치지 않는 것도 센다). */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onHurt(LivingDamageEvent event) {
+        try {
+            onHurt$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("QuestActs.onHurt", rtshop$t);
+        }
+    }
+
+    private static void onHurt$safe(LivingDamageEvent event) {
         if (event.isCanceled() || !(event.getEntity() instanceof ServerPlayer sp)) return;
         if (!(event.getSource().getEntity() instanceof Enemy) || !holdsShield(sp)) return;
         endured(sp, event.getAmount());
@@ -254,6 +302,14 @@ public final class QuestActs {
 
     @SubscribeEvent
     public static void onStarting(net.minecraftforge.event.server.ServerStartingEvent event) {
+        try {
+            onStarting$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("QuestActs.onStarting", rtshop$t);
+        }
+    }
+
+    private static void onStarting$safe(net.minecraftforge.event.server.ServerStartingEvent event) {
         hookIrons();
     }
 }

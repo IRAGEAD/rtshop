@@ -224,6 +224,14 @@ public final class HiddenJobs {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ServerTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("HiddenJobs.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ServerTickEvent event) {
         MinecraftServer server = event.getServer();
         if (event.phase != TickEvent.Phase.END || server == null) return;
         int t = server.getTickCount();
@@ -242,6 +250,14 @@ public final class HiddenJobs {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("HiddenJobs.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer p && !(p instanceof FakePlayer)) {
             try {
                 clearExpired(p);

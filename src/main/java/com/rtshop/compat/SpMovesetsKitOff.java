@@ -53,16 +53,40 @@ public final class SpMovesetsKitOff {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onLoad(PlayerEvent.LoadFromFile event) {
+        try {
+            onLoad$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("SpMovesetsKitOff.onLoad", rtshop$t);
+        }
+    }
+
+    private static void onLoad$safe(PlayerEvent.LoadFromFile event) {
         if (on() && event.getEntity() instanceof ServerPlayer sp) mark(sp);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("SpMovesetsKitOff.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (on() && event.getEntity() instanceof ServerPlayer sp) mark(sp);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        try {
+            onRespawn$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("SpMovesetsKitOff.onRespawn", rtshop$t);
+        }
+    }
+
+    private static void onRespawn$safe(PlayerEvent.PlayerRespawnEvent event) {
         if (on() && event.getEntity() instanceof ServerPlayer sp) mark(sp);
     }
 }

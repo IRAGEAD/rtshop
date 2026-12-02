@@ -26,7 +26,7 @@ public final class PinPromptPacket {
     }
 
     public static void handle(PinPromptPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.openPinEntry(msg.pos)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("PinPromptPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.openPinEntry(msg.pos))));
         ctx.get().setPacketHandled(true);
     }
 }

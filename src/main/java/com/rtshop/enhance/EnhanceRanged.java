@@ -50,6 +50,14 @@ public final class EnhanceRanged {
 
     @SubscribeEvent
     public static void onJoin(EntityJoinLevelEvent e) {
+        try {
+            onJoin$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EnhanceRanged.onJoin", rtshop$t);
+        }
+    }
+
+    private static void onJoin$safe(EntityJoinLevelEvent e) {
         if (e.getLevel().isClientSide() || e.loadedFromDisk() || !(e.getEntity() instanceof Projectile pr) || pr instanceof ThrownTrident) {
             return;
         }
@@ -76,6 +84,14 @@ public final class EnhanceRanged {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onHurt(LivingHurtEvent e) {
+        try {
+            onHurt$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EnhanceRanged.onHurt", rtshop$t);
+        }
+    }
+
+    private static void onHurt$safe(LivingHurtEvent e) {
         if (e.getEntity().level().isClientSide() || !(e.getSource().getEntity() instanceof ServerPlayer sp) || sp == e.getEntity()) {
             return;
         }
@@ -104,6 +120,14 @@ public final class EnhanceRanged {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onHurtArmor(LivingHurtEvent e) {
+        try {
+            onHurtArmor$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EnhanceRanged.onHurtArmor", rtshop$t);
+        }
+    }
+
+    private static void onHurtArmor$safe(LivingHurtEvent e) {
         if (e.getEntity().level().isClientSide || e.getAmount() <= 0) return;
         if (e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return;   // 공허 · /kill
         double pct = armorReducePct(EnhanceConfig.get(), e.getEntity());

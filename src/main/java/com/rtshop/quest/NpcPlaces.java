@@ -95,6 +95,14 @@ public final class NpcPlaces extends SavedData {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ServerTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcPlaces.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.getServer().getTickCount() % 100 != 41) return;
         try {
             for (ServerPlayer p : event.getServer().getPlayerList().getPlayers()) {

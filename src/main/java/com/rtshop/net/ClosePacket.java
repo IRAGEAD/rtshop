@@ -21,12 +21,12 @@ public final class ClosePacket {
 
     public static void handle(ClosePacket msg, Supplier<NetworkEvent.Context> ctx) {
         NetworkEvent.Context c = ctx.get();
-        c.enqueueWork(() -> {
+        c.enqueueWork(com.rtshop.util.Safe.task("ClosePacket", () -> {
             ServerPlayer sender = c.getSender();
             if (sender != null) {
                 ShopServer.closeSession(sender);
             }
-        });
+        }));
         c.setPacketHandled(true);
     }
 }

@@ -238,6 +238,14 @@ public final class Examine {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Examine.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer sp) {
             try {
                 grandfather(sp);
@@ -250,6 +258,14 @@ public final class Examine {
 
     @SubscribeEvent
     public static void onClone(PlayerEvent.Clone event) {
+        try {
+            onClone$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Examine.onClone", rtshop$t);
+        }
+    }
+
+    private static void onClone$safe(PlayerEvent.Clone event) {
         // 죽어도 아는 것은 그대로 (PERSISTED_NBT_TAG 는 Forge 가 옮겨 준다) — 다시 알린다
         if (event.getEntity() instanceof ServerPlayer sp) {
             try {
@@ -320,6 +336,14 @@ public final class Examine {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ServerTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Examine.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || JOBS.isEmpty() || event.getServer() == null) return;
         for (UUID id : new ArrayList<>(JOBS.keySet())) {
             ServerPlayer p = event.getServer().getPlayerList().getPlayer(id);
@@ -360,6 +384,14 @@ public final class Examine {
     /** 들고 우클릭: 모르는 물건이면 그 물건의 쓰임(읽기 · 단서 적기 · 도구) 대신 살펴보기. 화면 쪽도 같은 물건이면 막는다 (서버가 살펴보기를 시작). */
     @SubscribeEvent
     public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
+        try {
+            onRightClickItem$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Examine.onRightClickItem", rtshop$t);
+        }
+    }
+
+    private static void onRightClickItem$safe(PlayerInteractEvent.RightClickItem event) {
         try {
             if (event.getEntity() instanceof ServerPlayer sp) {
                 if (tryStart(sp, event.getHand())) {

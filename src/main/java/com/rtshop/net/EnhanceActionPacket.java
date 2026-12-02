@@ -33,11 +33,11 @@ public final class EnhanceActionPacket {
     public static void handle(EnhanceActionPacket msg, Supplier<NetworkEvent.Context> ctx) {
         NetworkEvent.Context c = ctx.get();
         ServerPlayer p = c.getSender();
-        c.enqueueWork(() -> {
+        c.enqueueWork(com.rtshop.util.Safe.task("EnhanceActionPacket", () -> {
             if (p != null) {
                 Enhance.action(p, msg.action, msg.json);
             }
-        });
+        }));
         c.setPacketHandled(true);
     }
 }

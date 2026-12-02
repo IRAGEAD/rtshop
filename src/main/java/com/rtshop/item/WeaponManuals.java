@@ -79,6 +79,14 @@ public final class WeaponManuals {
     /** 무기 정보(데이터 팩)가 다시 읽히면 기준도 다시 센다. */
     @SubscribeEvent
     public static void onServerStarted(net.minecraftforge.event.server.ServerStartedEvent event) {
+        try {
+            onServerStarted$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("WeaponManuals.onServerStarted", rtshop$t);
+        }
+    }
+
+    private static void onServerStarted$safe(net.minecraftforge.event.server.ServerStartedEvent event) {
         synchronized (WeaponManuals.class) {
             baseline = null;
         }
@@ -86,6 +94,14 @@ public final class WeaponManuals {
 
     @SubscribeEvent
     public static void onDatapackSync(net.minecraftforge.event.OnDatapackSyncEvent event) {
+        try {
+            onDatapackSync$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("WeaponManuals.onDatapackSync", rtshop$t);
+        }
+    }
+
+    private static void onDatapackSync$safe(net.minecraftforge.event.OnDatapackSyncEvent event) {
         if (event.getPlayer() == null) {
             synchronized (WeaponManuals.class) {
                 baseline = null;
@@ -144,6 +160,14 @@ public final class WeaponManuals {
     /** /rtshop manual : 손에 든 무기의 설명서를 다시 받는다 (잃어버렸거나 버렸을 때). */
     @SubscribeEvent
     public static void onCommands(net.minecraftforge.event.RegisterCommandsEvent event) {
+        try {
+            onCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("WeaponManuals.onCommands", rtshop$t);
+        }
+    }
+
+    private static void onCommands$safe(net.minecraftforge.event.RegisterCommandsEvent event) {
         event.getDispatcher().register(net.minecraft.commands.Commands.literal("rtshop").then(net.minecraft.commands.Commands.literal("manual").executes(ctx -> {
             ServerPlayer p = ctx.getSource().getPlayerOrException();
             ItemStack held = p.getMainHandItem();
@@ -172,6 +196,14 @@ public final class WeaponManuals {
 
     @SubscribeEvent
     public static void onTick(TickEvent.PlayerTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("WeaponManuals.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.side.isClient() || QUIET) return;
         if (event.player instanceof ServerPlayer sp && !(sp instanceof FakePlayer) && sp.tickCount % 60 == 31 && !sp.isSpectator()) {
             try {

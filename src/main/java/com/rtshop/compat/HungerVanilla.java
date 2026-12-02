@@ -68,6 +68,14 @@ public final class HungerVanilla {
     @SubscribeEvent
     public static void onServerStarted(ServerStartedEvent event) {
         try {
+            onServerStarted$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("HungerVanilla.onServerStarted", rtshop$t);
+        }
+    }
+
+    private static void onServerStarted$safe(ServerStartedEvent event) {
+        try {
             apply();
         } catch (Throwable t) {
             RtShop.LOGGER.warn("[rtshop] 배고픔 설정을 바꾸지 못했습니다: {}", t.toString());

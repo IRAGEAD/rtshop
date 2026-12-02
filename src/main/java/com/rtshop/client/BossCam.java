@@ -159,6 +159,14 @@ public final class BossCam {
     /** 3.71: 연출 건너뛰기 키 (보스 등장 중에만, 창이 열려 있지 않을 때). */
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
+        try {
+            onClientTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BossCam.onClientTick", rtshop$t);
+        }
+    }
+
+    private static void onClientTick$safe(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         try {
             while (ClientModEvents.SKIP_KEY.consumeClick()) {
@@ -170,6 +178,14 @@ public final class BossCam {
 
     @SubscribeEvent
     public static void onRenderTick(TickEvent.RenderTickEvent event) {
+        try {
+            onRenderTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BossCam.onRenderTick", rtshop$t);
+        }
+    }
+
+    private static void onRenderTick$safe(TickEvent.RenderTickEvent event) {
         if (event.phase != TickEvent.Phase.START || cam == null) return;
         try {
             Minecraft mc = Minecraft.getInstance();

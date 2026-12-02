@@ -27,6 +27,14 @@ public final class BossesRiseRollClient {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ClientTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("BossesRiseRollClient.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ClientTickEvent event) {
         if (done || event.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.options == null) return;

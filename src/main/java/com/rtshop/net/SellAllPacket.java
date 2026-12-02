@@ -48,12 +48,12 @@ public final class SellAllPacket {
 
     public static void handle(SellAllPacket msg, Supplier<NetworkEvent.Context> ctx) {
         NetworkEvent.Context c = ctx.get();
-        c.enqueueWork(() -> {
+        c.enqueueWork(com.rtshop.util.Safe.task("SellAllPacket", () -> {
             ServerPlayer sender = c.getSender();
             if (sender != null) {
                 ShopServer.handleSellAll(sender, msg.shopId, msg.version, msg.indexes, msg.keys);
             }
-        });
+        }));
         c.setPacketHandled(true);
     }
 }

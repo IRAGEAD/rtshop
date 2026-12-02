@@ -312,6 +312,14 @@ public final class NpcLookClient {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onRender(RenderLivingEvent.Pre<?, ?> event) {
+        try {
+            onRender$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcLookClient.onRender", rtshop$t);
+        }
+    }
+
+    private static void onRender$safe(RenderLivingEvent.Pre<?, ?> event) {
         LivingEntity e = event.getEntity();
         boolean comp = e instanceof com.rtshop.story.CompanionEntity;
         if (LOOKS.isEmpty() && !comp) return;
@@ -406,6 +414,14 @@ public final class NpcLookClient {
     /** 주민 모습으로 그려지는 RT Shop NPC(npcLooks 를 끈 때)의 이름표에도 같은 거리 규칙을 쓴다. */
     @SubscribeEvent
     public static void onVanillaNameTag(net.minecraftforge.client.event.RenderNameTagEvent event) {
+        try {
+            onVanillaNameTag$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcLookClient.onVanillaNameTag", rtshop$t);
+        }
+    }
+
+    private static void onVanillaNameTag$safe(net.minecraftforge.client.event.RenderNameTagEvent event) {
         if (LOOKS.isEmpty() || !LOOKS.containsKey(event.getEntity().getId())) return;
         if (absent(event.getEntity().getId())) {   // 자리를 비운 사람의 이름표도 없다
             event.setResult(net.minecraftforge.eventbus.api.Event.Result.DENY);
@@ -448,6 +464,14 @@ public final class NpcLookClient {
 
     @SubscribeEvent
     public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
+        try {
+            onLogout$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcLookClient.onLogout", rtshop$t);
+        }
+    }
+
+    private static void onLogout$safe(ClientPlayerNetworkEvent.LoggingOut event) {
         LOOKS.clear();
         HEADS.clear();
     }

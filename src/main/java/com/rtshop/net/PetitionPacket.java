@@ -32,12 +32,12 @@ public final class PetitionPacket {
 
     public static void handle(PetitionPacket msg, Supplier<NetworkEvent.Context> ctx) {
         NetworkEvent.Context c = ctx.get();
-        c.enqueueWork(() -> {
+        c.enqueueWork(com.rtshop.util.Safe.task("PetitionPacket", () -> {
             ServerPlayer sender = c.getSender();
             if (sender != null) {
                 com.rtshop.petition.Petitions.fromScreen(sender, msg.action, msg.arg, msg.text);
             }
-        });
+        }));
         c.setPacketHandled(true);
     }
 }

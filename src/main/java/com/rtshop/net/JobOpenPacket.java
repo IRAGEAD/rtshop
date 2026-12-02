@@ -110,7 +110,7 @@ public final class JobOpenPacket {
     }
 
     public static void handle(JobOpenPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.openJobs(msg)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("JobOpenPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientHooks.openJobs(msg))));
         ctx.get().setPacketHandled(true);
     }
 }

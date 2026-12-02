@@ -53,6 +53,14 @@ public final class NpcButtons {
 
     @SubscribeEvent
     public static void onOpen(ScreenEvent.Opening e) {
+        try {
+            onOpen$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcButtons.onOpen", rtshop$t);
+        }
+    }
+
+    private static void onOpen$safe(ScreenEvent.Opening e) {
         if (npcScreen(e.getNewScreen()) && System.currentTimeMillis() - setAt < 4000 && bound.get() == null) {
             bound = new WeakReference<>(e.getNewScreen());
         }
@@ -151,6 +159,14 @@ public final class NpcButtons {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onRender(ScreenEvent.Render.Post e) {
+        try {
+            onRender$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcButtons.onRender", rtshop$t);
+        }
+    }
+
+    private static void onRender$safe(ScreenEvent.Render.Post e) {
         Screen s = e.getScreen();
         if (!npcScreen(s)) return;
         GuiGraphics g = e.getGuiGraphics();
@@ -182,6 +198,14 @@ public final class NpcButtons {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onClick(ScreenEvent.MouseButtonPressed.Pre e) {
+        try {
+            onClick$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("NpcButtons.onClick", rtshop$t);
+        }
+    }
+
+    private static void onClick$safe(ScreenEvent.MouseButtonPressed.Pre e) {
         Screen s = e.getScreen();
         if (!npcScreen(s) || e.getButton() != 0) return;
         Minecraft mc = Minecraft.getInstance();

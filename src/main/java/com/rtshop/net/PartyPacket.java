@@ -24,7 +24,7 @@ public final class PartyPacket {
     }
 
     public static void handle(PartyPacket m, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.PartyHud.set(m.json)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("PartyPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.PartyHud.set(m.json))));
         ctx.get().setPacketHandled(true);
     }
 }

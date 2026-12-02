@@ -529,6 +529,14 @@ public final class UuidMigrate {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onAboutToStart(ServerAboutToStartEvent event) {
+        try {
+            onAboutToStart$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("UuidMigrate.onAboutToStart", rtshop$t);
+        }
+    }
+
+    private static void onAboutToStart$safe(ServerAboutToStartEvent event) {
         NOTES.clear();
         if (!(event.getServer() instanceof DedicatedServer ds)) return;   // 싱글 · LAN 은 계정이 바뀌지 않는다
         if (Boolean.getBoolean("rtshop.selftest") || Boolean.getBoolean("rtshop.clienttest")) return;
@@ -645,6 +653,14 @@ public final class UuidMigrate {
 
     @SubscribeEvent
     public static void onTick(net.minecraftforge.event.TickEvent.ServerTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("UuidMigrate.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(net.minecraftforge.event.TickEvent.ServerTickEvent event) {
         if (event.phase != net.minecraftforge.event.TickEvent.Phase.END || ++tick % 100 != 0) return;
         MinecraftServer server = event.getServer();
         if (!(server instanceof DedicatedServer) || server.usesAuthentication()) return;
@@ -702,12 +718,28 @@ public final class UuidMigrate {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("UuidMigrate.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || NOTES.isEmpty() || !com.rtshop.util.Perm.op(p)) return;
         for (String[] n : NOTES) p.sendSystemMessage(Component.literal("[RT Shop] " + n[StoryText.en(p) ? 1 : 0]).withStyle(ChatFormatting.YELLOW));
     }
 
     @SubscribeEvent
     public static void onCommands(RegisterCommandsEvent event) {
+        try {
+            onCommands$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("UuidMigrate.onCommands", rtshop$t);
+        }
+    }
+
+    private static void onCommands$safe(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("rtshop").then(Commands.literal("uuid").requires(s -> s.hasPermission(2))
                 .executes(ctx -> {
                     State s = load(cfgPath());

@@ -31,7 +31,7 @@ public final class NpcQuestPacket {
     }
 
     public static void handle(NpcQuestPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.NpcButtons.setQuests(msg.entityId, msg.count, msg.any)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("NpcQuestPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.NpcButtons.setQuests(msg.entityId, msg.count, msg.any))));
         ctx.get().setPacketHandled(true);
     }
 }

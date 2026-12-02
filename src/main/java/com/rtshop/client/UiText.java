@@ -34,11 +34,27 @@ public final class UiText {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onPre(ScreenEvent.Render.Pre e) {
+        try {
+            onPre$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("UiText.onPre", rtshop$t);
+        }
+    }
+
+    private static void onPre$safe(ScreenEvent.Render.Pre e) {
         flat = ours(e.getScreen());
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onPost(ScreenEvent.Render.Post e) {
+        try {
+            onPost$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("UiText.onPost", rtshop$t);
+        }
+    }
+
+    private static void onPost$safe(ScreenEvent.Render.Post e) {
         flat = false;
     }
 

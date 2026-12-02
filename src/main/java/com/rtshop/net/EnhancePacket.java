@@ -74,7 +74,7 @@ public final class EnhancePacket {
     }
 
     public static void handle(EnhancePacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> EnhanceFx.handle(msg)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("EnhancePacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> EnhanceFx.handle(msg))));
         ctx.get().setPacketHandled(true);
     }
 }

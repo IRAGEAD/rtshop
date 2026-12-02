@@ -24,7 +24,7 @@ public final class PlotListPacket {
     }
 
     public static void handle(PlotListPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.PlotBrowserScreen.onList(msg.json)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("PlotListPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.PlotBrowserScreen.onList(msg.json))));
         ctx.get().setPacketHandled(true);
     }
 }

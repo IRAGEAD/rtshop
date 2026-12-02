@@ -480,6 +480,14 @@ public final class Jobs {
 
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        try {
+            onPlayerTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Jobs.onPlayerTick", rtshop$t);
+        }
+    }
+
+    private static void onPlayerTick$safe(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.side.isClient() || !(event.player instanceof ServerPlayer sp)) {
             return;
         }
@@ -490,6 +498,14 @@ public final class Jobs {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        try {
+            onLogin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Jobs.onLogin", rtshop$t);
+        }
+    }
+
+    private static void onLogin$safe(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer sp) {
             applyAttributes(sp);
         }
@@ -498,6 +514,14 @@ public final class Jobs {
     /** 3.84: 손에 든 것이 바뀌면 바로 맞춘다 (지팡이를 들고 놓을 때 주문 위력 · 무기 보정이 0.5초를 기다리지 않게). */
     @SubscribeEvent
     public static void onEquipment(net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent event) {
+        try {
+            onEquipment$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Jobs.onEquipment", rtshop$t);
+        }
+    }
+
+    private static void onEquipment$safe(net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent event) {
         if (event.getEntity() instanceof ServerPlayer sp && !(sp instanceof net.minecraftforge.common.util.FakePlayer) && event.getSlot().getType() == net.minecraft.world.entity.EquipmentSlot.Type.HAND) {
             applyAttributes(sp);
         }
@@ -505,6 +529,14 @@ public final class Jobs {
 
     @SubscribeEvent
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        try {
+            onRespawn$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Jobs.onRespawn", rtshop$t);
+        }
+    }
+
+    private static void onRespawn$safe(PlayerEvent.PlayerRespawnEvent event) {
         if (event.getEntity() instanceof ServerPlayer sp) {
             applyAttributes(sp);
         }
@@ -512,12 +544,28 @@ public final class Jobs {
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        try {
+            onLogout$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Jobs.onLogout", rtshop$t);
+        }
+    }
+
+    private static void onLogout$safe(PlayerEvent.PlayerLoggedOutEvent event) {
         SESSIONS.remove(event.getEntity().getUUID());
         SENT_MINE.remove(event.getEntity().getUUID());
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
+        try {
+            onEntityInteract$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Jobs.onEntityInteract", rtshop$t);
+        }
+    }
+
+    private static void onEntityInteract$safe(PlayerInteractEvent.EntityInteract event) {
         if (event.getLevel().isClientSide() || !event.getTarget().getTags().contains(NPC_TAG)) {
             return;
         }

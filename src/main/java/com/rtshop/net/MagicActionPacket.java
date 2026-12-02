@@ -27,9 +27,9 @@ public final class MagicActionPacket {
 
     public static void handle(MagicActionPacket m, Supplier<NetworkEvent.Context> ctx) {
         var p = ctx.get().getSender();
-        ctx.get().enqueueWork(() -> {
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("MagicActionPacket", () -> {
             if (p != null) com.rtshop.magic.MagicGacha.handleAction(p, m.action, m.json);
-        });
+        }));
         ctx.get().setPacketHandled(true);
     }
 }

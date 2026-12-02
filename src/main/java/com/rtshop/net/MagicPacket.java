@@ -28,7 +28,7 @@ public final class MagicPacket {
     }
 
     public static void handle(MagicPacket m, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.MagicClient.receive(m.kind, m.json)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("MagicPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.MagicClient.receive(m.kind, m.json))));
         ctx.get().setPacketHandled(true);
     }
 }

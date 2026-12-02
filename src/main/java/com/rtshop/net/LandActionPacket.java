@@ -38,12 +38,12 @@ public final class LandActionPacket {
 
     public static void handle(LandActionPacket msg, Supplier<NetworkEvent.Context> ctx) {
         NetworkEvent.Context c = ctx.get();
-        c.enqueueWork(() -> {
+        c.enqueueWork(com.rtshop.util.Safe.task("LandActionPacket", () -> {
             ServerPlayer sender = c.getSender();
             if (sender != null) {
                 LandManager.handleAction(sender, msg.landId, msg.action, msg.text, msg.value);
             }
-        });
+        }));
         c.setPacketHandled(true);
     }
 }

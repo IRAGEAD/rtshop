@@ -320,6 +320,14 @@ public final class PlayerShops {
 
     @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent event) {
+        try {
+            onBreak$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("PlayerShops.onBreak", rtshop$t);
+        }
+    }
+
+    private static void onBreak$safe(BlockEvent.BreakEvent event) {
         if (event.getPlayer() instanceof ServerPlayer sp && event.getLevel().getBlockEntity(event.getPos()) instanceof PlayerShopBlockEntity be
                 && be.hasOwner() && !be.owner.equals(sp.getUUID()) && !LandManager.bypass(sp)) {
             event.setCanceled(true);

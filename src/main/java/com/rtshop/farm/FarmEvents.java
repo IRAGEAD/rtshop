@@ -206,6 +206,14 @@ public final class FarmEvents {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onPlace(BlockEvent.EntityPlaceEvent event) {
+        try {
+            onPlace$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("FarmEvents.onPlace", rtshop$t);
+        }
+    }
+
+    private static void onPlace$safe(BlockEvent.EntityPlaceEvent event) {
         if (!(event.getLevel() instanceof ServerLevel level) || !(event.getEntity() instanceof ServerPlayer sp)) {
             return;
         }
@@ -249,6 +257,14 @@ public final class FarmEvents {
 
     @SubscribeEvent
     public static void onNeighborNotify(BlockEvent.NeighborNotifyEvent event) {
+        try {
+            onNeighborNotify$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("FarmEvents.onNeighborNotify", rtshop$t);
+        }
+    }
+
+    private static void onNeighborNotify$safe(BlockEvent.NeighborNotifyEvent event) {
         if (!(event.getLevel() instanceof ServerLevel level)) {
             return;
         }
@@ -273,6 +289,14 @@ public final class FarmEvents {
 
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
+        try {
+            onServerTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("FarmEvents.onServerTick", rtshop$t);
+        }
+    }
+
+    private static void onServerTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase == TickEvent.Phase.END) {
             flushPending();
         }
@@ -305,6 +329,14 @@ public final class FarmEvents {
 
     @SubscribeEvent
     public static void onServerStopped(ServerStoppedEvent event) {
+        try {
+            onServerStopped$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("FarmEvents.onServerStopped", rtshop$t);
+        }
+    }
+
+    private static void onServerStopped$safe(ServerStoppedEvent event) {
         synchronized (PENDING) {
             PENDING.clear();
         }
@@ -315,6 +347,14 @@ public final class FarmEvents {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onRightClickCrop(PlayerInteractEvent.RightClickBlock event) {
+        try {
+            onRightClickCrop$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("FarmEvents.onRightClickCrop", rtshop$t);
+        }
+    }
+
+    private static void onRightClickCrop$safe(PlayerInteractEvent.RightClickBlock event) {
         FarmConfig cfg = FarmConfig.get();
         if (!cfg.rightClickHarvest || event.getHand() != InteractionHand.MAIN_HAND) {
             return;
@@ -462,7 +502,13 @@ public final class FarmEvents {
             Method setCost = cls.getMethod("setCostDurability", boolean.class);
             @SuppressWarnings({"unchecked", "rawtypes"})
             Class<Event> type = (Class) cls;
-            MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGH, false, type, e -> onSickle(e, getPos, getState, getSickle, setCost));
+            MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGH, false, type, e -> {
+                try {
+                    onSickle(e, getPos, getState, getSickle, setCost);
+                } catch (Throwable t) {
+                    com.rtshop.util.Safe.report("FarmEvents.onSickle", t);
+                }
+            });
             sickleCompat = true;
             RtShop.LOGGER.info("[rtshop] Kaleidoscope Cookery 낫 연동을 켰습니다.");
         } catch (ClassNotFoundException | NoSuchMethodException ex) {

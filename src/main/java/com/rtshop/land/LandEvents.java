@@ -111,6 +111,14 @@ public final class LandEvents {
 
     @SubscribeEvent
     public static void onServerStopped(ServerStoppedEvent event) {
+        try {
+            onServerStopped$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LandEvents.onServerStopped", rtshop$t);
+        }
+    }
+
+    private static void onServerStopped$safe(ServerStoppedEvent event) {
         LandManager.clearRuntime();
         LAST_MSG.clear();
         LAST_STORAGE.clear();
@@ -118,6 +126,14 @@ public final class LandEvents {
 
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        try {
+            onLogout$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LandEvents.onLogout", rtshop$t);
+        }
+    }
+
+    private static void onLogout$safe(PlayerEvent.PlayerLoggedOutEvent event) {
         UUID id = event.getEntity().getUUID();
         Borders.forget(id);
         LAST_MSG.remove(id);
@@ -130,6 +146,14 @@ public final class LandEvents {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onBreak(BlockEvent.BreakEvent event) {
+        try {
+            onBreak$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LandEvents.onBreak", rtshop$t);
+        }
+    }
+
+    private static void onBreak$safe(BlockEvent.BreakEvent event) {
         if (!(event.getPlayer() instanceof ServerPlayer sp) || !(event.getLevel() instanceof ServerLevel level)) {
             return;
         }
@@ -155,6 +179,14 @@ public final class LandEvents {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onPlace(BlockEvent.EntityPlaceEvent event) {
+        try {
+            onPlace$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LandEvents.onPlace", rtshop$t);
+        }
+    }
+
+    private static void onPlace$safe(BlockEvent.EntityPlaceEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer sp) || !(event.getLevel() instanceof ServerLevel level)) {
             return;
         }
@@ -226,6 +258,14 @@ public final class LandEvents {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onTrample(BlockEvent.FarmlandTrampleEvent event) {
+        try {
+            onTrample$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LandEvents.onTrample", rtshop$t);
+        }
+    }
+
+    private static void onTrample$safe(BlockEvent.FarmlandTrampleEvent event) {
         if (event.getLevel() instanceof ServerLevel level) {
             Land land = LandManager.guardAt(level, event.getPos());
             if (land != null && !(event.getEntity() instanceof ServerPlayer sp && allowed(sp, land, LandData.BREAK))) {
@@ -238,6 +278,14 @@ public final class LandEvents {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+        try {
+            onRightClickBlock$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LandEvents.onRightClickBlock", rtshop$t);
+        }
+    }
+
+    private static void onRightClickBlock$safe(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getEntity() instanceof ServerPlayer sp) || !(event.getLevel() instanceof ServerLevel level)) {
             return;
         }
@@ -301,6 +349,14 @@ public final class LandEvents {
     /** 양동이는 블록을 직접 겨누지 않아도 액체를 놓을 수 있어 따로 검사한다. */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
+        try {
+            onRightClickItem$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LandEvents.onRightClickItem", rtshop$t);
+        }
+    }
+
+    private static void onRightClickItem$safe(PlayerInteractEvent.RightClickItem event) {
         if (!(event.getEntity() instanceof ServerPlayer sp) || !(event.getLevel() instanceof ServerLevel level)) {
             return;
         }
@@ -331,6 +387,14 @@ public final class LandEvents {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onFillBucket(FillBucketEvent event) {
+        try {
+            onFillBucket$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LandEvents.onFillBucket", rtshop$t);
+        }
+    }
+
+    private static void onFillBucket$safe(FillBucketEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer sp) || !(event.getLevel() instanceof ServerLevel level)) {
             return;
         }
@@ -351,6 +415,14 @@ public final class LandEvents {
 
     @SubscribeEvent
     public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
+        try {
+            onEntityInteract$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LandEvents.onEntityInteract", rtshop$t);
+        }
+    }
+
+    private static void onEntityInteract$safe(PlayerInteractEvent.EntityInteract event) {
         if (event.getEntity() instanceof ServerPlayer sp && event.getLevel() instanceof ServerLevel level
                 && protectedEntity(event.getTarget())) {
             Land land = LandManager.guardAt(level, event.getTarget().blockPosition());
@@ -364,6 +436,14 @@ public final class LandEvents {
 
     @SubscribeEvent
     public static void onEntityInteractSpecific(PlayerInteractEvent.EntityInteractSpecific event) {
+        try {
+            onEntityInteractSpecific$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LandEvents.onEntityInteractSpecific", rtshop$t);
+        }
+    }
+
+    private static void onEntityInteractSpecific$safe(PlayerInteractEvent.EntityInteractSpecific event) {
         if (event.getEntity() instanceof ServerPlayer sp && event.getLevel() instanceof ServerLevel level
                 && protectedEntity(event.getTarget())) {
             Land land = LandManager.guardAt(level, event.getTarget().blockPosition());
@@ -377,6 +457,14 @@ public final class LandEvents {
 
     @SubscribeEvent
     public static void onAttack(AttackEntityEvent event) {
+        try {
+            onAttack$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LandEvents.onAttack", rtshop$t);
+        }
+    }
+
+    private static void onAttack$safe(AttackEntityEvent event) {
         if (event.getEntity() instanceof ServerPlayer sp && sp.level() instanceof ServerLevel level
                 && protectedEntity(event.getTarget())) {
             Land land = LandManager.guardAt(level, event.getTarget().blockPosition());
@@ -389,6 +477,14 @@ public final class LandEvents {
 
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
+        try {
+            onServerTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LandEvents.onServerTick", rtshop$t);
+        }
+    }
+
+    private static void onServerTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase == TickEvent.Phase.END) {
             PlotBrowser.tickJobs();
         }
@@ -402,6 +498,14 @@ public final class LandEvents {
 
     @SubscribeEvent
     public static void onSpawnCheck(net.minecraftforge.event.entity.living.MobSpawnEvent.SpawnPlacementCheck event) {
+        try {
+            onSpawnCheck$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LandEvents.onSpawnCheck", rtshop$t);
+        }
+    }
+
+    private static void onSpawnCheck$safe(net.minecraftforge.event.entity.living.MobSpawnEvent.SpawnPlacementCheck event) {
         if (monster(event.getEntityType()) && LandManager.inCastleZone(event.getLevel().getLevel(), event.getPos())) {
             event.setResult(Event.Result.DENY);
         }
@@ -409,6 +513,14 @@ public final class LandEvents {
 
     @SubscribeEvent
     public static void onFinalizeSpawn(net.minecraftforge.event.entity.living.MobSpawnEvent.FinalizeSpawn event) {
+        try {
+            onFinalizeSpawn$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LandEvents.onFinalizeSpawn", rtshop$t);
+        }
+    }
+
+    private static void onFinalizeSpawn$safe(net.minecraftforge.event.entity.living.MobSpawnEvent.FinalizeSpawn event) {
         var mob = event.getEntity();
         if (!(mob instanceof Enemy) && !monster(mob.getType())) {
             return;
@@ -427,6 +539,14 @@ public final class LandEvents {
 
     @SubscribeEvent
     public static void onExplosion(ExplosionEvent.Detonate event) {
+        try {
+            onExplosion$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LandEvents.onExplosion", rtshop$t);
+        }
+    }
+
+    private static void onExplosion$safe(ExplosionEvent.Detonate event) {
         if (!LandConfig.get().protectFromExplosions || !(event.getLevel() instanceof ServerLevel level)) {
             return;
         }
@@ -437,6 +557,14 @@ public final class LandEvents {
 
     @SubscribeEvent
     public static void onPiston(PistonEvent.Pre event) {
+        try {
+            onPiston$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LandEvents.onPiston", rtshop$t);
+        }
+    }
+
+    private static void onPiston$safe(PistonEvent.Pre event) {
         if (!LandConfig.get().protectFromPistons) {
             return;
         }
@@ -482,6 +610,14 @@ public final class LandEvents {
 
     @SubscribeEvent
     public static void onContainerOpen(PlayerContainerEvent.Open event) {
+        try {
+            onContainerOpen$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LandEvents.onContainerOpen", rtshop$t);
+        }
+    }
+
+    private static void onContainerOpen$safe(PlayerContainerEvent.Open event) {
         if (!(event.getEntity() instanceof ServerPlayer sp) || !(sp.level() instanceof ServerLevel level)) {
             return;
         }
@@ -509,6 +645,14 @@ public final class LandEvents {
 
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        try {
+            onPlayerTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LandEvents.onPlayerTick", rtshop$t);
+        }
+    }
+
+    private static void onPlayerTick$safe(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer sp)
                 || !(sp.level() instanceof ServerLevel level)) {
             return;

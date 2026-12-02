@@ -59,7 +59,7 @@ public final class BorderPacket {
     }
 
     public static void handle(BorderPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.BorderRenderer.set(msg.shapes)));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("BorderPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.rtshop.client.BorderRenderer.set(msg.shapes))));
         ctx.get().setPacketHandled(true);
     }
 }

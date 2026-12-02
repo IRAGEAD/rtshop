@@ -83,6 +83,14 @@ public final class EnhanceClient {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onTooltip(ItemTooltipEvent e) {
+        try {
+            onTooltip$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EnhanceClient.onTooltip", rtshop$t);
+        }
+    }
+
+    private static void onTooltip$safe(ItemTooltipEvent e) {
         ItemStack s = e.getItemStack();
         int lv = Enhance.level(s);
         List<Component> tip = e.getToolTip();
@@ -131,6 +139,14 @@ public final class EnhanceClient {
      */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onTooltipGather(net.minecraftforge.client.event.RenderTooltipEvent.GatherComponents e) {
+        try {
+            onTooltipGather$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EnhanceClient.onTooltipGather", rtshop$t);
+        }
+    }
+
+    private static void onTooltipGather$safe(net.minecraftforge.client.event.RenderTooltipEvent.GatherComponents e) {
         if (gathering) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
@@ -227,6 +243,14 @@ public final class EnhanceClient {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onTooltipRender(net.minecraftforge.client.event.RenderTooltipEvent.Pre e) {
+        try {
+            onTooltipRender$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EnhanceClient.onTooltipRender", rtshop$t);
+        }
+    }
+
+    private static void onTooltipRender$safe(net.minecraftforge.client.event.RenderTooltipEvent.Pre e) {
         ItemStack s = e.getItemStack();
         if (s.isEmpty()) {
             // 아이템 없이 글줄만 그리는 설명 창: 강화 모루 위 장비의 것이면 막는다 (장면의 모루가 이렇게 그린다)

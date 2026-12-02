@@ -22,6 +22,14 @@ public final class LeaderboardClient {
 
     @SubscribeEvent
     public static void onHighlight(RenderHighlightEvent.Block event) {
+        try {
+            onHighlight$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LeaderboardClient.onHighlight", rtshop$t);
+        }
+    }
+
+    private static void onHighlight$safe(RenderHighlightEvent.Block event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || event.getTarget() == null) return;
         if (mc.level.getBlockState(event.getTarget().getBlockPos()).getBlock() instanceof LeaderboardBlock) {

@@ -220,6 +220,14 @@ public final class FantasyQuestsOff {
 
     @SubscribeEvent
     public static void onStarted(ServerStartedEvent event) {
+        try {
+            onStarted$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("FantasyQuestsOff.onStarted", rtshop$t);
+        }
+    }
+
+    private static void onStarted$safe(ServerStartedEvent event) {
         apply(event.getServer(), false);
         applyWorld(event.getServer());
     }

@@ -83,6 +83,14 @@ public final class EnhanceTool {
     @SubscribeEvent
     public static void onBreakSpeed(PlayerEvent.BreakSpeed event) {
         try {
+            onBreakSpeed$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EnhanceTool.onBreakSpeed", rtshop$t);
+        }
+    }
+
+    private static void onBreakSpeed$safe(PlayerEvent.BreakSpeed event) {
+        try {
             float f = speedFactor(event.getEntity(), event.getState());
             if (f != 1F) event.setNewSpeed(event.getNewSpeed() * f);
         } catch (Throwable ignored) {
@@ -97,6 +105,14 @@ public final class EnhanceTool {
     /** 블록을 캔다 (닳기 직전): 굴림이 맞으면 이 틱의 끝에 닳은 만큼을 되돌리게 적어 둔다. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onBreak(BlockEvent.BreakEvent event) {
+        try {
+            onBreak$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EnhanceTool.onBreak", rtshop$t);
+        }
+    }
+
+    private static void onBreak$safe(BlockEvent.BreakEvent event) {
         try {
             if (event.isCanceled() || !(event.getPlayer() instanceof ServerPlayer sp) || sp.isCreative()) return;
             ItemStack s = sp.getMainHandItem();
@@ -135,6 +151,14 @@ public final class EnhanceTool {
 
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
+        try {
+            onServerTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("EnhanceTool.onServerTick", rtshop$t);
+        }
+    }
+
+    private static void onServerTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase == TickEvent.Phase.END) settle();
     }
 }

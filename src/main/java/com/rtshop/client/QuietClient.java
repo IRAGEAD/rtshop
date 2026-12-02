@@ -35,6 +35,14 @@ public final class QuietClient {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ClientTickEvent event) {
+        try {
+            onTick$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("QuietClient.onTick", rtshop$t);
+        }
+    }
+
+    private static void onTick$safe(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.options == null) return;
@@ -88,6 +96,14 @@ public final class QuietClient {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onOpen(ScreenEvent.Opening event) {
+        try {
+            onOpen$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("QuietClient.onOpen", rtshop$t);
+        }
+    }
+
+    private static void onOpen$safe(ScreenEvent.Opening event) {
         try {
             if (event.getNewScreen() != null && ClientConfig.get().noAbyssJournal && ABYSS_JOURNAL.equals(event.getNewScreen().getClass().getName())) {
                 event.setCanceled(true);

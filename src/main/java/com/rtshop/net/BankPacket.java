@@ -30,12 +30,12 @@ public final class BankPacket {
 
     public static void handle(BankPacket msg, Supplier<NetworkEvent.Context> ctx) {
         NetworkEvent.Context c = ctx.get();
-        c.enqueueWork(() -> {
+        c.enqueueWork(com.rtshop.util.Safe.task("BankPacket", () -> {
             ServerPlayer sender = c.getSender();
             if (sender != null) {
                 ShopServer.handleBank(sender, msg.deposit, msg.amount);
             }
-        });
+        }));
         c.setPacketHandled(true);
     }
 }

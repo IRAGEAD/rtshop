@@ -598,6 +598,14 @@ public final class Dialogue {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onInteract(PlayerInteractEvent.EntityInteract event) {
+        try {
+            onInteract$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Dialogue.onInteract", rtshop$t);
+        }
+    }
+
+    private static void onInteract$safe(PlayerInteractEvent.EntityInteract event) {
         if (event.getLevel().isClientSide() || !(event.getEntity() instanceof ServerPlayer p)) return;
         if (BYPASS.contains(p.getUUID())) return;
         String key = QuestManager.npcKey(event.getTarget());

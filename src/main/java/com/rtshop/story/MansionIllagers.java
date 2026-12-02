@@ -29,6 +29,14 @@ public final class MansionIllagers {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onJoin(EntityJoinLevelEvent event) {
+        try {
+            onJoin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("MansionIllagers.onJoin", rtshop$t);
+        }
+    }
+
+    private static void onJoin$safe(EntityJoinLevelEvent event) {
         if (!enabled || !(event.getLevel() instanceof ServerLevel level)) return;
         Entity e = event.getEntity();
         ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
