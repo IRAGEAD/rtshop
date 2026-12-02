@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-12-02 낮 — 3.94.5 까지 배포: 술 · 칵테일 이윤을 다른 음식 수준으로(통 수고비 50→20 G · 마진 15→5%) · 보스의 주문 두루마리 제거 · 인챈트 테이블은 누르는 순간 막기 / 3.94.4: 인챈트를 직접 만드는 길 막기(테이블 · 주민 거래 · 모루) · 다이아몬드 숫돌을 마을 기본값에 · 검토 보고(docs/review_3944.md) / 3.94.3: 장비 상인에 거친 진사 · 거친 청금석 / 3.94.2: 조사대 나침반 · 수달 같은 펫 생물 / 3.94.1: 낚시 · 채집 · 야생 상자의 책과 인챈트 물건 제거, 햄스터 / 3.94.0: online-mode 를 바꿔도 플레이어 기록이 따라오게)
+# 이어받기 안내 (2026-12-02 오후 — 3.94.6 까지 배포: 전체 오류 검토(docs/review_3946.md) — 안전망(Safe: 처리기 · 패킷 · 쓰기 동작의 예외가 서버를 끄지 않게) · 기록 지킴이(DataGuard: rtshop_*.dat 백업 · 깨진 파일 되돌리기 · 깨진 설정 알림) · 가라앉은 성채의 시작 조각 고침 · 전용 서버 로그의 스킬 오류 / 3.94.5: 술 · 칵테일 이윤 · 보스의 주문 두루마리 제거 / 3.94.4: 인챈트를 직접 만드는 길 막기 · 검토 보고(docs/review_3944.md) / 3.94.3 ~ 3.94.0 은 4절)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -10,7 +10,8 @@
 
 [먼저 읽을 것]
 1. docs/HANDOFF.md — 1절 약속, 2절 올리는 법(시험 · 배포 · jar 받기), 3절 글 생성기, 4절 지금 상태, 7절 함정
-2. docs/worklist.md — 요청 기록 (맨 아래가 최신: 「12-02 낮 요청」 = 3.94.5)
+2. docs/worklist.md — 요청 기록 (맨 아래가 최신: 「12-02 오후 요청」 = 3.94.6)
+2-0. docs/review_3946.md — 전체 오류 검토 (RV-3): 고친 것 · 다른 모드의 오류 분류 · 내가 직접 볼 것
 2-1. docs/review_3931.md — 오류가 나기 쉬운 곳 열 가지와 검토 결과 (RV-1)
 3-0. docs/story_s1_plan.md — S-1 (3.91.0) 에서 이야기를 어떻게 바꿨는지 (4절 = 실제로 쓴 것)
 3. docs/review_checklist.md — 내가 직접 확인할 목록
@@ -26,7 +27,7 @@
 - 보조 에이전트는 쓰지 마. 칭호 패시브 수치 상향은 취소된 요청이야.
 
 [지금 상태]
-- 배포된 것은 3.94.5 까지야 (main · v5). 3.94.5 = 술 · 칵테일의 이윤을 다른 음식 수준으로 낮춤(내가 고른 「술과 칵테일 함께」: 통에서 익히는 술의 수고비 50 → 20 G · 마진 15 → 5%, 셰이커는 그대로 — 익힌 술 한 병 +53 → 약 +20~50 G, 칵테일 한 잔 +220~400 → 약 +70~220 G) + 보스가 주문 두루마리를 떨어뜨리지 않음(Dead King 이 주던 것) + 인챈트 테이블은 누르는 순간 서버에서 막음. 황금 물고기 배율 · 스킨 · 히든 직업 · 진사 매입가는 그대로 두기로 했어. 3.94.4 = 인챈트 테이블 · 주민의 인챈트 북 거래 · 모루로 인챈트 옮기기를 막음(내가 고른 것) + 다이아몬드 숫돌을 마을에서 누구나 쓰는 블록의 기본값에 추가 + 검토 보고(docs/review_3944.md — 내가 아직 골라야 할 것이 적혀 있어). 3.94.3 = 장비 상인의 광물 칸에 거친 진사(240 G) · 거친 청금석(48 G) 추가 (64개 납품 뒤 구매). 3.94.2 = 조사대 나침반이 이미 다녀온 곳도 퀘스트를 끝낼 때까지 다시 가리킴, 수달 같은 펫 모드 · 펫 뽑기의 생물은 이미 세계에 있던 야생의 것도 불러올 때 지움. 3.94.1 = 낚시 · 물물교환 · 선물 · 고고학에서 인챈트 북 · 스킬북 · 모드 장비가 안 나오고(낚시에서는 낚시와 관계없는 모드 아이템도), 야생의 상자 · 낚시에서 인챈트가 붙은 물건이 안 나오고, 햄스터가 야생으로 남지 않게 함. 3.94.0 = server.properties 의 online-mode 를 바꿔도(나는 인증이 안 되는 친구 때문에 false 로 바꿨어) 서버가 켜질 때 플레이어 기록이 새 UUID 로 따라오게 함 — 다시 true 로 돌려도 거꾸로 따라옴. 3.93.2 = 서버가 켜질 때 옛 월드의 좌표(강화 모루 · 룬 제단 · 나선 비경의 문)를 가려내 풀고, 마을의 기준 자리가 땅속 · 허공이면 운영자에게 알림 + 오류가 나기 쉬운 곳 검토. 3.93.1 = 직업 선행 퀘스트의 조작 안내를 내가 고른 「나. 말과 조작을 나눔」으로 (스승의 말에는 키 · 클릭이 없고, 조작은 짧은 도움말 줄). 그 앞 12-01 낮의 3.93.0:
+- 배포된 것은 3.94.6 까지야 (main · v5). 3.94.6 = 전체 오류 검토(RV-3)에서 고친 것: ① 안전망 — RT Shop 의 처리 코드에서 오류가 나도 서버가 꺼지거나 접속이 끊기지 않고, 운영자에게 노란 글로 알리고 logs/rtshop-errors.log 에 적음 (/rtshop errors) ② 기록 지킴이 — 소지금 · 토지 · 퀘스트 같은 기록 파일을 30분마다 <월드>/data/rtshop_backup 에 백업하고, 켤 때 깨진 파일은 백업으로 되돌림. 문법이 깨진 설정 파일(json)은 운영자에게 알림 ③ 「가라앉은 성채」(말쿠트)가 대부분의 자리에서 지어지지 않던 문제(그 모드의 자료 문제)를 고침 — 새로 만들어지는 땅부터 ④ 전용 서버 로그에 찍히던 스킬 오류 180여 줄. 밸런스 수치는 바꾸지 않았어. 3.94.5 = 술 · 칵테일의 이윤을 다른 음식 수준으로 낮춤(내가 고른 「술과 칵테일 함께」: 통에서 익히는 술의 수고비 50 → 20 G · 마진 15 → 5%, 셰이커는 그대로 — 익힌 술 한 병 +53 → 약 +20~50 G, 칵테일 한 잔 +220~400 → 약 +70~220 G) + 보스가 주문 두루마리를 떨어뜨리지 않음(Dead King 이 주던 것) + 인챈트 테이블은 누르는 순간 서버에서 막음. 황금 물고기 배율 · 스킨 · 히든 직업 · 진사 매입가는 그대로 두기로 했어. 3.94.4 = 인챈트 테이블 · 주민의 인챈트 북 거래 · 모루로 인챈트 옮기기를 막음(내가 고른 것) + 다이아몬드 숫돌을 마을에서 누구나 쓰는 블록의 기본값에 추가 + 검토 보고(docs/review_3944.md — 내가 아직 골라야 할 것이 적혀 있어). 3.94.3 = 장비 상인의 광물 칸에 거친 진사(240 G) · 거친 청금석(48 G) 추가 (64개 납품 뒤 구매). 3.94.2 = 조사대 나침반이 이미 다녀온 곳도 퀘스트를 끝낼 때까지 다시 가리킴, 수달 같은 펫 모드 · 펫 뽑기의 생물은 이미 세계에 있던 야생의 것도 불러올 때 지움. 3.94.1 = 낚시 · 물물교환 · 선물 · 고고학에서 인챈트 북 · 스킬북 · 모드 장비가 안 나오고(낚시에서는 낚시와 관계없는 모드 아이템도), 야생의 상자 · 낚시에서 인챈트가 붙은 물건이 안 나오고, 햄스터가 야생으로 남지 않게 함. 3.94.0 = server.properties 의 online-mode 를 바꿔도(나는 인증이 안 되는 친구 때문에 false 로 바꿨어) 서버가 켜질 때 플레이어 기록이 새 UUID 로 따라오게 함 — 다시 true 로 돌려도 거꾸로 따라옴. 3.93.2 = 서버가 켜질 때 옛 월드의 좌표(강화 모루 · 룬 제단 · 나선 비경의 문)를 가려내 풀고, 마을의 기준 자리가 땅속 · 허공이면 운영자에게 알림 + 오류가 나기 쉬운 곳 검토. 3.93.1 = 직업 선행 퀘스트의 조작 안내를 내가 고른 「나. 말과 조작을 나눔」으로 (스승의 말에는 키 · 클릭이 없고, 조작은 짧은 도움말 줄). 그 앞 12-01 낮의 3.93.0:
   보스 드랍에서도 인챈트 북 · Epic Fight 스킬북 제거 + 나선 비경 문을 짓거나 고쳐서 여는 명령어(/rtshop abyss portal build)와 설치 안내
   + 히든 직업 점검(도구를 잃으면 스승에게서 다시 받기) + 새 모드 3개(Fancy World Animations · Punchy! x Tiny Takeover · Cinematic Cookery) 확인
 - 새 모드 3개는 **클라이언트에만** 넣어야 해 (Cinematic Cookery 는 전용 서버에 넣으면 서버가 켜지지 않아). 시험 목록은 .github/scripts/pack_extra.json.
@@ -37,9 +38,10 @@
 - 이미 정한 것 (다시 묻지 마): 히든 직업 · 황금 물고기 배율 · 진사 매입가 · 스킨은 지금 그대로. 인챈트를 얻는 길은 모두 막기("다"). 술 · 칵테일은 「술과 칵테일 함께」 낮추기. 보스의 주문 두루마리는 제거.
 - 서버는 인증이 안 되는 친구 때문에 online-mode=false 로 돌리고 있어 (닉네임만 알면 누구나 그 사람으로 들어올 수 있다는 것은 들었어 — 친구 문제가 풀리면 true 로 돌릴게, 기록은 3.94.0 이 따라 옮겨 줘).
 - 마을은 MCA Selector 로 새 월드의 같은 좌표에 옮겼어 (방법 · 유의점 docs/town_transplant.md).
-- 새 작업은 main 에서 새 가지 v5-next56 을 만들어서 해 줘.
+- 오류가 났다는 노란 글(「⚠ 오류를 막았습니다 …」)을 보면 logs/rtshop-errors.log 파일을 줄게. 그 파일로 원인을 찾아 줘.
+- 새 작업은 main 에서 새 가지 v5-next57 을 만들어서 해 줘.
 - 기본 시험의 화면 점검에서 늘 나오는 실패 5건(강화 룬 판 1건 · 마법 뽑기 4건)은 모드가 없는 환경이라 생기는 것이니 그대로 둬.
-- 모드팩 전체 시험의 화면 점검은 가끔 한 건이 시간 때문에 떨어져 (12-02 에는 「탈출권을 손에 듦」 · 「진홍의 달」 이 한 번씩, 12-01 에 「녹인 항해일지」 읽기 창 · 「진홍의 달」 기력 유지가 한 번씩 — 다시 돌리면 통과). 같은 항목이 두 번 연달아 떨어질 때만 원인을 찾아 줘.
+- 모드팩 전체 시험의 화면 점검은 가끔 한 건이 시간 때문에 떨어져 (12-02 에는 「탈출권을 손에 듦」 · 「진홍의 달」 · 「탈출 뒤에도 세계가 돈다」 가 한 번씩, 12-01 에 「녹인 항해일지」 읽기 창 · 「진홍의 달」 기력 유지가 한 번씩 — 다시 돌리면 통과). 같은 항목이 두 번 연달아 떨어질 때만 원인을 찾아 줘.
 
 [이번에 할 일]
 (내가 여기에 직접 적을게. 이 줄이 그대로 남아 있으면 아직 정하지 않은 것이니, 무엇을 할지 먼저 물어봐 줘.)
@@ -63,7 +65,7 @@
 ## 2. 저장소와 올리는 법
 
 - 저장소: GitHub `IRAGEAD/rtshop` (Forge 1.20.1 모드 "RT Shop"). 배포 가지 **main** (v5 는 main 과 같게 맞춰 둠).
-- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만, 3.92.0 = v5-next44, 3.92.1 = v5-next45, 3.92.2 = v5-next46, 3.93.0 = v5-next47, 3.93.1 = v5-next48, 3.93.2 = v5-next49, 3.94.0 = v5-next50, 3.94.1 = v5-next51, 3.94.2 = v5-next52, 3.94.3 = v5-next53, 3.94.4 = v5-next54, 3.94.5 = v5-next55 → 다음은 v5-next56. v5-test-noextra 는 비교 시험용 가지 — main 에 합치지 않는다).
+- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만, 3.92.0 = v5-next44, 3.92.1 = v5-next45, 3.92.2 = v5-next46, 3.93.0 = v5-next47, 3.93.1 = v5-next48, 3.93.2 = v5-next49, 3.94.0 = v5-next50, 3.94.1 = v5-next51, 3.94.2 = v5-next52, 3.94.3 = v5-next53, 3.94.4 = v5-next54, 3.94.5 = v5-next55, 3.94.6 = v5-next56 → 다음은 v5-next57. v5-test-noextra 는 비교 시험용 가지 — main 에 합치지 않는다).
   시험이 다 통과하면 `git fetch origin main && git merge-base --is-ancestor FETCH_HEAD HEAD && git push origin HEAD:main` (main 이 조상인지 먼저 확인), 그다음 `git push origin HEAD:v5`.
 - 커밋 메시지 끝에는 그 세션이 알려 주는 귀속 줄(Co-Authored-By …, Claude-Session …)을 붙입니다.
 - **시험(CI)**: `.github/workflows/build.yml` — build(기본 서버·클라이언트 자체 점검, 약 12분) · integration · inspect · fullpack(모드팩 전체에서 점검 + 스크린샷, 약 30~40분).
@@ -104,6 +106,24 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(12-02 오후) 3.94.6 — RV-3 · SG-1 · DG-2 · MK-1** (worklist 「12-02 오후 요청」, 작업 가지 v5-next56, 시험 Test3946, 보고 docs/review_3946.md). 사용자 14:04 "모드팩의 그 어느 부분에서도 오류가 나오지 않도록 전체적인 검토".
+  **CI 에 로그 검토 단계**: fullpack 의 「Whole-pack log review」 가 서버 자체 점검 로그 · 점검 속성 없이 켠 진짜 서버 로그(uuid.log) · 클라이언트 로그의 **예외 묶음**을 `logs/review.txt` 로 모은다 (`.github/scripts/log_review.py`:
+  1 com.rtshop 이 스택에 든 것 · 2 RT Shop 이 남긴 경고 · 3 틱/패킷/이벤트 종류 · 4 그 밖의 ERROR · 5 스택이 달린 WARN). `logs/server-summary.txt` 는 전용 서버 로그의 줄 수 요약 (전에는 클라이언트만 셌다).
+  **SG-1 안전망** `util/Safe`: `report(자리, 예외)` (자리마다 수 · 처음 한 번은 스택째 로그 + `logs/rtshop-errors.log` + 운영자 알림, 그 뒤는 1분에 한 줄) · `task(자리, 일)` · `/rtshop errors` · `total()`.
+  `tools/add_safe.py` 가 ① @SubscribeEvent 처리기(Forge 버스, 415개)를 `이름` = try/catch 껍데기 + `이름$safe` = 원래 몸통으로 나누고 ② 패킷의 `enqueueWork(일)` 을 `enqueueWork(Safe.task("클래스", 일))` 로 (56개)
+  ③ 아이템 · 블록 · NPC 의 use · useOn · finishUsingItem · mobInteract 를 같은 식으로 (33개, 실패하면 PASS / 원래 물건을 돌려줌) 감싼다. **새 처리기를 더했으면 `python3 tools/add_safe.py`** — 빌드가 `--check` 로 빠진 것을 잡는다.
+  감싸지 않는 것: 모드 버스(Bus.MOD), test/ · Client*Test*, Safe 자신, 화면(Screen) · 렌더러 · 엔티티 틱 · 메뉴. 자체 점검(Test3946.clean)과 화면 점검의 끝(ClientSelfTest.finish)은 `Safe.total() == 0` 을 본다 → 삼킨 오류는 점검을 실패시킨다.
+  **DG-2 기록 지킴이** `rules/DataGuard`: ServerAboutToStart(LOWEST — UuidMigrate · PlayerWipe 뒤)에 `<월드>/data/rtshop_*.dat` 를 `NbtIo.readCompressed` 로 읽어 보고, 깨졌으면 `data/rtshop_backup/<이름>.broken-<시각>.dat` 로 치운 뒤 가장 새 읽히는 백업을 되돌린다 (운영자 알림).
+  30분마다(ServerTick) · ServerStopped 에 읽히는 파일을 `<이름>.1 ~ 3.dat` + `<이름>.day-YYYYMMDD.dat`(5일)로 돌린다 (크기 · 고친 때가 같으면 건너뜀). 제자리 파일이 없는 이름의 백업은 `old-<시각>/` 으로 (플레이어 초기화가 되살아나지 않게).
+  ServerStarted 에 `config/rtshop/**.json`(export · generated 제외)의 문법을 읽어 보고 깨진 파일을 운영자 접속 때 · `/rtshop errors` 에 알린다 (로더들은 원래도 깨진 파일을 덮어쓰지 않고 기본값으로 돈다).
+  **MK-1 가라앉은 성채**: fdbosses 3.2 의 `MalkuthArenaStructure` 는 `JigsawPlacement.addPieces(…, Optional.of("fdbosses:malkuth_arena_part_1"), …)` 로 시작 직소를 요구하는데 시작 풀 `fdbosses:malkuth_arena` 에 조각 16개가 모두 있어 아무 조각이나 뽑힌다
+  (그 직소는 part_1 에만 있다 — ci-inspect 의 `start-jigsaws.txt`, `.github/scripts/inspect_3946.py`). → `StructureRarity.fixStarts` 가 config/rtshop/generated 데이터팩에 `data/fdbosses/worldgen/structure/malkuth_arena.json`(start_pool = rtshop:start/fdbosses_malkuth_arena) 과
+  `data/rtshop/worldgen/template_pool/start/fdbosses_malkuth_arena.json`(part_1 하나)을 쓴다. structures.json 의 `fixStartPieces`(기본 true), 목록은 `START_FIX`. 간격(structure_set)은 건드리지 않았다. 새 땅에만.
+  Test3946.structures: 단계별 건축물 23곳을 `/place structure` 와 같은 길(`Structure.generate`)로 짜 보고(블록은 놓지 않음), 성채는 12곳 모두 지어지는지.
+  **전용 서버 로그**: `MagicSkills.skillId` 가 `skill.getClass().getMethod(…)` 로 스킬 클래스마다 공개 메서드의 형을 읽게 해 화면 쪽 형(SkillBookScreen · KeyMapping)을 못 찾는 오류가 스킬마다 2줄 (설정 파일이 없는 첫 실행 · 다시 읽기 때) → 바탕 클래스 `yesman.epicfight.skill.Skill` 의 `getRegistryName` 을 한 번 찾아 쓰고, 다음은 등록부.
+  **정적 감사 (문제 0)**: 자원 JSON 문법 · 언어 열쇠(ko 2335 = en 2335, 코드가 쓰는 열쇠 빠짐 0, 자리 표시 수 같음) · 코드/모델/블록 상태/소리가 가리키는 파일 · 등록한 아이템 56개의 모델과 이름 · audit_story · story_check · speech.
+  시험 (run 46820687765): 기본 1154 통과 · 전체 모드팩 서버 1252 통과 · 화면 398 통과 · 셰이더 10 통과. 전용 서버 로그의 ERROR 224 → 74줄. 평평한 시험 월드에서 23곳 가운데 못 짓는 것은 fdbosses:geburah_arena(엔드의 허공 위에만) · mowziesmobs 의 세 곳(제 지형에만).
+  **그대로 둔 것**: 잡화점 배 목록의 smallships:oak_rowboat · oak_war_galley 는 이 모드팩의 Small Ships 판에 없다 (경고 2줄, 나머지 7종은 팔림). 다른 모드의 오류 줄 분류는 review_3946.md 6절.
 - **(12-02 낮) 3.94.5 — CK-1 · DK-1 · IC-1** (worklist 「12-02 낮 요청」, 작업 가지 v5-next55, 시험 Test3945). 사용자 11:17 의 답: 칵테일 낮추기 · Dead King 두루마리 제거 / 황금 물고기 · 스킨은 그대로.
   **CK-1 술 · 칵테일 이윤** (물어서 고른 「술과 칵테일 함께」): `PricingConfig` 의 `kaleidoscope_tavern:barrel` 기본값을 마진 0.15 → 0.05 · 수고비 50 → 20 G (`BARREL_MARGIN` · `BARREL_LABOR`), 셰이커는 그대로(0.05 · 40 G). pricing.json 은 FILE_VERSION 4 — `migrateBarrel` 이 **옛 기본값(0.15 · 50)일 때만** 한 번 옮기고 운영자가 바꾼 값은 둔다.
   원인: 셰이커 조리법은 색 태그(`kaleidoscope_tavern:cocktail_ingredient_red` 등)의 **익힌 술 3병**을 재료로 쓴다 → 칵테일 값 = Σ(술 3병의 값) × 1.05 + 40 인데 술 한 병마다 수고비 50 G 와 마진 15% 가 이미 들어 있어 세 번 겹쳤다.
@@ -789,6 +809,16 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 - 강화 정보 창의 "+13% → +17%" 는 모드팩 전체의 스크린샷(81_enhance_ready.png)에서 더하기표가 제대로 보이는 것을 확인.
 
 ## 7. 알아 둘 함정
+
+- **12-02 (3.94.6) 에서 배운 것**:
+  - **Forge 이벤트 처리기의 예외는 다시 던져진다** (틱 = 서버 종료, 로그인 = 그 사람 접속 불가). **`enqueueWork` 의 예외는 조용히 사라진다** (CompletableFuture). 둘 다 `Safe` 로 감쌌다 — 새 처리기 · 패킷을 더하면 `python3 tools/add_safe.py` (빌드의 `--check` 가 막는다).
+    처리기 서명은 한 줄 `public [static] void 이름(이벤트 e) {` 꼴이어야 도구가 감싼다 (다르면 "모양이 달라 감싸지 못함" 으로 빌드가 멈춘다).
+  - **다른 모드 객체에 `obj.getClass().getMethod(…)` 를 쓰면** 자바가 그 클래스의 모든 공개 메서드의 형을 읽는다 → 전용 서버에서 화면 쪽 형이 서명에 든 클래스는 오류 줄을 쏟는다. 바탕 클래스 · 인터페이스에서 메서드를 한 번 찾아 둔다.
+  - **구조물이 "가끔" 안 지어지는 까닭은 시작 풀일 수 있다**: 바닐라 `JigsawPlacement.addPieces` 는 시작 풀에서 조각을 무작위로 하나 뽑고, start_jigsaw_name 이 그 조각에 없으면 오류 한 줄만 남기고 포기한다 (다시 뽑지 않는다).
+    모드의 조각(nbt) 안 직소 이름은 `.github/scripts/inspect_3946.py` 가 뽑는다. 구조물이 지어지는지는 `Structure.generate(…)` + `isValid()` 로 서버 점검에서 볼 수 있다 (평평한 시험 월드에서도 23곳 가운데 지어지는 것 · 안 지어지는 것은 selftest 의 info 줄).
+  - **1.20.1 의 SavedData 는 제자리에 덮어쓴다** (임시 파일 → 바꿔치기가 아니다). 잘린 파일은 "Error loading saved data" 한 줄 뒤 빈 기록이 된다 → DataGuard. 월드 data 폴더를 다루는 새 코드는 `rtshop_backup/` 을 건드리지 않게.
+  - 전용 서버의 로그는 `ci-fullpack-screenshots` 의 `logs/review.txt` (예외 묶음) · `logs/server-summary.txt` 로 본다. 새 판을 낼 때 1번(스택에 com.rtshop) · 2번(RT Shop 이 남긴 경고) 묶음이 늘지 않았는지 본다.
+  - 실행 두 개가 같은 가지에서 돌면 ci-fullpack-screenshots 를 서로 덮어쓴다 — 앞 실행의 결과를 받은 뒤에 다음 전체 시험을 돌린다 (컴파일만 볼 때는 `-f fullpack=false`).
 
 - **12-02 (3.94.5) 에서 배운 것**:
   - **칵테일(셰이커)의 재료는 아이템이 아니라 색 태그의 익힌 술 3병**이다 → 통(barrel)의 수고비 · 마진을 바꾸면 칵테일 값이 세 배로 따라 움직인다. 칵테일만 따로 움직이려면 셰이커 쪽 값을 만진다.

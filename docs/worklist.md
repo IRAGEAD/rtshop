@@ -1701,3 +1701,6 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - DG-2 (RV-3 에서 찾음) 기록 지킴이: 1.20.1 은 data/*.dat 를 제자리에 덮어써서 쓰는 도중 꺼지면 파일이 잘리고 다음에 빈 기록으로 시작한다 → rules/DataGuard 가 켜질 때 rtshop_*.dat 를 읽어 보고 깨졌으면 백업으로 되돌림, 30분마다 · 꺼진 뒤 data/rtshop_backup 에 3벌 + 날짜별 5일. config/rtshop 의 문법이 깨진 json 은 운영자에게 알림.
 - (RV-3 에서 찾음) 전용 서버 로그: 마법 뽑기가 스킬 ID 를 찾을 때 스킬 클래스마다 getMethod 를 불러 화면 쪽 형을 읽으려다 오류 180여 줄 (동작은 멀쩡) → 바탕 클래스에서 한 번 찾은 메서드 · 등록부를 먼저.
 - MK-1 (RV-3 에서 찾음) 「가라앉은 성채」(fdbosses:malkuth_arena): 시작 풀에 조각 16개가 모두 들어 있어 아무 조각이나 시작으로 뽑고, part_1 이 아니면 "No starting jigsaw" 로 지어지지 않음 (로그로 확인, ci-inspect 의 start-jigsaws.txt). 2 · 3장이 찾아가는 건축물 → StructureRarity.fixStarts 가 시작 풀을 part_1 하나로 바꾼 설정을 데이터팩에 얹음 (structures.json fixStartPieces, 새 땅에만).
+- ✔ **3.94.6 로 배포 (12-02 오후)**: RV-3 보고 docs/review_3946.md. SG-1 안전망(처리기 415 · 패킷 56 · 쓰기 동작 33, /rtshop errors, logs/rtshop-errors.log) · DG-2 기록 지킴이(data/rtshop_backup, 깨진 설정 알림) · MK-1 가라앉은 성채의 시작 풀 · 전용 서버 로그의 스킬 오류. CI 에 전용 서버 로그 검토 단계(logs/review.txt). 수치는 바꾸지 않음.
+  시험 run 46820687765: 기본 1154 · 모드팩 서버 1252 · 화면 398 · 셰이더 10 모두 통과. 그대로 둔 것: smallships 의 없는 배 2종(경고만), 다른 모드의 오류 줄(분류는 보고 6절).
+- 사용자가 볼 것: 새 월드에서 나침반이 가라앉은 성채를 가리키는지 · 노란 「⚠ 오류를 막았습니다」가 뜨면 logs/rtshop-errors.log.
