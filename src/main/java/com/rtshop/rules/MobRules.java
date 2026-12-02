@@ -77,6 +77,11 @@ public final class MobRules {
          * 보스의 다른 전리품(제 무기 · 재료)은 그대로. 플레이어가 떨어뜨려 몹이 주운 것은 지우지 않는다.
          */
         public boolean bossNoBooks = true;
+        /**
+         * 3.94.5 (DK-1, 사용자 12-02 11:17 "dead king의 두루마리는 제거"): 보스도 떨어뜨리지 않는 물건 — Iron's Spells 의 주문 두루마리 (보스 Dead King 이 떨어뜨린다).
+         * 주문서는 마법 상점 · 마법 뽑기 · 주문 쓰는 몹의 낮은 등급 드랍(RT Shop 의 규칙)으로만 얻는다. bossNoBooks 가 꺼져 있으면 이 목록도 쓰지 않는다.
+         */
+        public final List<String> bossBanItems = new ArrayList<>(List.of("irons_spellbooks:scroll"));
         /** 남겨 두는 아이템(ID) 또는 모드("모드ID:*"). */
         public final List<String> keepItems = new ArrayList<>();
         /** 최대 체력이 이 값 이상이면 보스로 친다 (0 = 쓰지 않음). */
@@ -120,7 +125,7 @@ public final class MobRules {
                     + "exempt: 이름에 그 글이 들어가면 줄이지 않는다. exemptMods: 줄이지 않는 모드. 보스·구조물 안·스포너·소환은 언제나 그대로. "
                     + "(3.84: hollow 60%, 난폭한 심연꾼 deepling_brute 5%) "
                     + "questMobsFull (3.90.5): 곁(questMobRadius 칸)에 그 몹을 잡는 퀘스트를 진행 중인 사람이 있으면 그 몹은 줄이지 않는다. "
-                    + "drops: 보스가 아닌 몹의 드랍에서 무기·스킬북·인챈트·모드 아이템을 뺀다. bossNoBooks (3.93): 보스의 드랍에서도 인챈트 북과 Epic Fight 스킬북은 뺀다. keepItems: 남길 아이템 ID 또는 '모드ID:*'. 퀘스트가 건네 달라는 아이템은 자동으로 남는다. "
+                    + "drops: 보스가 아닌 몹의 드랍에서 무기·스킬북·인챈트·모드 아이템을 뺀다. bossBanItems (3.94.5): 보스의 드랍에서도 빼는 그 밖의 물건 (기본: Iron's Spells 의 주문 두루마리). bossNoBooks (3.93): 보스의 드랍에서도 인챈트 북과 Epic Fight 스킬북은 뺀다. keepItems: 남길 아이템 ID 또는 '모드ID:*'. 퀘스트가 건네 달라는 아이템은 자동으로 남는다. "
                     + "bossHealth: 최대 체력이 이 이상이면 보스로 본다. extraBosses: 보스로 볼 몹 ID. "
                     + "neverSpawn: 세계에 아예 나오지 않게 할 몹 ID 또는 '모드ID:*' (기본: spmovesets 의 밤 상인 칸딜과 그 수레). "
                     + "noNaturalSpawn (3.84): 저절로는 생기지 않는 몹 — 펫 모드의 생물 (뽑기 펫 · 새끼 · 스폰 알 · 명령어는 그대로). "
@@ -145,6 +150,7 @@ public final class MobRules {
             d.addProperty("removeEnchanted", removeEnchanted);
             d.addProperty("removeModItems", removeModItems);
             d.addProperty("bossNoBooks", bossNoBooks);
+            d.add("bossBanItems", arr(bossBanItems));
             d.add("keepItems", arr(keepItems));
             o.add("drops", d);
             o.addProperty("bossHealth", bossHealth);
@@ -236,6 +242,7 @@ public final class MobRules {
                     if (d.has("removeEnchanted")) c.removeEnchanted = d.get("removeEnchanted").getAsBoolean();
                     if (d.has("removeModItems")) c.removeModItems = d.get("removeModItems").getAsBoolean();
                     if (d.has("bossNoBooks")) c.bossNoBooks = d.get("bossNoBooks").getAsBoolean();
+                    list(d, "bossBanItems", c.bossBanItems);
                     list(d, "keepItems", c.keepItems);
                 }
                 if (o.has("bossHealth")) c.bossHealth = Math.max(0, o.get("bossHealth").getAsDouble());
@@ -255,7 +262,8 @@ public final class MobRules {
                     c.keepByName.putIfAbsent("deepling_brute", 0.05);
                 }
                 boolean noCap = !o.has("spawn") || !o.getAsJsonObject("spawn").has("monsterCapScale");
-                if (!o.has("neverSpawn") || !o.has("noNaturalSpawn") || noCap || !o.has("petPoolNoNaturalSpawn") || !o.has("strictNoWild") || !o.has("strictAllNoNatural")) {
+                if (!o.has("neverSpawn") || !o.has("noNaturalSpawn") || noCap || !o.has("petPoolNoNaturalSpawn") || !o.has("strictNoWild") || !o.has("strictAllNoNatural")
+                        || !(o.has("drops") && o.getAsJsonObject("drops").has("bossBanItems"))) {
                     // 3.81 앞의 파일: 기본 neverSpawn 을 더해 다시 쓴다 (다른 값은 읽은 그대로). 3.84 앞의 파일: 기본 noNaturalSpawn 도. 3.87 앞의 파일: monsterCapScale 칸
                     Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(c.toJson()), StandardCharsets.UTF_8);
                 }
@@ -587,7 +595,10 @@ public final class MobRules {
         if (s.isEmpty() || !get().bossNoBooks) return false;
         if (s.getItem() instanceof EnchantedBookItem) return true;
         ResourceLocation id = ForgeRegistries.ITEMS.getKey(s.getItem());
-        return id != null && id.toString().equals(com.rtshop.magic.MagicSkills.BOOK);
+        if (id == null) return false;
+        if (id.toString().equals(com.rtshop.magic.MagicSkills.BOOK)) return true;
+        List<String> ban = get().bossBanItems;   // 3.94.5 (DK-1): 주문 두루마리
+        return ban.contains(id.toString()) || ban.contains(id.getNamespace() + ":*");
     }
 
     /** 보스가 아닌 몹이 이 물건을 떨어뜨려도 되는가. */

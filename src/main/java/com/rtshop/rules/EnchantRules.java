@@ -77,6 +77,23 @@ public final class EnchantRules {
         }
     }
 
+    /**
+     * 3.94.5: 테이블을 누르는 순간 서버에서 막는다 — 창을 열었다 닫으면 Cinematic Interactions 가 인챈트 장면을 시작했다가 끊기므로, 아예 열리지 않게 한다.
+     * (다른 길로 창이 열리면 아래 onOpen 이 닫는다.)
+     */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onUseTable(PlayerInteractEvent.RightClickBlock event) {
+        try {
+            if (event.getLevel().isClientSide() || !(event.getEntity() instanceof ServerPlayer sp)) return;
+            if (!cfg().enabled || !cfg().noEnchantTable) return;
+            if (!(event.getLevel().getBlockState(event.getPos()).getBlock() instanceof net.minecraft.world.level.block.EnchantmentTableBlock)) return;
+            event.setCanceled(true);
+            event.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
+            tell(sp, "rtshop.enchant.no_table");
+        } catch (Throwable ignored) {
+        }
+    }
+
     @SubscribeEvent
     public static void onOpen(PlayerContainerEvent.Open event) {
         try {
