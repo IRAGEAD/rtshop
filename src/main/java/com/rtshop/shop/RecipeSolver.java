@@ -972,6 +972,24 @@ public final class RecipeSolver {
     }
 
 
+    /** 3.94.8 (EC-1) 경제 점검: 조합법 1회의 재료 값(in, 마련할 수 없으면 INF)과 실제 결과물(돌려받는 재료를 뺀 것)과 고른 재료. */
+    public static final class Flow {
+        public double in;
+        public final List<Out> outs = new ArrayList<>();
+        public final List<Pick> picks = new ArrayList<>();
+    }
+
+    public static final double INFINITE = INF;
+
+    /** values(아이템 → 1개 값)로 이 조합법 1회의 재료 값을 센다: 칸마다 가장 싼 후보, 돌려받는 그릇의 값은 setRefunds 로 정한 값만큼 뺀다. 추가 원가 · 마진 · 수고비 없음. */
+    public static Flow flow(Recipe r, Map<String, Double> values, Env env) {
+        Flow f = new Flow();
+        Prepared p = prepare(r, env);
+        f.outs.addAll(p.outs);
+        f.in = purchaseTotal(r, p, values, env, new Config(), f.picks);
+        return f;
+    }
+
     /** 이 레시피 1회로 나오는 해당 아이템의 개수 (되돌아오는 재료 제외). */
     public static double outputCount(Recipe r, String item, Env env) {
         double n = 0;

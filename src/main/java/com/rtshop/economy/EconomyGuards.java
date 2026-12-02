@@ -67,9 +67,81 @@ public final class EconomyGuards {
     public static int filterOffers(AbstractVillager villager) {
         MerchantOffers offers = villager.getOffers();
         int before = offers.size();
-        offers.removeIf(o -> !o.getResult().is(Items.EMERALD) && npcBuys(o.getResult()));
+        offers.removeIf(EconomyGuards::removes);
         return before - offers.size();
     }
+
+    /** filtered 설정에서 지우는 거래인가: 상인 NPC 가 매입하는 물건을 (에메랄드가 아닌 것으로) 파는 거래 (경제 점검 EconomyAudit 도 같은 판단을 쓴다). */
+    public static boolean removes(net.minecraft.world.item.trading.MerchantOffer o) {
+        return !o.getResult().is(Items.EMERALD) && npcBuys(o.getResult());
+    }
+
+    /**
+     * 3.94.8 (EC-1, 사용자 12-03 08:11 "이러한 문제가 다시는 발생하지 않도록"): '물건 → 에메랄드' 거래의 물건 개수 하한.
+     * 주민을 치료하면 할인으로 실 20 개 → 1 개까지 내려가, 상점에서 1 G 에 산 실 하나로 에메랄드(NPC 매입 3 G, 광부 · 칭호 보너스로 3.67 G)를 받아 되팔면 남았다.
+     * 그 물건 n 개를 NPC 상점에서 (가장 큰 할인으로) 사는 값이 받는 에메랄드를 (가장 큰 보너스로) 파는 값보다 작지 않게 하는 가장 작은 n. 0 = 하한 없음
+     * (상점에서 살 수 없는 물건 · 에메랄드를 팔 수 없음). 거래 창이 열릴 때(TradeGuard) 할인 뒤 개수가 이보다 작으면 올린다.
+     */
+    public static int emeraldFloor(net.minecraft.world.item.trading.MerchantOffer o) {
+        try {
+            ItemStack res = o.getResult();
+            ItemStack a = o.getBaseCostA();
+            if (res.isEmpty() || !res.is(Items.EMERALD) || a.isEmpty() || a.is(Items.EMERALD)) {
+                return 0;
+            }
+            double value = com.rtshop.shop.EconomyAudit.emeraldValueNow() * res.getCount();
+            if (value <= 0) {
+                return 0;
+            }
+            double unit = com.rtshop.shop.EconomyAudit.buyNow(a);
+            if (!(unit > 0) || unit >= Double.MAX_VALUE / 2) {
+                return 0;
+            }
+            ItemStack b = o.getCostB();
+            if (!b.isEmpty()) {
+                double ub = com.rtshop.shop.EconomyAudit.buyNow(b);
+                if (ub > 0 && ub < Double.MAX_VALUE / 2) {
+                    value -= ub * b.getCount();
+                }
+            }
+            return value <= 0 ? 0 : (int) Math.ceil(value / unit - 1.0e-9);
+        } catch (Throwable t) {
+            return 0;
+        }
+    }
+
+    /** 거래 창이 열릴 때: 할인(치료 · 마을의 영웅) 뒤 '물건 → 에메랄드' 거래의 개수가 하한보다 작으면 올리고, 한 묶음으로도 못 맞추면 지운다. 바꾼 거래 수. */
+    public static int applyEmeraldFloors(AbstractVillager villager) {
+        if (villager == null || villager.level().isClientSide() || !"filtered".equals(EconomyConfig.get().villagerTrading)) {
+            return 0;
+        }
+        MerchantOffers offers = villager.getOffers();
+        int changed = 0;
+        java.util.Iterator<net.minecraft.world.item.trading.MerchantOffer> it = offers.iterator();
+        while (it.hasNext()) {
+            net.minecraft.world.item.trading.MerchantOffer o = it.next();
+            int floor = emeraldFloor(o);
+            if (floor <= 0) {
+                continue;
+            }
+            int max = o.getBaseCostA().getMaxStackSize();
+            if (floor > max) {
+                it.remove();
+                changed++;
+                continue;
+            }
+            int now = o.getCostA().getCount();
+            if (now < floor) {
+                o.setSpecialPriceDiff(o.getSpecialPriceDiff() + (floor - now));
+                changed++;
+            }
+        }
+        emeraldFloorsForTest += changed;
+        return changed;
+    }
+
+    /** 점검용: 지금까지 개수를 올리거나 지운 '물건 → 에메랄드' 거래 수. */
+    public static volatile int emeraldFloorsForTest;
 
     @SubscribeEvent(priority = EventPriority.NORMAL)
     public static void onVillagerInteract(PlayerInteractEvent.EntityInteract event) {

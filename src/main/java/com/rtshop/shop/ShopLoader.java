@@ -1146,6 +1146,12 @@ public final class ShopLoader {
                 p.cost = p.price;
                 continue; // 광물 기준가: 상점가의 sellRatio 에 매입 (아래에서 채움)
             }
+            if (p.anchor && !p.buyableSomewhere) {
+                // 3.94.8 (EC-1, 사용자 12-03 08:11 "고대 잔해의 가격도 맞춰주고"): 상점에서 팔지 않는 기준 광물(고대 잔해 · 광석 블록 · 보석)도 조합법으로 값을 정하지 않는다.
+                // 고대 잔해는 Iron's Spells 의 'Pyrium 주괴 1 → 고대 잔해 5' (값을 모르는 재료 추정)로 600 G 까지 내려가, 녹여 만든 네더라이트 파편(1,500 G)이 2.5 배였다.
+                p.cost = p.price;
+                continue;
+            }
             Double c = res.cost.get(id);
             Double v = res.value.get(id);
             if (c != null) {
@@ -1671,7 +1677,7 @@ public final class ShopLoader {
     }
 
     /** 다 쓰고 돌려받는 그릇(빈 양동이·병 등)을 되팔 때 받는 값. */
-    private static Map<String, Double> refunds(Map<String, Price> prices, PricingConfig pc) {
+    static Map<String, Double> refunds(Map<String, Price> prices, PricingConfig pc) {
         Map<String, Double> m = new HashMap<>();
         for (Price p : prices.values()) {
             if (p.sellableSomewhere && isPlain(p.stack)) {
@@ -1769,7 +1775,7 @@ public final class ShopLoader {
         return foreignBannedRoute(r);
     }
 
-    private static List<RecipeSolver.Recipe> inGameRecipes(RecipeScan.Scan scan) {
+    static List<RecipeSolver.Recipe> inGameRecipes(RecipeScan.Scan scan) {
         List<RecipeSolver.Recipe> l = new ArrayList<>();
         for (RecipeSolver.Recipe r : scan.recipes) {
             if (inGame(r)) {
@@ -3167,6 +3173,12 @@ public final class ShopLoader {
             fc.append(line).append('\n');
         }
         Files.writeString(dir.resolve("food_cap.txt"), fc.toString(), StandardCharsets.UTF_8);
+        // 3.94.8 (EC-1): 돈이 불어나는 길을 모두 찾는 경제 점검
+        try {
+            EconomyAudit.write(dir, EconomyAudit.run(loaded, net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer()));
+        } catch (Throwable t) {
+            RtShop.LOGGER.warn("[rtshop] 경제 점검을 쓰지 못했습니다", t);
+        }
         // 점검 보고서: 음식의 매입가가 재료 원가보다 낮은 경우가 있는지
         StringBuilder audit = new StringBuilder("# RT Shop 가격 점검\n");
         for (String n : loaded.notes) {

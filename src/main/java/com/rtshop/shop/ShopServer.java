@@ -987,7 +987,8 @@ public final class ShopServer {
             sendResult(player, Component.translatable("rtshop.msg.daily_limit", entry.stack.getHoverName(), com.rtshop.rules.TownSpawn.dailyLimit(entry.stack), left), false);
             return;
         }
-        long total = com.rtshop.rank.Ranks.minus(player, "buy_discount", (long) entry.price * amount);   // 칭호 효과: 단골 할인
+        // 칭호 효과: 단골 할인 (3.94.8 EC-1: 보증금 품목은 할인 없이)
+        long total = discounted(entry.stack, (long) entry.price * amount, com.rtshop.rank.Ranks.effect(player, "buy_discount"));
         if (Economy.wallet(player) < total) {
             sendResult(player, Component.translatable("rtshop.msg.no_money"), false);
             return;
@@ -1033,8 +1034,23 @@ public final class ShopServer {
         return incomeSource(d, entry, false);
     }
 
+    /**
+     * 3.94.8 (EC-1): 보증금 품목인가 (pricing.json 의 noBonusItems — 빈 양동이 · 물 양동이 · 우유 양동이). 칭호의 단골 할인 · 장사 수완과 직업 판매 보너스를 붙이지 않는다
+     * (보증금 450 G 를 할인받아 사서 보너스를 받고 되팔면 남던 것). 값은 그대로.
+     */
+    public static boolean noBonus(ItemStack s) {
+        try {
+            return s != null && !s.isEmpty() && PricingConfig.get().noBonusItems.contains(ShopLoader.itemId(s));
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     /** 직업 판매 보너스: 어부는 수산물, 요리사는 손으로 조리한 요리, 광부는 캐낸 광석 · 원석 · 보석 (3.67.0). */
     public static double jobSellMultiplier(ServerPlayer player, ShopData.Entry entry) {
+        if (noBonus(entry.stack)) {
+            return 1.0;   // 3.94.8 (EC-1): 보증금 품목
+        }
         double m = 1.0;
         if (entry.fish) {
             m += com.rtshop.job.Jobs.stat(player, "fishSell");
@@ -1054,17 +1070,40 @@ public final class ShopServer {
      * (비싼 재료 요리일수록 보너스가 끝없이 커지던 것). 어부 · 광부 보너스와 칭호 효과는 그대로.
      */
     public static double sellUnit(ServerPlayer player, ShopData.Entry entry, double unit) {
+        if (noBonus(entry.stack)) {
+            return unit;   // 3.94.8 (EC-1): 보증금 품목은 보너스 없이
+        }
+        return sellUnitWith(loaded, entry, unit, com.rtshop.job.Jobs.stat(player, "fishSell"), com.rtshop.job.Jobs.stat(player, "oreSell"),
+                com.rtshop.job.Jobs.stat(player, "dishSell"), com.rtshop.rank.Ranks.effect(player, "sell_bonus"));
+    }
+
+    /**
+     * 3.94.8 (EC-1): sellUnit 의 셈을 보너스 크기를 직접 받아 한다 — 경제 점검(EconomyAudit)이 직업 · 칭호 보너스의 가장 큰 값으로 같은 셈을 하려고.
+     * titlePct = 칭호 '장사 수완' 퍼센트.
+     */
+    public static double sellUnitWith(ShopLoader.Loaded l, ShopData.Entry entry, double unit, double fishSell, double oreSell, double dishSell, double titlePct) {
+        if (noBonus(entry.stack)) {
+            return unit;
+        }
         double add = 0;
         if (entry.fish) {
-            add += unit * com.rtshop.job.Jobs.stat(player, "fishSell");
+            add += unit * fishSell;
         }
         if (minedGood(entry.stack)) {
-            add += unit * com.rtshop.job.Jobs.stat(player, "oreSell");
+            add += unit * oreSell;
         }
-        if (ShopLoader.handCooked(loaded, entry.stack)) {
-            add += dishBonus(unit, com.rtshop.job.Jobs.stat(player, "dishSell"));
+        if (l != null && ShopLoader.handCooked(l, entry.stack)) {
+            add += dishBonus(unit, dishSell);
         }
-        return (unit + add) * (1.0 + com.rtshop.rank.Ranks.effect(player, "sell_bonus") / 100.0);   // 칭호 효과: 장사 수완
+        return (unit + add) * (1.0 + titlePct / 100.0);   // 칭호 효과: 장사 수완
+    }
+
+    /** 3.94.8 (EC-1): 칭호 '단골 할인'을 붙인 값 (보증금 품목은 그대로). Ranks.minus 와 같은 반올림. */
+    public static long discounted(ItemStack stack, long value, double pct) {
+        if (noBonus(stack) || pct <= 0 || value <= 0) {
+            return value;
+        }
+        return Math.max(0, Math.round(value * (1.0 - Math.min(100, pct) / 100.0)));
     }
 
     /** 요리사 판매 보너스 한 개분: unit × rate, 많아야 dishBonusCap. */

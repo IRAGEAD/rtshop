@@ -88,6 +88,12 @@ public final class PricingConfig {
      */
     public boolean typicalIngredients = true;
     /**
+     * 3.94.8 (EC-1, 사용자 12-03 08:11 "양동이의 보증금은 그대로 해줘 … 이러한 문제가 다시는 발생하지 않도록"): 보증금 품목 — 칭호 효과(단골 할인 · 장사 수완)와
+     * 직업 판매 보너스를 붙이지 않는다. 빈 양동이는 450 G 보증금, 물 · 우유 양동이는 보증금 + 1 · 2 G 라, 할인 2% 로 사서 장사 수완 +2% 로 되팔면
+     * 한 번에 17 G 까지 남았다 (칭호 '단골손님' 0.5% 만으로도 1 G). 값(보증금)은 그대로 두고 효과만 뺀다.
+     */
+    public final java.util.Set<String> noBonusItems = new java.util.LinkedHashSet<>(java.util.List.of("minecraft:bucket", "minecraft:water_bucket", "minecraft:milk_bucket"));
+    /**
      * 3.88 (경제 C "가"): 조합대로 바로 만드는 길이 가장 싼 음식(황금 당근 등)은 손요리 마진 · 요리사 보너스 · 식당 덧값 없이 재료비 그대로 산다
      * (순식간에 사서 만들어 팔기를 끝없이 되풀이할 수 있어서). 시간이 걸리는 조리(냄비 · 육수 냄비 · 찜기 · 술통)는 그대로.
      */
@@ -114,8 +120,8 @@ public final class PricingConfig {
      */
     public double fishBaseMultiplier = 1.7;
     /** pricing.json 의 판: 2 = 3.67.0 (물고기 매입가 85%). 3 = 3.88 (경제 A · B · C 설정을 파일에 적음). */
-    /** 5 (3.94.7 CK-5 · GA-5): dishBonusCap 50 → 100 (옛 기본값일 때만), instantSellCap · typicalIngredients 를 적음. */
-    public static final int FILE_VERSION = 5;
+    /** 5 (3.94.7 CK-5 · GA-5): dishBonusCap 50 → 100 (옛 기본값일 때만), instantSellCap · typicalIngredients 를 적음. 6 (3.94.8 EC-1): noBonusItems 를 적음. */
+    public static final int FILE_VERSION = 6;
     /** 통에서 익히는 술의 마진 · 수고비 (3.94.5 부터. 그 앞은 0.15 · 50). */
     public static final double BARREL_MARGIN = 0.05, BARREL_LABOR = 20.0;
     /** 물고기 무게 보정 폭: 가장 무거우면 +25%, 가장 가벼우면 -25% (기본값이면 가격표 가격의 75%~125%). */
@@ -261,6 +267,12 @@ public final class PricingConfig {
         }
     }
 
+    private static JsonArray strings(java.util.Collection<String> l) {
+        JsonArray a = new JsonArray();
+        for (String x : l) a.add(x);
+        return a;
+    }
+
     private static JsonObject doubles(Map<String, Double> m) {
         JsonObject o = new JsonObject();
         m.forEach(o::addProperty);
@@ -294,6 +306,10 @@ public final class PricingConfig {
                 if (o.has("instantAtCost")) c.instantAtCost = o.get("instantAtCost").getAsBoolean();
                 if (o.has("instantSellCap")) c.instantSellCap = o.get("instantSellCap").getAsBoolean();
                 if (o.has("typicalIngredients")) c.typicalIngredients = o.get("typicalIngredients").getAsBoolean();
+                if (o.has("noBonusItems") && o.get("noBonusItems").isJsonArray()) {
+                    c.noBonusItems.clear();
+                    for (com.google.gson.JsonElement e : o.getAsJsonArray("noBonusItems")) c.noBonusItems.add(e.getAsString().trim());
+                }
                 if (o.has("autoListFoodIngredients")) c.autoListFoodIngredients = o.get("autoListFoodIngredients").getAsBoolean();
                 if (o.has("autoIngredientPrice")) c.autoIngredientPrice = Math.max(1, o.get("autoIngredientPrice").getAsInt());
                 if (o.has("fishBaseMultiplier")) c.fishBaseMultiplier = Math.max(0, o.get("fishBaseMultiplier").getAsDouble());
@@ -316,6 +332,8 @@ public final class PricingConfig {
                     }
                     if (!o.has("instantSellCap")) o.addProperty("instantSellCap", c.instantSellCap);
                     if (!o.has("typicalIngredients")) o.addProperty("typicalIngredients", c.typicalIngredients);
+                    // 3.94.8 (EC-1): 보증금 품목 (칭호 · 직업 효과 없음)
+                    if (!o.has("noBonusItems")) o.add("noBonusItems", strings(c.noBonusItems));
                     // 3.88: 새 설정 (경제 A · B · C) 을 파일에 적어 둔다 (이미 있으면 그대로)
                     if (!o.has("trueIntermediateCost")) o.addProperty("trueIntermediateCost", c.trueIntermediateCost);
                     if (!o.has("dishBonusCap")) o.addProperty("dishBonusCap", c.dishBonusCap);
@@ -363,6 +381,7 @@ public final class PricingConfig {
                 help.add("purchaseFloor: 재료를 모두 상점에서 사서 만들어 팔아도 손해가 없도록 음식 매입가를 올림 · autoListFoodIngredients/autoIngredientPrice: 상점에 없는 요리 재료를 식품 상인에 자동으로 올림");
                 help.add("instantSellCap (3.94.7): 조합대로 만들 수 있는 음식은 그 재료를 그냥 팔 때의 값의 합까지만 삽니다 (황금 사과 2,450 → 약 1,225 G, 식당 · 상점 값도 그 2배로). "
                         + "typicalIngredients (3.94.7): 음식 조합법의 재료 칸에 상점에서 바로 사는 후보가 있으면 그 가운데서만 골라 값을 셉니다 (다른 모드의 손질로 갈아타는 가장 싼 길 대신 보통 재료)");
+                help.add("noBonusItems (3.94.8): 보증금 품목 — 칭호 효과(단골 할인 · 장사 수완)와 직업 판매 보너스를 붙이지 않습니다 (빈 양동이 보증금 450 G · 물 양동이 451 G 를 할인받아 사서 보너스를 받고 되팔면 남던 것). 값은 그대로");
                 help.add("fluidCosts: 레시피에 쓰이는 액체 1회분을 '아이템ID*개수'로 환산 · typeExtras: 레시피 파일에 없지만 실제로 드는 재료");
                 help.add("물고기 매입가 = 기준 매입가(상점 판매가×sellRatio) × fishBaseMultiplier × (1 ± fishWeightBonus). 무거울수록 비쌈");
                 help.add("fishGoldenMultiplier: 황금 물고기 배율 · fishNoInfoMultiplier: 무게 정보가 없는 물고기(상점에서 산 것 등) 배율");
@@ -386,6 +405,7 @@ public final class PricingConfig {
                 o.addProperty("instantAtCost", c.instantAtCost);
                 o.addProperty("instantSellCap", c.instantSellCap);
                 o.addProperty("typicalIngredients", c.typicalIngredients);
+                o.add("noBonusItems", strings(c.noBonusItems));
                 o.addProperty("autoListFoodIngredients", c.autoListFoodIngredients);
                 o.addProperty("autoIngredientPrice", c.autoIngredientPrice);
                 o.addProperty("version", FILE_VERSION);

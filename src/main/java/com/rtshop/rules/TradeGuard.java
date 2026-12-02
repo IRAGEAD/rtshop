@@ -73,6 +73,8 @@ public final class TradeGuard {
             for (AbstractVillager m : event.getEntity().level().getEntitiesOfClass(AbstractVillager.class,
                     event.getEntity().getBoundingBox().inflate(16), v -> v.getTradingPlayer() == event.getEntity())) {
                 strip(m);
+                // 3.94.8 (EC-1): 치료 할인으로 '실 1 개 → 에메랄드' 가 되어 상점에서 산 물건을 바꿔 팔면 남던 것 — 할인 뒤 개수에 하한 (거래 목록은 이 뒤에 화면으로 보내진다)
+                com.rtshop.economy.EconomyGuards.applyEmeraldFloors(m);
             }
         } catch (Throwable t) {
             RtShop.LOGGER.warn("[rtshop] 주민 거래 정리 실패", t);
