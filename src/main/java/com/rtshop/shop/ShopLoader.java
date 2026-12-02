@@ -2395,6 +2395,17 @@ public final class ShopLoader {
         RecipeSolver.Config cfg = new RecipeSolver.Config();   // 마진 · 수고비 없이: 재료 값의 합만
         List<RecipeSolver.Recipe> usable = inGameRecipes(scan);
         Map<String, List<RecipeSolver.Recipe>> makers = byOutput(scan, Set.of());
+        // 깔때기로 넣는 화로 · 훈연기 · 모닥불의 재료(반죽 · 날 미트볼 …)는 판매가를 내리지 않는다 — 값을 올려 "사서 구워 팔기" 길을 막아 둔 것이라
+        Set<String> furnaceInputs = new HashSet<>();
+        for (RecipeSolver.Recipe r : usable) {
+            if (r.type == null || !HOPPER_TYPES.contains(r.type)) continue;
+            for (RecipeSolver.Ing ing : r.ingredients) {
+                for (String alt : ing.alts) {
+                    if (alt.startsWith("#")) furnaceInputs.addAll(scan.env.tagItems(alt.substring(1)));
+                    else furnaceInputs.add(alt);
+                }
+            }
+        }
         Map<String, double[]> changed = new LinkedHashMap<>();
         Map<String, String> why = new HashMap<>();
         Map<String, Integer> times = new HashMap<>();
@@ -2436,7 +2447,7 @@ public final class ShopLoader {
                 p.instant = true;
                 p.handMade = false;
                 p.cookable = false;
-                if (!p.explicitPrice) {
+                if (!p.explicitPrice && !furnaceInputs.contains(id) && !out.raisedIntermediates.contains(id)) {
                     int b = buyPrice(best, Math.max(pc.foodBuyMultiplier, 1.0 / ratio));
                     if (b < p.price) {
                         p.price = b;

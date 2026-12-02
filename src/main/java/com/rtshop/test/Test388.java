@@ -301,8 +301,9 @@ final class Test388 {
             // A 가 (모드팩): KC 미트볼 구이 — 날 미트볼의 식당 값(176)이 아니라 직접 빚는 값으로
             com.rtshop.shop.ShopLoader.Price meat = L.prices.get("kaleidoscope_cookery:cooked_meatball");
             if (meat != null) {
+                // 3.94.7 (CK-5 보통 재료 기준): 날 미트볼을 보통 고기(상점의 생고기)로 빚는 값이라 예전(손질한 고기 조각)보다 오른다 — 메뉴 값(176) 기준(약 194)보다는 낮게
                 check("3.88 economy A: Kaleidoscope's cooked meatball is priced from making the raw meatball yourself (was 176 G from the raw meatball's menu price)",
-                        meat.sellUnit < 100, meat.sellUnit + " basis " + meat.basis);
+                        meat.sellUnit < 150, meat.sellUnit + " basis " + meat.basis);
             }
         }
     }
