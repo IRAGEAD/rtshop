@@ -376,6 +376,9 @@ public final class LandEvents {
         BlockPos front = pos.relative(hit.getDirection());
         int perm = empty ? LandData.BREAK : LandData.PLACE;
         Land a = LandManager.guardAt(level, pos);
+        if (empty && zoneWater(level, pos, a)) {
+            return;   // 3.94.7 (TW-3): 마을의 물은 누구나 긷는다 — onFillBucket 이 물을 줄이지 않고 양동이만 채운다
+        }
         Land b = LandManager.guardAt(level, front);
         if (!allowed(sp, a, perm) || !allowed(sp, b, perm)) {
             event.setCanceled(true);
@@ -401,9 +404,52 @@ public final class LandEvents {
         if (event.getTarget() instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK) {
             Land land = LandManager.guardAt(level, hit.getBlockPos());
             if (!allowed(sp, land, LandData.BREAK)) {
+                // 3.94.7 (TW-3): 마을의 물 — 그 칸은 그대로 두고 양동이만 채워 준다 (Result.ALLOW = Forge 가 filledBucket 을 주고 블록은 건드리지 않는다)
+                ItemStack filled = zoneWater(level, hit.getBlockPos(), land) ? waterFilled(event.getEmptyBucket()) : ItemStack.EMPTY;
+                if (!filled.isEmpty()) {
+                    event.setFilledBucket(filled);
+                    event.setResult(Event.Result.ALLOW);
+                    level.playSound(sp, hit.getBlockPos(), net.minecraft.sounds.SoundEvents.BUCKET_FILL, net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.0F);
+                    try {
+                        // 화면 쪽은 물이 사라진 것으로 미리 그렸다: 그 칸을 다시 보내고 가방을 맞춘다
+                        sp.connection.send(new net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket(level, hit.getBlockPos()));
+                        sp.inventoryMenu.sendAllDataToRemote();
+                    } catch (Throwable ignored) {
+                    }
+                    return;
+                }
                 event.setCanceled(true);
                 deny(sp, land);
             }
+        }
+    }
+
+    /**
+     * 3.94.7 (TW-3, 사용자 12-03 01:48 "마을 내의 물은 op가 아닌 사람들도 양동이 등을 통해 사용할 수 있게 해줘"): 이 자리가 마을(성 영역, 산 토지 밖)의 물 원천인가.
+     * 그런 물은 누구나 빈 양동이로 길을 수 있고, 긷는다고 줄지 않는다. 남이 산 토지의 물 · 용암 · 물 붓기는 그대로 막는다. (유리병은 블록을 바꾸지 않아 원래부터 된다.)
+     */
+    public static boolean zoneWater(ServerLevel level, BlockPos pos, Land land) {
+        try {
+            if (land != LandManager.ZONE || !LandConfig.get().castleZoneWater) return false;
+            net.minecraft.world.level.material.FluidState f = level.getFluidState(pos);
+            return f.isSource() && f.is(net.minecraft.tags.FluidTags.WATER);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /** 빈 양동이 한 개에 물을 채운 것 (바닐라 양동이 → 물 양동이, 다른 모드의 빈 통은 그 모드의 물 든 통). 채울 수 없으면 빈 것. */
+    public static ItemStack waterFilled(ItemStack emptyBucket) {
+        try {
+            if (emptyBucket == null || emptyBucket.isEmpty() || !(emptyBucket.getItem() instanceof BucketItem b) || b.getFluid() != Fluids.EMPTY) return ItemStack.EMPTY;
+            if (emptyBucket.is(net.minecraft.world.item.Items.BUCKET)) return new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET);
+            ItemStack one = emptyBucket.copy();
+            one.setCount(1);
+            return net.minecraftforge.fluids.FluidUtil.getFluidHandler(one).map(h ->
+                    h.fill(new net.minecraftforge.fluids.FluidStack(Fluids.WATER, 1000), net.minecraftforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE) == 1000
+                            ? h.getContainer() : ItemStack.EMPTY).orElse(ItemStack.EMPTY);
+        } catch (Throwable t) {
+            return ItemStack.EMPTY;
         }
     }
 

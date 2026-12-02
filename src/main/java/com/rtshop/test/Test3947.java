@@ -30,9 +30,10 @@ final class Test3947 {
     }
 
     static void run(MinecraftServer server, ServerLevel level, FakePlayer a) {
-        SelfTest.section("3.94.7 (12-02: CP-1 — a crafted thing sells for what its materials sell for, food is left alone; 12-03: LB-2 — changing casino chips is not earnings)");
+        SelfTest.section("3.94.7 (12-02: CP-1 — a crafted thing sells for what its materials sell for, food is left alone; 12-03: LB-2 — changing casino chips is not earnings, TW-3 — anyone may fill a bucket from the town's water)");
         Test389.step("craft cap", () -> cap(server));
         Test389.step("casino chips are not earnings", () -> casino(server, level));
+        Test389.step("town water", () -> water(server, level));
     }
 
     private static ShopLoader.Price plain(ShopLoader.Loaded l, Item item) {
@@ -137,6 +138,7 @@ final class Test3947 {
         check("3.94.7 LB-2 the casino exchange and the Ticket Seller take chips, the Equipment Merchant takes iron ingots", si >= 0 && ei >= 0 && bi >= 0, si + " " + ei + " " + bi);
         if (si < 0 || ei < 0 || bi < 0) return;
         FakePlayer p = Test386.fresh(level, "t3947_chips");
+        com.rtshop.rank.Ranks.testFakes = true;   // 시험용 플레이어도 기록에 잡히게
         try {
             com.rtshop.economy.Economy.setWallet(p, 10_000);
             p.getInventory().add(new ItemStack(com.rtshop.item.ModItems.CASINO_CHIP.get(), 5));
@@ -153,10 +155,80 @@ final class Test3947 {
             long w3 = com.rtshop.economy.Economy.wallet(p), e3 = earned(server, p);
             check("3.94.7 LB-2 changing casino chips into Gold pays as before (900 G each, at the exchange and at the Ticket Seller) but adds nothing to the leaderboard's earned Gold; "
                             + "selling iron ingots still counts in full",
-                    w1 == 10_000 + 2_700 && e1 == e0 && w2 == w1 + 1_800 && e2 == e0 && w3 > w2 && e3 - e2 == w3 - w2
+                    w1 == 10_000 + 2_700 && e1 == e0 && w2 == w1 + 1_800 && e2 == e0 && w3 > w2 && e3 > e2 && e3 - e2 == w3 - w2
                             && ShopServer.exchangeOnly(exchange, exchange.entries.get(ei)) && !ShopServer.exchangeOnly(smith, smith.entries.get(bi)),
                     "wallet " + w1 + " " + w2 + " " + w3 + " earned " + e0 + " " + e1 + " " + e2 + " " + e3);
         } finally {
+            com.rtshop.rank.Ranks.resetForTest(p);
+            com.rtshop.rank.Ranks.testFakes = false;
+            p.getInventory().clearContent();
+        }
+    }
+
+    /** FillBucketEvent 를 쏜다: {취소됐나, ALLOW 로 물 양동이를 줬나}. */
+    private static boolean[] fill(FakePlayer p, ServerLevel level, net.minecraft.core.BlockPos pos, ItemStack held) {
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, held);
+        net.minecraft.world.phys.BlockHitResult hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos),
+                net.minecraft.core.Direction.UP, pos, false);
+        net.minecraftforge.event.entity.player.FillBucketEvent ev = new net.minecraftforge.event.entity.player.FillBucketEvent(p, p.getMainHandItem(), level, hit);
+        boolean canceled = net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(ev);
+        boolean given = !canceled && ev.getResult() == net.minecraftforge.eventbus.api.Event.Result.ALLOW && ev.getFilledBucket() != null
+                && ev.getFilledBucket().is(Items.WATER_BUCKET);
+        return new boolean[]{canceled, given};
+    }
+
+    /** TW-3 (사용자 12-03 01:48): 마을(성 영역)의 물은 누구나 빈 양동이로 긷는다 — 물은 줄지 않고, 붓기 · 용암 · 흐르는 물 · 마을 밖은 그대로. */
+    private static void water(MinecraftServer server, ServerLevel level) {
+        com.rtshop.land.LandData data = com.rtshop.land.LandData.get(server);
+        com.rtshop.land.LandConfig lc = com.rtshop.land.LandConfig.get();
+        int before = data.castleInstalled;
+        boolean old = lc.castleZoneWater;
+        net.minecraft.core.BlockPos pos = new net.minecraft.core.BlockPos(-24360, 70, -5420), lava = pos.east(3), flow = pos.west(3);
+        net.minecraft.core.BlockPos out = new net.minecraft.core.BlockPos(-24650, 70, -5400);
+        FakePlayer p = Test386.fresh(level, "t3947_water");
+        data.castleInstalled = com.rtshop.land.CastlePlots.VERSION;
+        try {
+            for (net.minecraft.core.BlockPos q : new net.minecraft.core.BlockPos[]{pos, lava, flow, out}) {
+                level.setBlock(q.below(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2);
+            }
+            level.setBlock(pos, net.minecraft.world.level.block.Blocks.WATER.defaultBlockState(), 2);
+            level.setBlock(lava, net.minecraft.world.level.block.Blocks.LAVA.defaultBlockState(), 2);
+            level.setBlock(flow, net.minecraft.world.level.block.Blocks.WATER.defaultBlockState().setValue(net.minecraft.world.level.block.LiquidBlock.LEVEL, 3), 2);
+            level.setBlock(out, net.minecraft.world.level.block.Blocks.WATER.defaultBlockState(), 2);
+            com.rtshop.land.LandData.Land z = com.rtshop.land.LandManager.guardAt(level, pos);
+            boolean zone = z == com.rtshop.land.LandManager.ZONE && com.rtshop.land.LandManager.perms(p, z) == 0
+                    && com.rtshop.land.LandEvents.zoneWater(level, pos, z) && !com.rtshop.land.LandEvents.zoneWater(level, lava, z)
+                    && !com.rtshop.land.LandEvents.zoneWater(level, flow, z) && !com.rtshop.land.LandEvents.zoneWater(level, out, null)
+                    && com.rtshop.land.LandManager.guardAt(level, out) == null;
+            boolean[] take = fill(p, level, pos, new ItemStack(Items.BUCKET));
+            boolean kept = level.getFluidState(pos).isSource();
+            boolean[] pour = fill(p, level, pos.above(), new ItemStack(Items.WATER_BUCKET));
+            boolean[] lavaTake = fill(p, level, lava, new ItemStack(Items.BUCKET));
+            boolean[] flowTake = fill(p, level, flow, new ItemStack(Items.BUCKET));
+            boolean[] outside = fill(p, level, out, new ItemStack(Items.BUCKET));
+            // 겨누고 누르는 쪽 (양동이는 블록을 겨누지 않아도 쓰인다): 물 위에서 내려다보며
+            p.setPos(pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5);
+            p.setXRot(90.0F);
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
+            boolean aimOk = net.minecraftforge.common.ForgeHooks.onItemRightClick(p, net.minecraft.world.InteractionHand.MAIN_HAND) == null;
+            lc.castleZoneWater = false;
+            boolean[] off = fill(p, level, pos, new ItemStack(Items.BUCKET));
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
+            boolean aimOff = net.minecraftforge.common.ForgeHooks.onItemRightClick(p, net.minecraft.world.InteractionHand.MAIN_HAND) != null;
+            check("3.94.7 TW-3 in the town (castle zone, outside bought land) anyone may fill an empty bucket from a water source: the bucket is filled and the water stays; "
+                            + "pouring water, taking lava and flowing water are still refused, outside the town nothing changes, and castleZoneWater false turns it off",
+                    zone && !take[0] && take[1] && kept && pour[0] && lavaTake[0] && flowTake[0] && !outside[0] && !outside[1] && aimOk && off[0] && aimOff
+                            && com.rtshop.land.LandEvents.waterFilled(new ItemStack(Items.BUCKET)).is(Items.WATER_BUCKET)
+                            && com.rtshop.land.LandEvents.waterFilled(new ItemStack(Items.WATER_BUCKET)).isEmpty(),
+                    zone + " take" + java.util.Arrays.toString(take) + " kept " + kept + " pour" + java.util.Arrays.toString(pour) + " lava" + java.util.Arrays.toString(lavaTake)
+                            + " flow" + java.util.Arrays.toString(flowTake) + " out" + java.util.Arrays.toString(outside) + " aim " + aimOk + " off" + java.util.Arrays.toString(off) + " " + aimOff);
+        } finally {
+            lc.castleZoneWater = old;
+            data.castleInstalled = before;
+            for (net.minecraft.core.BlockPos q : new net.minecraft.core.BlockPos[]{pos, lava, flow, out}) {
+                level.setBlock(q, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+                level.setBlock(q.below(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+            }
             p.getInventory().clearContent();
         }
     }

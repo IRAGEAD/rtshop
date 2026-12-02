@@ -85,6 +85,11 @@ public final class LandConfig {
     public int plotMerchantRange = 12;
     /** 성 영역(아모노스 맵의 강·바다로 둘러싸인 성과 농경지): 블록 부수기·놓기·상호작용 금지, 몬스터 스폰 금지. */
     public boolean castleZoneProtect = true;
+    /**
+     * 3.94.7 (TW-3, 사용자 12-03 01:48 "마을 내의 물은 op가 아닌 사람들도 양동이 등을 통해 사용할 수 있게"): 성 영역(산 토지 밖)의 물은 누구나 빈 양동이로 길을 수 있다.
+     * 물은 줄지 않는다 (분수 · 우물 · 수로가 마르지 않게 그 칸은 그대로 두고 양동이만 채운다). 물을 붓는 것은 그대로 막는다.
+     */
+    public boolean castleZoneWater = true;
     /** 3.82 (사용자 11-28 "마을 안에서만 번지지 않게 해줘"): 성 영역(+ 둘레 1칸)에서는 불이 번지거나 블록을 태우지 않는다 — 불은 첫 틱에 꺼지고
      *  지옥암 · 마그마 위의 불(벽난로)은 그대로, 용암도 불을 붙이지 않는다. 마을 밖은 doFireTick 그대로. */
     public boolean castleNoFireSpread = true;
@@ -236,6 +241,7 @@ public final class LandConfig {
                 if (o.has("castlePlotPrice")) c.castlePlotPrice = Math.max(0, o.get("castlePlotPrice").getAsLong());
                 if (o.has("plotMerchantRange")) c.plotMerchantRange = Math.max(2, o.get("plotMerchantRange").getAsInt());
                 if (o.has("castleZoneProtect")) c.castleZoneProtect = o.get("castleZoneProtect").getAsBoolean();
+                if (o.has("castleZoneWater")) c.castleZoneWater = o.get("castleZoneWater").getAsBoolean();
                 if (o.has("castleNoFireSpread")) c.castleNoFireSpread = o.get("castleNoFireSpread").getAsBoolean();
                 if (o.has("castleZoneUsable")) {
                     c.castleZoneUsable.clear();
@@ -351,6 +357,8 @@ public final class LandConfig {
         o.addProperty("castlePlotPrice", c.castlePlotPrice);
         o.addProperty("plotMerchantRange", c.plotMerchantRange);
         o.addProperty("castleZoneProtect", c.castleZoneProtect);
+        o.addProperty("castleZoneWater", c.castleZoneWater);
+        o.addProperty("_마을물_설명", "castleZoneWater (3.94.7): true 면 성 영역(산 토지 밖)의 물을 누구나 빈 양동이로 길을 수 있습니다. 물은 줄지 않고, 물을 붓는 것은 그대로 막힙니다");
         o.addProperty("_불번짐_설명", FIRE_HELP);
         o.addProperty("castleNoFireSpread", c.castleNoFireSpread);
         addZoneUseKeys(o, c);
