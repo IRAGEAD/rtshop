@@ -2395,16 +2395,11 @@ public final class ShopLoader {
         RecipeSolver.Config cfg = new RecipeSolver.Config();   // 마진 · 수고비 없이: 재료 값의 합만
         List<RecipeSolver.Recipe> usable = inGameRecipes(scan);
         Map<String, List<RecipeSolver.Recipe>> makers = byOutput(scan, Set.of());
-        // 깔때기로 넣는 화로 · 훈연기 · 모닥불의 재료(반죽 · 날 미트볼 …)는 판매가를 내리지 않는다 — 값을 올려 "사서 구워 팔기" 길을 막아 둔 것이라
-        Set<String> furnaceInputs = new HashSet<>();
+        // 깔때기로 넣는 화로 · 훈연기 · 용광로의 재료(반죽 · 날 미트볼 …)는 판매가를 그 화로에서 나오는 것의 매입가 아래로 내리지 않는다
+        // — 그 값은 "사서 구워 팔기" 길을 막으려고 매겨 둔 것이라 (빵 · 미트볼 구이). 화로 조합법: 재료 한 칸 → 결과물.
+        List<RecipeSolver.Recipe> hopper = new ArrayList<>();
         for (RecipeSolver.Recipe r : usable) {
-            if (r.type == null || !HOPPER_TYPES.contains(r.type)) continue;
-            for (RecipeSolver.Ing ing : r.ingredients) {
-                for (String alt : ing.alts) {
-                    if (alt.startsWith("#")) furnaceInputs.addAll(scan.env.tagItems(alt.substring(1)));
-                    else furnaceInputs.add(alt);
-                }
-            }
+            if (r.type != null && HOPPER_TYPES.contains(r.type) && r.ingredients.size() == 1) hopper.add(r);
         }
         Map<String, double[]> changed = new LinkedHashMap<>();
         Map<String, String> why = new HashMap<>();
@@ -2413,6 +2408,18 @@ public final class ShopLoader {
             Map<String, Double> sell = sellSupply(out.prices, ratio);
             RecipeSolver.setRefunds(refunds(out.prices, pc));
             Map<String, Double> pcost = RecipeSolver.purchaseCosts(sell, usable, scan.env, cfg);
+            Map<String, Double> furnaceFloor = new HashMap<>();
+            for (RecipeSolver.Recipe r : hopper) {
+                double outVal = 0;
+                for (RecipeSolver.Out o : r.outputs) outVal += sell.getOrDefault(o.item, 0.0) * o.count;
+                RecipeSolver.Ing ing = r.ingredients.get(0);
+                double per = outVal / Math.max(1e-9, ing.count);
+                if (per <= 0) continue;
+                for (String alt : ing.alts) {
+                    Collection<String> items = alt.startsWith("#") ? scan.env.tagItems(alt.substring(1)) : List.of(alt);
+                    for (String it : items) furnaceFloor.merge(it, per, Math::max);
+                }
+            }
             int n = 0;
             for (Price p : out.prices.values()) {
                 if (!isPlain(p.stack) || !p.sellableSomewhere || p.fixedSell || !(p.dynamicFood || p.stack.isEdible())) {
@@ -2447,8 +2454,10 @@ public final class ShopLoader {
                 p.instant = true;
                 p.handMade = false;
                 p.cookable = false;
-                if (!p.explicitPrice && !furnaceInputs.contains(id) && !out.raisedIntermediates.contains(id)) {
+                if (!p.explicitPrice && !out.raisedIntermediates.contains(id)) {
                     int b = buyPrice(best, Math.max(pc.foodBuyMultiplier, 1.0 / ratio));
+                    Double ff = furnaceFloor.get(id);
+                    if (ff != null) b = Math.max(b, (int) Math.ceil(ff - 1.0e-9) + 1);   // 화로에서 나오는 것보다 싸게 사서 굽지 못하게
                     if (b < p.price) {
                         p.price = b;
                     }
