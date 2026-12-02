@@ -125,8 +125,9 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   FoodScale 이 같은 셈(허기 칸 반올림 · 적어도 1칸, 포만 계수를 맞춰 포만감 70%) 뒤에 요리사 표식 +15%. 화면 쪽은 JobSyncPacket.modFood. 값을 매기는 쪽(먹는 이 없음)은 원래 값. 음식 값 메서드를 스스로 덮은 모드 음식은 mixin 이 닿지 않아 `FoodRules.onEat` 가 먹은 뒤 덜어 낸다.
   **GA-5 조합대 음식**: pricing.json `instantSellCap`(true). `ShopLoader.applyInstantSellCap`(applyBakeCap 뒤): 조합대(minecraft:crafting* · rtshop:job_shapeless) 조합법이 있는 음식은 그 재료를 그냥 팔 때의 값의 합(CP-1 과 같은 sellSupply · purchaseCosts)까지,
   p.instant = true(손요리 아님 — 요리사 보너스 · 식당 덧값 없음), 판매가도 foodBuyMultiplier 배까지 내림(explicitPrice 아니면). export/food_cap.txt. 점검 「no food sells for less than its ingredients cost」은 lastInstantCapForTest 를 뺀다.
-  **요리사 조합법(rtshop:job_shapeless — 요리사 물약 등)은 빼고**, 깔때기 화로 · 훈연기 · 용광로(HOPPER_TYPES)의 재료(반죽 · 날 미트볼)와 raisedIntermediates 는 **판매가를 내리지 않는다**
-  (그 값은 applyPurchaseFloor 가 "사서 구워 팔기" 길을 막으려고 올려 둔 것 — 내렸더니 빵 · 미트볼 구이에서 purchaseDeficits 가 화로 자동화 이익을 잡았다).
+  **요리사 조합법(rtshop:job_shapeless — 요리사 물약 등)은 빼고**, raisedIntermediates 는 판매가를 내리지 않으며, 깔때기 화로 · 훈연기 · 용광로(HOPPER_TYPES)의 재료는
+  **그 화로에서 나오는 것의 매입가 + 1 아래로는 판매가를 내리지 않는다** (반죽 → 빵 46.2 이면 반죽 판매가 48 이상). 처음에 판매가를 그대로 내렸더니 빵 · 미트볼 구이에서 purchaseDeficits 가 화로 자동화 이익을 잡았고,
+  화로 재료면 아예 안 내리게 했더니 모드팩에서 황금 사과(어느 모드가 화로에 넣는 재료)의 판매가가 4,900 그대로였다.
   **CK-5 요리사**: 원인 = 요리 값이 가장 싼 재료 길(소고기 → Kaleidoscope 도마 → 내장 3개 중 1개 = 26.67 G 를 「날소고기」로)로 매겨져, 보통처럼 소고기 80 을 넣으면 소고기 스튜 한 그릇 −29 G.
   → pricing.json `typicalIngredients`(true): `RecipeSolver.setTypical(음식 판정, ShopLoader.rawSupply)` — **음식 조합법의 재료 칸에 상점이 원재료(rawStock: 요리 · 음료 구분이 아닌 것)로 파는 후보가 있으면 그 가운데서만** (cheapest · purchaseTotal).
   상점이 파는 반죽 같은 손질 재료는 후보 고르기에 끼우지 않는다 (처음에 모든 판매품으로 했더니 반죽 칸이 바뀌어 빵의 화로 길 점검이 떨어졌다). 식당 메뉴 값도 함께 오름. 진단: `ShopLoader.floorDebug(loaded, id)`.
