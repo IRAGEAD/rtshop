@@ -176,6 +176,8 @@ public final class ShopLoader {
         public final Set<String> raisedIntermediates = new java.util.HashSet<>();
         public long loadMillis;
         public long pricingMillis;
+        /** 3.94.8 (EC-1): 아이템 1 개를 상점에서 사거나(가장 큰 단골 할인) 산 재료로 만들어 마련하는 가장 싼 값 — 주민 '물건 → 에메랄드' 거래의 개수 하한이 쓴다. */
+        public Map<String, Double> buyCosts = Map.of();
     }
 
     /**
@@ -779,6 +781,11 @@ public final class ShopLoader {
             Restaurant.install(out, server, versionCounter);
         } catch (Throwable t) {
             RtShop.LOGGER.error("[rtshop] 식당 상점을 준비하지 못했습니다", t);
+        }
+        try {
+            out.buyCosts = EconomyAudit.computeBuyCosts(out, server);   // 3.94.8 (EC-1)
+        } catch (Throwable t) {
+            RtShop.LOGGER.warn("[rtshop] 사서 마련하는 값을 셈하지 못했습니다", t);
         }
         long now = System.nanoTime();
         out.loadMillis = (now - startedAt) / 1_000_000L;
@@ -1734,12 +1741,33 @@ public final class ShopLoader {
         if (r == null || r.id == null) {
             return true;
         }
+        if (machineBanned(r.type)) {
+            return false;   // 3.94.8 (EC-1): 조합법을 통째로 막은 모드의 기계로만 하는 가공 (다른 모드가 더한 create:crushing 등) — 기계를 만들 수 없다
+        }
         try {
             ResourceLocation rid = ResourceLocation.tryParse(r.id);
             ResourceLocation out = r.outputs.isEmpty() ? null : ResourceLocation.tryParse(r.outputs.get(0).item);
             return rid == null || !com.rtshop.rules.ItemPolicy.recipeBannedForPricing(rid, out);
         } catch (Throwable t) {
             return true;
+        }
+    }
+
+    /**
+     * 3.94.8 (EC-1): 이 조합법 종류의 모드가 item_policy 의 recipeBanMods 에 있는가 — 그 모드의 기계를 만들 수 없다 (예: Spelunkery 가 더한 create:crushing ·
+     * create:sandpaper_polishing). 그런 조합법은 값 계산 · 경제 점검에서 뺀다 (Create 분쇄로 다이아가 2.75 개 나온다고 셈하던 것). minecraft · forge 는 아니다.
+     */
+    static boolean machineBanned(String type) {
+        if (type == null) return false;
+        int i = type.indexOf(':');
+        if (i <= 0) return false;
+        String ns = type.substring(0, i);
+        if (ns.equals("minecraft") || ns.equals("forge")) return false;
+        try {
+            com.rtshop.rules.ItemPolicy.Config c = com.rtshop.rules.ItemPolicy.get();
+            return c != null && c.enabled && c.recipeBanMods.contains(ns);
+        } catch (Throwable t) {
+            return false;
         }
     }
 
@@ -2204,9 +2232,9 @@ public final class ShopLoader {
      * 그리고 **매입가를 조합법에서 정한 것**. 상점 파일의 값의 절반에 사 주는 기본 재료(진사 · 거친 다이아 · 염료)는 대상이 아니다.
      */
     static boolean craftCapTarget(Price p, RecipeSolver.Result res) {
-        // 매입가를 조합법에서 정한 것만: 완제품 · 재료값 그대로 사 주던 것(basis) · 재료비로 내린 것(sellCapped).
-        // 상점 파일의 값의 절반에 사 주는 기본 재료(진사 · 거친 다이아 · 염료 · 화살)는 그 값이 기준이라 건드리지 않는다
-        return isPlain(p.stack) && p.sellableSomewhere && !p.fixedSell && !p.anchor && nonFood(p, res) && (!p.basis.isEmpty() || p.sellCapped);
+        // 3.94.8 (EC-1, 사용자 12-03 08:11 "이러한 문제가 다시는 발생하지 않도록 … 확실하게 점검해줘"): 상점 파일의 값의 절반에 사 주는 기본 재료(화살 · 폭죽 · 염료 · 분광 화살 …)도
+        // 만들어 팔면 재료보다 더 받던 것이라 함께 내린다 (화살: 부싯돌 + 막대기 + 깃털 3.5 G → 화살 4 개 10 G 이던 것). 기준 광물 · 매입가를 직접 적은 것 · 음식은 그대로.
+        return isPlain(p.stack) && p.sellableSomewhere && !p.fixedSell && !p.anchor && nonFood(p, res);
     }
 
     /** 점검용: 지금 가격표에서 아직 재료 값의 합보다 비싸게 사 주는 제작품 ("아이템 매입가>상한 (조합법)"). 비어 있어야 한다. */
@@ -2241,7 +2269,7 @@ public final class ShopLoader {
             double best = craftBest(p, id, makers, pcost, l.scan, cfg, l.solved, ratio, by);
             double now = p.sellUnit >= 0 ? p.sellUnit : p.price * ratio;
             if (best >= 0 && now > best * mul + 0.02) {
-                left.add(exempt ? String.format(Locale.ROOT, "%s 매입가 %.1f · 재료 값의 합 %.1f (%s) — %s", id, now, best * mul, by[0], p.anchor ? "기준 광물" : p.fixedSell ? "매입가를 직접 적음" : "상점 값의 절반에 사는 기본 재료")
+                left.add(exempt ? String.format(Locale.ROOT, "%s 매입가 %.1f · 재료 값의 합 %.1f (%s) — %s", id, now, best * mul, by[0], p.anchor ? "기준 광물" : p.fixedSell ? "매입가를 직접 적음" : "음식")
                         : String.format(Locale.ROOT, "%s %.2f>%.2f (%s)", id, now, best * mul, by[0]));
             }
         }
@@ -3157,8 +3185,8 @@ public final class ShopLoader {
         }
         try {
             List<String> ex = craftCapExempt(loaded);
-            cc.append("\n# 그대로 둔 것 (").append(ex.size()).append("종): 기준 광물(구분 mineral · 광석에서 나오는 것) · 매입가를 직접 적은 것 · 상점 값의 절반에 사는 기본 재료는 내리지 않았습니다.\n"
-                    + "# 이 가운데 가공해서 팔면 재료보다 더 받는 것 — 값을 맞추려면 상점 파일에서 그 품목의 값(price · sellPrice)을 고칩니다\n");
+            cc.append("\n# 그대로 둔 것 (").append(ex.size()).append("종): 기준 광물(구분 mineral · 광석에서 나오는 것) · 매입가를 직접 적은 것은 내리지 않았습니다 (3.94.8 부터 상점 값의 절반에 사는 기본 재료는 내림).\n"
+                    + "# 이 가운데 가공해서 팔면 재료보다 더 받는 것 — 값을 맞추려면 상점 파일에서 그 품목의 값(price · sellPrice)을 고칩니다. 전체 점검은 economy_audit.txt\n");
             for (String line : ex) {
                 cc.append("- ").append(line).append('\n');
             }

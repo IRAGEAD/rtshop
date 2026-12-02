@@ -309,8 +309,13 @@ public final class EconomyAudit {
         net.minecraft.world.item.crafting.RecipeManager rm = server == null ? null : server.getRecipeManager();
         Set<String> ids = new HashSet<>();
         int notInGame = 0;
+        int noMachine = 0;
         for (RecipeSolver.Recipe r : ShopLoader.inGameRecipes(l.scan)) {
             if (ShopLoader.isFlexRecipe(r) || ShopLoader.blockedByOperator(r, blocked)) continue;
+            if (machineBanned(r.type)) {
+                noMachine++;   // 조합법을 통째로 막은 모드의 기계(Create 의 분쇄기 등)로만 하는 가공: 기계를 만들 수 없다
+                continue;
+            }
             ids.add(r.id);
             if (rm != null) {
                 ResourceLocation rid = ResourceLocation.tryParse(r.id);
@@ -346,7 +351,7 @@ public final class EconomyAudit {
                         }
                         if (!in.alts.isEmpty()) r.ingredients.add(in);
                     }
-                    if (r.ingredients.isEmpty() || ShopLoader.blockedByOperator(r, blocked) || !ShopLoader.inGame(r)) continue;
+                    if (r.ingredients.isEmpty() || ShopLoader.blockedByOperator(r, blocked) || !ShopLoader.inGame(r) || machineBanned(r.type)) continue;
                     out.add(r);
                     extra++;
                 } catch (Throwable ignored) {
@@ -357,7 +362,12 @@ public final class EconomyAudit {
         rep.counts.put("조합법 (값 계산이 읽은 것 가운데 게임에 있는 것)", out.size() - extra);
         rep.counts.put("조합법 (게임에만 있는 것 — KubeJS · 코드)", extra);
         rep.counts.put("조합법 파일은 있으나 게임에 없는 것", notInGame);
+        rep.counts.put("기계를 만들 수 없는 조합법 (item_policy recipeBanMods 의 종류)", noMachine);
         return out;
+    }
+
+    static boolean machineBanned(String type) {
+        return ShopLoader.machineBanned(type);
     }
 
     static boolean food(ShopLoader.Loaded l, String id) {
@@ -367,6 +377,16 @@ public final class EconomyAudit {
         ResourceLocation rl = ResourceLocation.tryParse(id);
         Item it = rl == null ? null : ForgeRegistries.ITEMS.getValue(rl);
         return it != null && it != Items.AIR && it.isEdible();
+    }
+
+    /** 고른 재료 가운데 상점에서 바로 사지 않고 다른 조합법으로 만든 것(손질한 재료)이 있는가. */
+    static boolean prepared(RecipeSolver.Flow f, Map<String, Double> pcost, Map<String, Double> buyMin) {
+        for (RecipeSolver.Pick p : f.picks) {
+            Double c = pcost.get(p.item);
+            Double b = buyMin.get(p.item);
+            if (c != null && (b == null || c < b - 1.0e-9)) return true;
+        }
+        return false;
     }
 
     static boolean crafting(RecipeSolver.Recipe r) {
@@ -427,7 +447,6 @@ public final class EconomyAudit {
         // ---- B: 재료를 모두 사서 만들어 팔기
         RecipeSolver.setRefunds(sellMax);   // 돌려받는 그릇은 가장 많이 받는 값에 판다고 본다
         Map<String, Double> pcostBuy = RecipeSolver.purchaseCosts(buyMin, usable, l.scan.env, cfg0);
-        buyCosts = pcostBuy;
         int bChecked = 0;
         int bFood = 0;
         for (RecipeSolver.Recipe r : usable) {
@@ -451,13 +470,17 @@ public final class EconomyAudit {
             bChecked++;
             double gain = out - f.in;
             if (gain <= 1.0e-4) continue;
-            String allowed = ALLOW.get(main);
-            if (allowed == null && allFood && !crafting(r) && !AUTO_TYPES.contains(r.type)) {
+            String allowed = null;   // 허용 목록(보증금)은 C 에만: 상점에서 사서 만들어 팔아 남는 것은 보증금이어도 안 된다
+            if (allFood && !crafting(r) && !AUTO_TYPES.contains(r.type)) {
                 allowed = "요리사 조리 도구 요리 — 수고비 · 마진이 설계 (CK-5)";
                 bFood++;
             }
             if (allowed != null && allowed.startsWith("요리사") && rep.findings.stream().filter(x -> x.kind.startsWith("B") && x.allowed != null).count() >= 40) {
                 continue;   // 허용한 요리는 40 줄까지만 적는다
+            }
+            if (allowed == null && allFood && AUTO_TYPES.contains(r.type) && prepared(f, pcostBuy, buyMin)
+                    && gain <= f.in * Math.max(0, PricingConfig.get().bakeMargin) + 1.0e-6) {
+                allowed = "손질한 재료를 굽는 음식 — 굽기로 끝나는 요리는 본전보다 bakeMargin 만큼 (3.87 M-67 가)";
             }
             rep.findings.add(new Finding("B 사서 만들어 팔기", main, gain, String.format(Locale.ROOT, "%s [%s] 재료를 사는 값 %.2f (%s) → %s 을 %s 에 %.2f G",
                     r.id, r.type, f.in, picks(f), outs(f), sellAt.get(main), out), allowed));
@@ -622,14 +645,47 @@ public final class EconomyAudit {
     }
 
     /** 이 아이템 1 개를 NPC 상점에서 사거나(할인) 산 재료로 만들어 마련하는 가장 싼 값. */
-    private static double cheapestCost(ShopLoader.Loaded l, Effects fx, ItemStack s) {
+    static double cheapestCost(ShopLoader.Loaded l, Effects fx, ItemStack s) {
         double direct = bestBuy(l, fx, single(s), null);
-        Map<String, Double> m = buyCosts;
+        Map<String, Double> m = l == null ? null : l.buyCosts;
         if (m != null && ShopLoader.isPlain(s)) {
             Double c = m.get(ShopLoader.itemId(s));
             if (c != null) direct = Math.min(direct, c);
         }
         return direct;
+    }
+
+    /** 지금 가격표 · 가장 큰 할인으로: 이 아이템 1 개를 상점에서 사거나 산 재료로 만들어 마련하는 가장 싼 값 (마련할 수 없으면 INF). */
+    public static double costNow(ItemStack s) {
+        return cheapestCost(ShopServer.loaded(), Effects.max(), s);
+    }
+
+    /**
+     * 가격표를 읽을 때 한 번: 일반 아이템마다 상점에서 사거나(가장 큰 단골 할인) 산 재료로 게임의 조합법으로 만들어 마련하는 가장 싼 값.
+     * 돌려받는 그릇은 가장 많이 받는 값에 판다고 본다. 값 계산의 '보통 재료 기준'은 끄고 셈한다 (가장 싼 길).
+     */
+    public static Map<String, Double> computeBuyCosts(ShopLoader.Loaded l, MinecraftServer server) {
+        if (l == null || l.scan == null || l.scan.env == null) return Map.of();
+        Effects fx = Effects.max();
+        Object[] typical = RecipeSolver.typicalForTest();
+        try {
+            RecipeSolver.setTypical(null, Set.of());
+            Map<String, Double> buyMin = new HashMap<>();
+            Map<String, Double> sellMax = new HashMap<>();
+            for (ShopData d : l.shops.values()) {
+                for (ShopData.Entry e : d.entries) {
+                    if (e.stack.isEmpty() || !ShopLoader.isPlain(e.stack)) continue;
+                    String id = ShopLoader.itemId(e.stack);
+                    if (e.buyable && e.price > 0) buyMin.merge(id, buyEff(fx, e), Math::min);
+                    if (e.sellable) sellMax.merge(id, sellEff(l, fx, d, e, e.stack), Math::max);
+                }
+            }
+            RecipeSolver.setRefunds(sellMax);
+            return RecipeSolver.purchaseCosts(buyMin, usable(l, server, new Report()), l.scan.env, new RecipeSolver.Config());
+        } finally {
+            RecipeSolver.restoreTypicalForTest(typical);
+            RecipeSolver.setRefunds(ShopLoader.refunds(l.prices, PricingConfig.get()));
+        }
     }
 
     /** 에메랄드 1 개를 주민에게서 받는 가장 싼 길 (상점에서 산 물건 1 개, 치료 할인 최대) — 거르지 않는 설정에서 에메랄드로 사는 거래를 셀 때. */
@@ -642,9 +698,6 @@ public final class EconomyAudit {
         c.setCount(1);
         return c;
     }
-
-    /** recipes() 가 셈한 '상점에서 사서 마련하는 값' (주민 거래 점검이 함께 쓴다). */
-    private static volatile Map<String, Double> buyCosts;
 
     /** S: Selling Bin 모드 (값 표 · 화폐 표가 켜져 있을 때만). */
     private static void sellingBin(ShopLoader.Loaded l, Effects fx, Report rep, MinecraftServer server) {

@@ -93,13 +93,13 @@ public final class EconomyGuards {
             if (value <= 0) {
                 return 0;
             }
-            double unit = com.rtshop.shop.EconomyAudit.buyNow(a);
+            double unit = com.rtshop.shop.EconomyAudit.costNow(a);   // 상점에서 사거나 산 재료로 만드는 가장 싼 값 (유리판 = 유리 6 → 16 장)
             if (!(unit > 0) || unit >= Double.MAX_VALUE / 2) {
                 return 0;
             }
             ItemStack b = o.getCostB();
             if (!b.isEmpty()) {
-                double ub = com.rtshop.shop.EconomyAudit.buyNow(b);
+                double ub = com.rtshop.shop.EconomyAudit.costNow(b);
                 if (ub > 0 && ub < Double.MAX_VALUE / 2) {
                     value -= ub * b.getCount();
                 }
