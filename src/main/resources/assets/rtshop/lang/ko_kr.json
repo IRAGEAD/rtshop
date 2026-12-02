@@ -193,6 +193,8 @@
   "rtshop.tip.recipe_head": "매입가 기준 재료 (가장 싼 조리법, 1회에 %s개):",
   "rtshop.tip.recipe_line": " · %s ×%s",
   "rtshop.msg.villager_blocked": "이 서버에서는 주민과 거래할 수 없습니다.",
+  "rtshop.enchant.no_table": "이 서버에서는 인챈트 테이블을 쓸 수 없습니다. 장비는 강화 모루와 룬으로 키웁니다.",
+  "rtshop.enchant.no_anvil": "이 서버에서는 모루로 인챈트를 옮기거나 합칠 수 없습니다. (수리와 이름 바꾸기는 됩니다)",
   "key.rtshop.quest": "퀘스트 수첩 열기",
   "rtshop.quest.journal": "퀘스트 수첩",
   "rtshop.quest.too_far": "NPC 에게서 너무 멀리 떨어졌습니다. 다시 말을 걸어 주세요.",

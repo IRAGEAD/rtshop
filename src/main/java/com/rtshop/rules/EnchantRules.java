@@ -1,0 +1,170 @@
+package com.rtshop.rules;
+
+import com.rtshop.RtShop;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.npc.AbstractVillager;
+import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraft.world.inventory.AnvilMenu;
+import net.minecraft.world.inventory.EnchantmentMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.trading.MerchantOffer;
+import net.minecraft.world.item.trading.MerchantOffers;
+import net.minecraftforge.event.AnvilUpdateEvent;
+import net.minecraftforge.event.enchanting.EnchantmentLevelSetEvent;
+import net.minecraftforge.event.entity.player.PlayerContainerEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.village.VillagerTradesEvent;
+import net.minecraftforge.event.village.WandererTradesEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * 3.94.4 (EN-1, 사용자 12-02 09:30 "인챈트북의 얻는 길에 대해선 다로 진행" — 검토 보고 3-1 의 다: 인챈트 테이블 · 사서 주민의 인챈트 북 거래 · 모루 합치기를 모두 막기).
+ * 인챈트 북과 인챈트가 붙은 장비는 이미 야생 상자 · 몹 · 보스 · 낚시 · 물물교환에서 빠졌다 (3.92 ~ 3.94.1). 여기서는 직접 만드는 길을 막는다 — 장비는 강화 모루와 룬으로만 키운다.
+ * <ul>
+ *   <li>인챈트 테이블: 창이 열리면 닫고 알린다. 다른 길로 열려도 고를 인챈트가 없다 (단계 0).</li>
+ *   <li>주민 · 떠돌이 상인: 결과물이 인챈트 북이거나 인챈트가 붙은 거래는 새로 생기지 않고, 이미 있던 것은 말을 걸 때 지운다.</li>
+ *   <li>모루: 오른쪽 칸이 인챈트 북이거나 인챈트가 붙은 물건이면 결과가 나오지 않는다 (수리 · 이름 바꾸기는 그대로).</li>
+ * </ul>
+ * 이미 가진 인챈트 장비는 그대로 쓴다. 끄기: item_policy.json 의 noEnchantTable · noEnchantTrades · noEnchantAnvil.
+ */
+@Mod.EventBusSubscriber(modid = RtShop.MODID)
+public final class EnchantRules {
+    private EnchantRules() {
+    }
+
+    /** 시험용: 마지막으로 보낸 안내의 번역 키. */
+    public static String lastKeyForTest = "";
+    private static final Map<UUID, Long> TOLD = new ConcurrentHashMap<>();
+
+    private static ItemPolicy.Config cfg() {
+        return ItemPolicy.get();
+    }
+
+    private static void tell(ServerPlayer p, String key) {
+        lastKeyForTest = key;
+        long now = System.currentTimeMillis();
+        Long last = TOLD.get(p.getUUID());
+        if (last != null && now - last < 3000) return;   // 모루는 칸이 바뀔 때마다 불린다
+        TOLD.put(p.getUUID(), now);
+        try {
+            com.rtshop.notice.Notice.send(p, Component.translatable(key).withStyle(ChatFormatting.RED), true);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 인챈트 북이거나 인챈트가 붙은 물건인가. */
+    public static boolean enchanted(ItemStack s) {
+        return s != null && !s.isEmpty() && (s.is(Items.ENCHANTED_BOOK) || s.isEnchanted());
+    }
+
+    // ------------------------------------------------------------------ 인챈트 테이블
+
+    @SubscribeEvent
+    public static void onTableLevel(EnchantmentLevelSetEvent event) {
+        try {
+            if (cfg().enabled && cfg().noEnchantTable) event.setEnchantLevel(0);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @SubscribeEvent
+    public static void onOpen(PlayerContainerEvent.Open event) {
+        try {
+            if (!(event.getContainer() instanceof EnchantmentMenu) || !(event.getEntity() instanceof ServerPlayer sp)) return;
+            if (!cfg().enabled || !cfg().noEnchantTable) return;
+            tell(sp, "rtshop.enchant.no_table");
+            if (sp.server != null) sp.server.execute(() -> {
+                if (sp.containerMenu instanceof EnchantmentMenu) sp.closeContainer();
+            });
+        } catch (Throwable ignored) {
+        }
+    }
+
+    // ------------------------------------------------------------------ 모루
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onAnvil(AnvilUpdateEvent event) {
+        try {
+            if (!cfg().enabled || !cfg().noEnchantAnvil || !enchanted(event.getRight())) return;
+            event.setCanceled(true);
+            if (event.getPlayer() instanceof ServerPlayer sp) {
+                // 취소하면 결과 칸이 앞의 것 그대로 남는다 — 비워 둔다
+                if (sp.containerMenu instanceof AnvilMenu menu) menu.getSlot(2).set(ItemStack.EMPTY);
+                tell(sp, "rtshop.enchant.no_anvil");
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    // ------------------------------------------------------------------ 주민 거래
+
+    /** 이 거래 목록에서 인챈트 북 · 인챈트가 붙은 물건을 주는 거래를 지운다. 지운 수. */
+    public static int filterOffers(AbstractVillager villager) {
+        MerchantOffers offers = villager.getOffers();
+        int before = offers.size();
+        offers.removeIf(o -> enchanted(o.getResult()));
+        return before - offers.size();
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onVillagerInteract(PlayerInteractEvent.EntityInteract event) {
+        try {
+            if (!(event.getTarget() instanceof AbstractVillager villager) || event.getLevel().isClientSide) return;
+            if (!cfg().enabled || !cfg().noEnchantTrades) return;
+            filterOffers(villager);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 거래를 만들어 내는 틀을 감싼다: 인챈트 북 · 인챈트 물건을 주는 거래는 만들지 않는다 (규칙이 꺼져 있으면 그대로). */
+    public static VillagerTrades.ItemListing wrap(VillagerTrades.ItemListing in) {
+        if (in == null || in instanceof Guarded) return in;
+        return new Guarded(in);
+    }
+
+    private record Guarded(VillagerTrades.ItemListing in) implements VillagerTrades.ItemListing {
+        @Override
+        public MerchantOffer getOffer(net.minecraft.world.entity.Entity trader, net.minecraft.util.RandomSource random) {
+            MerchantOffer o = in.getOffer(trader, random);
+            try {
+                if (o != null && cfg().enabled && cfg().noEnchantTrades && enchanted(o.getResult())) return null;
+            } catch (Throwable ignored) {
+            }
+            return o;
+        }
+    }
+
+    private static void wrapAll(List<VillagerTrades.ItemListing> list) {
+        if (list == null) return;
+        for (int i = 0; i < list.size(); i++) list.set(i, wrap(list.get(i)));
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onVillagerTrades(VillagerTradesEvent event) {
+        try {
+            for (List<VillagerTrades.ItemListing> l : event.getTrades().values()) wrapAll(l);
+        } catch (Throwable t) {
+            RtShop.LOGGER.warn("[rtshop] 주민 거래의 인챈트 막기를 걸지 못했습니다: {}", t.toString());
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onWandererTrades(WandererTradesEvent event) {
+        try {
+            wrapAll(event.getGenericTrades());
+            wrapAll(event.getRareTrades());
+        } catch (Throwable t) {
+            RtShop.LOGGER.warn("[rtshop] 떠돌이 상인 거래의 인챈트 막기를 걸지 못했습니다: {}", t.toString());
+        }
+    }
+}

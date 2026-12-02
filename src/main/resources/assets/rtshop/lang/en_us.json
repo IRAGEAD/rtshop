@@ -193,6 +193,8 @@
   "rtshop.tip.recipe_head": "Buy-back price is based on (cheapest recipe, makes %s):",
   "rtshop.tip.recipe_line": " - %s x%s",
   "rtshop.msg.villager_blocked": "Villager trading is disabled on this server.",
+  "rtshop.enchant.no_table": "Enchanting tables cannot be used on this server. Gear grows at the Enhancement Anvil and with runes.",
+  "rtshop.enchant.no_anvil": "Enchantments cannot be moved or combined on an anvil on this server. (Repairing and renaming still work.)",
   "key.rtshop.quest": "Open the quest journal",
   "rtshop.quest.journal": "Quest Journal",
   "rtshop.quest.too_far": "You are too far from the NPC. Talk to them again.",
