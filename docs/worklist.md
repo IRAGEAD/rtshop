@@ -1683,3 +1683,5 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 ## 12-02 아침 요청 (작업 가지 v5-next54)
 - DG-1 (08:59) 다이아몬드 숫돌을 마을에서 누구나 쓰는 블록의 기본값에 추가.
 - RV-2 (08:59) 현재 RT Shop 모드팩에서 경제 · 밸런스 · 시스템 · 스토리 등에 문제가 없는지 검토. 특히 생활 직업별 수입을 다시 한번 볼 것. (수치는 사용자가 고른 뒤에만 바꿈 — 보고서로)
+- DG-1 ✔ (3.94.4) land.json castleZoneUsable 기본값에 spelunkery:diamond_grindstone, 기존 파일에는 castleZoneUsableRev 로 한 번 덧붙임.
+- RV-2 ✔ 보고 docs/review_3944.md (수치는 바꾸지 않음). 고를 것: ① 칵테일 이익 ② 인챈트 입수처(테이블 · 사서 · 모루) ③ 황금 물고기 배율. 실제 수입은 /rtshop income 기록을 받아 다시.
