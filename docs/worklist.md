@@ -1686,3 +1686,4 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - DG-1 ✔ (3.94.4) land.json castleZoneUsable 기본값에 spelunkery:diamond_grindstone, 기존 파일에는 castleZoneUsableRev 로 한 번 덧붙임.
 - RV-2 ✔ 보고 docs/review_3944.md (수치는 바꾸지 않음). 고를 것: ① 칵테일 이익 ② 인챈트 입수처(테이블 · 사서 · 모루) ③ 황금 물고기 배율. 실제 수입은 /rtshop income 기록을 받아 다시.
 - (09:30) RV-2 의 답: **인챈트를 얻는 길 = 다**(인챈트 테이블 · 사서 주민의 인챈트 북 거래 · 모루 합치기를 모두 막기) → EN-1 / 히든 직업 정원은 지금 그대로 / 진사 매입가(150 G)는 그대로.
+- EN-1 ✔ (3.94.4) rules/EnchantRules — 인챈트 테이블(단계 0 + 창 닫기) · 주민/떠돌이 상인의 인챈트 북 · 인챈트 물건 거래 · 모루로 인챈트 옮기기를 막음. item_policy.json 13판 noEnchantTable · noEnchantTrades · noEnchantAnvil.
