@@ -109,6 +109,6 @@ public final class JobBadge {
         if (!mc.player.containerMenu.getCarried().isEmpty()) return;
         e.setCanceled(true);
         mc.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1F));
-        mc.player.connection.sendCommand("rtshop job");
+        com.rtshop.client.ClientCmd.send("rtshop job");
     }
 }

@@ -255,6 +255,6 @@ public final class SpotClient {
         long now = System.currentTimeMillis();
         if (mc.player == null || now - lastSent < 400) return;
         lastSent = now;
-        mc.player.connection.sendCommand("rtshop spot look " + id);
+        com.rtshop.client.ClientCmd.send("rtshop spot look " + id);
     }
 }

@@ -259,8 +259,8 @@ final class Test388 {
         pc.dishBonusCap = -1;
         double b3 = com.rtshop.shop.ShopServer.dishBonus(1000, 0.2);
         pc.dishBonusCap = was;
-        check("3.88 economy B: the cook's +20% on hand-cooked dishes is at most 50 G an item (100 G dish +20 G, 1,000 G dish +50 G; a negative dishBonusCap removes the cap)",
-                Math.abs(was - 50) < 1e-9 && Math.abs(b1 - 20) < 1e-9 && Math.abs(b2 - 50) < 1e-9 && Math.abs(b3 - 200) < 1e-9, b1 + " " + b2 + " " + b3);
+        check("3.88 economy B: the cook's bonus on hand-cooked dishes has a cap an item (3.94.7 CK-5: 50 → 100 G; at 20%: 100 G dish +20 G, 1,000 G dish +100 G; a negative dishBonusCap removes the cap)",
+                Math.abs(was - 100) < 1e-9 && Math.abs(b1 - 20) < 1e-9 && Math.abs(b2 - 100) < 1e-9 && Math.abs(b3 - 200) < 1e-9, b1 + " " + b2 + " " + b3);
         // C 가: 조합대로 바로 만드는 음식은 재료비 그대로 (마진 · 요리사 보너스 · 식당 덧값 없음)
         com.rtshop.shop.ShopLoader.Loaded L = ShopServer.loaded();
         com.rtshop.shop.ShopLoader.Price carrot = L.prices.get("minecraft:golden_carrot"), bread = L.prices.get("minecraft:bread");
@@ -276,10 +276,11 @@ final class Test388 {
             if (baked) continue;   // 반죽을 구울 수 있으면(요리 모드) 3.87 의 굽기 상한이 정한다
             com.rtshop.shop.ShopLoader.Price wheat = L.prices.get("minecraft:wheat");
             if (p == bread && !p.instant && wheat != null && p.purchaseNeed > 0 && p.purchaseNeed + 1e-6 < 3 * wheat.price) continue;   // 반죽 길이 더 싸면 조합대 빵이 아니다 (경제 A)
-            ok &= p.instant && !com.rtshop.shop.ShopLoader.handCooked(L, p.stack) && Math.abs(p.sellUnit - p.purchaseNeed) < 0.01
+            // 3.94.7 (GA-5): 조합대 음식은 재료를 그냥 판 값까지 — 재료를 사는 값(purchaseNeed) 이하
+            ok &= p.instant && !com.rtshop.shop.ShopLoader.handCooked(L, p.stack) && p.sellUnit <= p.purchaseNeed + 0.01
                     && Math.abs(com.rtshop.shop.Restaurant.bonusFor(L, p.stack, rc) - 1.0) < 1e-9;
         }
-        check("3.88 economy C: food crafted straight at a table (golden carrot, bread from 3 wheat) is bought back at its ingredient cost — no hand-made margin, no cook bonus, no restaurant extra",
+        check("3.88 economy C: food crafted straight at a table (golden carrot, bread from 3 wheat) is bought back at no more than its ingredient cost (3.94.7 GA-5: what the ingredients sell for) — no hand-made margin, no cook bonus, no restaurant extra",
                 ok && (carrot != null || bread != null), why.toString());
         // D: KC 양갈비 · 소 내장 · 고기 조각 구이 — 같은 값이면 굽기 길이 잡혀 굽기 상한 (KC 가 있을 때만)
         if (net.minecraftforge.fml.ModList.get().isLoaded("kaleidoscope_cookery")) {

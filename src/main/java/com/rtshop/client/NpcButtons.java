@@ -216,15 +216,15 @@ public final class NpcButtons {
             if (b[3] == 2) {
                 int id = npcId;
                 s.onClose();
-                mc.player.connection.sendCommand("rtshop talk open " + id);
+                com.rtshop.client.ClientCmd.send("rtshop talk open " + id);
             } else if (b[3] == 0) {
                 int id = npcId;
                 returnNpc = id;
                 returnArmedAt = System.currentTimeMillis();
                 s.onClose();
-                mc.player.connection.sendCommand("rtshop quest open " + id);
+                com.rtshop.client.ClientCmd.send("rtshop quest open " + id);
             } else if (b[3] == 3) {
-                mc.player.connection.sendCommand("rtshop gacha back");
+                com.rtshop.client.ClientCmd.send("rtshop gacha back");
             } else {
                 String id = ((ShopScreen) s).shopIdForEdit();
                 ShopNet.CHANNEL.sendToServer(new ShopEditActionPacket(ShopEditor.OPEN, id, ""));
@@ -241,7 +241,7 @@ public final class NpcButtons {
         returnNpc = id;
         returnArmedAt = System.currentTimeMillis();
         s.onClose();
-        mc.player.connection.sendCommand("rtshop quest open " + id);
+        com.rtshop.client.ClientCmd.send("rtshop quest open " + id);
         return true;
     }
 
@@ -250,7 +250,7 @@ public final class NpcButtons {
         Minecraft mc = Minecraft.getInstance();
         int id = npcId;
         s.onClose();
-        mc.player.connection.sendCommand("rtshop talk open " + id);
+        com.rtshop.client.ClientCmd.send("rtshop talk open " + id);
         return true;
     }
 

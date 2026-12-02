@@ -219,6 +219,34 @@ public final class Raid {
         return n + 17;
     }
 
+    /**
+     * 3.94.7 (DC-6, 사용자 12-03 02:12 "서버에서 대부분이 자주 튕기는 현상"): 레이드 구역(오버월드 20000, 20000 의 하늘)을 서버가 켜질 때 미리 확인하고 짓는다.
+     * 예전에는 처음 들어가는 사람이 생길 때 그 둘레 청크를 새로 만들며 지어 서버가 몇 초 멈췄다 (모드팩 시험에서 18.8초 — 모두의 접속이 끊길 수 있는 길이).
+     * 새 월드라면 처음 켤 때 한 번 오래 걸린다 (사람이 들어오기 전).
+     */
+    /** 점검용: 서버가 켜질 때 미리 지었는가 (-1 = 아직, 아니면 걸린 ms) · 그 뒤 제단이 있었는가. */
+    public static volatile long prebuiltMsForTest = -1;
+    public static volatile boolean prebuiltOkForTest;
+
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGH)
+    public static void onServerStarted(net.minecraftforge.event.server.ServerStartedEvent event) {
+        try {
+            onServerStarted$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("Raid.onServerStarted", rtshop$t);
+        }
+    }
+
+    private static void onServerStarted$safe(net.minecraftforge.event.server.ServerStartedEvent event) {
+        if (!RaidConfig.get().enabled) return;
+        long t0 = System.currentTimeMillis();
+        ensureArena(event.getServer());
+        long ms = System.currentTimeMillis() - t0;
+        prebuiltMsForTest = ms;
+        prebuiltOkForTest = !arenaLevel(event.getServer()).getBlockState(altarPos()).isAir();
+        if (ms > 300) RtShop.LOGGER.info("[rtshop] 레이드 구역을 미리 확인했습니다 ({}ms) — 처음 들어갈 때 서버가 멈추지 않게", ms);
+    }
+
     public static void ensureArena(MinecraftServer server) {
         RaidConfig c = RaidConfig.get();
         ServerLevel level = arenaLevel(server);

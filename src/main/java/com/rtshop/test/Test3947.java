@@ -37,6 +37,9 @@ final class Test3947 {
         Test389.step("town water", () -> water(server, level));
         Test389.step("town placing", () -> place(server, level));
         Test389.step("igloo arrival", () -> igloo(server, level));
+        Test389.step("mod food values", () -> modFood(server, level));
+        Test389.step("cook prices", () -> cookPrices(server));
+        Test389.step("connection diary", () -> netDiary(server, level));
     }
 
     private static ShopLoader.Price plain(ShopLoader.Loaded l, Item item) {
@@ -419,5 +422,303 @@ final class Test3947 {
             chunk.setAllStarts(oldStarts);
             oldRefs.forEach((c, m) -> c.setAllReferences(m));
         }
+    }
+
+    private static float satOf(net.minecraft.world.food.FoodProperties f) {
+        return f.getNutrition() * f.getSaturationModifier() * 2F;
+    }
+
+    /**
+     * CK-4 (사용자 12-03 01:53 · 01:57 → 고른 것 「30% 낮춤」): Farmer's Delight · Kaleidoscope Cookery 음식은 허기 칸 · 포만감이 원래의 70%,
+     * 요리사 표식 +15% 는 그 위에, 양산 음식은 양산 규칙만 (겹쳐 줄이지 않음), 값을 매기는 쪽(먹는 이 없음)은 원래 값. 화면 쪽으로 가는 패킷도 같은 값을 싣는다.
+     */
+    private static void modFood(MinecraftServer server, ServerLevel level) {
+        com.rtshop.rules.FoodRules.Config fresh = com.rtshop.rules.FoodRules.fresh();
+        boolean defaults = Math.abs(fresh.modFactor - 0.7) < 1e-9 && Math.abs(fresh.modSaturationFactor - 0.7) < 1e-9
+                && fresh.modFoods.contains("farmersdelight") && fresh.modFoods.contains("kaleidoscope_cookery") && fresh.version == 5
+                && Math.abs(fresh.chefBonus - 0.15) < 1e-9;
+        FakePlayer p = Test386.fresh(level, "t3947_food");
+        String lifeWas = com.rtshop.job.Jobs.entry(p).life;
+        StringBuilder sb = new StringBuilder();
+        boolean ok = true;
+        try {
+            com.rtshop.job.Jobs.force(p, "life", "");
+            // 기본 시험에서도: 바닐라(minecraft)를 잠깐 모드 음식으로 — 스테이크는 70% · 70%, 빵(양산 음식)은 양산 규칙만
+            com.rtshop.rules.FoodRules.Config c = com.rtshop.rules.FoodRules.fresh();
+            c.modFoods.clear();
+            c.modFoods.add("minecraft");
+            com.rtshop.rules.FoodRules.setForTest(c);
+            for (Item it : new Item[]{Items.COOKED_BEEF, Items.BREAD}) {
+                net.minecraft.world.food.FoodProperties base = it.getFoodProperties();
+                net.minecraft.world.food.FoodProperties now = com.rtshop.rules.FoodScale.scale(it, new ItemStack(it), p, base);
+                boolean staple = it == Items.BREAD;
+                int wantN = (int) Math.max(1, Math.round(base.getNutrition() * 0.7));
+                float wantS = satOf(base) * (staple ? 0.5F : 0.7F);
+                ok &= now.getNutrition() == wantN && Math.abs(satOf(now) - wantS) < 0.01F;
+                sb.append(ForgeRegistries.ITEMS.getKey(it).getPath()).append(' ').append(base.getNutrition()).append('/').append(satOf(base)).append("→")
+                        .append(now.getNutrition()).append('/').append(String.format(java.util.Locale.ROOT, "%.2f", satOf(now))).append("; ");
+            }
+            // 요리사가 만든 스테이크: 70% 위에 +15%
+            ItemStack chef = new ItemStack(Items.COOKED_BEEF);
+            com.rtshop.job.CookMade.mark(chef, "t");
+            net.minecraft.world.food.FoodProperties cf = com.rtshop.rules.FoodScale.scale(Items.COOKED_BEEF, chef, p, Items.COOKED_BEEF.getFoodProperties());
+            int n70 = (int) Math.max(1, Math.round(8 * 0.7));
+            boolean chefOk = !com.rtshop.job.CookMade.is(chef) || cf.getNutrition() == n70 + (int) Math.max(1, Math.round(n70 * 0.15));
+            sb.append("chef steak ").append(cf.getNutrition()).append("; ");
+            // 값을 매기는 쪽(먹는 이 없음)은 원래 값
+            boolean priceSide = new ItemStack(Items.COOKED_BEEF).getFoodProperties(null).getNutrition() == 8;
+            com.rtshop.rules.FoodRules.setForTest(com.rtshop.rules.FoodRules.fresh());
+            // 모드팩: 실제 두 모드의 음식
+            int modChecked = 0;
+            for (net.minecraft.resources.ResourceLocation id : ForgeRegistries.ITEMS.getKeys()) {
+                if (modChecked >= 6) break;
+                if (!id.getNamespace().equals("farmersdelight") && !id.getNamespace().equals("kaleidoscope_cookery")) continue;
+                Item it = ForgeRegistries.ITEMS.getValue(id);
+                net.minecraft.world.food.FoodProperties base = it == null ? null : it.getFoodProperties();
+                if (base == null || base.getNutrition() < 2) continue;
+                net.minecraft.world.food.FoodProperties now = com.rtshop.rules.FoodScale.scale(it, new ItemStack(it), p, base);
+                int wantN = (int) Math.max(1, Math.round(base.getNutrition() * 0.7));
+                boolean one = now.getNutrition() == wantN && Math.abs(satOf(now) - satOf(base) * 0.7F) < 0.01F;
+                ok &= one;
+                modChecked++;
+                sb.append(id).append(' ').append(base.getNutrition()).append("→").append(now.getNutrition()).append(one ? "" : " NO").append("; ");
+            }
+            // 화면 쪽으로 가는 패킷: 쓰고 읽고 다시 쓰면 같은 바이트
+            com.rtshop.net.JobSyncPacket pk = new com.rtshop.net.JobSyncPacket(1.0, "a", List.of("x"), "b", List.of(), false, 0.2, true, 0.7, List.of("minecraft:bread"), false, 0.6, 1.3, 0.6)
+                    .chef(true, 0.15, 1.5).saturation(0.5).modFood(0.7, 0.7, List.of("farmersdelight", "kaleidoscope_cookery"));
+            net.minecraft.network.FriendlyByteBuf b1 = new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+            com.rtshop.net.JobSyncPacket.encode(pk, b1);
+            byte[] one = new byte[b1.readableBytes()];
+            b1.getBytes(0, one);
+            com.rtshop.net.JobSyncPacket back = com.rtshop.net.JobSyncPacket.decode(b1);
+            boolean consumed = b1.readableBytes() == 0;
+            net.minecraft.network.FriendlyByteBuf b2 = new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+            com.rtshop.net.JobSyncPacket.encode(back, b2);
+            byte[] two = new byte[b2.readableBytes()];
+            b2.getBytes(0, two);
+            boolean packet = consumed && java.util.Arrays.equals(one, two);
+            check("3.94.7 CK-4 Farmer's Delight and Kaleidoscope Cookery food fills 70% of its hunger and 70% of its saturation (a cook-made dish still adds +15% on top), "
+                            + "mass-produced staples keep only their own rule, pricing still sees the original values, and the client gets the same rule",
+                    defaults && ok && chefOk && priceSide && packet && (modChecked > 0 || !net.minecraftforge.fml.ModList.get().isLoaded("farmersdelight")),
+                    "defaults " + defaults + " " + sb + "chef " + chefOk + " price " + priceSide + " packet " + packet + " (" + one.length + " bytes) mod items " + modChecked);
+        } finally {
+            com.rtshop.rules.FoodRules.reload();
+            com.rtshop.job.Jobs.force(p, "life", lifeWas == null ? "" : lifeWas);
+        }
+    }
+
+    private static com.rtshop.shop.RecipeSolver.Recipe rec(String id, String type, String out, double n, Object... ings) {
+        com.rtshop.shop.RecipeSolver.Recipe r = new com.rtshop.shop.RecipeSolver.Recipe();
+        r.id = id;
+        r.type = type;
+        r.outputs.add(new com.rtshop.shop.RecipeSolver.Out(out, n));
+        for (int i = 0; i + 1 < ings.length; i += 2) {
+            com.rtshop.shop.RecipeSolver.Ing g = new com.rtshop.shop.RecipeSolver.Ing();
+            g.alts.add((String) ings[i]);
+            g.count = ((Number) ings[i + 1]).doubleValue();
+            r.ingredients.add(g);
+        }
+        return r;
+    }
+
+    private static double sellOf(ShopLoader.Loaded l, Item item) {
+        ShopLoader.Price p = plain(l, item);
+        if (p == null) return -1;
+        return p.sellableSomewhere && p.sellUnit >= 0 ? p.sellUnit : p.price * 0.5;
+    }
+
+    /**
+     * CK-5 (사용자 12-03 02:39 → 고른 것 「보통 재료 기준」 · 「+35% · 상한 100 · 식당 +10%」) · GA-5 (02:03 → 「조합대로 만드는 음식 전부」):
+     * ① 음식 조합법의 재료 칸은 상점에서 바로 사는 후보가 있으면 그 가운데서만 (가짜 조합법: 소고기 80 → 도마 → 내장 3개, 스튜 = 고기 태그 + 당근 20 → 100, 끄면 46.67)
+     * ② 요리사 +35% · 한 개 상한 100 G · 식당 +10%, 옛 기본값 파일은 옮김 ③ 황금 사과 · 황금 당근은 재료를 그냥 판 값의 합 ④ (모드팩) 소고기 스튜는 소고기를 그대로 넣는 값으로.
+     */
+    private static void cookPrices(MinecraftServer server) {
+        // ① 보통 재료 기준 (가짜 조합법이라 기본 시험에서도 돈다)
+        com.rtshop.shop.RecipeSolver.Env env = new com.rtshop.shop.RecipeSolver.Env() {
+            public java.util.Collection<String> tagItems(String tag) {
+                return tag.equals("t3947:meats") ? List.of("minecraft:beef", "t3947:offal") : List.of();
+            }
+
+            public String remainder(String item) {
+                return null;
+            }
+
+            public boolean exists(String item) {
+                return true;
+            }
+
+            public double estimate(String item) {
+                return 1;
+            }
+        };
+        com.rtshop.shop.RecipeSolver.Recipe chop = rec("t3947:chop", "kaleidoscope_cookery:chopping_board", "t3947:offal", 3, "minecraft:beef", 1);
+        com.rtshop.shop.RecipeSolver.Recipe stew = rec("t3947:stew", "farmersdelight:cooking", "minecraft:rabbit_stew", 1, "#t3947:meats", 1, "minecraft:carrot", 1);
+        java.util.Map<String, Double> sup = new java.util.HashMap<>(java.util.Map.of("minecraft:beef", 80.0, "minecraft:carrot", 20.0));
+        com.rtshop.shop.RecipeSolver.Config cfg = new com.rtshop.shop.RecipeSolver.Config();
+        Object[] was = com.rtshop.shop.RecipeSolver.typicalForTest();
+        double on, off;
+        try {
+            com.rtshop.shop.RecipeSolver.setTypical(id -> id.equals("minecraft:rabbit_stew"), java.util.Set.of("minecraft:beef", "minecraft:carrot"));
+            on = com.rtshop.shop.RecipeSolver.purchaseCosts(sup, List.of(chop, stew), env, cfg).getOrDefault("minecraft:rabbit_stew", -1.0);
+            com.rtshop.shop.RecipeSolver.setTypical(null, java.util.Set.of());
+            off = com.rtshop.shop.RecipeSolver.purchaseCosts(sup, List.of(chop, stew), env, cfg).getOrDefault("minecraft:rabbit_stew", -1.0);
+        } finally {
+            com.rtshop.shop.RecipeSolver.restoreTypicalForTest(was);
+        }
+        PricingConfig pc = PricingConfig.get();
+        check("3.94.7 CK-5 a dish is costed with the usual ingredients: when a recipe slot can take something the shops sell, only those count "
+                        + "(stew with beef 80 + carrot 20 = 100, not 46.67 through chopping the beef into three), and it is on by default",
+                Math.abs(on - 100) < 1e-6 && Math.abs(off - (80.0 / 3 + 20)) < 1e-6 && pc.typicalIngredients && was[0] != null,
+                "on " + on + " off " + off + " typical " + pc.typicalIngredients + " active " + (was[0] != null));
+        // ② 요리사 몫
+        com.rtshop.job.JobConfig jc = com.rtshop.job.JobConfig.get();
+        double dishSell = jc.job("cook").param("dishSell", 0);
+        com.rtshop.shop.Restaurant.Config rc = com.rtshop.shop.Restaurant.config();
+        com.google.gson.JsonObject oldJobs = jc.toJson();
+        for (com.google.gson.JsonElement je : oldJobs.getAsJsonArray("jobs")) {
+            com.google.gson.JsonObject jo = je.getAsJsonObject();
+            if (jo.get("id").getAsString().equals("cook")) jo.getAsJsonObject("params").addProperty("dishSell", 0.20);
+        }
+        com.rtshop.job.JobConfig up = com.rtshop.job.JobConfig.fromJson(oldJobs);
+        int moved = up.upgradeParams(3);
+        for (com.google.gson.JsonElement je : oldJobs.getAsJsonArray("jobs")) {
+            com.google.gson.JsonObject jo = je.getAsJsonObject();
+            if (jo.get("id").getAsString().equals("cook")) jo.getAsJsonObject("params").addProperty("dishSell", 0.25);
+        }
+        com.rtshop.job.JobConfig edited = com.rtshop.job.JobConfig.fromJson(oldJobs);
+        edited.upgradeParams(3);
+        // 옛 pricing.json · restaurant.json (옛 기본값) 을 읽으면 새 값으로 — 진짜 파일을 잠깐 바꿨다가 되돌린다
+        Path dir = FMLPaths.CONFIGDIR.get().resolve("rtshop");
+        Path pj = dir.resolve("pricing.json"), rj = dir.resolve("restaurant.json");
+        double movedCap = -1, movedBonus = -1;
+        boolean wroteKeys = false;
+        String keepP = null, keepR = null;
+        try {
+            keepP = Files.exists(pj) ? Files.readString(pj, StandardCharsets.UTF_8) : null;
+            keepR = Files.exists(rj) ? Files.readString(rj, StandardCharsets.UTF_8) : null;
+            if (keepP != null && keepR != null) {
+                com.google.gson.JsonObject po = com.google.gson.JsonParser.parseString(keepP).getAsJsonObject();
+                po.addProperty("version", 4);
+                po.addProperty("dishBonusCap", 50.0);
+                po.remove("instantSellCap");
+                po.remove("typicalIngredients");
+                Files.writeString(pj, po.toString(), StandardCharsets.UTF_8);
+                movedCap = PricingConfig.reload().dishBonusCap;
+                String after = Files.readString(pj, StandardCharsets.UTF_8);
+                wroteKeys = after.contains("instantSellCap") && after.contains("typicalIngredients");
+                com.google.gson.JsonObject ro = com.google.gson.JsonParser.parseString(keepR).getAsJsonObject();
+                ro.addProperty("configVersion", 3);
+                ro.addProperty("bonus", 0.05);
+                Files.writeString(rj, ro.toString(), StandardCharsets.UTF_8);
+                movedBonus = com.rtshop.shop.Restaurant.reloadConfig().bonus;
+            }
+        } catch (Throwable t) {
+            SelfTest.info("cook prices: config move check failed: " + t);
+        } finally {
+            try {
+                if (keepP != null) Files.writeString(pj, keepP, StandardCharsets.UTF_8);
+                if (keepR != null) Files.writeString(rj, keepR, StandardCharsets.UTF_8);
+            } catch (Throwable ignored) {
+            }
+            PricingConfig.reload();
+            com.rtshop.shop.Restaurant.reloadConfig();
+        }
+        pc = PricingConfig.get();
+        check("3.94.7 CK-5 the cook sells hand-cooked dishes for +35% (at most 100 G an item) and the restaurant adds 10%; older files with the old defaults "
+                        + "(20%, 50 G, 5%) move to the new numbers, a value the server changed stays",
+                Math.abs(dishSell - 0.35) < 1e-9 && Math.abs(pc.dishBonusCap - 100) < 1e-9 && Math.abs(com.rtshop.shop.Restaurant.config().bonus - 0.10) < 1e-9
+                        && moved >= 1 && Math.abs(up.job("cook").param("dishSell", 0) - 0.35) < 1e-9 && Math.abs(edited.job("cook").param("dishSell", 0) - 0.25) < 1e-9
+                        && Math.abs(movedCap - 100) < 1e-9 && wroteKeys && Math.abs(movedBonus - 0.10) < 1e-9
+                        && Math.abs(ShopServer.dishBonus(400, 0.35) - 100) < 1e-9 && Math.abs(ShopServer.dishBonus(100, 0.35) - 35) < 1e-9,
+                "dishSell " + dishSell + " cap " + pc.dishBonusCap + " restaurant " + com.rtshop.shop.Restaurant.config().bonus + " moved " + moved + "/" + up.job("cook").param("dishSell", 0)
+                        + " edited " + edited.job("cook").param("dishSell", 0) + " file cap " + movedCap + " keys " + wroteKeys + " file bonus " + movedBonus);
+        // ③ 조합대 음식: 재료를 그냥 판 값의 합
+        ShopLoader.Loaded l = ShopServer.loaded();
+        StringBuilder sb = new StringBuilder();
+        boolean ga = pc.instantSellCap;
+        Object[][] cases = {{Items.GOLDEN_APPLE, Items.GOLD_INGOT, 8, Items.APPLE}, {Items.GOLDEN_CARROT, Items.GOLD_NUGGET, 8, Items.CARROT}};
+        int seen = 0;
+        for (Object[] c : cases) {
+            ShopLoader.Price p = plain(l, (Item) c[0]);
+            double a = sellOf(l, (Item) c[1]), b = sellOf(l, (Item) c[3]);
+            if (p == null || !p.sellableSomewhere || a < 0 || b < 0) continue;
+            seen++;
+            double want = a * ((Integer) c[2]) + b;
+            boolean one = p.sellUnit <= want + 0.5 && p.instant && p.price <= Math.ceil(want * Math.max(pc.foodBuyMultiplier, 2.0)) + 2
+                    && !ShopLoader.handCooked(l, p.stack);
+            ga &= one;
+            sb.append(ForgeRegistries.ITEMS.getKey((Item) c[0]).getPath()).append(" sell ").append(Math.round(p.sellUnit * 10) / 10.0).append(" (materials ")
+                    .append(Math.round(want * 10) / 10.0).append(") price ").append(p.price).append(one ? "" : " NO").append("; ");
+        }
+        ShopLoader.Price apple = plain(l, Items.GOLDEN_APPLE);
+        boolean listed = apple == null || ShopLoader.lastInstantCapForTest.containsKey("minecraft:golden_apple") || apple.sellUnit <= sellOf(l, Items.GOLD_INGOT) * 8 + sellOf(l, Items.APPLE) + 0.5;
+        check("3.94.7 GA-5 food crafted at a table (golden apple, golden carrot) is bought back for what its ingredients sell for, and its shop price follows (twice that); "
+                        + "no cook bonus on it",
+                ga && seen > 0 && listed, sb + "capped " + ShopLoader.lastInstantCapForTest.size());
+        // ④ 모드팩: 소고기 스튜는 소고기를 그대로 넣는 값으로 (Kaleidoscope 의 내장 길 대신)
+        Item stewItem = ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("farmersdelight:beef_stew"));
+        if (stewItem != null && stewItem != Items.AIR) {
+            ShopLoader.Price ps = plain(l, stewItem), beef = plain(l, Items.BEEF), carrot = plain(l, Items.CARROT), potato = plain(l, Items.POTATO);
+            double whole = beef == null || carrot == null || potato == null ? -1 : beef.price + carrot.price + potato.price;
+            boolean ok = ps != null && whole > 0 && ps.purchaseNeed >= whole * 0.99 && ps.sellUnit + 0.01 >= ps.purchaseNeed * (1 + pc.handCookedMargin);
+            check("3.94.7 CK-5 (pack) beef stew is costed with a whole beef (beef + carrot + potato from the shops), not with offal from chopping the beef",
+                    ok, ps == null ? "no price" : "need " + ps.purchaseNeed + " sell " + ps.sellUnit + " whole " + whole);
+        }
+    }
+
+    /**
+     * DC-6 (사용자 12-03 02:12 "서버에서 대부분이 자주 튕기는 현상이 계속해서 발생하는데, 이 원인도 알아봐줘"):
+     * ① 화면 단추의 명령은 패킷으로 (RT Shop 명령만, 한 사람 1초에 20번까지) — 채팅 도배 검사에 걸리지 않게
+     * ② 서버가 2초 넘게 멈추면 그동안의 스택을 찍어 logs/rtshop-lag.log 에 (어느 모드 · 어디서) ③ 나간 까닭 · 핑 · 직전 틱을 logs/rtshop-disconnects.log 에, /rtshop netlog 로 묶어 봄
+     * ④ 레이드 구역은 서버가 켜질 때 미리 지어 둔다 (처음 들어갈 때 멈추지 않게).
+     */
+    private static void netDiary(MinecraftServer server, ServerLevel level) throws Exception {
+        boolean allow = com.rtshop.net.UiCommandPacket.allowed("rtshop quest") && com.rtshop.net.UiCommandPacket.allowed("/bounty board 5")
+                && com.rtshop.net.UiCommandPacket.allowed("pvp") && !com.rtshop.net.UiCommandPacket.allowed("op someone")
+                && !com.rtshop.net.UiCommandPacket.allowed("gamemode creative") && !com.rtshop.net.UiCommandPacket.allowed("rtshopx")
+                && !com.rtshop.net.UiCommandPacket.allowed("rtshop a\nop b");
+        FakePlayer p = Test386.fresh(level, "t3947_ui");
+        int ok = 0, refused = 0;
+        for (int i = 0; i < 25; i++) {
+            if (com.rtshop.net.UiCommandPacket.run(p, "rtshop storylang ko_kr")) ok++;
+            else refused++;
+        }
+        boolean denied = !com.rtshop.net.UiCommandPacket.run(p, "gamemode creative");
+        check("3.94.7 DC-6 the RT Shop screens send their commands as a packet: only RT Shop commands are taken, run as that player, at most 20 a second — "
+                        + "so clicking through dialogue no longer counts toward vanilla's chat-spam kick",
+                allow && ok == com.rtshop.net.UiCommandPacket.PER_SECOND && refused == 25 - com.rtshop.net.UiCommandPacket.PER_SECOND && denied,
+                "allow " + allow + " ok " + ok + " refused " + refused + " denied " + denied);
+        // 멈춤 기록: 서버 스레드를 2.7초 붙잡았다가 박자를 친다
+        boolean wasActive = com.rtshop.stats.NetWatch.activeForTest();
+        com.rtshop.stats.NetWatch.setActiveForTest(true);
+        int before = com.rtshop.stats.NetWatch.spikesForTest().size();
+        try {
+            com.rtshop.stats.NetWatch.beatForTest();
+            Thread.sleep(2700);
+            com.rtshop.stats.NetWatch.beatForTest();
+        } finally {
+            com.rtshop.stats.NetWatch.setActiveForTest(wasActive);
+        }
+        List<com.rtshop.stats.NetWatch.Spike> sp = com.rtshop.stats.NetWatch.spikesForTest();
+        com.rtshop.stats.NetWatch.Spike last = sp.isEmpty() ? null : sp.get(sp.size() - 1);
+        boolean stall = sp.size() == before + 1 && last != null && last.ms() >= 2600 && String.join("\n", last.stack()).contains("Test3947");
+        Path lag = FMLPaths.GAMEDIR.get().resolve(com.rtshop.stats.NetWatch.LAG_FILE);
+        boolean lagFile = Files.exists(lag) && Files.readString(lag, StandardCharsets.UTF_8).contains("Test3947");
+        check("3.94.7 DC-6 when the server stalls for more than 2 seconds the stack is sampled and the stall is written to logs/rtshop-lag.log with the busiest place",
+                stall && lagFile, last == null ? "no spike" : last.ms() + "ms " + last.mod() + " · " + last.where() + " stack " + last.stack().size() + " file " + lagFile);
+        // 나감 기록
+        com.rtshop.stats.NetWatch.Gone g = com.rtshop.stats.NetWatch.note("t3947_gone", "Timed out", 140, 3, 42);
+        List<String> lines = com.rtshop.stats.NetWatch.summary(server.createCommandSourceStack());
+        Path disc = FMLPaths.GAMEDIR.get().resolve(com.rtshop.stats.NetWatch.DISC_FILE);
+        boolean discFile = Files.exists(disc) && Files.readString(disc, StandardCharsets.UTF_8).contains("t3947_gone");
+        boolean kinds = com.rtshop.stats.NetWatch.kind("Timed out").equals("시간 초과") && com.rtshop.stats.NetWatch.kind("Kicked for spamming").equals("도배로 추방")
+                && com.rtshop.stats.NetWatch.kind("Disconnected").equals("직접 나감")
+                && com.rtshop.stats.NetWatch.kind("Internal Exception: io.netty.handler.codec.DecoderException: x").equals("패킷 오류");
+        check("3.94.7 DC-6 each disconnect is written with its reason, ping and the longest recent tick (logs/rtshop-disconnects.log), and /rtshop netlog sums them up by reason",
+                g != null && discFile && kinds && lines.size() >= 3 && String.join("\n", lines).contains("t3947_gone"), lines.toString());
+        // 레이드 구역은 켜질 때 미리
+        check("3.94.7 DC-6 the raid arena is checked and built when the server starts (not when the first player walks in)",
+                !com.rtshop.raid.RaidConfig.get().enabled || com.rtshop.raid.Raid.prebuiltMsForTest >= 0 && com.rtshop.raid.Raid.prebuiltOkForTest,
+                com.rtshop.raid.Raid.prebuiltMsForTest + "ms ok " + com.rtshop.raid.Raid.prebuiltOkForTest);
     }
 }

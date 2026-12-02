@@ -176,7 +176,7 @@ public class BountyScreen extends Screen {
     private void take(JsonObject r) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null) {
-            mc.player.connection.sendCommand("bounty take " + data.get("entity").getAsInt() + " " + r.get("i").getAsInt());
+            com.rtshop.client.ClientCmd.send("bounty take " + data.get("entity").getAsInt() + " " + r.get("i").getAsInt());
         }
     }
 

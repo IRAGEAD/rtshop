@@ -201,7 +201,7 @@ public class SurveyCompassItem extends Item {
         for (int r : SEARCH_CHUNKS) {
             var f = com.rtshop.story.StructureFinder.find(level, set, from, r, MIN_TOWN);
             if (f != null) return f.pos;
-            if (System.nanoTime() - t0 > 4_000_000_000L) break;
+            if (System.nanoTime() - t0 > 2_500_000_000L) break;   // 3.94.7 (DC-6): 4 → 2.5초 (한 번 쓰는 데 서버가 멈추는 시간)
         }
         return null;
     }

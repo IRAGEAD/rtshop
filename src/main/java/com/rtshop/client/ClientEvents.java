@@ -189,7 +189,7 @@ public final class ClientEvents {
             event.addListener(net.minecraft.client.gui.components.Button.builder(net.minecraft.network.chat.Component.literal(label), b -> {
                 Minecraft mc = Minecraft.getInstance();
                 if (mc.player != null) {
-                    mc.player.connection.sendCommand("rtshop quest");
+                    com.rtshop.client.ClientCmd.send("rtshop quest");
                 }
             }).bounds(inv.getGuiLeft() + inv.getXSize() - w, inv.getGuiTop() - 16, w, 14).build());
         }
@@ -632,22 +632,22 @@ public final class ClientEvents {
         }
         while (ClientModEvents.LAND_KEY.consumeClick()) {
             if (mc.player != null && mc.screen == null && mc.player.connection != null) {
-                mc.player.connection.sendCommand("rtshop land");
+                com.rtshop.client.ClientCmd.send("rtshop land");
             }
         }
         while (ClientModEvents.JOB_KEY.consumeClick()) {
             if (mc.player != null && mc.screen == null && mc.player.connection != null) {
-                mc.player.connection.sendCommand("rtshop job");
+                com.rtshop.client.ClientCmd.send("rtshop job");
             }
         }
         while (ClientModEvents.PVP_KEY.consumeClick()) {
             if (mc.player != null && mc.screen == null && mc.player.connection != null) {
-                mc.player.connection.sendCommand("pvp");
+                com.rtshop.client.ClientCmd.send("pvp");
             }
         }
         while (ClientModEvents.QUEST_KEY.consumeClick()) {
             if (mc.player != null && mc.screen == null && mc.player.connection != null) {
-                mc.player.connection.sendCommand("rtshop quest");
+                com.rtshop.client.ClientCmd.send("rtshop quest");
             }
         }
     }

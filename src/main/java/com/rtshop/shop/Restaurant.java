@@ -49,8 +49,8 @@ public final class Restaurant {
         public List<String> categories = new ArrayList<>(List.of("dish", "drink", "potion"));
         /** 이 직업만 팔 수 있다 ("" = 누구나). */
         public String sellJob = "cook";
-        /** 식당 판매 보너스 (0.05 = 식품 상인 매입가의 +5%). */
-        public double bonus = 0.05;
+        /** 식당 판매 보너스 (0.10 = 식품 상인 매입가의 +10%). 3.94.7 (CK-5, 고른 것 「+35% · 상한 100 · 식당 +10%」): 0.05 → 0.10. */
+        public double bonus = 0.10;
         /** 식당이 파는 값 = 식품 상인 판매가 × 이 값. */
         public double priceMultiplier = 1.0;
         public String title = "식당";
@@ -68,7 +68,8 @@ public final class Restaurant {
     }
 
     /** restaurant.json 의 판. 2 (3.84): 식품 상인은 요리를 팔지 않고, 바닐라 음식은 처음부터 식당 메뉴에. 3 (3.87): 요리사의 물약(potion)도 식당에서. */
-    public static final int CONFIG_VERSION = 3;
+    /** 4 (3.94.7 CK-5): 식당 덧값 5% → 10% (옛 기본값 그대로인 파일만). */
+    public static final int CONFIG_VERSION = 4;
 
     private static Config config;
 
@@ -121,6 +122,11 @@ public final class Restaurant {
                     saveConfig(c);
                     RtShop.LOGGER.info("[rtshop] restaurant.json 을 새 판으로 고쳤습니다: 요리사의 물약도 식당 메뉴에 오릅니다.");
                 }
+                if (v < 4) {   // 3.94.7 (CK-5): 식당 덧값 5% → 10% — 옛 기본값 그대로일 때만 (운영자가 고친 값은 그대로)
+                    if (Math.abs(c.bonus - 0.05) < 1e-9) c.bonus = 0.10;
+                    saveConfig(c);
+                    RtShop.LOGGER.info("[rtshop] restaurant.json 을 새 판으로 고쳤습니다: 요리사가 식당에 팔 때 덧값 {}%.", Math.round(c.bonus * 100));
+                }
                 return c;
             }
         } catch (Exception ex) {
@@ -135,7 +141,7 @@ public final class Restaurant {
         try {
             JsonObject o = new JsonObject();
             JsonArray help = new JsonArray();
-            help.add("식당 주인 (/rtshop npc restaurant): 요리사(sellJob) 직업을 가진 플레이어만 요리를 팔 수 있고, 식품 상인보다 bonus(0.05 = 5%) 더 받습니다. 요리사 패시브 보너스와는 따로 곱해집니다.");
+            help.add("식당 주인 (/rtshop npc restaurant): 요리사(sellJob) 직업을 가진 플레이어만 요리를 팔 수 있고, 식품 상인보다 bonus(0.10 = 10%) 더 받습니다. 요리사 패시브 보너스와는 따로 곱해집니다.");
             help.add("처음에는 아무것도 팔지 않습니다. 요리사가 한 번이라도 판 요리가 메뉴에 하나씩 올라가고, 메뉴에 오른 요리는 직업과 상관없이 누구나 살 수 있습니다.");
             help.add("품목과 가격은 sourceShop(식품 상인)의 categories(요리·음료) 구분에서 가져옵니다. priceMultiplier: 식당 판매가 = 식품 상인 판매가 × 이 값");
             help.add("sourceSellsDishes: false(기본, 3.84) 면 식품 상인은 요리·음료를 사 주기만 하고 팔지 않습니다 — 요리는 식당에서만 삽니다. true 면 식품 상인도 팝니다.");

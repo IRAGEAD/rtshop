@@ -33,6 +33,9 @@ public final class FoodScale {
     /** 3.90.1 (P-12): 양산 음식의 포만감 배수 (원래의 몇 배). */
     public static volatile double clientSaturation = 0.5;
     public static volatile Set<String> clientItems = Set.of();
+    /** 3.94.7 (CK-4): 화면 쪽 모드 음식 규칙 (서버가 보내 준 값). */
+    public static volatile double clientModFactor = 0.7, clientModSaturation = 0.7;
+    public static volatile Set<String> clientMods = Set.of("farmersdelight", "kaleidoscope_cookery");
     public static volatile double clientCookBonus = 0;
     /** 3.87: 화면 쪽 요리사 음식 규칙 (서버가 보내 준 값). */
     public static volatile boolean clientChefMark = true;
@@ -69,13 +72,20 @@ public final class FoodScale {
                 staple = clientEnabled && (clientFactor < 1 || clientSaturation < 1) && id != null && clientItems.contains(id.toString());
                 factor = clientFactor;
                 sat = clientSaturation;
+                if (!staple && clientEnabled && id != null && !clientItems.contains(id.toString()) && clientMods.contains(id.getNamespace())
+                        && (clientModFactor < 1 || clientModSaturation < 1)) {
+                    staple = true;   // 3.94.7 (CK-4): 모드 음식은 그 배수로 (양산 음식과 같은 셈)
+                    factor = clientModFactor;
+                    sat = clientModSaturation;
+                }
                 chefOn = clientChefMark;
                 chefBonus = clientChefBonus;
                 chefTime = clientChefTime;
             } else {
-                staple = FoodRules.weak(stack.isEmpty() ? new ItemStack(item) : stack);
-                factor = FoodRules.get().factor;
-                sat = FoodRules.get().saturationFactor;
+                double[] r = FoodRules.rule(stack.isEmpty() ? new ItemStack(item) : stack);
+                staple = r != null;
+                factor = r == null ? 1 : r[0];
+                sat = r == null ? 1 : r[1];
                 chefOn = FoodRules.get().chefMark;
                 chefBonus = FoodRules.get().chefBonus;
                 chefTime = FoodRules.get().chefEffectTime;
@@ -83,9 +93,10 @@ public final class FoodScale {
             cook = clientCookBonus;
         } else {
             FoodRules.Config c = FoodRules.get();
-            staple = FoodRules.weak(stack.isEmpty() ? new ItemStack(item) : stack);
-            factor = c.factor;
-            sat = c.saturationFactor;
+            double[] r = FoodRules.rule(stack.isEmpty() ? new ItemStack(item) : stack);   // 3.94.7 (CK-4): 양산 음식 또는 모드 음식
+            staple = r != null;
+            factor = r == null ? 1 : r[0];
+            sat = r == null ? 1 : r[1];
             chefOn = c.chefMark;
             chefBonus = c.chefBonus;
             chefTime = c.chefEffectTime;

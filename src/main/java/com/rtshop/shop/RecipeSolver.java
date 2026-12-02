@@ -550,6 +550,7 @@ public final class RecipeSolver {
         double best = INF;
         String bestItem = null;
         boolean bestMade = false;
+        boolean onlyBuyable = typical(prep.outs) && hasBuyable(ing, prep, env);   // 3.94.7 (CK-5): 보통 재료 기준
         for (String alt : ing.alts) {
             Collection<String> items = alt.startsWith("#") ? env.tagItems(alt.substring(1)) : List.of(alt);
             for (String item : items) {
@@ -560,7 +561,7 @@ public final class RecipeSolver {
                         break;
                     }
                 }
-                if (own) {
+                if (own || onlyBuyable && !typicalBuyable.contains(item)) {
                     continue;
                 }
                 double w = net(item, base, est, res, env, forValue, grid);
@@ -576,6 +577,56 @@ public final class RecipeSolver {
             }
         }
         return bestItem;
+    }
+
+    // ------------------------------------------------------------------ 3.94.7 (CK-5) 보통 재료 기준
+
+    /**
+     * 3.94.7 (CK-5, 사용자 12-03 02:39 "요리사를 직접 해보니 수입이 너무 적고 적자가 나기 쉬운 구조" → 고른 것 「보통 재료 기준」):
+     * 음식 조합법의 재료 칸(태그 · 여러 후보)에 상점에서 바로 사는 후보가 있으면 그 후보들 가운데서만 고른다.
+     * 다른 모드의 손질로 갈아타는 가장 싼 길(소고기 80 G → Kaleidoscope 도마 → 내장 3개, 그 하나를 "날소고기"로)로 값을 매기면
+     * 보통처럼 소고기를 넣는 사람은 한 그릇마다 손해를 봤다 (소고기 스튜 재료비 66.67 G 로 셈 → 실제 121 G).
+     * ShopLoader 가 가격을 셀 때만 켠다 (null = 꺼짐).
+     */
+    private static volatile java.util.function.Predicate<String> typicalFood = null;
+    private static volatile Set<String> typicalBuyable = Set.of();
+
+    public static synchronized void setTypical(java.util.function.Predicate<String> foodOutput, Set<String> buyable) {
+        typicalFood = foodOutput;
+        typicalBuyable = buyable == null ? Set.of() : Set.copyOf(buyable);
+    }
+
+    /** 점검용: 지금 켜진 「보통 재료 기준」 {음식 판정, 상점에서 사는 것} (꺼져 있으면 판정이 null). */
+    public static Object[] typicalForTest() {
+        return new Object[]{typicalFood, typicalBuyable};
+    }
+
+    @SuppressWarnings("unchecked")
+    public static void restoreTypicalForTest(Object[] st) {
+        setTypical((java.util.function.Predicate<String>) st[0], (Set<String>) st[1]);
+    }
+
+    /** 이 결과물들을 '보통 재료 기준'으로 셀 음식 조합법인가. */
+    private static boolean typical(List<Out> outs) {
+        java.util.function.Predicate<String> f = typicalFood;
+        if (f == null || outs == null) return false;
+        for (Out o : outs) {
+            if (f.test(o.item)) return true;
+        }
+        return false;
+    }
+
+    /** 이 재료 칸에 고를 후보가 여럿이고 그 가운데 상점에서 바로 사는 것이 있는가 (결과물 자신은 빼고). */
+    private static boolean hasBuyable(Ing ing, Prepared prep, Env env) {
+        Set<String> b = typicalBuyable;
+        if (b.isEmpty() || ing.alts.size() == 1 && !ing.alts.get(0).startsWith("#")) return false;
+        for (String alt : ing.alts) {
+            Collection<String> items = alt.startsWith("#") ? env.tagItems(alt.substring(1)) : List.of(alt);
+            for (String item : items) {
+                if (b.contains(item) && count(prep, item) <= 0) return true;
+            }
+        }
+        return false;
     }
 
     /** start 의 재료들을 만드는 과정을 거슬러 올라가면 target 이 나오는가 (= target 으로 target 을 만드는 고리). */
@@ -757,6 +808,7 @@ public final class RecipeSolver {
     private static double purchaseTotal(Recipe r, Prepared p, Map<String, Double> pc, Env env, Config cfg, List<Pick> picksOut) {
         double total = cfg.flatExtra.getOrDefault(r.type, 0.0);
         Map<String, Double> sum = picksOut == null ? null : new LinkedHashMap<>();
+        boolean typ = typical(p.outs);   // 3.94.7 (CK-5): 음식 조합법은 보통 재료 기준
         for (int i = 0; i < r.ingredients.size(); i++) {
             if (p.returned[i]) {
                 continue;
@@ -764,11 +816,12 @@ public final class RecipeSolver {
             Ing ing = r.ingredients.get(i);
             double best = INF;
             String bestItem = null;
+            boolean onlyBuyable = typ && hasBuyable(ing, p, env);
             for (String alt : ing.alts) {
                 Collection<String> items = alt.startsWith("#") ? env.tagItems(alt.substring(1)) : List.of(alt);
                 for (String item : items) {
-                    if (count(p, item) > 0) {
-                        continue; // 결과물 자신은 재료로 고르지 않는다
+                    if (count(p, item) > 0 || onlyBuyable && !typicalBuyable.contains(item)) {
+                        continue; // 결과물 자신은 재료로 고르지 않는다 (보통 재료 기준이면 상점에서 사는 후보만)
                     }
                     Double v = pc.get(item);
                     if (v != null) {

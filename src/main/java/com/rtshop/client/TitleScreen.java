@@ -232,7 +232,7 @@ public class TitleScreen extends Screen {
 
     private void send(String cmd) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player != null) mc.player.connection.sendCommand(cmd);
+        if (mc.player != null) com.rtshop.client.ClientCmd.send(cmd);
     }
 
     // ---- 시험용

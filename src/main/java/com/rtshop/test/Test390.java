@@ -388,7 +388,7 @@ final class Test390 {
             net.minecraft.world.item.Item[] items = {net.minecraft.world.item.Items.BREAD, net.minecraft.world.item.Items.BAKED_POTATO, net.minecraft.world.item.Items.COOKIE,
                     net.minecraft.world.item.Items.CARROT, net.minecraft.world.item.Items.COOKED_BEEF};
             StringBuilder sb = new StringBuilder();
-            boolean ok = cfg.version == 4 && Math.abs(cfg.factor - 0.7) < 1e-9 && Math.abs(cfg.saturationFactor - 0.5) < 1e-9;
+            boolean ok = cfg.version >= 4 && Math.abs(cfg.factor - 0.7) < 1e-9 && Math.abs(cfg.saturationFactor - 0.5) < 1e-9;
             for (net.minecraft.world.item.Item it : items) {
                 net.minecraft.world.food.FoodProperties base = it.getFoodProperties();
                 net.minecraft.world.food.FoodProperties now = com.rtshop.rules.FoodScale.scale(it, new net.minecraft.world.item.ItemStack(it), p, base);

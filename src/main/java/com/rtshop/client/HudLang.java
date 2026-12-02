@@ -102,6 +102,6 @@ public final class HudLang {
         String l = normalize(ClientConfig.get().storyLang);
         // "게임 언어를 따름" 이면 지금 게임 언어를 그대로 보낸다
         if (l.isEmpty()) l = mc.options.languageCode == null ? "ko_kr" : mc.options.languageCode.toLowerCase(Locale.ROOT);
-        mc.player.connection.sendCommand("rtshop storylang " + l.replaceAll("[^a-z_]", ""));
+        com.rtshop.client.ClientCmd.send("rtshop storylang " + l.replaceAll("[^a-z_]", ""));
     }
 }

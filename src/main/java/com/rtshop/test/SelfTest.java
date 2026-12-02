@@ -7724,8 +7724,8 @@ public final class SelfTest {
                     rawIron == null ? "no raw iron in shops" : ShopServer.jobSellMultiplier(a, rawIron) + "");
             com.rtshop.job.Jobs.force(a, "life", "cook");
             com.rtshop.job.JobConfig jc367 = com.rtshop.job.JobConfig.get();
-            check("3.67.0 life jobs are brought closer: farmer star-up 35% · extra crop 20%, cook dish bonus 20%, miner ore sale +20%, fish bought at 85% of the list",
-                    jc367.job("farmer").param("starUp", 0) == 0.35 && jc367.job("farmer").param("extraHarvest", 0) == 0.20 && jc367.job("cook").param("dishSell", 0) == 0.20
+            check("3.67.0 life jobs are brought closer: farmer star-up 35% · extra crop 20%, cook dish bonus 35% (3.94.7 CK-5, was 20%), miner ore sale +20%, fish bought at 85% of the list",
+                    jc367.job("farmer").param("starUp", 0) == 0.35 && jc367.job("farmer").param("extraHarvest", 0) == 0.20 && jc367.job("cook").param("dishSell", 0) == 0.35
                             && jc367.job("miner").param("oreSell", 0) == 0.20 && com.rtshop.shop.PricingConfig.get().fishBaseMultiplier == 1.7,
                     jc367.job("farmer").params + " " + jc367.job("cook").params + " " + jc367.job("miner").params + " fish " + com.rtshop.shop.PricingConfig.get().fishBaseMultiplier);
             // 옛 jobs.json: 기본값 그대로인 수치만 새 값으로, 운영자가 고친 수치는 그대로
@@ -7742,9 +7742,9 @@ public final class SelfTest {
             }
             com.rtshop.job.JobConfig up367 = com.rtshop.job.JobConfig.fromJson(oldJobs367);
             int changedParams367 = up367.upgradeParams(1);
-            check("3.67.0 an older jobs.json gets the new life-job numbers where it still had the old defaults, and keeps numbers the server changed",
-                    changedParams367 == 2 && up367.job("farmer").param("starUp", 0) == 0.35 && up367.job("farmer").param("extraHarvest", 0) == 0.15
-                            && up367.job("cook").param("dishSell", 0) == 0.20, changedParams367 + " " + up367.job("farmer").params + " " + up367.job("cook").params);
+            check("3.67.0 an older jobs.json gets the new life-job numbers where it still had the old defaults (3.94.7: the cook's 28% → 20% → 35%), and keeps numbers the server changed",
+                    changedParams367 == 3 && up367.job("farmer").param("starUp", 0) == 0.35 && up367.job("farmer").param("extraHarvest", 0) == 0.15
+                            && up367.job("cook").param("dishSell", 0) == 0.35, changedParams367 + " " + up367.job("farmer").params + " " + up367.job("cook").params);
             incomeStats368(server, a, fisher, food);
 
             // 요리: 손으로 만드는 요리는 누구나 재료비의 110% 이상, 요리사는 140% 이상

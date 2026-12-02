@@ -347,7 +347,7 @@ final class ClientSelfTest2 {
         });
         add(mc -> {
             check("standing in a lot for sale does not force the border display on", !BorderRenderer.activeForTest(), BorderRenderer.segmentsForTest());
-            mc.player.connection.sendCommand("rtshop border on");
+            com.rtshop.client.ClientCmd.send("rtshop border on");
             waitTicks(30);
         });
         add(mc -> {
@@ -369,7 +369,7 @@ final class ClientSelfTest2 {
         add(mc -> {
             shot(mc, "96b_border_sky_is_clean");
             mc.player.setXRot(10);
-            mc.player.connection.sendCommand("border");
+            com.rtshop.client.ClientCmd.send("border");
             waitTicks(50);
         });
         add(mc -> {
@@ -865,7 +865,7 @@ final class ClientSelfTest2 {
         // ------------------------------------------------------------ 퀘스트 수첩 (어디서나 내용 보기)
         add(mc -> {
             mc.setScreen(null);
-            mc.player.connection.sendCommand("rtshop quest");
+            com.rtshop.client.ClientCmd.send("rtshop quest");
             waitTicks(20);
         });
         add(mc -> {
@@ -1251,7 +1251,7 @@ final class ClientSelfTest2 {
                 net.minecraft.world.entity.Entity e = qnpc >= 0 ? sp.serverLevel().getEntity(qnpc) : null;
                 if (e != null) e.discard();
             });
-            mc.player.connection.sendCommand("rtshop itemstats edit minecraft:diamond_sword");
+            com.rtshop.client.ClientCmd.send("rtshop itemstats edit minecraft:diamond_sword");
             waitTicks(20);
         });
         // 장비 능력치 편집기
@@ -1286,7 +1286,7 @@ final class ClientSelfTest2 {
         // 알림 상자: 채팅 대신 핫바 위에, 창 글꼴로, 화면 밖으로 넘치지 않게
         add(mc -> {
             NoticeHud.clearForTest();
-            mc.player.connection.sendCommand("rtshop balance");
+            com.rtshop.client.ClientCmd.send("rtshop balance");
             waitTicks(15);
         });
         add(mc -> {
@@ -1312,7 +1312,7 @@ final class ClientSelfTest2 {
                             && NoticeHud.tone(net.minecraft.network.chat.Component.literal("plain")) == 0xE8B84A
                             && NoticeHud.tone(net.minecraft.network.chat.Component.literal("white").withStyle(net.minecraft.ChatFormatting.WHITE)) == 0xE8B84A);
             shot(mc, "121_notices");
-            mc.player.connection.sendCommand("rtshop quest");
+            com.rtshop.client.ClientCmd.send("rtshop quest");
             waitTicks(25);
         });
         add(mc -> {
@@ -2325,13 +2325,13 @@ final class ClientSelfTest2 {
         add(mc -> {
             check("looking closer opens what is written there", mc.screen instanceof DialogueScreen, mc.screen);
             shot(mc, "124c_spot_text");
-            if (mc.player != null) mc.player.connection.sendCommand("rtshop spot done t_circle");
+            if (mc.player != null) com.rtshop.client.ClientCmd.send("rtshop spot done t_circle");
             mc.setScreen(null);
             waitTicks(30);
         });
         add(mc -> {
             check("after the look is finished the trace is gone", SpotClient.countForTest() == 0, SpotClient.countForTest());
-            if (mc.player != null) mc.player.connection.sendCommand("rtshop notebook");
+            if (mc.player != null) com.rtshop.client.ClientCmd.send("rtshop notebook");
             waitTicks(15);
         });
         add(mc -> {

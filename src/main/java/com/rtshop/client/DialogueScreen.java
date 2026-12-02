@@ -56,7 +56,7 @@ public class DialogueScreen extends Screen {
 
     public static void open(JsonObject o) {
         if (autoMainForTest && o.has("main") && !"scene".equals(o.get("mode").getAsString()) && Minecraft.getInstance().player != null) {
-            Minecraft.getInstance().player.connection.sendCommand("rtshop talk main " + o.get("entity").getAsInt());
+            com.rtshop.client.ClientCmd.send("rtshop talk main " + o.get("entity").getAsInt());
             return;
         }
         Minecraft.getInstance().setScreen(new DialogueScreen(o));
@@ -142,8 +142,8 @@ public class DialogueScreen extends Screen {
             onClose();
             if (minecraft.player != null) {
                 // 흔적을 살펴본 장면이면 조사 목표를, NPC 와의 장면이면 대화 목표를 채운다
-                if (data.has("spot")) minecraft.player.connection.sendCommand("rtshop spot done " + data.get("spot").getAsString());
-                else minecraft.player.connection.sendCommand("rtshop talk done " + entity);
+                if (data.has("spot")) com.rtshop.client.ClientCmd.send("rtshop spot done " + data.get("spot").getAsString());
+                else com.rtshop.client.ClientCmd.send("rtshop talk done " + entity);
             }
             return;
         }
@@ -216,7 +216,7 @@ public class DialogueScreen extends Screen {
                 onClose();
                 NpcButtons.returnNpc = entity;
                 NpcButtons.returnArmedAt = System.currentTimeMillis();
-                if (minecraft.player != null) minecraft.player.connection.sendCommand("rtshop talk main " + entity);
+                if (minecraft.player != null) com.rtshop.client.ClientCmd.send("rtshop talk main " + entity);
             }
             case "topic" -> {
                 if (c[1].equals("_chatter")) {
@@ -227,7 +227,7 @@ public class DialogueScreen extends Screen {
                     if (t.get("id").getAsString().equals(c[1])) {
                         t.addProperty("new", false);
                         play(t.getAsJsonArray("lines"));
-                        if (minecraft.player != null && !c[1].startsWith("_")) minecraft.player.connection.sendCommand("rtshop talk read " + npc + " " + c[1]);
+                        if (minecraft.player != null && !c[1].startsWith("_")) com.rtshop.client.ClientCmd.send("rtshop talk read " + npc + " " + c[1]);
                     }
                 }
             }
@@ -235,27 +235,27 @@ public class DialogueScreen extends Screen {
                 onClose();
                 NpcButtons.returnNpc = entity;
                 NpcButtons.returnArmedAt = System.currentTimeMillis();
-                if (minecraft.player != null) minecraft.player.connection.sendCommand("rtshop quest open " + entity);
+                if (minecraft.player != null) com.rtshop.client.ClientCmd.send("rtshop quest open " + entity);
             }
             case "bounty" -> {
                 onClose();
-                if (minecraft.player != null) minecraft.player.connection.sendCommand("bounty board " + entity);
+                if (minecraft.player != null) com.rtshop.client.ClientCmd.send("bounty board " + entity);
             }
             case "petition" -> {
                 onClose();
-                if (minecraft.player != null) minecraft.player.connection.sendCommand("rtshop report open");
+                if (minecraft.player != null) com.rtshop.client.ClientCmd.send("rtshop report open");
             }
             case "ranks" -> {
                 onClose();
-                if (minecraft.player != null) minecraft.player.connection.sendCommand("rtshop rank");
+                if (minecraft.player != null) com.rtshop.client.ClientCmd.send("rtshop rank");
             }
             case "stocks" -> {
                 onClose();
-                if (minecraft.player != null) minecraft.player.connection.sendCommand("rtshop stocks trade");
+                if (minecraft.player != null) com.rtshop.client.ClientCmd.send("rtshop stocks trade");
             }
             case "titles" -> {
                 onClose();
-                if (minecraft.player != null) minecraft.player.connection.sendCommand("rtshop title");
+                if (minecraft.player != null) com.rtshop.client.ClientCmd.send("rtshop title");
             }
             default -> onClose();
         }
@@ -285,7 +285,7 @@ public class DialogueScreen extends Screen {
         JsonArray one = new JsonArray();
         one.add(line);
         play(one);
-        if (minecraft.player != null) minecraft.player.connection.sendCommand("rtshop talk chat " + npc);
+        if (minecraft.player != null) com.rtshop.client.ClientCmd.send("rtshop talk chat " + npc);
     }
 
     public boolean hasMainForTest() {

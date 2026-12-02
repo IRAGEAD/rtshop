@@ -72,8 +72,21 @@ public final class PricingConfig {
      * 재료를 사서 직접 손질하는 값 가운데 싼 쪽으로 센다 (화로 길을 막으려고 올린 상점가 · 식당 메뉴 값으로 세면 그 재료를 쓰는 요리가 설계값보다 비쌌다).
      */
     public boolean trueIntermediateCost = true;
-    /** 3.88 (경제 B "나"): 요리사 손요리 판매 보너스(jobs.json 의 dishSell)는 한 개에 이 값(G)까지. 음수면 끝없음. */
-    public double dishBonusCap = 50;
+    /**
+     * 3.88 (경제 B "나"): 요리사 손요리 판매 보너스(jobs.json 의 dishSell)는 한 개에 이 값(G)까지. 음수면 끝없음.
+     * 3.94.7 (CK-5, 고른 것 「+35% · 상한 100 · 식당 +10%」): 50 → 100 (옛 기본값 50 그대로인 파일만 옮김).
+     */
+    public double dishBonusCap = 100;
+    /**
+     * 3.94.7 (GA-5, 사용자 12-03 02:03 "황금사과와 같은 음식들도 재료비와 판매가의 밸런스를 조정해줘" → 「조합대로 만드는 음식 전부」):
+     * 조합대로 만들 수 있는 음식은 그 재료를 그냥 팔 때의 값의 합까지만 산다 (황금 사과 2,450 → 약 1,225 G). 식당 · 상점 판매가도 따라 내려간다.
+     */
+    public boolean instantSellCap = true;
+    /**
+     * 3.94.7 (CK-5, 사용자 12-03 02:39 "요리사 … 적자가 나기 쉬운 구조" → 「보통 재료 기준」): 음식 조합법의 재료 칸(태그 · 여러 후보)에 상점에서 바로 사는
+     * 후보가 있으면 그 가운데서만 골라 값을 센다 (다른 모드의 손질로 갈아타는 가장 싼 길을 쓰지 않음). 소고기 스튜 식당 77 → 약 140 G.
+     */
+    public boolean typicalIngredients = true;
     /**
      * 3.88 (경제 C "가"): 조합대로 바로 만드는 길이 가장 싼 음식(황금 당근 등)은 손요리 마진 · 요리사 보너스 · 식당 덧값 없이 재료비 그대로 산다
      * (순식간에 사서 만들어 팔기를 끝없이 되풀이할 수 있어서). 시간이 걸리는 조리(냄비 · 육수 냄비 · 찜기 · 술통)는 그대로.
@@ -101,7 +114,8 @@ public final class PricingConfig {
      */
     public double fishBaseMultiplier = 1.7;
     /** pricing.json 의 판: 2 = 3.67.0 (물고기 매입가 85%). 3 = 3.88 (경제 A · B · C 설정을 파일에 적음). */
-    public static final int FILE_VERSION = 4;
+    /** 5 (3.94.7 CK-5 · GA-5): dishBonusCap 50 → 100 (옛 기본값일 때만), instantSellCap · typicalIngredients 를 적음. */
+    public static final int FILE_VERSION = 5;
     /** 통에서 익히는 술의 마진 · 수고비 (3.94.5 부터. 그 앞은 0.15 · 50). */
     public static final double BARREL_MARGIN = 0.05, BARREL_LABOR = 20.0;
     /** 물고기 무게 보정 폭: 가장 무거우면 +25%, 가장 가벼우면 -25% (기본값이면 가격표 가격의 75%~125%). */
@@ -278,6 +292,8 @@ public final class PricingConfig {
                 if (o.has("trueIntermediateCost")) c.trueIntermediateCost = o.get("trueIntermediateCost").getAsBoolean();
                 if (o.has("dishBonusCap")) c.dishBonusCap = o.get("dishBonusCap").getAsDouble();
                 if (o.has("instantAtCost")) c.instantAtCost = o.get("instantAtCost").getAsBoolean();
+                if (o.has("instantSellCap")) c.instantSellCap = o.get("instantSellCap").getAsBoolean();
+                if (o.has("typicalIngredients")) c.typicalIngredients = o.get("typicalIngredients").getAsBoolean();
                 if (o.has("autoListFoodIngredients")) c.autoListFoodIngredients = o.get("autoListFoodIngredients").getAsBoolean();
                 if (o.has("autoIngredientPrice")) c.autoIngredientPrice = Math.max(1, o.get("autoIngredientPrice").getAsInt());
                 if (o.has("fishBaseMultiplier")) c.fishBaseMultiplier = Math.max(0, o.get("fishBaseMultiplier").getAsDouble());
@@ -293,6 +309,13 @@ public final class PricingConfig {
                     }
                     // 3.94.5 (CK-1): 통에서 익히는 술 15% · 50 G → 5% · 20 G — 옛 기본값 그대로일 때만 바꾼다 (운영자가 고친 값은 그대로)
                     if (fileVer < 4) migrateBarrel(o);
+                    // 3.94.7 (CK-5): 요리사 판매 보너스 한 개 상한 50 → 100 G — 옛 기본값 그대로일 때만
+                    if (fileVer < 5 && o.has("dishBonusCap") && Math.abs(c.dishBonusCap - 50) < 1e-9) {
+                        c.dishBonusCap = 100;
+                        o.addProperty("dishBonusCap", 100.0);
+                    }
+                    if (!o.has("instantSellCap")) o.addProperty("instantSellCap", c.instantSellCap);
+                    if (!o.has("typicalIngredients")) o.addProperty("typicalIngredients", c.typicalIngredients);
                     // 3.88: 새 설정 (경제 A · B · C) 을 파일에 적어 둔다 (이미 있으면 그대로)
                     if (!o.has("trueIntermediateCost")) o.addProperty("trueIntermediateCost", c.trueIntermediateCost);
                     if (!o.has("dishBonusCap")) o.addProperty("dishBonusCap", c.dishBonusCap);
@@ -338,6 +361,8 @@ public final class PricingConfig {
                 help.add("bakeMargin (3.87): 손질(도마 · 반죽) 뒤 화로 · 훈연기 · 모닥불로 끝나는 음식은 상점 재료로 손질까지 한 가장 싼 값 × (1 + 이 값) 까지만 삽니다 (0.10 = 10%, 음수 = 끔)");
                 help.add("trueIntermediateCost (3.88): 요리의 매입가 하한에서 손질한 재료는 사는 값과 직접 손질하는 값 가운데 싼 쪽 · dishBonusCap: 요리사 판매 보너스의 한 개당 상한(G, 음수 = 끝없음) · instantAtCost: 조합대로 바로 만드는 음식은 재료비 그대로 (마진 · 요리사 보너스 · 식당 덧값 없음)");
                 help.add("purchaseFloor: 재료를 모두 상점에서 사서 만들어 팔아도 손해가 없도록 음식 매입가를 올림 · autoListFoodIngredients/autoIngredientPrice: 상점에 없는 요리 재료를 식품 상인에 자동으로 올림");
+                help.add("instantSellCap (3.94.7): 조합대로 만들 수 있는 음식은 그 재료를 그냥 팔 때의 값의 합까지만 삽니다 (황금 사과 2,450 → 약 1,225 G, 식당 · 상점 값도 그 2배로). "
+                        + "typicalIngredients (3.94.7): 음식 조합법의 재료 칸에 상점에서 바로 사는 후보가 있으면 그 가운데서만 골라 값을 셉니다 (다른 모드의 손질로 갈아타는 가장 싼 길 대신 보통 재료)");
                 help.add("fluidCosts: 레시피에 쓰이는 액체 1회분을 '아이템ID*개수'로 환산 · typeExtras: 레시피 파일에 없지만 실제로 드는 재료");
                 help.add("물고기 매입가 = 기준 매입가(상점 판매가×sellRatio) × fishBaseMultiplier × (1 ± fishWeightBonus). 무거울수록 비쌈");
                 help.add("fishGoldenMultiplier: 황금 물고기 배율 · fishNoInfoMultiplier: 무게 정보가 없는 물고기(상점에서 산 것 등) 배율");
@@ -359,6 +384,8 @@ public final class PricingConfig {
                 o.addProperty("trueIntermediateCost", c.trueIntermediateCost);
                 o.addProperty("dishBonusCap", c.dishBonusCap);
                 o.addProperty("instantAtCost", c.instantAtCost);
+                o.addProperty("instantSellCap", c.instantSellCap);
+                o.addProperty("typicalIngredients", c.typicalIngredients);
                 o.addProperty("autoListFoodIngredients", c.autoListFoodIngredients);
                 o.addProperty("autoIngredientPrice", c.autoIngredientPrice);
                 o.addProperty("version", FILE_VERSION);

@@ -756,7 +756,7 @@ public class QuestEditScreen extends Screen {
                 bx -= 64;
                 hit(bx, bottomY(), 60, 16, () -> tr("rtshop.qedit.spawn_here"), () -> !dirty, b -> {
                     if (minecraft != null && minecraft.player != null) {
-                        minecraft.player.connection.sendCommand("rtshop npc quest_" + n.id);
+                        com.rtshop.client.ClientCmd.send("rtshop npc quest_" + n.id);
                         showLocal(Component.translatable("rtshop.qedit.spawned"), true);
                     }
                 });

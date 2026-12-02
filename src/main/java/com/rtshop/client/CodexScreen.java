@@ -389,7 +389,7 @@ public class CodexScreen extends Screen {
         contentH = 0;
         if (e != null && !e.gear && e.state == 2 && !DETAILS.containsKey(e.id)) {
             Minecraft mc = Minecraft.getInstance();
-            if (mc.player != null) mc.player.connection.sendCommand("rtshop codex mob " + e.id);
+            if (mc.player != null) com.rtshop.client.ClientCmd.send("rtshop codex mob " + e.id);
         }
     }
 

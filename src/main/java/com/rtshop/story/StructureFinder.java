@@ -190,7 +190,8 @@ public final class StructureFinder {
                 + " other=" + other.size() + " genStructures=" + level.getServer().getWorldData().worldGenOptions().generateStructures();
         // 다른 방식으로 놓이는 모드 건축물: 바닐라 계산으로 찾은 뒤 실제로 있는지만 확인
         for (Holder<Structure> h : other) {
-            if (lastChecked >= MAX_CHECKS) break;
+            // 3.94.7 (DC-6): 바닐라식으로 찾는 건축물도 같은 시간 한도 안에서만 (한 번에 서버가 오래 멈추지 않게)
+            if (lastChecked >= MAX_CHECKS || System.nanoTime() - t0 > MAX_NANOS) break;
             Pair<BlockPos, Holder<Structure>> r = level.getChunkSource().getGenerator()
                     .findNearestMapStructure(level, net.minecraft.core.HolderSet.direct(h), from, Math.min(radiusChunks, 100), false);
             if (r == null) continue;

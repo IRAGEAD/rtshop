@@ -10,7 +10,12 @@ public final class ShopNet {
     private ShopNet() {
     }
 
-    private static final String PROTOCOL = "25";   // 3.90: 파티 화면 · 핑 (PartyActionPacket)
+    /**
+     * 3.94.7: 26 — 직업 동기화(JobSyncPacket)에 모드 음식 규칙을 실었고(CK-4) 화면의 단추가 보내는 명령을 패킷으로 보낸다(DC-6, UiCommandPacket).
+     * 판이 다른 RT Shop 끼리는 접속할 때 바로 알려 준다 (읽는 모양이 어긋나 접속 중에 끊기는 일이 없게).
+     * 25 = 3.90: 파티 화면 · 핑 (PartyActionPacket).
+     */
+    private static final String PROTOCOL = "26";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(RtShop.MODID, "main"),
@@ -76,5 +81,6 @@ public final class ShopNet {
         CHANNEL.registerMessage(id++, StockPacket.class, StockPacket::encode, StockPacket::decode, StockPacket::handle);
         CHANNEL.registerMessage(id++, ShopLocksPacket.class, ShopLocksPacket::encode, ShopLocksPacket::decode, ShopLocksPacket::handle);   // 3.89 (N-23 · N-24)
         CHANNEL.registerMessage(id++, PartyActionPacket.class, PartyActionPacket::encode, PartyActionPacket::decode, PartyActionPacket::handle);   // 3.90 (M-36)
+        CHANNEL.registerMessage(id++, UiCommandPacket.class, UiCommandPacket::encode, UiCommandPacket::decode, UiCommandPacket::handle);   // 3.94.7 (DC-6)
     }
 }

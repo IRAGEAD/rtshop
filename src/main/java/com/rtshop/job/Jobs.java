@@ -462,14 +462,15 @@ public final class Jobs {
         String key = mine + "|" + (cd == null ? "" : cd.name) + cDesc + "|" + (ld == null ? "" : ld.name) + lDesc + "|" + spellLocked
                 + "|" + foodBonus + "|" + fr.enabled + "|" + fr.factor + "|" + fr.saturationFactor + "|" + foodItems
                 + "|" + mage + "|" + cfg.nonMagePower + "|" + cfg.nonMageCastTime + "|" + cfg.noStaffPower
-                + "|" + fr.chefMark + "|" + fr.chefBonus + "|" + fr.chefEffectTime;
+                + "|" + fr.chefMark + "|" + fr.chefBonus + "|" + fr.chefEffectTime + "|" + fr.modFactor + "|" + fr.modSaturationFactor + "|" + fr.modFoods;
         if (!key.equals(SENT_MINE.get(p.getUUID()))) {
             SENT_MINE.put(p.getUUID(), key);
             if (p.connection != null) {
                 ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p),
                         new com.rtshop.net.JobSyncPacket(mine, cd == null ? "" : com.rtshop.story.StoryText.t(p, cd.name), cDesc, ld == null ? "" : com.rtshop.story.StoryText.t(p, ld.name), lDesc, spellLocked,
                                 foodBonus, fr.enabled, fr.factor, foodItems, mage, cfg.nonMagePower, cfg.nonMageCastTime, cfg.noStaffPower)
-                                .chef(fr.chefMark, fr.chefBonus, fr.chefEffectTime).saturation(fr.saturationFactor));
+                                .chef(fr.chefMark, fr.chefBonus, fr.chefEffectTime).saturation(fr.saturationFactor)
+                                .modFood(fr.modFactor, fr.modSaturationFactor, fr.modFoods));
             }
         }
     }

@@ -1111,6 +1111,8 @@ public final class ShopLoader {
                 hints.put(e.getKey(), e.getValue());
             }
         }
+        // 3.94.7 (CK-5 「보통 재료 기준」): 음식 조합법의 재료 칸은 상점에서 바로 사는 후보가 있으면 그 가운데서만 고른다 (RecipeSolver.setTypical)
+        RecipeSolver.setTypical(pc.typicalIngredients ? foodOutput(prices) : null, supply(prices).keySet());
         RecipeScan.solve(scan, base, hints, anchors, pc, id -> {
             // 가격표에 없는 말단 재료의 추정가. 공짜로 얻을 수 있는 재료일 수도 있으므로 낮게 잡는다
             // (높게 잡으면 그 재료가 들어간 음식값이 부풀어 돈벌이 수단이 된다).
@@ -1235,6 +1237,7 @@ public final class ShopLoader {
             applyPurchaseFloor(scan, pc, out);
         }
         applyBakeCap(scan, pc, out);   // 3.87 (M-67 ① 가): 손질 뒤 굽기로 끝나는 음식은 그 길의 재료비 + 살짝
+        applyInstantSellCap(scan, pc, out);   // 3.94.7 (GA-5): 조합대로 만드는 음식은 재료를 그냥 판 값까지
         // 가격 근거(어떤 재료 기준으로 값을 매겼는지)를 상점 화면에 보여 주기 위해 정리한다
         for (Price p : prices.values()) {
             if (!p.finished || p.basis.isEmpty() || p.purchaseBasis) {
@@ -2319,6 +2322,110 @@ public final class ShopLoader {
         RtShop.LOGGER.info("[rtshop] {}", out.notes.get(out.notes.size() - 1));
     }
 
+    /** 3.94.7 (CK-5): 결과물이 음식인가 (가격표의 음식 · 먹을 수 있는 아이템). RecipeSolver 의 「보통 재료 기준」이 음식 조합법에만 걸리게. */
+    static java.util.function.Predicate<String> foodOutput(Map<String, Price> prices) {
+        return id -> {
+            Price p = prices.get(id);
+            if (p != null) {
+                return p.dynamicFood || p.stack.isEdible();
+            }
+            ResourceLocation rl = ResourceLocation.tryParse(id);
+            Item it = rl == null ? null : ForgeRegistries.ITEMS.getValue(rl);
+            return it != null && it != Items.AIR && it.isEdible();
+        };
+    }
+
+    /** 3.94.7 (GA-5) 점검용: 조합대 음식의 매입가를 내린 것 (아이템 ID → {원래 매입가, 내린 매입가}) · export/food_cap.txt 의 줄. */
+    public static final Map<String, double[]> lastInstantCapForTest = new java.util.concurrent.ConcurrentHashMap<>();
+    public static final List<String> lastInstantCapLines = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /**
+     * 3.94.7 (GA-5, 사용자 12-03 02:03 "황금사과와 같은 음식들도 재료비와 판매가의 밸런스를 조정해줘" → 고른 것 「조합대로 만드는 음식 전부」):
+     * 조합대(작업대 · 요리사 조합법)로 만들 수 있는 음식은 그 재료를 그냥 팔 때 받는 값의 합까지만 사 준다 (CP-1 과 같은 셈을 음식에도).
+     * 예) 금 주괴 8 + 사과 → 황금 사과: 2,450 → 약 1,225 G. 냄비 · 프라이팬 · 통 · 셰이커 같은 조리 도구로만 만드는 요리는 그대로.
+     * 상점 · 식당 판매가도 새 매입가의 foodBuyMultiplier 배까지 내린다. 손요리가 아니므로(instant) 요리사 판매 보너스 · 식당 덧값은 붙지 않는다.
+     * 매입가를 직접 적은 것(fixedSell)은 그대로, 올리는 일은 없다. pricing.json 의 instantSellCap false = 끄기.
+     */
+    private static void applyInstantSellCap(RecipeScan.Scan scan, PricingConfig pc, Loaded out) {
+        lastInstantCapForTest.clear();
+        lastInstantCapLines.clear();
+        if (scan == null || scan.env == null || !pc.instantSellCap) {
+            return;
+        }
+        double ratio = pc.sellRatio > 0 ? pc.sellRatio : 0.5;
+        RecipeSolver.Config cfg = new RecipeSolver.Config();   // 마진 · 수고비 없이: 재료 값의 합만
+        List<RecipeSolver.Recipe> usable = inGameRecipes(scan);
+        Map<String, List<RecipeSolver.Recipe>> makers = byOutput(scan, Set.of());
+        Map<String, double[]> changed = new LinkedHashMap<>();
+        Map<String, String> why = new HashMap<>();
+        Map<String, Integer> times = new HashMap<>();
+        for (int pass = 0; pass < 6; pass++) {
+            Map<String, Double> sell = sellSupply(out.prices, ratio);
+            RecipeSolver.setRefunds(refunds(out.prices, pc));
+            Map<String, Double> pcost = RecipeSolver.purchaseCosts(sell, usable, scan.env, cfg);
+            int n = 0;
+            for (Price p : out.prices.values()) {
+                if (!isPlain(p.stack) || !p.sellableSomewhere || p.fixedSell || !(p.dynamicFood || p.stack.isEdible())) {
+                    continue;
+                }
+                String id = itemId(p.stack);
+                List<RecipeSolver.Recipe> rs = makers.get(id);
+                if (rs == null || times.getOrDefault(id, 0) >= 3) {
+                    continue;
+                }
+                double best = -1;
+                String by = null;
+                for (RecipeSolver.Recipe r : rs) {
+                    if (!instantRecipe(r)) {
+                        continue;
+                    }
+                    double v = RecipeSolver.purchaseRequirement(r, id, pcost, scan.env, cfg, null);
+                    if (v > 0.005 && (best < 0 || v < best)) {
+                        best = v;
+                        by = r.id;
+                    }
+                }
+                if (best <= 0) {
+                    continue;
+                }
+                double now = p.sellUnit >= 0 ? p.sellUnit : p.price * ratio;
+                if (now <= best + 0.01) {
+                    continue;
+                }
+                p.sellUnit = best;
+                p.instant = true;
+                p.handMade = false;
+                p.cookable = false;
+                if (!p.explicitPrice) {
+                    int b = buyPrice(best, Math.max(pc.foodBuyMultiplier, 1.0 / ratio));
+                    if (b < p.price) {
+                        p.price = b;
+                    }
+                }
+                double[] old = changed.get(id);
+                changed.put(id, new double[]{old == null ? now : old[0], best});
+                why.put(id, by);
+                times.merge(id, 1, Integer::sum);
+                n++;
+            }
+            if (n == 0) {
+                break;
+            }
+        }
+        if (changed.isEmpty()) {
+            return;
+        }
+        lastInstantCapForTest.putAll(changed);
+        List<Map.Entry<String, double[]>> rows = new ArrayList<>(changed.entrySet());
+        rows.sort((a, b) -> Double.compare(b.getValue()[0] - b.getValue()[1], a.getValue()[0] - a.getValue()[1]));
+        for (Map.Entry<String, double[]> e : rows) {
+            lastInstantCapLines.add(String.format(Locale.ROOT, "%s %.1f→%.1f (%s)", e.getKey(), e.getValue()[0], e.getValue()[1], why.get(e.getKey())));
+        }
+        out.notes.add("조합대로 만드는 음식 " + lastInstantCapLines.size() + "종의 매입가를 재료를 그냥 팔 때의 값으로 내렸습니다: "
+                + String.join(", ", lastInstantCapLines.subList(0, Math.min(40, lastInstantCapLines.size()))));
+        RtShop.LOGGER.info("[rtshop] {}", out.notes.get(out.notes.size() - 1));
+    }
+
     /** 3.87: 굽기로 끝나는 조리법 (화로 · 훈연기 · 용광로 · 모닥불). */
     static final Set<String> BAKE_TYPES = Set.of("minecraft:smelting", "minecraft:smoking", "minecraft:blasting", "minecraft:campfire_cooking");
 
@@ -2993,6 +3100,13 @@ public final class ShopLoader {
             cc.append("\n# 그대로 둔 것의 목록을 만들지 못했습니다: ").append(t).append('\n');
         }
         Files.writeString(dir.resolve("craft_cap.txt"), cc.toString(), StandardCharsets.UTF_8);
+        // 3.94.7 (GA-5): 조합대로 만드는 음식 — 재료를 그냥 판 값의 합으로 매입가를 내린 것
+        StringBuilder fc = new StringBuilder("# 조합대로 만드는 음식 — 매입가를 재료를 그냥 팔 때의 값으로 내림 (" + lastInstantCapLines.size() + "종)\n"
+                + "# 아이템 원래 매입가→지금 매입가 (기준 조합법), 많이 내린 순. 식당 · 상점 판매가도 그 2배까지 내려감. pricing.json 의 instantSellCap false = 끄기\n");
+        for (String line : lastInstantCapLines) {
+            fc.append(line).append('\n');
+        }
+        Files.writeString(dir.resolve("food_cap.txt"), fc.toString(), StandardCharsets.UTF_8);
         // 점검 보고서: 음식의 매입가가 재료 원가보다 낮은 경우가 있는지
         StringBuilder audit = new StringBuilder("# RT Shop 가격 점검\n");
         for (String n : loaded.notes) {

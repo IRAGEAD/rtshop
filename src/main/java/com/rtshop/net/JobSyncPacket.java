@@ -33,6 +33,17 @@ public final class JobSyncPacket {
     /** 3.90.1 (P-12): 양산 음식의 포만감 배수. */
     private double foodSaturation = 0.5;
 
+    /** 3.94.7 (CK-4): 모드 음식(Farmer's Delight · Kaleidoscope Cookery)의 허기 · 포만감 배수와 모드 목록. */
+    private double modFactor = 0.7, modSaturation = 0.7;
+    private List<String> modFoods = List.of("farmersdelight", "kaleidoscope_cookery");
+
+    public JobSyncPacket modFood(double factor, double saturation, List<String> mods) {
+        this.modFactor = factor;
+        this.modSaturation = saturation;
+        this.modFoods = List.copyOf(mods);
+        return this;
+    }
+
     public JobSyncPacket saturation(double factor) {
         this.foodSaturation = factor;
         return this;
@@ -104,6 +115,9 @@ public final class JobSyncPacket {
         buf.writeDouble(msg.chefBonus);
         buf.writeDouble(msg.chefTime);
         buf.writeDouble(msg.foodSaturation);
+        buf.writeDouble(msg.modFactor);
+        buf.writeDouble(msg.modSaturation);
+        write(buf, msg.modFoods);
     }
 
     public static JobSyncPacket decode(FriendlyByteBuf buf) {
@@ -119,7 +133,8 @@ public final class JobSyncPacket {
         List<String> fi = read(buf);
         JobSyncPacket m = new JobSyncPacket(mine, c, cd, l, ld, locked, fb, fe, ff, fi, buf.readBoolean(), buf.readDouble(), buf.readDouble(), buf.readDouble());
         m.chef(buf.readBoolean(), buf.readDouble(), buf.readDouble());
-        return m.saturation(buf.readDouble());
+        m.saturation(buf.readDouble());
+        return m.modFood(buf.readDouble(), buf.readDouble(), read(buf));
     }
 
     public static void handle(JobSyncPacket msg, Supplier<NetworkEvent.Context> ctx) {
@@ -142,6 +157,9 @@ public final class JobSyncPacket {
             com.rtshop.rules.FoodScale.clientChefMark = msg.chefMark;
             com.rtshop.rules.FoodScale.clientChefBonus = msg.chefBonus;
             com.rtshop.rules.FoodScale.clientChefTime = msg.chefTime;
+            com.rtshop.rules.FoodScale.clientModFactor = msg.modFactor;
+            com.rtshop.rules.FoodScale.clientModSaturation = msg.modSaturation;
+            com.rtshop.rules.FoodScale.clientMods = java.util.Set.copyOf(msg.modFoods);
             com.rtshop.rules.FoodScale.clientSynced = true;
         }));
         ctx.get().setPacketHandled(true);

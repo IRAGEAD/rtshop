@@ -104,7 +104,7 @@ public class RankScreen extends Screen {
         if (r[0] < 0 || r[1] < 0 || r[2] < 0 || cats.isEmpty()) return;
         Minecraft mc = Minecraft.getInstance();
         String cat = all ? "all" : cats.get(sel).get("id").getAsString();
-        if (mc.player != null) mc.player.connection.sendCommand("rtshop rank reward " + cat + " " + r[0] + " " + r[1] + " " + r[2]);
+        if (mc.player != null) com.rtshop.client.ClientCmd.send("rtshop rank reward " + cat + " " + r[0] + " " + r[1] + " " + r[2]);
         editing = false;
         rebuildWidgets();
     }
@@ -288,7 +288,7 @@ public class RankScreen extends Screen {
 
     private void claim() {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player != null) mc.player.connection.sendCommand("rtshop rank claim");
+        if (mc.player != null) com.rtshop.client.ClientCmd.send("rtshop rank claim");
     }
 
     // ---- 시험용

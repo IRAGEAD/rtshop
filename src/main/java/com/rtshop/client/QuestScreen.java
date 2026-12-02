@@ -673,7 +673,7 @@ public class QuestScreen extends Screen {
         }
         if (data.journal && noteX() + noteW() + 6 <= tabX(0) && Ui.inside(mx, my, noteX(), fy + 6, noteW(), 14)) {
             click();
-            if (Minecraft.getInstance().player != null) Minecraft.getInstance().player.connection.sendCommand("rtshop notebook");
+            if (Minecraft.getInstance().player != null) com.rtshop.client.ClientCmd.send("rtshop notebook");
             return true;
         }
         if (data.journal) {
@@ -690,7 +690,7 @@ public class QuestScreen extends Screen {
         if (!data.journal && Ui.inside(mx, my, fx + W - 8 - talkW(), fy + 6, talkW(), 14)) {
             click();
             onClose();
-            if (Minecraft.getInstance().player != null) Minecraft.getInstance().player.connection.sendCommand("rtshop talk here");
+            if (Minecraft.getInstance().player != null) com.rtshop.client.ClientCmd.send("rtshop talk here");
             return true;
         }
         // 목록
@@ -729,7 +729,7 @@ public class QuestScreen extends Screen {
         if (!v.arena().isEmpty() && Ui.inside(mx, my, dx + dw - 8 - arenaW(), by, arenaW(), 18)) {
             click();
             onClose();
-            if (Minecraft.getInstance().player != null) Minecraft.getInstance().player.connection.sendCommand("rtshop arena " + v.arena());
+            if (Minecraft.getInstance().player != null) com.rtshop.client.ClientCmd.send("rtshop arena " + v.arena());
             return true;
         }
         if (data.journal) {

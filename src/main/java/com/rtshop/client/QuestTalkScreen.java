@@ -344,12 +344,12 @@ public class QuestTalkScreen extends Screen {
             case "list" -> enterList(false);
             case "arena" -> {
                 onClose();
-                if (mc.player != null && v != null) mc.player.connection.sendCommand("rtshop arena " + v.arena());
+                if (mc.player != null && v != null) com.rtshop.client.ClientCmd.send("rtshop arena " + v.arena());
             }
             case "back" -> goBack();
             case "talk" -> {
                 onClose();
-                if (mc.player != null) mc.player.connection.sendCommand("rtshop talk here");
+                if (mc.player != null) com.rtshop.client.ClientCmd.send("rtshop talk here");
             }
             default -> onClose();
         }
