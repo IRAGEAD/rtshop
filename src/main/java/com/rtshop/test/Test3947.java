@@ -30,8 +30,9 @@ final class Test3947 {
     }
 
     static void run(MinecraftServer server, ServerLevel level, FakePlayer a) {
-        SelfTest.section("3.94.7 (12-02: CP-1 — a crafted thing sells for what its materials sell for, food is left alone)");
+        SelfTest.section("3.94.7 (12-02: CP-1 — a crafted thing sells for what its materials sell for, food is left alone; 12-03: LB-2 — changing casino chips is not earnings)");
         Test389.step("craft cap", () -> cap(server));
+        Test389.step("casino chips are not earnings", () -> casino(server, level));
     }
 
     private static ShopLoader.Price plain(ShopLoader.Loaded l, Item item) {
@@ -118,5 +119,45 @@ final class Test3947 {
         }
         ShopLoader.Price again = plain(ShopServer.loaded(), Items.IRON_PICKAXE);
         check("3.94.7 CP-1 after the reload the cap is back", again != null && Math.abs(again.sellUnit - on) < 1.0e-6, again == null ? null : again.sellUnit);
+    }
+
+    private static long earned(MinecraftServer server, FakePlayer p) {
+        for (com.rtshop.rank.Ranks.Row r : com.rtshop.rank.Ranks.ranking(server, com.rtshop.rank.Ranks.EARNED)) {
+            if (r.id().equals(p.getUUID())) return r.value();
+        }
+        return 0;
+    }
+
+    /** LB-2 (사용자 12-03 01:19): 카지노 칩을 Gold 로 바꾼 것은 리더보드의 「번 Gold」에 들어가지 않는다. 보통 물건을 판 것은 들어간다. */
+    private static void casino(MinecraftServer server, ServerLevel level) {
+        com.rtshop.shop.ShopData seller = ShopServer.shops().get("gacha_shop"), exchange = ShopServer.shops().get("casino_exchange"), smith = ShopServer.shops().get("blacksmith");
+        ItemStack chip = new ItemStack(com.rtshop.item.ModItems.CASINO_CHIP.get());
+        ItemStack iron = new ItemStack(Items.IRON_INGOT);
+        int si = seller == null ? -1 : seller.findSellEntry(chip), ei = exchange == null ? -1 : exchange.findSellEntry(chip), bi = smith == null ? -1 : smith.findSellEntry(iron);
+        check("3.94.7 LB-2 the casino exchange and the Ticket Seller take chips, the Equipment Merchant takes iron ingots", si >= 0 && ei >= 0 && bi >= 0, si + " " + ei + " " + bi);
+        if (si < 0 || ei < 0 || bi < 0) return;
+        FakePlayer p = Test386.fresh(level, "t3947_chips");
+        try {
+            com.rtshop.economy.Economy.setWallet(p, 10_000);
+            p.getInventory().add(new ItemStack(com.rtshop.item.ModItems.CASINO_CHIP.get(), 5));
+            long e0 = earned(server, p);
+            ShopServer.openShop(p, "casino_exchange", -1);
+            ShopServer.handleTransaction(p, "casino_exchange", exchange.version, ei, true, 3, exchange.variantKey(exchange.entries.get(ei), chip));
+            long w1 = com.rtshop.economy.Economy.wallet(p), e1 = earned(server, p);
+            ShopServer.openShop(p, "gacha_shop", -1);
+            ShopServer.handleTransaction(p, "gacha_shop", seller.version, si, true, 2, seller.variantKey(seller.entries.get(si), chip));
+            long w2 = com.rtshop.economy.Economy.wallet(p), e2 = earned(server, p);
+            p.getInventory().add(new ItemStack(Items.IRON_INGOT, 4));
+            ShopServer.openShop(p, "blacksmith", -1);
+            ShopServer.handleTransaction(p, "blacksmith", smith.version, bi, true, 4, smith.variantKey(smith.entries.get(bi), iron));
+            long w3 = com.rtshop.economy.Economy.wallet(p), e3 = earned(server, p);
+            check("3.94.7 LB-2 changing casino chips into Gold pays as before (900 G each, at the exchange and at the Ticket Seller) but adds nothing to the leaderboard's earned Gold; "
+                            + "selling iron ingots still counts in full",
+                    w1 == 10_000 + 2_700 && e1 == e0 && w2 == w1 + 1_800 && e2 == e0 && w3 > w2 && e3 - e2 == w3 - w2
+                            && ShopServer.exchangeOnly(exchange, exchange.entries.get(ei)) && !ShopServer.exchangeOnly(smith, smith.entries.get(bi)),
+                    "wallet " + w1 + " " + w2 + " " + w3 + " earned " + e0 + " " + e1 + " " + e2 + " " + e3);
+        } finally {
+            p.getInventory().clearContent();
+        }
     }
 }

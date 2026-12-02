@@ -1012,6 +1012,15 @@ public final class ShopServer {
     }
 
     /** 수입 기록(3.68.0)의 판매 출처: 물고기 · 농산물(농작물 상점) · 요리와 음식 · 캐낸 광물 · 그 밖. */
+    /** 3.94.7 (LB-2): 판 것이 아니라 바꾼 것인가 — 카지노 칩 (환전소에서든 티켓 판매원에게든). */
+    public static boolean exchangeOnly(ShopData d, ShopData.Entry entry) {
+        try {
+            return entry != null && entry.stack.is(com.rtshop.item.ModItems.CASINO_CHIP.get());
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     static String incomeSource(ShopData d, ShopData.Entry entry, boolean restaurant) {
         if (entry.fish) return "sell_fish";
         if ("farmer".equals(d.id)) return "sell_farm";
@@ -1139,8 +1148,12 @@ public final class ShopServer {
         }
         player.getInventory().setChanged();
         Economy.addWallet(player, revenue);
-        com.rtshop.rank.Ranks.earned(player, revenue);
-        com.rtshop.stats.IncomeStats.add(player, incomeSource(d, entry, restaurant), revenue);
+        // 3.94.7 (LB-2, 사용자 12-03 01:19 "카지노 칩을 돈으로 환전해서 얻는 수익은 리더보드의 수익 종목에 들어가지 않도록"): 칩을 Gold 로 바꾼 것은
+        // 번 돈이 아니다 (산 값을 돌려받거나 도박으로 딴 것) — 리더보드 · 칭호의 「번 Gold」와 수입 통계에 넣지 않는다. 지갑에는 그대로 들어간다.
+        if (!exchangeOnly(d, entry)) {
+            com.rtshop.rank.Ranks.earned(player, revenue);
+            com.rtshop.stats.IncomeStats.add(player, incomeSource(d, entry, restaurant), revenue);
+        }
         com.rtshop.quest.QuestActs.traded(player, d.id, entry.stack, (int) Math.min(Integer.MAX_VALUE, sellAmount), true);   // 3.87: 팔기 목표
         try {
             // 3.89 (N-23 · N-24): 장비 상인에게 판 것은 납품으로 센다 → 판 수 · 열린 품목을 창에 바로
