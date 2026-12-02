@@ -85,13 +85,15 @@ final class Test3945 {
             }
         }
         Map<String, ShopLoader.BuyRoute> routes = ShopLoader.buyRoutes(loaded);
+        // 3.94.7 (CK-5): 식당 덧값이 5% → 10% 로 올랐다 — 술 · 칵테일의 마진 · 수고비(CK-1)를 보려고 덧값은 예전 5% 로 되돌려 센다
+        double restaurantNow = 1 + com.rtshop.shop.Restaurant.config().bonus;
         List<String> rows = new ArrayList<>();
         double maxAged = 0, maxCocktail = 0, minCocktail = 9999, rumGain = -1, maryGain = -1;
         int aged = 0, cocktails = 0;
         for (Map.Entry<String, Double> e : best.entrySet()) {
             ShopLoader.BuyRoute br = routes.get("kaleidoscope_tavern:" + e.getKey());
             if (br == null || br.cost() < 0.005 || br.type() == null) continue;
-            double gain = e.getValue() - br.cost();
+            double gain = e.getValue() / restaurantNow * 1.05 - br.cost();
             if (br.type().endsWith(":barrel")) {
                 aged++;
                 maxAged = Math.max(maxAged, gain);

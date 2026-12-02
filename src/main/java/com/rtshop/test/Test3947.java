@@ -667,7 +667,7 @@ final class Test3947 {
             double whole = beef == null || carrot == null || potato == null ? -1 : beef.price + carrot.price + potato.price;
             boolean ok = ps != null && whole > 0 && ps.purchaseNeed >= whole * 0.99 && ps.sellUnit + 0.01 >= ps.purchaseNeed * (1 + pc.handCookedMargin);
             check("3.94.7 CK-5 (pack) beef stew is costed with a whole beef (beef + carrot + potato from the shops), not with offal from chopping the beef",
-                    ok, ps == null ? "no price" : "need " + ps.purchaseNeed + " sell " + ps.sellUnit + " whole " + whole);
+                    ok, ps == null ? "no price" : "need " + ps.purchaseNeed + " sell " + ps.sellUnit + " whole " + whole + " basis " + ps.basis + " | " + ShopLoader.floorDebug(l, "farmersdelight:beef_stew"));
         }
     }
 

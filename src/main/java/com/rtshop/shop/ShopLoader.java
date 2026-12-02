@@ -1112,7 +1112,7 @@ public final class ShopLoader {
             }
         }
         // 3.94.7 (CK-5 「보통 재료 기준」): 음식 조합법의 재료 칸은 상점에서 바로 사는 후보가 있으면 그 가운데서만 고른다 (RecipeSolver.setTypical)
-        RecipeSolver.setTypical(pc.typicalIngredients ? foodOutput(prices) : null, supply(prices).keySet());
+        RecipeSolver.setTypical(pc.typicalIngredients ? foodOutput(prices) : null, rawSupply(prices));
         RecipeScan.solve(scan, base, hints, anchors, pc, id -> {
             // 가격표에 없는 말단 재료의 추정가. 공짜로 얻을 수 있는 재료일 수도 있으므로 낮게 잡는다
             // (높게 잡으면 그 재료가 들어간 음식값이 부풀어 돈벌이 수단이 된다).
@@ -2320,6 +2320,45 @@ public final class ShopLoader {
                 + (pc.craftMargin > 0 ? "(+" + Math.round(pc.craftMargin * 100) + "%)" : "") + "으로 내렸습니다: "
                 + String.join(", ", lines.subList(0, Math.min(40, lines.size()))));
         RtShop.LOGGER.info("[rtshop] {}", out.notes.get(out.notes.size() - 1));
+    }
+
+    /**
+     * 3.94.7 (CK-5): 상점이 원재료로 파는 것 (농산물 · 고기 · 생선 · 달걀 …, 요리 · 음료 구분이 아닌 것). 「보통 재료 기준」은 재료 칸에 이런 후보가 있을 때만
+     * 그 가운데서 고른다 — 상점이 파는 반죽 같은 손질 재료(값을 올려 화로 길을 막는 것)는 건드리지 않는다.
+     */
+    static Set<String> rawSupply(Map<String, Price> prices) {
+        Set<String> s = new HashSet<>();
+        for (Price p : prices.values()) {
+            if (p.buyableSomewhere && p.rawStock && isPlain(p.stack) && p.price > 0) s.add(itemId(p.stack));
+        }
+        return s;
+    }
+
+    /** 점검용 (3.94.7 CK-5): 이 음식을 만드는 조리법마다 재료를 사서 마련하는 값과 고른 재료 ("조합법 [종류] 값 : 재료×수"). */
+    public static List<String> floorDebug(Loaded l, String id) {
+        List<String> out = new ArrayList<>();
+        if (l == null || l.scan == null || l.scan.env == null) return out;
+        PricingConfig pc = PricingConfig.get();
+        RecipeSolver.Config cfg = new RecipeSolver.Config();
+        cfg.flatExtra.putAll(pc.flatExtra);
+        Set<RecipeSolver.Recipe> storage = storageRecipes(l.scan);
+        List<RecipeSolver.Recipe> usable = inGameRecipes(l.scan);
+        Map<String, List<RecipeSolver.Recipe>> makers = byOutput(l.scan, storage);
+        RecipeSolver.setRefunds(refunds(l.prices, pc));
+        Map<String, Double> sup = supply(l.prices);
+        Map<String, Double> pcost = pc.trueIntermediateCost ? RecipeSolver.purchaseCostsMin(sup, usable, l.scan.env, cfg, trueCostItems(l))
+                : RecipeSolver.purchaseCosts(sup, usable, l.scan.env, cfg);
+        for (RecipeSolver.Recipe r : makers.getOrDefault(id, List.of())) {
+            List<RecipeSolver.Pick> picks = new ArrayList<>();
+            double c = RecipeSolver.purchaseRequirement(r, id, pcost, l.scan.env, cfg, picks);
+            StringBuilder sb = new StringBuilder(r.id + " [" + r.type + "] " + String.format(Locale.ROOT, "%.2f", c) + " :");
+            for (RecipeSolver.Pick pk : picks) sb.append(' ').append(pk.item).append('x').append(pk.count);
+            for (RecipeSolver.Ing ing : r.ingredients) sb.append(" | ").append(String.join("/", ing.alts));
+            out.add(sb.toString());
+        }
+        Object[] t = RecipeSolver.typicalForTest();
+        out.add("typical " + (t[0] != null) + " raw-buyable " + ((Set<?>) t[1]).size() + " beef " + ((Set<?>) t[1]).contains("minecraft:beef"));
+        return out;
     }
 
     /** 3.94.7 (CK-5): 결과물이 음식인가 (가격표의 음식 · 먹을 수 있는 아이템). RecipeSolver 의 「보통 재료 기준」이 음식 조합법에만 걸리게. */
