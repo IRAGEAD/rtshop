@@ -3849,7 +3849,8 @@ public final class SelfTest {
         int swordPrice = swordBefore == null ? -1 : swordBefore.price;
         // 3.80.0 무기 · 장비 값 올리기 (사용자 11-28 13:35 다안): 올리기 전 값 = 매입가 ÷ 매입 비율 (매입가는 그대로라)
         double sellRatio = com.rtshop.shop.PricingConfig.get().sellRatio;
-        double swordBase = swordBefore == null ? -1 : swordBefore.sellUnit / sellRatio;
+        // 3.94.7 (CP-1): 제작품의 매입가는 재료 값의 합으로 내려갔다 — 올리기 전 값은 내리기 전의 매입가로 셈한다
+        double swordBase = swordBefore == null ? -1 : (swordBefore.sellBeforeCraftCap >= 0 ? swordBefore.sellBeforeCraftCap : swordBefore.sellUnit) / sellRatio;
         check("3.80 the gear price raise follows the pick: under 5,000 G x2, 5,000 ~ 40,000 G x3, 40,000 G and up x5, and a melee weapon with DPS 14+ x5 whatever its price",
                 com.rtshop.rules.ItemPolicy.gearRaiseForTest(0, 2400) == 2 && com.rtshop.rules.ItemPolicy.gearRaiseForTest(0, 16000) == 3
                         && com.rtshop.rules.ItemPolicy.gearRaiseForTest(0, 44402) == 5 && com.rtshop.rules.ItemPolicy.gearRaiseForTest(15.2, 9250) == 5
@@ -3866,9 +3867,9 @@ public final class SelfTest {
                         && com.rtshop.rules.ItemPolicy.meleeDps(new ItemStack(Items.BOW)) == 0,
                 com.rtshop.rules.ItemPolicy.meleeDps(new ItemStack(Items.NETHERITE_SWORD)));
         ShopLoader.Price netherSword = ShopServer.loaded().prices.get("minecraft:netherite_sword");
-        double netherBase = netherSword == null ? -1 : netherSword.sellUnit / sellRatio;
+        double netherBase = netherSword == null ? -1 : (netherSword.sellBeforeCraftCap >= 0 ? netherSword.sellBeforeCraftCap : netherSword.sellUnit) / sellRatio;
         int[] raisedNow = ShopLoader.lastGearRaisedForTest;
-        check("3.80 in the shops a diamond sword costs about twice what it did and a netherite sword five times, while what the shop pays back stays half the old price (no money is made)",
+        check("3.80 in the shops a diamond sword costs about twice what it did and a netherite sword five times, while what the shop pays back does not rise with it (no money is made; 3.94.7: it is the sell value of the materials)",
                 swordBefore != null && swordBase > 0 && Math.abs(swordPrice - swordBase * com.rtshop.rules.ItemPolicy.gearRaise(new ItemStack(Items.DIAMOND_SWORD), swordBase)) <= swordBase * 0.03
                         && (netherSword == null || Math.abs(netherSword.price - netherBase * 5) <= netherBase * 0.03)
                         && raisedNow[0] + raisedNow[1] + raisedNow[2] > 0,

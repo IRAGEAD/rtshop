@@ -118,6 +118,8 @@ public final class ShopLoader {
         public boolean rawStock;
         /** 매입가가 "재료를 상점에서 사서 만드는 값" 기준으로 정해졌다 (parts 가 이미 채워져 있음). */
         public boolean purchaseBasis;
+        /** 3.94.7 (CP-1): 재료 값의 합으로 내리기 전의 매입가 (내리지 않았으면 -1). */
+        public double sellBeforeCraftCap = -1;
         /** 재료를 모두 상점에서 사서 만들 때 가장 비싼 조리법의 1개당 필요 매입가 (없으면 -1). */
         public double purchaseNeed = -1;
         /** 상점 재료를 화로에 바로 넣어 만드는 값 (없으면 -1). 요리사 판매 보너스를 줄지 판단하는 데 쓴다. */
@@ -2259,6 +2261,9 @@ public final class ShopLoader {
                 double cap = best * mul;
                 if (now <= cap + 0.01) {
                     continue;
+                }
+                if (p.sellBeforeCraftCap < 0) {
+                    p.sellBeforeCraftCap = now;
                 }
                 p.sellUnit = cap;
                 double[] old = changed.get(id);
