@@ -78,20 +78,41 @@ public final class MagicSkills {
         return out;
     }
 
+    /** Epic Fight 의 바탕 클래스 Skill 의 getRegistryName (한 번만 찾는다). 없으면 null. */
+    private static Method baseName;
+    private static boolean baseNameLooked;
+
     private static String skillId(Object skill) {
+        // 3.94.6 (RV-3): 스킬마다 skill.getClass().getMethod(…) 로 찾으면 자바가 그 클래스의 모든 공개 메서드의 형을 읽어 들인다.
+        // 화면 쪽 형(SkillBookScreen · KeyMapping)이 서명에 든 스킬 클래스가 90여 개라 전용 서버가 켜질 때마다 오류 180여 줄이 로그에 찍혔다
+        // (동작은 아래의 다른 길로 이어져 멀쩡했다). 바탕 클래스에서 한 번 찾은 메서드와 스킬 등록부를 먼저 쓴다.
+        try {
+            if (!baseNameLooked) {
+                baseNameLooked = true;
+                try {
+                    baseName = Class.forName("yesman.epicfight.skill.Skill").getMethod("getRegistryName");
+                } catch (Throwable ignored) {
+                }
+            }
+            if (baseName != null) {
+                Object rl = baseName.invoke(skill);
+                if (rl != null) return rl.toString();
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            Class<?> sm = Class.forName("yesman.epicfight.api.data.reloader.SkillManager");
+            Object reg = sm.getMethod("getSkillRegistry").invoke(null);
+            Object rl = reg.getClass().getMethod("getKey", Object.class).invoke(reg, skill);
+            if (rl != null) return rl.toString();
+        } catch (Throwable ignored) {
+        }
         for (String m : new String[]{"getRegistryName", "registryName"}) {
             try {
                 Object rl = skill.getClass().getMethod(m).invoke(skill);
                 if (rl != null) return rl.toString();
             } catch (Throwable ignored) {
             }
-        }
-        try {
-            Class<?> sm = Class.forName("yesman.epicfight.api.data.reloader.SkillManager");
-            Object reg = sm.getMethod("getSkillRegistry").invoke(null);
-            Object rl = reg.getClass().getMethod("getKey", Object.class).invoke(reg, skill);
-            return rl == null ? null : rl.toString();
-        } catch (Throwable ignored) {
         }
         return null;
     }

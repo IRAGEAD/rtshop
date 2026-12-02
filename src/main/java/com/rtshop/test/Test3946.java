@@ -32,6 +32,7 @@ final class Test3946 {
         Test389.step("the safety net", Test3946::net);
         Test389.step("record files are guarded", Test3946::records);
         Test389.step("broken settings files are reported", Test3946::configs);
+        Test389.step("story structures can be built", () -> structures(server, level));
     }
 
     private static void clean() {
@@ -171,5 +172,44 @@ final class Test3946 {
                 bad.equals(List.of("bad.json", "empty.json", "quests/story.json")), bad);
         List<String> real = DataGuard.brokenConfigs(FMLPaths.CONFIGDIR.get().resolve("rtshop"));
         check("3.94.6 DG-2 every settings file RT Shop wrote on this server is valid JSON", real.isEmpty(), real);
+    }
+
+    /**
+     * RV-3: 모드팩 시험의 로그에 "No starting jigsaw fdbosses:malkuth_arena_part_1 found in start pool fdbosses:malkuth_arena" 가 한 번 찍혔다.
+     * 이야기가 찾아가게 하는 건축물(단계별 생성 23곳)이 이 모드팩에서 실제로 지어지는지 — /place structure 와 같은 길로 조각을 짜 본다 (블록은 놓지 않는다).
+     */
+    private static void structures(MinecraftServer server, ServerLevel level) {
+        var reg = server.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+        var gen = level.getChunkSource().getGenerator();
+        java.util.List<String> built = new java.util.ArrayList<>(), not = new java.util.ArrayList<>(), threw = new java.util.ArrayList<>();
+        for (String id : new java.util.TreeSet<>(com.rtshop.story.StagedStructures.defaults().structures.keySet())) {
+            net.minecraft.resources.ResourceLocation rl = net.minecraft.resources.ResourceLocation.tryParse(id);
+            net.minecraft.world.level.levelgen.structure.Structure s = rl == null ? null : reg.get(rl);
+            if (s == null) continue;   // 그 모드가 없다
+            boolean ok = false;
+            int pieces = 0;
+            try {
+                for (int i = 0; i < 4 && !ok; i++) {
+                    net.minecraft.world.level.ChunkPos cp = new net.minecraft.world.level.ChunkPos(700 + i * 53, -900 - i * 31);
+                    net.minecraft.world.level.levelgen.structure.StructureStart st = s.generate(server.registryAccess(), gen, gen.getBiomeSource(),
+                            level.getChunkSource().randomState(), level.getStructureManager(), level.getSeed() + i, cp, 0, level, b -> true);
+                    ok = st != null && st.isValid();
+                    if (ok) pieces = st.getPieces().size();
+                }
+            } catch (Throwable t) {
+                threw.add(id + ": " + t);
+                continue;
+            }
+            if (ok) built.add(id + "(" + pieces + ")");
+            else not.add(id);
+        }
+        SelfTest.info("story structures built in this world (pieces): " + built);
+        SelfTest.info("story structures NOT built in this world (flat test terrain can be the reason): " + not);
+        check("3.94.6 RV-3 assembling each staged story structure the way /place structure does throws nothing", threw.isEmpty(), threw);
+        boolean has = reg.containsKey(new net.minecraft.resources.ResourceLocation("fdbosses", "malkuth_arena"));
+        if (has) {
+            check("3.94.6 RV-3 full pack: the sunken citadel (fdbosses:malkuth_arena) can be assembled — its start piece has the start jigsaw",
+                    built.stream().anyMatch(x -> x.startsWith("fdbosses:malkuth_arena(")), not);
+        }
     }
 }

@@ -472,6 +472,11 @@ jobs:
           python3 .github/scripts/inspect_392.py packcache /tmp/inspect/req392.txt > /tmp/inspect/req392.log 2>&1 || true
           # M-1 (12-01): 햄스터 모드가 생물을 세계에 넣는 길
           python3 .github/scripts/inspect_3921.py packcache /tmp/inspect/req3921.txt > /tmp/inspect/req3921.log 2>&1 || true
+      - name: Inspect structure start jigsaws (3.94.6 RV-3)
+        run: |
+          mkdir -p /tmp/inspect
+          python3 .github/scripts/inspect_3946.py packcache /tmp/inspect/start-jigsaws.txt > /tmp/inspect/start-jigsaws.log 2>&1 || true
+          tail -n 40 /tmp/inspect/start-jigsaws.log | cut -c1-300 || true
       - name: Inspect the three mods the user is adding (3.93 MC-1)
         run: |
           # Punchy! x Tiny Takeover 가 무엇을 들 수 있게 하는지(서버 쪽 조건) · Cinematic Cookery 가 서버에 무엇을 보내는지 · FWA 의 제외 목록
