@@ -94,7 +94,9 @@ public final class PricingConfig {
      */
     public double fishBaseMultiplier = 1.7;
     /** pricing.json 의 판: 2 = 3.67.0 (물고기 매입가 85%). 3 = 3.88 (경제 A · B · C 설정을 파일에 적음). */
-    public static final int FILE_VERSION = 3;
+    public static final int FILE_VERSION = 4;
+    /** 통에서 익히는 술의 마진 · 수고비 (3.94.5 부터. 그 앞은 0.15 · 50). */
+    public static final double BARREL_MARGIN = 0.05, BARREL_LABOR = 20.0;
     /** 물고기 무게 보정 폭: 가장 무거우면 +25%, 가장 가벼우면 -25% (기본값이면 가격표 가격의 75%~125%). */
     public double fishWeightBonus = 0.25;
     /** 황금 물고기의 배율 (기준 = 가격표 가격의 50%). 기본값 6.0 = 가격표 가격의 3배. */
@@ -137,8 +139,10 @@ public final class PricingConfig {
         labor.put("kaleidoscope_cookery:steamer", 10.0);
         margins.put("kaleidoscope_cookery:teapot", 0.05);
         labor.put("kaleidoscope_cookery:teapot", 20.0);
-        margins.put("kaleidoscope_tavern:barrel", 0.15);
-        labor.put("kaleidoscope_tavern:barrel", 50.0);
+        // 3.94.5 (CK-1, 사용자 12-02 11:17 "칵테일의 이윤을 다른 음식들과 비슷한 수준으로" → 물어서 고름 "술과 칵테일 함께"): 통에서 익히는 술 15% · 50 G → 5% · 20 G.
+        // 칵테일(셰이커)은 익힌 술 세 병을 섞으므로 술의 수고비가 세 번 겹친다 — 한 잔 +207~351 G 이던 것이 약 +107~179 G (냄비 요리 한 솥 +80~120 G 와 비슷).
+        margins.put("kaleidoscope_tavern:barrel", BARREL_MARGIN);
+        labor.put("kaleidoscope_tavern:barrel", BARREL_LABOR);
         margins.put("kaleidoscope_tavern:shaker", 0.05);
         labor.put("kaleidoscope_tavern:shaker", 40.0);
         // Farmer's Delight 의 조리 냄비는 호퍼로 재료를 넣어 자동으로 돌릴 수 있어서 기본값으로는 수고비를 주지 않는다 (본전).
@@ -206,6 +210,27 @@ public final class PricingConfig {
         return c;
     }
 
+    /** 3.94.5 (CK-1): pricing.json 의 통(barrel) 마진 · 수고비가 옛 기본값(0.15 · 50)이면 새 기본값으로. 바꾼 칸의 수. */
+    public static int migrateBarrel(JsonObject o) {
+        int n = 0;
+        String k = "kaleidoscope_tavern:barrel";
+        if (o.has("margins") && o.get("margins").isJsonObject()) {
+            JsonObject m = o.getAsJsonObject("margins");
+            if (m.has(k) && Math.abs(m.get(k).getAsDouble() - 0.15) < 1e-9) {
+                m.addProperty(k, BARREL_MARGIN);
+                n++;
+            }
+        }
+        if (o.has("labor") && o.get("labor").isJsonObject()) {
+            JsonObject l = o.getAsJsonObject("labor");
+            if (l.has(k) && Math.abs(l.get(k).getAsDouble() - 50.0) < 1e-9) {
+                l.addProperty(k, BARREL_LABOR);
+                n++;
+            }
+        }
+        return n;
+    }
+
     private static void readDoubles(JsonObject o, String key, Map<String, Double> target) {
         if (o.has(key) && o.get(key).isJsonObject()) {
             target.clear();
@@ -257,6 +282,8 @@ public final class PricingConfig {
                         c.fishBaseMultiplier = 1.7;
                         o.addProperty("fishBaseMultiplier", 1.7);
                     }
+                    // 3.94.5 (CK-1): 통에서 익히는 술 15% · 50 G → 5% · 20 G — 옛 기본값 그대로일 때만 바꾼다 (운영자가 고친 값은 그대로)
+                    if (fileVer < 4) migrateBarrel(o);
                     // 3.88: 새 설정 (경제 A · B · C) 을 파일에 적어 둔다 (이미 있으면 그대로)
                     if (!o.has("trueIntermediateCost")) o.addProperty("trueIntermediateCost", c.trueIntermediateCost);
                     if (!o.has("dishBonusCap")) o.addProperty("dishBonusCap", c.dishBonusCap);
