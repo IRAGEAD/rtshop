@@ -109,12 +109,15 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 - **(12-02 밤 ~ 12-03) 3.94.7 — CP-1** (worklist 「12-02 밤 요청」, 작업 가지 v5-next57, 시험 Test3947). 사용자 23:06 "철 주괴 하나를 npc에게 팔았을 때 75gold이지만, 철 곡괭이를 제작하여 팔았을 때에는 452gold … 이런 종류의 모든 문제를 해결해줘"
   → 물어서 고른 것: 「재료 값과 같게」(수고비 0) · 「음식은 그대로」. **원인**: 3.65 부터 완제품(장비 · 상점가가 원가의 1.5배 넘는 것)의 매입가 = 재료를 **상점에서 사는** 값의 합(사서 만들어 팔면 본전)이었고,
   재료는 그냥 팔면 그 절반(sellRatio 0.5)이라 캐거나 주운 재료로 만들어 팔면 두 배였다.
-  **고친 것** `ShopLoader.applyCraftCap`(applySellCap 바로 뒤): 음식이 아닌(nonFood) · 꼬리표 없는 · NPC 가 사 주는 · 매입가를 직접 적지 않은(fixedSell 아님) 물건은,
+  **고친 것** `ShopLoader.applyCraftCap`(applySellCap 바로 뒤): 음식이 아닌(nonFood) · 꼬리표 없는 · NPC 가 사 주는 · 매입가를 직접 적지 않은(fixedSell 아님) · **기준 광물이 아닌**(anchor 아님 — `craftCapTarget`) 물건은,
   게임에 있는 조합법(운영자가 막은 것 · 값에서 빼는 것 · flex 제외) 가운데 **재료를 그냥 팔 때 받는 값의 합이 가장 작은 길** × (1 + craftMargin) 까지만 산다.
   재료의 값(`sellSupply`) = NPC 가 사 주면 그 매입가, 사 주지 않는 것(막대기 · 판자)은 상점가 × sellRatio, 값이 없는 중간 재료는 `RecipeSolver.purchaseCosts` 가 그 재료의 합으로. 돌려받는 그릇은 뺀다(setRefunds).
   값을 모르는 재료가 섞여 길이 없으면, 매입가를 조합법 원가에서 정한 물건(basis 있음)은 그 원가 × sellRatio. 사슬(다이아 → 네더라이트)을 위해 값이 멈출 때까지 되풀이(8번까지, 한 물건은 3번까지 — 재료가 늘어나는 고리에서 0 으로 가지 않게).
   올리는 일은 없고 **상점 판매가(price)는 그대로** (장비 값 올리기 gearRaise 는 price 만 본다). `Price.sellBeforeCraftCap` = 내리기 전 매입가, `lastCraftCapForTest` · `lastCraftCapLines`, `craftCapLeft(Loaded)` = 아직 남은 것(비어야 함).
   pricing.json: `craftCap`(기본 true) · `craftMargin`(기본 0, 0.10 = 만든 수고비 10%). `/rtshop export` 가 export/craft_cap.txt (내린 품목 전부, 많이 내린 순).
+  **기준 광물은 그대로**: 구분이 mineral 이거나 광석에서 나오는 것(주괴 · 다이아 · 석탄 · 진사 · 네더라이트 파편)은 내리지 않는다 — 처음에는 넣었다가 모드팩에서 Spelunkery 의 가공 조합법(거친 다이아 사포질 · 응회암 석탄 광석 부수기) 때문에
+  다이아 500 → 364 · 석탄 25 → 8.6 · 네더라이트 주괴 6600 → 1800 으로 내려가 뺐다 (기존 점검 「iron, gold and netherite ingots sell back for the usual share」 도 그것을 지킨다). 빈 양동이(보증금 450, 직접 적은 매입가)도 그대로.
+  그대로 둔 것 가운데 가공하면 더 받는 것은 craft_cap.txt 의 둘째 묶음(`craftCapExempt`)에 나온다 — 사용자가 고를 것.
   **음식은 그대로**: 요리 매입가 하한(재료를 사서 요리해 팔아도 손해 없음 · 손요리 +10% · 요리사 +40%)은 건드리지 않았다 — 밀을 빵으로 구워 팔면 여전히 더 받는다 (사용자가 고른 것).
   바뀐 뜻: **재료를 상점에서 사서 만들어 팔면 이제 반값 손해** (전에는 본전). 상자 · 몹에게서 얻은 장비를 팔 때도 같은 값.
 - **(12-02 오후) 3.94.6 — RV-3 · SG-1 · DG-2 · MK-1** (worklist 「12-02 오후 요청」, 작업 가지 v5-next56, 시험 Test3946, 보고 docs/review_3946.md). 사용자 14:04 "모드팩의 그 어느 부분에서도 오류가 나오지 않도록 전체적인 검토".
