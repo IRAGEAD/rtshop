@@ -481,7 +481,11 @@ final class Test3947 {
                 boolean one = now.getNutrition() == wantN && Math.abs(satOf(now) - satOf(base) * 0.7F) < 0.01F;
                 ok &= one;
                 modChecked++;
-                sb.append(id).append(' ').append(base.getNutrition()).append("→").append(now.getNutrition()).append(one ? "" : " NO").append("; ");
+                // 실제로 먹는 길: mixin 이 닿으면 줄어 있고, 그 모드가 음식 값 메서드를 스스로 덮었으면 원래 값 (먹은 뒤 FoodRules.onEat 가 덜어 냄)
+                net.minecraft.world.food.FoodProperties real = new ItemStack(it).getFoodProperties(p);
+                String path = real == null ? "none" : real.getNutrition() == wantN ? "mixin" : real.getNutrition() == base.getNutrition() ? "after-eating" : "other " + real.getNutrition();
+                ok &= real != null && !path.startsWith("other");
+                sb.append(id).append(' ').append(base.getNutrition()).append("→").append(now.getNutrition()).append(' ').append(path).append(one ? "" : " NO").append("; ");
             }
             // 화면 쪽으로 가는 패킷: 쓰고 읽고 다시 쓰면 같은 바이트
             com.rtshop.net.JobSyncPacket pk = new com.rtshop.net.JobSyncPacket(1.0, "a", List.of("x"), "b", List.of(), false, 0.2, true, 0.7, List.of("minecraft:bread"), false, 0.6, 1.3, 0.6)
@@ -644,7 +648,7 @@ final class Test3947 {
             if (p == null || !p.sellableSomewhere || a < 0 || b < 0) continue;
             seen++;
             double want = a * ((Integer) c[2]) + b;
-            boolean one = p.sellUnit <= want + 0.5 && p.instant && p.price <= Math.ceil(want * Math.max(pc.foodBuyMultiplier, 2.0)) + 2
+            boolean one = p.sellUnit <= want + 0.5 && p.instant && (p.explicitPrice || p.price <= Math.ceil(want * Math.max(pc.foodBuyMultiplier, 2.0)) + 2)
                     && !ShopLoader.handCooked(l, p.stack);
             ga &= one;
             sb.append(ForgeRegistries.ITEMS.getKey((Item) c[0]).getPath()).append(" sell ").append(Math.round(p.sellUnit * 10) / 10.0).append(" (materials ")

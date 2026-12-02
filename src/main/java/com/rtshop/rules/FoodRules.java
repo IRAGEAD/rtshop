@@ -209,11 +209,16 @@ public final class FoodRules {
     private static void onEat$safe(LivingEntityUseItemEvent.Finish event) {
         try {
             if (!(event.getEntity() instanceof ServerPlayer sp)) return;
-            if (FoodScale.mixed()) return;   // 3.84: 음식 값 자체가 줄어 있다 (먹는 순간 · 설명이 같은 값)
             ItemStack used = event.getItem();
             FoodProperties food = used.getFoodProperties(sp);
             double[] r = rule(used);   // 3.94.7 (CK-4): 양산 음식 또는 모드 음식
             if (food == null || r == null) return;
+            if (FoodScale.mixed()) {
+                // 3.84: 음식 값 자체가 줄어 있다 (먹는 순간 · 설명이 같은 값). 3.94.7: 단 음식 값 메서드를 스스로 덮은 모드 음식은 mixin 이 닿지 않으므로,
+                // 먹은 값이 원래 값 그대로일 때만 여기서 덜어 낸다
+                FoodProperties base = used.getItem().getFoodProperties();
+                if (base == null || food.getNutrition() != base.getNutrition() || Math.abs(food.getSaturationModifier() - base.getSaturationModifier()) > 1e-6) return;
+            }
             int n0 = food.getNutrition();
             int less = r[0] >= 1 ? 0 : Math.max(0, n0 - (int) Math.max(1, Math.round(n0 * r[0])));
             // 방금 먹어서 찬 것에서 덜어 낸다 (3.90.1: 포만감은 원래의 saturationFactor 배만 남긴다)

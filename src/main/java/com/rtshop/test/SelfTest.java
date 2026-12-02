@@ -8881,7 +8881,8 @@ public final class SelfTest {
                     continue; // 원가 이하로 파는 기본 재료 (설탕·수박 조각처럼 사서 쓰는 것)
                 }
                 foods++;
-                if (p.sellUnit + 1.0e-6 < p.cost) {
+                // 3.94.7 (GA-5): 조합대로 만드는 음식은 일부러 재료를 그냥 팔 때의 값으로 산다 (재료를 사는 값보다 낮다)
+                if (p.sellUnit + 1.0e-6 < p.cost && !ShopLoader.lastInstantCapForTest.containsKey(ShopLoader.itemId(p.stack))) {
                     deficits++;
                     sample.append(' ').append(ShopLoader.itemId(p.stack));
                 }
