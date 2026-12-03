@@ -2333,5 +2333,7 @@
   "rtshop.boss.void_blossom": "공허의 꽃",
   "rtshop.worldboss.slain": "월드 보스 「%1$s」 처치 — %2$s",
   "rtshop.quest.cmd_completed_chain": "퀘스트 %s 와 그 앞 단계까지 완료 처리했습니다 (새로 끝낸 퀘스트 %s개, 보상 없음, 선택지는 고르지 않은 채로).",
-  "rtshop.staged.relocked": "진행과 상관없이 풀려 있던 이야기 건축물 %s곳을 다시 잠갔습니다 (이미 만들어진 땅의 건축물은 그대로 남습니다)."
+  "rtshop.staged.relocked": "진행과 상관없이 풀려 있던 이야기 건축물 %s곳을 다시 잠갔습니다 (이미 만들어진 땅의 건축물은 그대로 남습니다).",
+  "rtshop.drink.ardent_denied": "여기서는 타는 열기로 블록을 부술 수 없습니다 (남의 땅 · 마을 · 레이드 · 기억의 문 · 비경).",
+  "rtshop.drink.zenith_denied": "여기서는 갓파더의 순간이동이 듣지 않습니다 (레이드 · 기억의 문 · 비경)."
 }

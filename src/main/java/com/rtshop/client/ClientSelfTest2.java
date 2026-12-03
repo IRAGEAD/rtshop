@@ -3584,7 +3584,38 @@ final class ClientSelfTest2 {
                     bareSeen[0] && !bareCancel[0] && bareStart[0], bareLog.toString());
             waitTicks(10);
         });
+        // 3.94.12 (CR-1): 게임 화면 멈춤 기록기 — 화면 스레드를 3.2초 붙잡으면(기준을 1.5초로 낮춤) 기록이 남고, 풀리면 한 줄 더
+        add(mc -> {
+            FREEZE_BEFORE_39412 = com.rtshop.stats.FreezeWatch.REPORTS_FOR_TEST.size();
+            com.rtshop.stats.FreezeWatch.lastResolvedForTest = "";
+            com.rtshop.stats.FreezeWatch.setThresholdForTest(1500);
+            com.rtshop.stats.FreezeWatch.stallForTest(3200);
+            waitTicks(20);
+        });
+        add(mc -> {
+            java.util.List<String> got = com.rtshop.stats.FreezeWatch.REPORTS_FOR_TEST;
+            String rep = got.size() > FREEZE_BEFORE_39412 ? got.get(got.size() - 1) : "";
+            String res = com.rtshop.stats.FreezeWatch.lastResolvedForTest;
+            com.rtshop.stats.FreezeWatch.setThresholdForTest(com.rtshop.stats.FreezeWatch.DEFAULT_MS);
+            String file = "";
+            try {
+                file = java.nio.file.Files.readString(com.rtshop.stats.FreezeWatch.fileForTest(), java.nio.charset.StandardCharsets.UTF_8);
+            } catch (Throwable ignored) {
+            }
+            boolean stackOk = rep.contains("FreezeWatch.stallForTest"), memOk = rep.contains("자바 메모리") && rep.contains("PC: RAM 남음"),
+                    stateOk = rep.contains("멈추기 전 게임") && rep.contains("화면 스레드"), resOk = res.contains("풀림"),
+                    fileOk = file.contains("멈춤 기록기 켜짐") && !rep.isEmpty() && file.contains(rep.substring(0, Math.min(60, rep.length()))) && file.contains(res.trim());
+            String pcLine = "";
+            for (String l : rep.split("\n")) if (l.contains("PC: RAM")) pcLine = l.trim();
+            check("3.94.12 CR-1 when the game screen stops for longer than the limit, logs/rtshop-freeze.log gets where the render thread stopped (its stack), "
+                            + "memory, the PC's free RAM, the game state and the graphics card, and one more line when it moves again",
+                    stackOk && memOk && stateOk && resOk && fileOk,
+                    "stack " + stackOk + " memory " + memOk + " state " + stateOk + " resolved " + resOk + " file " + fileOk + " · " + pcLine + " · " + res.trim());
+            waitTicks(5);
+        });
     }
+
+    private static volatile int FREEZE_BEFORE_39412;
 
     private static volatile int LOCKED_389 = -9;
 

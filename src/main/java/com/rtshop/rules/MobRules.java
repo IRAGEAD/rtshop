@@ -349,7 +349,7 @@ public final class MobRules {
 
     /** 이 생물은 야생이 아닌 길로 왔는가 (strictNoWild 가 들여보내는 것). */
     public static boolean strictAllowed(net.minecraft.world.entity.Mob m) {
-        if (m.getPersistentData().getBoolean(SPAWN_OK) || m.hasCustomName() || m.isNoAi() || m.isPassenger() || m.isVehicle() || m.isLeashed()) return true;
+        if (m.getPersistentData().getBoolean(SPAWN_OK) || m.hasCustomName() && !com.rtshop.compat.TavernDrinks.grummOnly(m) || m.isNoAi() || m.isPassenger() || m.isVehicle() || m.isLeashed()) return true;
         if (m instanceof net.minecraft.world.entity.animal.Bucketable b && b.fromBucket()) return true;   // 양동이로 옮겨 풀어 준 것
         for (String t : m.getTags()) if (t.startsWith("rtshop")) return true;
         if (strictOwned(m)) return true;

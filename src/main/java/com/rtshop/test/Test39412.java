@@ -34,6 +34,8 @@ final class Test39412 {
         Test389.step("tackle box rule", Test39412::rule);
         Test389.step("tackle boxes in the pack", () -> pack(server, level));
         Test389.step("pouring into a glass", () -> pour(server, level));
+        SelfTest.section("3.94.12 (12-03 21:38 · 22:40 CT-1: cocktails weaker and no longer abusable)");
+        Test39412Drinks.run(server, level);
     }
 
     private static boolean placeEv(ServerLevel level, FakePlayer p, BlockPos at, net.minecraft.world.level.block.state.BlockState st) {

@@ -225,6 +225,17 @@ public final class LandEvents {
         }
     }
 
+    /**
+     * 3.94.12 (CT-1): 이 사람이 여기 블록을 부숴도 되는가 — {@link #onBreak} 와 같은 판단을 알림 없이 (Kaleidoscope Tavern 의 타는 열기처럼
+     * 부수기 이벤트 없이 블록을 없애는 효과를 미리 막으려고).
+     */
+    public static boolean mayBreakQuietly(ServerPlayer sp, ServerLevel level, BlockPos pos) {
+        Land land = LandManager.guardAt(level, pos);
+        if (land == null) return true;
+        if (!allowed(sp, land, LandData.BREAK) && !zoneOwn(level, pos, land, sp)) return false;
+        return !LandManager.hasPin(level, pos) || LandManager.isOwner(sp, land) || LandManager.bypass(sp);
+    }
+
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onPlace(BlockEvent.EntityPlaceEvent event) {
         try {

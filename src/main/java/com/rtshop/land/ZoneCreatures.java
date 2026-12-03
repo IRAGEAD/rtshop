@@ -54,7 +54,7 @@ public final class ZoneCreatures {
         if (!(e instanceof LivingEntity) || e instanceof Player || e instanceof ArmorStand) return true;
         for (String t : e.getTags()) if (t.startsWith("rtshop")) return true;
         if (com.rtshop.shop.ShopServer.isNpc(e) || e instanceof com.rtshop.story.CompanionEntity) return true;
-        if (e.hasCustomName()) return true;
+        if (e.hasCustomName() && !com.rtshop.compat.TavernDrinks.grummOnly(e)) return true;   // 3.94.12 (CT-1): 스크루드라이버의 "Grumm" 은 이름으로 치지 않음
         if (e instanceof OwnableEntity o && o.getOwnerUUID() != null) return true;
         if (e instanceof AbstractHorse h && (h.isTamed() || h.getOwnerUUID() != null)) return true;
         if (Mounts.claimed(e)) return true;   // 3.94.10 (MT-2): 뽑기 펫 · 누가 처음 탄 탈것(안장 얹은 돼지 · 스트라이더 · 낙타 …)
