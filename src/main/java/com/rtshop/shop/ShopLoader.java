@@ -1847,7 +1847,9 @@ public final class ShopLoader {
                 return false;
             }
             int i = r.id.indexOf(':');
-            if (i <= 0 || !c.recipeBanMods.contains(r.id.substring(0, i))) {
+            // 3.94.10 (BC-1): 조합법 ID 가 다른 모드여도 그 '종류'가 막은 모드의 기계면 같다 — Brewin' And Chewin' 이 더한 create:emptying
+            // (우유 양동이 비우기)이 빈 양동이 원가를 450 → 2 G 로 만들어 양동이 도구 · 우유 · 물 요리 값이 크게 흔들렸다. Spelunkery 의 create:crushing 도.
+            if (i <= 0 || !(c.recipeBanMods.contains(r.id.substring(0, i)) || machineBanned(r.type))) {
                 return false;
             }
             for (RecipeSolver.Out o : r.outputs) {
@@ -1865,6 +1867,10 @@ public final class ShopLoader {
 
     public static boolean foreignBannedRouteForTest(RecipeSolver.Recipe r) {
         return foreignBannedRoute(r);
+    }
+
+    public static boolean machineBannedForTest(String type) {
+        return machineBanned(type);
     }
 
     static List<RecipeSolver.Recipe> inGameRecipes(RecipeScan.Scan scan) {
