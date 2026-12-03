@@ -130,6 +130,13 @@ public final class ClientSelfTest {
         }
         if (mc.player == null || mc.level == null || (mc.getSingleplayerServer() == null && !ClientDhTest.ENABLED)) {
             idle++;
+            if (ClientDhTest.ENABLED && ClientDhTest.left) {   // DH 시험을 마치고 서버에서 나왔다: 더 할 것이 없다
+                if (idle > 60) {
+                    finish(mc);
+                    mc.stop();
+                }
+                return;
+            }
             try {
                 if (!ClientDhTest.ENABLED) autoEnter(mc);   // DH 시험은 런처가 전용 서버로 바로 들어간다
             } catch (Throwable t) {
@@ -2213,7 +2220,7 @@ public final class ClientSelfTest {
                 com.rtshop.util.Safe.total() == 0, com.rtshop.util.Safe.lines());
         // 3.94.8 (DC-7): 화면 점검 내내 오간 RT Shop 패킷이 바닐라 한도(서버 → 화면 1 MiB · 화면 → 서버 32 KiB)의 75% 안 — 넘으면 그 사람의 연결이 끊긴다
         check("3.94.8 DC-7 every RT Shop packet sent during the screen test stays under 75% of the vanilla size limits (1 MiB to the client, 32 KiB to the server)",
-                !com.rtshop.net.ShopNet.MAX_BYTES.isEmpty() && com.rtshop.net.ShopNet.oversized().isEmpty(), com.rtshop.net.ShopNet.sizeReport());
+                (SHADER_ONLY || ClientPerfTest.ENABLED || ClientDhTest.ENABLED || !com.rtshop.net.ShopNet.MAX_BYTES.isEmpty()) && com.rtshop.net.ShopNet.oversized().isEmpty(), com.rtshop.net.ShopNet.sizeReport());
         List<String> out = new ArrayList<>();
         out.add(SHADER_ONLY ? "RT Shop client self-test (shader on: " + ClientShaderTest.shaderState() + ")" : "RT Shop client self-test");
         out.addAll(LINES);

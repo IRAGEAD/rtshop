@@ -27,6 +27,8 @@ final class ClientDhTest {
     private static final List<String> NOTES = new ArrayList<>();
     private static int climb, probes;
     private static double hoverY = -1;
+    /** 3.94.8: 끝에 서버에서 나간 뒤(5단계)에는 플레이어가 없어 단계가 더 돌지 않는다 → ClientSelfTest 가 곧바로 마친다 (전에는 10분을 기다려 "싱글 월드에 들어감" 실패로 끝났다). */
+    static volatile boolean left;
     /** 내려다보는 각도: 90 칸 위에서 35 도면 화면 가운데가 128 칸(8 청크) 앞, 곧 진짜 청크(6)와 먼 풍경 사이 고리에 닿는다. */
     private static final float PITCH = 35F;
 
@@ -115,6 +117,7 @@ final class ClientDhTest {
             case 5 -> {
                 hoverY = -1;
                 if (mc.getConnection() != null) mc.getConnection().getConnection().disconnect(net.minecraft.network.chat.Component.literal("done"));
+                left = true;
                 ClientSelfTest.wait = 60;
             }
             case 6 -> {
