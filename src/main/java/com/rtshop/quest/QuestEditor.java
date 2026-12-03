@@ -40,6 +40,8 @@ public final class QuestEditor {
 
     public static final int PERMISSION = 2;
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+    /** 3.94.8 (DC-7): 편집기로 보내는 JSON 은 줄 맞춤 없이 — 편집기 패킷이 RT Shop 에서 가장 크다 (모든 퀘스트, 약 70만 바이트 · 한도 1 MiB). 화면은 JSON 을 읽어 칸에 채우므로 모양은 상관없다. */
+    private static final Gson WIRE = new GsonBuilder().disableHtmlEscaping().create();
     private static final String CUSTOM_HELP = "게임 안 퀘스트 편집기(/rtshop quest edit)에서 새로 만든 퀘스트와 NPC 가 저장되는 파일입니다. 메모장으로 고쳐도 됩니다. 모드 업데이트로 바뀌지 않습니다.";
 
     /** 결과: ok = 저장/삭제가 되었는가, message = 사용자에게 보일 설명. */
@@ -106,10 +108,10 @@ public final class QuestEditor {
                             status = ex.getMessage();
                         }
                     }
-                    quests.add(new QuestEditorPacket.Entry(id, name, GSON.toJson(e), status));
+                    quests.add(new QuestEditorPacket.Entry(id, name, WIRE.toJson(e), status));
                 }
                 for (JsonElement e : array(root, "npcs")) {
-                    npcs.add(new QuestEditorPacket.Entry(idOf(e), name, GSON.toJson(e), ""));
+                    npcs.add(new QuestEditorPacket.Entry(idOf(e), name, WIRE.toJson(e), ""));
                 }
             }
         } catch (IOException e) {
