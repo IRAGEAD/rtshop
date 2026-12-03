@@ -121,6 +121,18 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(12-03 낮) 3.94.9 — DC-7 후속: 읽기 시간 초과** (worklist 「12-03 낮 후속」, 작업 가지 v5-next59, 시험 Test3949 · ClientDhTest 5단계). 3.94.8 성능 측정에서 전용 서버에 들어온 지
+  33 초 만에 "Timed out"(서버의 가장 긴 틱 1.7 초). 까닭(CI 점검으로 확인): **Forge 서버의 읽기 시간 초과 = `ServerConnectionListener.READ_TIMEOUT` ← 시스템 속성
+  `forge.readTimeout`(기본 30 초, 서버가 연결을 받기 시작할 때 읽음)**. 모드팩의 **Packet Fixer 3.3.2**(packetfixer-3.3.2-1.18-1.20.4-merged, 1.19.4 ~ 1.20.1 몫)는
+  ServerGamePacketListenerImpl.tick 의 keepalive 상수 15000 을 120 초로 바꾸고(@ModifyConstant — 보내는 간격 · 기다리는 시간 모두), 화면 쪽 Connection$1 의 30 도 120 으로,
+  로그인 600 틱도 늘리지만, 서버의 forge.readTimeout 은 `System.getProperty`(읽기만 함 — 버그)라 30 초 그대로. 바닐라는 15 초마다 오는 keepalive 에 화면의 네트워크 스레드가
+  곧바로 답해(ClientPacketListener.handleKeepAlive 는 메인 스레드를 기다리지 않음) 화면이 바빠도 서버가 무언가를 받았다 → 이 모드팩에서는 화면이 30 초 넘게 아무것도
+  못 보내면(들어온 직후 자료 정리 · 리소스 다시 읽기 · 셰이더 · 긴 GC) 끊겼다. **`net/LinkGuard`**: 모드를 읽을 때(`applyEarly`, RtShop 생성자) forge.readTimeout 을
+  target(기본 150 초, Packet Fixer 의 timeout + 30 보다 짧지 않게, `-Drtshop.readTimeout=초` · 0 이면 끔)으로 — 이미 정해져 있으면 그대로. 들어올 때(PlayerLoggedInEvent)
+  연결 파이프라인의 "timeout"(IdleStateHandler)이 더 짧으면 ReadTimeoutHandler(target)로 바꿈. 화면 쪽은 `client/ClientLinkGuard`(LoggingIn). /rtshop netlog 에 한 줄.
+  시험: Test3949(EmbeddedChannel 로 30 → 150 · 이미 길면 그대로 · 처리기 없으면 그대로 · compute · **READ_TIMEOUT 이 실제로 150**), 성능 측정 DH: 끝(5단계)에 화면을
+  Thread.sleep 45 초로 통째로 멈춤 — A = 대조(서버 -Drtshop.readTimeout=0, 끊겨야 맞음), B = 그대로(이어져야 맞음). 그다음 6단계에서 일부러 나가고 7단계에서 마침.
+  SRG 이름(참고, 믹스인을 쓸 때): ServerGamePacketListenerImpl keepAliveTime f_9747_ · keepAlivePending f_9748_ · keepAliveChallenge f_9749_ · tick m_9933_ · disconnect m_9942_.
 - **(12-03 낮) 3.94.8 — CK-6 요리사 수고비** (worklist 「12-03 아침 요청」). 사용자 10:01 "요리사의 수고비를 10%쯤 추가하는 것도 작업 목록에 추가해줘." → 물음 두 개에 답한 뒤(한 개 100 G 상한의 까닭 = 3.88 경제 B,
   친구가 적자 = 3.94.7 CK-5 전의 문제) 사용자가 고름(10:2x): 「추천대로 +45% 만」. `JobConfig` jobs.json **5판** — `PARAMS_V5 = {cook, dishSell, 0.35 → 0.45}`(옛 기본값 0.35 그대로인 파일만 옮김,
   서버가 고친 값은 그대로), 기본값 0.45. 한 개 100 G 상한(pricing.json dishBonusCap) · 손요리 마진 · 조리 도구 수고비 · 식당 메뉴 값은 그대로. 경제 점검의 Effects.max 가 jobs.json 을 읽으므로 따로 고칠 것 없음
@@ -911,6 +923,12 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 - 강화 정보 창의 "+13% → +17%" 는 모드팩 전체의 스크린샷(81_enhance_ready.png)에서 더하기표가 제대로 보이는 것을 확인.
 
 ## 7. 알아 둘 함정
+
+- **12-03 (3.94.9) 에서 배운 것**:
+  - **keepalive 간격을 늘리는 모드(Packet Fixer 등)는 읽기 시간 초과도 함께 늘려야 한다** — 서버는 받는 것이 없으면 읽기 시간 초과로 끊는데, 화면이 바쁠 때 오가는 것은
+    keepalive 답뿐이다. Forge 1.20.1 서버의 값은 시스템 속성 forge.readTimeout(기본 30). 지금은 LinkGuard 가 150 초로 맞춘다.
+  - 다른 모드의 소스는 add_repo(읽기)로 받아 볼 수 있다 (Packet Fixer = TonimatasDEV/packetfixer, 1.20.1 몫은 가지 1.18.2-to-1.21.8).
+  - 성능 측정의 DH 시험은 화면을 45 초 멈추는 대조 실험을 한다 (A 대조 · B 고친 것) — 결과는 ci-perf 의 rtshop-dh-notes-*.txt 「stall:」 줄과 dc7-review.txt.
 
 - **12-03 (3.94.8) 에서 배운 것**:
   - **GitHub Actions 의 한 단계 `run:` 에 `${{ }}` 가 있으면 글 전체가 식으로 읽혀 21,000 자를 넘으면 워크플로가 안 읽힌다** ("Exceeded max expression length 21000", 디스패치가 HTTP 422).
