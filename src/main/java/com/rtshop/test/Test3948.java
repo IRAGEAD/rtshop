@@ -74,10 +74,25 @@ final class Test3948 {
         check("3.94.8 EC-1 the empty bucket deposit is still 450 G", Math.abs(sell(plain(l, Items.BUCKET)) - 450) < 1.0e-6, sell(plain(l, Items.BUCKET)));
         ShopData.Entry water = entry(l, "farmer", Items.WATER_BUCKET);
         ShopData.Entry iron = entry(l, "blacksmith", Items.IRON_INGOT);
-        check("3.94.8 EC-1 a water bucket bought with the biggest title discount costs its full price, an iron ingot gets the discount",
+        ShopData.Entry plainOne = null;
+        for (ShopData d : l.shops.values()) {
+            for (ShopData.Entry e : d.entries) {
+                if (plainOne == null && e.buyable && e.price >= 100 && ShopLoader.isPlain(e.stack) && !ShopServer.noDiscount(l, e.stack)) plainOne = e;
+            }
+        }
+        ShopData.Entry ordinary = plainOne;
+        check("3.94.8 EC-1 a water bucket bought with the biggest title discount costs its full price, an ordinary thing gets the discount",
                 water != null && ShopServer.discounted(water.stack, water.price, 2.0) == water.price
-                        && iron != null && ShopServer.discounted(iron.stack, 150, 2.0) == 147,
-                water == null ? "no water bucket" : water.price + " -> " + ShopServer.discounted(water.stack, water.price, 2.0));
+                        && ordinary != null && ShopServer.discounted(ordinary.stack, ordinary.price, 2.0) < ordinary.price,
+                (water == null ? "no water bucket" : water.price + " -> " + ShopServer.discounted(water.stack, water.price, 2.0))
+                        + (ordinary == null ? " no ordinary item" : " / " + ShopLoader.itemId(ordinary.stack) + " " + ordinary.price + " -> " + ShopServer.discounted(ordinary.stack, ordinary.price, 2.0)));
+        // 고른 것 (09:40) 「그 품목엔 칭호 효과 없음」: 값은 그대로, 본전 품목과 그 재료에만 효과 없음
+        ShopLoader.Price beef = plain(l, Items.BEEF), steak = plain(l, Items.COOKED_BEEF);
+        check("3.94.8 EC-1 (chosen: no title effects on break-even goods) iron ingots bought for a bucket get no discount, raw beef no discount, steak no sell bonus — and no price moved",
+                l.noDiscount.contains("minecraft:iron_ingot") && Math.abs(sell(plain(l, Items.BUCKET)) - 450) < 1.0e-6
+                        && (beef == null || steak == null || !beef.buyableSomewhere || (l.noDiscount.contains("minecraft:beef") && l.noSellBonus.contains("minecraft:cooked_beef"))),
+                "noDiscount " + l.noDiscount.size() + " " + (l.noDiscount.size() < 40 ? l.noDiscount : "") + " noSellBonus " + l.noSellBonus.size()
+                        + (beef == null || steak == null ? "" : String.format(Locale.ROOT, " beef %d steak %.2f", beef.price, sell(steak))));
         check("3.94.8 EC-1 a water bucket sells back for its plain price even with every bonus, an iron ingot gets them",
                 water != null && Math.abs(ShopServer.sellUnitWith(l, water, water.sellUnit, 0.5, 0.5, 0.5, 2.0) - water.sellUnit) < 1.0e-9
                         && iron != null && ShopServer.sellUnitWith(l, iron, 75, 0, 0, 0, 2.0) > 75,

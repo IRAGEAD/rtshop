@@ -178,6 +178,12 @@ public final class ShopLoader {
         public long pricingMillis;
         /** 3.94.8 (EC-1): 아이템 1 개를 상점에서 사거나(가장 큰 단골 할인) 산 재료로 만들어 마련하는 가장 싼 값 — 주민 '물건 → 에메랄드' 거래의 개수 하한이 쓴다. */
         public Map<String, Double> buyCosts = Map.of();
+        /**
+         * 3.94.8 (EC-1, 고른 것 「그 품목엔 칭호 효과 없음」): 칭호 · 직업 효과를 받으면 '사서 (만들어) 팔기'가 남는 본전 품목 — 값은 그대로 두고
+         * 사는 쪽(noDiscount: 단골 할인 없음)과 파는 쪽(noSellBonus: 장사 수완 · 직업 판매 보너스 없음)에서 효과를 뺀다. 가격표를 읽을 때 EconomyAudit 가 셈한다.
+         */
+        public Set<String> noDiscount = Set.of();
+        public Set<String> noSellBonus = Set.of();
     }
 
     /**
@@ -783,9 +789,13 @@ public final class ShopLoader {
             RtShop.LOGGER.error("[rtshop] 식당 상점을 준비하지 못했습니다", t);
         }
         try {
-            out.buyCosts = EconomyAudit.computeBuyCosts(out, server);   // 3.94.8 (EC-1)
+            long t0 = System.nanoTime();
+            EconomyAudit.computeEffectExclusions(out, server);   // 3.94.8 (EC-1): 본전 품목엔 칭호 효과 없음
+            out.buyCosts = EconomyAudit.computeBuyCosts(out, server);   // 3.94.8 (EC-1): 주민 '물건 → 에메랄드' 개수 하한
+            RtShop.LOGGER.info("[rtshop] 본전 품목 (칭호 효과 없음): 사는 쪽 {}종 · 파는 쪽 {}종, {} ms", out.noDiscount.size(), out.noSellBonus.size(),
+                    (System.nanoTime() - t0) / 1_000_000L);
         } catch (Throwable t) {
-            RtShop.LOGGER.warn("[rtshop] 사서 마련하는 값을 셈하지 못했습니다", t);
+            RtShop.LOGGER.warn("[rtshop] 본전 품목 · 사서 마련하는 값을 셈하지 못했습니다", t);
         }
         long now = System.nanoTime();
         out.loadMillis = (now - startedAt) / 1_000_000L;

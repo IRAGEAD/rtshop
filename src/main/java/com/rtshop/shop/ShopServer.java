@@ -1046,10 +1046,20 @@ public final class ShopServer {
         }
     }
 
+    /** 3.94.8 (EC-1, 고른 것 「그 품목엔 칭호 효과 없음」): 팔 때 장사 수완 · 직업 판매 보너스를 붙이지 않는 품목인가 (보증금 품목 + 가격표가 셈한 본전 품목). */
+    public static boolean noSellBonus(ShopLoader.Loaded l, ItemStack s) {
+        return noBonus(s) || (l != null && s != null && !s.isEmpty() && l.noSellBonus.contains(ShopLoader.itemId(s)));
+    }
+
+    /** 3.94.8 (EC-1): 살 때 단골 할인을 붙이지 않는 품목인가 (보증금 품목 + 가격표가 셈한 본전 품목의 재료). */
+    public static boolean noDiscount(ShopLoader.Loaded l, ItemStack s) {
+        return noBonus(s) || (l != null && s != null && !s.isEmpty() && l.noDiscount.contains(ShopLoader.itemId(s)));
+    }
+
     /** 직업 판매 보너스: 어부는 수산물, 요리사는 손으로 조리한 요리, 광부는 캐낸 광석 · 원석 · 보석 (3.67.0). */
     public static double jobSellMultiplier(ServerPlayer player, ShopData.Entry entry) {
-        if (noBonus(entry.stack)) {
-            return 1.0;   // 3.94.8 (EC-1): 보증금 품목
+        if (noSellBonus(loaded, entry.stack)) {
+            return 1.0;   // 3.94.8 (EC-1): 보증금 · 본전 품목
         }
         double m = 1.0;
         if (entry.fish) {
@@ -1070,8 +1080,8 @@ public final class ShopServer {
      * (비싼 재료 요리일수록 보너스가 끝없이 커지던 것). 어부 · 광부 보너스와 칭호 효과는 그대로.
      */
     public static double sellUnit(ServerPlayer player, ShopData.Entry entry, double unit) {
-        if (noBonus(entry.stack)) {
-            return unit;   // 3.94.8 (EC-1): 보증금 품목은 보너스 없이
+        if (noSellBonus(loaded, entry.stack)) {
+            return unit;   // 3.94.8 (EC-1): 보증금 · 본전 품목은 보너스 없이
         }
         return sellUnitWith(loaded, entry, unit, com.rtshop.job.Jobs.stat(player, "fishSell"), com.rtshop.job.Jobs.stat(player, "oreSell"),
                 com.rtshop.job.Jobs.stat(player, "dishSell"), com.rtshop.rank.Ranks.effect(player, "sell_bonus"));
@@ -1082,7 +1092,7 @@ public final class ShopServer {
      * titlePct = 칭호 '장사 수완' 퍼센트.
      */
     public static double sellUnitWith(ShopLoader.Loaded l, ShopData.Entry entry, double unit, double fishSell, double oreSell, double dishSell, double titlePct) {
-        if (noBonus(entry.stack)) {
+        if (noSellBonus(l, entry.stack)) {
             return unit;
         }
         double add = 0;
@@ -1098,9 +1108,13 @@ public final class ShopServer {
         return (unit + add) * (1.0 + titlePct / 100.0);   // 칭호 효과: 장사 수완
     }
 
-    /** 3.94.8 (EC-1): 칭호 '단골 할인'을 붙인 값 (보증금 품목은 그대로). Ranks.minus 와 같은 반올림. */
+    /** 3.94.8 (EC-1): 칭호 '단골 할인'을 붙인 값 (보증금 · 본전 품목은 그대로). Ranks.minus 와 같은 반올림. */
     public static long discounted(ItemStack stack, long value, double pct) {
-        if (noBonus(stack) || pct <= 0 || value <= 0) {
+        return discounted(loaded, stack, value, pct);
+    }
+
+    public static long discounted(ShopLoader.Loaded l, ItemStack stack, long value, double pct) {
+        if (noDiscount(l, stack) || pct <= 0 || value <= 0) {
             return value;
         }
         return Math.max(0, Math.round(value * (1.0 - Math.min(100, pct) / 100.0)));

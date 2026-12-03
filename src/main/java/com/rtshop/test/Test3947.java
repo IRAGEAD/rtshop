@@ -87,10 +87,11 @@ final class Test3947 {
         for (var e : ShopLoader.lastCraftCapForTest.entrySet()) {
             Item it = ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(e.getKey()));
             ShopLoader.Price p = it == null ? null : plain(l, it);
-            if (p == null || it.isEdible() || p.dynamicFood || p.fixedSell || p.anchor || (p.basis.isEmpty() && !p.sellCapped) || e.getValue()[1] > e.getValue()[0] || e.getValue()[1] <= 0) wrong.add(e.getKey());
+            // 3.94.8 (EC-1): 상점 값의 절반에 사는 기본 재료(화살 · 염료 · 폭죽)도 이제 내린다 — basis 가 비어 있어도 된다
+            if (p == null || it.isEdible() || p.dynamicFood || p.fixedSell || p.anchor || e.getValue()[1] > e.getValue()[0] || e.getValue()[1] <= 0) wrong.add(e.getKey());
         }
-        check("3.94.7 CP-1 only non-food items whose sell price came from a recipe were lowered: no hand-written sell price, no reference mineral (ingots, diamonds, coal), "
-                        + "no base material bought at half its shop price (cinnabar); none was raised or set to nothing",
+        check("3.94.7 CP-1 only non-food items were lowered: no hand-written sell price, no reference mineral (ingots, diamonds, coal), "
+                        + "not cinnabar (its sell price was decided; 3.94.8 EC-1 lowers other base materials bought at half price — arrows, dyes); none was raised or set to nothing",
                 wrong.isEmpty() && !ShopLoader.lastCraftCapForTest.containsKey("minecraft:diamond") && !ShopLoader.lastCraftCapForTest.containsKey("minecraft:coal")
                         && !ShopLoader.lastCraftCapForTest.containsKey("minecraft:netherite_ingot") && !ShopLoader.lastCraftCapForTest.containsKey("spelunkery:cinnabar"), wrong);
         SelfTest.info("craft cap left alone (reference minerals and hand-written sell prices that still sell above their materials): " + ShopLoader.craftCapExempt(l));

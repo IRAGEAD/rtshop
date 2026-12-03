@@ -158,10 +158,10 @@ public final class EconomyAudit {
     // ------------------------------------------------------------------ 상점 값
 
     /** 이 품목을 (가장 큰 효과로) 살 때 1개 값: 단골 할인 · 한 개씩 살 때의 반올림까지. */
-    static double buyEff(Effects fx, ShopData.Entry e) {
+    static double buyEff(ShopLoader.Loaded l, Effects fx, ShopData.Entry e) {
         if (e.price <= 0) return 0;
-        long one = ShopServer.discounted(e.stack, e.price, fx.discountPct);
-        double exact = ShopServer.noBonus(e.stack) || fx.discountPct <= 0 ? e.price : e.price * (1.0 - Math.min(100, fx.discountPct) / 100.0);
+        long one = ShopServer.discounted(l, e.stack, e.price, fx.discountPct);
+        double exact = ShopServer.noDiscount(l, e.stack) || fx.discountPct <= 0 ? e.price : e.price * (1.0 - Math.min(100, fx.discountPct) / 100.0);
         return Math.min(one, exact);
     }
 
@@ -195,7 +195,7 @@ public final class EconomyAudit {
         for (ShopData d : l.shops.values()) {
             for (ShopData.Entry e : d.entries) {
                 if (!e.buyable || e.price <= 0 || !ItemStack.isSameItemSameTags(e.stack, s)) continue;
-                double v = buyEff(fx, e);
+                double v = buyEff(l, fx, e);
                 if (v < best) {
                     best = v;
                     if (where != null) where[0] = d.id + " " + e.price + " G";
@@ -240,6 +240,10 @@ public final class EconomyAudit {
                 sellingBin(l, fx, rep, server);
             }
             consistency(l, rep);
+            rep.counts.put("본전 품목 — 단골 할인 없음", l.noDiscount.size());
+            rep.counts.put("본전 품목 — 장사 수완 · 직업 보너스 없음", l.noSellBonus.size());
+            rep.info.add("본전 품목, 단골 할인 없음: " + new java.util.TreeSet<>(l.noDiscount));
+            rep.info.add("본전 품목, 장사 수완 · 직업 판매 보너스 없음: " + new java.util.TreeSet<>(l.noSellBonus));
         } catch (Throwable t) {
             RtShop.LOGGER.error("[rtshop] 경제 점검 실패", t);
             rep.findings.add(new Finding("!", "-", 0, "점검 중 오류: " + t, null));
@@ -258,7 +262,7 @@ public final class EconomyAudit {
         for (ShopData d : l.shops.values()) {
             for (ShopData.Entry e : d.entries) {
                 if (!e.buyable || e.price <= 0 || e.stack.isEmpty()) continue;
-                double b = buyEff(fx, e);
+                double b = buyEff(l, fx, e);
                 for (ShopData d2 : l.shops.values()) {
                     int idx = d2.findSellEntry(e.stack);
                     if (idx < 0) continue;
@@ -288,7 +292,7 @@ public final class EconomyAudit {
                 n++;
                 String[] at = {null};
                 double s = bestSell(l, fx, rem, at) * rem.getCount();
-                double b = buyEff(fx, e);
+                double b = buyEff(l, fx, e);
                 if (s > b + 1.0e-6) {
                     rep.findings.add(new Finding("A 그릇 되팔기", ShopLoader.itemId(e.stack), s - b, String.format(Locale.ROOT,
                             "%s 에서 %d G (할인 뒤 %.2f) → 쓰고 남은 %s 를 %s 에 %.2f G", d.id, e.price, b, ShopLoader.itemId(rem), at[0], s), null));
@@ -429,7 +433,7 @@ public final class EconomyAudit {
             for (ShopData.Entry e : d.entries) {
                 if (e.stack.isEmpty() || !ShopLoader.isPlain(e.stack)) continue;
                 String id = ShopLoader.itemId(e.stack);
-                if (e.buyable && e.price > 0) buyMin.merge(id, buyEff(fx, e), Math::min);
+                if (e.buyable && e.price > 0) buyMin.merge(id, buyEff(l, fx, e), Math::min);
                 if (!e.sellable) continue;
                 ItemStack plain = new ItemStack(e.stack.getItem());
                 int idx = d.findSellEntry(plain);
@@ -660,6 +664,143 @@ public final class EconomyAudit {
         return cheapestCost(ShopServer.loaded(), Effects.max(), s);
     }
 
+    /** 일반 아이템마다: 가장 싸게 사는 값 · 가장 많이 받는 값 (이 효과로). */
+    private static void maps(ShopLoader.Loaded l, Effects fx, Map<String, Double> buy, Map<String, Double> sell) {
+        for (ShopData d : l.shops.values()) {
+            for (ShopData.Entry e : d.entries) {
+                if (e.stack.isEmpty() || !ShopLoader.isPlain(e.stack)) continue;
+                String id = ShopLoader.itemId(e.stack);
+                if (e.buyable && e.price > 0) buy.merge(id, buyEff(l, fx, e), Math::min);
+                if (!e.sellable) continue;
+                ItemStack plain = new ItemStack(e.stack.getItem());
+                int idx = d.findSellEntry(plain);
+                if (idx < 0) continue;
+                sell.merge(id, sellEff(l, fx, d, d.entries.get(idx), plain), Math::max);
+            }
+        }
+    }
+
+    /**
+     * 3.94.8 (EC-1, 사용자 12-03 09:40 고른 것 「그 품목엔 칭호 효과 없음」): 효과 없이는 본전이거나 손해인데 칭호 · 직업 효과의 가장 큰 값을 받으면 남는 길
+     * (사서 되팔기 · 사서 쓰고 그릇 되팔기 · 사서 만들어 팔기 — 생소고기 → 스테이크, 철 주괴 3 → 빈 양동이 보증금)의 재료(사는 쪽)와 결과(파는 쪽)를 모아
+     * 그 품목에는 효과를 붙이지 않는다 (ShopServer.noDiscount · noSellBonus). 값은 하나도 바꾸지 않는다. 효과를 빼면 다른 길이 드러날 수 있어 몇 번 되풀이한다.
+     * 요리사 조리 도구 요리처럼 이익이 설계인 길, 효과 없이도 남는 길(경제 점검이 따로 알린다)은 건드리지 않는다.
+     */
+    public static void computeEffectExclusions(ShopLoader.Loaded l, MinecraftServer server) {
+        if (l == null) return;
+        Set<String> noD = new HashSet<>();
+        Set<String> noS = new HashSet<>();
+        l.noDiscount = noD;
+        l.noSellBonus = noS;
+        Effects fx = Effects.max();
+        if (fx.discountPct <= 0 && fx.titleSellPct <= 0 && fx.fishSell <= 0 && fx.oreSell <= 0 && fx.dishSell <= 0) return;
+        Effects none = new Effects();
+        boolean recipes = l.scan != null && l.scan.env != null;
+        List<RecipeSolver.Recipe> usable = recipes ? usable(l, server, new Report()) : List.of();
+        Map<String, List<RecipeSolver.Recipe>> makers = new HashMap<>();
+        for (RecipeSolver.Recipe r : usable) {
+            for (RecipeSolver.Out o : r.outputs) makers.computeIfAbsent(o.item, k -> new ArrayList<>()).add(r);
+        }
+        Object[] typical = RecipeSolver.typicalForTest();
+        RecipeSolver.Config cfg0 = new RecipeSolver.Config();
+        try {
+            RecipeSolver.setTypical(null, Set.of());
+            for (int pass = 0; pass < 4; pass++) {
+                int before = noD.size() + noS.size();
+                Map<String, Double> buyE = new HashMap<>(), sellE = new HashMap<>(), buyB = new HashMap<>(), sellB = new HashMap<>();
+                maps(l, fx, buyE, sellE);
+                maps(l, none, buyB, sellB);
+                // 사서 그대로 되팔기
+                for (Map.Entry<String, Double> e : sellE.entrySet()) {
+                    Double be = buyE.get(e.getKey()), bb = buyB.get(e.getKey());
+                    if (be != null && bb != null && e.getValue() > be + 1.0e-6 && sellB.getOrDefault(e.getKey(), 0.0) <= bb + 1.0e-6) {
+                        noD.add(e.getKey());
+                        noS.add(e.getKey());
+                    }
+                }
+                // 사서 쓰고 돌려받는 그릇 되팔기
+                for (ShopData d : l.shops.values()) {
+                    for (ShopData.Entry e : d.entries) {
+                        if (!e.buyable || e.price <= 0 || e.stack.isEmpty() || !ShopLoader.isPlain(e.stack) || !e.stack.hasCraftingRemainingItem()) continue;
+                        ItemStack rem = e.stack.getCraftingRemainingItem();
+                        if (rem.isEmpty() || rem.is(e.stack.getItem())) continue;
+                        String x = ShopLoader.itemId(e.stack), r = ShopLoader.itemId(rem);
+                        double se = sellE.getOrDefault(r, 0.0) * rem.getCount(), sb = sellB.getOrDefault(r, 0.0) * rem.getCount();
+                        Double be = buyE.get(x), bb = buyB.get(x);
+                        if (be != null && bb != null && se > be + 1.0e-6 && sb <= bb + 1.0e-6) {
+                            noD.add(x);
+                            noS.add(r);
+                        }
+                    }
+                }
+                // 사서 만들어 팔기
+                if (recipes) {
+                    RecipeSolver.setRefunds(sellB);
+                    Map<String, Double> pcB = RecipeSolver.purchaseCosts(buyB, usable, l.scan.env, cfg0);
+                    RecipeSolver.setRefunds(sellE);
+                    Map<String, Double> pcE = RecipeSolver.purchaseCosts(buyE, usable, l.scan.env, cfg0);
+                    for (RecipeSolver.Recipe r : usable) {
+                        RecipeSolver.Flow fE = RecipeSolver.flow(r, pcE, l.scan.env);
+                        if (fE.in >= INF || fE.outs.isEmpty()) continue;
+                        double outE = 0;
+                        boolean allFood = true;
+                        boolean any = false;
+                        for (RecipeSolver.Out o : fE.outs) {
+                            Double v = sellE.get(o.item);
+                            if (v == null || v <= 0) continue;
+                            any = true;
+                            outE += v * o.count;
+                            allFood &= food(l, o.item);
+                        }
+                        if (!any || outE <= fE.in + 1.0e-4) continue;
+                        if (allFood && !crafting(r) && !AUTO_TYPES.contains(r.type)) continue;   // 요리사 조리 도구 요리: 이익이 설계
+                        RecipeSolver.setRefunds(sellB);
+                        RecipeSolver.Flow fB = RecipeSolver.flow(r, pcB, l.scan.env);
+                        RecipeSolver.setRefunds(sellE);
+                        double outB = 0;
+                        for (RecipeSolver.Out o : fB.outs) outB += sellB.getOrDefault(o.item, 0.0) * o.count;
+                        if (fB.in >= INF || outB > fB.in + 1.0e-4) continue;   // 효과 없이도 남는 길 — 효과를 빼서 감출 일이 아니다 (경제 점검이 알린다)
+                        for (RecipeSolver.Out o : fE.outs) {
+                            if (sellE.containsKey(o.item)) noS.add(o.item);
+                        }
+                        for (RecipeSolver.Pick p : fE.picks) leaves(p.item, pcE, buyE, makers, l.scan.env, noD, 0);
+                    }
+                }
+                if (noD.size() + noS.size() == before) break;
+            }
+        } finally {
+            RecipeSolver.restoreTypicalForTest(typical);
+            RecipeSolver.setRefunds(ShopLoader.refunds(l.prices, PricingConfig.get()));
+        }
+    }
+
+    /** 이 재료를 마련하는 가장 싼 길에서 상점에서 바로 사는 것들 (만들어 쓰는 재료는 그 재료의 재료로 내려간다). */
+    private static void leaves(String item, Map<String, Double> pc, Map<String, Double> buy, Map<String, List<RecipeSolver.Recipe>> makers,
+                               RecipeSolver.Env env, Set<String> out, int depth) {
+        Double b = buy.get(item);
+        Double c = pc.get(item);
+        if (b != null && (c == null || c >= b - 1.0e-9)) {
+            out.add(item);
+            return;
+        }
+        if (depth >= 4) return;
+        RecipeSolver.Flow best = null;
+        double bestV = INF;
+        for (RecipeSolver.Recipe r : makers.getOrDefault(item, List.of())) {
+            RecipeSolver.Flow f = RecipeSolver.flow(r, pc, env);
+            double n = 0;
+            for (RecipeSolver.Out o : f.outs) if (o.item.equals(item)) n += o.count;
+            if (f.in >= INF || n <= 0) continue;
+            if (f.in / n < bestV) {
+                bestV = f.in / n;
+                best = f;
+            }
+        }
+        if (best != null) {
+            for (RecipeSolver.Pick p : best.picks) leaves(p.item, pc, buy, makers, env, out, depth + 1);
+        }
+    }
+
     /**
      * 가격표를 읽을 때 한 번: 일반 아이템마다 상점에서 사거나(가장 큰 단골 할인) 산 재료로 게임의 조합법으로 만들어 마련하는 가장 싼 값.
      * 돌려받는 그릇은 가장 많이 받는 값에 판다고 본다. 값 계산의 '보통 재료 기준'은 끄고 셈한다 (가장 싼 길).
@@ -672,14 +813,7 @@ public final class EconomyAudit {
             RecipeSolver.setTypical(null, Set.of());
             Map<String, Double> buyMin = new HashMap<>();
             Map<String, Double> sellMax = new HashMap<>();
-            for (ShopData d : l.shops.values()) {
-                for (ShopData.Entry e : d.entries) {
-                    if (e.stack.isEmpty() || !ShopLoader.isPlain(e.stack)) continue;
-                    String id = ShopLoader.itemId(e.stack);
-                    if (e.buyable && e.price > 0) buyMin.merge(id, buyEff(fx, e), Math::min);
-                    if (e.sellable) sellMax.merge(id, sellEff(l, fx, d, e, e.stack), Math::max);
-                }
-            }
+            maps(l, fx, buyMin, sellMax);
             RecipeSolver.setRefunds(sellMax);
             return RecipeSolver.purchaseCosts(buyMin, usable(l, server, new Report()), l.scan.env, new RecipeSolver.Config());
         } finally {
