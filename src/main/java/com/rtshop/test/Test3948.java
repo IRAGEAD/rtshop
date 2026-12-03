@@ -38,6 +38,29 @@ final class Test3948 {
         Test389.step("deposit items", () -> deposit(server));
         Test389.step("villager emerald floor", () -> emeraldFloor(server, level));
         Test389.step("economy audit", () -> audit(server));
+        Test389.step("packet sizes", () -> packets(server));
+    }
+
+    /** 3.94.8 (DC-7): 가장 큰 상점 창 패킷이 바닐라 한도(서버 → 화면 1 MiB)의 75% 안인가 — 넘으면 그 상점을 여는 사람의 연결이 끊긴다. */
+    private static void packets(MinecraftServer server) {
+        ShopLoader.Loaded l = ShopServer.reload(server);
+        int max = 0;
+        String which = "-";
+        for (ShopData d : l.shops.values()) {
+            io.netty.buffer.ByteBuf raw = io.netty.buffer.Unpooled.buffer();
+            try {
+                net.minecraft.network.FriendlyByteBuf buf = new net.minecraft.network.FriendlyByteBuf(raw);
+                com.rtshop.net.OpenShopPacket.encode(new com.rtshop.net.OpenShopPacket(d), buf);
+                if (buf.writerIndex() > max) {
+                    max = buf.writerIndex();
+                    which = d.id + " (" + d.entries.size() + " items)";
+                }
+            } finally {
+                raw.release();
+            }
+        }
+        check("3.94.8 DC-7 the largest shop window packet stays under 75% of the 1 MiB limit (a bigger one would disconnect whoever opens that shop)",
+                max > 0 && max < com.rtshop.net.ShopNet.S2C_LIMIT * 3 / 4, max + " bytes: " + which);
     }
 
     private static ShopLoader.Price plain(ShopLoader.Loaded l, Item item) {

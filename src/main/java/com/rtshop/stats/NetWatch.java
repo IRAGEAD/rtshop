@@ -407,6 +407,14 @@ public final class NetWatch {
             out.add(" ! " + java.time.Instant.ofEpochMilli(s.at()).atZone(java.time.ZoneId.systemDefault()).format(hm) + (en ? " server stalled " : " 서버 ")
                     + String.format(java.util.Locale.ROOT, "%.1f", s.ms() / 1000.0) + (en ? " s — mostly " : "초 멈춤 — 가장 많이 보인 곳: ") + s.mod() + " · " + s.where());
         }
+        // 3.94.8 (DC-7): RT Shop 패킷의 가장 큰 크기 (서버 → 화면 1 MiB · 화면 → 서버 32 KiB 를 넘으면 그 사람이 끊긴다)
+        try {
+            String sizes = com.rtshop.net.ShopNet.sizeReport();
+            List<String> big = com.rtshop.net.ShopNet.oversized();
+            out.add((en ? "Largest RT Shop packets (bytes): " : "RT Shop 패킷 가장 큰 크기(바이트): ") + (sizes.isEmpty() ? "-" : cut(sizes, 220))
+                    + (big.isEmpty() ? "" : (en ? " — NEAR THE LIMIT: " : " — 한도에 가까움: ") + big));
+        } catch (Throwable ignored) {
+        }
         out.add(en ? "Details: " + DISC_FILE + " · " + LAG_FILE + " (please send these files with logs/latest.log)"
                 : "자세한 것: " + DISC_FILE + " · " + LAG_FILE + " (logs/latest.log 와 함께 보내 주세요)");
         return out;
