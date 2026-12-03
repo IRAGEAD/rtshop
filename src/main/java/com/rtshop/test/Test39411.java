@@ -39,18 +39,18 @@ final class Test39411 {
     private static void structure(MinecraftServer server, ServerLevel level) {
         Set<String> zombie = LootRules.possibleItems(server, new ResourceLocation("minecraft:entities/zombie"));
         Set<String> zombie2 = LootRules.possibleItems(server, new ResourceLocation("minecraft:entities/zombie"));
-        // 양: 색마다 다른 표(minecraft:entities/sheep/white …)를 가리키는 칸을 따라간다
-        Set<String> sheep = LootRules.possibleItems(server, new ResourceLocation("minecraft:entities/sheep"));
+        // 흰 양의 표: 흰 양털 + 양 기본 표(양고기)를 가리키는 칸(minecraft:loot_table)을 따라간다
+        Set<String> sheep = LootRules.possibleItems(server, new ResourceLocation("minecraft:entities/sheep/white"));
         boolean zombieOk = hasAll(zombie, "minecraft:rotten_flesh", "minecraft:iron_ingot", "minecraft:carrot", "minecraft:potato") && zombie.equals(zombie2);
-        boolean sheepOk = hasAll(sheep, "minecraft:mutton", "minecraft:white_wool", "minecraft:black_wool");
+        boolean sheepOk = hasAll(sheep, "minecraft:mutton", "minecraft:white_wool") && !sheep.contains("minecraft:black_wool");
         Set<String> sampled = LootRules.sample(level, new ResourceLocation("minecraft:entities/zombie"), 64, true).keySet();
         boolean within = zombie != null;
         for (String id : sampled) if (id.startsWith("minecraft:") && zombie != null && !zombie.contains(id)) within = false;   // 다른 모드의 특수 칸은 구조로 못 읽을 수 있다
         Set<String> none = LootRules.possibleItems(server, new ResourceLocation("rtshop:no_such_table"));
-        SelfTest.check("3.94.11 a loot table is read by its structure: everything it can drop (a zombie's rare iron ingot, carrot and potato; a sheep follows the table of each wool colour), "
+        SelfTest.check("3.94.11 a loot table is read by its structure: everything it can drop (a zombie's rare iron ingot, carrot and potato; a white sheep's table follows the plain sheep table for its mutton), "
                         + "the same every time, and whatever 64 rolls bring is inside it; a missing table reads as nothing",
                 zombieOk && sheepOk && within && (none == null || none.isEmpty()),
-                "zombie " + (zombie == null ? null : new TreeSet<>(zombie)) + " sheep " + (sheep == null ? null : sheep.size()) + " within " + within + " sampled " + sampled + " none " + none);
+                "zombie " + (zombie == null ? null : new TreeSet<>(zombie)) + " sheep " + sheep + " within " + within + " sampled " + sampled + " none " + none);
     }
 
     /** 보스 아이템을 두 번 처음부터 세어도 같다. 모드팩(Mowzie's Mobs)에서는 조각가의 장비가 모두 든다. */
