@@ -75,6 +75,9 @@ public final class RecipeScan {
                     String path = e.getKey().getPath();
                     String id = e.getKey().getNamespace() + ":" + path.substring("recipes/".length(), path.length() - 5);
                     List<RecipeSolver.Recipe> rs = RecipeSolver.parse(id, json, cfg);
+                    for (RecipeSolver.Recipe r : rs) {
+                        if (r.containerFromOutput) addContainer(r);   // 3.94.10 (BC-1): 술통 따르기의 그릇 = 결과물을 다 쓰면 남는 것
+                    }
                     if (!rs.isEmpty()) {
                         scan.parsed++;
                         recipes.addAll(rs);
@@ -90,6 +93,25 @@ public final class RecipeScan {
             RtShop.LOGGER.error("[rtshop] 레시피 파일을 읽는 중 오류", t);
         }
         return scan;
+    }
+
+    /** 3.94.10 (BC-1): 결과물(술 한 잔)을 다 쓰면 남는 그릇(탱커드 · 유리병)을 재료로 더한다. 남는 것이 없으면 그대로. */
+    static void addContainer(RecipeSolver.Recipe r) {
+        try {
+            if (r.outputs.isEmpty()) return;
+            ResourceLocation rl = ResourceLocation.tryParse(r.outputs.get(0).item);
+            Item item = rl == null ? null : ForgeRegistries.ITEMS.getValue(rl);
+            if (item == null || item == net.minecraft.world.item.Items.AIR) return;
+            ItemStack st = new ItemStack(item);
+            if (!st.hasCraftingRemainingItem()) return;
+            ItemStack rem = st.getCraftingRemainingItem();
+            ResourceLocation key = rem.isEmpty() ? null : ForgeRegistries.ITEMS.getKey(rem.getItem());
+            if (key == null) return;
+            RecipeSolver.Ing c = new RecipeSolver.Ing();
+            c.alts.add(key.toString());
+            r.ingredients.add(c);
+        } catch (Throwable ignored) {
+        }
     }
 
     /** 2단계: 기준 가격으로 원가와 판매 가치를 계산한다. */

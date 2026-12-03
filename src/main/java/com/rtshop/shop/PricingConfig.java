@@ -121,7 +121,9 @@ public final class PricingConfig {
     public double fishBaseMultiplier = 1.7;
     /** pricing.json 의 판: 2 = 3.67.0 (물고기 매입가 85%). 3 = 3.88 (경제 A · B · C 설정을 파일에 적음). */
     /** 5 (3.94.7 CK-5 · GA-5): dishBonusCap 50 → 100 (옛 기본값일 때만), instantSellCap · typicalIngredients 를 적음. 6 (3.94.8 EC-1): noBonusItems 를 적음. */
-    public static final int FILE_VERSION = 6;
+    public static final int FILE_VERSION = 7;
+    /** 3.94.10 (BC-1): Brewin' And Chewin' 의 술통 발효 조합법 종류. */
+    public static final String KEG = "brewinandchewin:fermenting";
     /** 통에서 익히는 술의 마진 · 수고비 (3.94.5 부터. 그 앞은 0.15 · 50). */
     public static final double BARREL_MARGIN = 0.05, BARREL_LABOR = 20.0;
     /** 물고기 무게 보정 폭: 가장 무거우면 +25%, 가장 가벼우면 -25% (기본값이면 가격표 가격의 75%~125%). */
@@ -172,6 +174,9 @@ public final class PricingConfig {
         labor.put("kaleidoscope_tavern:barrel", BARREL_LABOR);
         margins.put("kaleidoscope_tavern:shaker", 0.05);
         labor.put("kaleidoscope_tavern:shaker", 40.0);
+        // 3.94.10 (BC-1, 사용자가 고름 「팔 수 있게」 — 술집 술처럼): Brewin' And Chewin' 의 술통 발효도 통에서 익히는 술과 같게 5% · 20 G (1,000 mB = 4 잔)
+        margins.put(KEG, BARREL_MARGIN);
+        labor.put(KEG, BARREL_LABOR);
         // Farmer's Delight 의 조리 냄비는 호퍼로 재료를 넣어 자동으로 돌릴 수 있어서 기본값으로는 수고비를 주지 않는다 (본전).
         // 자동화를 막아 둔 서버라면 pricing.json 에 "farmersdelight:cooking" 을 추가해 수고비를 줄 수 있다.
         // 액체 1회 사용분을 아이템으로 환산
@@ -187,6 +192,8 @@ public final class PricingConfig {
         fluidCosts.put("kaleidoscope_tavern:ice_grape_juice", "kaleidoscope_tavern:ice_grape*2");
         fluidCosts.put("kaleidoscope_tavern:sweet_berries_juice", "minecraft:sweet_berries*2");
         fluidCosts.put("kaleidoscope_tavern:glow_berries_juice", "minecraft:glow_berries*2");
+        // 3.94.10 (BC-1): Brewin' And Chewin' 의 꿀(술통에 꿀병 4 개 = 1,000 mB) — 꿀술 · 피클의 바탕
+        fluidCosts.put("brewinandchewin:honey", "minecraft:honey_bottle*4");
         List<String> rice = new ArrayList<>();
         rice.add("#forge:cooked_rice");
         typeExtras.put("kaleidoscope_cookery:rice_bowl", rice);
@@ -235,6 +242,24 @@ public final class PricingConfig {
         c.fluidCosts.putAll(fluidCosts);
         c.typeExtras.putAll(typeExtras);
         return c;
+    }
+
+    /** 3.94.10 (BC-1): pricing.json 에 술통 발효(margins · labor)와 B&C 꿀(fluidCosts)이 없으면 더한다. 더한 칸의 수. */
+    public static int migrateKeg(JsonObject o) {
+        int n = 0;
+        if (o.has("margins") && o.get("margins").isJsonObject() && !o.getAsJsonObject("margins").has(KEG)) {
+            o.getAsJsonObject("margins").addProperty(KEG, BARREL_MARGIN);
+            n++;
+        }
+        if (o.has("labor") && o.get("labor").isJsonObject() && !o.getAsJsonObject("labor").has(KEG)) {
+            o.getAsJsonObject("labor").addProperty(KEG, BARREL_LABOR);
+            n++;
+        }
+        if (o.has("fluidCosts") && o.get("fluidCosts").isJsonObject() && !o.getAsJsonObject("fluidCosts").has("brewinandchewin:honey")) {
+            o.getAsJsonObject("fluidCosts").addProperty("brewinandchewin:honey", "minecraft:honey_bottle*4");
+            n++;
+        }
+        return n;
     }
 
     /** 3.94.5 (CK-1): pricing.json 의 통(barrel) 마진 · 수고비가 옛 기본값(0.15 · 50)이면 새 기본값으로. 바꾼 칸의 수. */
@@ -334,6 +359,8 @@ public final class PricingConfig {
                     if (!o.has("typicalIngredients")) o.addProperty("typicalIngredients", c.typicalIngredients);
                     // 3.94.8 (EC-1): 보증금 품목 (칭호 · 직업 효과 없음)
                     if (!o.has("noBonusItems")) o.add("noBonusItems", strings(c.noBonusItems));
+                    // 3.94.10 (BC-1): 술통 발효의 마진 · 수고비와 B&C 꿀 — 파일에 없을 때만 더한다 (운영자가 적은 값은 그대로)
+                    if (fileVer < 7) migrateKeg(o);
                     // 3.88: 새 설정 (경제 A · B · C) 을 파일에 적어 둔다 (이미 있으면 그대로)
                     if (!o.has("trueIntermediateCost")) o.addProperty("trueIntermediateCost", c.trueIntermediateCost);
                     if (!o.has("dishBonusCap")) o.addProperty("dishBonusCap", c.dishBonusCap);

@@ -78,6 +78,8 @@ public final class ShopLoader {
     public static final class Price {
         public ItemStack stack;
         public int price;
+        /** 3.94.10 (BC-1): 상점에서 살 수 없던 요리 재료라 자동으로 식품 상인에 올린 것 (addMissingFoodIngredients). */
+        public boolean autoIngredient;
         public double sellUnit = -1;
         public boolean dynamicFood;
         public boolean fixedSell;
@@ -251,7 +253,8 @@ public final class ShopLoader {
             "general+general_revival@1",   // 3.88 (N-17): 잡화점의 부활 회복약 5,000 G
             "food+food_potions@2",   // 3.88 (N-16): 신속의 물약 둘 (이미 있는 물약은 그대로)
             "general+general_retry@1",   // 3.90 (P-4): 잡화점의 보스 재도전권 15,000 G
-            "blacksmith+blacksmith_rough@1"};   // 3.94.3 (SU-1): 장비 상인의 광물 칸에 Spelunkery 의 거친 진사 240 G · 거친 청금석 48 G (64개 납품 뒤 구매)
+            "blacksmith+blacksmith_rough@1",   // 3.94.3 (SU-1): 장비 상인의 광물 칸에 Spelunkery 의 거친 진사 240 G · 거친 청금석 48 G (64개 납품 뒤 구매)
+            "food+food_bnc@1"};   // 3.94.10 (BC-1): Brewin' And Chewin' 의 술통 술을 「음료·주류」로 (술집 술처럼, 값은 재료 값 기준)
 
     /** 한 번만 하는 상점 파일 고치기 (3.74.0 부터): 이름 → 할 일. 기록(added_shops.txt)에 이름이 없을 때 한 번. */
     public static final String[] MIGRATED = {"food-skip-farmer@1", "food-skip-fisher@1",
@@ -557,6 +560,43 @@ public final class ShopLoader {
     }
 
     /** 상점 파일에 조각 파일(rtshop_defaults/조각.json)의 카테고리·품목 중 없는 것만 덧붙인다. */
+    /**
+     * 3.94.10 (BC-1, 사용자가 고름 「한 덩이의 1/4 로」): 자동으로 올린 요리 재료가 상점에서 사는 물건 하나를 여러 개로 나눈 것이면
+     * (Brewin' And Chewin' 의 치즈 한 덩이 → 도마로 조각 4), 사는 값을 '통째로 사서 나누는 값'(덩이 사는 값 ÷ 나오는 개수, 올림)보다 비싸지 않게.
+     * 재료가 하나뿐이고(태그가 아닌 한 품목 1 개) 첫 결과물이 2 개 넘게 나오는 조합법만 본다. 바꾼 품목 "id 옛값→새값" 목록.
+     */
+    static List<String> applySplitPieces(Map<String, Price> prices, RecipeScan.Scan scan) {
+        Map<String, Price> byId = new HashMap<>();
+        for (Price p : prices.values()) {
+            if (p.stack != null && isPlain(p.stack)) byId.putIfAbsent(itemId(p.stack), p);
+        }
+        List<String> changed = new ArrayList<>();
+        for (Price p : prices.values()) {
+            if (!p.autoIngredient || p.exact || p.stack == null) continue;
+            String id = itemId(p.stack);
+            int best = Integer.MAX_VALUE;
+            for (RecipeSolver.Recipe r : scan.recipes) {
+                if (r.ingredients.size() != 1 || r.outputs.isEmpty()) continue;
+                RecipeSolver.Out o = r.outputs.get(0);
+                if (!o.item.equals(id) || o.count < 2) continue;
+                RecipeSolver.Ing ing = r.ingredients.get(0);
+                if (ing.alts.size() != 1 || ing.alts.get(0).startsWith("#") || Math.abs(ing.count - 1) > 1e-9) continue;
+                Price parent = byId.get(ing.alts.get(0));
+                if (parent == null || parent == p || !parent.buyableSomewhere || parent.price <= 0) continue;
+                best = Math.min(best, (int) Math.ceil(parent.price / o.count - 1e-9));
+            }
+            if (best != Integer.MAX_VALUE && best < p.price) {
+                changed.add(id + " " + p.price + "→" + Math.max(1, best));
+                p.price = Math.max(1, best);
+            }
+        }
+        return changed;
+    }
+
+    public static List<String> applySplitPiecesForTest(Map<String, Price> prices, RecipeScan.Scan scan) {
+        return applySplitPieces(prices, scan);
+    }
+
     public static int appendItems(Path file, String frag) throws IOException {
         if (!Files.exists(file)) {
             return 0;
@@ -570,6 +610,21 @@ public final class ShopLoader {
         }
         com.google.gson.JsonObject shop = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8)).getAsJsonObject();
         int n = 0;
+        // 3.94.10 (BC-1): 자동 목록 규칙(auto)도 — 같은 match 의 규칙이 없을 때만 덧붙인다
+        if (add.has("auto") && add.get("auto").isJsonArray()) {
+            com.google.gson.JsonArray arr = shop.has("auto") && shop.get("auto").isJsonArray() ? shop.getAsJsonArray("auto") : new com.google.gson.JsonArray();
+            Set<String> have = new HashSet<>();
+            for (com.google.gson.JsonElement e : arr) {
+                if (e.isJsonObject() && e.getAsJsonObject().has("match")) have.add(e.getAsJsonObject().get("match").toString());
+            }
+            for (com.google.gson.JsonElement e : add.getAsJsonArray("auto")) {
+                if (e.isJsonObject() && e.getAsJsonObject().has("match") && have.add(e.getAsJsonObject().get("match").toString())) {
+                    arr.add(e.deepCopy());
+                    n++;
+                }
+            }
+            shop.add("auto", arr);
+        }
         for (String key : new String[]{"categories", "items"}) {
             if (!add.has(key)) {
                 continue;
@@ -735,6 +790,16 @@ public final class ShopLoader {
             } catch (Throwable t) {
                 RtShop.LOGGER.error("[rtshop] 레시피 원가 계산 중 오류 (상점 파일의 가격만 사용합니다)", t);
                 out.notes.add("레시피 원가 계산 실패: " + t);
+            }
+        }
+        if (scan != null) {
+            try {
+                List<String> split = applySplitPieces(prices, scan);
+                if (!split.isEmpty()) {
+                    out.notes.add("자동으로 올린 요리 재료 가운데 상점 물건을 나눈 것(도마로 자르기 등)의 사는 값을 '통째로 사서 나누는 값'으로 내렸습니다: " + String.join(", ", split));
+                }
+            } catch (Throwable t) {
+                RtShop.LOGGER.error("[rtshop] 나눈 재료의 사는 값을 맞추는 중 오류", t);
             }
         }
         // 3.85 (M-46): "자동 값 × 배수" 품목 (마법서) — 자동 값 = 레시피 원가의 2배 (원가를 모르면 상점 파일의 값), 장비 값 올리기는 아래에서 그대로
@@ -1565,6 +1630,7 @@ public final class ShopLoader {
                     p.stack = stack;
                     int f = Pricing.food(stack);
                     p.price = f > 0 ? Math.max(pc.autoIngredientPrice / 2, Pricing.nice(f * 2.0)) : pc.autoIngredientPrice;
+                    p.autoIngredient = true;
                     prices.put(key, p);
                 }
                 boolean had = false;
