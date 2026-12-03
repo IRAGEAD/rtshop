@@ -129,12 +129,36 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
-- **(12-03 밤) 3.94.12 — TP-3 염색한 태클 박스도 마을에** (worklist 「12-03 밤 요청」, 작업 가지 v5-next62, 시험 Test39412). 사용자 21:03 "그런데 tackle box가 마을에 깔리지 않아."
+- **(12-03 밤) 3.94.12 — TP-3 염색한 태클 박스도 마을에 · TP-4 셰이커 · CR-1 멈춤 기록기 · CT-1 칵테일** (worklist 「12-03 밤 요청」, 작업 가지 v5-next62, 시험 Test39412). 사용자 21:03 "그런데 tackle box가 마을에 깔리지 않아."
   까닭: Starcatcher 의 태클 박스는 기본 starcatcher:tackle_box 와 염색한 16색 tackle_box_<색>(white · lime · orange · red · gray · light_gray · black · brown · yellow · pink ·
   magenta · purple · blue · light_blue · cyan · green)이 따로 있는데, 3.94.7 TP-2 의 land.json castleZonePlaceable 줄 "starcatcher:*tackle_box" 는 기본 것만 맞았다
   (시험도 기본 것만 봤다). → 기본 줄 `LandConfig.TACKLE_BOXES` = "starcatcher:tackle_box*" (배 *_tackle_box_boat 는 아님). 옛 파일은 `castleZonePlaceableRev`(1)가 없으면
   켤 때 한 번 `migrateTackleBoxes` — 옛 줄만 새 줄로, 운영자가 더하거나 뺀 다른 줄은 그대로.
   참고 GA-6 (20:53 "황금 사과를 식당 주인에게 판매할 때의 가격이 아직도 2450") 은 조사 중 사용자가 "아 해결됐어" (21:01) — 고침 없음. 시험 export 는 처음부터 매입가 1,225.
+  TP-4 (21:36 "마을 안에서 쉐이커를 들고 컵에 우클릭했을 때 칵테일이 따라지지 않는 문제"): Kaleidoscope Tavern 의 ShakerItem.useOn → pourResult 가 빈 잔 블록을
+  칵테일 블록으로 setBlockAndUpdate → Forge 가 놓기 이벤트(바뀐 자리 = 빈 잔)로 알리는데 3.94.7 마을 규칙이 "빈 칸에만"이라 막았다. → LandEvents.zoneTransform:
+  마을에서 놓을 수 있는 블록끼리 바뀌는 것은 허용하고(zoneKeep) 그 자리의 주인 기록(ZonePlaced)은 처음 놓은 사람 그대로. 시험 Test39412.pour (등불 = 잔 · 영혼 등불 = 칵테일).
+  CR-1 (21:17 "게임 크래시 문제도 제대로 해결이 되지 않은 것 같아." · 22:03 서버 latest.log 첨부 · "화면이 갑자기 사진이 된 것 처럼 멈추고 alt tab이나 그 어떠한 조작도 먹히지 않아"):
+  받은 것은 서버 기록 — 사용자 계정 IM_HUMAN_(집 안 · OP)이 21:16:28 · 21:57:47 에 "Disconnected"(게임이 강제로 닫힘), 직전 서버 멈춤 · 오류 없음 = 게임 쪽 멈춤(크래시 아님).
+  사용자 답: 서버와 게임 같은 PC · RAM 64GB 이상 · 셰이더 켬 · Ctrl+Alt+Del 안 해 봄. 의심: 셰이더 + Distant Horizons 의 그래픽 드라이버 멈춤(전체 화면이라 Alt+Tab 도 안 됨).
+  → stats/FreezeWatch + client/FreezeWatchClient: 렌더 스레드가 5초(-Drtshop.freezeMs) 넘게 박자를 못 치면 지켜보는 스레드가 0.5초마다 스택을 찍고 5 · 15 · 30 · 60초 · 그 뒤 1분마다
+  logs/rtshop-freeze.log 에 스택 · 잠금 · 교착 · 메모리 · GC · PC RAM · 게임 상태 · GPU · 바쁜 스레드를 적고 디스크까지 내림(FileChannel.force). 켤 때 「멈춤 기록기 켜짐」 한 줄.
+  사용자에게 권한 것: 창 모드(최대화) · 멈추면 Ctrl+Alt+Del 로 PC 가 살아 있는지 · 셰이더 끄고 비교 · 게임 폴더 logs 의 그날 .gz 기록. 다음에 받으면 rtshop-freeze.log 부터 본다.
+  CT-1 (21:38 "칵테일들의 효과도 조정해줘." · 22:00 "악용도 막고 … 효과가 너무 높은 것 같아서 효과도 조정" · 22:40 「② 시간 1/6 + 센 것 약하게」 · 음파 「한 번에 20 까지」):
+  **drink_effect 의 duration 은 초 단위**(×20 해서 씀 — 처음에 틱으로 잘못 읽어 사용자에게 "모히토 90초"라 적었다가 바로잡음: 모히토 30분 · 에메랄드 45분 · 화이트 레이디 60분).
+  → compat/TavernDrinks (config/rtshop/drinks.json): ① 이름 있는 칵테일 시간 = 내장 데이터팩 rtshop_drinks(맨 위 · 필수)가 KT 의 datamap/drink_effect 를 덮음
+  (켤 때 모드 파일 안의 원본을 읽어 시간만 바꿈 — 화이트 레이디 600 · 에메랄드 450 · 모히토 · 블러디 메리 · 알리움 가든 300 · 그래스호퍼 150 · 놋쇠 심장 · 뎁스 차지 50초;
+  KT 가 데이터팩 동기화 때 표를 게임에 보내 설명도 맞음). ② 섞은 칵테일(signature_cocktail, 효과는 병 NBT "Effects" · 블록 "effects" — KT 가 부을 때 합 ×1.2):
+  마시기 직전 1틱(LivingEntityUseItemEvent.Tick duration 1)에 병의 값을 ÷1.2 · 5분까지로 바꿔 두고 Finish 에서 되돌림(병 · 블록 값은 그대로), 설명은
+  client/TavernDrinksClient 가 PotionUtils 줄을 같은 모양으로 바꿔 끼움. ③ 에메랄드: long_reach 효과의 속성 맵(getAttributeModifiers)을 같은 UUID 로 +2 · +1 로(공통 준비 때).
+  ④ 블러디 메리: 죽음 이벤트 HIGHEST 에서 맥락 → KT 의 heal(floor(최대/3)) 을 LivingHealEvent 로 min(4, 최대 × 0.1) 로. ⑤ 그래스호퍼: 보스(MobRules.boss)가
+  GrassStealthEffect(StackWalker 로 확인)에게서 목표를 null 로 바꾸려 하면 LivingChangeTargetEvent 취소.
+  악용: 타는 열기(ArdentHeatEffect 가 level.destroyBlock — 부수기 이벤트 없음)는 PlayerTickEvent START 에 앞 3×3(KT 와 같은 자리) 부술 돌 가운데 하나라도
+  LandEvents.mayBreakQuietly · 레이드 · 기억의 문 · 비경 · 모험 모드 · 스폰 보호에 걸리면 그 틱만 달리기를 끄고 END 에서 켬. 정점(갓파더, 즉시 효과 — addEffect 를 안 거쳐 이벤트 없음)은
+  마시기 직전 1틱에 noEscape(레이드 · rtshop:memory · spiral_abyss) 면 자리를 적어 두고 Finish 에서 옮겨졌으면 같은 틱에 되돌림(+배고픔 지움). 비명 공격(sonicBoom(마신 사람))은
+  그 한 모금 동안만 LivingHurtEvent 로 20 까지, 플레이어 · NPC · 동료는 LivingAttackEvent 취소 + 밀린 속도 되돌림. 뒤집기(모든 Mob 에 "Grumm")는 마시기 전 이름을 적어 두고
+  NPC · 동료 · 보스 · 주인 있는 것 · 이름 있던 것은 되돌리고, 새 "Grumm" 은 persistentData rtshop_grumm 표시 → ZoneCreatures.keep · MobRules.strictAllowed 가 이름으로 치지 않음
+  (entity 태그로 하면 "rtshop" 로 시작하는 태그를 keep 이 남기므로 쓰지 않음). 시험 Test39412Drinks (스폰 가까이 — 효과가 범위 안 생물을 찾으므로 늘 불러온 청크).
 - **(12-03 저녁) 3.94.11 — MT-2 남은 것: 보스 아이템을 늘 같게** (worklist 「12-03 낮 후속」 끝, 작업 가지 v5-next61, 시험 Test39411).
   ItemPolicy.sampleBosses 가 보스 전리품표를 몇 번 굴려 보는 표본이라 드물게 나오는 것(조각가의 지오맨서 갑옷 · 조각가 지팡이 — 한 번에 2% 쯤)을 켤 때마다 다르게 잡음
   (CI export 마다 mowziesmobs 보스 아이템 4 ~ 9 개, 3.94.10 의 128 번에서도 7 · 8). → `LootRules.possibleItems(server, table)`: 불러온 표를
