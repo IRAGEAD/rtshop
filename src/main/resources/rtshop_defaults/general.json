@@ -193,7 +193,7 @@
    "item": "minecraft:gunpowder",
    "price": 20,
    "category": "material",
-   "sellPrice": 2
+   "sellPrice": 1
   },
   {
    "item": "minecraft:slime_ball",

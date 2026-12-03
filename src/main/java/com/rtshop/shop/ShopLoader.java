@@ -270,6 +270,13 @@ public final class ShopLoader {
             // 3.90.1 (P-15, 사용자 11-30 01:58 "rough emerald는 600gold, rough diamond는 800gold로"): 강화 재료 원석 에메랄드 2,500 → 600 G · 원석 다이아몬드 3,000 → 800 G
             "blacksmith:spelunkery:rough_emerald=2500>600@1", "blacksmith:spelunkery:rough_diamond=3000>800@1"};
 
+    /**
+     * 설치된 상점 파일의 매입가(sellPrice) 고치기: "상점:품목=옛 값>새 값@판". 옛 기본값 그대로일 때만 (주인이 고친 값은 그대로).
+     * 3.94.8 (EC-1, 사용자 12-03 08:11 "이러한 문제가 다시는 발생하지 않도록 … 확실하게 점검해줘" · 고른 원칙 「재료 값과 같게」): 화약 2 → 1 G —
+     * Kaleidoscope Cookery 맷돌에 부싯돌(1 G)을 갈면 화약이 나와, 갈기만 해도 두 배였다.
+     */
+    public static final String[] RESOLD = {"general:minecraft:gunpowder=2>1@1", "blacksmith:minecraft:gunpowder=2>1@1"};
+
     private static void installAdded(Path dir, Path root, boolean force) throws IOException {
         Path list = root.resolve("added_shops.txt");
         List<String> done = Files.exists(list) ? new ArrayList<>(Files.readAllLines(list, StandardCharsets.UTF_8)) : new ArrayList<>();
@@ -343,6 +350,23 @@ public final class ShopLoader {
                 RtShop.LOGGER.error("[rtshop] 품목 값 고치기 {} 실패: {}", mark, ex.toString());
             }
             done.add(mark);
+            changed = true;
+        }
+        for (String mark : RESOLD) {
+            String key = "sell:" + mark;
+            if (done.contains(key)) {
+                continue;
+            }
+            try {
+                String shop = mark.substring(0, mark.indexOf(':'));
+                String item = mark.substring(mark.indexOf(':') + 1, mark.indexOf('='));
+                double from = Double.parseDouble(mark.substring(mark.indexOf('=') + 1, mark.indexOf('>')));
+                double to = Double.parseDouble(mark.substring(mark.indexOf('>') + 1, mark.indexOf('@')));
+                resell(dir.resolve(shop + ".json"), item, from, to);
+            } catch (Exception ex) {
+                RtShop.LOGGER.error("[rtshop] 품목 매입가 고치기 {} 실패: {}", mark, ex.toString());
+            }
+            done.add(key);
             changed = true;
         }
         for (String mark : MIGRATED) {
@@ -498,6 +522,36 @@ public final class ShopLoader {
             Files.writeString(file, new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(shop),
                     StandardCharsets.UTF_8);
             RtShop.LOGGER.info("[rtshop] 상점 {} 의 {} 값을 {} -> {} 로 고쳤습니다.", file.getFileName(), item, from, to);
+        }
+        return n;
+    }
+
+    /** 3.94.8: 상점 파일에서 이 품목의 매입가(sellPrice)가 옛 기본값(from) 그대로면 새 값(to)으로 고친다. 고친 수를 돌려준다. */
+    public static int resell(Path file, String item, double from, double to) throws IOException {
+        if (!Files.exists(file)) {
+            return 0;
+        }
+        com.google.gson.JsonObject shop = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8)).getAsJsonObject();
+        if (!shop.has("items") || !shop.get("items").isJsonArray()) {
+            return 0;
+        }
+        int n = 0;
+        for (com.google.gson.JsonElement e : shop.getAsJsonArray("items")) {
+            if (!e.isJsonObject()) {
+                continue;
+            }
+            com.google.gson.JsonObject o = e.getAsJsonObject();
+            if (o.has("item") && item.equals(o.get("item").getAsString()) && o.has("sellPrice") && o.get("sellPrice").isJsonPrimitive()
+                    && o.get("sellPrice").getAsJsonPrimitive().isNumber() && Math.abs(o.get("sellPrice").getAsDouble() - from) < 1.0e-9) {
+                if (to == Math.rint(to)) o.addProperty("sellPrice", (long) to);
+                else o.addProperty("sellPrice", to);
+                n++;
+            }
+        }
+        if (n > 0) {
+            Files.writeString(file, new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(shop),
+                    StandardCharsets.UTF_8);
+            RtShop.LOGGER.info("[rtshop] 상점 {} 의 {} 매입가를 {} -> {} 로 고쳤습니다.", file.getFileName(), item, from, to);
         }
         return n;
     }
@@ -2210,7 +2264,7 @@ public final class ShopLoader {
      * 이 물건을 만드는 재료를 그냥 팔 때 받는 값의 합 (조합법 가운데 가장 작은 것, 1개당). 길이 없으면 조합법 원가 × ratio, 그것도 없으면 -1. by[0] = 근거.
      */
     private static double craftBest(Price p, String id, Map<String, List<RecipeSolver.Recipe>> makers, Map<String, Double> pcost, RecipeScan.Scan scan,
-                                    RecipeSolver.Config cfg, RecipeSolver.Result res, double ratio, String[] by) {
+                                    RecipeSolver.Config cfg, RecipeSolver.Result res, double ratio, String[] by, Map<String, Price> prices) {
         double best = -1;
         List<RecipeSolver.Recipe> rs = makers.get(id);
         if (rs != null) {
@@ -2218,7 +2272,11 @@ public final class ShopLoader {
                 if (isFlexRecipe(r)) {
                     continue;
                 }
-                double c = RecipeSolver.purchaseRequirement(r, id, pcost, scan.env, cfg, null);
+                List<RecipeSolver.Pick> picks = p.anchor ? new ArrayList<>() : null;
+                double c = RecipeSolver.purchaseRequirement(r, id, pcost, scan.env, cfg, picks);
+                if (p.anchor && (c < 0.005 || mineralish(picks, prices))) {
+                    continue;   // 3.94.8: 기준 광물은 광물끼리의 가공(광석 → 주괴 · 조각 → 주괴)으로는 내리지 않는다
+                }
                 if (c >= 0.005 && (best < 0 || c < best)) {
                     best = c;
                     by[0] = r.id;
@@ -2226,6 +2284,9 @@ public final class ShopLoader {
             }
         }
         if (best < 0) {
+            if (p.anchor) {
+                return -1;   // 기준 광물은 값을 모르는 재료의 추정으로 내리지 않는다 (고대 잔해 ← Pyrium)
+            }
             Double c = res == null ? null : res.cost.get(id);
             if (c == null || c < 0.005 || p.basis.isEmpty() || p.purchaseBasis) {
                 return -1;
@@ -2243,8 +2304,25 @@ public final class ShopLoader {
      */
     static boolean craftCapTarget(Price p, RecipeSolver.Result res) {
         // 3.94.8 (EC-1, 사용자 12-03 08:11 "이러한 문제가 다시는 발생하지 않도록 … 확실하게 점검해줘"): 상점 파일의 값의 절반에 사 주는 기본 재료(화살 · 폭죽 · 염료 · 분광 화살 …)도
-        // 만들어 팔면 재료보다 더 받던 것이라 함께 내린다 (화살: 부싯돌 + 막대기 + 깃털 3.5 G → 화살 4 개 10 G 이던 것). 기준 광물 · 매입가를 직접 적은 것 · 음식은 그대로.
-        return isPlain(p.stack) && p.sellableSomewhere && !p.fixedSell && !p.anchor && nonFood(p, res);
+        // 만들어 팔면 재료보다 더 받던 것이라 함께 내린다 (화살: 부싯돌 + 막대기 + 깃털 3.5 G → 화살 4 개 10 G 이던 것). 매입가를 직접 적은 것 · 음식은 그대로.
+        // 기준 광물도 광물이 아닌 것으로 만드는 길이 있으면 그 재료 값까지 (숯: 음식을 화로에 태운 숯 덩이 8 개 0.8 G → 숯 8 G 이던 것) — craftBest 가 광물 재료의 길은 뺀다.
+        return isPlain(p.stack) && p.sellableSomewhere && !p.fixedSell && nonFood(p, res);
+    }
+
+    /** 3.94.8: 고른 재료 가운데 광물(기준 광물 · 주괴 · 원석 · 보석 · 조각 · 가루 · 광석 · 광물 블록)이 있는가. */
+    static boolean mineralish(List<RecipeSolver.Pick> picks, Map<String, Price> prices) {
+        if (picks == null) return false;
+        for (RecipeSolver.Pick k : picks) {
+            Price q = prices == null ? null : prices.get(k.item);
+            if (q != null && q.anchor) return true;
+            Item it = findItem(k.item);
+            if (it == null) continue;
+            ItemStack st = new ItemStack(it);
+            if (oreProduct(st) || st.is(ItemTags.create(new ResourceLocation("forge", "ores"))) || st.is(ItemTags.create(new ResourceLocation("forge", "storage_blocks")))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** 점검용: 지금 가격표에서 아직 재료 값의 합보다 비싸게 사 주는 제작품 ("아이템 매입가>상한 (조합법)"). 비어 있어야 한다. */
@@ -2257,7 +2335,7 @@ public final class ShopLoader {
         return craftCapOver(l, true);
     }
 
-    private static List<String> craftCapOver(Loaded l, boolean exempt) {
+    private static List<String> craftCapOverInner(Loaded l, boolean exempt) {
         List<String> left = new ArrayList<>();
         PricingConfig pc = PricingConfig.get();
         if (l == null || l.scan == null || l.scan.env == null) {
@@ -2276,7 +2354,7 @@ public final class ShopLoader {
             }
             String id = itemId(p.stack);
             String[] by = {null};
-            double best = craftBest(p, id, makers, pcost, l.scan, cfg, l.solved, ratio, by);
+            double best = craftBest(p, id, makers, pcost, l.scan, cfg, l.solved, ratio, by, l.prices);
             double now = p.sellUnit >= 0 ? p.sellUnit : p.price * ratio;
             if (best >= 0 && now > best * mul + 0.02) {
                 left.add(exempt ? String.format(Locale.ROOT, "%s 매입가 %.1f · 재료 값의 합 %.1f (%s) — %s", id, now, best * mul, by[0], p.anchor ? "기준 광물" : p.fixedSell ? "매입가를 직접 적음" : "음식")
@@ -2297,7 +2375,39 @@ public final class ShopLoader {
      * - 만든 것이 다시 재료가 되는 사슬(다이아 곡괭이 → 네더라이트 곡괭이)을 위해 값이 멈출 때까지 되풀이하되, 한 물건을 세 번 넘게 내리지 않는다
      *   (재료가 되돌아 늘어나는 고리에서 값이 0 으로 내려가지 않게).
      */
+    /**
+     * 3.94.8 (EC-1): 재료를 그냥 팔 때의 값으로 맞추는 셈(CP-1 · GA-5)은 「보통 재료 기준」(CK-5, 요리 값을 정할 때만)을 끄고 가장 싼 재료로 한다 —
+     * 보통 재료(닭고기)로 셈하면 더 싼 재료(Farm & Charm 의 닭고기 부위)로 만든 날 미트볼 · 케이크가 재료보다 비싸게 팔렸다 (경제 점검 C).
+     */
+    private static <T> T cheapest(java.util.function.Supplier<T> body) {
+        Object[] typical = RecipeSolver.typicalForTest();
+        try {
+            RecipeSolver.setTypical(null, Set.of());
+            return body.get();
+        } finally {
+            RecipeSolver.restoreTypicalForTest(typical);
+        }
+    }
+
     private static void applyCraftCap(RecipeScan.Scan scan, PricingConfig pc, Loaded out, RecipeSolver.Result res) {
+        cheapest(() -> {
+            applyCraftCapInner(scan, pc, out, res);
+            return null;
+        });
+    }
+
+    private static void applyInstantSellCap(RecipeScan.Scan scan, PricingConfig pc, Loaded out) {
+        cheapest(() -> {
+            applyInstantSellCapInner(scan, pc, out);
+            return null;
+        });
+    }
+
+    private static List<String> craftCapOver(Loaded l, boolean exempt) {
+        return cheapest(() -> craftCapOverInner(l, exempt));
+    }
+
+    private static void applyCraftCapInner(RecipeScan.Scan scan, PricingConfig pc, Loaded out, RecipeSolver.Result res) {
         lastCraftCapForTest.clear();
         lastCraftCapLines.clear();
         if (scan == null || scan.env == null || !pc.craftCap) {
@@ -2326,7 +2436,7 @@ public final class ShopLoader {
                 }
                 double now = p.sellUnit >= 0 ? p.sellUnit : p.price * ratio;
                 String[] by0 = {null};
-                double best = craftBest(p, id, makers, pcost, scan, cfg, res, ratio, by0);
+                double best = craftBest(p, id, makers, pcost, scan, cfg, res, ratio, by0, out.prices);
                 if (best < 0) {
                     continue;
                 }
@@ -2429,7 +2539,7 @@ public final class ShopLoader {
      * 상점 · 식당 판매가도 새 매입가의 foodBuyMultiplier 배까지 내린다. 손요리가 아니므로(instant) 요리사 판매 보너스 · 식당 덧값은 붙지 않는다.
      * 매입가를 직접 적은 것(fixedSell)은 그대로, 올리는 일은 없다. pricing.json 의 instantSellCap false = 끄기.
      */
-    private static void applyInstantSellCap(RecipeScan.Scan scan, PricingConfig pc, Loaded out) {
+    private static void applyInstantSellCapInner(RecipeScan.Scan scan, PricingConfig pc, Loaded out) {
         lastInstantCapForTest.clear();
         lastInstantCapLines.clear();
         if (scan == null || scan.env == null || !pc.instantSellCap) {

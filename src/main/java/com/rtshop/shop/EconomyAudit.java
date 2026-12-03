@@ -406,6 +406,32 @@ public final class EconomyAudit {
         return sb.toString();
     }
 
+    /** 재료 값이 어디서 왔는지: NPC 매입가가 아니라 다른 조합법으로 셈한 재료는 「← 그 조합법」 (점검 보고서에서 원인을 찾으려고). */
+    private static String origins(RecipeSolver.Flow f, Map<String, Double> sup, Map<String, Double> values, List<RecipeSolver.Recipe> usable, RecipeSolver.Env env) {
+        StringBuilder sb = new StringBuilder();
+        for (RecipeSolver.Pick p : f.picks) {
+            Double own = sup.get(p.item);
+            Double v = values.get(p.item);
+            if (v == null || (own != null && own <= v + 1.0e-9)) continue;
+            String by = null;
+            double best = INF;
+            for (RecipeSolver.Recipe r : usable) {
+                boolean makes = false;
+                for (RecipeSolver.Out o : r.outputs) makes |= o.item.equals(p.item);
+                if (!makes) continue;
+                RecipeSolver.Flow g = RecipeSolver.flow(r, values, env);
+                double n = 0;
+                for (RecipeSolver.Out o : g.outs) if (o.item.equals(p.item)) n += o.count;
+                if (g.in < INF && n > 0 && g.in / n < best) {
+                    best = g.in / n;
+                    by = r.id + " [" + r.type + "] " + picks(g);
+                }
+            }
+            sb.append(" · ").append(p.item).append(String.format(Locale.ROOT, " %.3f", v)).append(by == null ? "" : " ← " + by);
+        }
+        return sb.toString();
+    }
+
     private static String outs(RecipeSolver.Flow f) {
         StringBuilder sb = new StringBuilder();
         for (RecipeSolver.Out o : f.outs) {
@@ -457,23 +483,28 @@ public final class EconomyAudit {
             RecipeSolver.Flow f = RecipeSolver.flow(r, pcostBuy, l.scan.env);
             if (f.in >= INF || f.outs.isEmpty()) continue;
             double out = 0;
-            boolean allFood = true;
+            double foodV = 0;
             String main = null;
             double mainV = -1;
             for (RecipeSolver.Out o : f.outs) {
                 Double s = sellMax.get(o.item);
                 if (s == null || s <= 0) continue;
                 out += s * o.count;
-                allFood &= food(l, o.item);
+                if (food(l, o.item)) foodV += s * o.count;
                 if (s * o.count > mainV) {
                     mainV = s * o.count;
                     main = o.item;
                 }
             }
             if (main == null) continue;
+            boolean allFood = foodV >= 0.9 * out;   // 음식 길: 결과 값의 90% 넘게가 음식 (닭 손질 → 닭고기 조각 + 뼛가루)
             bChecked++;
             double gain = out - f.in;
             if (gain <= 1.0e-4) continue;
+            if (f.in <= 0.005) {
+                rep.info.add(String.format(Locale.ROOT, "B? 재료 값이 0 으로 셈해진 조합법 (재료가 그대로 돌아옴 — 해석 확인): %s [%s] → %s %.2f G", r.id, r.type, outs(f), out));
+                continue;
+            }
             String allowed = null;   // 허용 목록(보증금)은 C 에만: 상점에서 사서 만들어 팔아 남는 것은 보증금이어도 안 된다
             if (allFood && !crafting(r) && !AUTO_TYPES.contains(r.type)) {
                 allowed = "요리사 조리 도구 요리 — 수고비 · 마진이 설계 (CK-5)";
@@ -483,7 +514,7 @@ public final class EconomyAudit {
                 continue;   // 허용한 요리는 40 줄까지만 적는다
             }
             if (allowed == null && allFood && AUTO_TYPES.contains(r.type) && prepared(f, pcostBuy, buyMin)
-                    && gain <= f.in * Math.max(0, PricingConfig.get().bakeMargin) + 1.0e-6) {
+                    && gain <= f.in * (Math.max(0, PricingConfig.get().bakeMargin) + 0.05) + 1.0e-6) {   // 설계 몫 10% + 칭호 효과
                 allowed = "손질한 재료를 굽는 음식 — 굽기로 끝나는 요리는 본전보다 bakeMargin 만큼 (3.87 M-67 가)";
             }
             rep.findings.add(new Finding("B 사서 만들어 팔기", main, gain, String.format(Locale.ROOT, "%s [%s] 재료를 사는 값 %.2f (%s) → %s 을 %s 에 %.2f G",
@@ -501,20 +532,21 @@ public final class EconomyAudit {
         for (RecipeSolver.Recipe r : usable) {
             RecipeSolver.Flow f = RecipeSolver.flow(r, pcostSell, l.scan.env);
             double out = 0;
-            boolean allFood = true;
+            double foodV = 0;
             String main = null;
             double mainV = -1;
             for (RecipeSolver.Out o : f.outs) {
                 Double s = sellBase.get(o.item);
                 if (s == null || s <= 0) continue;
                 out += s * o.count;
-                allFood &= food(l, o.item);
+                if (food(l, o.item)) foodV += s * o.count;
                 if (s * o.count > mainV) {
                     mainV = s * o.count;
                     main = o.item;
                 }
             }
             if (main == null) continue;
+            boolean allFood = foodV >= 0.9 * out;
             if (f.in >= INF) {
                 unknown.add(new Object[]{out, r});
                 continue;
@@ -531,8 +563,8 @@ public final class EconomyAudit {
                 rep.info.add(String.format(Locale.ROOT, "C? 재료 값이 0 으로 셈해진 조합법 (해석 확인): %s [%s] → %s %.2f G", r.id, r.type, outs(f), out));
                 continue;
             }
-            rep.findings.add(new Finding("C 가공해서 더 받기", main, gain, String.format(Locale.ROOT, "%s [%s] 재료를 그냥 팔면 %.2f (%s) → 만들어 팔면 %.2f (%s)",
-                    r.id, r.type, f.in, picks(f), out, outs(f)), allowed));
+            rep.findings.add(new Finding("C 가공해서 더 받기", main, gain, String.format(Locale.ROOT, "%s [%s] 재료를 그냥 팔면 %.2f (%s%s) → 만들어 팔면 %.2f (%s)",
+                    r.id, r.type, f.in, picks(f), origins(f, sup, pcostSell, usable, l.scan.env), out, outs(f)), allowed));
         }
         rep.counts.put("C 값을 아는 재료로 만드는 조합법", cChecked);
         rep.counts.put("C 음식 (「음식은 그대로」로 건너뜀)", cFood);
@@ -743,16 +775,17 @@ public final class EconomyAudit {
                         RecipeSolver.Flow fE = RecipeSolver.flow(r, pcE, l.scan.env);
                         if (fE.in >= INF || fE.outs.isEmpty()) continue;
                         double outE = 0;
-                        boolean allFood = true;
+                        double foodE = 0;
                         boolean any = false;
                         for (RecipeSolver.Out o : fE.outs) {
                             Double v = sellE.get(o.item);
                             if (v == null || v <= 0) continue;
                             any = true;
                             outE += v * o.count;
-                            allFood &= food(l, o.item);
+                            if (food(l, o.item)) foodE += v * o.count;
                         }
-                        if (!any || outE <= fE.in + 1.0e-4) continue;
+                        boolean allFood = foodE >= 0.9 * outE;
+                        if (!any || outE <= fE.in + 1.0e-4 || fE.in <= 0.005) continue;
                         if (allFood && !crafting(r) && !AUTO_TYPES.contains(r.type)) continue;   // 요리사 조리 도구 요리: 이익이 설계
                         RecipeSolver.setRefunds(sellB);
                         RecipeSolver.Flow fB = RecipeSolver.flow(r, pcB, l.scan.env);

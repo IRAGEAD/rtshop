@@ -139,8 +139,8 @@ final class Test3948 {
         for (int i = 0; i < Math.min(40, bad.size()); i++) {
             SelfTest.info("  " + bad.get(i));
         }
-        // TODO(EC-1 마지막 판): 진단 판 — 모드팩 전체 결과를 먼저 모으려고 아직 떨어뜨리지 않는다
-        SelfTest.info("3.94.8 EC-1 (diagnostic) the economy audit found " + bad.size() + " ways: " + String.join(" || ", bad.subList(0, Math.min(8, bad.size()))));
+        check("3.94.8 EC-1 the economy audit finds no way to make money from nothing (buy-resell, buy-craft-sell, process-and-sell-for-more, villagers, selling bin)",
+                bad.isEmpty(), bad.size() + " ways: " + String.join(" || ", bad.subList(0, Math.min(8, bad.size()))));
         check("3.94.8 EC-1 the audit looked at the shops and the recipes",
                 r.counts.getOrDefault("A 사고팔기 쌍", 0) > 20 && r.counts.getOrDefault("B 사서 만들 수 있는 조합법", 0) > 20
                         && r.counts.getOrDefault("C 값을 아는 재료로 만드는 조합법", 0) > 20, r.counts);

@@ -93,6 +93,13 @@ public final class ShopDefaults {
                 long to = Long.parseLong(mark.substring(mark.indexOf('>') + 1, mark.indexOf('@')));
                 ShopLoader.reprice(f, item, from, to);
             }
+            for (String mark : ShopLoader.RESOLD) {
+                if (!mark.substring(0, mark.indexOf(':')).equals(id)) continue;
+                String item = mark.substring(mark.indexOf(':') + 1, mark.indexOf('='));
+                double from = Double.parseDouble(mark.substring(mark.indexOf('=') + 1, mark.indexOf('>')));
+                double to = Double.parseDouble(mark.substring(mark.indexOf('>') + 1, mark.indexOf('@')));
+                ShopLoader.resell(f, item, from, to);
+            }
             return Files.readString(f, StandardCharsets.UTF_8);
         } finally {
             try {

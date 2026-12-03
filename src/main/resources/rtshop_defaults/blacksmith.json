@@ -159,7 +159,7 @@
    "item": "minecraft:gunpowder",
    "price": 20,
    "category": "mineral",
-   "sellPrice": 2
+   "sellPrice": 1
   },
   {
    "item": "minecraft:obsidian",
