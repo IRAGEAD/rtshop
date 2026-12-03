@@ -139,6 +139,24 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   pricing.json 7판(migrateKeg): margins · labor 에 brewinandchewin:fermenting = 통 술과 같은 5% · 20 G(1,000 mB = 4 잔). 식품 상인 auto 규칙
   {mods brewinandchewin · recipeTypes keg_pouring · classes food} → 「음료·주류」(dynamic, looseSell) — 기본 food.json + 조각 food_bnc.json(APPENDED food+food_bnc@1,
   appendItems 가 auto 규칙도 match 가 같지 않으면 덧붙임). 시험 Test39410(keg recipes · cheese wedges · keg drinks in the shop — 모드팩 + B&C 에서만 한 잔 0 ~ 60 G 남는지).
+  **B&C 첫 시험에서 잡힌 것 셋 (run 47046793014)**: ⓐ 물 · 우유 · 꿀을 그릇에 담는 따르기를 RecipeSolver 가 건너뛰자 경제 점검(EconomyAudit.usable)이 그 조합법을
+  게임에서 다시 읽으며 그릇만 재료로 보아 「빈 양동이 450 → 우유 양동이 451 G」 · 우유 병 0.5 G 로 셈(고칠 것 5개) → 따르기는 모두 액체를 재료로 읽어 둠(그 액체를 만드는 길이 없어
+  값을 정하지 않음). 경제 점검 「참고」에 **G? 게임에서만 읽은 조합법**(재료가 다 들었는지 확인할 목록, 40 줄까지)을 적음. ⓑ 치즈 조각 되파는 값(원가 5 G)이 새 사는 값 5 G 와 같음 →
+  applySplitPieces 가 되파는 값도 새 사는 값 × sellRatio 아래로. ⓒ 시험이 「재료를 모두 상점에서 살 수 있는 술」만 세어 4종 — 밀 씨앗은 상점이 그냥 팔지 않음 → 원가(재료를 팔 때 받는 값)로도 셈.
+  콤부차는 Farmer's Respite 가 있어야 빚는 술이라 이 모드팩에서는 만들 수 없음(값 300 G 고정 = 술집 규칙과 같음).
+- **(12-03 오후) 3.94.10 — MT-1 · MT-2 마을에서 탈것 · 펫 · 울타리** (worklist 「12-03 낮 후속」 MT-1 15:44 · MT-2 16:00, 시험 Test39410 mounts in the town).
+  사용자 "마을 내에서 말이나 펫과 같은 탈것들을 타거나 끌고갈 수 없는 문제도 해결해줘" → "위의 오류들과 같은 문제들이 더 없도록 제대로 검토해보고, 플레이어가 길들인 말을 마을 내의 울타리에 묶어 놓을 수 있도록 해줘".
+  까닭: `LandEvents` 의 엔티티 보호(protectedEntity — 플레이어 · 몬스터 · NPC 가 아닌 모든 것)가 마을 공용 구역(LandManager.ZONE)에서 오른쪽 클릭을 모두 막음 → 내 말 올라타기 ·
+  끈 매기 · 풀기 · 펫 앉히기 · 안장, 내가 놓은 배 타기, 동료(이사벨) 말 걸기까지 막힘. 새 `land/Mounts`:
+  ① 내 것 = 내가 탄 것 또는 주인이 나(바닐라 주인 → Mounts.OWNER_KEY(엔티티 영구 자료 rtshop_pet_owner) → 그 모드의 getOwnerUUID · getOwner … → 저장 자료 Owner).
+  OWNER_KEY 는 뽑기 펫을 부를 때(PetSummonItem) · 배 · 수레를 놓을 때(EntityJoinLevelEvent — 8 칸 안에서 배 · 수레 또는 같은 모드 아이템을 든 사람, Small Ships 등) ·
+  주인 없는 탈것에 처음 탈 때(EntityMountEvent — 안장 얹은 돼지 · 스트라이더 · 낙타 · 모드 탈것, 길들이는 중인 말 · 몬스터 제외) 적음. ZoneCreatures.keep 이 OWNER_KEY 도 남김.
+  ② 끈에 묶였다는 것만으로는 내 것이 아님: 길들이지 않은 소를 마을에서 풀면 ZoneCreatures 가 지우므로 그 끈 풀기는 막음.
+  ③ 마을 울타리(#fences)에 끄는 생물을 묶기: RightClickBlock 에서 끄는 생물이 있고 그 자리 매듭이 없거나 내 것이면 블록 쓰기를 허락, 틱 끝에 매듭에 `rtshop_knot_<UUID>` 태그.
+  매듭은 묶은 사람만(태그 없는 옛 매듭은 묶인 생물이 모두 내 것이면) 오른쪽 클릭 · 때리기로 풂 — 바닐라처럼 끈을 떨어뜨리지 않고 묶인 생물을 다시 내 끈에(Mounts.untie).
+  ④ 내 배 · 수레(생물이 아닌 탈것)는 때려서 거둠. 내 생물은 내 것이어도 때리기 그대로 막음. ⑤ 마을에서 누구나 쓰도록 정한 블록 목록(castleZoneUsable · Storage — 카지노 · 의자 모드)에
+  맞는 종류의 엔티티는 오른쪽 클릭 됨(때리기는 막힘, 갑옷 거치대 제외). ⑥ 이야기 동료(CompanionEntity)는 NPC 처럼 보호하지 않음(말 걸기).
+  남의 펫 · 주인 없는 마을 생물(이름표) · 남이 묶은 매듭 · 남의 배는 그대로. 점검: 뽑기의 모든 펫이 부른 사람의 것인지(3.94.10 전에 부른 펫 중 주인을 못 알아보는 종류는 시험 자세히에).
 - **(12-03 낮) 3.94.9 — DC-7 후속: 읽기 시간 초과** (worklist 「12-03 낮 후속」, 작업 가지 v5-next59, 시험 Test3949 · ClientDhTest 5단계). 3.94.8 성능 측정에서 전용 서버에 들어온 지
   33 초 만에 "Timed out"(서버의 가장 긴 틱 1.7 초). 까닭(CI 점검으로 확인): **Forge 서버의 읽기 시간 초과 = `ServerConnectionListener.READ_TIMEOUT` ← 시스템 속성
   `forge.readTimeout`(기본 30 초, 서버가 연결을 받기 시작할 때 읽음)**. 모드팩의 **Packet Fixer 3.3.2**(packetfixer-3.3.2-1.18-1.20.4-merged, 1.19.4 ~ 1.20.1 몫)는

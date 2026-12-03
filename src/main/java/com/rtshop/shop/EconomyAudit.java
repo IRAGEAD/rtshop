@@ -358,6 +358,16 @@ public final class EconomyAudit {
                     if (r.ingredients.isEmpty() || ShopLoader.blockedByOperator(r, blocked) || !ShopLoader.inGame(r) || machineBanned(r.type)) continue;
                     out.add(r);
                     extra++;
+                    // 3.94.10 (MT-2 검토): 파일 해석이 읽지 않아 게임에서 다시 읽은 조합법 — 게임의 재료 목록에는 액체 · 그릇이 빠질 수 있다 (B&C 우유 담기: 빈 양동이 450 → 우유 양동이 451 G)
+                    if (extra <= 40) {
+                        StringBuilder ins = new StringBuilder();
+                        for (RecipeSolver.Ing in : r.ingredients) {
+                            if (ins.length() > 0) ins.append(", ");
+                            ins.append(in.alts.get(0)).append(in.alts.size() > 1 ? " 외 " + (in.alts.size() - 1) : "");
+                        }
+                        rep.info.add(String.format(Locale.ROOT, "G? 게임에서만 읽은 조합법 (재료가 다 들었는지 확인 — 액체 · 그릇이 빠지면 돈 불리기로 보임): %s [%s] %s → %s",
+                                r.id, r.type, ins, r.outputs.get(0).item));
+                    }
                 } catch (Throwable ignored) {
                     // 결과를 읽을 수 없는 조합법은 건너뜀
                 }

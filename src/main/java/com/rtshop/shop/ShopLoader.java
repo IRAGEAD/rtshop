@@ -565,7 +565,7 @@ public final class ShopLoader {
      * (Brewin' And Chewin' 의 치즈 한 덩이 → 도마로 조각 4), 사는 값을 '통째로 사서 나누는 값'(덩이 사는 값 ÷ 나오는 개수, 올림)보다 비싸지 않게.
      * 재료가 하나뿐이고(태그가 아닌 한 품목 1 개) 첫 결과물이 2 개 넘게 나오는 조합법만 본다. 바꾼 품목 "id 옛값→새값" 목록.
      */
-    static List<String> applySplitPieces(Map<String, Price> prices, RecipeScan.Scan scan) {
+    static List<String> applySplitPieces(Map<String, Price> prices, RecipeScan.Scan scan, double sellRatio) {
         Map<String, Price> byId = new HashMap<>();
         for (Price p : prices.values()) {
             if (p.stack != null && isPlain(p.stack)) byId.putIfAbsent(itemId(p.stack), p);
@@ -588,13 +588,16 @@ public final class ShopLoader {
             if (best != Integer.MAX_VALUE && best < p.price) {
                 changed.add(id + " " + p.price + "→" + Math.max(1, best));
                 p.price = Math.max(1, best);
+                // 되파는 값도 새 사는 값의 sellRatio 를 넘지 않게 (원가로 정해 둔 되파는 값 5 G 가 사는 값 5 G 와 같아지던 것 — 3.94.10 시험)
+                double r = sellRatio > 0 ? sellRatio : 0.5;
+                if (p.sellUnit >= 0 && !p.fixedSell) p.sellUnit = Math.min(p.sellUnit, p.price * r);
             }
         }
         return changed;
     }
 
     public static List<String> applySplitPiecesForTest(Map<String, Price> prices, RecipeScan.Scan scan) {
-        return applySplitPieces(prices, scan);
+        return applySplitPieces(prices, scan, 0.5);
     }
 
     public static int appendItems(Path file, String frag) throws IOException {
@@ -794,7 +797,7 @@ public final class ShopLoader {
         }
         if (scan != null) {
             try {
-                List<String> split = applySplitPieces(prices, scan);
+                List<String> split = applySplitPieces(prices, scan, pc.sellRatio);
                 if (!split.isEmpty()) {
                     out.notes.add("자동으로 올린 요리 재료 가운데 상점 물건을 나눈 것(도마로 자르기 등)의 사는 값을 '통째로 사서 나누는 값'으로 내렸습니다: " + String.join(", ", split));
                 }

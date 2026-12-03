@@ -320,8 +320,9 @@ public final class RecipeSolver {
         r.id = id;
         r.type = type;
         r.outputs.add(o);
-        // 바탕 액체(물 · 우유 · 꿀)를 그릇에 담는 따르기는 값을 정하지 않는다: 바닐라 물 · 우유 양동이와 병, 꿀병을 술통으로 다시 만드는 길일 뿐이다
-        if (f.equals("minecraft:water") || cfg.fluidCosts.containsKey(f)) return;
+        // 바탕 액체(물 · 우유 · 꿀)를 그릇에 담는 따르기(우유 양동이 · 우유 병 · 꿀병 …)도 그 액체를 재료로 읽어 둔다. 그 액체를 만드는 조합법은 없어서(술통의 바탕으로는
+        // fluidCosts 의 아이템으로 셈한다) 값을 정하지 않는다. 읽지 않고 건너뛰면 경제 점검이 게임에서 다시 읽으며 그릇만 재료로 보아
+        // 「빈 양동이 450 → 우유 양동이 451 G」처럼 돈이 생기는 길로 잘못 셈했다 (3.94.10 BC-1 시험).
         Ing fi = new Ing();
         fi.alts.add(FLUID + f);
         fi.count = mb / 1000.0;

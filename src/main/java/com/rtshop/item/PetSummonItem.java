@@ -71,6 +71,8 @@ public class PetSummonItem extends Item {
         }
         e.moveTo(at.x, at.y, at.z, p.getYRot() + 180, 0);
         e.addTag(PET_TAG);   // 3.84: 뽑기로 부른 펫 — 마을의 생물 금지(land/ZoneCreatures)에서 빠진다
+        // 3.94.10 (MT-1): 부른 사람을 적어 둔다 — 그 모드가 주인을 제 방식으로 적어도 마을 · 남의 땅에서 내 펫으로 알아보고 타거나 끌 수 있게 (land/Mounts)
+        e.getPersistentData().putUUID(com.rtshop.land.Mounts.OWNER_KEY, p.getUUID());
         if (e instanceof Mob m) {
             m.finalizeSpawn(level, level.getCurrentDifficultyAt(BlockPos.containing(at)), MobSpawnType.SPAWN_EGG, null, null);
             m.setPersistenceRequired();

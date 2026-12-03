@@ -57,6 +57,7 @@ public final class ZoneCreatures {
         if (e.hasCustomName()) return true;
         if (e instanceof OwnableEntity o && o.getOwnerUUID() != null) return true;
         if (e instanceof AbstractHorse h && (h.isTamed() || h.getOwnerUUID() != null)) return true;
+        if (Mounts.claimed(e)) return true;   // 3.94.10 (MT-2): 뽑기 펫 · 누가 처음 탄 탈것(안장 얹은 돼지 · 스트라이더 · 낙타 …)
         if (e instanceof Mob m && m.isLeashed()) return true;
         if (e.isVehicle() || e.isPassenger()) return true;
         if (summoned(e)) return true;
