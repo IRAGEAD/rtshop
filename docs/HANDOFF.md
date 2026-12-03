@@ -123,6 +123,12 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(12-03 오후) 3.94.10 — BC-1 Brewin' And Chewin'** (worklist 「12-03 낮 후속」 BC-1, 작업 가지 v5-next60 · 시험 가지 v5-next60-bc → ci-fullpack-bc, 시험 Test39410).
+  사용자 12:30 "작업이 완료되면 farmer's delight - Brewin and Chewin 모드를 넣었을 때 문제가 발생하지 않는지 확인해줘." → B&C 3.2.1(CurseForge 637808 · 파일 6237884)은
+  전용 서버 · 화면 · 셰이더 모두 정상. 그러나 RT Shop 값 계산이 B&C 의 Create 호환 조합법 **brewinandchewin:emptying/create/milk_bucket (종류 create:emptying)** 을 읽어
+  빈 양동이 원가를 450 → 2 G 로 셈 → 27 품목이 흔들림(양동이 도구 매입가 1/3, 우유 · 물 요리 몇 배, 몰로토프 178 → 649, 속을 채운 감자 원가 496.67).
+  3.65.0 의 `ShopLoader.foreignBannedRoute`(막은 모드 **이름**의 조합법이 다른 모드 물건을 만들면 값 계산에서 뺌)에 **막은 모드의 기계 종류(machineBanned(type))** 도 더함 —
+  조합법 이름이 다른 모드여도. 막은 모드 자신의 물건을 만드는 것은 그대로(그 물건 값을 매기려고).
 - **(12-03 낮) 3.94.9 — DC-7 후속: 읽기 시간 초과** (worklist 「12-03 낮 후속」, 작업 가지 v5-next59, 시험 Test3949 · ClientDhTest 5단계). 3.94.8 성능 측정에서 전용 서버에 들어온 지
   33 초 만에 "Timed out"(서버의 가장 긴 틱 1.7 초). 까닭(CI 점검으로 확인): **Forge 서버의 읽기 시간 초과 = `ServerConnectionListener.READ_TIMEOUT` ← 시스템 속성
   `forge.readTimeout`(기본 30 초, 서버가 연결을 받기 시작할 때 읽음)**. 모드팩의 **Packet Fixer 3.3.2**(packetfixer-3.3.2-1.18-1.20.4-merged, 1.19.4 ~ 1.20.1 몫)는
