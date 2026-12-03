@@ -216,6 +216,8 @@ final class Test3947 {
             boolean[] flowTake = fill(p, level, flow, new ItemStack(Items.BUCKET));
             boolean[] outside = fill(p, level, out, new ItemStack(Items.BUCKET));
             // 겨누고 누르는 쪽 (양동이는 블록을 겨누지 않아도 쓰인다): 물 위에서 내려다보며
+            // 3.94.9: 시험 세계의 씨앗이 돌 때마다 달라, 물 위에 다른 모드의 지형 · 건물 블록이 생기면 눈길이 그 블록에 막혔다 → 위 다섯 칸을 비운다
+            for (int dy = 1; dy <= 5; dy++) level.setBlock(pos.above(dy), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
             p.setPos(pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5);
             p.setXRot(90.0F);
             p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
