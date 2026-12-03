@@ -95,7 +95,25 @@ public final class LandConfig {
      * OP 가 아닌 사람도 놓을 수 있는 블록 (아이템 ID 나 놓이는 블록 ID 가 맞으면). 적는 법은 castleZoneUsable 과 같다.
      * 놓은 사람과 OP 만 다시 부술(집을) 수 있고 (land/ZonePlaced 가 자리와 놓은 사람을 적어 둔다), 쓰기는 castleZoneUsableStorage 대로 누구나.
      */
-    public final List<String> castleZonePlaceable = new ArrayList<>(List.of("kaleidoscope_tavern:*", "starcatcher:*tackle_box"));
+    public final List<String> castleZonePlaceable = new ArrayList<>(List.of("kaleidoscope_tavern:*", TACKLE_BOXES));
+    /**
+     * 3.94.12 (TP-3, 사용자 12-03 21:03 "그런데 tackle box가 마을에 깔리지 않아."): Starcatcher 의 태클 박스는 기본 tackle_box 말고도 염색한 16색
+     * (tackle_box_white … tackle_box_green)이 따로 있다. 3.94.7 의 "starcatcher:*tackle_box" 는 기본 것만 맞아 염색한 것은 놓이지 않았다.
+     * "starcatcher:tackle_box*" = 기본 + 16색 (태클 박스 배 oak_tackle_box_boat … 는 아님).
+     */
+    public static final String TACKLE_BOXES = "starcatcher:tackle_box*";
+    /** 3.94.7 의 옛 기본 줄 — 파일에 이 줄이 있으면 한 번 TACKLE_BOXES 로 바꾼다 (castleZonePlaceableRev 1). */
+    public static final String TACKLE_BOXES_394_7 = "starcatcher:*tackle_box";
+    public static final int ZONE_PLACEABLE_REV = 1;
+
+    /** 3.94.12 (TP-3): 목록의 옛 태클 박스 줄을 새 줄로 (이미 새 줄이 있으면 옛 줄만 뺀다). 바꿨으면 true. */
+    public static boolean migrateTackleBoxes(List<String> l) {
+        int at = l.indexOf(TACKLE_BOXES_394_7);
+        if (at < 0) return false;
+        if (l.contains(TACKLE_BOXES)) l.remove(at);
+        else l.set(at, TACKLE_BOXES);
+        return true;
+    }
     /** 3.94.7 (TP-1): 한 사람이 마을에 놓아 둘 수 있는 그런 블록의 수 (0 = 끝없이). */
     public int castleZonePlaceMax = 48;
     /** 3.82 (사용자 11-28 "마을 안에서만 번지지 않게 해줘"): 성 영역(+ 둘레 1칸)에서는 불이 번지거나 블록을 태우지 않는다 — 불은 첫 틱에 꺼지고
@@ -303,6 +321,17 @@ public final class LandConfig {
                     o.addProperty("castleZoneUsableRev", ZONE_USABLE_REV);
                     Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(o), StandardCharsets.UTF_8);
                 }
+                if (o.has("castleZonePlaceable") && (!o.has("castleZonePlaceableRev") || o.get("castleZonePlaceableRev").getAsInt() < ZONE_PLACEABLE_REV)) {
+                    // 3.94.12 (TP-3): 3.94.7 의 기본 줄(기본 태클 박스만)을 염색한 16색까지 맞는 줄로 — 운영자가 더하거나 뺀 다른 줄은 그대로
+                    if (migrateTackleBoxes(c.castleZonePlaceable)) {
+                        RtShop.LOGGER.info("[rtshop] land.json 의 마을에 놓는 블록 목록을 고쳤습니다: {} → {} (염색한 태클 박스 16색도)", TACKLE_BOXES_394_7, TACKLE_BOXES);
+                    }
+                    JsonArray a = new JsonArray();
+                    c.castleZonePlaceable.forEach(a::add);
+                    o.add("castleZonePlaceable", a);
+                    o.addProperty("castleZonePlaceableRev", ZONE_PLACEABLE_REV);
+                    Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(o), StandardCharsets.UTF_8);
+                }
                 if (o.has("castlePlotPrice") && !o.has("castleZonePlaceable")) {
                     // 3.94.7 (TW-3 · TP-1) 이전 파일: 값은 그대로 두고 마을 물 · 마을에 놓는 블록 설정만 덧붙인다
                     if (!o.has("castleZoneWater")) {
@@ -405,7 +434,7 @@ public final class LandConfig {
 
     static final String WATER_HELP = "castleZoneWater (3.94.7): true 면 성 영역(산 토지 밖)의 물을 누구나 빈 양동이로 길을 수 있습니다. 물은 줄지 않고, 물을 붓는 것은 그대로 막힙니다";
 
-    static final String PLACE_HELP = "castleZonePlaceable (3.94.7): 마을(성 영역, 산 토지 밖)에 OP 가 아닌 사람도 놓을 수 있는 블록 — 기본은 Kaleidoscope Tavern 전부(셰이커 · 술병 · 술통 …)와 Starcatcher 의 태클 박스. "
+    static final String PLACE_HELP = "castleZonePlaceable (3.94.7): 마을(성 영역, 산 토지 밖)에 OP 가 아닌 사람도 놓을 수 있는 블록 — 기본은 Kaleidoscope Tavern 전부(셰이커 · 술병 · 술통 …)와 Starcatcher 의 태클 박스(염색한 16색 포함 — \"starcatcher:tackle_box*\", 3.94.12). "
             + "적는 법은 castleZoneUsable 과 같다 (아이템 ID 나 놓이는 블록 ID). 놓은 사람과 OP 만 다시 부술(집을) 수 있고, 놓은 사람은 보관함(태클 박스)이라도 연다. 남은 castleZoneUsable(Storage) 대로 (Tavern 은 누구나, 태클 박스는 놓은 사람만). "
             + "castleZonePlaceMax: 한 사람이 마을에 놓아 둘 수 있는 수 (0 = 끝없이). 비우면 ([]) 예전처럼 아무것도 놓을 수 없다";
 
@@ -414,6 +443,7 @@ public final class LandConfig {
         JsonArray a = new JsonArray();
         c.castleZonePlaceable.forEach(a::add);
         o.add("castleZonePlaceable", a);
+        o.addProperty("castleZonePlaceableRev", ZONE_PLACEABLE_REV);
         o.addProperty("castleZonePlaceMax", c.castleZonePlaceMax);
     }
 

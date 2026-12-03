@@ -62,7 +62,7 @@
 - 서버는 인증이 안 되는 친구 때문에 online-mode=false 로 돌리고 있어 (닉네임만 알면 누구나 그 사람으로 들어올 수 있다는 것은 들었어 — 친구 문제가 풀리면 true 로 돌릴게, 기록은 3.94.0 이 따라 옮겨 줘).
 - 마을은 MCA Selector 로 새 월드의 같은 좌표에 옮겼어 (방법 · 유의점 docs/town_transplant.md).
 - 오류가 났다는 노란 글(「⚠ 오류를 막았습니다 …」)을 보면 logs/rtshop-errors.log 파일을 줄게. 그 파일로 원인을 찾아 줘.
-- 새 작업은 main 에서 새 가지 v5-next62 를 만들어서 해 줘.
+- 새 작업은 main 에서 새 가지 v5-next63 을 만들어서 해 줘.
 - 기본 시험의 화면 점검에서 늘 나오는 실패 5건(강화 룬 판 1건 · 마법 뽑기 4건)은 모드가 없는 환경이라 생기는 것이니 그대로 둬.
 - 모드팩 전체 시험의 화면 점검은 가끔 한 건이 시간 때문에 떨어져 (12-02 에는 「탈출권을 손에 듦」 · 「진홍의 달」 · 「탈출 뒤에도 세계가 돈다」 가 한 번씩, 12-01 에 「녹인 항해일지」 읽기 창 · 「진홍의 달」 기력 유지가 한 번씩 — 다시 돌리면 통과). 같은 항목이 두 번 연달아 떨어질 때만 원인을 찾아 줘.
 
@@ -88,7 +88,7 @@
 ## 2. 저장소와 올리는 법
 
 - 저장소: GitHub `IRAGEAD/rtshop` (Forge 1.20.1 모드 "RT Shop"). 배포 가지 **main** (v5 는 main 과 같게 맞춰 둠).
-- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만, 3.92.0 = v5-next44, 3.92.1 = v5-next45, 3.92.2 = v5-next46, 3.93.0 = v5-next47, 3.93.1 = v5-next48, 3.93.2 = v5-next49, 3.94.0 = v5-next50, 3.94.1 = v5-next51, 3.94.2 = v5-next52, 3.94.3 = v5-next53, 3.94.4 = v5-next54, 3.94.5 = v5-next55, 3.94.6 = v5-next56, 3.94.7 = v5-next57, 3.94.8 = v5-next58, 3.94.9 = v5-next59, 3.94.10 = v5-next60, 3.94.11 = v5-next61 → 다음은 v5-next62. v5-next59-bc · v5-next60-bc 는 Brewin' And Chewin' 시험용 가지(모드팩 시험 결과를 ci-fullpack-bc 에 올림 — main 에 합치지 않음) v5-test-noextra 는 비교 시험용 가지 — main 에 합치지 않는다).
+- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만, 3.92.0 = v5-next44, 3.92.1 = v5-next45, 3.92.2 = v5-next46, 3.93.0 = v5-next47, 3.93.1 = v5-next48, 3.93.2 = v5-next49, 3.94.0 = v5-next50, 3.94.1 = v5-next51, 3.94.2 = v5-next52, 3.94.3 = v5-next53, 3.94.4 = v5-next54, 3.94.5 = v5-next55, 3.94.6 = v5-next56, 3.94.7 = v5-next57, 3.94.8 = v5-next58, 3.94.9 = v5-next59, 3.94.10 = v5-next60, 3.94.11 = v5-next61, 3.94.12 = v5-next62 → 다음은 v5-next63. v5-next59-bc · v5-next60-bc 는 Brewin' And Chewin' 시험용 가지(모드팩 시험 결과를 ci-fullpack-bc 에 올림 — main 에 합치지 않음) v5-test-noextra 는 비교 시험용 가지 — main 에 합치지 않는다).
   시험이 다 통과하면 `git fetch origin main && git merge-base --is-ancestor FETCH_HEAD HEAD && git push origin HEAD:main` (main 이 조상인지 먼저 확인), 그다음 `git push origin HEAD:v5`.
 - 커밋 메시지 끝에는 그 세션이 알려 주는 귀속 줄(Co-Authored-By …, Claude-Session …)을 붙입니다.
 - **시험(CI)**: `.github/workflows/build.yml` — build(기본 서버·클라이언트 자체 점검, 약 12분) · integration · inspect · fullpack(모드팩 전체에서 점검 + 스크린샷, 약 30~40분).
@@ -129,6 +129,12 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(12-03 밤) 3.94.12 — TP-3 염색한 태클 박스도 마을에** (worklist 「12-03 밤 요청」, 작업 가지 v5-next62, 시험 Test39412). 사용자 21:03 "그런데 tackle box가 마을에 깔리지 않아."
+  까닭: Starcatcher 의 태클 박스는 기본 starcatcher:tackle_box 와 염색한 16색 tackle_box_<색>(white · lime · orange · red · gray · light_gray · black · brown · yellow · pink ·
+  magenta · purple · blue · light_blue · cyan · green)이 따로 있는데, 3.94.7 TP-2 의 land.json castleZonePlaceable 줄 "starcatcher:*tackle_box" 는 기본 것만 맞았다
+  (시험도 기본 것만 봤다). → 기본 줄 `LandConfig.TACKLE_BOXES` = "starcatcher:tackle_box*" (배 *_tackle_box_boat 는 아님). 옛 파일은 `castleZonePlaceableRev`(1)가 없으면
+  켤 때 한 번 `migrateTackleBoxes` — 옛 줄만 새 줄로, 운영자가 더하거나 뺀 다른 줄은 그대로.
+  참고 GA-6 (20:53 "황금 사과를 식당 주인에게 판매할 때의 가격이 아직도 2450") 은 조사 중 사용자가 "아 해결됐어" (21:01) — 고침 없음. 시험 export 는 처음부터 매입가 1,225.
 - **(12-03 저녁) 3.94.11 — MT-2 남은 것: 보스 아이템을 늘 같게** (worklist 「12-03 낮 후속」 끝, 작업 가지 v5-next61, 시험 Test39411).
   ItemPolicy.sampleBosses 가 보스 전리품표를 몇 번 굴려 보는 표본이라 드물게 나오는 것(조각가의 지오맨서 갑옷 · 조각가 지팡이 — 한 번에 2% 쯤)을 켤 때마다 다르게 잡음
   (CI export 마다 mowziesmobs 보스 아이템 4 ~ 9 개, 3.94.10 의 128 번에서도 7 · 8). → `LootRules.possibleItems(server, table)`: 불러온 표를
