@@ -145,6 +145,9 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   Packet Fixer 가 이미 120 초(→ 150 초로). 사용자 서버의 rtshop-disconnects.log 에 「Timed out · 핑 0ms」가 보이면 이것.
   **지켜볼 것**: 같은 실행의 모드팩 화면 시험 끝 무렵 내장 서버가 한 번 크래시 — "Exception ticking world" · StructureCheck.storeFullResults(m_197263_) 의 Long2ObjectOpenHashMap.rehash
   ArrayIndexOutOfBounds (구조물 확인 표를 서버 스레드 밖에서 누가 함께 고친 것). RT Shop 은 서버 스레드에서만 씀. 점검 dc7-structurecheck.txt 로 범인 모드 찾기 → 다시 나면 믹스인으로 표를 동기화.
+  점검 결과(ci-inspect dc7-structurecheck.txt): StructureCheck · 구조물 찾기를 부르는 jar = Distant Horizons(10곳) · Supplementaries(8) · ModernFix(7, 믹스인) · spmovesets(5) ·
+  Integrated API(4, 믹스인) · BOMD · Yung's Better Dungeons · Block Factory's Bosses(2) · Iron's Spells · Mowzie's(1). 지형을 다른 스레드에서 만드는 DH 가 가장 유력.
+  고친다면: 믹스인 설정에 플러그인을 달아 postApply 에서 StructureCheck 의 checkStart · onStructureLoad · incrementReference 등에 ACC_SYNCHRONIZED 를 켜는 것이 가장 덜 위험.
 - **(12-03 낮) 3.94.8 — CK-6 요리사 수고비** (worklist 「12-03 아침 요청」). 사용자 10:01 "요리사의 수고비를 10%쯤 추가하는 것도 작업 목록에 추가해줘." → 물음 두 개에 답한 뒤(한 개 100 G 상한의 까닭 = 3.88 경제 B,
   친구가 적자 = 3.94.7 CK-5 전의 문제) 사용자가 고름(10:2x): 「추천대로 +45% 만」. `JobConfig` jobs.json **5판** — `PARAMS_V5 = {cook, dishSell, 0.35 → 0.45}`(옛 기본값 0.35 그대로인 파일만 옮김,
   서버가 고친 값은 그대로), 기본값 0.45. 한 개 100 G 상한(pricing.json dishBonusCap) · 손요리 마진 · 조리 도구 수고비 · 식당 메뉴 값은 그대로. 경제 점검의 Effects.max 가 jobs.json 을 읽으므로 따로 고칠 것 없음
