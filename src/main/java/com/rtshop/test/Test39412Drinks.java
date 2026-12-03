@@ -405,7 +405,7 @@ final class Test39412Drinks {
         FakePlayer p = at(level, "t39412_stealth", base, 0);
         BlockState old = level.getBlockState(feet);
         List<Mob> made = new ArrayList<>();
-        boolean bossKept = false, plainLost = false, isBoss = false;
+        boolean bossKept = false, plainLost = false, isBoss = false, bossTook = false, plainRefused = false;
         try {
             level.setBlock(feet, Blocks.GRASS.defaultBlockState(), 2);
             p.setShiftKeyDown(true);
@@ -414,8 +414,16 @@ final class Test39412Drinks {
             made.add(boss);
             made.add(plain);
             isBoss = com.rtshop.rules.MobRules.boss(boss) && !com.rtshop.rules.MobRules.boss(plain);
+            // 모드는 은신한 사람을 목표로 잡는 것부터 막는다: 보통 몹은 못 잡고, 보스는 잡는다
             boss.setTarget(p);
             plain.setTarget(p);
+            bossTook = boss.getTarget() == p;
+            plainRefused = plain.getTarget() == null;
+            // 이미 목표로 잡힌 뒤에는 은신 효과가 목표를 풀어 준다: 보통 몹은 풀리고 보스는 그대로
+            plain.setNoAi(true);
+            p.setShiftKeyDown(false);
+            plain.setTarget(p);
+            p.setShiftKeyDown(true);
             fx("grass_stealth").applyEffectTick(p, 0);
             bossKept = boss.getTarget() == p;
             plainLost = plain.getTarget() == null;
@@ -425,7 +433,9 @@ final class Test39412Drinks {
             p.removeAllEffects();
             p.setShiftKeyDown(false);
         }
-        SelfTest.check("3.94.12 CT-1 (with Kaleidoscope Tavern) Grasshopper's hiding in the grass still makes ordinary mobs lose you, but a boss keeps its target",
-                isBoss && bossKept && plainLost, "boss " + isBoss + " boss kept target " + bossKept + " plain lost target " + plainLost);
+        SelfTest.check("3.94.12 CT-1 (with Kaleidoscope Tavern) Grasshopper's hiding in the grass still keeps ordinary mobs from targeting you and makes them lose you, "
+                        + "but a boss can still target you and keeps its target",
+                isBoss && bossTook && plainRefused && bossKept && plainLost,
+                "boss " + isBoss + " boss took target " + bossTook + " plain refused " + plainRefused + " boss kept target " + bossKept + " plain lost target " + plainLost);
     }
 }

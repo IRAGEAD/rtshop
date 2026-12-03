@@ -687,6 +687,41 @@ public final class TavernDrinks {
         if (fromStealth) event.setCanceled(true);
     }
 
+    /**
+     * 모드는 은신한 사람을 목표로 잡는 것 자체도 막는다 (ChangeTargetEvent: 새 목표가 풀숲 은신 + 웅크림 + 풀숲 안이면 취소).
+     * 보스에게는 그 취소를 되돌린다 — 모드와 같은 조건일 때만 (다른 까닭의 취소는 그대로).
+     */
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
+    public static void onTargetLast(LivingChangeTargetEvent event) {
+        try {
+            onTargetLast$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("TavernDrinks.onTargetLast", rtshop$t);
+        }
+    }
+
+    private static void onTargetLast$safe(LivingChangeTargetEvent event) {
+        if (!event.isCanceled() || !(event.getNewTarget() instanceof Player p) || !(event.getEntity() instanceof Mob mob) || mob.level().isClientSide) return;
+        if (!p.isShiftKeyDown() || !on() || !get().stealthBossesIgnore) return;
+        MobEffect st = effect(STEALTH);
+        if (st == null || !p.hasEffect(st) || !inStealthPlant(p) || !com.rtshop.rules.MobRules.boss(mob)) return;
+        event.setCanceled(false);
+        stealthBossKept++;
+    }
+
+    public static int stealthBossKept;
+    public static final TagKey<Block> STEALTH_PLANTS = TagKey.create(Registries.BLOCK, rl("grass_stealth_plants"));
+
+    /** 모드의 GrassStealthEffect.notInGrassStealthPlant 의 반대 (발 · 머리 자리 가운데 하나가 은신 풀숲 · 다 자란 작물). */
+    static boolean inStealthPlant(LivingEntity e) {
+        BlockPos pos = e.blockPosition();
+        for (BlockPos q : new BlockPos[]{pos, pos.above()}) {
+            BlockState s = e.level().getBlockState(q);
+            if (s.getBlock() instanceof net.minecraft.world.level.block.CropBlock crop ? crop.isMaxAge(s) : s.is(STEALTH_PLANTS)) return true;
+        }
+        return false;
+    }
+
     // ------------------------------------------------------------------ 놋쇠 심장 · 뎁스 차지 (타는 열기)
 
     private static final Set<UUID> SPRINT_OFF = new HashSet<>();
