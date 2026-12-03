@@ -127,6 +127,11 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(12-03 저녁) 3.94.11 — MT-2 남은 것: 보스 아이템을 늘 같게** (worklist 「12-03 낮 후속」 끝, 작업 가지 v5-next61, 시험 Test39411).
+  ItemPolicy.sampleBosses 가 보스 전리품표를 몇 번 굴려 보는 표본이라 드물게 나오는 것(조각가의 지오맨서 갑옷 · 조각가 지팡이 — 한 번에 2% 쯤)을 켤 때마다 다르게 잡음
+  (CI export 마다 mowziesmobs 보스 아이템 4 ~ 9 개, 3.94.10 의 128 번에서도 7 · 8). → `LootRules.possibleItems(server, table)`: 불러온 표를
+  Deserializers.createLootTableSerializer() 의 Gson 으로 JSON 으로 바꾸고(안 되면 데이터 팩의 loot_tables/*.json) minecraft:item · minecraft:loot_table(따라감) ·
+  minecraft:tag 를 모음(conditions · functions 는 건너뜀). 보스 표와 '같은 모드의 다른 몹 · 상자 표'(2단계) 모두 구조로, 못 읽으면 표본. ItemPolicy.recountBossDropsForTest.
 - **(12-03 오후) 3.94.10 — BC-1 Brewin' And Chewin'** (worklist 「12-03 낮 후속」 BC-1, 작업 가지 v5-next60 · 시험 가지 v5-next60-bc → ci-fullpack-bc, 시험 Test39410).
   사용자 12:30 "작업이 완료되면 farmer's delight - Brewin and Chewin 모드를 넣었을 때 문제가 발생하지 않는지 확인해줘." → B&C 3.2.1(CurseForge 637808 · 파일 6237884)은
   전용 서버 · 화면 · 셰이더 모두 정상. 그러나 RT Shop 값 계산이 B&C 의 Create 호환 조합법 **brewinandchewin:emptying/create/milk_bucket (종류 create:emptying)** 을 읽어

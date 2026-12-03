@@ -472,6 +472,98 @@ public class LootRules extends LootModifier {
         public int min = Integer.MAX_VALUE, max;
     }
 
+    // ------------------------------------------------------------------ 3.94.11: 전리품표가 낼 수 있는 것 전부 (구조로 읽기)
+
+    /**
+     * 3.94.11 (MT-2 검토의 남은 것): 전리품표가 낼 수 있는 아이템 ID 전부 — 표본(몇 번 굴려 보기)이 아니라 표의 구조를 따라가므로 늘 같다.
+     * 불러온 표(다른 모드가 LootTableLoadEvent 로 더한 칸 포함)를 Gson 으로 JSON 으로 바꾸고, 안 되면 데이터 팩의 JSON 파일을 읽어
+     * minecraft:item(이름) · minecraft:loot_table(그 표를 따라감) · minecraft:tag(그 태그의 아이템)를 모은다. 전역 전리품 변경(GLM)은 넣지 않는다 (표본 raw 와 같음).
+     * 표를 못 읽으면 null.
+     */
+    public static Set<String> possibleItems(MinecraftServer server, ResourceLocation table) {
+        Set<String> out = new LinkedHashSet<>();
+        java.util.Set<ResourceLocation> seen = new java.util.HashSet<>();
+        seen.add(table);
+        return walkTable(server, table, out, seen, 0) ? out : null;
+    }
+
+    private static boolean walkTable(MinecraftServer server, ResourceLocation table, Set<String> out, java.util.Set<ResourceLocation> seen, int depth) {
+        JsonElement json = tableJson(server, table);
+        if (json == null) return false;
+        walkLoot(server, json, out, seen, depth);
+        return true;
+    }
+
+    /** 표의 JSON: 불러온 표를 Gson 으로 바꾼 것, 안 되면 데이터 팩의 파일. 둘 다 안 되면 null. */
+    static JsonElement tableJson(MinecraftServer server, ResourceLocation table) {
+        try {
+            LootTable lt = server.getLootData().getLootTable(table);
+            if (lt != null && lt != LootTable.EMPTY) {
+                JsonElement j = net.minecraft.world.level.storage.loot.Deserializers.createLootTableSerializer().create().toJsonTree(lt);
+                if (j != null && j.isJsonObject()) return j;
+            }
+        } catch (Throwable ignored) {
+            // 모드의 항목 · 함수가 JSON 으로 바뀌지 않으면 파일로
+        }
+        try {
+            ResourceLocation file = new ResourceLocation(table.getNamespace(), "loot_tables/" + table.getPath() + ".json");
+            java.util.Optional<net.minecraft.server.packs.resources.Resource> r = server.getResourceManager().getResource(file);
+            if (r.isEmpty()) return null;
+            try (java.io.Reader rd = r.get().openAsReader()) {
+                return JsonParser.parseReader(rd);
+            }
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private static void walkLoot(MinecraftServer server, JsonElement el, Set<String> out, java.util.Set<ResourceLocation> seen, int depth) {
+        if (el == null || depth > 8) return;
+        if (el.isJsonArray()) {
+            for (JsonElement c : el.getAsJsonArray()) walkLoot(server, c, out, seen, depth);
+            return;
+        }
+        if (!el.isJsonObject()) return;
+        JsonObject o = el.getAsJsonObject();
+        String type = o.has("type") && o.get("type").isJsonPrimitive() ? o.get("type").getAsString() : "";
+        if (!type.isEmpty() && type.indexOf(':') < 0) type = "minecraft:" + type;
+        String name = o.has("name") && o.get("name").isJsonPrimitive() ? o.get("name").getAsString() : null;
+        if (name != null) {
+            switch (type) {
+                case "minecraft:item" -> {
+                    ResourceLocation id = ResourceLocation.tryParse(name);
+                    if (id != null) out.add(id.toString());
+                }
+                case "minecraft:loot_table" -> {
+                    ResourceLocation id = ResourceLocation.tryParse(name);
+                    if (id != null && seen.add(id)) walkTable(server, id, out, seen, depth + 1);
+                }
+                case "minecraft:tag" -> {
+                    try {
+                        ResourceLocation tag = ResourceLocation.tryParse(name);
+                        var tags = ForgeRegistries.ITEMS.tags();
+                        if (tag != null && tags != null) {
+                            for (Item it : tags.getTag(net.minecraft.tags.ItemTags.create(tag))) {
+                                ResourceLocation id = ForgeRegistries.ITEMS.getKey(it);
+                                if (id != null) out.add(id.toString());
+                            }
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                }
+                default -> {
+                }
+            }
+        }
+        // 칸 안의 칸(풀 · 항목 · 묶음 항목의 children)을 따라간다. 조건(conditions)과 함수(functions)는 떨어뜨리는 물건이 아니다
+        for (Map.Entry<String, JsonElement> e : o.entrySet()) {
+            String k = e.getKey();
+            if (k.equals("conditions") || k.equals("functions") || k.equals("predicate") || k.equals("term") || k.equals("terms")) continue;
+            JsonElement v = e.getValue();
+            if (v.isJsonArray() || v.isJsonObject()) walkLoot(server, v, out, seen, depth);
+        }
+    }
+
     /** 전리품표를 n번 열어 본 결과: 아이템 -> 나온 횟수·개수. raw = 규칙 적용 전(원래), 아니면 적용 후(다른 모드 규칙 포함). */
     public static Map<String, Stat> sample(ServerLevel level, ResourceLocation table, int n, boolean raw) {
         return sample(level, table, n, raw, null);

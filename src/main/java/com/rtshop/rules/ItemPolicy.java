@@ -1070,8 +1070,16 @@ public final class ItemPolicy {
         sampledKey = "";
     }
 
-    /** 보스 전리품 표를 굴려 보는 횟수 (3.94.10: 24 → 128). */
+    /** 시험용 (3.94.11): 보스 전리품을 처음부터 다시 센 결과 (bossMods 의 통째 보스 아이템은 빼고). */
+    public static Set<Item> recountBossDropsForTest(MinecraftServer server) {
+        forgetSampled();
+        return sampledBossDrops(server, Set.of(), st().c.bossMods);
+    }
+
+    /** 보스 전리품 표를 굴려 보는 횟수 (3.94.10: 24 → 128) — 3.94.11 부터는 표의 구조를 못 읽을 때만. */
     public static final int BOSS_ROLLS = 128;
+    /** 점검용: 구조로 읽은 보스 표 수. */
+    public static volatile int structuralForTest;
 
     private static void sampleBosses(MinecraftServer server, Set<Item> out) {
         State s = st();
@@ -1100,9 +1108,11 @@ public final class ItemPolicy {
                 if (type == null || rl.getNamespace().equals("minecraft") || s.c.bossMods.contains(rl.getNamespace())) continue;
                 bossTables.add(type.getDefaultLootTable());
                 // 3.94.10 (MT-2 검토): 24 번만 굴리면 드물게 나오는 조각(조각가의 지오맨서 갑옷 · 지팡이)을 켤 때마다 다르게 놓쳐, 그 물건이 대장장이 상점에
-                // 올랐다 빠졌다 했다 (CI 두 번의 export 가 서로 달랐음) → 128 번 (한 번에 1/8 로 나오는 것도 놓칠 확률 1e-7)
-                Map<String, LootRules.Stat> got = LootRules.sample(server.overworld(), type.getDefaultLootTable(), BOSS_ROLLS, true);
-                for (String key : got.keySet()) {
+                // 올랐다 빠졌다 했다 (CI 두 번의 export 가 서로 달랐음) → 128 번. 3.94.11: 그래도 흔들려(한 번에 2% 쯤) 표의 구조를 읽는다 — 늘 같다. 못 읽으면 표본.
+                Set<String> keys = LootRules.possibleItems(server, type.getDefaultLootTable());
+                if (keys == null) keys = LootRules.sample(server.overworld(), type.getDefaultLootTable(), BOSS_ROLLS, true).keySet();
+                else structuralForTest++;
+                for (String key : keys) {
                     ResourceLocation iid = ResourceLocation.tryParse(key);
                     if (iid == null || !iid.getNamespace().equals(rl.getNamespace())) continue;
                     Item item = ForgeRegistries.ITEMS.getValue(iid);
@@ -1121,13 +1131,16 @@ public final class ItemPolicy {
                 if (cand == null || cand.isEmpty() || bossTables.contains(table)) continue;
                 String path = table.getPath();
                 if (!path.startsWith("entities/") && !path.startsWith("chests/")) continue;
-                Map<String, LootRules.Stat> got;
-                try {
-                    got = LootRules.sample(server.overworld(), table, 12, true);
-                } catch (Throwable t) {
-                    continue;
+                // 3.94.11: 이것도 구조로 (12 번 굴리기는 드물게 나오는 것을 켤 때마다 다르게 놓쳤다). 못 읽으면 표본
+                Set<String> got = LootRules.possibleItems(server, table);
+                if (got == null) {
+                    try {
+                        got = LootRules.sample(server.overworld(), table, 12, true).keySet();
+                    } catch (Throwable t) {
+                        continue;
+                    }
                 }
-                for (String key : got.keySet()) {
+                for (String key : got) {
                     ResourceLocation iid = ResourceLocation.tryParse(key);
                     Item item = iid == null ? null : ForgeRegistries.ITEMS.getValue(iid);
                     if (item != null) cand.remove(item);
