@@ -3586,7 +3586,7 @@ final class ClientSelfTest2 {
         });
         // 3.94.12 (CR-1): 게임 화면 멈춤 기록기 — 화면 스레드를 3.2초 붙잡으면(기준을 1.5초로 낮춤) 기록이 남고, 풀리면 한 줄 더
         add(mc -> {
-            FREEZE_BEFORE_39412 = com.rtshop.stats.FreezeWatch.REPORTS_FOR_TEST.size();
+            ClientSelfTest2.FREEZE_BEFORE_39412 = com.rtshop.stats.FreezeWatch.REPORTS_FOR_TEST.size();
             com.rtshop.stats.FreezeWatch.lastResolvedForTest = "";
             com.rtshop.stats.FreezeWatch.setThresholdForTest(1500);
             com.rtshop.stats.FreezeWatch.stallForTest(3200);
@@ -3594,7 +3594,7 @@ final class ClientSelfTest2 {
         });
         add(mc -> {
             java.util.List<String> got = com.rtshop.stats.FreezeWatch.REPORTS_FOR_TEST;
-            String rep = got.size() > FREEZE_BEFORE_39412 ? got.get(got.size() - 1) : "";
+            String rep = got.size() > ClientSelfTest2.FREEZE_BEFORE_39412 ? got.get(got.size() - 1) : "";
             String res = com.rtshop.stats.FreezeWatch.lastResolvedForTest;
             com.rtshop.stats.FreezeWatch.setThresholdForTest(com.rtshop.stats.FreezeWatch.DEFAULT_MS);
             String file = "";

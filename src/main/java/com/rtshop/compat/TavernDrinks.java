@@ -441,7 +441,7 @@ public final class TavernDrinks {
         if (fx.contains(SHRIEK)) {
             s.shriek = true;
             if (c.shriekSparesPlayersAndNpcs) {
-                for (LivingEntity e : sp.level().getEntitiesOfClass(LivingEntity.class, sp.getBoundingBox().inflate(34), e -> e != sp && spared(e))) {
+                for (LivingEntity e : sp.level().getEntitiesOfClass(LivingEntity.class, sp.getBoundingBox().inflate(34), x -> x != sp && spared(x))) {
                     s.spared.add(new Object[]{e, e.getDeltaMovement(), e.hurtMarked});
                 }
             }
