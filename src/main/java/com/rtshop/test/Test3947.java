@@ -632,10 +632,10 @@ final class Test3947 {
             com.rtshop.shop.Restaurant.reloadConfig();
         }
         pc = PricingConfig.get();
-        check("3.94.7 CK-5 the cook sells hand-cooked dishes for +35% (at most 100 G an item) and the restaurant adds 10%; older files with the old defaults "
+        check("3.94.7 CK-5 the cook sells hand-cooked dishes for +45% (3.94.8 CK-6, was 35%; at most 100 G an item) and the restaurant adds 10%; older files with the old defaults "
                         + "(20%, 50 G, 5%) move to the new numbers, a value the server changed stays",
-                Math.abs(dishSell - 0.35) < 1e-9 && Math.abs(pc.dishBonusCap - 100) < 1e-9 && Math.abs(com.rtshop.shop.Restaurant.config().bonus - 0.10) < 1e-9
-                        && moved >= 1 && Math.abs(up.job("cook").param("dishSell", 0) - 0.35) < 1e-9 && Math.abs(edited.job("cook").param("dishSell", 0) - 0.25) < 1e-9
+                Math.abs(dishSell - 0.45) < 1e-9 && Math.abs(pc.dishBonusCap - 100) < 1e-9 && Math.abs(com.rtshop.shop.Restaurant.config().bonus - 0.10) < 1e-9
+                        && moved >= 1 && Math.abs(up.job("cook").param("dishSell", 0) - 0.45) < 1e-9 && Math.abs(edited.job("cook").param("dishSell", 0) - 0.25) < 1e-9
                         && Math.abs(movedCap - 100) < 1e-9 && wroteKeys && Math.abs(movedBonus - 0.10) < 1e-9
                         && Math.abs(ShopServer.dishBonus(400, 0.35) - 100) < 1e-9 && Math.abs(ShopServer.dishBonus(100, 0.35) - 35) < 1e-9,
                 "dishSell " + dishSell + " cap " + pc.dishBonusCap + " restaurant " + com.rtshop.shop.Restaurant.config().bonus + " moved " + moved + "/" + up.job("cook").param("dishSell", 0)

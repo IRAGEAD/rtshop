@@ -35,9 +35,11 @@ public final class JobConfig {
      * {직업, 수치, 옛 기본값, 새 기본값}
      */
     /** 2 (3.67.0): 생활 직업 수치. 3 (3.87): 전투 직업의 "주문"(magic) 벌칙을 없앤다 — 마법사가 아니면 모두 고른 대로 60% (M-67 ③ 가). */
-    public static final int PARAMS_VERSION = 4;
+    public static final int PARAMS_VERSION = 5;
     /** 4 (3.94.7 CK-5, 사용자 12-03 02:39 "요리사 … 수입이 너무 적고 적자가 나기 쉬운 구조" → 고른 것 「+35% · 상한 100 · 식당 +10%」): 요리사 손요리 판매 +20% → +35%. */
     private static final Object[][] PARAMS_V4 = {{"cook", "dishSell", 0.20, 0.35}};
+    /** 5 (3.94.8 CK-6, 사용자 12-03 10:01 "요리사의 수고비를 10%쯤 추가" → 고른 것 「추천대로 +45% 만」): 요리사 손요리 판매 +35% → +45% (한 개 100 G 상한은 그대로). */
+    private static final Object[][] PARAMS_V5 = {{"cook", "dishSell", 0.35, 0.45}};
     private static final Object[][] PARAMS_V2 = {{"farmer", "starUp", 0.20, 0.35}, {"farmer", "extraHarvest", 0.10, 0.20}, {"cook", "dishSell", 0.28, 0.20}};
     /** 3.87 (사용자 11-29 09:51 "마법사가 아닌 직업의 주문 위력은 마법과 관련한 예전 벌칙을 없애서 모두 60%로 고정해줘"): 옛 기본 주문 벌칙 (이 값 그대로면 지운다). */
     private static final Object[][] MAGIC_V3 = {{"swordsman", -0.15}, {"warrior", -0.20}, {"tank", -0.15}, {"archer", -0.10}};
@@ -239,7 +241,7 @@ public final class JobConfig {
         add(def("farmer", LIFE, "농부", "minecraft:iron_hoe", p("starUp", 0.35, "extraHarvest", 0.20), p()));
         add(def("fisher", LIFE, "어부", "minecraft:fishing_rod", p("fishSell", 0.20, "extraFish", 0.10), p()));
         add(def("miner", LIFE, "광부", "minecraft:iron_pickaxe", p("mineSpeed", 0.15, "extraOre", 0.10, "oreSell", 0.20), p()));
-        add(def("cook", LIFE, "요리사", "minecraft:cooked_beef", p("foodBonus", 0.20, "dishSell", 0.35), p()));
+        add(def("cook", LIFE, "요리사", "minecraft:cooked_beef", p("foodBonus", 0.20, "dishSell", 0.45), p()));
         // 3.76.0 ④ 히든 직업 (생활 칸): 숨은 퀘스트로 표식(unlock_job_<id>)을 얻은 사람에게만 직업 안내인의 목록에 보인다
         add(def("forger", LIFE, "위조자", "rtshop:forger_kit", p("forgeSkill", 0.15, "forgeDaily", 3), p()), true);
         add(def("investigator", LIFE, "조사관", "rtshop:appraisal_loupe", p("inspectSkill", 0.25), p()), true);
@@ -494,6 +496,16 @@ public final class JobConfig {
         }
         if (from < 4) {
             for (Object[] u : PARAMS_V4) {
+                JobDef d = jobs.get((String) u[0]);
+                Double cur = d == null ? null : d.params.get((String) u[1]);
+                if (cur != null && Math.abs(cur - (Double) u[2]) < 1e-9) {
+                    d.params.put((String) u[1], (Double) u[3]);
+                    n++;
+                }
+            }
+        }
+        if (from < 5) {
+            for (Object[] u : PARAMS_V5) {
                 JobDef d = jobs.get((String) u[0]);
                 Double cur = d == null ? null : d.params.get((String) u[1]);
                 if (cur != null && Math.abs(cur - (Double) u[2]) < 1e-9) {
