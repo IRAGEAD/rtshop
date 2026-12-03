@@ -558,6 +558,21 @@ jobs:
           python3 .github/scripts/inspect_3948.py packcache /tmp/inspect/economy-3948-lumps.txt "charcoal_lump,coal_lump" "" || true
           python3 .github/scripts/inspect_recipes.py packcache "minecraft:ancient_debris,minecraft:netherite_scrap,spelunkery:rough_diamond,spelunkery:rough_cinnabar,spelunkery:cinnabar,minecraft:diamond,minecraft:lapis_lazuli,minecraft:coal,minecraft:charcoal,minecraft:gunpowder,minecraft:scute,starcatcher:steady_bobber,starcatcher:sculk_bait,minecraft:emerald,minecraft:arrow,minecraft:firework_rocket,minecraft:spectral_arrow,minecraft:magenta_dye" > /tmp/inspect/economy-exempt-recipes.txt 2>&1 || true
           ls packcache | grep -i "sell" >> /tmp/inspect/economy-3948.txt || true
+      - name: Inspect who touches StructureCheck (3.94.9 DC-7, crash "Exception ticking world" in Long2ObjectOpenHashMap.rehash)
+        run: |
+          mkdir -p /tmp/inspect
+          # 3.94.9: 모드팩 화면 시험의 내장 서버가 StructureCheck.storeFullResults 에서 한 번 크래시(두 스레드가 같은 표를 동시에 고친 흔적).
+          # 어느 모드가 StructureCheck · checkStructurePresence · findNearestMapStructure 를 건드리는지 (믹스인 대상 · 호출)
+          {
+            for J in packcache/*.jar; do
+              hit=""
+              for m in $(unzip -l "$J" 2>/dev/null | awk '{print $4}' | grep -E "mixins?.*\.json$|\.mixins\.json$" | head -n 12); do
+                if unzip -p "$J" "$m" 2>/dev/null | grep -q -E "StructureCheck|StructureManager|StructureFeatureManager"; then hit="$hit $m"; fi
+              done
+              calls=$(unzip -p "$J" '*.class' 2>/dev/null | grep -a -c -E "m_220494_|checkStructurePresence|m_223037_|findNearestMapStructure|StructureCheck" || true)
+              if [ -n "$hit" ] || [ "${calls:-0}" != "0" ]; then echo "== $(basename "$J") mixin-configs:${hit:- -} calls:$calls"; fi
+            done
+          } > /tmp/inspect/dc7-structurecheck.txt 2>&1 || true
       - name: Inspect voicecmd logout (3.94.8 DC-7)
         run: |
           mkdir -p /tmp/inspect
