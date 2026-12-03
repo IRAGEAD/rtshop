@@ -156,7 +156,14 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   매듭은 묶은 사람만(태그 없는 옛 매듭은 묶인 생물이 모두 내 것이면) 오른쪽 클릭 · 때리기로 풂 — 바닐라처럼 끈을 떨어뜨리지 않고 묶인 생물을 다시 내 끈에(Mounts.untie).
   ④ 내 배 · 수레(생물이 아닌 탈것)는 때려서 거둠. 내 생물은 내 것이어도 때리기 그대로 막음. ⑤ 마을에서 누구나 쓰도록 정한 블록 목록(castleZoneUsable · Storage — 카지노 · 의자 모드)에
   맞는 종류의 엔티티는 오른쪽 클릭 됨(때리기는 막힘, 갑옷 거치대 제외). ⑥ 이야기 동료(CompanionEntity)는 NPC 처럼 보호하지 않음(말 걸기).
-  남의 펫 · 주인 없는 마을 생물(이름표) · 남이 묶은 매듭 · 남의 배는 그대로. 점검: 뽑기의 모든 펫이 부른 사람의 것인지(3.94.10 전에 부른 펫 중 주인을 못 알아보는 종류는 시험 자세히에).
+  남의 펫 · 주인 없는 마을 생물(이름표) · 남이 묶은 매듭 · 남의 배는 그대로.
+  첫 시험(run 47056103863 · 47056107881)에서 더 잡힌 것: ⓐ **Fantasy Mounts 펫 25종**은 그 모드가 주인을 바닐라 방식으로 남기지 않아 3.94.10 전에 부른 펫을 못 알아봄 →
+  주인 찾기를 넓힘(이름에 owner · tamer · summoner 가 든 메서드, 이름에 owner · tamer 가 든 저장 칸 · 한 단계 안쪽 · xxxMost/Least)과, 그래도 모르면 뽑기 펫(rtshop_pet 태그)은
+  **먼저 손댄 사람의 것**으로 적음(보통 함께 다니는 주인). 시험이 못 알아본 종류의 메서드 · 저장 칸을 info 로 남김(owner hints). ⓑ **Quark 폭스하운드**(펫 뽑기에 있음)는
+  Enemy 라 땅 보호도 PvP 펫 보호(PetGuard.pet)도 받지 않았음 → 길들인 Enemy(PetGuard.tamedEnemy)는 펫으로. ⓒ 치즈 조각을 나눈 값으로 내리면 「완제품」 표시를 지움
+  (사서 쓰는 기본 재료 — 「원가보다 싸게 파는 음식」 점검). ⓓ 보스 전리품 판별(ItemPolicy.sampleBosses)이 24 번만 굴려 조각가의 지오맨서 갑옷 · 지팡이가 켤 때마다
+  대장장이 상점에 올랐다 빠졌다 함 → 128 번(BOSS_ROLLS). Iron's Spells 소환수(유령 말)는 getSummoner 로 부른 사람을 알아봄.
+  참고(바꾸지 않음): B&C 를 넣으면 거북 알이 식품 상인에 20 G 로 오름 — 드레드 노그(B&C 술) 재료라 autoListFoodIngredients 가 올림. 빼려면 food.json 의 exclude.
 - **(12-03 낮) 3.94.9 — DC-7 후속: 읽기 시간 초과** (worklist 「12-03 낮 후속」, 작업 가지 v5-next59, 시험 Test3949 · ClientDhTest 5단계). 3.94.8 성능 측정에서 전용 서버에 들어온 지
   33 초 만에 "Timed out"(서버의 가장 긴 틱 1.7 초). 까닭(CI 점검으로 확인): **Forge 서버의 읽기 시간 초과 = `ServerConnectionListener.READ_TIMEOUT` ← 시스템 속성
   `forge.readTimeout`(기본 30 초, 서버가 연결을 받기 시작할 때 읽음)**. 모드팩의 **Packet Fixer 3.3.2**(packetfixer-3.3.2-1.18-1.20.4-merged, 1.19.4 ~ 1.20.1 몫)는

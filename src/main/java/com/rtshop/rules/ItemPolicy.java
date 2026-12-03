@@ -1070,6 +1070,9 @@ public final class ItemPolicy {
         sampledKey = "";
     }
 
+    /** 보스 전리품 표를 굴려 보는 횟수 (3.94.10: 24 → 128). */
+    public static final int BOSS_ROLLS = 128;
+
     private static void sampleBosses(MinecraftServer server, Set<Item> out) {
         State s = st();
         Set<String> ids = new LinkedHashSet<>();
@@ -1096,7 +1099,9 @@ public final class ItemPolicy {
                 EntityType<?> type = rl == null || !ForgeRegistries.ENTITY_TYPES.containsKey(rl) ? null : ForgeRegistries.ENTITY_TYPES.getValue(rl);
                 if (type == null || rl.getNamespace().equals("minecraft") || s.c.bossMods.contains(rl.getNamespace())) continue;
                 bossTables.add(type.getDefaultLootTable());
-                Map<String, LootRules.Stat> got = LootRules.sample(server.overworld(), type.getDefaultLootTable(), 24, true);
+                // 3.94.10 (MT-2 검토): 24 번만 굴리면 드물게 나오는 조각(조각가의 지오맨서 갑옷 · 지팡이)을 켤 때마다 다르게 놓쳐, 그 물건이 대장장이 상점에
+                // 올랐다 빠졌다 했다 (CI 두 번의 export 가 서로 달랐음) → 128 번 (한 번에 1/8 로 나오는 것도 놓칠 확률 1e-7)
+                Map<String, LootRules.Stat> got = LootRules.sample(server.overworld(), type.getDefaultLootTable(), BOSS_ROLLS, true);
                 for (String key : got.keySet()) {
                     ResourceLocation iid = ResourceLocation.tryParse(key);
                     if (iid == null || !iid.getNamespace().equals(rl.getNamespace())) continue;

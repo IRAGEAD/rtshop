@@ -51,7 +51,9 @@ public final class PetGuard {
 
     /** 주인이 있는 펫인가 (몬스터 · 소환수 · 플레이어는 아니다). */
     public static boolean pet(Entity e) {
-        if (!(e instanceof LivingEntity) || e instanceof Player || e instanceof Enemy) return false;
+        if (!(e instanceof LivingEntity) || e instanceof Player) return false;
+        // 3.94.10 (MT-2 검토): 몬스터 종류라도 길들인 것(Quark 의 폭스하운드 — 펫 뽑기에 있음)은 펫이다 (빈사 · 남이 못 때림)
+        if (e instanceof Enemy && !tamedEnemy(e)) return false;
         if (!(e instanceof OwnableEntity o)) return false;
         try {
             if (o.getOwnerUUID() == null) return false;
@@ -59,6 +61,15 @@ public final class PetGuard {
             return false;
         }
         return !e.getClass().getName().toLowerCase(java.util.Locale.ROOT).contains("summon");
+    }
+
+    /** 몬스터 종류(Enemy)지만 길들여 주인이 있는가 (Quark 의 폭스하운드처럼 늑대에서 나온 펫). */
+    public static boolean tamedEnemy(Entity e) {
+        try {
+            return e instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame() && t.getOwnerUUID() != null;
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     public static UUID owner(Entity e) {

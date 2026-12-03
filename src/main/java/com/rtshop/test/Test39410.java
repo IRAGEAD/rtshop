@@ -228,7 +228,7 @@ final class Test39410 {
                     vehicles, vdetail);
             // ⑨ 펫 뽑기의 모든 펫: 부른 사람의 것 (새로 부른 것은 표시로, 표시가 없는 3.94.10 전 펫은 그 모드의 주인 자료로)
             com.rtshop.gacha.GachaConfig c = com.rtshop.gacha.GachaConfig.get();
-            List<String> newFails = new java.util.ArrayList<>(), oldFails = new java.util.ArrayList<>();
+            List<String> newFails = new java.util.ArrayList<>(), oldFails = new java.util.ArrayList<>(), firstTouch = new java.util.ArrayList<>();
             int tested = 0;
             for (com.rtshop.gacha.GachaConfig.Entry e : c.pool("pet")) {
                 if (com.rtshop.gacha.Gacha.isShardEntry(e)) continue;
@@ -239,11 +239,18 @@ final class Test39410 {
                 tested++;
                 if (!com.rtshop.land.Mounts.mine(a, pet) || com.rtshop.land.Mounts.mine(b, pet) || useBlocked(a, pet) || !useBlocked(b, pet)) newFails.add(e.entity);
                 pet.getPersistentData().remove(com.rtshop.land.Mounts.OWNER_KEY);
-                if (!a.getUUID().equals(com.rtshop.land.Mounts.ownerOf(pet))) oldFails.add(e.entity);
+                if (!a.getUUID().equals(com.rtshop.land.Mounts.ownerOf(pet))) {
+                    // 3.94.10 전에 부른 펫인데 그 모드의 주인 자료를 못 읽음 → 먼저 손댄 사람(a)의 것이 되고, 그다음 b 는 막힘
+                    if (firstTouch.size() < 2) SelfTest.info("3.94.10 MT-1 owner hints for " + e.entity + ": " + com.rtshop.land.Mounts.ownerHints(pet));
+                    firstTouch.add(e.entity);
+                    if (useBlocked(a, pet) || !useBlocked(b, pet)) oldFails.add(e.entity);
+                }
                 pet.discard();
             }
-            SelfTest.check("3.94.10 MT-1 every pet from the pet gacha counts as the summoner's own in the town (" + tested + " pets; summoned before 3.94.10 and not recognised: "
-                            + oldFails.size() + ")", newFails.isEmpty(), "new " + newFails + " | before 3.94.10 " + oldFails);
+            // 3.94.10 전에 부른 펫(표시 없음)도 마을에서 주인이 탈 수 있어야 한다 — 사용자의 지금 펫이 타지는지가 이 요청의 뜻
+            SelfTest.check("3.94.10 MT-1 every pet from the pet gacha counts as the summoner's own in the town, also those summoned before 3.94.10 (" + tested + " pets; "
+                            + firstTouch.size() + " old ones whose mod keeps no owner become the first toucher's)",
+                    newFails.isEmpty() && oldFails.isEmpty(), "new " + newFails + " | before 3.94.10 " + oldFails + " | first touch " + firstTouch);
         } finally {
             a.stopRiding();
             b.stopRiding();
