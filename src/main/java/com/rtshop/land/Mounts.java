@@ -77,7 +77,18 @@ public final class Mounts {
         if (p == null || e == null || e instanceof Player) return false;
         if (p.getVehicle() == e || e.hasPassenger(p)) return true;
         UUID o = ownerOf(e);
+        if (o == null && legacyPet(e)) {
+            // 3.94.10 전에 뽑기로 부른 펫인데 그 모드가 주인을 어디에도 남기지 않았다: 먼저 손댄 사람(보통 그 펫과 함께 다니는 주인)의 것으로 적는다
+            e.getPersistentData().putUUID(OWNER_KEY, p.getUUID());
+            claimedForTest++;
+            return true;
+        }
         return o != null && o.equals(p.getUUID());
+    }
+
+    /** 펫 뽑기로 부른 펫인가 (3.84 부터 붙는 태그). */
+    static boolean legacyPet(Entity e) {
+        return e instanceof LivingEntity && e.getTags().contains(com.rtshop.item.PetSummonItem.PET_TAG);
     }
 
     /**
@@ -115,7 +126,8 @@ public final class Mounts {
     }
 
     private static final Map<Class<?>, Method[]> OWNER_METHODS = new ConcurrentHashMap<>();
-    private static final String[] OWNER_NAMES = {"getOwnerUUID", "getOwnerId", "getOwnerUuid", "getOwner"};
+    /** getSummoner: Iron's Spells 의 소환수(유령 말 등 — MagicSummon)는 부른 사람을 이렇게 알려 준다. */
+    private static final String[] OWNER_NAMES = {"getOwnerUUID", "getOwnerId", "getOwnerUuid", "getOwner", "getSummoner", "getSummonerUUID"};
 
     private static UUID reflectOwner(Entity e) {
         Method[] ms = OWNER_METHODS.computeIfAbsent(e.getClass(), c -> {
@@ -123,12 +135,20 @@ public final class Mounts {
             for (String n : OWNER_NAMES) {
                 for (Method m : c.getMethods()) {
                     if (!m.getName().equals(n) || m.getParameterCount() != 0 || m.getReturnType().isPrimitive()) continue;
-                    try {
-                        m.trySetAccessible();
-                    } catch (Throwable ignored) {
-                    }
                     found.add(m);
                     break;
+                }
+            }
+            // 그 밖에 이름에 owner · tamer · summoner 가 든 인자 없는 메서드 (모드마다 다른 이름 — getOwnerUUIDValue, getTamer …)
+            for (Method m : c.getMethods()) {
+                String n = m.getName().toLowerCase(Locale.ROOT);
+                if (m.getParameterCount() != 0 || m.getReturnType().isPrimitive() || m.getReturnType() == Void.TYPE || found.contains(m)) continue;
+                if ((n.contains("owner") || n.contains("tamer") || n.contains("summoner")) && !n.contains("team")) found.add(m);
+            }
+            for (Method m : found) {
+                try {
+                    m.trySetAccessible();
+                } catch (Throwable ignored) {
                 }
             }
             return found.toArray(new Method[0]);
@@ -167,9 +187,58 @@ public final class Mounts {
                     if (u != null) return u;
                 }
             }
+            // 그 밖에 이름에 owner · tamer 가 든 칸 (한 단계 안쪽 묶음까지) — 모드마다 다른 이름
+            UUID u = ownerIn(t);
+            if (u != null) return u;
+            for (String k : t.getAllKeys()) {
+                if (t.contains(k, 10)) {
+                    u = ownerIn(t.getCompound(k));
+                    if (u != null) return u;
+                }
+            }
         } catch (Throwable ignored) {
         }
         return null;
+    }
+
+    private static UUID ownerIn(CompoundTag t) {
+        for (String k : t.getAllKeys()) {
+            String n = k.toLowerCase(Locale.ROOT);
+            if (!(n.contains("owner") || n.contains("tamer")) || n.contains("team")) continue;
+            if (t.hasUUID(k)) return t.getUUID(k);
+            if (t.contains(k, 8)) {
+                UUID u = asUuid(t.getString(k));
+                if (u != null) return u;
+            }
+            // 옛 방식: xxxMost · xxxLeast 두 칸
+            if (k.endsWith("Most") && t.contains(k, 4)) {
+                String least = k.substring(0, k.length() - 4) + "Least";
+                if (t.contains(least, 4)) {
+                    UUID u = new UUID(t.getLong(k), t.getLong(least));
+                    if (u.getMostSignificantBits() != 0 || u.getLeastSignificantBits() != 0) return u;
+                }
+            }
+        }
+        return null;
+    }
+
+    /** 시험용: 주인을 알아보지 못한 엔티티의 owner · tame 가 든 메서드 이름과 저장 칸 (다음에 그 모드를 알아보게 고칠 실마리). */
+    public static String ownerHints(Entity e) {
+        StringBuilder sb = new StringBuilder();
+        try {
+            for (Method m : e.getClass().getMethods()) {
+                String n = m.getName().toLowerCase(Locale.ROOT);
+                if (m.getParameterCount() == 0 && (n.contains("owner") || n.contains("tame") || n.contains("player"))) {
+                    sb.append(m.getName()).append(':').append(m.getReturnType().getSimpleName()).append(' ');
+                }
+            }
+            CompoundTag t = e.saveWithoutId(new CompoundTag());
+            sb.append("| nbt ");
+            for (String k : t.getAllKeys()) sb.append(k).append('(').append(t.getTagType(k)).append(") ");
+        } catch (Throwable x) {
+            sb.append(x);
+        }
+        return sb.toString();
     }
 
     // ------------------------------------------------------------------ 주인 적기: 놓은 배 · 수레, 처음 탄 주인 없는 탈것

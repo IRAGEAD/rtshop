@@ -531,7 +531,10 @@ public final class LandEvents {
 
     private static boolean protectedEntity(Entity target) {
         // 3.94.10 (MT-2 검토): 이야기 동료(이사벨 등)도 NPC 처럼 — 마을에서 말을 걸 수 있게 (동료는 플레이어에게 맞지 않는다)
-        return !(target instanceof Player) && !(target instanceof Enemy) && !ShopServer.isNpc(target) && !(target instanceof com.rtshop.story.CompanionEntity);
+        if (target instanceof Player || ShopServer.isNpc(target) || target instanceof com.rtshop.story.CompanionEntity) return false;
+        // 3.94.10 (MT-2 검토): 몬스터 종류라도 길들인 펫(Quark 의 폭스하운드 — 펫 뽑기에 있음)은 남의 펫처럼 보호한다 (전에는 아무나 만지고 때렸다)
+        if (target instanceof Enemy) return com.rtshop.pvp.PetGuard.tamedEnemy(target);
+        return true;
     }
 
     @SubscribeEvent

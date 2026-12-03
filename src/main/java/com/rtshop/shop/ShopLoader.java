@@ -591,6 +591,8 @@ public final class ShopLoader {
                 // 되파는 값도 새 사는 값의 sellRatio 를 넘지 않게 (원가로 정해 둔 되파는 값 5 G 가 사는 값 5 G 와 같아지던 것 — 3.94.10 시험)
                 double r = sellRatio > 0 ? sellRatio : 0.5;
                 if (p.sellUnit >= 0 && !p.fixedSell) p.sellUnit = Math.min(p.sellUnit, p.price * r);
+                // 나눈 조각은 사서 쓰는 기본 재료 (수박 조각처럼) — 만들어 파는 완제품이 아니다: 「원가보다 싸게 파는 음식」 점검에서 빠진다 (3.94.10 시험)
+                p.finished = false;
             }
         }
         return changed;
