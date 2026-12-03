@@ -35,6 +35,37 @@ jobs:
           # 3.94.6 SG-1: 모든 Forge 이벤트 처리기 · 패킷 처리가 안전망(Safe)으로 감싸여 있는지 (새 처리기를 더했으면 python3 tools/add_safe.py)
           python3 tools/add_safe.py --check
           ./gradlew build --no-daemon --stacktrace
+      - name: Inspect vanilla network timeouts (3.94.9 DC-7, test branches only)
+        if: github.ref != 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          # 3.94.9 (DC-7 후속): 접속 직후 "Timed out" — 서버의 keepalive(15초) · 읽기 시간 초과(30초)가 어디서 어떤 이름(SRG)으로 정해지는지
+          {
+            echo "== official -> SRG (build/createMcpToSrg/output.tsrg)"
+            T="$(ls build/createMcpToSrg/output.tsrg 2>/dev/null || find . ~/.gradle/caches -name 'output.tsrg' 2>/dev/null | head -n 1)"
+            echo "file: $T"
+            for C in net/minecraft/server/network/ServerGamePacketListenerImpl net/minecraft/server/network/ServerConnectionListener net/minecraft/network/Connection net/minecraft/client/multiplayer/ClientPacketListener; do
+              echo "---- $C"
+              awk -v c="$C" 'index($0, c" ")==1 {on=1; print; next} on && /^[^\t ]/ {on=0} on && /keepAlive|tick|disconnect|handleKeepAlive|channel|latency|LATENCY|connection |send / {print}' "$T" 2>/dev/null | head -n 40
+            done
+            echo "== the Forge-patched Minecraft jar (official names)"
+            J="$(find ~/.gradle/caches/forge_gradle -name '*.jar' 2>/dev/null | grep -E 'forge-1\.20\.1-[0-9.]+_mapped_official' | grep -v sources | head -n 1)"
+            echo "jar: $J"
+            rm -rf /tmp/mcx && mkdir -p /tmp/mcx
+            (cd /tmp/mcx && unzip -q -o "$J" 'net/minecraft/server/network/ServerGamePacketListenerImpl.class' 'net/minecraft/server/network/ServerConnectionListener*.class' 'net/minecraft/network/Connection*.class' 'net/minecraft/client/multiplayer/ClientPacketListener.class' 2>/dev/null || true)
+            ls -R /tmp/mcx | head -n 30
+            echo "---- ServerGamePacketListenerImpl fields"
+            (cd /tmp/mcx && javap -p net/minecraft/server/network/ServerGamePacketListenerImpl.class | head -n 60)
+            echo "---- ServerGamePacketListenerImpl.tick / handleKeepAlive / disconnect"
+            (cd /tmp/mcx && javap -c -p net/minecraft/server/network/ServerGamePacketListenerImpl.class | awk '/ (public|private|protected)? ?(void )?(tick|handleKeepAlive)\(/ {on=1} on {print} on && /^$/ {on=0}' | head -n 260)
+            echo "---- ServerConnectionListener initChannel (ReadTimeoutHandler)"
+            for f in $(cd /tmp/mcx && ls net/minecraft/server/network/ServerConnectionListener*.class); do echo "## $f"; (cd /tmp/mcx && javap -c -p "$f" | grep -n -E "ReadTimeout|bipush|sipush|ldc|getstatic|invokestatic|initChannel" | head -n 40); done
+            echo "---- Connection (timeout handler, keepalive)"
+            (cd /tmp/mcx && javap -c -p net/minecraft/network/Connection.class | grep -n -E "ReadTimeout|TimeoutException|timeout|disconnect\.|ldc" | head -n 60)
+            echo "---- ClientPacketListener.handleKeepAlive"
+            (cd /tmp/mcx && javap -c -p net/minecraft/client/multiplayer/ClientPacketListener.class | awk '/handleKeepAlive\(/ {on=1} on {print} on && /^$/ {on=0}' | head -n 40)
+          } > /tmp/netinspect.txt 2>&1
+          cat /tmp/netinspect.txt
       - uses: actions/upload-artifact@v4
         with:
           name: rtshop-jar
