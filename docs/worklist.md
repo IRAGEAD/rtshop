@@ -1791,3 +1791,5 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   → 까닭을 찾아 고친다 (land.json castleZonePlaceable · 그 모드의 아이템 · 블록 ID · 놓는 방식).
 - CR-1 (12-03 21:17) "게임 크래시 문제도 제대로 해결이 되지 않은 것 같아." — 아직 게임이 튕기거나 꺼짐. 크래시 보고서(crash-reports) · latest.log 를 받아 까닭을 찾고,
   그사이 알려진 후보(3.94.9 에서 본 StructureCheck 크래시 — "Exception ticking world", 구조물 확인 표를 두 스레드가 고친 흔적)를 RT Shop 쪽에서 막을 수 있는지 본다.
+- TP-4 (12-03 21:36) "마을 안에서 쉐이커를 들고 컵에 우클릭했을 때 칵테일이 따라지지 않는 문제를 해결해줘." — Kaleidoscope Tavern 셰이커로 마을의 컵에 따르기가 막힘. 까닭을 찾아 고친다.
+- CT-1 (12-03 21:38) "칵테일들의 효과도 조정해줘." — Kaleidoscope Tavern 칵테일(셰이커)의 효과(종류 · 세기 · 시간)를 살펴 고칠 방식과 수치는 선택지를 보여 주고 고른 뒤에 바꾼다.
