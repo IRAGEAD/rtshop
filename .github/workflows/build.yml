@@ -523,6 +523,8 @@ jobs:
           # 사용자 12-03 08:11 "고대 잔해의 가격도 맞춰주고 … 조합법과 상점가, 판매가 등을 확실하게 점검해줘": 고대 잔해를 만드는 Pyrium 조합법,
           # 모드팩의 Selling Bin 모드(무엇을 받고 무엇을 주는지), 그대로 둔 18종을 결과로 내는 조합법
           python3 .github/scripts/inspect_3948.py packcache /tmp/inspect/economy-3948.txt "pyrium" "selling" || true
+          # 2차: 숯 덩이 · 석탄 덩이를 만드는 조합법 (숯 8 개 덩이 → 숯 1 이 재료보다 10 배)
+          python3 .github/scripts/inspect_3948.py packcache /tmp/inspect/economy-3948-lumps.txt "charcoal_lump,coal_lump" "" || true
           python3 .github/scripts/inspect_recipes.py packcache "minecraft:ancient_debris,minecraft:netherite_scrap,spelunkery:rough_diamond,spelunkery:rough_cinnabar,spelunkery:cinnabar,minecraft:diamond,minecraft:lapis_lazuli,minecraft:coal,minecraft:charcoal,minecraft:gunpowder,minecraft:scute,starcatcher:steady_bobber,starcatcher:sculk_bait,minecraft:emerald,minecraft:arrow,minecraft:firework_rocket,minecraft:spectral_arrow,minecraft:magenta_dye" > /tmp/inspect/economy-exempt-recipes.txt 2>&1 || true
           ls packcache | grep -i "sell" >> /tmp/inspect/economy-3948.txt || true
       - name: Inspect
