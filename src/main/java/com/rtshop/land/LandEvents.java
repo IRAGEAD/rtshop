@@ -134,7 +134,17 @@ public final class LandEvents {
     private static boolean zonePlaceAt(ServerLevel level, Land land, BlockSnapshot snap) {
         if (land != LandManager.ZONE || !zonePlaceBlock(level.getBlockState(snap.getPos()))) return false;
         BlockState was = snap.getReplacedBlock();
-        return was == null || was.isAir();
+        return was == null || was.isAir() || zoneTransform(snap);
+    }
+
+    /**
+     * 3.94.12 (TP-4, 사용자 12-03 21:36 "마을 안에서 쉐이커를 들고 컵에 우클릭했을 때 칵테일이 따라지지 않는 문제를 해결해줘"): 놓을 수 있는 블록이
+     * 놓을 수 있는 다른 블록으로 바뀌는 것인가 — Kaleidoscope Tavern 셰이커가 빈 잔(empty_glassware) 자리를 칵테일 블록으로 바꾼다(ShakerItem.useOn → setBlock).
+     * 바닐라 놓기처럼 '놓은 블록' 이벤트로 오는데, 빈 칸에만 놓게 한 3.94.7 규칙이 잔을 덮는 것으로 보고 막았다. 놓인 자리의 주인 기록은 그대로 둔다 (새로 놓은 수로 세지 않음).
+     */
+    static boolean zoneTransform(BlockSnapshot snap) {
+        BlockState was = snap == null ? null : snap.getReplacedBlock();
+        return was != null && !was.isAir() && zonePlaceBlock(was);
     }
 
     private static boolean allowed(ServerPlayer p, Land land, int perm) {
@@ -231,14 +241,15 @@ public final class LandEvents {
         boolean denied = false;
         Land deniedLand = null;
         // 3.94.7 (TP-1 · TP-2): 마을(성 영역)에 누구나 놓을 수 있는 블록으로 허락한 자리 · 마을 안에 놓인 모든 자리
-        List<BlockPos> zoneNew = new ArrayList<>(), zoneAll = new ArrayList<>();
+        List<BlockPos> zoneNew = new ArrayList<>(), zoneAll = new ArrayList<>(), zoneKeep = new ArrayList<>();
         if (event instanceof BlockEvent.EntityMultiPlaceEvent multi) {
             for (BlockSnapshot snap : multi.getReplacedBlockSnapshots()) {
                 Land land = LandManager.guardAt(level, snap.getPos());
                 if (land == LandManager.ZONE) zoneAll.add(snap.getPos());
+                if (land == LandManager.ZONE && zoneTransform(snap)) zoneKeep.add(snap.getPos());   // 3.94.12 (TP-4): 잔 → 칵테일 — 주인 기록 그대로
                 if (!allowed(sp, land, LandData.PLACE)) {
                     if (zonePlaceAt(level, land, snap)) {
-                        zoneNew.add(snap.getPos());
+                        if (!zoneKeep.contains(snap.getPos())) zoneNew.add(snap.getPos());
                         continue;
                     }
                     denied = true;
@@ -249,9 +260,10 @@ public final class LandEvents {
         } else {
             Land land = LandManager.guardAt(level, event.getPos());
             if (land == LandManager.ZONE) zoneAll.add(event.getPos());
+            if (land == LandManager.ZONE && zoneTransform(event.getBlockSnapshot())) zoneKeep.add(event.getPos());   // 3.94.12 (TP-4)
             if (!allowed(sp, land, LandData.PLACE)) {
                 if (zonePlaceAt(level, land, event.getBlockSnapshot())) {
-                    zoneNew.add(event.getPos());
+                    if (!zoneKeep.contains(event.getPos())) zoneNew.add(event.getPos());
                 } else {
                     denied = true;
                     deniedLand = land;
@@ -321,7 +333,7 @@ public final class LandEvents {
             }
             for (BlockPos q : zoneAll) {
                 if (zoneNew.contains(q)) zp.put(level, q, sp.getUUID());
-                else zp.forget(level, q);   // OP 처럼 놓을 수 있는 사람이 놓은 자리: 예전 기록을 지운다
+                else if (!zoneKeep.contains(q)) zp.forget(level, q);   // OP 처럼 놓을 수 있는 사람이 놓은 자리: 예전 기록을 지운다 (잔 → 칵테일은 그대로)
             }
         }
     }

@@ -30,9 +30,72 @@ final class Test39412 {
             "light_blue", "cyan", "green"};
 
     static void run(MinecraftServer server, ServerLevel level, FakePlayer a) {
-        SelfTest.section("3.94.12 (12-03 21:03 TP-3: dyed tackle boxes can be placed in the town too)");
+        SelfTest.section("3.94.12 (12-03 21:03 TP-3: dyed tackle boxes can be placed in the town too · 21:36 TP-4: a shaker pours into a glass in the town)");
         Test389.step("tackle box rule", Test39412::rule);
         Test389.step("tackle boxes in the pack", () -> pack(server, level));
+        Test389.step("pouring into a glass", () -> pour(server, level));
+    }
+
+    private static boolean placeEv(ServerLevel level, FakePlayer p, BlockPos at, net.minecraft.world.level.block.state.BlockState st) {
+        net.minecraftforge.common.util.BlockSnapshot snap = net.minecraftforge.common.util.BlockSnapshot.create(level.dimension(), level, at);
+        level.setBlock(at, st, 2);
+        net.minecraftforge.event.level.BlockEvent.EntityPlaceEvent ev = new net.minecraftforge.event.level.BlockEvent.EntityPlaceEvent(snap,
+                net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), p);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(ev);
+        if (ev.isCanceled()) level.setBlock(at, snap.getReplacedBlock(), 2);
+        return ev.isCanceled();
+    }
+
+    /**
+     * TP-4: Kaleidoscope Tavern 셰이커는 마을의 빈 잔 자리를 칵테일 블록으로 바꾼다 (놓은 블록 이벤트, 바뀐 자리 = 빈 잔). 3.94.7 규칙은 빈 칸에만 놓게 해 이것을 막았다.
+     * 바닐라 블록으로 같은 일을 흉내 낸다 (등불 = 빈 잔 · 영혼 등불 = 칵테일): 놓을 수 있는 것끼리 바뀌는 것은 되고 주인 기록은 처음 놓은 사람 그대로, 놓을 수 없는 것으로는 안 된다.
+     */
+    private static void pour(MinecraftServer server, ServerLevel level) {
+        com.rtshop.land.LandData data = com.rtshop.land.LandData.get(server);
+        LandConfig lc = LandConfig.get();
+        int before = data.castleInstalled;
+        List<String> oldList = new ArrayList<>(lc.castleZonePlaceable);
+        BlockPos pos = new BlockPos(-24358, 70, -5418);
+        FakePlayer p = Test386.fresh(level, "t39412_bar"), q = Test386.fresh(level, "t39412_guest");
+        com.rtshop.land.ZonePlaced zp = com.rtshop.land.ZonePlaced.get(server);
+        data.castleInstalled = com.rtshop.land.CastlePlots.VERSION;
+        boolean glass = false, poured = false, keptOwner = false, stoneDenied = false, guestPoured = false;
+        String packInfo = "-";
+        try {
+            // 모드팩: 빈 잔과 칵테일 블록이 놓을 수 있는 목록에 맞는지
+            Item empty = ForgeRegistries.ITEMS.getValue(new ResourceLocation("kaleidoscope_tavern:empty_glassware"));
+            Item mojito = ForgeRegistries.ITEMS.getValue(new ResourceLocation("kaleidoscope_tavern:mojito"));
+            if (empty instanceof BlockItem eb && mojito instanceof BlockItem mb) {
+                packInfo = "glass " + LandEvents.zonePlaceBlock(eb.getBlock().defaultBlockState()) + " mojito " + LandEvents.zonePlaceBlock(mb.getBlock().defaultBlockState());
+            }
+            lc.castleZonePlaceable.clear();
+            lc.castleZonePlaceable.add("minecraft:lantern");
+            lc.castleZonePlaceable.add("minecraft:soul_lantern");
+            level.setBlock(pos.below(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+            zp.forget(level, pos);
+            glass = !placeEv(level, p, pos, net.minecraft.world.level.block.Blocks.LANTERN.defaultBlockState()) && zp.ownedBy(level, pos, p.getUUID());
+            // 손님(q)이 바텐더(p)의 잔에 따름: 됨, 자리 주인은 그대로 p
+            guestPoured = !placeEv(level, q, pos, net.minecraft.world.level.block.Blocks.SOUL_LANTERN.defaultBlockState())
+                    && level.getBlockState(pos).is(net.minecraft.world.level.block.Blocks.SOUL_LANTERN);
+            keptOwner = zp.ownedBy(level, pos, p.getUUID()) && !zp.ownedBy(level, pos, q.getUUID());
+            // 바텐더가 다시 바꿈: 됨
+            poured = !placeEv(level, p, pos, net.minecraft.world.level.block.Blocks.LANTERN.defaultBlockState());
+            // 놓을 수 없는 블록으로는 바꿀 수 없다
+            stoneDenied = placeEv(level, q, pos, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState())
+                    && level.getBlockState(pos).is(net.minecraft.world.level.block.Blocks.LANTERN);
+        } finally {
+            level.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+            zp.forget(level, pos);
+            lc.castleZonePlaceable.clear();
+            lc.castleZonePlaceable.addAll(oldList);
+            data.castleInstalled = before;
+        }
+        boolean packOk = packInfo.equals("-") || packInfo.equals("glass true mojito true");
+        SelfTest.check("3.94.12 TP-4 in the town a placed glass can turn into a cocktail (what the Kaleidoscope Tavern shaker does when it pours), also when a guest pours "
+                        + "into the bartender's glass — the spot stays the bartender's; a block that may not be placed still cannot take its place",
+                glass && guestPoured && keptOwner && poured && stoneDenied && packOk,
+                "glass " + glass + " guest " + guestPoured + " owner kept " + keptOwner + " again " + poured + " stone denied " + stoneDenied + " pack " + packInfo);
     }
 
     private static void rule() {
