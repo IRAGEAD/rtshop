@@ -41,6 +41,18 @@ final class Test3949 {
         } finally {
             none.finishAndReleaseAll();
         }
+        // Forge 서버가 연결을 받기 시작할 때 읽는 값 (ServerConnectionListener.READ_TIMEOUT ← forge.readTimeout): 모드를 읽을 때 LinkGuard.applyEarly 가 정했다
+        Object forgeValue;
+        try {
+            java.lang.reflect.Field f = net.minecraft.server.network.ServerConnectionListener.class.getDeclaredField("READ_TIMEOUT");
+            f.setAccessible(true);
+            forgeValue = f.getInt(null);
+        } catch (Throwable t) {
+            forgeValue = "unreadable: " + t;
+        }
+        SelfTest.check("3.94.9 DC-7 the server takes new connections with the raised read timeout from the start (Forge's forge.readTimeout, read when the server starts listening)",
+                Integer.valueOf(LinkGuard.target()).equals(forgeValue) && String.valueOf(LinkGuard.target()).equals(System.getProperty("forge.readTimeout")),
+                "READ_TIMEOUT " + forgeValue + " · property " + System.getProperty("forge.readTimeout") + " · target " + LinkGuard.target());
         SelfTest.check("3.94.9 DC-7 with Packet Fixer sending keepalives every 120 s the read timeout is longer than that (150 s), a longer Packet Fixer setting raises it, 0 turns it off",
                 LinkGuard.compute(150, 120) == 150 && LinkGuard.compute(150, 200) == 230 && LinkGuard.compute(0, 120) == 0 && LinkGuard.compute(150, 0) == 150 && LinkGuard.target() >= 150,
                 LinkGuard.compute(150, 120) + " " + LinkGuard.compute(150, 200) + " " + LinkGuard.compute(0, 120) + " target " + LinkGuard.target() + " pf " + LinkGuard.packetFixerTimeout());

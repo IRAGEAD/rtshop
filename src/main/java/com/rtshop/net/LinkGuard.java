@@ -100,6 +100,24 @@ public final class LinkGuard {
         return ch == null ? "no channel" : widen(ch.pipeline(), target());
     }
 
+    /**
+     * 모드를 읽을 때 한 번: Forge 서버의 읽기 시간 초과(ServerConnectionListener.READ_TIMEOUT = 시스템 속성 forge.readTimeout, 기본 30 초 — 서버가
+     * 연결을 받기 시작할 때 읽는다)를 target() 으로 둔다 — 들어오는 중(Forge 핸드셰이크 · 레지스트리 맞추기)에도 적용되게. 이미 누가 정했으면 그대로.
+     * 들어온 뒤에는 onLogin 이 연결마다 한 번 더 본다 (속성이 늦게 읽혔을 때를 위해).
+     */
+    public static String applyEarly() {
+        try {
+            int t = target();
+            if (t <= 0) return "off";
+            String now = System.getProperty("forge.readTimeout");
+            if (now != null) return "kept forge.readTimeout=" + now;
+            System.setProperty("forge.readTimeout", String.valueOf(t));
+            return "forge.readTimeout=" + t;
+        } catch (Throwable e) {
+            return "failed: " + e;
+        }
+    }
+
     /** 서버에서 마지막으로 들어온 사람의 연결에 한 일 (/rtshop netlog 용). */
     public static String lastServer() {
         return lastServer;
