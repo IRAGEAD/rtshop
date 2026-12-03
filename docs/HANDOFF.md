@@ -132,6 +132,10 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   (CI export 마다 mowziesmobs 보스 아이템 4 ~ 9 개, 3.94.10 의 128 번에서도 7 · 8). → `LootRules.possibleItems(server, table)`: 불러온 표를
   Deserializers.createLootTableSerializer() 의 Gson 으로 JSON 으로 바꾸고(안 되면 데이터 팩의 loot_tables/*.json) minecraft:item · minecraft:loot_table(따라감) ·
   minecraft:tag 를 모음(conditions · functions 는 건너뜀). 보스 표와 '같은 모드의 다른 몹 · 상자 표'(2단계) 모두 구조로, 못 읽으면 표본. ItemPolicy.recountBossDropsForTest.
+  구조로 읽자 까닭이 보임: 조각가 장비 5종(지오맨서 갑옷 4 · 조각가 지팡이)이 조각가 표와 **수도원 상자 mowziesmobs:chests/monastery_chest** 둘 다에 있어,
+  2단계 표본(12 번)이 그 상자에서 잡으면 '보스 전용 아님'(상점에 오름), 못 잡으면 보스 전용이었다. **사용자가 고름 (19:3x) 「보스 전용으로 (추천)」** →
+  item_policy.json 13 → 14판 `bossLootTables`(보스의 보상으로 치는 표 — 그 모드 아이템은 보스 아이템, 2단계에서 빠짐) 기본 [mowziesmobs:chests/monastery_chest].
+  보스 표가 가리키는 표(loot_table 칸)도 2단계에서 빠짐. 보스 표는 구조 + 표본(128 번)을 합침(구조로 못 읽는 모드 항목 대비).
 - **(12-03 오후) 3.94.10 — BC-1 Brewin' And Chewin'** (worklist 「12-03 낮 후속」 BC-1, 작업 가지 v5-next60 · 시험 가지 v5-next60-bc → ci-fullpack-bc, 시험 Test39410).
   사용자 12:30 "작업이 완료되면 farmer's delight - Brewin and Chewin 모드를 넣었을 때 문제가 발생하지 않는지 확인해줘." → B&C 3.2.1(CurseForge 637808 · 파일 6237884)은
   전용 서버 · 화면 · 셰이더 모두 정상. 그러나 RT Shop 값 계산이 B&C 의 Create 호환 조합법 **brewinandchewin:emptying/create/milk_bucket (종류 create:emptying)** 을 읽어

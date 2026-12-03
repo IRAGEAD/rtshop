@@ -87,9 +87,24 @@ final class Test39411 {
             SelfTest.info("3.94.11 sculptor table: items " + own + " reached " + reached + " types " + LootRules.entryTypesForTest(server, table) + " | other tables with the robe " + others);
             missing.append(" | sculptor ").append(own).append(" reached ").append(reached).append(" others ").append(others);
         }
+        // 고른 것의 까닭 보기: 수도원 상자를 bossLootTables 에서 빼면 조각가 장비가 보스 아이템이 아니게 된다 (그 상자에서도 나오므로)
+        boolean because = true;
+        if (mowzie) {
+            Set<String> tables = ItemPolicy.get().bossLootTables;
+            List<String> saved = new java.util.ArrayList<>(tables);
+            try {
+                tables.clear();
+                Set<Item> without = ItemPolicy.recountBossDropsForTest(server);
+                Item robe = ForgeRegistries.ITEMS.getValue(new ResourceLocation("mowziesmobs:geomancer_robe"));
+                because = !without.contains(robe);
+            } finally {
+                tables.addAll(saved);
+            }
+        }
         ItemPolicy.forgetSampled();
         SelfTest.check("3.94.11 the boss items are counted the same way twice in a row (no more boss gear coming and going in the blacksmith's list between restarts)"
-                        + (mowzie ? "; with Mowzie's Mobs every piece the Sculptor drops is a boss item" : ""),
-                one.equals(two) && all, one.size() + " / " + two.size() + " structural reads " + read + (mowzie ? " missing" + missing : ""));
+                        + (mowzie ? "; with Mowzie's Mobs every piece the Sculptor drops is a boss item (chosen: boss-only — the Sculptor's monastery chest counts as the boss's reward, "
+                        + "and without that the robe would not be one, as it also comes from that chest)" : ""),
+                one.equals(two) && all && because, one.size() + " / " + two.size() + " structural reads " + read + (mowzie ? " because " + because + " missing" + missing : ""));
     }
 }

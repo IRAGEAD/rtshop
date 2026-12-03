@@ -78,7 +78,7 @@ public final class ItemPolicy {
          *     낚시 · 물물교환 · 선물 · 고고학 같은 채집 표의 새 칸 (gatherBan · gatherNoModGear · fishingOnlyRelated · fishingKeep).
          *     같은 날 23:07 "야생의 상자에서 인챈트가 발린 장비가 나오지 않도록": chestNoEnchanted · gatherNoEnchanted.
          *  13 (3.94.4, 사용자 12-02 09:30 "인챈트북의 얻는 길에 대해선 다로 진행"): noEnchantTable · noEnchantTrades · noEnchantAnvil (rules/EnchantRules). */
-        public static final int VERSION = 13;
+        public static final int VERSION = 14;
         /** 읽어 온 파일이 예전 판이라 고쳐 썼는가 (다시 저장한다). */
         transient boolean migrated;
         public boolean enabled = true;
@@ -90,6 +90,11 @@ public final class ItemPolicy {
         public final Set<String> bossMods = new LinkedHashSet<>();
         public final Set<String> bossItems = new LinkedHashSet<>();
         public final Set<String> notBossItems = new LinkedHashSet<>();
+        /**
+         * 3.94.11 (사용자 12-03 「보스 전용으로」): 보스의 전리품으로 치는 다른 전리품표 — 보스 건물의 보상 상자 등. 여기 든 그 모드의 아이템은 보스 아이템이 되고,
+         * '같은 모드의 다른 상자에서도 나오면 보스 전용이 아니다' 규칙에서 이 표는 빠진다. 기본: 조각가의 수도원 상자 (지오맨서 갑옷 · 조각가 지팡이).
+         */
+        public final Set<String> bossLootTables = new LinkedHashSet<>();
         public boolean sampleBossDrops = true;
         public final Set<String> lootBan = new LinkedHashSet<>();
         public final Set<String> lootAllow = new LinkedHashSet<>();
@@ -194,6 +199,7 @@ public final class ItemPolicy {
             c.priceFactor.put("wom:*", 5.0);
             c.bossMods.addAll(List.of("cataclysm", "fdbosses", "block_factorys_bosses", "witherreincarnated", "enderdragonplus"));
             c.bossItems.addAll(List.of("minecraft:nether_star", "minecraft:dragon_egg", "minecraft:dragon_head"));
+            c.bossLootTables.add("mowziesmobs:chests/monastery_chest");
             c.lootBan.addAll(List.of("spmovesets:*", "artifacts:*", "relics_rpgs:*", "jewelry:*", "simplehats:*",
                     "adorablehamsterpets:*", "crittersandcompanions:*", "rpg_companions_tiny_dragons:*", "fantasymounts:*",
                     "efn:*", "tacz:*", "lrtactical:*", "create:*", "betternether:*"));
@@ -231,6 +237,7 @@ public final class ItemPolicy {
             help.add("shopBan: NPC 상점에 오르지 않는 아이템 (플레이어 상점은 제한 없음). shopBanBossItems: 보스와 얽힌 아이템도 팔지 않음. shopBanGuns + gunWords: 이름에 이 낱말이 든 무기(총)는 팔지 않음.");
             help.add("priceFactor: 이 묶음의 상점가에 곱하는 수 (예: \"wom:*\": 5).");
             help.add("보스 아이템 = bossMods 의 모든 아이템 + bossItems + 보스가 떨어뜨리는 그 모드의 아이템(sampleBossDrops) + 그것으로만 만드는 물건. notBossItems 는 뺀다.");
+            help.add("bossLootTables = 보스의 전리품으로 치는 다른 표(보스 건물의 보상 상자 — 예: mowziesmobs:chests/monastery_chest). 그 모드의 아이템은 보스 아이템, '다른 상자에서도 나오면 보스 전용 아님' 규칙에서 빠짐.");
             help.add("lootBan: 상자·몹·낚시 전리품에서 빠지는 아이템. lootAllow: 그래도 나오는 것 (잉크). mobDrops: 몬스터를 잡으면 따로 굴리는 드랍(확률 0~1), 보스는 bossDropFactor 배.");
             help.add("blockDropBan: 블록을 캤을 때도 나오지 않는 아이템 (Create: 던전의 건축물에 놓인 블록을 캐서 얻지 못하게). 비우면 캐서 얻을 수 있다.");
             help.add("어떤 모드의 아이템을 아예 얻지 못하게 하려면 (Better Nether · spmovesets 처럼): shopBan · gachaBan · recipeBan 에 \"모드:*\", recipeBanMods 에 \"모드\", lootBan · blockDropBan 에 \"모드:*\". 이미 가진 것은 그대로 남는다.");
@@ -263,6 +270,7 @@ public final class ItemPolicy {
             o.add("bossMods", arr(bossMods));
             o.add("bossItems", arr(bossItems));
             o.add("notBossItems", arr(notBossItems));
+            o.add("bossLootTables", arr(bossLootTables));
             o.addProperty("sampleBossDrops", sampleBossDrops);
             o.add("lootBan", arr(lootBan));
             o.add("lootAllow", arr(lootAllow));
@@ -324,6 +332,7 @@ public final class ItemPolicy {
             strings(o, "bossMods", c.bossMods, d.bossMods);
             strings(o, "bossItems", c.bossItems, d.bossItems);
             strings(o, "notBossItems", c.notBossItems, d.notBossItems);
+            strings(o, "bossLootTables", c.bossLootTables, d.bossLootTables);
             c.sampleBossDrops = bool(o, "sampleBossDrops", true);
             strings(o, "lootBan", c.lootBan, d.lootBan);
             strings(o, "lootAllow", c.lootAllow, d.lootAllow);
@@ -367,6 +376,7 @@ public final class ItemPolicy {
             c.gearRaiseHighFrom = (int) num(o, "gearRaiseHighFrom", d.gearRaiseHighFrom);
             c.gearRaiseStrongDps = num(o, "gearRaiseStrongDps", d.gearRaiseStrongDps);
             int v = v0(o);
+            if (v < 14) c.migrated = true;   // 3.94.11: 보스의 보상으로 치는 표(bossLootTables — 조각가의 수도원 상자)를 파일에 적는다
             if (v < 13) c.migrated = true;   // 3.94.4: 인챈트 막기의 새 칸을 파일에 적는다
             if (v < 12) c.migrated = true;   // 3.94.1: 채집 표 규칙의 새 칸(gatherBan · fishingKeep …)을 파일에 적는다
             if (v < 11) c.migrated = true;   // 3.92.0: 야생의 상자 규칙의 새 칸(chestNoModGear · chestBan)을 파일에 적는다
@@ -578,7 +588,7 @@ public final class ItemPolicy {
                 Config c = Config.fromJson(JsonParser.parseString(Files.readString(path(), StandardCharsets.UTF_8)).getAsJsonObject());
                 if (c.migrated) {
                     Files.writeString(path(), new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(c.toJson()), StandardCharsets.UTF_8);
-                    RtShop.LOGGER.info("[rtshop] item_policy.json 을 새 판({})으로 고쳤습니다 (2: Better Nether 상점 금지 · 전리품 금지에 spmovesets, 3: Create 의 조합법·전리품·블록 드랍 금지, 4: Create 는 상점·뽑기에도 오르지 않음, 5: Better Nether 의 조합법·전리품·드롭 금지, 6: spmovesets 의 상점·뽑기·조합법·전리품·드롭 금지, 7: 무기 · 장비 값 올리기, 8: 주민 거래에서 spmovesets 뺌, 9: Nightfall Enhance · Small Ships 조합법·전리품·드롭 금지, 스킬북 조합 금지, Aquamirae 장비 상점에서 뺌, 10: Bosses of Mass Destruction 의 상점·뽑기·조합법·전리품·드롭 금지).", Config.VERSION);
+                    RtShop.LOGGER.info("[rtshop] item_policy.json 을 새 판({})으로 고쳤습니다 (2: Better Nether 상점 금지 · 전리품 금지에 spmovesets, 3: Create 의 조합법·전리품·블록 드랍 금지, 4: Create 는 상점·뽑기에도 오르지 않음, 5: Better Nether 의 조합법·전리품·드롭 금지, 6: spmovesets 의 상점·뽑기·조합법·전리품·드롭 금지, 7: 무기 · 장비 값 올리기, 8: 주민 거래에서 spmovesets 뺌, 9: Nightfall Enhance · Small Ships 조합법·전리품·드롭 금지, 스킬북 조합 금지, Aquamirae 장비 상점에서 뺌, 10: Bosses of Mass Destruction 의 상점·뽑기·조합법·전리품·드롭 금지, 14: 보스의 보상으로 치는 표 bossLootTables).", Config.VERSION);
                 }
                 return c;
             }
@@ -1049,7 +1059,7 @@ public final class ItemPolicy {
     private static Set<Item> sampledBossDrops(MinecraftServer server, Set<Item> known, Set<String> bossMods) {
         // 전리품을 열어 보는 일은 주사위라서, 할 때마다 결과가 조금씩 달라질 수 있다. 서버를 켠 동안에는 한 번 센 것을 그대로 쓴다
         // (상점을 다시 읽을 때마다 보스 아이템이 들락날락하지 않게). 보스 모드 목록이 바뀌면 다시 센다.
-        String key = System.identityHashCode(server) + ":" + bossMods;
+        String key = System.identityHashCode(server) + ":" + bossMods + ":" + st().c.bossLootTables;
         Set<Item> cached = sampledKey.equals(key) ? sampled : null;
         if (cached == null) {
             Set<Item> all = new HashSet<>(known);
@@ -1123,6 +1133,23 @@ public final class ItemPolicy {
                     if (iid == null || !iid.getNamespace().equals(rl.getNamespace())) continue;
                     Item item = ForgeRegistries.ITEMS.getValue(iid);
                     if (item != null && item != Items.AIR) found.computeIfAbsent(rl.getNamespace(), k -> new HashSet<>()).add(item);
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        // 3.94.11 (사용자 「보스 전용으로」): 보스의 보상으로 치는 다른 표(bossLootTables — 조각가의 수도원 상자)의 그 모드 아이템도 보스 아이템, 2단계에서는 빠진다
+        for (String raw : s.c.bossLootTables) {
+            try {
+                ResourceLocation t = ResourceLocation.tryParse(raw);
+                if (t == null) continue;
+                Set<String> keys = LootRules.possibleItems(server, t, bossTables);
+                bossTables.add(t);
+                if (keys == null) continue;
+                for (String key : keys) {
+                    ResourceLocation iid = ResourceLocation.tryParse(key);
+                    if (iid == null || !iid.getNamespace().equals(t.getNamespace())) continue;
+                    Item item = ForgeRegistries.ITEMS.getValue(iid);
+                    if (item != null && item != Items.AIR) found.computeIfAbsent(t.getNamespace(), k -> new HashSet<>()).add(item);
                 }
             } catch (Throwable ignored) {
             }
