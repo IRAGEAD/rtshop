@@ -12,7 +12,7 @@ on:
         type: boolean
         default: true
       fullpack:
-        description: "모드팩 전체 job 도 돌릴지 (성능만 잴 때는 끄면 ci-fullpack-screenshots 를 덮어쓰지 않는다)"
+        description: "모드팩 전체 job 도 돌릴지 (성능만 잴 때는 끄면 ci-fullpack-bc 를 덮어쓰지 않는다)"
         type: boolean
         default: true
 
@@ -1302,10 +1302,10 @@ jobs:
           # 어떤 모드가 주민 거래(VillagerTrades)를 Mixin 으로 고치는지
           python3 "$GITHUB_WORKSPACE/.github/scripts/mixin_scan.py" packcache > /tmp/fpshots/villager-trade-mixins.txt 2>&1 || true
           cd /tmp/fpshots
-          git init -q -b ci-fullpack-screenshots
+          git init -q -b ci-fullpack-bc
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
           git add -A
           git commit -q -m "Full-pack screenshots from run ${{ github.run_id }}" || exit 0
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-fullpack-screenshots
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-fullpack-bc
 
