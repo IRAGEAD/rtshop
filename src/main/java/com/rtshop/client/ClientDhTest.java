@@ -29,6 +29,10 @@ final class ClientDhTest {
     private static double hoverY = -1;
     /** 3.94.8: 끝에 서버에서 나간 뒤(5단계)에는 플레이어가 없어 단계가 더 돌지 않는다 → ClientSelfTest 가 곧바로 마친다 (전에는 10분을 기다려 "싱글 월드에 들어감" 실패로 끝났다). */
     static volatile boolean left;
+    /** 3.94.9 (DC-7 후속): 끝에 화면을 멈추는 시간 — 서버의 옛 읽기 시간 초과(30 초)보다 길게. */
+    private static final long STALL_MS = 45_000L;
+    /** 3.94.9: 대조 시험 (서버를 -Drtshop.readTimeout=0 으로 띄웠다 — 멈춘 화면이 끊겨야 맞음). */
+    private static final boolean CONTROL = Boolean.getBoolean("rtshop.dh.control");
     /** 내려다보는 각도: 90 칸 위에서 35 도면 화면 가운데가 128 칸(8 청크) 앞, 곧 진짜 청크(6)와 먼 풍경 사이 고리에 닿는다. */
     private static final float PITCH = 35F;
 
@@ -115,12 +119,39 @@ final class ClientDhTest {
                 ClientSelfTest.wait = 20;
             }
             case 5 -> {
+                // 3.94.9 (DC-7 후속): 화면을 45 초 동안 통째로 멈춘다 (들어온 직후 자료 정리 · 리소스 다시 읽기 · 셰이더 바꾸기처럼 화면이 바쁜 때).
+                // 그동안 화면은 서버로 아무것도 보내지 못한다 — 모드팩의 Packet Fixer 가 keepalive 를 120 초마다로 늘려, 서버의 읽기 시간 초과가
+                // 30 초 그대로면 "Timed out" 으로 끊긴다. LinkGuard 가 늘렸으면 이어진다. -Drtshop.dh.control=true 는 서버가 늘리지 않은 대조 시험(끊겨야 맞음).
                 hoverY = -1;
+                long t0 = System.currentTimeMillis();
+                try {
+                    Thread.sleep(STALL_MS);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+                boolean alive = mc.getConnection() != null && mc.getConnection().getConnection().isConnected();
+                String detail = "froze " + (System.currentTimeMillis() - t0) / 1000L + " s · this client's read timeout " + com.rtshop.net.LinkGuard.lastClient()
+                        + " · still connected " + alive + (CONTROL ? " (control: the server did not raise its read timeout)" : "");
+                NOTES.add("stall: " + detail);
+                RtShop.LOGGER.info("[rtshop-dh] stall: {}", detail);
+                if (CONTROL) {
+                    check("3.94.9 DC-7 (control) when the server keeps its 30 s read timeout, a client that froze for 45 s is cut off as Timed out — the cause this version fixes", !alive, detail);
+                } else {
+                    check("3.94.9 DC-7 a client that froze for 45 s on a dedicated server with the whole pack is still connected (the server's read timeout was raised from 30 s)", alive, detail);
+                }
+                try {
+                    Files.write(mc.gameDirectory.toPath().resolve("rtshop-dh-notes.txt"), NOTES, StandardCharsets.UTF_8);
+                } catch (Exception ignored) {
+                }
+                if (!alive) left = true;   // 이미 끊겼다: 플레이어가 사라지면 ClientSelfTest 가 곧바로 마친다
+                ClientSelfTest.wait = 20;
+            }
+            case 6 -> {
                 if (mc.getConnection() != null) mc.getConnection().getConnection().disconnect(net.minecraft.network.chat.Component.literal("done"));
                 left = true;
                 ClientSelfTest.wait = 60;
             }
-            case 6 -> {
+            case 7 -> {
                 ClientSelfTest.finish(mc);
                 mc.stop();
             }

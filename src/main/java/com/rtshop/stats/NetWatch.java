@@ -415,6 +415,13 @@ public final class NetWatch {
                     + (big.isEmpty() ? "" : (en ? " — NEAR THE LIMIT: " : " — 한도에 가까움: ") + big));
         } catch (Throwable ignored) {
         }
+        // 3.94.9 (DC-7 후속): 읽기 시간 초과 — 그만큼 아무것도 받지 못하면 "Timed out" 으로 끊는다 (LinkGuard 가 들어올 때 늘림)
+        try {
+            int pf = com.rtshop.net.LinkGuard.packetFixerTimeout();
+            out.add((en ? "Read timeout: " : "읽기 시간 초과: ") + com.rtshop.net.LinkGuard.target() + (en ? " s target, last join " : " 초 목표, 마지막 접속 ")
+                    + com.rtshop.net.LinkGuard.lastServer() + (pf > 0 ? (en ? " (Packet Fixer keepalive every " : " (Packet Fixer 의 연결 확인 ") + pf + (en ? " s)" : " 초마다)") : ""));
+        } catch (Throwable ignored) {
+        }
         out.add(en ? "Details: " + DISC_FILE + " · " + LAG_FILE + " (please send these files with logs/latest.log)"
                 : "자세한 것: " + DISC_FILE + " · " + LAG_FILE + " (logs/latest.log 와 함께 보내 주세요)");
         return out;

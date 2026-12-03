@@ -959,13 +959,15 @@ jobs:
             echo "== DH run $run: $(grep -E '^\s*(playerBandwidthLimit|generationRequestRateLimit|syncOnLoadRateLimit)' "$DHCFG" | tr -s ' ' | tr '\n' ' ')"
             # 클라이언트 쪽 LOD 저장(접속한 서버마다)을 지워 두 번 모두 처음부터
             rm -rf client/Distant_Horizons_server_data client/Distant_Horizons 2>/dev/null || true
+            # 3.94.9 (DC-7 후속): 끝에 화면을 45 초 멈춘다 — A 는 대조(서버가 읽기 시간 초과를 늘리지 않음: 끊겨야 맞음), B 는 RT Shop 그대로(이어져야 맞음)
+            if [ "$run" = A ]; then CTRL=true; echo "-Xmx5G -Drtshop.perftest=true -Drtshop.perftest.serve=true -Drtshop.readTimeout=0" > server/user_jvm_args.txt; else CTRL=false; echo "-Xmx5G -Drtshop.perftest=true -Drtshop.perftest.serve=true" > server/user_jvm_args.txt; fi
             (cd server && bash run.sh nogui > dh-server-$run.log 2>&1 &)
             for i in $(seq 1 60); do sleep 10; if grep -q "Done (" server/dh-server-$run.log; then echo "server up after $((i*10))s"; break; fi; done
             for attempt in 1 2; do
               rm -f client/rtshop-dh-client.txt client/rtshop-dh-notes.txt
               (sleep 1050; pkill -9 -f "rtshop.clienttest"; pkill -9 -f Xvfb; pkill -9 -f xvfb-run) > /dev/null 2>&1 &
               wd=$!
-              (timeout -k 20 950 xvfb-run -a -s "-screen 0 1280x720x24" portablemc --main-dir "$PWD/mc" --work-dir "$PWD/client" start forge:$FORGE_VER -u Dev -s 127.0.0.1 --jvm "$JAVA_HOME/bin/java" --jvm-args "-Xmx6G -Drtshop.clienttest=true -Drtshop.clienttest.only=dh" --resolution 1280x720 > client-dh-$run.log 2>&1) || echo "client exit code $?"
+              (timeout -k 20 950 xvfb-run -a -s "-screen 0 1280x720x24" portablemc --main-dir "$PWD/mc" --work-dir "$PWD/client" start forge:$FORGE_VER -u Dev -s 127.0.0.1 --jvm "$JAVA_HOME/bin/java" --jvm-args "-Xmx6G -Drtshop.clienttest=true -Drtshop.clienttest.only=dh -Drtshop.dh.control=$CTRL" --resolution 1280x720 > client-dh-$run.log 2>&1) || echo "client exit code $?"
               pkill -9 -f "rtshop.clienttest" || true
               kill $wd 2>/dev/null || true
               # CI 가 붐비면 접속 직후에 연결이 끊기는 일이 있다 (서버: "Timed out") → 한 번 더
@@ -1009,10 +1011,10 @@ jobs:
             echo "== rtshop-lag.log (first 150 lines)"; head -n 150 server/logs/rtshop-lag.log 2>/dev/null
             for f in server/perf-server.log server/dh-server-A.log server/dh-server-B.log; do
               echo "== $f"; echo "can't keep up: $(grep -c "Can't keep up" "$f" 2>/dev/null)"
-              grep -E "Can't keep up|lost connection|Timed out|Disconnecting|Exception|ERROR|FATAL|packet|Payload may not|too big" "$f" 2>/dev/null | grep -v "OpenGL debug" | cut -c1-300 | head -n 60
+              grep -E "Can't keep up|lost connection|Timed out|Disconnecting|Exception|ERROR|FATAL|packet|Payload may not|too big|읽기 시간 초과" "$f" 2>/dev/null | grep -v "OpenGL debug" | cut -c1-300 | head -n 60
             done
             for f in client/logs/dh-A.log client/logs/dh-B.log; do
-              echo "== $f"; grep -E "Disconnected|Lost connection|Timed out|Exception|FATAL|Payload may not|too big|Crash" "$f" 2>/dev/null | grep -v "OpenGL debug" | cut -c1-300 | head -n 40
+              echo "== $f"; grep -E "Disconnected|Lost connection|Timed out|Exception|FATAL|Payload may not|too big|Crash|읽기 시간 초과|rtshop-dh\\] stall|3\\.94\\.9" "$f" 2>/dev/null | grep -v "OpenGL debug" | cut -c1-300 | head -n 40
             done
           } > /tmp/perf/dc7-review.txt 2>&1 || true
           cat /tmp/perf/dc7-review.txt | head -n 300
