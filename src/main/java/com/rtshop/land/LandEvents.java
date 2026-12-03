@@ -152,6 +152,7 @@ public final class LandEvents {
 
     private static void onServerStopped$safe(ServerStoppedEvent event) {
         LandManager.clearRuntime();
+        Mounts.clearRuntime();
         LAST_MSG.clear();
         LAST_STORAGE.clear();
     }
@@ -377,7 +378,9 @@ public final class LandEvents {
         if (land != null) {
             int perm = storage ? LandData.CONTAINER : LandData.USE;
             // 3.84: 운영자가 고른 블록 · 마을에서 누구나 쓰는 블록(작업대 · 강화 모루 · 룬 제단 · 조리 도구 · 의자 · 카지노)은 쓸 수 있다 (부수기 · 놓기는 그대로 막힘)
-            if (!allowed(sp, land, perm) && !ZoneUse.usable(level, pos, land, level.getBlockState(pos), storage) && !zoneOwn(level, pos, land, sp)) {
+            // 3.94.10 (MT-1): 마을 울타리에는 끌고 온 내 생물을 묶을 수 있다 (그 자리의 매듭이 남의 것이 아니면)
+            if (!allowed(sp, land, perm) && !ZoneUse.usable(level, pos, land, level.getBlockState(pos), storage) && !zoneOwn(level, pos, land, sp)
+                    && !(land == LandManager.ZONE && Mounts.tieToFence(sp, level, pos))) {
                 BlockState st = level.getBlockState(pos);
                 if (storage || st.getMenuProvider(level, pos) != null || interactive(st)) {
                     deny(sp, land);
@@ -527,7 +530,8 @@ public final class LandEvents {
     // ------------------------------------------------------------------ 엔티티
 
     private static boolean protectedEntity(Entity target) {
-        return !(target instanceof Player) && !(target instanceof Enemy) && !ShopServer.isNpc(target);
+        // 3.94.10 (MT-2 검토): 이야기 동료(이사벨 등)도 NPC 처럼 — 마을에서 말을 걸 수 있게 (동료는 플레이어에게 맞지 않는다)
+        return !(target instanceof Player) && !(target instanceof Enemy) && !ShopServer.isNpc(target) && !(target instanceof com.rtshop.story.CompanionEntity);
     }
 
     @SubscribeEvent
@@ -543,7 +547,18 @@ public final class LandEvents {
         if (event.getEntity() instanceof ServerPlayer sp && event.getLevel() instanceof ServerLevel level
                 && protectedEntity(event.getTarget())) {
             Land land = LandManager.guardAt(level, event.getTarget().blockPosition());
-            if (!allowed(sp, land, LandData.ENTITY)) {
+            Entity target = event.getTarget();
+            if (!allowed(sp, land, LandData.ENTITY)
+                    && target instanceof net.minecraft.world.entity.decoration.LeashFenceKnotEntity k && Mounts.knotMine(sp, k)) {
+                // 3.94.10 (MT-2): 내가 묶은 매듭을 풀면 묶인 생물이 다시 내 끈에 매인다 (끄는 것이 있으면 바닐라가 그것을 이 매듭에 덧묶음)
+                if (Mounts.untie(sp, k, false)) {
+                    event.setCanceled(true);
+                    event.setCancellationResult(InteractionResult.SUCCESS);
+                }
+                return;
+            }
+            // 3.94.10 (MT-1 · MT-2): 내 말 · 펫 · 배 · 수레(올라타기 · 끈 매기 · 앉히기 · 안장)와 마을에서 누구나 쓰도록 정한 모드(카지노 · 의자)의 엔티티는 다룰 수 있다
+            if (!allowed(sp, land, LandData.ENTITY) && !Mounts.mayHandle(sp, target) && !(land == LandManager.ZONE && Mounts.zoneUsableEntity(target))) {
                 event.setCanceled(true);
                 event.setCancellationResult(InteractionResult.FAIL);
                 deny(sp, land);
@@ -564,7 +579,8 @@ public final class LandEvents {
         if (event.getEntity() instanceof ServerPlayer sp && event.getLevel() instanceof ServerLevel level
                 && protectedEntity(event.getTarget())) {
             Land land = LandManager.guardAt(level, event.getTarget().blockPosition());
-            if (!allowed(sp, land, LandData.ENTITY)) {
+            if (!allowed(sp, land, LandData.ENTITY) && !Mounts.mayHandle(sp, event.getTarget())
+                    && !(land == LandManager.ZONE && Mounts.zoneUsableEntity(event.getTarget()))) {
                 event.setCanceled(true);
                 event.setCancellationResult(InteractionResult.FAIL);
                 deny(sp, land);
@@ -585,10 +601,52 @@ public final class LandEvents {
         if (event.getEntity() instanceof ServerPlayer sp && sp.level() instanceof ServerLevel level
                 && protectedEntity(event.getTarget())) {
             Land land = LandManager.guardAt(level, event.getTarget().blockPosition());
-            if (!allowed(sp, land, LandData.ENTITY)) {
+            Entity target = event.getTarget();
+            if (!allowed(sp, land, LandData.ENTITY)
+                    && target instanceof net.minecraft.world.entity.decoration.LeashFenceKnotEntity k && Mounts.knotMine(sp, k)) {
+                // 3.94.10 (MT-2): 내 매듭을 때려도 풀린다 — 끈을 떨어뜨리지 않고 내 끈으로 옮긴다 (마을에서 놓인 동물이 지워지지 않게)
+                Mounts.untie(sp, k, true);
+                event.setCanceled(true);
+                return;
+            }
+            // 3.94.10 (MT-2): 내 배 · 수레는 부숴서 거둘 수 있다 (생물은 내 것이어도 그대로 막음)
+            if (!allowed(sp, land, LandData.ENTITY)
+                    && !(!(target instanceof net.minecraft.world.entity.LivingEntity) && Mounts.vehicleLike(target) && Mounts.mine(sp, target))) {
                 event.setCanceled(true);
                 deny(sp, land);
             }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onMount(net.minecraftforge.event.entity.EntityMountEvent event) {
+        try {
+            onMount$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LandEvents.onMount", rtshop$t);
+        }
+    }
+
+    /** 3.94.10 (MT-2): 주인 없는 탈것(배 · 수레 · 안장 얹은 돼지 · 스트라이더 · 낙타 …)에 처음 탄 사람을 주인으로 적는다 — 마을에서 내렸다가 다시 탈 수 있게. */
+    private static void onMount$safe(net.minecraftforge.event.entity.EntityMountEvent event) {
+        if (event.isMounting() && !event.isCanceled() && event.getLevel() instanceof ServerLevel) {
+            Mounts.claimOnMount(event.getEntityMounting(), event.getEntityBeingMounted());
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onVehicleJoin(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
+        try {
+            onVehicleJoin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LandEvents.onVehicleJoin", rtshop$t);
+        }
+    }
+
+    /** 3.94.10 (MT-2): 새로 놓인 배 · 수레(배 모드의 배 포함)는 그것을 들고 있던 가까운 사람의 것 — 마을 물가에 놓은 배에 탈 수 있게. */
+    private static void onVehicleJoin$safe(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
+        if (!event.isCanceled() && !event.loadedFromDisk() && event.getLevel() instanceof ServerLevel) {
+            Mounts.claimOnPlace(event.getEntity(), event.getLevel(), false);
         }
     }
 
@@ -604,6 +662,7 @@ public final class LandEvents {
     private static void onServerTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase == TickEvent.Phase.END) {
             PlotBrowser.tickJobs();
+            Mounts.tick();   // 3.94.10 (MT-1): 이번 틱에 마을 울타리에 묶은 매듭에 묶은 사람을 적는다
         }
     }
 
