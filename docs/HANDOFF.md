@@ -123,6 +123,12 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(12-03 오후) 3.94.10 — BC-1 Brewin' And Chewin'** (worklist 「12-03 낮 후속」 BC-1, 작업 가지 v5-next60 · 시험 가지 v5-next60-bc → ci-fullpack-bc, 시험 Test39410).
+  사용자 12:30 "작업이 완료되면 farmer's delight - Brewin and Chewin 모드를 넣었을 때 문제가 발생하지 않는지 확인해줘." → B&C 3.2.1(CurseForge 637808 · 파일 6237884)은
+  전용 서버 · 화면 · 셰이더 모두 정상. 그러나 RT Shop 값 계산이 B&C 의 Create 호환 조합법 **brewinandchewin:emptying/create/milk_bucket (종류 create:emptying)** 을 읽어
+  빈 양동이 원가를 450 → 2 G 로 셈 → 27 품목이 흔들림(양동이 도구 매입가 1/3, 우유 · 물 요리 몇 배, 몰로토프 178 → 649, 속을 채운 감자 원가 496.67).
+  3.65.0 의 `ShopLoader.foreignBannedRoute`(막은 모드 **이름**의 조합법이 다른 모드 물건을 만들면 값 계산에서 뺌)에 **막은 모드의 기계 종류(machineBanned(type))** 도 더함 —
+  조합법 이름이 다른 모드여도. 막은 모드 자신의 물건을 만드는 것은 그대로(그 물건 값을 매기려고).
 - **(12-03 낮) 3.94.9 — DC-7 후속: 읽기 시간 초과** (worklist 「12-03 낮 후속」, 작업 가지 v5-next59, 시험 Test3949 · ClientDhTest 5단계). 3.94.8 성능 측정에서 전용 서버에 들어온 지
   33 초 만에 "Timed out"(서버의 가장 긴 틱 1.7 초). 까닭(CI 점검으로 확인): **Forge 서버의 읽기 시간 초과 = `ServerConnectionListener.READ_TIMEOUT` ← 시스템 속성
   `forge.readTimeout`(기본 30 초, 서버가 연결을 받기 시작할 때 읽음)**. 모드팩의 **Packet Fixer 3.3.2**(packetfixer-3.3.2-1.18-1.20.4-merged, 1.19.4 ~ 1.20.1 몫)는
@@ -139,6 +145,9 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   Packet Fixer 가 이미 120 초(→ 150 초로). 사용자 서버의 rtshop-disconnects.log 에 「Timed out · 핑 0ms」가 보이면 이것.
   **지켜볼 것**: 같은 실행의 모드팩 화면 시험 끝 무렵 내장 서버가 한 번 크래시 — "Exception ticking world" · StructureCheck.storeFullResults(m_197263_) 의 Long2ObjectOpenHashMap.rehash
   ArrayIndexOutOfBounds (구조물 확인 표를 서버 스레드 밖에서 누가 함께 고친 것). RT Shop 은 서버 스레드에서만 씀. 점검 dc7-structurecheck.txt 로 범인 모드 찾기 → 다시 나면 믹스인으로 표를 동기화.
+  점검 결과(ci-inspect dc7-structurecheck.txt): StructureCheck · 구조물 찾기를 부르는 jar = Distant Horizons(10곳) · Supplementaries(8) · ModernFix(7, 믹스인) · spmovesets(5) ·
+  Integrated API(4, 믹스인) · BOMD · Yung's Better Dungeons · Block Factory's Bosses(2) · Iron's Spells · Mowzie's(1). 지형을 다른 스레드에서 만드는 DH 가 가장 유력.
+  고친다면: 믹스인 설정에 플러그인을 달아 postApply 에서 StructureCheck 의 checkStart · onStructureLoad · incrementReference 등에 ACC_SYNCHRONIZED 를 켜는 것이 가장 덜 위험.
 - **(12-03 낮) 3.94.8 — CK-6 요리사 수고비** (worklist 「12-03 아침 요청」). 사용자 10:01 "요리사의 수고비를 10%쯤 추가하는 것도 작업 목록에 추가해줘." → 물음 두 개에 답한 뒤(한 개 100 G 상한의 까닭 = 3.88 경제 B,
   친구가 적자 = 3.94.7 CK-5 전의 문제) 사용자가 고름(10:2x): 「추천대로 +45% 만」. `JobConfig` jobs.json **5판** — `PARAMS_V5 = {cook, dishSell, 0.35 → 0.45}`(옛 기본값 0.35 그대로인 파일만 옮김,
   서버가 고친 값은 그대로), 기본값 0.45. 한 개 100 G 상한(pricing.json dishBonusCap) · 손요리 마진 · 조리 도구 수고비 · 식당 메뉴 값은 그대로. 경제 점검의 Effects.max 가 jobs.json 을 읽으므로 따로 고칠 것 없음

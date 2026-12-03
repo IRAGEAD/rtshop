@@ -80,7 +80,12 @@ public final class RecipeSolver {
         public String type = "";
         public final List<Ing> ingredients = new ArrayList<>();
         public final List<Out> outputs = new ArrayList<>();
+        /** 3.94.10 (BC-1): 그릇이 따로 적히지 않은 Brewin' And Chewin' 따르기 — 결과물을 다 쓰면 남는 그릇(탱커드 · 병)이 재료 (RecipeScan 이 채움). */
+        public boolean containerFromOutput;
     }
+
+    /** 3.94.10 (BC-1): 액체를 값 계산에 넣는 가짜 품목의 앞머리 — "fluid:brewinandchewin:beer" 1 개 = 1,000 mB (양동이 하나). */
+    public static final String FLUID = "fluid:";
 
     public static final class Result {
         public final Map<String, Double> cost = new HashMap<>();
@@ -139,6 +144,15 @@ public final class RecipeSolver {
             return;
         }
         if (cfg.ignoreTypes.contains(type) || cfg.ignoreNamespaces.contains(type.substring(0, type.indexOf(':')))) {
+            return;
+        }
+        // 3.94.10 (BC-1, 사용자가 고름 「팔 수 있게」): Brewin' And Chewin' 의 술통 — 발효(재료 + 바탕 액체 → 술 액체)와 따르기(액체 + 그릇 → 술)
+        if (type.equals("brewinandchewin:fermenting")) {
+            parseKegFermenting(id, type, json, cfg, out);
+            return;
+        }
+        if (type.equals("brewinandchewin:keg_pouring")) {
+            parseKegPouring(id, type, json, cfg, out);
             return;
         }
         Recipe r = new Recipe();
@@ -253,6 +267,88 @@ public final class RecipeSolver {
             return;
         }
         out.add(r);
+    }
+
+    /**
+     * 3.94.10 (BC-1): 술통 발효. {"ingredients": [...], "basefluid": {"fluid", "count" mB}, "result": {"fluid", "count" mB} 또는 {"item", "count"}}.
+     * 액체는 1,000 mB = 가짜 품목 1 개("fluid:…"). 물은 공짜, pricing.json 의 fluidCosts 에 있는 액체(우유 · 꿀)는 그 아이템으로 센다.
+     */
+    private static void parseKegFermenting(String id, String type, JsonObject json, Config cfg, List<Recipe> out) {
+        if (!json.has("result") || !json.get("result").isJsonObject() || !json.has("ingredients") || !json.get("ingredients").isJsonArray()) return;
+        Recipe r = new Recipe();
+        r.id = id;
+        r.type = type;
+        JsonObject res = json.getAsJsonObject("result");
+        if (res.has("fluid")) {
+            double mb = res.has("count") ? num(res.get("count"), 1000) : 1000;
+            if (mb <= 0) return;
+            r.outputs.add(new Out(FLUID + res.get("fluid").getAsString(), mb / 1000.0));
+        } else {
+            Out o = parseOut(res, 1);
+            if (o == null) return;
+            r.outputs.add(o);
+        }
+        for (JsonElement el : json.getAsJsonArray("ingredients")) {
+            Ing ing = parseIng(el);
+            if (ing == null) return;
+            r.ingredients.add(ing);
+        }
+        if (json.has("basefluid") && json.get("basefluid").isJsonObject()) {
+            JsonObject bf = json.getAsJsonObject("basefluid");
+            String f = str(bf, "fluid");
+            double mb = bf.has("count") ? num(bf.get("count"), 1000) : 1000;
+            if (f != null) {
+                Ing fi = kegFluid(f, mb / 1000.0, cfg);
+                if (fi != null) r.ingredients.add(fi);
+            }
+        }
+        if (!r.ingredients.isEmpty()) out.add(r);
+    }
+
+    /**
+     * 3.94.10 (BC-1): 술통 따르기 {"fluid", "amount" mB, "output": {"item"}, "container"?}. 액체(amount) + 그릇 → 결과물 쪽만 센다
+     * (거꾸로 비우는 길은 넣지 않는다 — 비우기 길이 빈 양동이 원가를 2 G 로 만들었던 것과 같은 일이 생긴다).
+     * 그릇이 없으면 결과물을 다 쓰면 남는 그릇(탱커드 · 유리병)이 그릇이다 — RecipeScan 이 채운다.
+     */
+    private static void parseKegPouring(String id, String type, JsonObject json, Config cfg, List<Recipe> out) {
+        String f = str(json, "fluid");
+        Out o = parseOut(json.get("output"), 1);
+        if (f == null || o == null) return;
+        double mb = json.has("amount") ? num(json.get("amount"), 250) : 250;
+        if (mb <= 0) return;
+        Recipe r = new Recipe();
+        r.id = id;
+        r.type = type;
+        r.outputs.add(o);
+        // 바탕 액체(물 · 우유 · 꿀)를 그릇에 담는 따르기는 값을 정하지 않는다: 바닐라 물 · 우유 양동이와 병, 꿀병을 술통으로 다시 만드는 길일 뿐이다
+        if (f.equals("minecraft:water") || cfg.fluidCosts.containsKey(f)) return;
+        Ing fi = new Ing();
+        fi.alts.add(FLUID + f);
+        fi.count = mb / 1000.0;
+        r.ingredients.add(fi);
+        if (json.has("container") && !json.get("container").isJsonNull()) {
+            Ing c = parseIng(json.get("container"));
+            if (c != null) r.ingredients.add(c);
+        } else {
+            r.containerFromOutput = true;
+        }
+        out.add(r);
+    }
+
+    /** 술통의 바탕 액체 buckets 통 (1,000 mB = 1): 물은 공짜(null), fluidCosts 에 있으면 그 아이템, 아니면 가짜 품목 "fluid:…" (다른 발효가 만든다). */
+    private static Ing kegFluid(String fluid, double buckets, Config cfg) {
+        if (fluid.equals("minecraft:water") || buckets <= 0) return null;
+        Ing ing = new Ing();
+        String spec = cfg.fluidCosts.get(fluid);
+        if (spec != null && !spec.isEmpty()) {
+            int star = spec.indexOf('*');
+            ing.alts.add(star < 0 ? spec : spec.substring(0, star));
+            ing.count = (star < 0 ? 1 : Double.parseDouble(spec.substring(star + 1))) * buckets;
+        } else {
+            ing.alts.add(FLUID + fluid);
+            ing.count = buckets;
+        }
+        return ing;
     }
 
     private static Out parseOut(JsonElement el, double defaultCount) {

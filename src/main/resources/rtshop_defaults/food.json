@@ -392,6 +392,24 @@
   },
   {
    "match": {
+    "mods": [
+     "brewinandchewin"
+    ],
+    "recipeTypes": [
+     "brewinandchewin:keg_pouring"
+    ],
+    "classes": [
+     "food"
+    ]
+   },
+   "category": "drink",
+   "formula": "fixed",
+   "price": 300,
+   "dynamic": true,
+   "looseSell": true
+  },
+  {
+   "match": {
     "recipeTypes": [
      "kaleidoscope_cookery:pot",
      "kaleidoscope_cookery:flex_pot",
