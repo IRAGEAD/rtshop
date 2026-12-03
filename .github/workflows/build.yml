@@ -527,6 +527,29 @@ jobs:
           python3 .github/scripts/inspect_3948.py packcache /tmp/inspect/economy-3948-lumps.txt "charcoal_lump,coal_lump" "" || true
           python3 .github/scripts/inspect_recipes.py packcache "minecraft:ancient_debris,minecraft:netherite_scrap,spelunkery:rough_diamond,spelunkery:rough_cinnabar,spelunkery:cinnabar,minecraft:diamond,minecraft:lapis_lazuli,minecraft:coal,minecraft:charcoal,minecraft:gunpowder,minecraft:scute,starcatcher:steady_bobber,starcatcher:sculk_bait,minecraft:emerald,minecraft:arrow,minecraft:firework_rocket,minecraft:spectral_arrow,minecraft:magenta_dye" > /tmp/inspect/economy-exempt-recipes.txt 2>&1 || true
           ls packcache | grep -i "sell" >> /tmp/inspect/economy-3948.txt || true
+      - name: Inspect voicecmd logout (3.94.8 DC-7)
+        run: |
+          mkdir -p /tmp/inspect
+          # 3.94.8 (DC-7 "크래시 · 멈춤 · 튕김이 모두 풀렸는지"): voicecmd 가 접속을 끊을 때(LoggingOut) 던지는
+          # RejectedExecutionException — 실행기를 언제 닫는지, 두 번째 끊기에서도 던지는지 보려고 바이트코드를 뽑는다
+          {
+            J=""
+            for x in packcache/*.jar; do unzip -l "$x" 2>/dev/null | grep -q "com/meuuser/voicecmd" && J="$PWD/$x" && break; done
+            echo "######## voicecmd jar = $J"
+            if [ -n "$J" ]; then
+              unzip -p "$J" 'META-INF/mods.toml' 2>/dev/null | grep -v "^#" | head -n 40
+              unzip -l "$J" | awk '{print $4}' | grep -v "/$" | head -n 300
+              rm -rf /tmp/vcmd && mkdir -p /tmp/vcmd && (cd /tmp/vcmd && unzip -q -o "$J" 2>/dev/null || true)
+              echo "== classes that call shutdown / RejectedExecution / newSingleThreadExecutor"
+              (cd /tmp/vcmd && grep -rl -a -E "shutdown|RejectedExecution|newSingleThreadExecutor|newFixedThreadPool|newCachedThreadPool" --include=*.class com 2>/dev/null | sort)
+              for c in $(cd /tmp/vcmd && find com -name "*.class" | sort); do
+                case "$c" in
+                  *Controller*|*Events*|*VoiceCmd*|*Client*|*Mod.class|*Main*) echo "#### $c (full)"; (cd /tmp/vcmd && javap -c -p -l "$c" 2>&1 | head -n 4000) ;;
+                  *) echo "#### $c (signatures)"; (cd /tmp/vcmd && javap -p "$c" 2>&1 | head -n 80) ;;
+                esac
+              done
+            fi
+          } > /tmp/inspect/dc7-voicecmd.txt 2>&1 || true
       - name: Inspect
         env:
           SPIRAL_CALLS: '/(FloorController|FloorProgress|AbyssPlayers|AbyssEncounters|ArenaSession|AbyssCycle|AbyssParties|BossProgress|FloorSelectionScreen|AbyssPlayerLifecycle|ChallengeRewards|ChestPayout|AbyssNetwork|AbyssDimension|ForgeGameplayEvents|AbyssPlatformImpl|PersistentEntityData|AbyssBlockProtection|CommandInit)(\$[^/]*)?\.class$'
@@ -756,26 +779,6 @@ jobs:
               for f in $(unzip -l "$J" | awk '{print $4}' | grep -i -E "(\.toml|quest.*\.json|settings.*\.json)$" | head -n 10); do echo "---- $f"; unzip -p "$J" "$f" | head -c 4000; echo; done
             } > /tmp/inspect/mod-fantasy.txt 2>&1
           fi
-          # 3.94.8 (DC-7 "크래시 · 멈춤 · 튕김이 모두 풀렸는지"): voicecmd 가 접속을 끊을 때(LoggingOut) 던지는
-          # RejectedExecutionException — 실행기를 언제 닫는지, 두 번째 끊기에서도 던지는지 보려고 바이트코드를 뽑는다
-          {
-            J=""
-            for x in packcache/*.jar; do unzip -l "$x" 2>/dev/null | grep -q "com/meuuser/voicecmd" && J="$PWD/$x" && break; done
-            echo "######## voicecmd jar = $J"
-            if [ -n "$J" ]; then
-              unzip -p "$J" 'META-INF/mods.toml' 2>/dev/null | grep -v "^#" | head -n 40
-              unzip -l "$J" | awk '{print $4}' | grep -v "/$" | head -n 300
-              rm -rf /tmp/vcmd && mkdir -p /tmp/vcmd && (cd /tmp/vcmd && unzip -q -o "$J" 2>/dev/null || true)
-              echo "== classes that call shutdown / RejectedExecution / newSingleThreadExecutor"
-              (cd /tmp/vcmd && grep -rl -a -E "shutdown|RejectedExecution|newSingleThreadExecutor|newFixedThreadPool|newCachedThreadPool" --include=*.class com 2>/dev/null | sort)
-              for c in $(cd /tmp/vcmd && find com -name "*.class" | sort); do
-                case "$c" in
-                  *Controller*|*Events*|*VoiceCmd*|*Client*|*Mod.class|*Main*) echo "#### $c (full)"; (cd /tmp/vcmd && javap -c -p -l "$c" 2>&1 | head -n 4000) ;;
-                  *) echo "#### $c (signatures)"; (cd /tmp/vcmd && javap -p "$c" 2>&1 | head -n 80) ;;
-                esac
-              done
-            fi
-          } > /tmp/inspect/dc7-voicecmd.txt 2>&1 || true
           cd /tmp/inspect
           git init -q -b ci-inspect
           git config user.name "github-actions"
