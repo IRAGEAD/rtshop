@@ -73,6 +73,20 @@ final class Test39411 {
                 }
             }
         }
+        if (mowzie && !all) {
+            // 실마리: 조각가 표의 항목 종류 · 조각가 장비가 드는 Mowzie's 의 다른 표
+            ResourceLocation sculptor = new ResourceLocation("mowziesmobs:entities/sculptor");
+            java.util.Set<ResourceLocation> reached = new java.util.HashSet<>();
+            Set<String> own = LootRules.possibleItems(server, sculptor, reached);
+            List<String> others = new java.util.ArrayList<>();
+            for (ResourceLocation t : server.getLootData().getKeys(net.minecraft.world.level.storage.loot.LootDataType.TABLE)) {
+                if (!t.getNamespace().equals("mowziesmobs") || t.equals(sculptor)) continue;
+                Set<String> got = LootRules.possibleItems(server, t);
+                if (got != null && got.contains("mowziesmobs:geomancer_robe")) others.add(t.toString());
+            }
+            SelfTest.info("3.94.11 sculptor table: items " + own + " reached " + reached + " types " + LootRules.entryTypesForTest(server, sculptor) + " | other tables with the robe " + others);
+            missing.append(" | sculptor ").append(own).append(" reached ").append(reached).append(" others ").append(others);
+        }
         ItemPolicy.forgetSampled();
         SelfTest.check("3.94.11 the boss items are counted the same way twice in a row (no more boss gear coming and going in the blacksmith's list between restarts)"
                         + (mowzie ? "; with Mowzie's Mobs every piece the Sculptor drops is a boss item" : ""),

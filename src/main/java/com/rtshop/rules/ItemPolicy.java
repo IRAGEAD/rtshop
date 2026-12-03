@@ -1109,9 +1109,15 @@ public final class ItemPolicy {
                 bossTables.add(type.getDefaultLootTable());
                 // 3.94.10 (MT-2 검토): 24 번만 굴리면 드물게 나오는 조각(조각가의 지오맨서 갑옷 · 지팡이)을 켤 때마다 다르게 놓쳐, 그 물건이 대장장이 상점에
                 // 올랐다 빠졌다 했다 (CI 두 번의 export 가 서로 달랐음) → 128 번. 3.94.11: 그래도 흔들려(한 번에 2% 쯤) 표의 구조를 읽는다 — 늘 같다. 못 읽으면 표본.
-                Set<String> keys = LootRules.possibleItems(server, type.getDefaultLootTable());
-                if (keys == null) keys = LootRules.sample(server.overworld(), type.getDefaultLootTable(), BOSS_ROLLS, true).keySet();
-                else structuralForTest++;
+                // 보스 표가 가리키는 표(보상 상자 표 등)는 그 보스의 전리품이다 — 2단계에서 '다른 상자'로 치지 않는다 (bossTables 에 넣음).
+                // 구조로 못 읽는 모드 항목(무작위 조각을 고르는 특수 칸)도 있을 수 있어 표본(128 번)도 합친다.
+                Set<String> keys = new LinkedHashSet<>();
+                Set<String> structural = LootRules.possibleItems(server, type.getDefaultLootTable(), bossTables);
+                if (structural != null) {
+                    keys.addAll(structural);
+                    structuralForTest++;
+                }
+                keys.addAll(LootRules.sample(server.overworld(), type.getDefaultLootTable(), BOSS_ROLLS, true).keySet());
                 for (String key : keys) {
                     ResourceLocation iid = ResourceLocation.tryParse(key);
                     if (iid == null || !iid.getNamespace().equals(rl.getNamespace())) continue;

@@ -481,10 +481,37 @@ public class LootRules extends LootModifier {
      * 표를 못 읽으면 null.
      */
     public static Set<String> possibleItems(MinecraftServer server, ResourceLocation table) {
+        return possibleItems(server, table, null);
+    }
+
+    /** reached 를 주면 따라간 표(자기 자신 포함)를 거기에 넣는다 — 보스 표가 가리키는 보상 표를 '다른 상자'로 치지 않으려고. */
+    public static Set<String> possibleItems(MinecraftServer server, ResourceLocation table, java.util.Set<ResourceLocation> reached) {
         Set<String> out = new LinkedHashSet<>();
         java.util.Set<ResourceLocation> seen = new java.util.HashSet<>();
         seen.add(table);
-        return walkTable(server, table, out, seen, 0) ? out : null;
+        boolean ok = walkTable(server, table, out, seen, 0);
+        if (reached != null) reached.addAll(seen);
+        return ok ? out : null;
+    }
+
+    /** 시험용: 표의 JSON 에 나오는 항목 종류(type)들 — 구조로 못 읽는 모드 항목이 있는지 보려고. */
+    public static Set<String> entryTypesForTest(MinecraftServer server, ResourceLocation table) {
+        Set<String> out = new java.util.TreeSet<>();
+        JsonElement j = tableJson(server, table);
+        collectTypes(j, out);
+        return out;
+    }
+
+    private static void collectTypes(JsonElement el, Set<String> out) {
+        if (el == null) return;
+        if (el.isJsonArray()) {
+            for (JsonElement c : el.getAsJsonArray()) collectTypes(c, out);
+        } else if (el.isJsonObject()) {
+            JsonObject o = el.getAsJsonObject();
+            if (o.has("type") && o.get("type").isJsonPrimitive()) out.add(o.get("type").getAsString() + (o.has("name") && o.get("name").isJsonPrimitive() ? "=" + o.get("name").getAsString() : ""));
+            if (o.has("function") && o.get("function").isJsonPrimitive()) out.add("fn " + o.get("function").getAsString());
+            for (Map.Entry<String, JsonElement> e : o.entrySet()) collectTypes(e.getValue(), out);
+        }
     }
 
     private static boolean walkTable(MinecraftServer server, ResourceLocation table, Set<String> out, java.util.Set<ResourceLocation> seen, int depth) {
