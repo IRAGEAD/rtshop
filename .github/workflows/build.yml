@@ -596,6 +596,18 @@ jobs:
               done
             fi
           } > /tmp/inspect/dc7-voicecmd.txt 2>&1 || true
+      - name: Inspect Epic Fight animation time search (3.94.14 CR-1)
+        run: |
+          mkdir -p /tmp/inspect
+          # 3.94.14 (CR-1): Epic Fight 의 애니메이션 시간 찾기 — 사용자 판(20.14.17)의 getPoseInTime 줄 번호(100 = while) · getInterpolationInfo · 생성자
+          {
+            EFN="$(ls packcache/*.jar | grep -E "^packcache/epic-fight-20" | head -1)"
+            echo "== $EFN"
+            mkdir -p /tmp/efn && (cd /tmp/efn && unzip -q -o "$GITHUB_WORKSPACE/$EFN" 'yesman/epicfight/api/animation/AnimationClip.class' 'yesman/epicfight/api/animation/TransformSheet.class' 'yesman/epicfight/api/animation/Keyframe.class' 'yesman/epicfight/api/animation/types/ConcurrentLinkAnimation.class')
+            for c in AnimationClip TransformSheet Keyframe types/ConcurrentLinkAnimation; do
+              echo "######## $c"; javap -p -c -l "/tmp/efn/yesman/epicfight/api/animation/$c.class" 2>&1 | grep -E "^  [a-z]|^  [A-Z]|line [0-9]+:|fcmp|frem|goto|if" | head -n 400
+            done
+          } > /tmp/inspect/ef-nan.txt 2>&1 || true
       - name: Inspect
         env:
           SPIRAL_CALLS: '/(FloorController|FloorProgress|AbyssPlayers|AbyssEncounters|ArenaSession|AbyssCycle|AbyssParties|BossProgress|FloorSelectionScreen|AbyssPlayerLifecycle|ChallengeRewards|ChestPayout|AbyssNetwork|AbyssDimension|ForgeGameplayEvents|AbyssPlatformImpl|PersistentEntityData|AbyssBlockProtection|CommandInit)(\$[^/]*)?\.class$'
@@ -825,16 +837,6 @@ jobs:
               for f in $(unzip -l "$J" | awk '{print $4}' | grep -i -E "(\.toml|quest.*\.json|settings.*\.json)$" | head -n 10); do echo "---- $f"; unzip -p "$J" "$f" | head -c 4000; echo; done
             } > /tmp/inspect/mod-fantasy.txt 2>&1
           fi
-          # 3.94.14 (CR-1): Epic Fight 의 애니메이션 시간 찾기 — 사용자 판(20.14.17)의 getPoseInTime 줄 번호(100 = while) · getInterpolationInfo · 생성자
-          {
-            cd "$GITHUB_WORKSPACE"
-            EFN="$(ls packcache/*.jar | grep -E "^packcache/epic-fight-20" | head -1)"
-            echo "== $EFN"
-            mkdir -p /tmp/efn && (cd /tmp/efn && unzip -q -o "$GITHUB_WORKSPACE/$EFN" 'yesman/epicfight/api/animation/AnimationClip.class' 'yesman/epicfight/api/animation/TransformSheet.class' 'yesman/epicfight/api/animation/Keyframe.class' 'yesman/epicfight/api/animation/types/ConcurrentLinkAnimation.class')
-            for c in AnimationClip TransformSheet Keyframe types/ConcurrentLinkAnimation; do
-              echo "######## $c"; javap -p -c -l "/tmp/efn/yesman/epicfight/api/animation/$c.class" 2>&1 | grep -E "^  [a-z]|^  [A-Z]|line [0-9]+:|fcmp|frem|goto|if" | head -n 400
-            done
-          } > /tmp/inspect/ef-nan.txt 2>&1 || true
           cd /tmp/inspect
           git init -q -b ci-inspect
           git config user.name "github-actions"
