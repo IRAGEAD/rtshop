@@ -103,7 +103,7 @@ public final class BossScale {
         if (!c.bossScale) n = 1;
         boss.getPersistentData().putInt(TAG, n);
         if (n > 1 && tell != null) {
-            Component msg = Component.translatable("rtshop.party.boss_scaled", n, percent(healthMul(n)), percent(damageMul(n))).withStyle(ChatFormatting.GOLD);
+            Component msg = scaledMessage(n);
             for (ServerPlayer p : tell) com.rtshop.notice.Notice.send(p, msg, false);
         }
         return true;
@@ -111,6 +111,19 @@ public final class BossScale {
 
     private static String percent(double mul) {
         return String.valueOf(Math.round((mul - 1.0) * 100.0));
+    }
+
+    /** 인원을 셌을 때 함께 있는 사람들에게 알리는 말. 3.94.15 (BM-1): 공격력 보정이 없으면(기본) 체력과 한 사람이 깎을 몫만 — "보스가 강해졌습니다" 대신. */
+    public static Component scaledMessage(int n) {
+        return (damageMul(n) > 1.0 + 1.0e-9
+                ? Component.translatable("rtshop.party.boss_scaled", n, percent(healthMul(n)), percent(damageMul(n)))
+                : Component.translatable("rtshop.party.boss_scaled_hp", n, percent(healthMul(n)), share(n))).withStyle(ChatFormatting.GOLD);
+    }
+
+    /** 3.94.15 (BM-1): 한 사람이 깎아야 하는 몫 (%) = 인원 배율 ÷ 인원 × 100 (보스별 배율은 혼자일 때도 같으니 빼고). */
+    public static String share(int members) {
+        int n = Math.max(1, members);
+        return String.valueOf(Math.round(healthMul(n) / n * 100.0));
     }
 
     /** 세계의 보스를 처음 때렸을 때: 때린 사람과, 같은 파티에서 곁(bossScaleRadius)에 있는 사람. */

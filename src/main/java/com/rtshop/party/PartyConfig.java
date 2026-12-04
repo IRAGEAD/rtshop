@@ -64,20 +64,24 @@ public final class PartyConfig {
      */
     public boolean bossScale = true;
     /**
-     * 3.90.4 (Q-4, 사용자 11-30 09:5x 「라」): 체력 +120% · 공격력 +5% — 한 사람이 깎아야 하는 몫이 2명 110% · 4명 115% · 12명 118% (여럿일수록 조금 더 오래 걸림).
-     * 3.90 의 +50% 는 한 사람 몫이 2명 75% · 12명 54% 라 여럿일수록 쉬웠다. 옛 기본값(0.5) 그대로인 파일은 한 번 1.2 로 바뀐다 (bossScaleVersion 2).
+     * 3.94.15 (BM-1, 사용자 12-05 03:29 "보스전에서 솔로 플레이보다 다인 플레이가 더 쉽도록 해줘" → 「체력 +80%」): 체력 +80% · 공격력 +0% —
+     * 한 사람이 깎아야 하는 몫이 2명 90% · 4명 85% · 8명 82.5% · 12명 81.7% (여럿일수록 쉬움), 인원이 많아도 보스가 더 세게 때리지 않는다.
+     * 그 전(3.90.4 Q-4 「라」)은 체력 +120% · 공격력 +5% (한 사람 몫 2명 110% · 12명 118%), 3.90 은 +50%.
+     * 옛 기본값(체력 0.5 · 1.2, 공격력 0.05) 그대로인 파일은 한 번 새 기본값으로 바뀐다 (bossScaleVersion 3). 운영자가 고친 값은 그대로.
      */
-    public double bossHealthPerMember = 1.20, bossDamagePerMember = 0.05;
+    public double bossHealthPerMember = 0.80, bossDamagePerMember = 0.0;
     /**
      * 3.90.4 (Q-7, 사용자 11-30 10:43 "처치가 불가능할 정도로 강하게 하진 말아줘") 안전장치 둘:
      * bossHealthMulCap = 체력 배율의 천장 (인원 배율 × 보스별 배율이 이 값을 넘지 않음, 0 = 천장 없음). 기본 20 —
-     * 2장 보스(×2)는 9명부터, 3장 보스(×2.5)는 7명부터, 이그니스(×1.6)는 11명부터 걸린다. 그보다 적은 인원 · 4장 보스는 고른 수치 그대로.
+     * 3.94.15 의 +80% 로는 3장 보스(×2.5)만 11명부터 걸린다 (2장 보스 ×2 · 이그니스 ×1.6 은 12명이어도 아래). 그보다 적은 인원은 고른 수치 그대로.
      * bossHealScale = 배율이 1 보다 큰 보스의 회복량을 배율로 나눈다 (받는 피해를 나누는 방식이라, 그대로 두면 보스의 회복이 배율만큼 세지는 것을 막음).
      */
     public double bossHealthMulCap = 20.0;
     public boolean bossHealScale = true;
-    public static final int BOSS_SCALE_VERSION = 2;
+    public static final int BOSS_SCALE_VERSION = 3;
     public static final double OLD_BOSS_HEALTH_PER_MEMBER = 0.50;
+    /** 3.90.4 ~ 3.94.14 의 기본값 (bossScaleVersion 2). */
+    public static final double OLD2_BOSS_HEALTH_PER_MEMBER = 1.20, OLD2_BOSS_DAMAGE_PER_MEMBER = 0.05;
     public int bossScaleRadius = 64;
     /** 3.90 (M-36): 파티원 윤곽 · 핑. pingSeconds = 핑이 보이는 시간, pingRange = 핑을 찍을 수 있는 거리(칸), pingBurst / pingWindowSeconds = 도배 막기 (3초에 2번). */
     public boolean outlines = true, pings = true;
@@ -169,8 +173,12 @@ public final class PartyConfig {
                 if (o.has("bossScaleRadius")) c.bossScaleRadius = Math.max(8, Math.min(256, o.get("bossScaleRadius").getAsInt()));
                 if (o.has("bossHealthMulCap")) c.bossHealthMulCap = Math.max(0, Math.min(1000, o.get("bossHealthMulCap").getAsDouble()));
                 if (o.has("bossHealScale")) c.bossHealScale = o.get("bossHealScale").getAsBoolean();
-                boolean scaleOld = o.has("bossHealthPerMember") && !o.has("bossScaleVersion");
-                if (scaleOld) c.bossHealthPerMember = upgradeScale(c.bossHealthPerMember);
+                int scaleVersion = o.has("bossScaleVersion") ? o.get("bossScaleVersion").getAsInt() : (o.has("bossHealthPerMember") ? 1 : BOSS_SCALE_VERSION);
+                boolean scaleOld = scaleVersion < BOSS_SCALE_VERSION;
+                if (scaleOld) {
+                    c.bossHealthPerMember = upgradeScale(c.bossHealthPerMember);
+                    c.bossDamagePerMember = upgradeDamage(c.bossDamagePerMember);
+                }
                 if (o.has("outlines")) c.outlines = o.get("outlines").getAsBoolean();
                 if (o.has("pings")) c.pings = o.get("pings").getAsBoolean();
                 if (o.has("pingSeconds")) c.pingSeconds = Math.max(2, Math.min(60, o.get("pingSeconds").getAsInt()));
@@ -214,15 +222,23 @@ public final class PartyConfig {
         return true;
     }
 
-    /** 3.90.4 (Q-4): 3.90.0 ~ 3.90.3 의 파일 — 체력 보정이 옛 기본값(+50%) 그대로면 새 기본값(+120%)으로. 운영자가 고친 값은 그대로. */
+    /**
+     * 옛 파일의 체력 보정이 그때의 기본값 그대로면 새 기본값으로 (3.90.4: +50% → +120%, 3.94.15 BM-1: +50% · +120% → +80%). 운영자가 고친 값은 그대로.
+     */
     public static double upgradeScale(double healthPerMember) {
-        return healthPerMember == OLD_BOSS_HEALTH_PER_MEMBER ? new PartyConfig().bossHealthPerMember : healthPerMember;
+        return healthPerMember == OLD_BOSS_HEALTH_PER_MEMBER || healthPerMember == OLD2_BOSS_HEALTH_PER_MEMBER ? new PartyConfig().bossHealthPerMember : healthPerMember;
+    }
+
+    /** 3.94.15 (BM-1): 옛 파일의 공격력 보정이 그때의 기본값(+5%) 그대로면 새 기본값(+0%)으로. 운영자가 고친 값은 그대로. */
+    public static double upgradeDamage(double damagePerMember) {
+        return damagePerMember == OLD2_BOSS_DAMAGE_PER_MEMBER ? new PartyConfig().bossDamagePerMember : damagePerMember;
     }
 
     public JsonObject toJson() {
         JsonObject o = new JsonObject();
         o.addProperty("_help", "파티: maxMembers 최대 인원, bossCreditPercent 보스 처치로 인정받는 최소 피해(보스 최대 체력의 %), shareRadius 일반 몹 처치를 함께 채우는 파티원 거리, bosses 보스로 다루는 몹 ID, arenaBosses 직접 때릴 수 없어 피해량 대신 arenaRadius 칸 안에서 함께 싸운 사람을 처치로 치는 보스. "
-                + "bossScale (3.90): 함께 싸우는 사람이 둘 이상이면 둘째 사람부터 한 명마다 보스 체력 +bossHealthPerMember(1.2 = 120%, 3.90.4 부터 — 한 사람 몫이 혼자일 때보다 조금 많아짐) · 공격력 +bossDamagePerMember(0.05 = 5%), "
+                + "bossScale (3.90): 함께 싸우는 사람이 둘 이상이면 둘째 사람부터 한 명마다 보스 체력 +bossHealthPerMember(0.8 = 80%, 3.94.15 부터 — 한 사람 몫이 2명 90% · 4명 85% · 12명 82% 로 여럿일수록 쉬움) "
+                + "· 공격력 +bossDamagePerMember(0 = 그대로), "
                 + "세계의 보스는 처음 맞을 때 bossScaleRadius 칸 안의 파티원을 셈. outlines · pings: 파티원 윤곽 · 핑 (pingSeconds 보이는 시간, pingRange 거리, pingWindowSeconds 초에 pingBurst 번까지). 저장한 뒤 /rtshop reload");
         o.addProperty("version", 2);
         o.addProperty("maxMembers", maxMembers);

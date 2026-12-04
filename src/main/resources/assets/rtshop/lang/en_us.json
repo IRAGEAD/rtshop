@@ -2317,6 +2317,7 @@
   "rtshop.retry.reopened_free": "The fight was already over, so the Memory Gate of %s opens again without spending the ticket.",
   "rtshop.retry.returned": "You returned to where you fought %s. You take less damage for a moment.",
   "rtshop.party.boss_scaled": "With %1$s fighters the boss grows stronger: health +%2$s%% · attack +%3$s%%",
+  "rtshop.party.boss_scaled_hp": "With %1$s fighters the boss has +%2$s%% health — each fighter's share is %3$s%%",
   "rtshop.boss.kas": "Captain Kas",
   "key.rtshop.party": "Party window",
   "key.rtshop.ping": "Ping (tap: here · hold: choose)",

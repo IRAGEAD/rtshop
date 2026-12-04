@@ -168,18 +168,18 @@ final class Test3904 {
             c.bossHealthMulCap = 0;
             double uncapped = BossScale.totalMul(twelve);
             c.bossHealthMulCap = keepCap;
-            check("3.90.4 Q-7 the health multiplier has a ceiling (party.json bossHealthMulCap, 20): a ×2.5 boss fought by twelve would be ×35.5 and is held at ×20 "
-                            + "(a 10-damage hit lands as 0.5), four fighters stay at the chosen ×11.5, and 0 removes the ceiling",
-                    keepCap == 20.0 && Math.abs(product - 35.5) < 1e-9 && capped == 20.0 && Math.abs(below - 11.5) < 1e-9 && Math.abs(hit.getAmount() - 0.5F) < 1e-4
-                            && Math.abs(uncapped - 35.5) < 1e-9, product + " " + capped + " " + below + " " + hit.getAmount() + " " + uncapped);
-            net.minecraftforge.event.entity.living.LivingHealEvent healBoss = new net.minecraftforge.event.entity.living.LivingHealEvent(four, 11.5F);
+            check("3.90.4 Q-7 the health multiplier has a ceiling (party.json bossHealthMulCap, 20): a ×2.5 boss fought by twelve would be ×24.5 (3.94.15: +80% a fighter) "
+                            + "and is held at ×20 (a 10-damage hit lands as 0.5), four fighters stay at the chosen ×8.5, and 0 removes the ceiling",
+                    keepCap == 20.0 && Math.abs(product - 24.5) < 1e-9 && capped == 20.0 && Math.abs(below - 8.5) < 1e-9 && Math.abs(hit.getAmount() - 0.5F) < 1e-4
+                            && Math.abs(uncapped - 24.5) < 1e-9, product + " " + capped + " " + below + " " + hit.getAmount() + " " + uncapped);
+            net.minecraftforge.event.entity.living.LivingHealEvent healBoss = new net.minecraftforge.event.entity.living.LivingHealEvent(four, 8.5F);
             BossScale.onHeal(healBoss);
             c.bossHealthMul.put("minecraft:zombie", 0.5);
             net.minecraftforge.event.entity.living.LivingHealEvent healWeak = new net.minecraftforge.event.entity.living.LivingHealEvent(weak, 4F);
             BossScale.onHeal(healWeak);
             net.minecraftforge.event.entity.living.LivingHealEvent healPlayer = new net.minecraftforge.event.entity.living.LivingHealEvent(a, 4F);
             BossScale.onHeal(healPlayer);
-            check("3.90.4 Q-7 a boss whose health is multiplied heals by that much less (11.5 healed on a ×11.5 boss counts as 1), so a boss that regenerates or drains "
+            check("3.90.4 Q-7 a boss whose health is multiplied heals by that much less (8.5 healed on a ×8.5 boss counts as 1), so a boss that regenerates or drains "
                             + "cannot outheal a big party; bosses at ×1 or less and players heal as before",
                     c.bossHealScale && Math.abs(healBoss.getAmount() - 1F) < 1e-4 && healWeak.getAmount() == 4F && healPlayer.getAmount() == 4F,
                     healBoss.getAmount() + " " + healWeak.getAmount() + " " + healPlayer.getAmount());

@@ -2317,6 +2317,7 @@
   "rtshop.retry.reopened_free": "싸움이 이미 끝나 표를 쓰지 않고 %s 의 기억의 문을 다시 열었습니다.",
   "rtshop.retry.returned": "%s 와(과) 싸우던 자리로 돌아왔습니다. 잠시 동안 피해를 덜 받습니다.",
   "rtshop.party.boss_scaled": "함께 싸우는 사람이 %1$s명이라 보스가 강해졌습니다: 체력 +%2$s%% · 공격력 +%3$s%%",
+  "rtshop.party.boss_scaled_hp": "함께 싸우는 사람이 %1$s명이라 보스의 체력이 +%2$s%% 늘었습니다 — 한 사람이 깎을 몫은 %3$s%%",
   "rtshop.boss.kas": "선장 카스",
   "key.rtshop.party": "파티 화면",
   "key.rtshop.ping": "핑 (짧게: 여기로 · 꾹: 고르기)",
