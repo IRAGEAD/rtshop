@@ -206,6 +206,9 @@ final class Test39413 {
         }
         StringBuilder sum = new StringBuilder();
         kinds.forEach((k, v) -> sum.append(k).append(' ').append(v[0]).append(v[1] > 0 ? " (loss " + v[1] + ")" : "").append("; "));
+        for (ShopLoader.CookProfit r : rows) {
+            if (r.guarded() && r.gets() + 0.01 < r.cost()) SelfTest.info("3.94.13 CK-7 route " + ShopLoader.cookCostDiag(l, r.item()) + " | stuffed " + ShopLoader.cookCostDiag(l, "kaleidoscope_cookery:stuffed_dough_food"));
+        }
         SelfTest.info("3.94.13 CK-7 cook profit: " + sum);
         SelfTest.check("3.94.13 CK-7 (11:41) a cook who buys every ingredient at the merchants and sells to the restaurant never loses: cooking-tool dishes, furnace food (its cheapest route), "
                         + "table-crafted food (break-even) and feast servings",

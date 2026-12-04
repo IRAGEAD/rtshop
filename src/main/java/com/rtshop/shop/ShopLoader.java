@@ -3840,6 +3840,45 @@ public final class ShopLoader {
         return out;
     }
 
+    /** 3.94.13 점검용: 이 음식을 만드는 가장 싼 길 — 값 셈 때(buyRoutes)와 지금 상점 기준(요리사 이익 목록)의 재료를 나란히. */
+    public static String cookCostDiag(Loaded l, String id) {
+        return cheapest(() -> {
+            StringBuilder sb = new StringBuilder(id);
+            try {
+                BuyRoute b = buyRoutes(l).get(id);
+                sb.append(" | pricing route ").append(b == null ? "-" : String.format(Locale.ROOT, "%.2f %s %s", b.cost(), b.recipe(), picksText(b.picks())));
+                if (l.scan == null || l.scan.env == null) return sb.toString();
+                Map<String, Double> buy = new HashMap<>();
+                for (ShopData d : l.shops.values()) {
+                    for (ShopData.Entry e : d.entries) {
+                        if (e.buyable && e.price > 0 && isPlain(e.stack)) buy.merge(itemId(e.stack), (double) e.price, Math::min);
+                    }
+                }
+                RecipeSolver.setRefunds(refunds(l.prices, PricingConfig.get()));
+                java.util.function.Predicate<String> tc = trueCostItems(l);
+                Map<String, Double> pcost = RecipeSolver.purchaseCostsMin(buy, inGameRecipes(l.scan), l.scan.env, new RecipeSolver.Config(), x -> tc.test(x) || edibleId(x));
+                Map<String, Double> real = realSupply(l.prices);
+                for (RecipeSolver.Recipe r : byOutput(l.scan, Set.of()).getOrDefault(id, List.of())) {
+                    List<RecipeSolver.Pick> picks = new ArrayList<>();
+                    double v = RecipeSolver.purchaseRequirement(r, id, pcost, l.scan.env, new RecipeSolver.Config(), picks);
+                    sb.append(" | now ").append(r.id).append(String.format(Locale.ROOT, " %.2f ", v)).append(picksText(picks));
+                    for (RecipeSolver.Pick pk : picks) {
+                        sb.append(String.format(Locale.ROOT, " [%s buyNow=%s real=%s pcost=%.2f]", pk.item, buy.get(pk.item), real.get(pk.item), pcost.getOrDefault(pk.item, -1.0)));
+                    }
+                }
+            } catch (Throwable t) {
+                sb.append(" error ").append(t);
+            }
+            return sb.toString();
+        });
+    }
+
+    private static String picksText(List<RecipeSolver.Pick> picks) {
+        StringBuilder sb = new StringBuilder("(");
+        for (RecipeSolver.Pick p : picks) sb.append(p.count).append(' ').append(p.item).append(", ");
+        return sb.append(')').toString();
+    }
+
     private static boolean edibleId(String id) {
         try {
             Item it = findItem(id);
