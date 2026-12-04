@@ -808,6 +808,11 @@ public final class ShopLoader {
                 List<String> split = applySplitPieces(prices, scan, pc.sellRatio);
                 if (!split.isEmpty()) {
                     out.notes.add("자동으로 올린 요리 재료 가운데 상점 물건을 나눈 것(도마로 자르기 등)의 사는 값을 '통째로 사서 나누는 값'으로 내렸습니다: " + String.join(", ", split));
+                    // 3.94.13: 나눈 재료(치즈 조각 44 → 5 G, 되파는 값 5 → 2.5 G)로 만드는 조합대 음식의 값 · 요리사 본전 · 잔치 한 접시를 다시 —
+                    // 앞서 옛 값으로 셈해 B&C 햄 치즈 샌드위치가 재료를 그냥 판 값보다 2.5 G 비쌌다 (경제 점검 C)
+                    applyInstantSellCap(scan, pc, out, true);
+                    applyCookEven(scan, pc, out);
+                    applyFeastServings(scan, pc, out);
                 }
             } catch (Throwable t) {
                 RtShop.LOGGER.error("[rtshop] 나눈 재료의 사는 값을 맞추는 중 오류", t);
@@ -2501,8 +2506,13 @@ public final class ShopLoader {
     }
 
     private static void applyInstantSellCap(RecipeScan.Scan scan, PricingConfig pc, Loaded out) {
+        applyInstantSellCap(scan, pc, out, false);
+    }
+
+    /** again = 한 번 더 (나눈 재료의 값을 내린 뒤): 앞의 기록을 지우지 않고 더한다. */
+    private static void applyInstantSellCap(RecipeScan.Scan scan, PricingConfig pc, Loaded out, boolean again) {
         cheapest(() -> {
-            applyInstantSellCapInner(scan, pc, out);
+            applyInstantSellCapInner(scan, pc, out, again);
             return null;
         });
     }
@@ -2643,9 +2653,11 @@ public final class ShopLoader {
      * 상점 · 식당 판매가도 새 매입가의 foodBuyMultiplier 배까지 내린다. 손요리가 아니므로(instant) 요리사 판매 보너스 · 식당 덧값은 붙지 않는다.
      * 매입가를 직접 적은 것(fixedSell)은 그대로, 올리는 일은 없다. pricing.json 의 instantSellCap false = 끄기.
      */
-    private static void applyInstantSellCapInner(RecipeScan.Scan scan, PricingConfig pc, Loaded out) {
-        lastInstantCapForTest.clear();
-        lastInstantCapLines.clear();
+    private static void applyInstantSellCapInner(RecipeScan.Scan scan, PricingConfig pc, Loaded out, boolean again) {
+        if (!again) {
+            lastInstantCapForTest.clear();
+            lastInstantCapLines.clear();
+        }
         if (scan == null || scan.env == null || !pc.instantSellCap) {
             return;
         }
@@ -2733,11 +2745,18 @@ public final class ShopLoader {
         if (changed.isEmpty()) {
             return;
         }
-        lastInstantCapForTest.putAll(changed);
+        for (Map.Entry<String, double[]> e : changed.entrySet()) {
+            double[] before = lastInstantCapForTest.get(e.getKey());
+            lastInstantCapForTest.put(e.getKey(), before == null ? e.getValue() : new double[]{before[0], e.getValue()[1]});   // 처음 값은 그대로
+        }
         List<Map.Entry<String, double[]>> rows = new ArrayList<>(changed.entrySet());
         rows.sort((a, b) -> Double.compare(b.getValue()[0] - b.getValue()[1], a.getValue()[0] - a.getValue()[1]));
+        if (again) {
+            lastInstantCapLines.removeIf(line -> changed.containsKey(line.substring(0, Math.max(0, line.indexOf(' ')))));
+        }
         for (Map.Entry<String, double[]> e : rows) {
-            lastInstantCapLines.add(String.format(Locale.ROOT, "%s %.1f→%.1f (%s)", e.getKey(), e.getValue()[0], e.getValue()[1], why.get(e.getKey())));
+            double[] v = lastInstantCapForTest.get(e.getKey());
+            lastInstantCapLines.add(String.format(Locale.ROOT, "%s %.1f→%.1f (%s)", e.getKey(), v[0], v[1], why.get(e.getKey())));
         }
         out.notes.add("조합대로 만드는 음식 " + lastInstantCapLines.size() + "종의 매입가를 재료를 그냥 팔 때의 값으로 내렸습니다: "
                 + String.join(", ", lastInstantCapLines.subList(0, Math.min(40, lastInstantCapLines.size()))));
@@ -3795,11 +3814,10 @@ public final class ShopLoader {
                 }
             }
             RecipeSolver.setRefunds(refunds(l.prices, PricingConfig.get()));
-            // 먹을 수 있는 중간 재료(KC 소를 채운 반죽 등 — 가격표에 없는 것)도 가장 싼 길로 (purchaseCosts 는 처음 값이 정해진 길을 다시 낮추지 않아
-            // F&C 반죽 2.72 G 대신 FD 반죽 42 G 로 셈한 삼사가 손해로 보였다)
-            java.util.function.Predicate<String> tc = trueCostItems(l);
-            java.util.function.Predicate<String> relax = id -> tc.test(id) || edibleId(id);
-            pcost = RecipeSolver.purchaseCostsMin(buy, inGameRecipes(l.scan), l.scan.env, cfg, relax);
+            // 모든 중간 재료를 가장 싼 길로 (purchaseCosts 는 처음 값이 정해진 길을 다시 낮추지 않아, 가격표에 없는 KC 소를 채운 반죽을
+            // F&C 반죽 · 닭 부위 · 당근 36.27 G 대신 FD 반죽 길 75.33 G 로 셈해 삼사가 손해로 보였다 — 실제로는 +73%).
+            // 사서 만들어 불어나는 고리가 있으면 값이 내려가지만, 그런 길은 경제 점검(B)이 따로 막는다.
+            pcost = RecipeSolver.purchaseCostsMin(buy, inGameRecipes(l.scan), l.scan.env, cfg, id -> true);
             makers = byOutput(l.scan, Set.of());
         }
         for (ShopData.Entry e : rest.entries) {
@@ -3855,8 +3873,7 @@ public final class ShopLoader {
                     }
                 }
                 RecipeSolver.setRefunds(refunds(l.prices, PricingConfig.get()));
-                java.util.function.Predicate<String> tc = trueCostItems(l);
-                Map<String, Double> pcost = RecipeSolver.purchaseCostsMin(buy, inGameRecipes(l.scan), l.scan.env, new RecipeSolver.Config(), x -> tc.test(x) || edibleId(x));
+                Map<String, Double> pcost = RecipeSolver.purchaseCostsMin(buy, inGameRecipes(l.scan), l.scan.env, new RecipeSolver.Config(), x -> true);
                 Map<String, Double> real = realSupply(l.prices);
                 for (RecipeSolver.Recipe r : byOutput(l.scan, Set.of()).getOrDefault(id, List.of())) {
                     List<RecipeSolver.Pick> picks = new ArrayList<>();
@@ -3877,15 +3894,6 @@ public final class ShopLoader {
         StringBuilder sb = new StringBuilder("(");
         for (RecipeSolver.Pick p : picks) sb.append(p.count).append(' ').append(p.item).append(", ");
         return sb.append(')').toString();
-    }
-
-    private static boolean edibleId(String id) {
-        try {
-            Item it = findItem(id);
-            return it != null && it.isEdible();
-        } catch (Throwable t) {
-            return false;
-        }
     }
 
     /** 이 물건을 가장 싸게 만드는 값 (재료를 사는 값, 마진 없음, 자유 조리법 빼고). 길이 없으면 -1. */
