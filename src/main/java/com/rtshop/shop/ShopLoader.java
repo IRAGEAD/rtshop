@@ -3782,7 +3782,7 @@ public final class ShopLoader {
         }
     }
 
-    public static final String KIND_TOOL = "조리 도구", KIND_FURNACE = "화로 · 훈연기 · 모닥불", KIND_EVEN = "조합대 (본전)", KIND_MINERAL = "조합대 (광물, 그대로)",
+    public static final String KIND_TOOL = "조리 도구", KIND_FURNACE = "화로 · 훈연기 · 모닥불", KIND_EVEN = "조합대 (본전)", KIND_MINERAL = "조합대 (금, 그대로)",
             KIND_TABLE = "조합대", KIND_FEAST = "잔치 한 접시 (본전)", KIND_FEAST_PLAIN = "잔치 한 접시 (블록째 팔면 보너스)", KIND_FIXED = "정한 값", KIND_OTHER = "그 밖";
 
     /** 3.94.13 (CK-7): 식당 요리마다 요리사가 재료를 모두 상인에게서 사서 만들어 팔 때의 값 (/rtshop export 의 cook_profit.txt · 시험). */
@@ -3920,7 +3920,7 @@ public final class ShopLoader {
         lines.add("# 요리사가 재료를 모두 상인에게서 사서 만들어 식당 주인에게 팔 때 (3.94.13 CK-7) — " + rows.size() + "가지");
         lines.add("# 재료를 산 값: 지금 상인이 파는 재료를 사서 가장 싸게 만드는 길 (반죽 · 다진 고기 · 익힌 베이컨처럼 상인이 팔지 않는 것은 직접 손질) · 받는 값: 요리사 +"
                 + Math.round(EconomyAudit.jobMax("dishSell") * 100) + "% (한 개 " + Math.round(PricingConfig.get().dishBonusCap) + " G 까지) · 식당 덧값, 칭호 효과 없음");
-        lines.add("# 조합대 (본전) = 재료를 산 값 그대로 (사용자 고름 「요리사만 본전」) · 조합대 (광물, 그대로) = 금 · 철로 만드는 것은 재료를 그냥 판 값 · 화로 = 굽기로 끝나는 가장 싼 길 기준");
+        lines.add("# 조합대 (본전) = 재료를 산 값 그대로 (사용자 고름 「요리사만 본전」) · 조합대 (금, 그대로) = 금으로 만드는 것(황금 사과 · 당근 · 샐러드)은 재료를 그냥 판 값 · 화로 = 굽기로 끝나는 가장 싼 길 기준");
         Map<String, List<CookProfit>> by = new LinkedHashMap<>();
         for (String k : new String[]{KIND_TOOL, KIND_FURNACE, KIND_EVEN, KIND_FEAST, KIND_FEAST_PLAIN, KIND_MINERAL, KIND_TABLE, KIND_FIXED, KIND_OTHER}) {
             by.put(k, new ArrayList<>());
