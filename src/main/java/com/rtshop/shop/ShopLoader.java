@@ -2732,8 +2732,10 @@ public final class ShopLoader {
     public static final Map<String, double[]> lastCookEvenForTest = new java.util.concurrent.ConcurrentHashMap<>();
     /** 금 · 철 같은 광물로 만드는 조합법만 있어 요리사 본전을 주지 않은 조합대 음식 (사용자 「황금 사과 · 당근 · 샐러드는 그대로」). */
     public static final Set<String> lastCookEvenMineral = java.util.concurrent.ConcurrentHashMap.newKeySet();
-    /** 잔치 한 접시로 값을 정한 것: 접시 → {블록 매입가, 접시 수, 그릇을 되판 값, 새 매입가, 요리사 본전 값}. */
+    /** 잔치 한 접시로 값을 정한 것: 접시 → {블록 매입가(돌려받는 것을 뺀), 접시 수, 그릇을 되판 값, 새 매입가, 요리사 본전 값, 돌려받는 것을 사는 값, 그릇을 사는 값}. */
     public static final Map<String, double[]> lastFeastForTest = new java.util.concurrent.ConcurrentHashMap<>();
+    /** 접시 → 그 잔치 블록. */
+    public static final Map<String, String> lastFeastBlock = new java.util.concurrent.ConcurrentHashMap<>();
     public static final List<String> lastFeastLines = new java.util.concurrent.CopyOnWriteArrayList<>();
     /** 같은 값 · 실패 요리로 값을 정한 것: 아이템 → 매입가. */
     public static final Map<String, Double> lastSameAsForTest = new java.util.concurrent.ConcurrentHashMap<>();
@@ -2813,7 +2815,19 @@ public final class ShopLoader {
         List<RecipeSolver.Recipe> usable = inGameRecipes(scan);
         Map<String, List<RecipeSolver.Recipe>> makers = byOutput(scan, Set.of());
         RecipeSolver.setRefunds(refunds(out.prices, pc));
-        Map<String, Double> pcost = RecipeSolver.purchaseCosts(supply(out.prices), usable, scan.env, cfg);
+        // 실제로 상인에게서 살 수 있는 것만: 요리 · 음료 칸의 음식은 식당이 만들면 식품 상인이 팔지 않는다 (Restaurant.install) — 그런 재료(익힌 베이컨 ·
+        // 달걀 프라이 · 생선 조각 …)는 산 재료로 직접 만드는 값으로 (경제 점검의 '사서 만들어 팔기'와 같은 셈)
+        Map<String, Double> sup = new HashMap<>();
+        for (Price p : out.prices.values()) {
+            if (!p.buyableSomewhere || !isPlain(p.stack) || p.price <= 0) {
+                continue;
+            }
+            if ((p.dynamicFood || p.stack.isEdible()) && !p.rawStock) {
+                continue;
+            }
+            sup.merge(itemId(p.stack), (double) p.price, Math::min);
+        }
+        Map<String, Double> pcost = RecipeSolver.purchaseCostsMin(sup, usable, scan.env, cfg, trueCostItems(out));
         Set<String> mineral = mineralItems(scan, usable);
         for (Price p : out.prices.values()) {
             if (!p.instant || !isPlain(p.stack) || !p.sellableSomewhere || p.fixedSell || !(p.dynamicFood || p.stack.isEdible())) {
@@ -3006,6 +3020,7 @@ public final class ShopLoader {
      */
     private static void applyFeastServings(RecipeScan.Scan scan, PricingConfig pc, Loaded out) {
         lastFeastForTest.clear();
+        lastFeastBlock.clear();
         lastFeastLines.clear();
         if (!pc.feastServingPricing) {
             return;
@@ -3063,7 +3078,8 @@ public final class ShopLoader {
                 price = Math.max(price, (int) Math.ceil(sp.cookEven - 1.0e-9) + 1);
             }
             sp.price = price;
-            lastFeastForTest.put(f.serving(), new double[]{blockSell, f.servings(), bowlSell, unit, sp.cookEven});
+            lastFeastForTest.put(f.serving(), new double[]{blockSell, f.servings(), bowlSell, unit, sp.cookEven, leftBuy, bowlBuy});
+            lastFeastBlock.put(f.serving(), f.block());
             lastFeastLines.add(String.format(Locale.ROOT, "%s = %s %.2f%s ÷ %d%s → %.2f G%s", f.serving(), f.block(), blockSell,
                     left > 0 ? String.format(Locale.ROOT, " (돌려받는 %s %.2f 뺌)", String.join(" · ", f.leftovers()), left) : "", f.servings(),
                     f.container() == null ? "" : String.format(Locale.ROOT, " + %s %.2f", f.container(), bowlSell), unit,
@@ -3740,12 +3756,36 @@ public final class ShopLoader {
 
     /** 3.94.13 (CK-7): 식당 요리마다 요리사가 재료를 모두 상인에게서 사서 만들어 팔 때의 값 (/rtshop export 의 cook_profit.txt · 시험). */
     public static List<CookProfit> cookProfit(Loaded l) {
+        return cheapest(() -> cookProfitInner(l));
+    }
+
+    /**
+     * 재료를 산 값 = 지금 상인이 실제로 파는 것만 사고 나머지(손질한 재료 · 익힌 재료)는 직접 만드는 가장 싼 길 (경제 점검의 '사서 만들어 팔기'와 같은 셈, 가장 싼 재료).
+     * 잔치 한 접시는 (블록을 만드는 값 − 돌려받는 것) ÷ 접시 수 + 그릇을 사는 값.
+     */
+    private static List<CookProfit> cookProfitInner(Loaded l) {
         List<CookProfit> out = new ArrayList<>();
         ShopData rest = l == null ? null : l.shops.get(Restaurant.ID);
         if (rest == null) {
             return out;
         }
         double dish = EconomyAudit.jobMax("dishSell");
+        RecipeSolver.Config cfg = new RecipeSolver.Config();
+        Map<String, Double> pcost = null;
+        Map<String, List<RecipeSolver.Recipe>> makers = Map.of();
+        if (l.scan != null && l.scan.env != null) {
+            Map<String, Double> buy = new HashMap<>();
+            for (ShopData d : l.shops.values()) {
+                for (ShopData.Entry e : d.entries) {
+                    if (e.buyable && e.price > 0 && isPlain(e.stack)) {
+                        buy.merge(itemId(e.stack), (double) e.price, Math::min);
+                    }
+                }
+            }
+            RecipeSolver.setRefunds(refunds(l.prices, PricingConfig.get()));
+            pcost = RecipeSolver.purchaseCostsMin(buy, inGameRecipes(l.scan), l.scan.env, cfg, trueCostItems(l));
+            makers = byOutput(l.scan, Set.of());
+        }
         for (ShopData.Entry e : rest.entries) {
             if (!e.sellable || !isPlain(e.stack)) {
                 continue;
@@ -3756,49 +3796,57 @@ public final class ShopLoader {
                 continue;
             }
             double gets = ShopServer.sellUnitWith(l, e, e.sellUnit, 0, 0, dish, 0);
-            double need = p.purchaseNeed > 0 ? p.purchaseNeed : p.cost;
+            double cost = makeCost(id, pcost, makers, l, cfg);
             String kind;
-            double cost;
-            double[] bake = lastBakeCapForTest.get(id);
-            if (lastFeastForTest.containsKey(id)) {
-                // 조합대로 만드는 잔치는 한 접시도 본전, 조리 도구로 만드는 잔치(속 채운 호박)는 블록째 팔 때 요리사 보너스 — 한 접시는 블록 값을 나눈 것
+            double[] feast = lastFeastForTest.get(id);
+            if (feast != null) {
                 kind = p.cookEven > 0 ? KIND_FEAST : KIND_FEAST_PLAIN;
-                cost = p.cookEven > 0 ? p.cookEven : p.cost;
+                double block = makeCost(lastFeastBlock.get(id), pcost, makers, l, cfg);
+                cost = block > 0 && feast.length > 6 ? Math.max(0, block - feast[5]) / feast[1] + feast[6] : -1;
             } else if (p.cookEven > 0) {
                 kind = KIND_EVEN;
-                cost = p.cookEven;
             } else if (lastCookEvenMineral.contains(id)) {
                 kind = KIND_MINERAL;
-                cost = need;
             } else if (lastSameAsForTest.containsKey(id)) {
                 kind = KIND_FIXED;
                 cost = -1;
             } else if (p.instant) {
                 kind = KIND_TABLE;
-                cost = need;
-            } else if (bake != null && bake.length > 2) {
+            } else if (lastBakeCapForTest.containsKey(id) || l.bakeCapped.contains(id) || p.autoMin > 0) {
                 kind = KIND_FURNACE;
-                cost = bake[2];   // 굽기로 끝나는 가장 싼 길의 재료비 (그 길로 만들면 본전 + bakeMargin)
-            } else if (p.autoMin > 0) {
-                kind = KIND_FURNACE;
-                cost = p.autoMin;
             } else if (handCooked(l, e.stack)) {
                 kind = KIND_TOOL;
-                cost = need;
             } else {
                 kind = KIND_OTHER;
-                cost = need;
             }
             out.add(new CookProfit(id, kind, cost, gets, p.basis == null ? "" : p.basis));
         }
         return out;
     }
 
+    /** 이 물건을 가장 싸게 만드는 값 (재료를 사는 값, 마진 없음, 자유 조리법 빼고). 길이 없으면 -1. */
+    private static double makeCost(String id, Map<String, Double> pcost, Map<String, List<RecipeSolver.Recipe>> makers, Loaded l, RecipeSolver.Config cfg) {
+        if (id == null || pcost == null || l.scan == null || l.scan.env == null) {
+            return -1;
+        }
+        double best = -1;
+        for (RecipeSolver.Recipe r : makers.getOrDefault(id, List.of())) {
+            if (r == null || r.type == null || isFlexRecipe(r)) {
+                continue;
+            }
+            double v = RecipeSolver.purchaseRequirement(r, id, pcost, l.scan.env, cfg, null);
+            if (v > 0.005 && (best < 0 || v < best)) {
+                best = v;
+            }
+        }
+        return best;
+    }
+
     public static List<String> cookProfitLines(Loaded l) {
         List<CookProfit> rows = cookProfit(l);
         List<String> lines = new ArrayList<>();
         lines.add("# 요리사가 재료를 모두 상인에게서 사서 만들어 식당 주인에게 팔 때 (3.94.13 CK-7) — " + rows.size() + "가지");
-        lines.add("# 재료를 산 값: 손질한 재료(반죽 · 다진 고기)는 산 재료로 직접 손질, 조리 도구 요리는 가장 비싼 조합법 · 받는 값: 요리사 +"
+        lines.add("# 재료를 산 값: 지금 상인이 파는 재료를 사서 가장 싸게 만드는 길 (반죽 · 다진 고기 · 익힌 베이컨처럼 상인이 팔지 않는 것은 직접 손질) · 받는 값: 요리사 +"
                 + Math.round(EconomyAudit.jobMax("dishSell") * 100) + "% (한 개 " + Math.round(PricingConfig.get().dishBonusCap) + " G 까지) · 식당 덧값, 칭호 효과 없음");
         lines.add("# 조합대 (본전) = 재료를 산 값 그대로 (사용자 고름 「요리사만 본전」) · 조합대 (광물, 그대로) = 금 · 철로 만드는 것은 재료를 그냥 판 값 · 화로 = 굽기로 끝나는 가장 싼 길 기준");
         Map<String, List<CookProfit>> by = new LinkedHashMap<>();

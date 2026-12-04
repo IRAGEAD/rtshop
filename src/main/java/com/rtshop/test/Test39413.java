@@ -201,7 +201,8 @@ final class Test39413 {
                 c[1]++;
                 loss.add(String.format(Locale.ROOT, "%s %s %.2f<%.2f (%s)", r.kind(), r.item(), r.gets(), r.cost(), r.basis()));
             }
-            if (r.kind().equals(ShopLoader.KIND_EVEN) && Math.abs(r.gets() - r.cost()) > 0.01) notEven.add(r.item() + " " + r.gets() + "/" + r.cost());
+            // 본전: 손해는 위에서, 넘치게 주지도 않는다 (재료를 산 값의 1% + 0.05 G 까지 — 반올림)
+            if (r.kind().equals(ShopLoader.KIND_EVEN) && r.cost() > 0 && r.gets() > r.cost() * 1.01 + 0.05) notEven.add(r.item() + " " + r.gets() + "/" + r.cost());
         }
         StringBuilder sum = new StringBuilder();
         kinds.forEach((k, v) -> sum.append(k).append(' ').append(v[0]).append(v[1] > 0 ? " (loss " + v[1] + ")" : "").append("; "));
