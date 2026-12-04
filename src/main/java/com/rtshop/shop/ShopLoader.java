@@ -3795,7 +3795,11 @@ public final class ShopLoader {
                 }
             }
             RecipeSolver.setRefunds(refunds(l.prices, PricingConfig.get()));
-            pcost = RecipeSolver.purchaseCostsMin(buy, inGameRecipes(l.scan), l.scan.env, cfg, trueCostItems(l));
+            // 먹을 수 있는 중간 재료(KC 소를 채운 반죽 등 — 가격표에 없는 것)도 가장 싼 길로 (purchaseCosts 는 처음 값이 정해진 길을 다시 낮추지 않아
+            // F&C 반죽 2.72 G 대신 FD 반죽 42 G 로 셈한 삼사가 손해로 보였다)
+            java.util.function.Predicate<String> tc = trueCostItems(l);
+            java.util.function.Predicate<String> relax = id -> tc.test(id) || edibleId(id);
+            pcost = RecipeSolver.purchaseCostsMin(buy, inGameRecipes(l.scan), l.scan.env, cfg, relax);
             makers = byOutput(l.scan, Set.of());
         }
         for (ShopData.Entry e : rest.entries) {
@@ -3834,6 +3838,15 @@ public final class ShopLoader {
             out.add(new CookProfit(id, kind, cost, gets, p.basis == null ? "" : p.basis));
         }
         return out;
+    }
+
+    private static boolean edibleId(String id) {
+        try {
+            Item it = findItem(id);
+            return it != null && it.isEdible();
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     /** 이 물건을 가장 싸게 만드는 값 (재료를 사는 값, 마진 없음, 자유 조리법 빼고). 길이 없으면 -1. */
