@@ -148,7 +148,8 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   computeEffectExclusions 는 본전 음식 길을 건너뜀(재료의 칭호 할인을 없애지 않게).
   ② `applySameAsAndFailed`(applyRecipePricing 맨 앞): pricing.json priceSameAs(애벌레 = 상추) · failedDishes(다크 요리 · 수상한 볶음 1 G) → fixedSell · instant(보너스 없음). 애벌레 튀김 원가 301 → 상추 값 기준.
   `applyFeastServings`(본전 다음): FD FeastBlock 반사(getServingItem(BlockState) · getMaxServings(), 접시의 craftRemainder = 그릇) + pricing.json feastServings("접시*수 +그릇 -다 떠 내면 돌려받는것",
-  기본 B&C 퐁뒤 = 3접시 +그릇 −가마솥 −뼈): 한 접시 = (블록 매입가 − 돌려받는 것) ÷ 수 + 그릇을 되판 값, 블록에 본전 값이 있으면 한 접시도 (본전 − 돌려받는 것) ÷ 수 + 그릇을 사는 값. 접시에 조합법이 있으면 그대로.
+  기본 B&C 퐁뒤 = 3접시 +그릇 −가마솥 −뼈): 한 접시 = (블록 매입가 − 돌려받는 것) ÷ 수 + 그릇을 되판 값 — 돌려받는 것은 블록 값에 든 값(사는 값 × (1 + 손요리 마진)과 그냥 판 값 중 큰 쪽;
+  가마솥은 상점에 없어 그냥 판 값이 0 이라 빼지 않으면 접시로 가마솥 값까지 받고 가마솥도 남았다), 블록에 본전 값이 있으면 한 접시도 (본전 − 돌려받는 것) ÷ 수 + 그릇을 사는 값. 접시에 조합법이 있으면 그대로.
   pricing.json 8판(PricingConfig.writeCk7: cookEvenCrafting · priceSameAs · failedDishes · feastServingPricing · feastServings — 없을 때만 적음).
   /rtshop export 의 **cook_profit.txt** = ShopLoader.cookProfit / cookProfitLines (갈래: 조리 도구 · 화로 · 조합대(본전) · 잔치 한 접시(본전 · 블록째 보너스) · 조합대(광물) …, 재료를 산 값 · 요리사가 받는 값 · 이익).
   시험 Test39413: 본전 값 · 식당 판매 실제 흐름(요리사 4개) · 케이크 직접 셈 · 금 음식 그대로 · 할인 · cook_profit 손해 0(조리 도구 · 화로 · 조합대(본전) · 잔치(본전)) · 잔치 한 접시 · 실패 요리 · 애벌레 · pricing.json 8판.
