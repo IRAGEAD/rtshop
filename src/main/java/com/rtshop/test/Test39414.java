@@ -1,16 +1,28 @@
 package com.rtshop.test;
 
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.rtshop.compat.EfNanGuard;
+import com.rtshop.rules.MobRules;
 import com.rtshop.rules.RecipeRules;
 import com.rtshop.shop.ShopServer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraftforge.common.util.FakePlayer;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.fml.ModList;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -18,16 +30,108 @@ import java.util.Map;
  * ① 상점 저장 · /rtshop reload 가 조합법을 접속한 모든 게임에 두 번 다시 보내 (PlayerList.reloadResources ×2) 모든 게임이 JEI 를 두 번 처음부터 다시 켰다
  *    (11~15초 멈춤 5번) → 조합법이 실제로 바뀐 때만, 한 번만 보낸다.
  * ② Epic Fight 의 애니메이션 시간 찾기(이진 찾기 while)가 시간이 NaN 이면 끝나지 않아 게임이 영원히 멈췄다 (23:18) → 믹스인으로 NaN · 무한을 0 으로.
+ * WS-1 (12-05 00:37 "위더 스켈레톤 처치 시 위더 스켈레톤 머리의 드랍률을 10%정도로 올려줘"): 플레이어가 잡으면 10% (+약탈 한 단계마다 1%).
  */
 final class Test39414 {
     private Test39414() {
     }
 
-    static void run(MinecraftServer server) {
+    static void run(MinecraftServer server, ServerLevel level, FakePlayer a) {
         SelfTest.section("3.94.14 (12-04 23:21 CR-1: shop reloads resend the recipes only when they changed, and once; Epic Fight's NaN animation time no longer loops forever)");
         Test389.step("recipe comparison", () -> compare(server));
         Test389.step("shop reload sends recipes only on change", () -> reloads(server));
         Test389.step("Epic Fight NaN time guard", Test39414::efNan);
+        SelfTest.section("3.94.14 (12-05 00:37 WS-1: a wither skeleton killed by a player drops its skull 10% of the time, +1% per Looting level)");
+        Test389.step("wither skeleton skull", () -> witherSkull(level, a));
+    }
+
+    // ------------------------------------------------------------------ WS-1 위더 스켈레톤 머리
+
+    private static List<ItemEntity> drops(ServerLevel level, boolean skull) {
+        List<ItemEntity> d = new ArrayList<>();
+        d.add(new ItemEntity(level, 0, 100, 0, new ItemStack(Items.BONE)));
+        if (skull) d.add(new ItemEntity(level, 0, 100, 0, new ItemStack(Items.WITHER_SKELETON_SKULL)));
+        return d;
+    }
+
+    private static long skulls(List<ItemEntity> d) {
+        return d.stream().filter(x -> x.getItem().is(Items.WITHER_SKELETON_SKULL)).count();
+    }
+
+    private static void witherSkull(ServerLevel level, FakePlayer a) {
+        MobRules.Config c = MobRules.get();
+        double keepChance = c.witherSkullChance, keepLooting = c.witherSkullLooting;
+        double keepRoll = MobRules.skullRollForTest;
+        Mob ws = EntityType.WITHER_SKELETON.create(level), sk = EntityType.SKELETON.create(level);
+        try {
+            c.witherSkullChance = 0.10;
+            c.witherSkullLooting = 0.01;
+            // 모두 합쳐 10% (+1%/약탈): 바닐라 2.5% + 떨어지지 않았을 때 7.69%
+            StringBuilder sum = new StringBuilder();
+            boolean mathOk = true;
+            for (int L = 0; L <= 3; L++) {
+                double v = MobRules.VANILLA_SKULL + MobRules.VANILLA_SKULL_LOOTING * L, t = 0.10 + 0.01 * L;
+                double p = MobRules.witherSkullExtra(t, v), total = v + (1 - v) * p;
+                mathOk &= Math.abs(total - t) < 1e-9;
+                sum.append(String.format(Locale.ROOT, "L%d %.4f→%.4f ", L, p, total));
+            }
+            SelfTest.check("3.94.14 WS-1 the extra roll tops the vanilla 2.5% (+1%/Looting) up to exactly 10% (+1%/Looting) in all (Looting 0–3)", mathOk, sum.toString().trim());
+
+            DamageSource byPlayer = level.damageSources().playerAttack(a);
+            MobRules.skullRollForTest = 0.0;
+            List<ItemEntity> d1 = drops(level, false);
+            MobRules.onDrops(new LivingDropsEvent(ws, byPlayer, d1, 0, true));
+            List<ItemEntity> d2 = drops(level, true);
+            MobRules.onDrops(new LivingDropsEvent(ws, byPlayer, d2, 0, true));
+            List<ItemEntity> d3 = drops(level, false);
+            MobRules.onDrops(new LivingDropsEvent(ws, level.damageSources().generic(), d3, 0, false));
+            List<ItemEntity> d4 = drops(level, false);
+            MobRules.onDrops(new LivingDropsEvent(sk, byPlayer, d4, 0, true));
+            MobRules.skullRollForTest = 0.5;
+            List<ItemEntity> d5 = drops(level, false);
+            MobRules.onDrops(new LivingDropsEvent(ws, byPlayer, d5, 0, true));
+            SelfTest.check("3.94.14 WS-1 a won roll adds one skull to a player's wither skeleton kill; none when vanilla already dropped one, when no player hit it, "
+                            + "for an ordinary skeleton, or when the roll is lost",
+                    skulls(d1) == 1 && skulls(d2) == 1 && skulls(d3) == 0 && skulls(d4) == 0 && skulls(d5) == 0,
+                    skulls(d1) + " " + skulls(d2) + " " + skulls(d3) + " " + skulls(d4) + " " + skulls(d5));
+
+            // 굴림 4만 번 (씨앗을 정해 늘 같게): 바닐라를 흉내 내 2.5% 에 머리를 먼저 넣고, 그다음 RT Shop 이 굴린다 → 모두 합쳐 약 10%
+            java.util.Random rnd = new java.util.Random(39414);
+            ItemEntity vanillaSkull = new ItemEntity(level, 0, 100, 0, new ItemStack(Items.WITHER_SKELETON_SKULL));
+            int n = 40000, got = 0, gotL3 = 0;
+            for (int i = 0; i < n; i++) {
+                List<ItemEntity> d = new ArrayList<>();
+                if (rnd.nextDouble() < MobRules.VANILLA_SKULL) d.add(vanillaSkull);
+                MobRules.skullRollForTest = rnd.nextDouble();
+                MobRules.witherSkull(new LivingDropsEvent(ws, byPlayer, d, 0, true));
+                if (skulls(d) > 0) got++;
+                List<ItemEntity> e = new ArrayList<>();
+                if (rnd.nextDouble() < MobRules.VANILLA_SKULL + 3 * MobRules.VANILLA_SKULL_LOOTING) e.add(vanillaSkull);
+                MobRules.skullRollForTest = rnd.nextDouble();
+                MobRules.witherSkull(new LivingDropsEvent(ws, byPlayer, e, 3, true));
+                if (skulls(e) > 0) gotL3++;
+            }
+            double rate = got / (double) n, rateL3 = gotL3 / (double) n;
+            SelfTest.check("3.94.14 WS-1 over 40,000 simulated player kills the skull drops about 10% of the time (Looting III about 13%)",
+                    Math.abs(rate - 0.10) < 0.007 && Math.abs(rateL3 - 0.13) < 0.008,
+                    String.format(Locale.ROOT, "%.2f%% · Looting III %.2f%%", rate * 100, rateL3 * 100));
+
+            c.witherSkullChance = MobRules.VANILLA_SKULL;
+            MobRules.skullRollForTest = 0.0;
+            List<ItemEntity> d6 = drops(level, false);
+            MobRules.onDrops(new LivingDropsEvent(ws, byPlayer, d6, 0, true));
+            SelfTest.check("3.94.14 WS-1 witherSkullChance 0.025 (vanilla) adds nothing", skulls(d6) == 0, skulls(d6));
+            JsonObject j = new MobRules.Config().toJson().getAsJsonObject("drops");
+            SelfTest.check("3.94.14 WS-1 mob_rules.json has drops.witherSkullChance 0.1 and witherSkullLooting 0.01 by default",
+                    j.has("witherSkullChance") && Math.abs(j.get("witherSkullChance").getAsDouble() - 0.10) < 1e-9
+                            && Math.abs(j.get("witherSkullLooting").getAsDouble() - 0.01) < 1e-9, j);
+        } finally {
+            c.witherSkullChance = keepChance;
+            c.witherSkullLooting = keepLooting;
+            MobRules.skullRollForTest = keepRoll;
+            if (ws != null) ws.discard();
+            if (sk != null) sk.discard();
+        }
     }
 
     private static final String BREAD = "{\"type\":\"minecraft:crafting_shaped\",\"pattern\":[\"DDD\",\" S \"],"

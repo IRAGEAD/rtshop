@@ -1774,7 +1774,7 @@ public final class SelfTest {
             crash("3.94.13", t);
         }
         try {
-            Test39414.run(server);
+            Test39414.run(server, level, a);
         } catch (Throwable t) {
             crash("3.94.14", t);
         }

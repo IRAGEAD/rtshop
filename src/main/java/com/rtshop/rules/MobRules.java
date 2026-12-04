@@ -118,6 +118,13 @@ public final class MobRules {
          * 모드 몹은 이미 modMobKeep 으로 드물어 둘레의 몬스터는 거의 바닐라 몹이다 (모드 몹도 같은 상한을 쓰므로 함께 조금 줄어든다).
          */
         public double monsterCapScale = 0.8;
+        /**
+         * 3.94.14 (WS-1, 사용자 12-05 00:37 "위더 스켈레톤 처치 시 위더 스켈레톤 머리의 드랍률을 10%정도로 올려줘"): 플레이어가 잡은 위더 스켈레톤이
+         * 머리를 떨어뜨릴 확률 (바닐라 0.025) + 약탈 한 단계마다 witherSkullLooting (바닐라 0.01). 바닐라가 머리를 떨어뜨리지 않았을 때만 모자란 만큼 한 번 더 굴려
+         * 모두 합쳐 이 확률이 된다 (충전된 크리퍼 · 다른 모드로 떨어진 머리는 그대로). 0.025 이하면 바닐라 그대로.
+         */
+        public double witherSkullChance = 0.10;
+        public double witherSkullLooting = 0.01;
 
         public JsonObject toJson() {
             JsonObject o = new JsonObject();
@@ -130,7 +137,8 @@ public final class MobRules {
                     + "neverSpawn: 세계에 아예 나오지 않게 할 몹 ID 또는 '모드ID:*' (기본: spmovesets 의 밤 상인 칸딜과 그 수레). "
                     + "noNaturalSpawn (3.84): 저절로는 생기지 않는 몹 — 펫 모드의 생물 (뽑기 펫 · 새끼 · 스폰 알 · 명령어는 그대로). "
                     + "strictNoWild (3.92.1) · strictAllNoNatural (3.94.2): strictNoWild 의 생물과, strictAllNoNatural 이 true 면 noNaturalSpawn · 펫 뽑기의 생물 전부는 이미 세계에 있던 야생의 것도 불러올 때 지운다 (기르는 것 · 뽑기 펫 · 스폰 알 · 양동이로 옮긴 것 · 이름표 붙인 것 · 줄에 묶인 것 · 기르는 것 곁의 새끼는 남음). "
-                    + "spawn.monsterCapScale (3.87): 한 사람 둘레에 저절로 생기는 몬스터 수 상한의 배율 (1 = 바닐라 70마리, 0.8 = 56마리 — 바닐라 몹이 약 20% 덜 보임). 고친 뒤 /rtshop reload.");
+                    + "spawn.monsterCapScale (3.87): 한 사람 둘레에 저절로 생기는 몬스터 수 상한의 배율 (1 = 바닐라 70마리, 0.8 = 56마리 — 바닐라 몹이 약 20% 덜 보임). "
+                    + "drops.witherSkullChance · witherSkullLooting (3.94.14): 플레이어가 잡은 위더 스켈레톤이 머리를 떨어뜨릴 확률 + 약탈 한 단계마다 더하는 것 (바닐라 0.025 · 0.01, 기본 0.10 · 0.01). 고친 뒤 /rtshop reload.");
             JsonObject s = new JsonObject();
             s.addProperty("enabled", spawnEnabled);
             s.addProperty("modMobKeep", modMobKeep);
@@ -152,6 +160,8 @@ public final class MobRules {
             d.addProperty("bossNoBooks", bossNoBooks);
             d.add("bossBanItems", arr(bossBanItems));
             d.add("keepItems", arr(keepItems));
+            d.addProperty("witherSkullChance", witherSkullChance);
+            d.addProperty("witherSkullLooting", witherSkullLooting);
             o.add("drops", d);
             o.addProperty("bossHealth", bossHealth);
             o.add("extraBosses", arr(extraBosses));
@@ -244,6 +254,8 @@ public final class MobRules {
                     if (d.has("bossNoBooks")) c.bossNoBooks = d.get("bossNoBooks").getAsBoolean();
                     list(d, "bossBanItems", c.bossBanItems);
                     list(d, "keepItems", c.keepItems);
+                    if (d.has("witherSkullChance")) c.witherSkullChance = Math.max(0, Math.min(1, d.get("witherSkullChance").getAsDouble()));
+                    if (d.has("witherSkullLooting")) c.witherSkullLooting = Math.max(0, Math.min(1, d.get("witherSkullLooting").getAsDouble()));
                 }
                 if (o.has("bossHealth")) c.bossHealth = Math.max(0, o.get("bossHealth").getAsDouble());
                 list(o, "extraBosses", c.extraBosses);
@@ -263,7 +275,8 @@ public final class MobRules {
                 }
                 boolean noCap = !o.has("spawn") || !o.getAsJsonObject("spawn").has("monsterCapScale");
                 if (!o.has("neverSpawn") || !o.has("noNaturalSpawn") || noCap || !o.has("petPoolNoNaturalSpawn") || !o.has("strictNoWild") || !o.has("strictAllNoNatural")
-                        || !(o.has("drops") && o.getAsJsonObject("drops").has("bossBanItems"))) {
+                        || !(o.has("drops") && o.getAsJsonObject("drops").has("bossBanItems"))
+                        || !(o.has("drops") && o.getAsJsonObject("drops").has("witherSkullChance"))) {
                     // 3.81 앞의 파일: 기본 neverSpawn 을 더해 다시 쓴다 (다른 값은 읽은 그대로). 3.84 앞의 파일: 기본 noNaturalSpawn 도. 3.87 앞의 파일: monsterCapScale 칸
                     Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(c.toJson()), StandardCharsets.UTF_8);
                 }
@@ -720,6 +733,46 @@ public final class MobRules {
         } finally {
             if (scroll != null) event.getDrops().add(scroll);
         }
+        try {
+            witherSkull(event);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    // ------------------------------------------------------------------ 3.94.14 (WS-1) 위더 스켈레톤 머리
+
+    /** 바닐라 전리품표 (minecraft:entities/wither_skeleton): 플레이어가 잡으면 2.5% + 약탈 한 단계마다 1%. */
+    public static final double VANILLA_SKULL = 0.025, VANILLA_SKULL_LOOTING = 0.01;
+    /** 점검용: 0 이상이면 굴림 대신 이 값. */
+    public static double skullRollForTest = -1;
+    public static int witherSkullsAdded;
+
+    /** 바닐라가 머리를 떨어뜨리지 않았을 때 더 굴릴 확률 — 모두 합쳐 target 이 되게: vanilla + (1 − vanilla) × p = target. */
+    public static double witherSkullExtra(double target, double vanilla) {
+        if (target <= vanilla || vanilla >= 1) return 0;
+        return Math.min(1, (target - vanilla) / (1 - vanilla));
+    }
+
+    /** 플레이어가 잡은(바닐라와 같게: 최근에 플레이어에게 맞은) 위더 스켈레톤: 머리가 아직 없으면 모자란 확률만큼 한 번 더 굴려 하나 더한다. */
+    public static void witherSkull(LivingDropsEvent event) {
+        LivingEntity e = event.getEntity();
+        if (e.level().isClientSide() || e.getType() != EntityType.WITHER_SKELETON || !event.isRecentlyHit()) return;
+        if (!e.level().getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBLOOT)) return;
+        Config c = get();
+        int looting = Math.max(0, event.getLootingLevel());
+        double vanilla = Math.min(1, VANILLA_SKULL + VANILLA_SKULL_LOOTING * looting);
+        double extra = witherSkullExtra(Math.min(1, c.witherSkullChance + c.witherSkullLooting * looting), vanilla);
+        if (extra <= 0) return;
+        for (net.minecraft.world.entity.item.ItemEntity d : event.getDrops()) {
+            if (d.getItem().is(net.minecraft.world.item.Items.WITHER_SKELETON_SKULL)) return;   // 이미 떨어짐 (바닐라 · 크리퍼 · 다른 모드)
+        }
+        double roll = skullRollForTest >= 0 ? skullRollForTest : e.getRandom().nextDouble();
+        if (roll >= extra) return;
+        net.minecraft.world.entity.item.ItemEntity it = new net.minecraft.world.entity.item.ItemEntity(e.level(), e.getX(), e.getY(), e.getZ(),
+                new ItemStack(net.minecraft.world.item.Items.WITHER_SKELETON_SKULL));
+        it.setDefaultPickUpDelay();
+        event.getDrops().add(it);
+        witherSkullsAdded++;
     }
 
     /** 점검용: 보스의 드랍에서 뺀 책의 수. */
