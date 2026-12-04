@@ -265,7 +265,10 @@ public final class GearReport {
             String projectile = "";
             String err = "";
             int best = -1, bestTicks = -1;
-            for (int t : DRAW_TICKS) {
+            double[] prod = new double[DRAW_TICKS.length];
+            double maxProd = 0;
+            for (int ti = 0; ti < DRAW_TICKS.length; ti++) {
+                int t = DRAW_TICKS[ti];
                 try {
                     Shot sh = shoot(level, shooter, proto.copy(), dur, t, cross);
                     if (shots.length() > 0) shots.append(' ');
@@ -275,12 +278,18 @@ public final class GearReport {
                     }
                     projectile = sh.projectile;
                     shots.append(t).append(':').append(sh.dmg).append('(').append(String.format(Locale.ROOT, "%.2f×%.2f", sh.base, sh.speed)).append(sh.crit ? "*" : "").append(')');
-                    if (sh.dmg > best) {
-                        best = sh.dmg;
-                        bestTicks = t;
-                    }
+                    prod[ti] = sh.base * sh.speed;
+                    maxProd = Math.max(maxProd, prod[ti]);
                 } catch (Throwable e) {
                     err = e.toString().replace('\t', ' ');
+                }
+            }
+            // 다 당긴 때 = 기본 피해 × 속도가 가장 큰 값의 97% 에 처음 닿는 틱 (화살 속도에 작은 흔들림이 있어 올림한 피해는 6 · 7 로 오간다)
+            for (int ti = 0; ti < DRAW_TICKS.length && maxProd > 0; ti++) {
+                if (prod[ti] >= 0.97 * maxProd) {
+                    bestTicks = DRAW_TICKS[ti];
+                    best = (int) Math.ceil(maxProd - 1.0e-6);
+                    break;
                 }
             }
             if (item == Items.BOW) lastVanillaBow = new int[]{best, bestTicks};
