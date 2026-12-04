@@ -244,7 +244,8 @@ public final class GearReport {
     static void writeBows(Path dir, ServerLevel level, Player shooter, Map<String, ItemStack> listed, Map<String, Set<String>> shops,
                           Map<String, int[]> buy, Map<String, Set<String>> gacha) throws Exception {
         StringBuilder sb = new StringBuilder();
-        sb.append("# 3.94.15 (BW-1) 활 · 쇠뇌를 당기는 틱마다 실제로 쏘아 잰 것: 틱:피해(기본×속도, *=치명) — 피해 = 올림(속도 × 기본 피해), 치명이면 맞힐 때 0 ~ 피해/2+1 을 더 받음\n");
+        sb.append("# 3.94.15 (BW-1) 활 · 쇠뇌를 당기는 틱마다 실제로 쏘아 잰 것 (든 활의 능력치를 쏘는 사람에게 걸고): 틱:맞힌 피해/셈한 피해(기본×속도, *=치명)\n");
+        sb.append("# 맞힌 피해 = 방어 0 인 표적(체력 1000)에 화살을 맞혀 줄어든 체력 (치명은 끄고), 셈한 피해 = 올림(속도 × 기본 피해)\n");
         sb.append("id\tmod\tclass\tanim\tuseDuration\tlisted\tbuy\tgacha\tfullTicks\tmaxDmg\tdmgPerSec\tprojectile\tshots\tattrs\terror\n");
         int n = 0;
         for (Item item : ForgeRegistries.ITEMS) {
@@ -277,8 +278,10 @@ public final class GearReport {
                         continue;
                     }
                     projectile = sh.projectile;
-                    shots.append(t).append(':').append(sh.dmg).append('(').append(String.format(Locale.ROOT, "%.2f×%.2f", sh.base, sh.speed)).append(sh.crit ? "*" : "").append(')');
-                    prod[ti] = sh.base * sh.speed;
+                    shots.append(t).append(':').append(sh.hit >= 0 ? String.format(Locale.ROOT, "%.1f", sh.hit) : "?").append('/').append(sh.dmg).append('(')
+                            .append(String.format(Locale.ROOT, "%.2f×%.2f", sh.base, sh.speed)).append(sh.crit ? "*" : "").append(')');
+                    // 맞힌 피해를 잴 수 있으면 그것으로 (활 모드가 피해를 따로 정하는 경우), 아니면 셈한 피해
+                    prod[ti] = sh.hit >= 0 ? sh.hit : sh.base * sh.speed;
                     maxProd = Math.max(maxProd, prod[ti]);
                 } catch (Throwable e) {
                     err = e.toString().replace('\t', ' ');
@@ -313,7 +316,49 @@ public final class GearReport {
         lastBows = n;
     }
 
-    record Shot(String projectile, double base, double speed, int dmg, boolean crit) {
+    record Shot(String projectile, double base, double speed, int dmg, boolean crit, double hit) {
+    }
+
+    private static java.lang.reflect.Method onHitEntity;
+
+    /** AbstractArrow 가 맞혔을 때의 메서드 (이름 대신 모양으로 찾는다: EntityHitResult 하나를 받고 돌려주는 것이 없음). */
+    static java.lang.reflect.Method onHitEntity() {
+        if (onHitEntity != null) return onHitEntity;
+        for (Class<?> c = AbstractArrow.class; c != null && c != Object.class; c = c.getSuperclass()) {
+            for (java.lang.reflect.Method m : c.getDeclaredMethods()) {
+                Class<?>[] ps = m.getParameterTypes();
+                if (ps.length == 1 && ps[0] == net.minecraft.world.phys.EntityHitResult.class && m.getReturnType() == void.class) {
+                    m.setAccessible(true);
+                    return onHitEntity = m;
+                }
+            }
+        }
+        return null;
+    }
+
+    /** 방어 0 · 체력 1000 인 표적(돼지)에 이 화살을 맞혀 줄어든 체력. 잴 수 없으면 -1. */
+    static double hitDamage(ServerLevel level, AbstractArrow aa) {
+        try {
+            java.lang.reflect.Method m = onHitEntity();
+            if (m == null) return -1;
+            net.minecraft.world.entity.animal.Pig pig = net.minecraft.world.entity.EntityType.PIG.create(level);
+            if (pig == null) return -1;
+            try {
+                pig.moveTo(aa.getX(), aa.getY(), aa.getZ() + 1.5, 0F, 0F);
+                pig.setNoAi(true);
+                net.minecraft.world.entity.ai.attributes.AttributeInstance mh = pig.getAttribute(Attributes.MAX_HEALTH);
+                if (mh != null) mh.setBaseValue(1000.0);
+                pig.setHealth(1000F);
+                pig.invulnerableTime = 0;
+                aa.setCritArrow(false);
+                m.invoke(aa, new net.minecraft.world.phys.EntityHitResult(pig));
+                return 1000.0 - pig.getHealth();
+            } finally {
+                pig.discard();
+            }
+        } catch (Throwable t) {
+            return -1;
+        }
     }
 
     /** 한 번 쏜다: ticks 만큼 당겼다 놓는다 (쇠뇌는 그만큼 감은 뒤 쏜다). 나간 것이 없으면 null. */
@@ -324,6 +369,11 @@ public final class GearReport {
         AABB box = shooter.getBoundingBox().inflate(32);
         Set<UUID> before = new HashSet<>();
         for (Entity e : level.getEntities(shooter, box)) before.add(e.getUUID());
+        try {
+            // 게임에서처럼 든 활의 능력치(활 모드의 피해 · 당기는 시간 · 속도 등)를 쏘는 사람에게 건다
+            shooter.getAttributes().addTransientAttributeModifiers(bow.getAttributeModifiers(EquipmentSlot.MAINHAND));
+        } catch (Throwable ignored) {
+        }
         try {
             shooter.startUsingItem(InteractionHand.MAIN_HAND);
         } catch (Throwable ignored) {
@@ -339,6 +389,10 @@ public final class GearReport {
             if (h.getItem() instanceof CrossbowItem && CrossbowItem.isCharged(h)) h.getItem().use(level, shooter, InteractionHand.MAIN_HAND);
             else if (!(h.getItem() instanceof CrossbowItem)) h.getItem().use(level, shooter, InteractionHand.MAIN_HAND);
         }
+        try {
+            shooter.getAttributes().removeAttributeModifiers(bow.getAttributeModifiers(EquipmentSlot.MAINHAND));
+        } catch (Throwable ignored) {
+        }
         Shot best = null;
         List<Entity> fresh = new ArrayList<>();
         for (Entity e : level.getEntities(shooter, box)) {
@@ -348,10 +402,13 @@ public final class GearReport {
             if (e instanceof AbstractArrow aa) {
                 double sp = aa.getDeltaMovement().length();
                 int dmg = (int) Math.ceil(Math.max(0, Math.min(2.147483647E9D, sp * aa.getBaseDamage())));
-                Shot s = new Shot(e.getClass().getSimpleName(), aa.getBaseDamage(), sp, dmg, aa.isCritArrow());
-                if (best == null || s.dmg > best.dmg) best = s;
+                boolean crit = aa.isCritArrow();
+                double base = aa.getBaseDamage();
+                double hit = hitDamage(level, aa);
+                Shot s = new Shot(e.getClass().getSimpleName(), base, sp, dmg, crit, hit);
+                if (best == null || (s.hit >= 0 ? s.hit : s.dmg) > (best.hit >= 0 ? best.hit : best.dmg)) best = s;
             } else if (e instanceof Projectile pr && best == null) {
-                best = new Shot(e.getClass().getSimpleName(), 0, pr.getDeltaMovement().length(), 0, false);
+                best = new Shot(e.getClass().getSimpleName(), 0, pr.getDeltaMovement().length(), 0, false, -1);
             }
             e.discard();
         }
