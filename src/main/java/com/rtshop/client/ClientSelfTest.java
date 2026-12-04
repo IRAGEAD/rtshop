@@ -940,6 +940,7 @@ public final class ClientSelfTest {
 
 
     private static volatile String ruleProbe = "";
+    private static volatile int RULES_UPD_39414;
 
     /** 조합법·전리품 편집기 (OP): 조합법 막기·만들기, 상자 확률 보기·바꾸기. */
     private static void rulesStep(Minecraft mc, int k) {
@@ -980,6 +981,7 @@ public final class ClientSelfTest {
                 RecipeEditScreen rs = mc.screen instanceof RecipeEditScreen r ? r : null;
                 check("the new recipe is in the list", rs != null && rs.rowsForTest() >= 1);
                 shot(mc, "93_recipes_custom");
+                RULES_UPD_39414 = FreezeWatchClient.recipeUpdates;
                 if (rs != null) rs.saveForTest();
                 wait = 40;
             }
@@ -988,6 +990,8 @@ public final class ClientSelfTest {
                 boolean mine = mc.level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation("rtshop:custom/minecraft_bread")).isPresent();
                 check("after saving, the client's recipes change too (TNT gone, new bread recipe there; JEI sees the same)", tntGone && mine,
                         tntGone + " " + mine);
+                check("3.94.14 CR-1 saving the recipe rules sends the recipes to the game once (one JEI restart, not two)",
+                        FreezeWatchClient.recipeUpdates - RULES_UPD_39414 == 1, FreezeWatchClient.recipeUpdates - RULES_UPD_39414);
                 // 되돌리기
                 onServer(mc, sp -> {
                     try {

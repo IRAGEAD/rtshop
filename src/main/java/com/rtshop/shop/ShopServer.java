@@ -84,6 +84,9 @@ public final class ShopServer {
     }
 
     public static synchronized ShopLoader.Loaded reload(MinecraftServer server) {
+        // 3.94.14 (CR-1): 접속한 게임들이 지금 가진 조합법. 다시 읽은 뒤 달라졌을 때만 끝에서 한 번 보낸다 (전에는 상관없이 두 번 → 모든 게임 11~15초 멈춤)
+        java.util.Map<net.minecraft.resources.ResourceLocation, net.minecraft.world.item.crafting.Recipe<?>> recipesBefore =
+                server != null && server.getPlayerList() != null ? com.rtshop.rules.RecipeRules.snapshot(server) : null;
         EconomyConfig.reload();
         PricingConfig.reload();
         FarmConfig.reload();
@@ -108,7 +111,7 @@ public final class ShopServer {
         com.rtshop.rules.WorldRules.reload();
         com.rtshop.raid.AbyssFloors.reload();
         if (server != null && server.getPlayerList() != null) {
-            com.rtshop.rules.RecipeRules.applyAndSync(server);
+            com.rtshop.rules.RecipeRules.apply(server, com.rtshop.rules.RecipeRules.get()); // 보내기는 끝에서 한 번 (syncIfChanged)
         }
         com.rtshop.enhance.Enhance.syncAll(server);
         QuestManager.reload();
@@ -118,6 +121,13 @@ public final class ShopServer {
         }
         loaded = ShopLoader.loadAll(server);
         com.rtshop.rules.ItemPolicy.afterShops(server, loaded);
+        if (recipesBefore != null) {
+            try {
+                com.rtshop.rules.RecipeRules.syncIfChanged(server, recipesBefore, "상점 다시 읽기");
+            } catch (Throwable t) {
+                RtShop.LOGGER.warn("[rtshop] 조합법을 다시 보내지 못했습니다: {}", t.toString());
+            }
+        }
         com.rtshop.rules.ItemNotes.rebuild(server);   // 아이템 쓰임새 설명 (상점·강화·뽑기·퀘스트에서)
         SESSIONS.clear();
         return loaded;

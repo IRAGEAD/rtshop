@@ -5,7 +5,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '[6.0,6.2)'
 }
 
-version = "3.94.13"
+version = "3.94.14"
 group = 'com.rtshop'
 
 base {

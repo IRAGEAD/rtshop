@@ -1274,7 +1274,7 @@ public final class ItemPolicy {
         if (server == null) return;
         try {
             RecipeRules.apply(server, RecipeRules.get());
-            if (server.getPlayerList() != null && !server.getPlayerList().getPlayers().isEmpty()) server.getPlayerList().reloadResources();
+            // 3.94.14 (CR-1): 여기서 바로 보내지 않는다 — ShopServer.reload 가 끝에서 바뀐 때만 한 번 보낸다 (RecipeRules.syncIfChanged)
         } catch (Throwable t) {
             RtShop.LOGGER.warn("[rtshop] 조합법 규칙을 다시 걸지 못했습니다: {}", t.toString());
         }

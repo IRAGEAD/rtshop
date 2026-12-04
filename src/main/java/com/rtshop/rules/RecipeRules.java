@@ -283,10 +283,83 @@ public final class RecipeRules {
         RtShop.LOGGER.info("[rtshop] 조합법 규칙 적용: 막음 {}, 직접 만든 것 {}", off, made);
     }
 
-    /** 규칙을 바꾼 뒤: 적용하고 접속한 사람들에게 조합법을 다시 보낸다. */
+    /** 규칙을 바꾼 뒤: 적용하고, 조합법이 실제로 바뀌었으면 접속한 사람들에게 한 번 다시 보낸다. */
     public static void applyAndSync(MinecraftServer server) {
+        Map<ResourceLocation, Recipe<?>> before = snapshot(server);
         apply(server, get());
+        syncIfChanged(server, before, "조합법 규칙 편집");
+    }
+
+    // ------------------------------------------------------------------ 3.94.14 CR-1: 바뀐 때만 한 번 보내기
+
+    /**
+     * 3.94.14 (CR-1): 조합법을 접속한 사람들에게 다시 보내는 것(PlayerList.reloadResources)은 모든 게임이 데이터팩 동기화를 통째로 다시 받게 한다
+     * (JEI 를 처음부터 다시 켬 3.5~7초 · TaCZ 총 팩 · 다른 모드 자료). 상점 저장마다 이것을 두 번 해서 접속한 모든 게임이 11~15초 멈췄다.
+     * 이제 조합법이 실제로 바뀐 때만, 한 번만 보낸다.
+     */
+    public static int syncSent, syncSkipped, syncChanged;
+    public static String lastSyncReason = "";
+
+    /** 지금 서버의 조합법 (ID → 객체). 접속한 게임들이 가진 것과 같다 (바꿀 때마다 syncIfChanged 로 보내므로). */
+    public static Map<ResourceLocation, Recipe<?>> snapshot(MinecraftServer server) {
+        Map<ResourceLocation, Recipe<?>> m = new java.util.HashMap<>();
+        if (server == null || server.getRecipeManager() == null) return m;
+        for (Recipe<?> r : server.getRecipeManager().getRecipes()) m.put(r.getId(), r);
+        return m;
+    }
+
+    /** 두 조합법 목록이 손님 게임에 보내는 내용으로 같은가. 다르면 첫 차이를 글로, 같으면 null. */
+    public static String difference(Map<ResourceLocation, Recipe<?>> before, Map<ResourceLocation, Recipe<?>> after) {
+        if (before.size() != after.size()) return "개수 " + before.size() + " → " + after.size();
+        for (Map.Entry<ResourceLocation, Recipe<?>> e : after.entrySet()) {
+            Recipe<?> a = before.get(e.getKey());
+            if (a == null) return "새로 생김 " + e.getKey();
+            if (!sameOnWire(a, e.getValue())) return "내용이 바뀜 " + e.getKey();
+        }
+        return null;
+    }
+
+    /** 같은 객체이거나, 게임에 보낼 때의 내용(직렬화한 바이트)이 같으면 같다. 직접 만든 조합법은 적용할 때마다 새 객체라 내용으로 비교한다. */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    static boolean sameOnWire(Recipe<?> a, Recipe<?> b) {
+        if (a == b) return true;
+        if (a.getClass() != b.getClass() || a.getSerializer() != b.getSerializer() || a.getType() != b.getType()) return false;
+        io.netty.buffer.ByteBuf ra = io.netty.buffer.Unpooled.buffer(), rb = io.netty.buffer.Unpooled.buffer();
+        try {
+            net.minecraft.network.FriendlyByteBuf fa = new net.minecraft.network.FriendlyByteBuf(ra), fb = new net.minecraft.network.FriendlyByteBuf(rb);
+            ((net.minecraft.world.item.crafting.RecipeSerializer) a.getSerializer()).toNetwork(fa, a);
+            ((net.minecraft.world.item.crafting.RecipeSerializer) b.getSerializer()).toNetwork(fb, b);
+            return io.netty.buffer.ByteBufUtil.equals(ra, rb);
+        } catch (Throwable t) {
+            return false; // 비교하지 못하면 바뀐 것으로 (보내는 쪽이 안전)
+        } finally {
+            ra.release();
+            rb.release();
+        }
+    }
+
+    /** before 와 지금 서버의 조합법이 다를 때만 접속한 사람들에게 한 번 보낸다. 보냈으면 true. */
+    public static boolean syncIfChanged(MinecraftServer server, Map<ResourceLocation, Recipe<?>> before, String why) {
+        if (server == null || server.getPlayerList() == null || before == null) return false;
+        String diff;
+        try {
+            diff = difference(before, snapshot(server));
+        } catch (Throwable t) {
+            diff = "비교 실패 " + t;
+        }
+        if (diff == null) {
+            syncSkipped++;
+            lastSyncReason = why + ": 그대로";
+            RtShop.LOGGER.info("[rtshop] {}: 조합법이 그대로라 접속한 사람들에게 다시 보내지 않습니다", why);
+            return false;
+        }
+        syncChanged++;
+        lastSyncReason = why + ": " + diff;
+        if (server.getPlayerList().getPlayers().isEmpty()) return false;
         server.getPlayerList().reloadResources();
+        syncSent++;
+        RtShop.LOGGER.info("[rtshop] {}: 조합법이 바뀌어({}) 접속한 사람들에게 한 번 다시 보냈습니다", why, diff);
+        return true;
     }
 
     public static Map<ResourceLocation, Recipe<?>> originalRecipes() {

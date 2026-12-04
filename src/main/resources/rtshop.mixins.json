@@ -30,6 +30,8 @@
     "DhChunkyBindMixin",
     "FireBlockMixin",
     "ItemFoodMixin",
-    "NightfallJceSkillMixin"
+    "NightfallJceSkillMixin",
+    "EfClipNanGuardMixin",
+    "EfSheetNanGuardMixin"
   ]
 }

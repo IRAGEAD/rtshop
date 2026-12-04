@@ -41,6 +41,24 @@ public final class FreezeWatchClient {
         }
     }
 
+    /** 3.94.14 (CR-1): 이번 실행에서 서버가 조합법을 보내 온 횟수 · 마지막 시각 (받을 때마다 JEI 가 처음부터 다시 켜진다 — 멈춤 기록에 함께 적음). */
+    public static volatile int recipeUpdates;
+    public static volatile long lastRecipeUpdateMs;
+
+    @SubscribeEvent
+    public static void onRecipes(net.minecraftforge.client.event.RecipesUpdatedEvent event) {
+        try {
+            onRecipes$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("FreezeWatchClient.onRecipes", rtshop$t);
+        }
+    }
+
+    private static void onRecipes$safe(net.minecraftforge.client.event.RecipesUpdatedEvent event) {
+        recipeUpdates++;
+        lastRecipeUpdateMs = System.currentTimeMillis();
+    }
+
     private static void onClientTick$safe(TickEvent.ClientTickEvent event) {
         FreezeWatch.beat();
         if (event.phase != TickEvent.Phase.END) return;
@@ -74,6 +92,11 @@ public final class FreezeWatchClient {
             sb.append(" · FPS ").append(mc.getFps());
             sb.append(" · 보기 거리 ").append(mc.options.renderDistance().get());
             sb.append(" · 셰이더 ").append(shader());
+            if (recipeUpdates > 0) {
+                sb.append(" · 조합법 받음 ").append(recipeUpdates).append("번 (마지막 ")
+                        .append(java.time.LocalTime.ofInstant(java.time.Instant.ofEpochMilli(lastRecipeUpdateMs), java.time.ZoneId.systemDefault())
+                                .withNano(0)).append(')');
+            }
         } catch (Throwable t) {
             sb.append(" (상태 읽기 실패 ").append(t.getClass().getSimpleName()).append(')');
         }
