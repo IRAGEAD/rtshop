@@ -1,0 +1,16 @@
+{
+  "_help": "Bosses of Mass Destruction 은 이야기의 선장 카스(Night Lich)에만 씁니다. lichOnlyInStory: 리치는 기억의 문 보스전에서만 나옴. noOtherBosses: 옵시딜리스 · 건틀릿 · 공허의 꽃은 세계에 나오지 않음. noSoulStar: 영혼의 별이 떨어지거나 던져지지 않음 (언데드 처치 보상도 끔). noEternalNight: 리치가 싸우는 동안 시간을 밤으로 묶지 않음. 구조물은 structures.json 의 off, 조합법 · 전리품은 item_policy.json.",
+  "version": 2,
+  "lichOnlyInStory": true,
+  "noOtherBosses": false,
+  "noSoulStar": true,
+  "noEternalNight": true,
+  "worldBossReward": true,
+  "rewardGold": 30000,
+  "rewardRareGems": 1,
+  "rewardNetherGems": 2,
+  "rewardGuardChance": 0.3,
+  "rewardGuardItem": "rtshop:enhance_guard_full",
+  "announceKill": true,
+  "_help2": "3.90.2: noOtherBosses=false 면 옵시딜리스 · 건틀릿 · 공허의 꽃은 야생의 월드 보스 (건축물 빈도는 structures.json 의 sets). worldBossReward: 쓰러뜨리면 그 자리에 보상 한 벌 — rewardGold G 수표, 희귀 보석 rewardRareGems 개 · 네더 보석 rewardNetherGems 개 (enhance.json 의 gem_rare · gem_nether 에서 무작위), rewardGuardChance 확률로 rewardGuardItem 1개. 플레이어가 잡았을 때만. 3.90.4: announceKill = 쓰러뜨리면 서버 전체 알림. 월드 보스의 인원별 보정 · 처치 인정 · 순위 기록은 party.json 의 bosses 목록에 들어 있어서 받는다 (등장 연출 · 소개 글은 story.json)."
+}

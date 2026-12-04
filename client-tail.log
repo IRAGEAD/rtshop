@@ -1,0 +1,400 @@
+[05:47:09] [Render thread/INFO]: Discovered 1067 English spell translation entries from installed resources.
+[05:47:09] [Render thread/INFO]: Successfully loaded image 'supplementaries:textures/block/gottem.gif'
+[05:47:09] [Render thread/INFO]: Successfully loaded item render replacer data
+[05:47:09] [Render thread/WARN]: [LambDynLights] Failed to parse item light source "supplementaries:dynamiclights/item/candle_holder", invalid format: missing required fields.
+[05:47:09] [Render thread/INFO]: Cleared Hamster Texture caches on resource reload.
+[05:47:09] [Worker-Main-10/WARN]: Integrated API: Empty or nonexistent pool: idas:ancient_mines/ancient_mines_entrance2 which is being called from not a SinglePoolElement class
+[05:47:09] [rtshop-freezewatch/WARN]: [rtshop] 게임 화면이 42.7초 멈췄다가 풀렸습니다. logs/rtshop-freeze.log 에 적었습니다
+[05:47:10] [Render thread/INFO]: Stopping worker threads
+[05:47:10] [Render thread/INFO]: Started 1 worker threads
+[05:47:10] [Render thread/INFO]: [ETF]: reloading ETF data.
+[05:47:10] [Render thread/INFO]: [ETF]: emissive suffixes loaded: [_e]
+[05:47:12] [Render thread/INFO]: The last block color table worked out 459 looks in 57 ms
+[05:47:12] [Render thread/INFO]: Block color table for 451886 states set up in 6 ms; each state's colors are worked out when the map first meets it
+[05:47:16] [Worker-Main-10/WARN]: Integrated API: Empty or nonexistent pool: idas:ancient_mines/ancient_mines_entrance2 which is being called from not a SinglePoolElement class
+[05:47:21] [Render thread/INFO]: [rtshop-clienttest] PASS  English gacha tabs fit inside their buttons  []
+[05:47:23] [Worker-Main-10/WARN]: Integrated API: Empty or nonexistent pool: idas:ancient_mines/ancient_mines_entrance2 which is being called from not a SinglePoolElement class
+[05:47:27] [Render thread/INFO]: [rtshop-clienttest] PASS  no server-side error happened
+[05:47:27] [Render thread/INFO]: [rtshop-clienttest] PASS  3.94.6 SG-1 no RT Shop event handler or packet task threw during the whole screen test (the safety net caught nothing)  [[]]
+[05:47:27] [Render thread/INFO]: [rtshop-clienttest] PASS  3.94.8 DC-7 every RT Shop packet sent during the screen test stays under 75% of the vanilla size limits (1 MiB to the client, 32 KiB to the server)  [S2C QuestEditorPacket=616900, S2C StoryPacket=198573, S2C RulesDataPacket=156064, S2C MagicPacket=39305, S2C OpenShopPacket=38312, S2C JobEditorPacket=8078, S2C GachaPacket=7120, S2C ShopLocksPacket=5562, S2C QuestOpenPacket=3990, S2C AttendancePacket=2963, C2S AttendanceActionPacket=2948, S2C JobOpenPacket=2683, S2C PlotListPacket=2636, S2C RaidPacket=2630, S2C PlotPreviewPacket=2273, S2C EnhancePacket=1743, S2C ShopEditDataPacket=1220, C2S QuestEditActionPacket=930, S2C ItemStatsPacket=755, S2C JobSyncPacket=622]
+[05:47:27] [Render thread/INFO]: [rtshop-clienttest] RESULT: ALL PASS (400 checks)
+[05:47:31] [Render thread/INFO]: GPU baked 100 tiles; average ms: mesh 29.08, pack 4.87, render thread 266.66, GPU 266.17, submit to pixels 2449.09
+[05:47:38] [Render thread/INFO]: Stopping JEI
+[05:47:38] [Render thread/INFO]: Sending Runtime Unavailable...
+[05:47:38] [Render thread/INFO]: Stopping JEI GUI
+[05:47:38] [Render thread/INFO]: Sending Runtime Unavailable took 2.936 milliseconds
+[05:47:40] [Worker-Main-10/WARN]: Integrated API: Empty or nonexistent pool: idas:ancient_mines/ancient_mines_entrance2 which is being called from not a SinglePoolElement class
+[05:47:41] [CullThread/INFO]: [dev.tr7zw.entityculling.CullTask:run:94]: Shutting down culling task!
+[05:47:41] [Render thread/INFO]: Stopping!
+[05:47:41] [Render thread/INFO]: Client on ClientOnly mode disconnecting.
+[05:47:41] [level shutdown/INFO]: Closing world gen queue
+[05:47:41] [level shutdown/INFO]: Closing world gen queue
+[05:47:41] [level shutdown/INFO]: Closing world gen queue
+[05:47:41] [level shutdown/INFO]: Closing WorldGenerationQueue...
+[05:47:41] [level shutdown/INFO]: Shutting down world generator thread pool...
+[05:47:41] [level shutdown/INFO]: World generator thread pool shutdown with [3] incomplete tasks.
+[05:47:41] [level shutdown/INFO]: Closing [DhChunkGenerator_forge]
+[05:47:41] [level shutdown/INFO]: Finished closing WorldGenerationQueue
+[05:47:41] [level shutdown/INFO]: Closing WorldGenerationQueue...
+[05:47:41] [level shutdown/INFO]: Shutting down world generator thread pool...
+[05:47:41] [level shutdown/INFO]: World generator thread pool shutdown with [0] incomplete tasks.
+[05:47:41] [level shutdown/INFO]: Closing [DhChunkGenerator_forge]
+[05:47:41] [level shutdown/INFO]: Finished closing WorldGenerationQueue
+[05:47:41] [level shutdown/INFO]: Closing world gen queue
+[05:47:41] [level shutdown/INFO]: Closing WorldGenerationQueue...
+[05:47:41] [level shutdown/INFO]: Shutting down world generator thread pool...
+[05:47:41] [level shutdown/INFO]: World generator thread pool shutdown with [0] incomplete tasks.
+[05:47:41] [level shutdown/INFO]: Closing [DhChunkGenerator_forge]
+[05:47:41] [level shutdown/INFO]: Finished closing WorldGenerationQueue
+[05:47:41] [level shutdown/INFO]: Closing world gen queue
+[05:47:41] [level shutdown/INFO]: Closing WorldGenerationQueue...
+[05:47:41] [level shutdown/INFO]: Shutting down world generator thread pool...
+[05:47:41] [level shutdown/INFO]: World generator thread pool shutdown with [0] incomplete tasks.
+[05:47:41] [level shutdown/INFO]: Closing [DhChunkGenerator_forge]
+[05:47:41] [level shutdown/INFO]: Finished closing WorldGenerationQueue
+[05:47:41] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@spiral_abyss:spiral_abyss}].
+[05:47:41] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@spiral_abyss:spiral_abyss}
+[05:47:41] [level shutdown/INFO]: Closing world gen queue
+[05:47:41] [level shutdown/INFO]: Closing WorldGenerationQueue...
+[05:47:41] [level shutdown/INFO]: Shutting down world generator thread pool...
+[05:47:41] [level shutdown/INFO]: World generator thread pool shutdown with [0] incomplete tasks.
+[05:47:41] [level shutdown/INFO]: Closing [DhChunkGenerator_forge]
+[05:47:41] [level shutdown/INFO]: Finished closing WorldGenerationQueue
+[05:47:41] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@irons_spellbooks:pocket_dimension}].
+[05:47:41] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@irons_spellbooks:pocket_dimension}
+[05:47:41] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@illusioner:corrupted_void}].
+[05:47:41] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@illusioner:corrupted_void}
+[05:47:41] [level shutdown/INFO]: Closing world gen queue
+[05:47:41] [level shutdown/INFO]: Closing WorldGenerationQueue...
+[05:47:41] [level shutdown/INFO]: Shutting down world generator thread pool...
+[05:47:41] [level shutdown/INFO]: World generator thread pool shutdown with [0] incomplete tasks.
+[05:47:41] [level shutdown/INFO]: Closing [DhChunkGenerator_forge]
+[05:47:41] [level shutdown/INFO]: Finished closing WorldGenerationQueue
+[05:47:41] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@spmovesets:abismo}].
+[05:47:41] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@spmovesets:abismo}
+[05:47:41] [level shutdown/INFO]: Closing WorldGenerationQueue...
+[05:47:41] [level shutdown/INFO]: Shutting down world generator thread pool...
+[05:47:41] [level shutdown/INFO]: World generator thread pool shutdown with [0] incomplete tasks.
+[05:47:41] [level shutdown/INFO]: Closing [DhChunkGenerator_forge]
+[05:47:41] [level shutdown/INFO]: Finished closing WorldGenerationQueue
+[05:47:41] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@spmovesets:empireo}].
+[05:47:41] [level shutdown/INFO]: Closing world gen queue
+[05:47:41] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@spmovesets:empireo}
+[05:47:41] [level shutdown/INFO]: Closing WorldGenerationQueue...
+[05:47:41] [level shutdown/INFO]: Shutting down world generator thread pool...
+[05:47:41] [level shutdown/INFO]: World generator thread pool shutdown with [0] incomplete tasks.
+[05:47:41] [level shutdown/INFO]: Closing [DhChunkGenerator_forge]
+[05:47:41] [level shutdown/INFO]: Finished closing WorldGenerationQueue
+[05:47:41] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@minecraft:the_nether}].
+[05:47:41] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@minecraft:the_nether}
+[05:47:41] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@minecraft:the_end}].
+[05:47:41] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@minecraft:the_end}
+[05:47:41] [level shutdown/INFO]: Closing world gen queue
+[05:47:41] [level shutdown/INFO]: Closing WorldGenerationQueue...
+[05:47:41] [level shutdown/INFO]: Shutting down world generator thread pool...
+[05:47:41] [level shutdown/INFO]: World generator thread pool shutdown with [0] incomplete tasks.
+[05:47:41] [level shutdown/INFO]: Closing [DhChunkGenerator_forge]
+[05:47:41] [level shutdown/INFO]: Finished closing WorldGenerationQueue
+[05:47:41] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@rtshop:memory}].
+[05:47:41] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@rtshop:memory}
+[05:47:41] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@minecraft:overworld}].
+[05:47:41] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@minecraft:overworld}
+[05:47:41] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@minecraft:overworld}].
+[05:47:41] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@minecraft:overworld}
+[05:47:41] [Render thread/INFO]: Closed DhWorld of type [CLIENT_SERVER].
+[05:47:41] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@spmovesets:abismo}].
+[05:47:41] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@spmovesets:abismo}
+[05:47:41] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@minecraft:the_end}].
+[05:47:41] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@minecraft:the_end}
+[05:47:41] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@rtshop:memory}].
+[05:47:41] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@rtshop:memory}
+[05:47:41] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@spiral_abyss:spiral_abyss}].
+[05:47:41] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@spiral_abyss:spiral_abyss}
+[05:47:41] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@spmovesets:empireo}].
+[05:47:41] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@spmovesets:empireo}
+[05:47:41] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@illusioner:corrupted_void}].
+[05:47:41] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@illusioner:corrupted_void}
+[05:47:41] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@minecraft:overworld}].
+[05:47:41] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@minecraft:overworld}
+[05:47:41] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@irons_spellbooks:pocket_dimension}].
+[05:47:41] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@irons_spellbooks:pocket_dimension}
+[05:47:41] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@minecraft:the_nether}].
+[05:47:41] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@minecraft:the_nether}
+[05:47:41] [Render thread/INFO]: Closed DhWorld of type [CLIENT_SERVER].
+[05:47:41] [Render thread/INFO]: Closed DhWorld of type [CLIENT_SERVER].
+[05:47:41] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@minecraft:the_end}].
+[05:47:41] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@minecraft:the_end}
+[05:47:42] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@spmovesets:abismo}].
+[05:47:42] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@spmovesets:abismo}
+[05:47:42] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@rtshop:memory}].
+[05:47:42] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@rtshop:memory}
+[05:47:42] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@spiral_abyss:spiral_abyss}].
+[05:47:42] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@spiral_abyss:spiral_abyss}
+[05:47:42] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@spmovesets:empireo}].
+[05:47:42] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@spmovesets:empireo}
+[05:47:42] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@minecraft:overworld}].
+[05:47:42] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@minecraft:overworld}
+[05:47:42] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@illusioner:corrupted_void}].
+[05:47:42] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@illusioner:corrupted_void}
+[05:47:42] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@irons_spellbooks:pocket_dimension}].
+[05:47:42] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@irons_spellbooks:pocket_dimension}
+[05:47:42] [level shutdown/INFO]: Closed DHLevel for [Wrapped{ServerLevel[world]@minecraft:the_nether}].
+[05:47:42] [level shutdown/INFO]: Closed DhClientServerLevel for Wrapped{ServerLevel[world]@minecraft:the_nether}
+[05:47:42] [Render thread/INFO]: Closed DhWorld of type [CLIENT_SERVER].
+[05:47:42] [Render thread/INFO]: Shutting down PriorityTaskPicker thread pool...
+[05:47:42] [Server thread/INFO]: Dev lost connection: Disconnected
+[05:47:42] [Server thread/INFO]: Dev left the game
+[05:47:42] [Server thread/INFO]: Player [Dev] disconnected.
+[05:47:42] [Server thread/INFO]: Stopping singleplayer server as player logged out
+[05:47:42] [Server thread/INFO]: [Party] Sistema de party reiniciado
+[05:47:42] [Server thread/INFO]: Stopping server
+[05:47:42] [Server thread/INFO]: Saving players
+[05:47:42] [Server thread/INFO]: Saving worlds
+[05:47:42] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[05:47:42] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/rtshop:memory
+[05:47:42] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/spmovesets:empireo
+[05:47:42] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/illusioner:corrupted_void
+[05:47:42] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[05:47:42] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/spiral_abyss:spiral_abyss
+[05:47:42] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[05:47:42] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/irons_spellbooks:pocket_dimension
+[05:47:42] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/spmovesets:abismo
+[05:47:42] [Server thread/INFO]: ThreadedAnvilChunkStorage (rtshoptest): All chunks are saved
+[05:47:42] [Server thread/INFO]: ThreadedAnvilChunkStorage (memory): All chunks are saved
+[05:47:42] [Server thread/INFO]: ThreadedAnvilChunkStorage (empireo): All chunks are saved
+[05:47:42] [Server thread/INFO]: ThreadedAnvilChunkStorage (corrupted_void): All chunks are saved
+[05:47:42] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[05:47:42] [Server thread/INFO]: ThreadedAnvilChunkStorage (spiral_abyss): All chunks are saved
+[05:47:42] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[05:47:42] [Server thread/INFO]: ThreadedAnvilChunkStorage (pocket_dimension): All chunks are saved
+[05:47:42] [Server thread/INFO]: ThreadedAnvilChunkStorage (abismo): All chunks are saved
+[05:47:42] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+[05:47:42] [Server thread/INFO]: Data keys [epicfight:combo_counter, epicfight:basic_attack_active] for epicfight:basic_attack
+[05:47:42] [Server thread/INFO]: Data keys [epicfight:penalty, epicfight:penalty_restore_counter] for epicfight:guard
+[05:47:42] [Server thread/INFO]: Data keys [epicfight:last_active, epicfight:penalty, epicfight:parry_motion_counter, epicfight:penalty_restore_counter] for epicfight:parrying
+[05:47:42] [Server thread/INFO]: Data keys [epicfight:penalty, epicfight:penalty_restore_counter] for epicfight:impact_guard
+[05:47:42] [Server thread/INFO]: Data keys [epicfight:tick_record, epicfight:stacks, epicfight:resisting_damage_type] for epicfight:adaptive_skin
+[05:47:42] [Server thread/INFO]: Data keys [epicfight:tick_record] for epicfight:adrenaline_fiend
+[05:47:42] [Server thread/INFO]: Data keys [epicfight:stacks, epicfight:entity_id] for epicfight:bonebreaker
+[05:47:42] [Server thread/INFO]: Data keys [epicfight:tick_record, epicfight:entity_id] for epicfight:vengeance
+[05:47:42] [Server thread/INFO]: Data keys [epicfight:slam_protect_next_fall, epicfight:fall_distance] for epicfight:meteor_slam
+[05:47:42] [Server thread/INFO]: Data keys [epicfight:stacks] for epicfight:revelation
+[05:47:42] [Server thread/INFO]: Data keys [epicfight:slam_protect_next_fall] for epicfight:demolition_leap
+[05:47:42] [Server thread/INFO]: Data keys [epicfight:slam_protect_next_fall, epicfight:jump_count, epicfight:jump_key_pressed_last_tick] for epicfight:phantom_ascent
+[05:47:42] [Server thread/INFO]: Data keys [epicfight:last_hit_count] for epicfight:grasping_spire
+[05:47:42] [Server thread/INFO]: Data keys [epicfight:sheath] for epicfight:battojutsu_passive
+[05:47:42] [Server thread/INFO]: Data keys [epicfight:sheath] for epicfight:battojutsu
+[05:47:42] [Server thread/INFO]: Data keys [epicfight:combo_counter] for epicfight:blade_rush
+[05:47:42] [Server thread/INFO]: Data keys [epicfight:thrown_trident_entity_id] for epicfight:everlasting_allegiance
+[05:47:42] [Server thread/INFO]: Data keys [wom:target_id] for wom:ender_obscuris
+[05:47:42] [Server thread/INFO]: Data keys [wom:timer, wom:timer_refresh, wom:dodge] for wom:dodge_master
+[05:47:42] [Server thread/INFO]: Data keys [wom:cooldown, wom:timer, wom:timer_refresh, wom:dodge, wom:registered_health, wom:registered_position, wom:active] for wom:time_travel
+[05:47:42] [Server thread/INFO]: Data keys [wom:cooldown] for wom:punishment_kick
+[05:47:42] [Server thread/INFO]: Data keys [wom:parrying, epicfight:penalty, wom:holding_rmb, wom:consumprion_value, wom:last_active, epicfight:penalty_restore_counter] for wom:counter_attack
+[05:47:42] [Server thread/INFO]: Data keys [wom:cooldown, wom:charge, wom:timer, epicfight:penalty, wom:timer_refresh, wom:holding_stance, wom:consumprion_value, wom:vengence_duration, epicfight:penalty_restore_counter] for wom:vengeful_parry
+[05:47:42] [Server thread/INFO]: Data keys [wom:cooldown, wom:parrying, wom:charge, epicfight:penalty, wom:holding_rmb, epicfight:penalty_restore_counter] for wom:perfect_bulwark
+[05:47:42] [Server thread/INFO]: Data keys [wom:charge, wom:cycle] for wom:soul_protection
+[05:47:42] [Server thread/INFO]: Data keys [wom:charge, wom:cycle] for wom:shulker_cloak
+[05:47:42] [Server thread/INFO]: Data keys [wom:timer, epicfight:penalty, wom:holding_rmb, epicfight:penalty_restore_counter, wom:active] for wom:buster_parade
+[05:47:42] [Server thread/INFO]: Data keys [wom:timer, wom:duree, wom:timer_refresh, wom:active] for wom:pain_anticipation
+[05:47:42] [Server thread/INFO]: Data keys [wom:timer, wom:duree, wom:timer_refresh, wom:active] for wom:latent_retribution
+[05:47:42] [Server thread/INFO]: Data keys [wom:power, wom:rate] for wom:critical_knowledge
+[05:47:42] [Server thread/INFO]: Data keys [wom:recovery_rate, wom:cooldown, wom:max_shield] for wom:heart_shield
+[05:47:42] [Server thread/INFO]: Data keys [wom:step, wom:saved_elapsed_time, wom:melody_index] for wom:dancing_blade
+[05:47:42] [Server thread/INFO]: Data keys [wom:stage, wom:timer, wom:duree, wom:cycle, wom:timer_refresh, wom:active] for wom:meditation
+[05:47:42] [Server thread/INFO]: Data keys [wom:cooldown] for wom:dopamine
+[05:47:42] [Server thread/INFO]: Data keys [wom:last_active] for wom:manipulator
+[05:47:42] [Server thread/INFO]: Data keys [wom:power, wom:timer, wom:stack, wom:rate] for wom:lethal_focus
+[05:47:42] [Server thread/INFO]: Data keys [wom:wall_glide, wom:timer, wom:jump_key_up, wom:angle, wom:timer_refresh, wom:wall_running] for wom:spider_techniques
+[05:47:42] [Server thread/INFO]: Data keys [wom:cooldown, wom:jump_key_up, wom:crawling, wom:diving, wom:mermaid_movement, wom:consumprion_value, wom:water_dashing] for wom:aqua_maneuvre
+[05:47:42] [Server thread/INFO]: Data keys [wom:wall_glide, wom:stage, wom:timer, wom:verso, wom:wall_running, wom:consumprion_value, wom:buffing, wom:active] for wom:natural_sprinter
+[05:47:42] [Server thread/INFO]: Data keys [wom:timer] for wom:lunatic_vivacity
+[05:47:42] [Server thread/INFO]: Data keys [wom:timer, wom:registered_health, wom:holding_rmb, wom:consumprion_value] for wom:voodoo_magic
+[05:47:42] [Server thread/INFO]: Data keys [wom:target_id, wom:target_distance] for wom:back_and_forth
+[05:47:42] [Server thread/INFO]: Data keys [wom:cooldown, wom:combo] for wom:shooting_style
+[05:47:42] [Server thread/INFO]: Data keys [wom:timer, wom:active] for wom:proximity_exploiter
+[05:47:42] [Server thread/INFO]: Data keys [wom:timer, wom:stack] for wom:all_eyes_on_you
+[05:47:42] [Server thread/INFO]: Data keys [wom:timer, wom:stack] for wom:all_eyes_on_me
+[05:47:42] [Server thread/INFO]: Data keys [wom:cooldown, wom:timer] for wom:avatar_of_might
+[05:47:42] [Server thread/INFO]: Data keys [wom:stack, wom:attacks, wom:active] for wom:agony_plunge
+[05:47:42] [Server thread/INFO]: Data keys [wom:charging_time, wom:movespeed, wom:saved_charge, wom:charged, wom:charged_attack, wom:timer, wom:timer_refresh, wom:holding_rmb, wom:charging, wom:active] for wom:torment_passive
+[05:47:42] [Server thread/INFO]: Data keys [wom:timer, wom:timer_refresh, wom:active] for wom:true_berserk
+[05:47:42] [Server thread/INFO]: Data keys [wom:stack] for wom:herrscher_passive
+[05:47:42] [Server thread/INFO]: Data keys [wom:buffed, wom:timer, wom:timer_refresh, wom:verso, wom:expiation, wom:buffing, wom:redemptioon, wom:strenght] for wom:plunder_perdition
+[05:47:42] [Server thread/INFO]: Data keys [wom:sheath] for wom:satsujin_passive
+[05:47:42] [Server thread/INFO]: Data keys [wom:timedslash, wom:charge, wom:second_draw, wom:timer_refresh, wom:damage, wom:holding_stance, wom:holding_rmb, wom:attacks, wom:frequency, wom:saved_charge, wom:cooldown, wom:timer, wom:stack, wom:charging, wom:active] for wom:sakura_state
+[05:47:42] [Server thread/INFO]: Data keys [wom:reload_cooldown, wom:cooldown, wom:combo, wom:shoot, wom:holding_rmb, wom:using_item, wom:zoom_cooldown, wom:nofalldamage, wom:zoom] for wom:ender_blast
+[05:47:42] [Server thread/INFO]: Data keys [wom:side, wom:reload_cooldown, wom:cooldown, wom:combo, wom:shoot, wom:holding_rmb, wom:using_item, wom:zoom_cooldown, wom:nofalldamage, wom:zoom] for wom:ender_fusion
+[05:47:42] [Server thread/INFO]: Data keys [wom:charging_time, wom:charged, wom:cooldown, wom:parrying, wom:combo, wom:gesetz_sprengkopf, wom:guard_point, wom:guard_point_result, wom:holding_stance, wom:holding_rmb] for wom:regierung
+[05:47:42] [Server thread/INFO]: Data keys [wom:lunar_eclipse_stack, wom:crescent, wom:timer, wom:timer_refresh, wom:echo] for wom:lunar_eclipse
+[05:47:42] [Server thread/INFO]: Data keys [wom:idle, wom:verso] for wom:lunar_echo_passive
+[05:47:42] [Server thread/INFO]: Data keys [wom:darkness_target_hited, wom:blackhole_active, wom:blackhole_timer, wom:darkness_activate_portal, wom:darkness_portal_timer, wom:witherccatharsis, wom:timer_refresh, wom:shoot, wom:holding_rmb, wom:zoom_cooldown, wom:darkness_target, wom:darkness_portal_angle, wom:ascending, wom:serius_focus, wom:active, wom:witheraftereffect, wom:darkness_target_vec, wom:darkness_target_reaped, wom:blackhole, wom:blackhole_vec, wom:shoot_cooldown, wom:darkness_portal_vec, wom:timer, wom:serius_focus_cooldown, wom:zoom] for wom:demonic_ascension
+[05:47:42] [Server thread/INFO]: Data keys [wom:basic_attack, wom:blink, wom:idle, wom:lapse, wom:catharsis, wom:withercurse, wom:particle] for wom:demon_mark_passive
+[05:47:42] [Server thread/INFO]: Data keys [wom:charge, wom:heat_level, wom:cycle, wom:timer_refresh, wom:holding_rmb, wom:solar_infernio, wom:timed_attack, wom:particle, wom:solar_crematorio, wom:stored_heat_level, wom:timer, wom:heating_speed, wom:solar_obscuridad, wom:charging, wom:solar_obscuridad_ta_timer] for wom:solar_arcano
+[05:47:42] [Server thread/INFO]: Data keys [wom:charge, wom:heat_level, wom:cycle, wom:timer_refresh, wom:solar_infernio, wom:timed_attack, wom:particle, wom:solar_crematorio, wom:stored_heat_level, wom:timer, wom:heating_speed, wom:solar_obscuridad, wom:charging, wom:solar_obscuridad_ta_timer] for wom:solar_passive
+[05:47:42] [Server thread/INFO]: Data keys [wom:serius_focus, wom:serius_focus_cooldown] for wom:rechargement
+[05:47:42] [Server thread/INFO]: Data keys [wom:shell_delay, wom:super_reload, wom:charged, wom:shell_anim, wom:charge, wom:cycle, wom:bullet_loaded, wom:bullet_loaded_old, wom:shell_number, wom:active, wom:bullet_overloaded] for wom:napoleon_passive
+[05:47:42] [Server thread/INFO]: Data keys [wom:timer, wom:stack] for wom:unbreakable
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:health_boost1
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:health_boost2
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:health_boost3
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:health_boost4
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:absorb1
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:absorb2
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:absorb3
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:absorb4
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:heal1
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:heal2
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:heal3
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:heal4
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:resist1
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:resist2
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:resist3
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:resist4
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:stun_imm1
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:stun_imm2
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:stun_imm3
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:stun_imm4
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:damage_boost1
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:damage_boost2
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:damage_boost3
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:damage_boost4
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:speed1
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:speed2
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:speed3
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:speed4
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:stamina1
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:stamina2
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:stamina3
+[05:47:42] [Server thread/INFO]: Data keys [dodge_parry_reward:delay_timer] for dodge_parry_reward:stamina4
+[05:47:42] [Server thread/INFO]: Data keys [epicfightx:dodge_attacking] for epicfightx:roll
+[05:47:42] [Server thread/INFO]: Data keys [epicfightx:dodge_attacking] for epicfightx:step
+[05:47:42] [Server thread/INFO]: Data keys [epicfightx:is_special_animation, epicfightx:dodge_start_time, epicfightx:counter_available] for epicfightx:combat_mastery_i
+[05:47:42] [Server thread/INFO]: Data keys [epicfightx:dodge_start_time, epicfightx:sprint_active, epicfightx:sprint_available] for epicfightx:combat_mastery_ii
+[05:47:42] [Server thread/INFO]: Data keys [epicfightx:cooldown] for epicfightx:pickaxe_skill
+[05:47:42] [Server thread/INFO]: Data keys [epicfightx:great_tachi_marked_entities] for epicfightx:otachi_skill
+[05:47:42] [Server thread/INFO]: Data keys [epicfightx:sheath_form, epicfightx:attack_count_snapshot, epicfightx:attack_count] for epicfightx:katana_skill
+[05:47:42] [Server thread/INFO]: Data keys [epicfightx:sheath, epicfightx:sheath_killed] for epicfightx:battojutsu_passive
+[05:47:42] [Server thread/INFO]: Data keys [epicfightx:sheath] for epicfightx:battojutsu
+[05:47:42] [Server thread/INFO]: Data keys [invincible:left, invincible:right, invincible:cooldown, invincible:down, invincible:parry_timer, invincible:dodge_success_timer, invincible:up] for invincible:combo_demo
+[05:47:42] [Server thread/INFO]: Data keys [efn:scythe_blood_power, efn:scythe_sheath] for efn:scythe_skill
+[05:47:42] [Server thread/INFO]: Data keys [efn:press_innate, efn:thornwheel_loop, efn:thornwheel_loop_available] for efn:thornwheel
+[05:47:42] [Server thread/INFO]: Data keys [efn:yamato_dodge_jump_count] for efn:yamato_step
+[05:47:42] [Server thread/INFO]: Data keys [efn:murasama_forward_dodge, efn:jump_key_pressed_last_tick, efn:jump_count] for efn:murasama_dodge
+[05:47:42] [Server thread/INFO]: Data keys [efn:base_puncture_chance, efn:puncture_increment, efn:current_puncture_chance, efn:max_puncture_chance] for efn:parry_master
+[05:47:42] [Server thread/INFO]: Data keys [efn:buff_end_tick, efn:buff_active, efn:defense_start_tick] for efn:precise_parry
+[05:47:42] [Server thread/INFO]: Data keys [efn:cooldown, efn:cooldown_1, efn:cooldown_2] for efn:judgementcutend
+[05:47:42] [Server thread/INFO]: Data keys [efn:cooldown, efn:cooldown_1, efn:cooldown_2] for efn:stomp
+[05:47:42] [Server thread/INFO]: Data keys [efn:murasama_zansetsu_active, efn:murasama_key_left_down, efn:murasama_zansetsu_timer, efn:murasama_zansetsu_start_time, efn:murasama_zansetsu_end_time, efn:arts_key_pressed, efn:murasama_zansetsu_input_mode, efn:murasama_pair_flag, efn:murasama_zansetsu_slash_release, efn:murasama_opposite_triggered, efn:murasama_zandatsu_end_time, efn:murasama_key_right_down, efn:murasama_zandatsu_available, efn:murasama_last_triggered_sector, efn:murasama_zansetsu_sector, efn:arts_key, efn:murasama_zansetsu_attack_counter, efn:murasama_zandatsu_start_time, efn:murasama_left_mouse_pressed, efn:murasama_input_mode_switch_pressed] for efn:zansetsu
+[05:47:42] [Server thread/INFO]: Data keys [efn:cooldown, efn:cooldown_1, efn:cooldown_2] for efn:execution
+[05:47:42] [Server thread/INFO]: Data keys [efn:efn_first_shake, efn:efn_delay_protection_end, efn:efn_starting_parry, efn:efn_shake_detected, epicfight:penalty, efn:efn_last_active, efn:efn_last_successful_defense_tick, efn:efn_last_parry_time, epicfight:penalty_restore_counter, efn:efn_parry_motion_counter, efn:efn_shake_penalty_count, efn:efn_last_guard_start_tick] for efn:efn_parry
+[05:47:42] [Server thread/INFO]: Data keys [efn:efn_first_shake, efn:efn_delay_protection_end, efn:efn_starting_parry, efn:efn_shake_detected, epicfight:penalty, efn:efn_last_active, efn:efn_last_successful_defense_tick, efn:efn_last_parry_time, epicfight:penalty_restore_counter, efn:efn_parry_motion_counter, efn:efn_shake_penalty_count, efn:efn_last_guard_start_tick] for efn:murasama_parry
+[05:47:42] [Server thread/INFO]: Data keys [efn:sekiro_art_index, efn:cooldown, efn:arts_key_pressed, efn:cooldown_1, efn:arts_key, efn:cooldown_2, efn:arts_input_buffer] for efn:mortal_blade
+[05:47:42] [Server thread/INFO]: Data keys [efn:press_innate, invincible:left, efn:arts_key_pressed, efn:sprint_key, efn:key4_press_timer, invincible:up, invincible:right, efn:press_key1, efn:energy_check, efn:press_doppelganger, invincible:dodge_success_timer, efn:charge_power, efn:innate_press_timer, efn:key2_press_timer, efn:yamato_dodge_jump_count, efn:cooldown_2, efn:press_key4, efn:pressing_innate, efn:cooldown, efn:is_pressing, efn:guard_key, efn:up_key, efn:down_key, efn:press_summon_sword, efn:charge_message, efn:pressing_key1, efn:pressing_key3, efn:doppelganger_tick, efn:press_key3, efn:press_key2, invincible:parry_timer, efn:doppelganger_style, efn:sneak_key, efn:key3_press_timer, efn:full_charge_message, efn:pressing_key2, efn:was_long_pressed, efn:pressing_key4, invincible:cooldown, efn:charge_stage, efn:jump_key, invincible:down, efn:angel_key, efn:have_doppelganger, efn:demon_key, efn:cooldown_1, efn:charge_ticks, efn:combo_counter, efn:key1_press_timer, efn:arts_key, efn:force_release, efn:doppelganger_delay, efn:is_charging] for efn:yamato
+[05:47:42] [Server thread/INFO]: Data keys [efn:doppelganger_style, efn:stun_cooldown, efn:doppelganger_tick, efn:parry_cooldown, efn:have_doppelganger, efn:doppelganger_delay] for efn:yamato_passive
+[05:47:42] [Server thread/INFO]: Data keys [efn:press_innate, invincible:left, efn:arts_key_pressed, efn:sprint_key, efn:key4_press_timer, invincible:up, invincible:right, efn:press_key1, efn:energy_check, invincible:dodge_success_timer, efn:charge_power, efn:innate_press_timer, efn:key2_press_timer, efn:cooldown_2, efn:press_key4, efn:pressing_innate, efn:cooldown, efn:is_pressing, efn:guard_key, efn:is_replay_damage, efn:up_key, efn:down_key, efn:charge_message, efn:press_summon_sword, efn:pressing_key1, efn:pressing_key3, efn:press_key3, efn:press_key2, invincible:parry_timer, efn:sneak_key, efn:key3_press_timer, efn:full_charge_message, efn:pressing_key2, efn:was_long_pressed, efn:pressing_key4, invincible:cooldown, efn:charge_stage, efn:jump_key, invincible:down, efn:damage_history, efn:angel_key, efn:demon_key, efn:cooldown_1, efn:charge_ticks, efn:replay_enhanced, efn:combo_counter, efn:key1_press_timer, efn:arts_key, efn:force_release, efn:is_charging] for efn:shortsword
+[05:47:42] [Server thread/INFO]: Data keys [efn:charge_message, efn:press_summon_sword, efn:press_innate, invincible:left, efn:pressing_key1, efn:pressing_key3, efn:press_key3, efn:press_key2, efn:arts_key_pressed, invincible:parry_timer, efn:sprint_key, efn:key4_press_timer, invincible:up, efn:sneak_key, invincible:right, efn:press_key1, efn:key3_press_timer, efn:full_charge_message, efn:pressing_key2, efn:was_long_pressed, efn:pressing_key4, invincible:cooldown, efn:charge_stage, efn:jump_key, efn:energy_check, invincible:down, invincible:dodge_success_timer, efn:charge_power, efn:innate_press_timer, efn:angel_key, efn:key2_press_timer, efn:demon_key, efn:cooldown_1, efn:charge_ticks, efn:cooldown_2, efn:press_key4, efn:pressing_innate, efn:cooldown, efn:combo_counter, efn:is_pressing, efn:guard_key, efn:key1_press_timer, efn:up_key, efn:arts_key, efn:force_release, efn:is_charging, efn:down_key] for efn:ruinsgreatsword
+[05:47:42] [Server thread/INFO]: Data keys [efn:charge_message, efn:press_summon_sword, efn:press_innate, invincible:left, efn:pressing_key1, efn:pressing_key3, efn:press_key3, efn:press_key2, efn:arts_key_pressed, invincible:parry_timer, efn:sprint_key, efn:key4_press_timer, invincible:up, efn:sneak_key, invincible:right, efn:press_key1, efn:key3_press_timer, efn:full_charge_message, efn:pressing_key2, efn:was_long_pressed, efn:pressing_key4, invincible:cooldown, efn:charge_stage, efn:jump_key, efn:energy_check, invincible:down, invincible:dodge_success_timer, efn:charge_power, efn:innate_press_timer, efn:angel_key, efn:key2_press_timer, efn:demon_key, efn:cooldown_1, efn:charge_ticks, efn:cooldown_2, efn:press_key4, efn:pressing_innate, efn:cooldown, efn:combo_counter, efn:is_pressing, efn:guard_key, efn:key1_press_timer, efn:up_key, efn:arts_key, efn:force_release, efn:is_charging, efn:down_key] for efn:pioneer
+[05:47:42] [Server thread/INFO]: Data keys [efn:press_innate, invincible:left, efn:murasama_key_left_down, efn:murasama_zansetsu_start_time, efn:arts_key_pressed, efn:sprint_key, efn:key4_press_timer, invincible:up, invincible:right, efn:murasama_zandatsu_available, efn:press_key1, efn:energy_check, efn:efn_last_successful_defense_tick, invincible:dodge_success_timer, efn:murasama_left_mouse_pressed, efn:weapon_guard_restore_tick, efn:charge_power, efn:innate_press_timer, efn:manual_unsheath, efn:murasama_forward_dodge, efn:key2_press_timer, efn:murasama_zansetsu_end_time, efn:murasama_zansetsu_input_mode, efn:murasama_pair_flag, efn:efn_last_active, efn:cooldown_2, efn:press_key4, efn:efn_parry_motion_counter, efn:murasama_zandatsu_end_time, efn:pressing_innate, efn:cooldown, efn:is_pressing, efn:guard_key, efn:up_key, efn:efn_last_parry_time, efn:down_key, efn:charge_message, efn:press_summon_sword, efn:murasama_air_borne, efn:murasama_zansetsu_timer, efn:pressing_key1, efn:pressing_key3, efn:efn_delay_protection_end, efn:press_key3, efn:press_key2, invincible:parry_timer, efn:jump_count, efn:murasama_zansetsu_slash_release, efn:murasama_opposite_triggered, efn:sneak_key, efn:murasama_sheath_timer, efn:murasama_key_right_down, efn:murasama_sheath, efn:key3_press_timer, efn:murasama_last_triggered_sector, efn:full_charge_message, efn:pressing_key2, efn:was_long_pressed, efn:pressing_key4, invincible:cooldown, efn:charge_stage, efn:jump_key, invincible:down, efn:murasama_zansetsu_attack_counter, efn:murasama_zansetsu_active, efn:sprint_sheath_timer, efn:angel_key, efn:efn_shake_detected, efn:demon_key, efn:cooldown_1, efn:charge_ticks, efn:efn_last_guard_start_tick, efn:efn_first_shake, efn:weapon_guard_penalty, efn:efn_starting_parry, efn:combo_counter, efn:murasama_zansetsu_sector, efn:key1_press_timer, efn:arts_key, efn:murasama_zandatsu_start_time, efn:force_release, efn:weapon_guard_active, efn:efn_shake_penalty_count, efn:is_charging, efn:murasama_input_mode_switch_pressed] for efn:murasama
+[05:47:42] [Server thread/INFO]: Data keys [efn:murasama_key_left_down, efn:murasama_zansetsu_timer, efn:murasama_zansetsu_start_time, efn:jump_key_pressed_last_tick, efn:jump_count, efn:murasama_zansetsu_slash_release, efn:forward_backward_success, efn:murasama_opposite_triggered, efn:forward_pressed_last_tick, efn:murasama_sheath_timer, efn:murasama_key_right_down, efn:murasama_zandatsu_available, efn:murasama_sheath, efn:murasama_last_triggered_sector, efn:forward_backward_remaining_ticks, efn:up_key_pressed_last_tick, efn:murasama_zansetsu_attack_counter, efn:murasama_left_mouse_pressed, efn:murasama_zansetsu_active, efn:backward_pressed_last_tick, efn:sprint_sheath_timer, efn:is_double_tap_sprint, efn:forward_backward_window_active, efn:manual_unsheath, efn:murasama_forward_dodge, efn:murasama_zansetsu_end_time, efn:murasama_zansetsu_input_mode, efn:murasama_pair_flag, efn:forward_backward_timer, efn:double_tap_timer, efn:murasama_zandatsu_end_time, efn:murasama_zansetsu_sector, efn:was_double_tap_sprint, efn:forward_backward_end_tick, efn:murasama_zandatsu_start_time, efn:murasama_input_mode_switch_pressed] for efn:murasama_passive
+[05:47:42] [Server thread/INFO]: Data keys [efn:charge_message, efn:press_summon_sword, efn:press_innate, invincible:left, efn:pressing_key1, efn:pressing_key3, efn:press_key3, efn:press_key2, efn:arts_key_pressed, invincible:parry_timer, efn:sprint_key, efn:key4_press_timer, invincible:up, efn:sneak_key, invincible:right, efn:press_key1, efn:key3_press_timer, efn:full_charge_message, efn:pressing_key2, efn:was_long_pressed, efn:pressing_key4, invincible:cooldown, efn:charge_stage, efn:jump_key, efn:energy_check, invincible:down, invincible:dodge_success_timer, efn:charge_power, efn:innate_press_timer, efn:angel_key, efn:key2_press_timer, efn:demon_key, efn:cooldown_1, efn:charge_ticks, efn:cooldown_2, efn:press_key4, efn:pressing_innate, efn:cooldown, efn:combo_counter, efn:is_pressing, efn:guard_key, efn:key1_press_timer, efn:up_key, efn:arts_key, efn:force_release, efn:is_charging, efn:down_key] for efn:meenlance
+[05:47:42] [Server thread/INFO]: Data keys [efn:charge_message, efn:press_summon_sword, efn:press_innate, invincible:left, efn:pressing_key1, efn:pressing_key3, efn:press_key3, efn:press_key2, efn:arts_key_pressed, invincible:parry_timer, efn:sprint_key, efn:key4_press_timer, invincible:up, efn:sneak_key, invincible:right, efn:press_key1, efn:key3_press_timer, efn:full_charge_message, efn:pressing_key2, efn:was_long_pressed, efn:pressing_key4, invincible:cooldown, efn:charge_stage, efn:jump_key, efn:energy_check, invincible:down, invincible:dodge_success_timer, efn:charge_power, efn:innate_press_timer, efn:angel_key, efn:key2_press_timer, efn:demon_key, efn:cooldown_1, efn:charge_ticks, efn:cooldown_2, efn:press_key4, efn:pressing_innate, efn:cooldown, efn:combo_counter, efn:is_pressing, efn:guard_key, efn:key1_press_timer, efn:up_key, efn:arts_key, efn:force_release, efn:is_charging, efn:down_key] for efn:kusabimaru
+[05:47:42] [Server thread/INFO]: Data keys [efn:press_innate, invincible:left, efn:murasama_key_left_down, efn:murasama_zansetsu_start_time, efn:arts_key_pressed, efn:sprint_key, efn:key4_press_timer, invincible:up, invincible:right, efn:murasama_zandatsu_available, efn:press_key1, efn:energy_check, efn:efn_last_successful_defense_tick, invincible:dodge_success_timer, efn:murasama_left_mouse_pressed, efn:weapon_guard_restore_tick, efn:charge_power, efn:innate_press_timer, efn:manual_unsheath, efn:murasama_forward_dodge, efn:key2_press_timer, efn:murasama_zansetsu_end_time, efn:murasama_zansetsu_input_mode, efn:murasama_pair_flag, efn:efn_last_active, efn:cooldown_2, efn:press_key4, efn:efn_parry_motion_counter, efn:murasama_zandatsu_end_time, efn:pressing_innate, efn:cooldown, efn:is_pressing, efn:guard_key, efn:up_key, efn:efn_last_parry_time, efn:down_key, efn:charge_message, efn:press_summon_sword, efn:murasama_air_borne, efn:murasama_zansetsu_timer, efn:pressing_key1, efn:pressing_key3, efn:efn_delay_protection_end, efn:press_key3, efn:press_key2, invincible:parry_timer, efn:jump_count, efn:murasama_zansetsu_slash_release, efn:murasama_opposite_triggered, efn:sneak_key, efn:murasama_sheath_timer, efn:murasama_key_right_down, efn:murasama_sheath, efn:key3_press_timer, efn:murasama_last_triggered_sector, efn:full_charge_message, efn:pressing_key2, efn:was_long_pressed, efn:pressing_key4, invincible:cooldown, efn:charge_stage, efn:jump_key, invincible:down, efn:murasama_zansetsu_attack_counter, efn:murasama_zansetsu_active, efn:sprint_sheath_timer, efn:angel_key, efn:efn_shake_detected, efn:demon_key, efn:cooldown_1, efn:charge_ticks, efn:efn_last_guard_start_tick, efn:efn_first_shake, efn:weapon_guard_penalty, efn:efn_starting_parry, efn:combo_counter, efn:murasama_zansetsu_sector, efn:key1_press_timer, efn:arts_key, efn:murasama_zandatsu_start_time, efn:force_release, efn:weapon_guard_active, efn:efn_shake_penalty_count, efn:is_charging, efn:murasama_input_mode_switch_pressed] for efn:hf_blade
+[05:47:42] [Server thread/INFO]: Data keys [efn:murasama_key_left_down, efn:murasama_zansetsu_timer, efn:murasama_zansetsu_start_time, efn:jump_key_pressed_last_tick, efn:jump_count, efn:murasama_zansetsu_slash_release, efn:forward_backward_success, efn:murasama_opposite_triggered, efn:forward_pressed_last_tick, efn:murasama_sheath_timer, efn:murasama_key_right_down, efn:murasama_zandatsu_available, efn:murasama_sheath, efn:murasama_last_triggered_sector, efn:forward_backward_remaining_ticks, efn:up_key_pressed_last_tick, efn:murasama_zansetsu_attack_counter, efn:murasama_left_mouse_pressed, efn:murasama_zansetsu_active, efn:backward_pressed_last_tick, efn:sprint_sheath_timer, efn:is_double_tap_sprint, efn:forward_backward_window_active, efn:manual_unsheath, efn:murasama_forward_dodge, efn:murasama_zansetsu_end_time, efn:murasama_zansetsu_input_mode, efn:murasama_pair_flag, efn:forward_backward_timer, efn:double_tap_timer, efn:murasama_zandatsu_end_time, efn:murasama_zansetsu_sector, efn:was_double_tap_sprint, efn:forward_backward_end_tick, efn:murasama_zandatsu_start_time, efn:murasama_input_mode_switch_pressed] for efn:hf_blade_passive
+[05:47:42] [Server thread/INFO]: Data keys [efn:charge_message, efn:press_summon_sword, efn:press_innate, invincible:left, efn:pressing_key1, efn:pressing_key3, efn:press_key3, efn:press_key2, efn:arts_key_pressed, invincible:parry_timer, efn:sprint_key, efn:key4_press_timer, invincible:up, efn:sneak_key, invincible:right, efn:press_key1, efn:key3_press_timer, efn:full_charge_message, efn:pressing_key2, efn:was_long_pressed, efn:pressing_key4, invincible:cooldown, efn:charge_stage, efn:jump_key, efn:energy_check, invincible:down, invincible:dodge_success_timer, efn:charge_power, efn:innate_press_timer, efn:angel_key, efn:key2_press_timer, efn:demon_key, efn:cooldown_1, efn:charge_ticks, efn:cooldown_2, efn:press_key4, efn:pressing_innate, efn:cooldown, efn:combo_counter, efn:is_pressing, efn:guard_key, efn:key1_press_timer, efn:up_key, efn:arts_key, efn:force_release, efn:is_charging, efn:down_key] for efn:exsiliumgladius
+[05:47:42] [Server thread/INFO]: Data keys [invincible:left, invincible:right, invincible:cooldown, invincible:down, invincible:parry_timer, invincible:dodge_success_timer, invincible:up] for efn:examplecombo
+[05:47:42] [Server thread/INFO]: Data keys [efn:charge_message, efn:press_summon_sword, efn:press_innate, invincible:left, efn:pressing_key1, efn:pressing_key3, efn:press_key3, efn:press_key2, efn:arts_key_pressed, invincible:parry_timer, efn:sprint_key, efn:key4_press_timer, invincible:up, efn:sneak_key, invincible:right, efn:press_key1, efn:key3_press_timer, efn:full_charge_message, efn:pressing_key2, efn:was_long_pressed, efn:pressing_key4, invincible:cooldown, efn:charge_stage, efn:jump_key, efn:energy_check, invincible:down, invincible:dodge_success_timer, efn:charge_power, efn:innate_press_timer, efn:angel_key, efn:key2_press_timer, efn:demon_key, efn:cooldown_1, efn:charge_ticks, efn:cooldown_2, efn:press_key4, efn:pressing_innate, efn:cooldown, efn:combo_counter, efn:is_pressing, efn:guard_key, efn:key1_press_timer, efn:up_key, efn:arts_key, efn:force_release, efn:is_charging, efn:down_key] for efn:crescentmoon
+[05:47:42] [Server thread/INFO]: Data keys [efn:charge_message, efn:press_summon_sword, efn:press_innate, invincible:left, efn:pressing_key1, efn:pressing_key3, efn:press_key3, efn:press_key2, efn:arts_key_pressed, invincible:parry_timer, efn:sprint_key, efn:key4_press_timer, invincible:up, efn:sneak_key, invincible:right, efn:press_key1, efn:key3_press_timer, efn:full_charge_message, efn:pressing_key2, efn:was_long_pressed, efn:pressing_key4, invincible:cooldown, efn:charge_stage, efn:jump_key, efn:energy_check, invincible:down, invincible:dodge_success_timer, efn:charge_power, efn:innate_press_timer, efn:angel_key, efn:key2_press_timer, efn:demon_key, efn:cooldown_1, efn:charge_ticks, efn:cooldown_2, efn:press_key4, efn:pressing_innate, efn:cooldown, efn:combo_counter, efn:is_pressing, efn:guard_key, efn:key1_press_timer, efn:up_key, efn:arts_key, efn:force_release, efn:is_charging, efn:down_key] for efn:broadblade
+[05:47:42] [Server thread/INFO]: Data keys [efn:charge_message, efn:press_summon_sword, efn:press_innate, invincible:left, efn:pressing_key1, efn:pressing_key3, efn:press_key3, efn:press_key2, efn:arts_key_pressed, invincible:parry_timer, efn:sprint_key, efn:key4_press_timer, invincible:up, efn:sneak_key, invincible:right, efn:press_key1, efn:key3_press_timer, efn:full_charge_message, efn:pressing_key2, efn:was_long_pressed, efn:pressing_key4, invincible:cooldown, efn:charge_stage, efn:jump_key, efn:energy_check, invincible:down, invincible:dodge_success_timer, efn:charge_power, efn:innate_press_timer, efn:angel_key, efn:key2_press_timer, efn:demon_key, efn:cooldown_1, efn:charge_ticks, efn:cooldown_2, efn:press_key4, efn:pressing_innate, efn:cooldown, efn:combo_counter, efn:is_pressing, efn:guard_key, efn:key1_press_timer, efn:up_key, efn:arts_key, efn:force_release, efn:is_charging, efn:down_key] for efn:bloodlust
+[05:47:42] [Server thread/INFO]: Data keys [efn:charge_message, efn:press_summon_sword, efn:press_innate, invincible:left, efn:pressing_key1, efn:pressing_key3, efn:press_key3, efn:press_key2, efn:arts_key_pressed, invincible:parry_timer, efn:sprint_key, efn:key4_press_timer, invincible:up, efn:sneak_key, invincible:right, efn:press_key1, efn:key3_press_timer, efn:full_charge_message, efn:pressing_key2, efn:was_long_pressed, efn:pressing_key4, invincible:cooldown, efn:charge_stage, efn:jump_key, efn:energy_check, invincible:down, invincible:dodge_success_timer, efn:charge_power, efn:innate_press_timer, efn:angel_key, efn:key2_press_timer, efn:demon_key, efn:cooldown_1, efn:charge_ticks, efn:cooldown_2, efn:press_key4, efn:pressing_innate, efn:cooldown, efn:combo_counter, efn:is_pressing, efn:guard_key, efn:key1_press_timer, efn:up_key, efn:arts_key, efn:force_release, efn:is_charging, efn:down_key] for efn:beastclaw
+[05:47:42] [Server thread/INFO]: Data keys [efn:charge_message, efn:press_summon_sword, efn:press_innate, invincible:left, efn:pressing_key1, efn:pressing_key3, efn:press_key3, efn:press_key2, efn:arts_key_pressed, invincible:parry_timer, efn:sprint_key, efn:key4_press_timer, invincible:up, efn:sneak_key, invincible:right, efn:press_key1, efn:key3_press_timer, efn:full_charge_message, efn:pressing_key2, efn:was_long_pressed, efn:pressing_key4, invincible:cooldown, efn:charge_stage, efn:jump_key, efn:energy_check, invincible:down, invincible:dodge_success_timer, efn:charge_power, efn:innate_press_timer, efn:angel_key, efn:key2_press_timer, efn:demon_key, efn:cooldown_1, efn:charge_ticks, efn:cooldown_2, efn:press_key4, efn:pressing_innate, efn:cooldown, efn:combo_counter, efn:is_pressing, efn:guard_key, efn:key1_press_timer, efn:up_key, efn:arts_key, efn:force_release, efn:is_charging, efn:down_key] for efn:aetherialdusk
+[05:47:47] [Render thread/INFO]: Closing all [9] databases...
+[05:47:50] [Render thread/INFO]: EFX: Replacing Epic Fight Weapon Types...
+[05:47:50] [Render thread/INFO]: Dual-wield layer registered for greatsword, spear, longsword, tachi and axe
+[05:47:50] [rtshop-freezewatch/WARN]: [rtshop] 게임 화면이 7.4초째 멈춰 있습니다 — 가장 많이 보인 모드 DistantHorizons-3.3.3-1.20.1-fabric-forge.jar. logs/rtshop-freeze.log 에 적었습니다
+[05:47:50] [Render thread/ERROR]: Exception caught during firing event: Task com.meuuser.voicecmd.client.VoiceClientController$$Lambda$44736/0x0000737becc66b60@4d74f686 rejected from java.util.concurrent.ThreadPoolExecutor@4abcc9f3[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 1]
+	Index: 42
+	Listeners:
+		0: HIGH
+		1: ASM: class dev.architectury.event.forge.EventHandlerImplClient event(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		2: NORMAL
+		3: ASM: class com.guhao.vix.hitstop.client.HitStopClientEvents onLogout(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		4: net.minecraftforge.eventbus.EventBus$$Lambda$1709/0x0000737be86f4f18@71dfd6e2
+		5: ASM: class com.finderfeed.fdbosses.content.entities.geburah.distortion_sphere.DistortionSphereEffectHandler loggingOut(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		6: net.minecraftforge.eventbus.EventBus$$Lambda$1709/0x0000737be86f4f18@42cc25f6
+		7: ASM: class io.redspace.ironslib.internal.client.ClientEvents onLoggingOut(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		8: net.minecraftforge.eventbus.EventBus$$Lambda$1709/0x0000737be86f4f18@7779c9cb
+		9: ASM: class yesman.epicfight.client.events.ClientEvents clientLogoutEvent(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		10: ASM: class dev.dyslexic.cinematic.client.CinematicClient$Events onLogout(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		11: ASM: class com.finderfeed.fdlib.systems.screen.screen_particles.FDScreenParticleEngine onLogoff(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		12: ASM: class com.finderfeed.fdlib.systems.music.FDMusicSystem clearSounds(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		13: ASM: class com.finderfeed.fdlib.systems.hud.bossbars.FDBossbars onLogoff(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		14: ASM: class com.finderfeed.fdlib.systems.cutscenes.CutsceneCameraHandler onLogoff(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		15: ASM: class com.finderfeed.fdlib.systems.broken_screen_effect.ShatteredScreenEffectHandler onLogoff(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		16: ASM: class com.finderfeed.fdlib.ClientMixinHandler onLogoff(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		17: net.minecraftforge.eventbus.EventBus$$Lambda$1709/0x0000737be86f4f18@4a461f33
+		18: ASM: class org.toame.food.compat.FirstPersonMod onClientLogout(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		19: ASM: class spmovesets.spmovesets.survival.world.realm.client.PortalLockClick onLoggingOut(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		20: ASM: class spmovesets.spmovesets.survival.world.realm.client.PortalClient onLoggingOut(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		21: ASM: class spmovesets.spmovesets.survival.client.SurvivalClientEvents onLoggingOut(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		22: ASM: class com.rtshop.client.NpcLookClient onLogout(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		23: ASM: class com.rtshop.client.MapMarkClient onLogout(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		24: ASM: class com.rtshop.client.DhViewGuard onLogout(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		25: net.minecraftforge.eventbus.EventBus$$Lambda$1709/0x0000737be86f4f18@4521b85f
+		26: ASM: class com.rtshop.client.ClientEvents onLogout(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		27: ASM: class dev.architectury.networking.forge.ClientNetworkingManager loggedOut(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		28: ASM: com.vecoo.extraquests.network.ExtraQuestsClientListener@d19ff8c onClientPlayerNetworkLoggingOut(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		29: ASM: class com.github.mcmodderanchor.simplebedrockmodel.v1.particle.world.WorldEmitterManager onLoggingOut(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		30: ASM: class com.github.mcmodderanchor.simplebedrockmodel.v1.client.handler.FirstPersonRenderHandler onPlayerLoggedOut(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		31: ASM: class com.github.mcmodderanchor.simplebedrockmodel.v1.client.event.ClientAnimationClockTicker onLoggingOut(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		32: ASM: class com.pla.spiral_abyss.forge.client.ForgeClientEvents AbyssEncounterOverlay_logout(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		33: ASM: class com.pla.spiral_abyss.forge.client.ForgeClientEvents RareRewardOverlay_logout(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		34: ASM: class com.pla.spiral_abyss.forge.client.ForgeClientEvents PortalEntryAnimation_logout(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		35: ASM: class spmovesets.spmovesets.events.ClientLoginHandler onClientLogout(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		36: net.minecraftforge.eventbus.EventBus$$Lambda$1709/0x0000737be86f4f18@66e1c698
+		37: net.minecraftforge.eventbus.EventBus$$Lambda$1709/0x0000737be86f4f18@5fef6c1e
+		38: net.minecraftforge.eventbus.EventBus$$Lambda$1709/0x0000737be86f4f18@252a5f57
+		39: ASM: class com.tacz.guns.client.event.InventoryEvent onPlayerLoggedOut(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		40: ASM: class com.tacz.guns.client.event.CommonNetworkCacheEvent onClientPlayerLoggingOut(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		41: ASM: class net.mehvahdjukaar.moonlight.forge.MoonlightForgeClient onPlayerLoggedOut(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		42: ASM: class com.meuuser.voicecmd.client.VoiceClientEvents onLogout(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		43: ASM: class io.redspace.ironsspellbooks.player.ClientPlayerEvents onPlayerLogOut(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		44: ASM: class io.redspace.ironsspellbooks.particle.ClientShieldHelper onPlayerLogOut(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		45: ASM: class com.hm.efn.client.effek.StatusEffekManager onLoggingOut(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		46: ASM: class com.simibubi.create.foundation.events.ClientEvents onLeave(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+		47: net.minecraftforge.eventbus.EventBus$$Lambda$1709/0x0000737be86f4f18@6d81f8ed
+		48: net.minecraftforge.eventbus.EventBus$$Lambda$1709/0x0000737be86f4f18@53c26c3
+		49: LOWEST
+		50: ASM: class com.tacz.guns.client.event.ClientGunTimeResetEvent onLoggingOut(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+java.util.concurrent.RejectedExecutionException: Task com.meuuser.voicecmd.client.VoiceClientController$$Lambda$44736/0x0000737becc66b60@4d74f686 rejected from java.util.concurrent.ThreadPoolExecutor@4abcc9f3[Terminated, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 1]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2065)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:833)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.execute(ThreadPoolExecutor.java:1365)
+	at java.base/java.util.concurrent.Executors$DelegatedExecutorService.execute(Executors.java:721)
+	at TRANSFORMER/voicecmd@0.3.4/com.meuuser.voicecmd.client.VoiceClientController.stop(VoiceClientController.java:115)
+	at TRANSFORMER/voicecmd@0.3.4/com.meuuser.voicecmd.client.VoiceClientEvents.onLogout(VoiceClientEvents.java:88)
+	at TRANSFORMER/voicecmd@0.3.4/com.meuuser.voicecmd.client.__VoiceClientEvents_onLogout_LoggingOut.invoke(.dynamic)
+	at MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.ASMEventHandler.invoke(ASMEventHandler.java:55)
+	at MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus.post(EventBus.java:312)
+	at MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus.post(EventBus.java:298)
+	at TRANSFORMER/forge@47.4.29/net.minecraftforge.client.ForgeHooksClient.firePlayerLogout(ForgeHooksClient.java:945)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91320_(Minecraft.java:2107)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91399_(Minecraft.java:2089)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91393_(Minecraft.java:1035)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.main.Main.main(Main.java:234)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.29/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.29/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.29/net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.run(Launcher.java:108)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.main(Launcher.java:78)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
+	at cpw.mods.bootstraplauncher@1.1.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141)
+

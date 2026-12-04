@@ -1,0 +1,400 @@
+# RT Shop 가격 점검
+- 가격표에 없던 씨앗 1종을 상점 'farmer' 에 자동으로 올렸습니다 (farming.json 의 autoListMissingSeeds): fantasy:blossom_berries=50
+- 어느 상점도 팔지 않던 지팡이 15종을 상점 'blacksmith' 에 올렸습니다 (item_policy.json 의 listStaffs): irons_spellbooks:artificer_cane=6000, irons_spellbooks:graybeard_staff=6000, irons_spellbooks:hither_thither_wand=24000, irons_spellbooks:staff_of_the_nines=24000, paladins:acolyte_wand=6000, paladins:diamond_holy_wand=6000, paladins:holy_wand=6000, paladins:netherite_holy_wand=6000, wizards:wand_arcane=6000, wizards:wand_fire=6000, wizards:wand_frost=6000, wizards:wand_netherite_arcane=6000, wizards:wand_netherite_fire=6000, wizards:wand_netherite_frost=6000, wizards:wand_novice=6000
+- 팔 곳이 없던 광석의 돌 변형 35종을 바닐라 광석과 같은 값의 매입 품목으로 올렸습니다: spelunkery:andesite_coal_ore=150, spelunkery:andesite_copper_ore=180, spelunkery:andesite_diamond_ore=2000, spelunkery:andesite_emerald_ore=800, spelunkery:andesite_gold_ore=900, spelunkery:andesite_iron_ore=450, spelunkery:andesite_lapis_ore=420, spelunkery:andesite_redstone_ore=280, spelunkery:calcite_redstone_ore=280, spelunkery:diorite_coal_ore=150, spelunkery:diorite_copper_ore=180, spelunkery:diorite_diamond_ore=2000, spelunkery:diorite_emerald_ore=800, spelunkery:diorite_gold_ore=900, spelunkery:diorite_iron_ore=450, spelunkery:diorite_lapis_ore=420, spelunkery:diorite_redstone_ore=280, spelunkery:granite_coal_ore=150, spelunkery:granite_copper_ore=180, spelunkery:granite_diamond_ore=2000, spelunkery:granite_emerald_ore=800, spelunkery:granite_gold_ore=900, spelunkery:granite_iron_ore=450, spelunkery:granite_lapis_ore=420, spelunkery:granite_redstone_ore=280, spelunkery:sandstone_lapis_ore=420, spelunkery:smooth_basalt_diamond_ore=2000, spelunkery:tuff_coal_ore=150, spelunkery:tuff_copper_ore=180, spelunkery:tuff_diamond_ore=2000, spelunkery:tuff_emerald_ore=800, spelunkery:tuff_gold_ore=900, spelunkery:tuff_iron_ore=450, spelunkery:tuff_lapis_ore=420, spelunkery:tuff_redstone_ore=280
+- 상점 'magic' 에 낮은 등급 주문서 37종을 2500 G 에 올렸습니다 (scrolls 설정, 주문 쓰는 몹의 드롭 5.0%)
+- 상점에서 살 수 없던 요리 재료 15종을 식품 상인에 올렸습니다 (pricing.json 의 autoListFoodIngredients): aquamirae:spinefish=16, brewinandchewin:flaxen_cheese_wedge=44, brewinandchewin:scarlet_cheese_wedge=44, brewinandchewin:flaxen_cheese_wheel=20, brewinandchewin:scarlet_cheese_wheel=20, minecraft:turtle_egg=20, quark:crab_leg=10, aquamirae:esca=26, aquamirae:cooked_spinefish=74, aquamirae:fin=10, starcatcher:agave_bream=400, starcatcher:starcaught_fish=14, kaleidoscope_cookery:barley_tea_bag=20, kaleidoscope_cookery:oolong_tea_bag=20, kaleidoscope_cookery:sakura_fubuki_tea_bag=20
+- 상점 'food': farmer, fisher 상점이 다루는 품목 39개를 뺐습니다 (skipItemsOf)
+- 만들면 훨씬 싼데 비싸게 팔던 품목 26종의 상점가를 만드는 값의 2배로 내렸습니다: minecraft:leather_boots 95→8, minecraft:leather_chestplate 330→16, minecraft:leather_helmet 85→10, minecraft:leather_leggings 210→14, minecraft:bow 850→12, minecraft:stone_axe 775→7, minecraft:stone_sword 190→4, minecraft:wooden_axe 225→16, minecraft:wooden_sword 55→10, minecraft:stone_pickaxe 390→7, minecraft:stone_shovel 390→5, minecraft:wooden_pickaxe 205→16, minecraft:wooden_shovel 205→8, minecraft:stone_hoe 270→6, minecraft:wooden_hoe 140→12, starcatcher:starcatcher_rod 10000→834, minecraft:fishing_rod 220→10, starcatcher:gunpowder_bait 60→11, starcatcher:lush_bait 60→1, starcatcher:murkwater_bait 60→3, starcatcher:vanilla_hook 400→44, starcatcher:bobber 300→26, starcatcher:clear_bobber 300→38, starcatcher:glowing_bobber 300→98, starcatcher:slimey_bobber 300→62, starcatcher:vanilla_bobber 300→10
+- 사서 만들면 더 싸서 매입가를 재료비로 내린 품목 1종: minecraft:charcoal 10.0→8.0 (spelunkery:charcoal_from_lump)
+- 만들어 팔면 재료를 그냥 팔 때보다 많이 받던 제작품 404종의 매입가를 재료 값의 합으로 내렸습니다: wom:napoleon 69500.0→34750.0 (wom:napoleon (값을 모르는 재료는 추정)), wom:solar 69000.0→34500.0 (wom:solar (값을 모르는 재료는 추정)), irons_spellbooks:legionnaire_flamberge 30251.0→15125.5 (irons_spellbooks:legionnaire_flamberge_repair (값을 모르는 재료는 추정)), miningmaster:air_malachite_bow 30006.0→15003.0 (miningmaster:forging/air_malachite_bow (값을 모르는 재료는 추정)), wom:antitheus 30000.0→15000.0 (wom:antitheus (값을 모르는 재료는 추정)), minecraft:netherite_chestplate 28200.0→14100.0 (minecraft:netherite_chestplate_smithing), minecraft:netherite_leggings 27200.0→13600.0 (minecraft:netherite_leggings_smithing), miningmaster:paragon_chestplate 26800.0→13400.0 (miningmaster:forging/paragon_chestplate (값을 모르는 재료는 추정)), wom:netherite_greataxe 26204.0→13102.0 (wom:netherite_greataxe (값을 모르는 재료는 추정)), epicfight:netherite_greatsword 26202.0→13101.0 (epicfight:netherite_greatsword (값을 모르는 재료는 추정)), miningmaster:paragon_leggings 26200.0→13100.0 (miningmaster:forging/paragon_leggings (값을 모르는 재료는 추정)), miningmaster:paragon_boots 25400.0→12700.0 (miningmaster:forging/paragon_boots (값을 모르는 재료는 추정)), wom:netherite_manicle 24700.0→12350.0 (wom:netherite_manicle_smithing (값을 모르는 재료는 추정)), rogues:netherite_double_axe 24203.0→12101.5 (rogues:netherite_double_axe_smithing (값을 모르는 재료는 추정)), epicfight:netherite_longsword 24201.0→12100.5 (epicfight:netherite_longsword (값을 모르는 재료는 추정)), epicfight:netherite_tachi 24201.0→12100.5 (epicfight:netherite_tachi (값을 모르는 재료는 추정)), paladins:netherite_claymore 24201.0→12100.5 (paladins:netherite_claymore_smithing (값을 모르는 재료는 추정)), paladins:netherite_great_hammer 24201.0→12100.5 (paladins:netherite_great_hammer_smithing (값을 모르는 재료는 추정)), minecraft:netherite_boots 24200.0→12100.0 (minecraft:netherite_boots_smithing), minecraft:netherite_helmet 24700.0→12600.0 (minecraft:netherite_helmet_smithing), wom:netherite_belt 24150.0→12075.0 (wom:netherite_belt_smithing (값을 모르는 재료는 추정)), wom:netherite_mask 23650.0→11825.0 (wom:netherite_mask (값을 모르는 재료는 추정)), rogues:netherite_berserker_armor_chest 23400.0→11700.0 (rogues:netherite_berserker_armor_chest_smithing (값을 모르는 재료는 추정)), minecraft:netherite_axe 23202.0→11601.0 (minecraft:netherite_axe_smithing), rogues:netherite_glaive 23202.0→11601.0 (rogues:netherite_glaive_smithing (값을 모르는 재료는 추정)), kaleidoscope_cookery:netherite_kitchen_knife 23201.0→11600.5 (minecraft:netherite_kitchen_knife_smithing (값을 모르는 재료는 추정)), wom:netherite_chains 23100.0→11550.0 (wom:netherite_chains_smithing (값을 모르는 재료는 추정)), irons_spellbooks:netherite_mage_leggings 23021.0→11510.5 (irons_spellbooks:netherite_mage_leggings (값을 모르는 재료는 추정)), minecraft:netherite_pickaxe 23050.0→11601.0 (minecraft:netherite_pickaxe_smithing), rogues:netherite_berserker_armor_legs 22500.0→11250.0 (rogues:netherite_berserker_armor_legs_smithing (값을 모르는 재료는 추정)), epicfight:netherite_spear 22203.0→11101.5 (epicfight:netherite_spear (값을 모르는 재료는 추정)), minecraft:netherite_sword 22201.0→11100.5 (minecraft:netherite_sword_smithing), paladins:netherite_mace 22201.0→11100.5 (paladins:netherite_mace_smithing (값을 모르는 재료는 추정)), rogues:netherite_sickle 22201.0→11100.5 (rogues:netherite_sickle_smithing (값을 모르는 재료는 추정)), wom:netherite_staff 22150.0→11075.0 (wom:netherite_staff (값을 모르는 재료는 추정)), minecraft:netherite_hoe 22150.0→11101.0 (minecraft:netherite_hoe_smithing), paladins:netherite_crusader_armor_chest 22000.0→11000.0 (paladins:netherite_crusader_armor_chest_smithing (값을 모르는 재료는 추정)), paladins:netherite_crusader_armor_legs 22000.0→11000.0 (paladins:netherite_crusader_armor_legs_smithing (값을 모르는 재료는 추정)), paladins:netherite_kite_shield 21850.0→10925.0 (paladins:netherite_kite_shield_smithing (값을 모르는 재료는 추정)), archers:netherite_longbow 21803.0→10901.5 (archers:netherite_longbow_smithing (값을 모르는 재료는 추정))
+- 재료를 모두 상점에서 사서 만들어도 손해가 없도록 매입가를 올린 음식: 150종 (pricing.json 의 purchaseFloor)
+- 화로에 바로 넣어 싸게 만드는 길을 막으려고 판매가를 올린 중간 재료: farmersdelight:mutton_chops=88, farmersdelight:salmon_slice=132, farmersdelight:wheat_dough=132, kaleidoscope_cookery:raw_cow_offal=59, kaleidoscope_cookery:raw_cut_small_meats=59, kaleidoscope_cookery:raw_lamb_chops=59, kaleidoscope_cookery:raw_pork_belly=37
+- 조합대로 만드는 음식 61종의 매입가를 재료를 그냥 팔 때의 값으로 내렸습니다: kaleidoscope_cookery:golden_salad 6009.7→3004.8 (kaleidoscope_cookery:golden_salad), minecraft:golden_apple 2450.0→1225.0 (minecraft:golden_apple), kaleidoscope_cookery:pot 1050.0→525.0 (kaleidoscope_cookery:pot), farm_and_charm:roaster 800.0→400.0 (farm_and_charm:roaster), farmersdelight:cooking_pot 754.5→377.5 (farmersdelight:cooking_pot), farm_and_charm:cooking_pot 754.0→377.0 (farm_and_charm:cooking_pot), kaleidoscope_cookery:stockpot 750.5→375.5 (kaleidoscope_cookery:stockpot), kaleidoscope_tavern:tap 767.5→396.0 (kaleidoscope_tavern:tap), farmersdelight:stove 534.0→261.3 (farmersdelight:stove), farm_and_charm:stove 535.0→262.3 (farm_and_charm:stove), farm_and_charm:mincer 520.7→260.3 (farm_and_charm:mincer), farmersdelight:gleaming_salad_block 479.7→239.8 (farmersdelight:gleaming_salad_block), kaleidoscope_cookery:kitchenware_racks 319.7→159.8 (kaleidoscope_cookery:kitchenware_racks), kaleidoscope_cookery:oil_pot 751.0→600.5 (kaleidoscope_cookery:oil_pot), kaleidoscope_cookery:enamel_basin 751.0→601.0 (kaleidoscope_cookery:enamel_basin), minecraft:golden_carrot 286.7→143.3 (minecraft:golden_carrot), farmersdelight:honey_glazed_ham_block 259.0→134.3 (farmersdelight:honey_glazed_ham_block), kaleidoscope_tavern:trellis 225.0→112.5 (kaleidoscope_tavern:trellis), kaleidoscope_cookery:teapot 630.0→540.0 (kaleidoscope_cookery:teapot), farm_and_charm:crafting_bowl 156.0→78.0 (farm_and_charm:crafting_bowl), kaleidoscope_tavern:shaker 600.0→525.0 (kaleidoscope_tavern:shaker), minecraft:cake 136.0→67.3 (farmersdelight:cake_from_milk_bottle), brewinandchewin:ham_and_cheese_sandwich 169.0→101.2 (brewinandchewin:ham_and_cheese_sandwich), kaleidoscope_tavern:barrel 126.0→63.0 (kaleidoscope_tavern:barrel), farmersdelight:pie_crust 122.0→60.8 (farmersdelight:pie_crust), kaleidoscope_cookery:raw_meatball 100.0→39.3 (kaleidoscope_cookery:raw_meatball), better_farming_plus:sprinkler 570.0→510.0 (better_farming_plus:sprinkler), farmersdelight:mixed_salad 101.0→50.5 (farmersdelight:mixed_salad), kaleidoscope_cookery:apple_skewer 101.0→50.5 (kaleidoscope_cookery:apple_skewer), kaleidoscope_cookery:stove 84.0→36.3 (kaleidoscope_cookery:stove_campfire), farmersdelight:roasted_mutton_chops 125.0→88.9 (farmersdelight:roasted_mutton_chops), farmersdelight:hamburger 121.3→85.4 (farmersdelight:hamburger), farmersdelight:fruit_salad 66.0→33.5 (farmersdelight:fruit_salad), farmersdelight:barbecue_stick 72.6→43.3 (farmersdelight:barbecue_stick), farmersdelight:roast_chicken_block 189.0→159.7 (farmersdelight:roast_chicken_block), farmersdelight:bacon_sandwich 86.3→58.9 (farmersdelight:bacon_sandwich), kaleidoscope_cookery:steamer 45.0→22.5 (kaleidoscope_cookery:steamer), farmersdelight:wheat_dough 42.0→21.0 (farmersdelight:wheat_dough_from_egg), kaleidoscope_cookery:caterpillar_skewer 41.0→20.5 (kaleidoscope_cookery:caterpillar_skewer), farmersdelight:chicken_sandwich 52.9→34.2 (farmersdelight:chicken_sandwich)
+- 조합대로 만드는 음식 54종은 요리사가 식당에 팔면 재료를 상인에게서 산 값만큼 받습니다 (본전, pricing.json 의 cookEvenCrafting) — 광물로 만드는 4종은 그대로: farmersdelight:gleaming_salad_block, kaleidoscope_cookery:golden_salad, minecraft:golden_apple, minecraft:golden_carrot
+- 잔치 블록의 한 접시 6종의 값을 블록 값 ÷ 접시 수 + 그릇으로: farmersdelight:roast_chicken = farmersdelight:roast_chicken_block 159.70 ÷ 4 + minecraft:bowl 0.50 → 40.43 G (요리사 48.25), farmersdelight:stuffed_pumpkin = farmersdelight:stuffed_pumpkin_block 90.20 ÷ 4 + minecraft:bowl 0.50 → 23.05 G, farmersdelight:honey_glazed_ham = farmersdelight:honey_glazed_ham_block 134.30 ÷ 4 + minecraft:bowl 0.50 → 34.08 G, farmersdelight:shepherds_pie = farmersdelight:shepherds_pie_block 149.25 ÷ 4 + minecraft:bowl 0.50 → 37.81 G (요리사 41.62), farmersdelight:gleaming_salad = farmersdelight:gleaming_salad_block 239.83 ÷ 4 + minecraft:bowl 0.50 → 60.46 G, brewinandchewin:fiery_fondue = brewinandchewin:fiery_fondue_pot 116.41 (돌려받는 minecraft:cauldron · minecraft:bone 1160.50 뺌) ÷ 3 + minecraft:bowl 0.50 → 39.30 G
+- 레시피 파일 10472개 중 9253개 해석, 계산에 쓰지 못한 레시피 1277개, 가격을 추정한 재료 195종, 원가 기준으로 가격을 정한 음식 343종
+- 자동으로 올린 요리 재료 가운데 상점 물건을 나눈 것(도마로 자르기 등)의 사는 값을 '통째로 사서 나누는 값'으로 내렸습니다: brewinandchewin:flaxen_cheese_wedge 44→5, brewinandchewin:scarlet_cheese_wedge 44→5
+- 조합대로 만드는 음식 61종의 매입가를 재료를 그냥 팔 때의 값으로 내렸습니다: kaleidoscope_cookery:golden_salad 6009.7→3004.8 (kaleidoscope_cookery:golden_salad), minecraft:golden_apple 2450.0→1225.0 (minecraft:golden_apple), kaleidoscope_cookery:pot 1050.0→525.0 (kaleidoscope_cookery:pot), farm_and_charm:roaster 800.0→400.0 (farm_and_charm:roaster), farmersdelight:cooking_pot 754.5→377.5 (farmersdelight:cooking_pot), farm_and_charm:cooking_pot 754.0→377.0 (farm_and_charm:cooking_pot), kaleidoscope_cookery:stockpot 750.5→375.5 (kaleidoscope_cookery:stockpot), kaleidoscope_tavern:tap 767.5→396.0 (kaleidoscope_tavern:tap), farmersdelight:stove 534.0→261.3 (farmersdelight:stove), farm_and_charm:stove 535.0→262.3 (farm_and_charm:stove), farm_and_charm:mincer 520.7→260.3 (farm_and_charm:mincer), farmersdelight:gleaming_salad_block 479.7→239.8 (farmersdelight:gleaming_salad_block), kaleidoscope_cookery:kitchenware_racks 319.7→159.8 (kaleidoscope_cookery:kitchenware_racks), kaleidoscope_cookery:oil_pot 751.0→600.5 (kaleidoscope_cookery:oil_pot), kaleidoscope_cookery:enamel_basin 751.0→601.0 (kaleidoscope_cookery:enamel_basin), minecraft:golden_carrot 286.7→143.3 (minecraft:golden_carrot), farmersdelight:honey_glazed_ham_block 259.0→134.3 (farmersdelight:honey_glazed_ham_block), kaleidoscope_tavern:trellis 225.0→112.5 (kaleidoscope_tavern:trellis), kaleidoscope_cookery:teapot 630.0→540.0 (kaleidoscope_cookery:teapot), farm_and_charm:crafting_bowl 156.0→78.0 (farm_and_charm:crafting_bowl), kaleidoscope_tavern:shaker 600.0→525.0 (kaleidoscope_tavern:shaker), minecraft:cake 136.0→67.3 (farmersdelight:cake_from_milk_bottle), kaleidoscope_tavern:barrel 126.0→63.0 (kaleidoscope_tavern:barrel), farmersdelight:pie_crust 122.0→60.8 (farmersdelight:pie_crust), kaleidoscope_cookery:raw_meatball 100.0→39.3 (kaleidoscope_cookery:raw_meatball), better_farming_plus:sprinkler 570.0→510.0 (better_farming_plus:sprinkler), farmersdelight:mixed_salad 101.0→50.5 (farmersdelight:mixed_salad), kaleidoscope_cookery:apple_skewer 101.0→50.5 (kaleidoscope_cookery:apple_skewer), kaleidoscope_cookery:stove 84.0→36.3 (kaleidoscope_cookery:stove_campfire), farmersdelight:roasted_mutton_chops 125.0→88.9 (farmersdelight:roasted_mutton_chops), farmersdelight:hamburger 121.3→85.4 (farmersdelight:hamburger), farmersdelight:fruit_salad 66.0→33.5 (farmersdelight:fruit_salad), farmersdelight:barbecue_stick 72.6→43.3 (farmersdelight:barbecue_stick), farmersdelight:roast_chicken_block 189.0→159.7 (farmersdelight:roast_chicken_block), farmersdelight:bacon_sandwich 86.3→58.9 (farmersdelight:bacon_sandwich), kaleidoscope_cookery:steamer 45.0→22.5 (kaleidoscope_cookery:steamer), farmersdelight:wheat_dough 42.0→21.0 (farmersdelight:wheat_dough_from_egg), kaleidoscope_cookery:caterpillar_skewer 41.0→20.5 (kaleidoscope_cookery:caterpillar_skewer), farmersdelight:chicken_sandwich 52.9→34.2 (farmersdelight:chicken_sandwich), farmersdelight:grilled_salmon 107.0→89.5 (farmersdelight:grilled_salmon)
+- 조합대로 만드는 음식 54종은 요리사가 식당에 팔면 재료를 상인에게서 산 값만큼 받습니다 (본전, pricing.json 의 cookEvenCrafting) — 광물로 만드는 4종은 그대로: farmersdelight:gleaming_salad_block, kaleidoscope_cookery:golden_salad, minecraft:golden_apple, minecraft:golden_carrot
+- 잔치 블록의 한 접시 6종의 값을 블록 값 ÷ 접시 수 + 그릇으로: farmersdelight:roast_chicken = farmersdelight:roast_chicken_block 159.70 ÷ 4 + minecraft:bowl 0.50 → 40.43 G (요리사 48.25), farmersdelight:stuffed_pumpkin = farmersdelight:stuffed_pumpkin_block 90.20 ÷ 4 + minecraft:bowl 0.50 → 23.05 G, farmersdelight:honey_glazed_ham = farmersdelight:honey_glazed_ham_block 134.30 ÷ 4 + minecraft:bowl 0.50 → 34.08 G, farmersdelight:shepherds_pie = farmersdelight:shepherds_pie_block 149.25 ÷ 4 + minecraft:bowl 0.50 → 37.81 G (요리사 41.62), farmersdelight:gleaming_salad = farmersdelight:gleaming_salad_block 239.83 ÷ 4 + minecraft:bowl 0.50 → 60.46 G, brewinandchewin:fiery_fondue = brewinandchewin:fiery_fondue_pot 116.41 (돌려받는 minecraft:cauldron · minecraft:bone 1160.50 뺌) ÷ 3 + minecraft:bowl 0.50 → 39.30 G
+- 무기 · 장비 525종의 사는 값을 올렸습니다 (item_policy.json 의 gearRaise): 2배 262종 · 3배 129종 · 5배 134종 — 상점이 사 주는 값(매입가)은 그대로
+- 자동 값 × autoMarkup 품목 4종: irons_spellbooks:iron_spell_book 2200→3300, irons_spellbooks:gold_spell_book 4800→7200, irons_spellbooks:diamond_spell_book 18900→28350, irons_spellbooks:netherite_spell_book 91350→137050
+적자 가능: better_farming_plus:sprinkler 매입가 510.00 < 원가 570.00 (better_farming_plus:sprinkler)
+적자 가능: minecraft:cake 매입가 67.25 < 원가 136.00 (minecraft:cake)
+적자 가능: kaleidoscope_cookery:pot 매입가 525.00 < 원가 1050.00 (kaleidoscope_cookery:pot)
+적자 가능: kaleidoscope_cookery:stockpot 매입가 375.50 < 원가 750.50 (kaleidoscope_cookery:stockpot)
+적자 가능: kaleidoscope_cookery:steamer 매입가 22.50 < 원가 45.00 (kaleidoscope_cookery:steamer)
+적자 가능: kaleidoscope_cookery:teapot 매입가 540.00 < 원가 630.00 (kaleidoscope_cookery:teapot)
+적자 가능: kaleidoscope_cookery:millstone 매입가 7.17 < 원가 12.33 (kaleidoscope_cookery:millstone)
+적자 가능: kaleidoscope_cookery:chopping_board 매입가 12.00 < 원가 24.00 (kaleidoscope_cookery:chopping_board)
+적자 가능: kaleidoscope_cookery:stove 매입가 36.30 < 원가 84.00 (kaleidoscope_cookery:stove_campfire)
+적자 가능: kaleidoscope_cookery:oil_pot 매입가 600.50 < 원가 751.00 (kaleidoscope_cookery:oil_pot)
+적자 가능: kaleidoscope_cookery:bamboo_tray 매입가 5.00 < 원가 10.00 (kaleidoscope_cookery:bamboo_tray)
+적자 가능: kaleidoscope_cookery:enamel_basin 매입가 601.00 < 원가 751.00 (kaleidoscope_cookery:enamel_basin)
+적자 가능: kaleidoscope_cookery:kitchenware_racks 매입가 159.83 < 원가 319.67 (kaleidoscope_cookery:kitchenware_racks)
+적자 가능: kaleidoscope_tavern:barrel 매입가 63.00 < 원가 126.00 (kaleidoscope_tavern:barrel)
+적자 가능: kaleidoscope_tavern:pressing_tub 매입가 3.50 < 원가 7.00 (kaleidoscope_tavern:pressing_tub)
+적자 가능: kaleidoscope_tavern:shaker 매입가 525.00 < 원가 600.00 (kaleidoscope_tavern:shaker)
+적자 가능: kaleidoscope_tavern:tap 매입가 396.00 < 원가 767.50 (kaleidoscope_tavern:tap)
+적자 가능: kaleidoscope_tavern:empty_bottle 매입가 0.50 < 원가 1.00 (kaleidoscope_tavern:empty_bottle)
+적자 가능: kaleidoscope_tavern:trellis 매입가 112.50 < 원가 225.00 (kaleidoscope_tavern:trellis)
+적자 가능: farmersdelight:cooking_pot 매입가 377.50 < 원가 754.50 (farmersdelight:cooking_pot)
+적자 가능: farmersdelight:stove 매입가 261.30 < 원가 534.00 (farmersdelight:stove)
+적자 가능: farmersdelight:cutting_board 매입가 5.00 < 원가 10.00 (farmersdelight:cutting_board)
+적자 가능: farm_and_charm:cooking_pot 매입가 377.00 < 원가 754.00 (farm_and_charm:cooking_pot)
+적자 가능: farm_and_charm:roaster 매입가 400.00 < 원가 800.00 (farm_and_charm:roaster)
+적자 가능: farm_and_charm:stove 매입가 262.30 < 원가 535.00 (farm_and_charm:stove)
+적자 가능: farm_and_charm:mincer 매입가 260.33 < 원가 520.67 (farm_and_charm:mincer)
+적자 가능: farm_and_charm:crafting_bowl 매입가 78.00 < 원가 156.00 (farm_and_charm:crafting_bowl)
+적자 가능: minecraft:mushroom_stew 매입가 8.50 < 원가 17.00 (farmersdelight:cooking/mushroom_stew)
+적자 가능: farmersdelight:gleaming_salad_block 매입가 239.83 < 원가 452.00 (farmersdelight:gleaming_salad_block)
+적자 가능: farmersdelight:grilled_salmon 매입가 89.50 < 원가 106.50 (farmersdelight:grilled_salmon)
+적자 가능: farmersdelight:honey_glazed_ham_block 매입가 134.30 < 원가 151.00 (farmersdelight:honey_glazed_ham_block)
+적자 가능: farmersdelight:mixed_salad 매입가 50.50 < 원가 101.00 (farmersdelight:mixed_salad)
+적자 가능: farmersdelight:roast_chicken_block 매입가 159.70 < 원가 189.00 (farmersdelight:roast_chicken_block)
+적자 가능: farmersdelight:roasted_mutton_chops 매입가 88.90 < 원가 124.00 (farmersdelight:roasted_mutton_chops)
+적자 가능: farmersdelight:shepherds_pie_block 매입가 149.25 < 원가 163.00 (farmersdelight:shepherds_pie_block)
+적자 가능: farmersdelight:steak_and_potatoes 매입가 114.90 < 원가 124.00 (farmersdelight:steak_and_potatoes)
+적자 가능: kaleidoscope_cookery:apple_skewer 매입가 50.50 < 원가 101.00 (kaleidoscope_cookery:apple_skewer)
+적자 가능: kaleidoscope_cookery:caterpillar_skewer 매입가 20.50 < 원가 41.00 (kaleidoscope_cookery:caterpillar_skewer)
+적자 가능: kaleidoscope_cookery:chorus_fruit_skewer 매입가 6.50 < 원가 13.00 (kaleidoscope_cookery:chorus_fruit_skewer)
+적자 가능: kaleidoscope_cookery:cold_roasted_meat 매입가 240.50 < 원가 241.00 (kaleidoscope_cookery:cold_roasted_meat)
+적자 가능: kaleidoscope_cookery:glow_berry_skewer 매입가 8.50 < 원가 17.00 (kaleidoscope_cookery:glow_berry_skewer)
+적자 가능: kaleidoscope_cookery:golden_salad 매입가 3004.83 < 원가 5903.00 (kaleidoscope_cookery:golden_salad)
+적자 가능: kaleidoscope_cookery:raw_meatball 매입가 39.33 < 원가 100.00 (kaleidoscope_cookery:raw_meatball)
+적자 가능: kaleidoscope_cookery:sweet_berry_skewer 매입가 6.50 < 원가 13.00 (kaleidoscope_cookery:sweet_berry_skewer)
+적자 가능: farmersdelight:bacon_sandwich 매입가 58.94 < 원가 85.91 (farmersdelight:bacon_sandwich)
+적자 가능: farmersdelight:barbecue_stick 매입가 43.26 < 원가 72.56 (farmersdelight:barbecue_stick)
+적자 가능: farmersdelight:chicken_sandwich 매입가 34.20 < 원가 52.47 (farmersdelight:chicken_sandwich)
+적자 가능: farmersdelight:fruit_salad 매입가 33.50 < 원가 66.00 (farmersdelight:fruit_salad)
+적자 가능: farmersdelight:hamburger 매입가 85.44 < 원가 120.91 (farmersdelight:hamburger)
+적자 가능: farmersdelight:honey_cookie 매입가 6.00 < 원가 11.88 (farmersdelight:honey_cookie)
+적자 가능: farmersdelight:kelp_roll 매입가 19.10 < 원가 29.00 (farmersdelight:kelp_roll)
+적자 가능: farmersdelight:melon_popsicle 매입가 4.50 < 원가 9.00 (farmersdelight:melon_popsicle)
+적자 가능: farmersdelight:mutton_wrap 매입가 50.78 < 원가 67.57 (farmersdelight:mutton_wrap)
+적자 가능: farmersdelight:pie_crust 매입가 60.75 < 원가 122.00 (farmersdelight:pie_crust)
+적자 가능: farmersdelight:sweet_berry_cookie 매입가 5.38 < 원가 10.75 (farmersdelight:sweet_berry_cookie)
+적자 가능: farmersdelight:wheat_dough 매입가 21.00 < 원가 42.00 (farmersdelight:wheat_dough_from_egg)
+적자 가능: minecraft:cookie 매입가 6.25 < 원가 12.50 (minecraft:cookie)
+적자 가능: minecraft:golden_apple 매입가 1225.00 < 원가 2450.00 (minecraft:golden_apple)
+적자 가능: minecraft:golden_carrot 매입가 143.33 < 원가 260.00 (minecraft:golden_carrot)
+적자 가능: minecraft:pumpkin_pie 매입가 6.00 < 원가 12.00 (minecraft:pumpkin_pie)
+적자 가능 음식: 60종
+
+# 재료를 모두 상점에서 사서 만들어 팔 때 손해인 조리법
+재료를 사서 만들면 손해인 조리법: 0개
+
+# 같은 음식인데 조리법에 따라 재료비 차이가 큰 경우 (음식 | 매입가 | 가장 싼 조리법 재료비 | 조리법)
+# 매입가는 가장 비싼 조리법 기준이라, 싼 조리법으로 만들면 차액만큼 남습니다. 한쪽 조리법을 /rtshop recipes 에서 막으면 기준에서 빠집니다.
+# (Kaleidoscope Cookery 의 자유 조리법 flex_pot · flex_stockpot 은 따로 값을 매기므로 여기에 넣지 않습니다: pricing.json 의 flexDishPricing)
+kaleidoscope_cookery:candied_apple_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_apple_9 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_caterpillar_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_caterpillar_5 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_caterpillar_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_caterpillar_6 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_caterpillar_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_caterpillar_7 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_caterpillar_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_caterpillar_8 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_caterpillar_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_caterpillar_9 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_chorus_fruit_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_chorus_fruit_3 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_chorus_fruit_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_chorus_fruit_4 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_chorus_fruit_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_chorus_fruit_5 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_chorus_fruit_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_chorus_fruit_6 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_chorus_fruit_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_chorus_fruit_7 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_chorus_fruit_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_chorus_fruit_8 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_chorus_fruit_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_chorus_fruit_9 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_glow_berry_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_glow_berry_3 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_glow_berry_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_glow_berry_4 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_glow_berry_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_glow_berry_5 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_glow_berry_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_glow_berry_6 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_glow_berry_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_glow_berry_7 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_glow_berry_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_glow_berry_8 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_glow_berry_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_glow_berry_9 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_sweet_berry_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_sweet_berry_3 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_sweet_berry_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_sweet_berry_4 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_sweet_berry_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_sweet_berry_5 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_sweet_berry_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_sweet_berry_6 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_sweet_berry_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_sweet_berry_7 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_sweet_berry_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_sweet_berry_8 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:candied_sweet_berry_skewer | 보호 안 함: kaleidoscope_cookery:stockpot/sugar_syrup_sweet_berry_9 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:cooked_cut_small_meats | 보호 안 함: kaleidoscope_cookery:chopping_board/cooked_cut_small_meats_from_rabbit [kaleidoscope_cookery:chopping_board] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:cooked_cut_small_meats | 보호 안 함: minecraft:cooked_cut_small_meats_from_campfire_cooking [minecraft:campfire_cooking] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:cooked_cut_small_meats | 보호 안 함: minecraft:cooked_cut_small_meats_from_smelting [minecraft:smelting] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:cooked_cut_small_meats | 보호 안 함: minecraft:cooked_cut_small_meats_from_smoking [minecraft:smoking] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:cooked_cut_small_meats | 보호 안 함: kaleidoscope_cookery:pot/raw_cut_small_meats_to_cooked_cut_small_meats_1 [kaleidoscope_cookery:pot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:cooked_cut_small_meats | 보호 안 함: kaleidoscope_cookery:pot/raw_cut_small_meats_to_cooked_cut_small_meats_2 [kaleidoscope_cookery:pot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:cooked_cut_small_meats | 보호 안 함: kaleidoscope_cookery:pot/raw_cut_small_meats_to_cooked_cut_small_meats_3 [kaleidoscope_cookery:pot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:cooked_cut_small_meats | 보호 안 함: kaleidoscope_cookery:pot/raw_cut_small_meats_to_cooked_cut_small_meats_4 [kaleidoscope_cookery:pot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:cooked_cut_small_meats | 보호 안 함: kaleidoscope_cookery:pot/raw_cut_small_meats_to_cooked_cut_small_meats_5 [kaleidoscope_cookery:pot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:cooked_cut_small_meats | 보호 안 함: kaleidoscope_cookery:pot/raw_cut_small_meats_to_cooked_cut_small_meats_6 [kaleidoscope_cookery:pot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:cooked_cut_small_meats | 보호 안 함: kaleidoscope_cookery:pot/raw_cut_small_meats_to_cooked_cut_small_meats_7 [kaleidoscope_cookery:pot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:cooked_cut_small_meats | 보호 안 함: kaleidoscope_cookery:pot/raw_cut_small_meats_to_cooked_cut_small_meats_8 [kaleidoscope_cookery:pot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:cooked_cut_small_meats | 보호 안 함: kaleidoscope_cookery:pot/raw_cut_small_meats_to_cooked_cut_small_meats_9 [kaleidoscope_cookery:pot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:cooked_rice | 보호 안 함: kaleidoscope_cookery:stockpot/rice_1 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:shengjian_mantou | 보호 안 함: kaleidoscope_cookery:stockpot/shengjian_mantou_count_1 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:shengjian_mantou | 보호 안 함: kaleidoscope_cookery:stockpot/shengjian_mantou_count_2 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:shengjian_mantou | 보호 안 함: kaleidoscope_cookery:stockpot/shengjian_mantou_count_3 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:shengjian_mantou | 보호 안 함: kaleidoscope_cookery:stockpot/shengjian_mantou_count_4 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:shengjian_mantou | 보호 안 함: kaleidoscope_cookery:stockpot/shengjian_mantou_count_5 [kaleidoscope_cookery:stockpot] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+minecraft:cooked_porkchop | 보호 안 함: farmersdelight:cutting/smoked_ham [farmersdelight:cutting] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+kaleidoscope_cookery:raw_cut_small_meats | 보호 안 함: kaleidoscope_cookery:chopping_board/raw_cut_small_meats_from_rabbit [kaleidoscope_cookery:chopping_board] (더 싼 길이 있음: 상점 재료를 화로에 바로 넣거나, 가장 싼 조리법 재료비의 1.15배를 넘음)
+재료비 차이가 큰 음식: 0종
+
+# 요리 재료 중 직접 만들면 더 싼 품목 (아이템 | 상점가 | 만드는 원가 | 조리법)
+# 음식값은 가장 싼 방법 기준으로 매겨지므로, 아래 품목을 상점에서 사서 재료로 쓰면 차액만큼 손해입니다.
+minecraft:bricks | 2 | 1.00 | minecraft:bricks
+minecraft:cobblestone | 1 | 0.50 | farm_and_charm:mincer/cobblestone
+minecraft:wooden_shovel | 8 | 4.00 | minecraft:wooden_shovel
+해당 품목: 3종
+
+# 가격표에 없어 추정가를 쓴 재료 (상점 파일에 가격을 적으면 더 정확해집니다)
+obscure_api:astral_dust = 2
+minecraft:calcite = 2
+crittersandcompanions:acorn = 8
+betternether:agave_leaf = 2
+minecraft:allium = 2
+supplementaries:ash = 2
+minecraft:azure_bluet = 2
+minecraft:lily_of_the_valley = 2
+minecraft:oxeye_daisy = 2
+minecraft:pink_petals = 2
+minecraft:basalt = 2
+betternether:black_apple = 28
+roulettecasino:croupier_badge = 2
+bosses_of_mass_destruction:blazing_eye = 2
+bosses_of_mass_destruction:obsidian_heart = 2
+minecraft:cornflower = 2
+betternether:blue_obsidian = 2
+betternether:golden_vine = 2
+crittersandcompanions:clam = 2
+aquamirae:sharp_bones = 8
+betternether:bone_stalactite = 2
+minecraft:soul_sand = 2
+minecraft:acacia_leaves = 2
+quark:ancient_log = 2
+quark:stripped_ancient_log = 2
+quark:ancient_leaves = 2
+quark:azalea_log = 2
+quark:stripped_azalea_log = 2
+minecraft:azalea_leaves = 2
+minecraft:birch_leaves = 2
+quark:blossom_log = 2
+quark:stripped_blossom_log = 2
+quark:blue_blossom_leaves = 2
+minecraft:warped_wart_block = 2
+minecraft:cherry_leaves = 2
+minecraft:dark_oak_leaves = 2
+quark:dusky_myalite = 2
+minecraft:flowering_azalea_leaves = 2
+minecraft:crimson_stem = 2
+minecraft:warped_stem = 2
+minecraft:jungle_leaves = 2
+quark:lavender_blossom_leaves = 2
+minecraft:mangrove_leaves = 2
+minecraft:oak_leaves = 2
+quark:orange_blossom_leaves = 2
+quark:red_blossom_leaves = 2
+minecraft:tuff = 2
+minecraft:spruce_leaves = 2
+quark:yellow_blossom_leaves = 2
+quark:jasper = 2
+quark:limestone = 2
+quark:myalite = 2
+quark:shale = 2
+minecraft:exposed_copper = 2
+quark:permafrost = 2
+minecraft:weathered_copper = 2
+mowziesmobs:clawed_log = 2
+bosses_of_mass_destruction:void_thorn = 2
+bosses_of_mass_destruction:ancient_anima = 2
+betternether:nether_reed_stem = 2
+betternether:cincinnasite = 2
+betternether:cincinnasite_ore = 2
+block_factorys_bosses:corpse = 2
+minecraft:horn_coral = 2
+minecraft:brain_coral = 2
+minecraft:tube_coral = 2
+minecraft:bubble_coral = 2
+minecraft:fire_coral = 2
+create:precision_mechanism = 2
+mowziesmobs:red_raked_sand = 2
+minecraft:red_sand = 2
+minecraft:poppy = 2
+minecraft:blue_orchid = 2
+farmersdelight:brown_mushroom_colony = 2
+minecraft:dandelion = 2
+minecraft:orange_tulip = 2
+minecraft:pink_tulip = 2
+farmersdelight:red_mushroom_colony = 2
+minecraft:red_tulip = 2
+betternether:gloomwood_transition_log = 2
+betternether:mushroom_fir_stem = 2
+betternether:nether_mushroom_stem = 2
+betternether:stalagnate_stem = 2
+minecraft:white_tulip = 2
+farmersdelight:wild_beetroots = 2
+farmersdelight:wild_cabbages = 2
+farmersdelight:wild_carrots = 2
+farmersdelight:wild_onions = 2
+farmersdelight:wild_potatoes = 2
+farmersdelight:wild_rice = 2
+farmersdelight:wild_tomatoes = 2
+aquamirae:elodea = 2
+irons_spellbooks:decrepit_scythe = 2
+minecraft:dead_bush = 2
+minecraft:amethyst_cluster = 2
+irons_spellbooks:rotten_spell_book = 2
+farm_and_charm:wild_barley = 2
+farm_and_charm:wild_beetroots = 2
+farm_and_charm:wild_carrots = 2
+farm_and_charm:wild_corn = 2
+farm_and_charm:wild_emmer = 2
+farm_and_charm:wild_lettuce = 2
+farm_and_charm:wild_oat = 2
+farm_and_charm:wild_onions = 2
+farm_and_charm:wild_potatoes = 2
+farm_and_charm:wild_ribwort = 2
+farm_and_charm:wild_strawberries = 2
+farm_and_charm:wild_tomatoes = 2
+minecraft:podzol = 2
+minecraft:sculk_vein = 2
+crittersandcompanions:pearl = 2
+artifacts:everlasting_beef = 54
+minecraft:crimson_fungus = 2
+minecraft:warped_fungus = 2
+minecraft:tadpole_bucket = 2
+spmovesets:fragmento_llave = 2
+supplementaries:antique_ink = 2
+betternether:gloomsculk_geode_crystal = 2
+betternether:gloomsculk_geode = 2
+crittersandcompanions:silk = 2
+minecraft:grass = 2
+aquamirae:wisteria_niveis = 2
+simplehats:hatscraps_common = 2
+simplehats:hatscraps_easter = 2
+simplehats:hatscraps_festive = 2
+simplehats:hatscraps_halloween = 2
+simplehats:hatscraps_summer = 2
+betternether:hook_mushroom = 2
+aquamirae:oxygelium = 2
+minecraft:lilac = 2
+minecraft:fern = 2
+minecraft:large_fern = 2
+minecraft:peony = 2
+minecraft:rose_bush = 2
+minecraft:vine = 2
+minecraft:mangrove_roots = 2
+adorablehamsterpets:music_disc_blue_cheese = 2
+adorablehamsterpets:music_disc_parmesan = 2
+irons_spellbooks:disc_fragment_flame_still_burns = 2
+idas:disc_fragment_slither = 2
+spelunkery:nephrite_chunk = 2
+spelunkery:raw_nephrite = 2
+farm_and_charm:wild_nettle = 2
+create:pulp = 2
+rpg_companions_tiny_dragons:dragon_skull = 2
+block_factorys_bosses:bone_remains_legs = 2
+block_factorys_bosses:bone_remains_rib_cage = 2
+block_factorys_bosses:bone_remains = 2
+spelunkery:rock_salt = 2
+crittersandcompanions:sea_bunny_slime_bottle = 2
+aquamirae:jellyfish_jelly = 30
+create:powdered_obsidian = 2
+crittersandcompanions:snail_slime_bottle = 2
+quark:dirty_shard = 2
+minecraft:filled_map = 2
+supplementaries:bamboo_spikes_tipped = 2
+minecraft:tipped_arrow = 2
+minecraft:soul_soil = 2
+minecraft:cobweb = 2
+spmovesets:fruta_nita = 12
+spmovesets:fruta_vita = 12
+spmovesets:fruta_lectro = 12
+spmovesets:fruta_pyro = 12
+spmovesets:fruta_sonna = 12
+spmovesets:fruta_darky = 12
+spmovesets:fruta_nebu = 12
+spmovesets:fruta_nowy = 12
+spmovesets:fruta_goddy = 12
+spmovesets:fruta_atsu = 12
+spmovesets:fruta_ope = 12
+spmovesets:fruta_zyra = 12
+quark:diamond_heart = 2
+quark:black_shard = 2
+quark:blue_shard = 2
+quark:brown_shard = 2
+quark:cyan_shard = 2
+quark:gray_shard = 2
+quark:green_shard = 2
+quark:light_blue_shard = 2
+quark:light_gray_shard = 2
+quark:lime_shard = 2
+quark:magenta_shard = 2
+quark:orange_shard = 2
+quark:pink_shard = 2
+quark:purple_shard = 2
+quark:red_shard = 2
+quark:white_shard = 2
+quark:yellow_shard = 2
+adorablehamsterpets:sunflower_block = 2
+betternether:nether_grass = 2
+betternether:whispering_gourd = 2
+spelunkery:granite_zinc_ore = 2
+spelunkery:diorite_zinc_ore = 2
+spelunkery:andesite_zinc_ore = 2
+spelunkery:tuff_zinc_ore = 2
+
+# 해석하지 못한 레시피 종류 (종류 = 개수). 이 조리법으로 만드는 물건은 원가 계산에 반영되지 않습니다.
+amendments:dye_bottle = 1
+aquamirae:rune_smithing = 1
+brewinandchewin:create_potion_pouring = 1
+cataclysm:amethyst_bless = 1
+create:compacting = 5
+create:filling = 52
+create:item_copying = 1
+create:mixing = 11
+create:splashing = 1
+create:toolbox_dyeing = 1
+fantasy:scent_lure = 1
+farmersdelight:dough = 1
+farmersdelight:food_serving = 1
+fdbosses:weapon_core = 1
+irons_spellbooks:alchemist_cauldron_brew = 15
+kaleidoscope_tavern:pressing_tub = 6
+minecraft:crafting_decorated_pot = 1
+minecraft:crafting_special_armordye = 1
+minecraft:crafting_special_bannerduplicate = 1
+minecraft:crafting_special_bookcloning = 1
+minecraft:crafting_special_firework_rocket = 1
+minecraft:crafting_special_firework_star = 1
+minecraft:crafting_special_firework_star_fade = 1
+minecraft:crafting_special_mapcloning = 1
+minecraft:crafting_special_mapextending = 1
+minecraft:crafting_special_repairitem = 1
+minecraft:crafting_special_shielddecoration = 1
+minecraft:crafting_special_shulkerboxcoloring = 1
+minecraft:crafting_special_suspiciousstew = 1
+minecraft:crafting_special_tippedarrow = 1
+minecraft:smithing_trim = 16
+miningmaster:gem_smithing_recipe = 13
+quark:dye_item = 1
+quark:elytra_duplication = 1
+quark:mixed_exclusion = 3
+quark:slab_to_block = 1
+quark:smithing_rune = 18
+simplehats:custom_hatscraps = 1
+simplehats:custom_hatvariants = 1
+supplementaries:antique_book = 1
+supplementaries:bamboo_spikes_tipped = 1
+supplementaries:blackboard_duplicate = 1
+supplementaries:bubble_blower_charge = 1
+supplementaries:flag_from_banner = 1
+supplementaries:item_lore = 1
+supplementaries:present_dye = 1
+supplementaries:rope_arrow_add = 1
+supplementaries:rope_arrow_create = 1
+supplementaries:safe = 1
+supplementaries:soap_clearing = 1
+supplementaries:trapped_present = 1
+supplementaries:weathered_map = 1
+tacz:ammo_storage_upgrade = 2
+tacz:gun_pegboard_dye = 1
+tacz:gun_smith_table_crafting = 219

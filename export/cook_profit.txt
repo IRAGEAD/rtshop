@@ -1,0 +1,334 @@
+# 요리사가 재료를 모두 상인에게서 사서 만들어 식당 주인에게 팔 때 (3.94.13 CK-7) — 314가지
+# 재료를 산 값: 지금 상인이 파는 재료를 사서 가장 싸게 만드는 길 (반죽 · 다진 고기 · 익힌 베이컨처럼 상인이 팔지 않는 것은 직접 손질) · 받는 값: 요리사 +45% (한 개 100 G 까지) · 식당 덧값, 칭호 효과 없음
+# 조합대 (본전) = 재료를 산 값 그대로 (사용자 고름 「요리사만 본전」) · 조합대 (광물, 그대로) = 금 · 철로 만드는 것은 재료를 그냥 판 값 · 화로 = 굽기로 끝나는 가장 싼 길 기준
+# 조리 도구 238가지 — 이익 가운데 +95% · 가장 적은 것 +16% · 손해 0가지
+# 화로 · 훈연기 · 모닥불 22가지 — 이익 가운데 +10% · 가장 적은 것 +0% · 손해 0가지
+# 조합대 (본전) 28가지 — 이익 가운데 +0% · 가장 적은 것 -0% · 손해 0가지
+# 잔치 한 접시 (본전) 2가지 — 이익 가운데 +0% · 가장 적은 것 -0% · 손해 0가지
+# 잔치 한 접시 (블록째 팔면 보너스) 4가지 — 이익 가운데 +7% · 가장 적은 것 -50% · 손해 1가지
+# 조합대 (광물, 그대로) 4가지 — 이익 가운데 -50% · 가장 적은 것 -50% · 손해 4가지
+# 조합대 13가지 — 이익 가운데 +0% · 가장 적은 것 +0% · 손해 0가지
+# 정한 값 3가지
+# 갈래 | 아이템 | 재료를 산 값 | 요리사가 받는 값 | 이익 | 값의 근거
+조리 도구 | kaleidoscope_tavern:sakura_wine | - | 103.91 | - | kaleidoscope_tavern:barrel/sakura_wine
+조리 도구 | brewinandchewin:beer | - | 53.72 | - | brewinandchewin:pouring/beer
+조리 도구 | brewinandchewin:bloody_mary | - | 96.43 | - | brewinandchewin:pouring/bloody_mary
+조리 도구 | brewinandchewin:kombucha | - | 239.25 | - | 
+조리 도구 | brewinandchewin:mead | - | 78.01 | - | brewinandchewin:pouring/mead
+조리 도구 | brewinandchewin:pale_jane | - | 47.28 | - | brewinandchewin:pouring/pale_jane
+조리 도구 | brewinandchewin:red_rum | - | 139.35 | - | brewinandchewin:pouring/red_rum
+조리 도구 | brewinandchewin:saccharine_rum | - | 96.14 | - | brewinandchewin:pouring/saccharine_rum
+조리 도구 | brewinandchewin:salty_folly | - | 71.31 | - | brewinandchewin:pouring/salty_folly
+조리 도구 | brewinandchewin:steel_toe_stout | - | 218.05 | - | brewinandchewin:pouring/steel_toe_stout
+조리 도구 | brewinandchewin:strongroot_ale | - | 112.37 | - | brewinandchewin:pouring/strongroot_ale
+조리 도구 | brewinandchewin:vodka | - | 58.75 | - | brewinandchewin:pouring/vodka
+조리 도구 | brewinandchewin:withering_dross | - | 182.05 | - | brewinandchewin:pouring/withering_dross
+조리 도구 | brewinandchewin:scarlet_pierogi | - | 159.50 | - | 
+조리 도구 | farm_and_charm:nettle_tea | - | 7.98 | - | farm_and_charm:pot_cooking/nettle_tea
+조리 도구 | farm_and_charm:ribwort_tea | - | 7.98 | - | farm_and_charm:pot_cooking/ribwort_tea
+조리 도구 | kaleidoscope_cookery:buddha_jumps_over_the_wall | - | 393.25 | - | kaleidoscope_cookery:flex_stockpot/buddha_jumps_over_the_wall
+조리 도구 | kaleidoscope_cookery:candied_caterpillar_skewer | - | 167.71 | - | kaleidoscope_cookery:stockpot/sugar_syrup_caterpillar_1
+조리 도구 | kaleidoscope_cookery:crimson_fungus_pot_soup | - | 100.31 | - | kaleidoscope_cookery:flex_stockpot/crimson_fungus_pot_soup
+조리 도구 | kaleidoscope_cookery:fearsome_thick_soup | - | 1207.81 | - | kaleidoscope_cookery:flex_stockpot/fearsome_thick_soup
+조리 도구 | kaleidoscope_cookery:fried_caterpillar | - | 212.29 | - | kaleidoscope_cookery:pot/fried_caterpillar
+조리 도구 | kaleidoscope_cookery:fried_spring_roll | - | 429.40 | - | kaleidoscope_cookery:flex_pot/fried_spring_roll
+조리 도구 | kaleidoscope_cookery:warped_fungus_pot_soup | - | 100.31 | - | kaleidoscope_cookery:flex_stockpot/warped_fungus_pot_soup
+조리 도구 | kaleidoscope_cookery:nether_style_sashimi | - | 263.18 | - | kaleidoscope_cookery:nether_style_sashimi
+조리 도구 | kaleidoscope_cookery:tundra_style_sashimi | - | 387.10 | - | kaleidoscope_cookery:tundra_style_sashimi
+조리 도구 | farm_and_charm:chicken_feed | - | 85.07 | - | farm_and_charm:chicken_feed
+조리 도구 | farm_and_charm:nettle_tea_cup | - | 19.14 | - | 
+조리 도구 | farm_and_charm:ribwort_tea_cup | - | 19.14 | - | 
+조리 도구 | farm_and_charm:strawberry_tea_cup | - | 19.14 | - | 
+조리 도구 | farmersdelight:nether_salad | - | 7.98 | - | farmersdelight:nether_salad
+조리 도구 | farmersdelight:smoked_ham | - | 167.48 | - | farmersdelight:smoked_ham
+조리 도구 | brewinandchewin:fiery_fondue_pot | - | 1504.60 | - | brewinandchewin:cooking/fiery_fondue_pot
+조리 도구 | rtshop:cook_potion_health_lasting | 1593.33 | 1851.15 | +16% | rtshop:cook_potion_health_lasting_stockpot
+조리 도구 | rtshop:cook_potion_mana_lasting | 1311.00 | 1680.21 | +28% | rtshop:cook_potion_mana_lasting_stockpot
+조리 도구 | rtshop:cook_potion_might_lasting | 1061.00 | 1391.46 | +31% | rtshop:cook_potion_might_lasting_stockpot
+조리 도구 | rtshop:cook_potion_swift_lasting | 913.00 | 1220.52 | +34% | rtshop:cook_potion_swift_lasting_stockpot
+조리 도구 | kaleidoscope_cookery:pufferfish_soup | 561.00 | 778.81 | +39% | kaleidoscope_cookery:stockpot/pufferfish_soup
+조리 도구 | rtshop:cook_potion_mana | 551.00 | 802.41 | +46% | rtshop:cook_potion_mana_stockpot
+조리 도구 | kaleidoscope_cookery:spicy_rabbit_head | 361.00 | 536.81 | +49% | kaleidoscope_cookery:pot/spicy_rabbit_head
+조리 도구 | kaleidoscope_tavern:brass_heart | 739.50 | 1108.48 | +50% | kaleidoscope_tavern:shaker/brass_heart
+조리 도구 | rtshop:cook_potion_might | 461.00 | 698.46 | +52% | rtshop:cook_potion_might_stockpot
+조리 도구 | rtshop:cook_potion_health | 346.67 | 534.45 | +54% | rtshop:cook_potion_health_stockpot
+조리 도구 | farmersdelight:chocolate_pie_slice | 47.50 | 74.77 | +57% | farmersdelight:cutting/chocolate_pie
+조리 도구 | kaleidoscope_tavern:sunset_glow | 291.00 | 458.11 | +57% | kaleidoscope_tavern:barrel/sunset_glow
+조리 도구 | farmersdelight:sweet_berry_cheesecake_slice | 40.13 | 63.40 | +58% | farmersdelight:cutting/sweet_berry_cheesecake
+조리 도구 | brewinandchewin:quiche_slice | 44.38 | 70.18 | +58% | brewinandchewin:cutting/quiche
+조리 도구 | kaleidoscope_tavern:madame_shexiang | 274.33 | 435.01 | +59% | kaleidoscope_tavern:barrel/madame_shexiang
+조리 도구 | kaleidoscope_tavern:sherry | 283.00 | 448.87 | +59% | kaleidoscope_tavern:barrel/sherry
+조리 도구 | brewinandchewin:pizza_slice | 55.25 | 87.73 | +59% | brewinandchewin:cutting/pizza
+조리 도구 | kaleidoscope_cookery:hot_dry_noodles | 273.72 | 436.38 | +59% | kaleidoscope_cookery:stockpot/hot_dry_noodles
+조리 도구 | farmersdelight:pumpkin_pie_slice | 3.00 | 4.79 | +60% | farmersdelight:cutting/pumpkin_pie
+조리 도구 | farmersdelight:pumpkin_slice | 1.00 | 1.60 | +60% | farmersdelight:cutting/pumpkin
+조리 도구 | farmersdelight:apple_pie_slice | 98.88 | 157.91 | +60% | farmersdelight:cutting/apple_pie
+조리 도구 | farmersdelight:cake_slice | 19.21 | 30.99 | +61% | farmersdelight:cutting/cake
+조리 도구 | kaleidoscope_cookery:dough_drop_soup | 241.00 | 391.61 | +62% | kaleidoscope_cookery:stockpot/dough_drop_soup
+조리 도구 | kaleidoscope_tavern:miners_star | 257.67 | 419.61 | +63% | kaleidoscope_tavern:barrel/miners_star
+조리 도구 | kaleidoscope_tavern:honey_wine | 247.00 | 407.29 | +65% | kaleidoscope_tavern:barrel/honey_wine
+조리 도구 | kaleidoscope_cookery:stuffed_tiger_skin_pepper | 214.33 | 359.34 | +68% | kaleidoscope_cookery:pot/stuffed_tiger_skin_pepper
+조리 도구 | kaleidoscope_cookery:frost_lamb_chop | 567.00 | 979.67 | +73% | kaleidoscope_cookery:pot/frost_lamb_chop
+조리 도구 | kaleidoscope_cookery:wild_mushroom_rabbit_soup | 185.00 | 323.85 | +75% | kaleidoscope_cookery:stockpot/wild_mushroom_rabbit_soup
+조리 도구 | brewinandchewin:apple_jelly | 153.00 | 268.44 | +75% | brewinandchewin:cooking/apple_jelly
+조리 도구 | brewinandchewin:sweet_berry_jam | 21.00 | 36.84 | +75% | brewinandchewin:cooking/sweet_berry_jam
+조리 도구 | farm_and_charm:farmer_salad | 60.00 | 105.27 | +75% | farm_and_charm:crafting_bowl/farmer_salad
+조리 도구 | farm_and_charm:potato_with_roast_meat | 58.00 | 101.76 | +75% | farm_and_charm:stove/potato_with_roast_meat
+조리 도구 | farm_and_charm:stuffed_chicken | 80.00 | 140.36 | +75% | farm_and_charm:stove/stuffed_chicken
+조리 도구 | farm_and_charm:stuffed_rabbit | 120.00 | 210.54 | +75% | farm_and_charm:stove/stuffed_rabbit
+조리 도구 | farmersdelight:bone_broth | 13.00 | 22.81 | +75% | farmersdelight:cooking/bone_broth
+조리 도구 | farmersdelight:cooked_rice | 4.00 | 7.02 | +75% | farmersdelight:cooking/cooked_rice
+조리 도구 | farmersdelight:mushroom_rice | 40.00 | 70.18 | +75% | farmersdelight:cooking/mushroom_rice
+조리 도구 | farmersdelight:ratatouille | 120.00 | 210.54 | +75% | farmersdelight:cooking/ratatouille
+조리 도구 | farmersdelight:tomato_sauce | 80.00 | 140.36 | +75% | farmersdelight:cooking/tomato_sauce
+조리 도구 | minecraft:beetroot_soup | 121.00 | 212.29 | +75% | farmersdelight:cooking/beetroot_soup
+조리 도구 | minecraft:rabbit_stew | 129.00 | 226.33 | +75% | farmersdelight:cooking/rabbit_stew
+조리 도구 | kaleidoscope_cookery:raw_cow_offal | 26.67 | 46.79 | +75% | kaleidoscope_cookery:chopping_board/raw_cow_offal
+조리 도구 | kaleidoscope_cookery:raw_cut_small_meats | 13.33 | 23.39 | +75% | kaleidoscope_cookery:chopping_board/raw_cut_small_meats_from_chicken
+조리 도구 | kaleidoscope_cookery:raw_lamb_chops | 26.67 | 46.79 | +75% | kaleidoscope_cookery:chopping_board/raw_lamb_chops
+조리 도구 | kaleidoscope_cookery:sashimi | 40.00 | 70.18 | +75% | kaleidoscope_cookery:chopping_board/sashimi_from_cod
+조리 도구 | farm_and_charm:chicken_parts | 13.33 | 23.39 | +75% | farm_and_charm:mincer/chicken_parts
+조리 도구 | farm_and_charm:lamb_ham | 80.00 | 140.36 | +75% | farm_and_charm:mincer/lamb_ham
+조리 도구 | farm_and_charm:minced_beef | 80.00 | 140.36 | +75% | farm_and_charm:mincer/minced_beef
+조리 도구 | farmersdelight:chicken_cuts | 20.00 | 35.09 | +75% | farmersdelight:cutting/chicken
+조리 도구 | farmersdelight:cod_slice | 60.00 | 105.27 | +75% | farmersdelight:cutting/cod
+조리 도구 | farmersdelight:minced_beef | 40.00 | 70.18 | +75% | farmersdelight:cutting/beef
+조리 도구 | farmersdelight:mutton_chops | 40.00 | 70.18 | +75% | farmersdelight:cutting/mutton
+조리 도구 | farmersdelight:salmon_slice | 60.00 | 105.27 | +75% | farmersdelight:cutting/salmon
+조리 도구 | brewinandchewin:glow_berry_marmalade | 27.00 | 47.37 | +75% | brewinandchewin:cooking/glow_berry_marmalade
+조리 도구 | farm_and_charm:baked_lamb_ham | 100.00 | 175.45 | +75% | farm_and_charm:stove/baked_lamb_ham
+조리 도구 | farm_and_charm:corn_grits | 91.00 | 159.66 | +75% | farm_and_charm:pot_cooking/corn_grits
+조리 도구 | farm_and_charm:goulash | 170.67 | 299.43 | +75% | farm_and_charm:pot_cooking/goulash
+조리 도구 | farm_and_charm:potato_soup | 41.00 | 71.93 | +75% | farm_and_charm:pot_cooking/potato_soup
+조리 도구 | farm_and_charm:simple_tomato_soup | 83.00 | 145.62 | +75% | farm_and_charm:pot_cooking/simple_tomato_soup
+조리 도구 | farmersdelight:apple_cider | 102.00 | 178.96 | +75% | farmersdelight:cooking/apple_cider
+조리 도구 | farmersdelight:cabbage_rolls | 28.00 | 49.13 | +75% | farmersdelight:cooking/cabbage_rolls
+조리 도구 | farmersdelight:fried_rice | 50.00 | 87.73 | +75% | farmersdelight:cooking/fried_rice
+조리 도구 | farmersdelight:vegetable_soup | 100.00 | 175.45 | +75% | farmersdelight:cooking/vegetable_soup
+조리 도구 | kaleidoscope_cookery:scramble_egg_with_tomatoes | 139.00 | 243.88 | +75% | kaleidoscope_cookery:pot/scramble_egg_with_tomatoes
+조리 도구 | farmersdelight:stuffed_pumpkin_block | 82.00 | 143.87 | +75% | farmersdelight:cooking/stuffed_pumpkin_block
+조리 도구 | kaleidoscope_cookery:raw_pork_belly | 16.67 | 29.24 | +75% | kaleidoscope_cookery:chopping_board/raw_pork_belly
+조리 도구 | farm_and_charm:bacon | 25.00 | 43.86 | +75% | farm_and_charm:mincer/bacon
+조리 도구 | farmersdelight:bacon | 25.00 | 43.86 | +75% | farmersdelight:cutting/porkchop
+조리 도구 | farmersdelight:kelp_roll_slice | 10.33 | 18.13 | +75% | farmersdelight:cutting/kelp_roll
+조리 도구 | farm_and_charm:sausage_with_oat_patty | 120.69 | 211.86 | +76% | farm_and_charm:roaster/sausage_with_oat_patty
+조리 도구 | farm_and_charm:beef_patty_with_vegetables | 90.69 | 159.22 | +76% | farm_and_charm:roaster/beef_patty_with_vegetables
+조리 도구 | farm_and_charm:cooked_salmon | 181.38 | 318.44 | +76% | farm_and_charm:roaster/cooked_salmon
+조리 도구 | farm_and_charm:cooked_cod | 161.38 | 283.35 | +76% | farm_and_charm:roaster/cooked_cod
+조리 도구 | farm_and_charm:lamb_with_corn | 141.38 | 248.26 | +76% | farm_and_charm:roaster/lamb_with_corn
+조리 도구 | farmersdelight:pasta_with_meatballs | 121.36 | 213.11 | +76% | farmersdelight:cooking/pasta_with_meatballs
+조리 도구 | farm_and_charm:barley_patties_with_potatoes | 63.69 | 111.85 | +76% | farm_and_charm:roaster/barley_patties_with_potatoes
+조리 도구 | farm_and_charm:roasted_corn | 80.38 | 141.24 | +76% | farm_and_charm:stove/roasted_corn
+조리 도구 | farmersdelight:vegetable_noodles | 69.36 | 121.88 | +76% | farmersdelight:cooking/vegetable_noodles
+조리 도구 | farm_and_charm:bacon_with_eggs | 21.13 | 37.14 | +76% | farm_and_charm:roaster/bacon_with_eggs
+조리 도구 | farm_and_charm:oat_pancake | 54.70 | 96.17 | +76% | farm_and_charm:roaster/oat_pancake
+조리 도구 | farm_and_charm:pasta_with_onion_sauce | 10.34 | 18.19 | +76% | farm_and_charm:stove/pasta_with_onion_sauce
+조리 도구 | farm_and_charm:roasted_chicken | 11.56 | 20.35 | +76% | farm_and_charm:stove/roasted_chicken
+조리 도구 | farmersdelight:dumplings | 25.36 | 44.68 | +76% | farmersdelight:cooking/dumplings
+조리 도구 | farm_and_charm:grandmothers_strawberry_cake | 22.36 | 39.42 | +76% | farm_and_charm:stove/grandmothers_strawberry_cake
+조리 도구 | farm_and_charm:chicken_wrapped_in_bacon | 41.07 | 72.46 | +76% | farm_and_charm:roaster/chicken_wrapped_in_bacon
+조리 도구 | farm_and_charm:oatmeal_with_strawberries | 40.75 | 71.93 | +77% | farm_and_charm:crafting_bowl/oatmeal_with_strawberries
+조리 도구 | rtshop:cook_potion_swift | 269.00 | 475.54 | +77% | rtshop:cook_potion_swift_stockpot
+조리 도구 | farm_and_charm:onion_soup | 41.91 | 74.23 | +77% | farm_and_charm:pot_cooking/onion_soup
+조리 도구 | farm_and_charm:barley_soup | 87.00 | 154.40 | +77% | farm_and_charm:pot_cooking/barley_soup
+조리 도구 | farm_and_charm:strawberry_tea | 81.00 | 143.87 | +78% | farm_and_charm:pot_cooking/strawberry_tea
+조리 도구 | farmersdelight:onion_soup | 42.41 | 75.99 | +79% | farmersdelight:cooking/onion_soup
+조리 도구 | farmersdelight:glow_berry_custard | 17.50 | 31.58 | +80% | farmersdelight:cooking/glow_berry_custard
+조리 도구 | kaleidoscope_cookery:spicy_blood_stew | 427.67 | 778.81 | +82% | kaleidoscope_cookery:stockpot/spicy_blood_stew
+조리 도구 | kaleidoscope_cookery:udon_noodle | 95.72 | 175.93 | +84% | kaleidoscope_cookery:flex_stockpot/udon_noodle
+조리 도구 | kaleidoscope_tavern:molotov | 151.00 | 284.79 | +89% | kaleidoscope_tavern:barrel/molotov
+조리 도구 | farm_and_charm:dough | 2.72 | 5.15 | +89% | farm_and_charm:crafting_bowl/dough
+조리 도구 | farm_and_charm:raw_pasta | 1.36 | 2.57 | +89% | farm_and_charm:mincer/raw_pasta
+조리 도구 | farmersdelight:raw_pasta | 2.72 | 5.15 | +89% | farmersdelight:cutting/tag_dough
+조리 도구 | kaleidoscope_tavern:polaris_sweet_white | 139.00 | 264.69 | +90% | kaleidoscope_tavern:barrel/polaris_sweet_white
+조리 도구 | kaleidoscope_tavern:screwdriver | 299.50 | 574.87 | +92% | kaleidoscope_tavern:shaker/screwdriver
+조리 도구 | kaleidoscope_tavern:mother_snow | 123.00 | 237.89 | +93% | kaleidoscope_tavern:barrel/mother_snow
+조리 도구 | kaleidoscope_cookery:numbing_spicy_chicken | 271.00 | 524.71 | +94% | kaleidoscope_cookery:stockpot/numbing_spicy_chicken
+조리 도구 | kaleidoscope_tavern:ice_wine | 121.00 | 234.54 | +94% | kaleidoscope_tavern:barrel/ice_wine
+조리 도구 | kaleidoscope_cookery:donkey_burger | 112.10 | 218.68 | +95% | kaleidoscope_cookery:flex_pot/donkey_burger
+조리 도구 | kaleidoscope_cookery:candied_potato | 85.00 | 166.12 | +95% | kaleidoscope_cookery:flex_pot/candied_potato
+조리 도구 | kaleidoscope_tavern:sculk_special | 281.50 | 553.04 | +96% | kaleidoscope_tavern:shaker/sculk_special
+조리 도구 | kaleidoscope_tavern:godfather | 275.50 | 545.77 | +98% | kaleidoscope_tavern:shaker/godfather
+조리 도구 | brewinandchewin:glittering_grenadine | 20.33 | 41.16 | +102% | brewinandchewin:pouring/glittering_grenadine
+조리 도구 | kaleidoscope_tavern:brandy | 91.00 | 184.30 | +103% | kaleidoscope_tavern:barrel/brandy
+조리 도구 | brewinandchewin:egg_grog | 18.33 | 37.81 | +106% | brewinandchewin:pouring/egg_grog
+조리 도구 | brewinandchewin:dread_nog | 33.83 | 72.78 | +115% | brewinandchewin:pouring/dread_nog
+조리 도구 | brewinandchewin:rice_wine | 13.83 | 30.28 | +119% | brewinandchewin:pouring/rice_wine
+조리 도구 | kaleidoscope_cookery:brown_mushroom_pot_soup | 48.75 | 110.35 | +126% | kaleidoscope_cookery:flex_stockpot/brown_mushroom_pot_soup
+조리 도구 | kaleidoscope_cookery:red_mushroom_pot_soup | 48.75 | 110.35 | +126% | kaleidoscope_cookery:flex_stockpot/red_mushroom_pot_soup
+조리 도구 | kaleidoscope_tavern:red_queen | 53.00 | 120.66 | +128% | kaleidoscope_tavern:barrel/red_queen
+조리 도구 | kaleidoscope_tavern:sauvignon_blanc_dry_white | 53.00 | 120.66 | +128% | kaleidoscope_tavern:barrel/sauvignon_blanc_dry_white
+조리 도구 | kaleidoscope_cookery:beef_meatball_soup | 214.33 | 488.41 | +128% | kaleidoscope_cookery:stockpot/beef_meatball_soup
+조리 도구 | kaleidoscope_cookery:borscht | 214.33 | 488.41 | +128% | kaleidoscope_cookery:stockpot/borscht
+조리 도구 | kaleidoscope_cookery:spicy_chicken | 214.33 | 488.41 | +128% | kaleidoscope_cookery:pot/spicy_chicken
+조리 도구 | farm_and_charm:butter | 0.38 | 0.88 | +134% | farm_and_charm:crafting_bowl/butter
+조리 도구 | kaleidoscope_tavern:nether_special | 187.50 | 439.04 | +134% | kaleidoscope_tavern:shaker/nether_special
+조리 도구 | kaleidoscope_tavern:carignan | 47.00 | 110.61 | +135% | kaleidoscope_tavern:barrel/carignan
+조리 도구 | kaleidoscope_tavern:depth_charge | 163.50 | 385.51 | +136% | kaleidoscope_tavern:shaker/depth_charge
+조리 도구 | farmersdelight:chicken_soup | 73.33 | 175.45 | +139% | farmersdelight:cooking/chicken_soup
+조리 도구 | kaleidoscope_tavern:champagne | 43.00 | 103.91 | +142% | kaleidoscope_tavern:barrel/champagne
+조리 도구 | brewinandchewin:cocoa_fudge | 43.00 | 103.91 | +142% | brewinandchewin:fermenting/cocoa_fudge
+조리 도구 | kaleidoscope_tavern:whiskey | 41.00 | 100.56 | +145% | kaleidoscope_tavern:barrel/whiskey
+조리 도구 | kaleidoscope_tavern:wine | 41.00 | 100.56 | +145% | kaleidoscope_tavern:barrel/wine
+조리 도구 | brewinandchewin:kimchi | 20.50 | 50.28 | +145% | brewinandchewin:fermenting/kimchi
+조리 도구 | kaleidoscope_tavern:riesling_dry_white | 61.00 | 150.81 | +147% | kaleidoscope_tavern:barrel/riesling_dry_white
+조리 도구 | kaleidoscope_cookery:blaze_lamb_chop | 231.00 | 573.11 | +148% | kaleidoscope_cookery:pot/blaze_lamb_chop
+조리 도구 | kaleidoscope_cookery:stir_fried_pork_with_peppers | 171.00 | 427.91 | +150% | kaleidoscope_cookery:pot/stir_fried_pork_with_peppers
+조리 도구 | kaleidoscope_cookery:sweet_and_sour_ender_pearls | 111.00 | 280.00 | +152% | kaleidoscope_cookery:flex_pot/sweet_and_sour_ender_pearls
+조리 도구 | kaleidoscope_tavern:glowflower_brew | 37.00 | 93.87 | +154% | kaleidoscope_tavern:barrel/glowflower_brew
+조리 도구 | farm_and_charm:farmers_bread | 0.91 | 2.30 | +154% | farm_and_charm:stove/farmers_bread
+조리 도구 | kaleidoscope_tavern:emerald | 157.50 | 402.66 | +156% | kaleidoscope_tavern:shaker/emerald
+조리 도구 | brewinandchewin:horror_lasagna | 155.38 | 400.00 | +157% | brewinandchewin:cooking/horror_lasagna
+조리 도구 | farmersdelight:baked_cod_stew | 126.00 | 325.06 | +158% | farmersdelight:cooking/baked_cod_stew
+조리 도구 | kaleidoscope_cookery:fish_flavored_shredded_pork | 130.33 | 338.37 | +160% | kaleidoscope_cookery:pot/fish_flavored_shredded_pork
+조리 도구 | kaleidoscope_cookery:candied_apple_skewer | 103.00 | 268.20 | +160% | kaleidoscope_cookery:stockpot/sugar_syrup_apple_1
+조리 도구 | farmersdelight:fish_stew | 140.00 | 366.20 | +162% | farmersdelight:cooking/fish_stew
+조리 도구 | brewinandchewin:pickled_pickles | 16.00 | 41.91 | +162% | brewinandchewin:fermenting/pickled_pickles
+조리 도구 | farmersdelight:pasta_with_mutton_chop | 108.03 | 283.29 | +162% | farmersdelight:cooking/pasta_with_mutton_chop
+조리 도구 | kaleidoscope_cookery:braised_beef | 201.00 | 536.81 | +167% | kaleidoscope_cookery:pot/braised_beef
+조리 도구 | kaleidoscope_cookery:seafood_miso_soup | 201.00 | 536.81 | +167% | kaleidoscope_cookery:stockpot/seafood_miso_soup
+조리 도구 | kaleidoscope_cookery:fondant_pie | 57.00 | 152.72 | +168% | kaleidoscope_cookery:flex_pot/fondant_pie
+조리 도구 | kaleidoscope_cookery:shengjian_mantou | 52.72 | 143.87 | +173% | kaleidoscope_cookery:stockpot/shengjian_mantou_count_6
+조리 도구 | kaleidoscope_cookery:baozi | 36.05 | 100.01 | +177% | kaleidoscope_cookery:steamer/baozi
+조리 도구 | kaleidoscope_cookery:dumpling | 36.05 | 100.01 | +177% | kaleidoscope_cookery:stockpot/dumpling_count_1
+조리 도구 | kaleidoscope_cookery:meat_pie | 36.05 | 100.01 | +177% | kaleidoscope_cookery:pot/stuffed_dough_food_to_meat_pie_1
+조리 도구 | kaleidoscope_tavern:luminous_bride | 27.00 | 77.12 | +186% | kaleidoscope_tavern:barrel/luminous_bride
+조리 도구 | brewinandchewin:vegetable_omelet | 58.00 | 170.19 | +193% | brewinandchewin:cooking/vegetable_omelet
+조리 도구 | kaleidoscope_tavern:grasshopper | 107.50 | 315.51 | +194% | kaleidoscope_tavern:shaker/grasshopper
+조리 도구 | kaleidoscope_cookery:pork_bone_soup | 36.00 | 105.75 | +194% | kaleidoscope_cookery:flex_stockpot/pork_bone_soup
+조리 도구 | kaleidoscope_tavern:allium_garden | 121.50 | 359.00 | +195% | kaleidoscope_tavern:shaker/allium_garden
+조리 도구 | kaleidoscope_cookery:zongzi | 8.00 | 24.03 | +200% | kaleidoscope_cookery:stockpot/zongzi_count_9
+조리 도구 | kaleidoscope_cookery:four_joy_meatball_soup | 187.67 | 585.21 | +212% | kaleidoscope_cookery:stockpot/four_joy_meatball_soup
+조리 도구 | farmersdelight:beef_stew | 66.67 | 210.54 | +216% | farmersdelight:cooking/beef_stew
+조리 도구 | kaleidoscope_cookery:tea_egg | 16.00 | 50.72 | +217% | kaleidoscope_cookery:stockpot/tea_egg_count_4
+조리 도구 | kaleidoscope_tavern:vodka | 21.00 | 67.07 | +219% | kaleidoscope_tavern:barrel/vodka
+조리 도구 | kaleidoscope_cookery:braised_beef_with_potatoes | 114.33 | 367.41 | +221% | kaleidoscope_cookery:stockpot/braised_beef_with_potatoes
+조리 도구 | kaleidoscope_cookery:lamb_and_radish_soup | 114.33 | 367.41 | +221% | kaleidoscope_cookery:stockpot/lamb_and_radish_soup
+조리 도구 | brewinandchewin:creamy_onion_soup | 46.91 | 151.43 | +223% | brewinandchewin:cooking/creamy_onion_soup
+조리 도구 | farmersdelight:pumpkin_soup | 39.17 | 128.08 | +227% | farmersdelight:cooking/pumpkin_soup
+조리 도구 | kaleidoscope_tavern:white_lady | 81.50 | 269.79 | +231% | kaleidoscope_tavern:shaker/white_lady
+조리 도구 | kaleidoscope_cookery:oil_splashed_fish | 321.00 | 1069.21 | +233% | kaleidoscope_cookery:pot/oil_splashed_fish
+조리 도구 | kaleidoscope_tavern:mojito | 57.50 | 192.17 | +234% | kaleidoscope_tavern:shaker/mojito
+조리 도구 | kaleidoscope_cookery:bamboo_tube_rice | 18.33 | 61.41 | +235% | kaleidoscope_cookery:steamer/bamboo_tube_rice
+조리 도구 | kaleidoscope_tavern:sweet_berry_wine | 19.00 | 63.72 | +235% | kaleidoscope_tavern:barrel/sweet_berry_wine
+조리 도구 | farmersdelight:squid_ink_pasta | 85.36 | 290.31 | +240% | farmersdelight:cooking/squid_ink_pasta
+조리 도구 | kaleidoscope_cookery:chicken_and_mushroom_stew | 51.67 | 184.22 | +257% | kaleidoscope_cookery:stockpot/chicken_and_mushroom_stew
+조리 도구 | kaleidoscope_tavern:plum_wine | 15.00 | 57.02 | +280% | kaleidoscope_tavern:barrel/plum_wine
+조리 도구 | kaleidoscope_cookery:pan_seared_knight_steak | 87.33 | 334.74 | +283% | kaleidoscope_cookery:pot/pan_seared_knight_steak
+조리 도구 | kaleidoscope_cookery:stargazy_pie | 213.00 | 841.73 | +295% | kaleidoscope_cookery:pot/stargazy_pie
+조리 도구 | brewinandchewin:cheesy_pasta | 88.72 | 351.60 | +296% | brewinandchewin:cooking/cheesy_pasta
+조리 도구 | kaleidoscope_cookery:chorus_fried_egg | 37.00 | 149.37 | +304% | kaleidoscope_cookery:flex_pot/chorus_fried_egg
+조리 도구 | kaleidoscope_cookery:fried_egg | 6.00 | 24.23 | +304% | kaleidoscope_cookery:pot/egg_to_fried_egg_9
+조리 도구 | farmersdelight:noodle_soup | 25.03 | 102.58 | +310% | farmersdelight:cooking/noodle_soup
+조리 도구 | kaleidoscope_cookery:scramble_egg_with_tomatoes_rice_bowl | 51.00 | 211.10 | +314% | kaleidoscope_cookery:scramble_egg_with_tomatoes_rice_bowl
+조리 도구 | farmersdelight:dog_food | 19.33 | 80.71 | +317% | farmersdelight:cooking/dog_food
+조리 도구 | kaleidoscope_cookery:crystal_lamb_chop | 99.00 | 413.39 | +318% | kaleidoscope_cookery:pot/crystal_lamb_chop
+조리 도구 | kaleidoscope_cookery:braised_pork_ribs | 87.67 | 367.41 | +319% | kaleidoscope_cookery:pot/braised_pork_ribs
+조리 도구 | kaleidoscope_cookery:cooked_rice | 4.11 | 17.52 | +326% | kaleidoscope_cookery:stockpot/rice_9
+조리 도구 | kaleidoscope_cookery:fish_flavored_shredded_pork_rice_bowl | 69.67 | 298.19 | +328% | kaleidoscope_cookery:fish_flavored_shredded_pork_rice_bowl
+조리 도구 | kaleidoscope_cookery:beef_noodle | 110.38 | 496.88 | +350% | kaleidoscope_cookery:stockpot/beef_noodle
+조리 도구 | kaleidoscope_cookery:hui_noodle | 110.38 | 496.88 | +350% | kaleidoscope_cookery:stockpot/hui_noodle
+조리 도구 | kaleidoscope_cookery:dongpo_pork | 103.00 | 466.63 | +353% | kaleidoscope_cookery:pot/dongpo_pork
+조리 도구 | kaleidoscope_cookery:stir_fried_pork_with_peppers_rice_bowl | 61.67 | 284.79 | +362% | kaleidoscope_cookery:stir_fried_pork_with_peppers_rice_bowl
+조리 도구 | kaleidoscope_cookery:braised_beef_rice_bowl | 71.67 | 331.06 | +362% | kaleidoscope_cookery:braised_beef_rice_bowl
+조리 도구 | kaleidoscope_cookery:sweet_and_sour_pork | 57.00 | 275.46 | +383% | kaleidoscope_cookery:pot/sweet_and_sour_pork
+조리 도구 | brewinandchewin:kippers | 40.50 | 217.76 | +438% | brewinandchewin:fermenting/kippers
+조리 도구 | kaleidoscope_cookery:slime_ball_meal | 25.00 | 135.97 | +444% | kaleidoscope_cookery:flex_pot/slime_ball_meal
+조리 도구 | kaleidoscope_tavern:bloody_mary | 43.50 | 238.39 | +448% | kaleidoscope_tavern:shaker/bloody_mary
+조리 도구 | kaleidoscope_cookery:qingtuan | 4.00 | 22.65 | +466% | kaleidoscope_cookery:steamer/qingtuan
+조리 도구 | kaleidoscope_cookery:candied_glow_berry_skewer | 19.00 | 127.52 | +571% | kaleidoscope_cookery:stockpot/sugar_syrup_glow_berry_1
+조리 도구 | kaleidoscope_cookery:sticky_rice_cake | 4.11 | 30.90 | +652% | kaleidoscope_cookery:pot/cooked_rice_to_sticky_rice_cake_9
+조리 도구 | kaleidoscope_cookery:mantou | 2.72 | 20.50 | +655% | kaleidoscope_cookery:steamer/mantou
+조리 도구 | kaleidoscope_cookery:fondant_spider_eye | 17.00 | 135.97 | +700% | kaleidoscope_cookery:flex_pot/fondant_spider_eye
+조리 도구 | kaleidoscope_cookery:candied_chorus_fruit_skewer | 15.00 | 120.82 | +705% | kaleidoscope_cookery:stockpot/sugar_syrup_chorus_fruit_1
+조리 도구 | kaleidoscope_cookery:candied_sweet_berry_skewer | 15.00 | 120.82 | +705% | kaleidoscope_cookery:stockpot/sugar_syrup_sweet_berry_1
+조리 도구 | kaleidoscope_cookery:laba_congee | 13.00 | 107.42 | +726% | kaleidoscope_cookery:flex_stockpot/laba_congee
+조리 도구 | kaleidoscope_cookery:egg_fried_rice | 17.00 | 144.35 | +749% | kaleidoscope_cookery:flex_pot/egg_fried_rice
+조리 도구 | kaleidoscope_cookery:sweet_and_sour_pork_rice_bowl | 23.67 | 221.15 | +834% | kaleidoscope_cookery:sweet_and_sour_pork_rice_bowl
+조리 도구 | kaleidoscope_tavern:rum | 3.00 | 36.92 | +1131% | kaleidoscope_tavern:barrel/rum
+조리 도구 | kaleidoscope_cookery:sticky_candy | 9.00 | 132.62 | +1374% | kaleidoscope_cookery:flex_pot/sticky_candy
+조리 도구 | brewinandchewin:jerky | 1.00 | 77.62 | +7662% | brewinandchewin:fermenting/jerky
+화로 · 훈연기 · 모닥불 | minecraft:baked_potato | 20.00 | 20.00 | +0% | minecraft:baked_potato
+화로 · 훈연기 · 모닥불 | minecraft:cooked_beef | 80.00 | 80.00 | +0% | minecraft:cooked_beef
+화로 · 훈연기 · 모닥불 | minecraft:cooked_chicken | 40.00 | 40.00 | +0% | minecraft:cooked_chicken
+화로 · 훈연기 · 모닥불 | minecraft:cooked_cod | 120.00 | 120.00 | +0% | minecraft:cooked_cod
+화로 · 훈연기 · 모닥불 | minecraft:cooked_mutton | 80.00 | 80.00 | +0% | minecraft:cooked_mutton
+화로 · 훈연기 · 모닥불 | minecraft:cooked_porkchop | 50.00 | 50.00 | +0% | minecraft:cooked_porkchop
+화로 · 훈연기 · 모닥불 | minecraft:cooked_rabbit | 80.00 | 80.00 | +0% | minecraft:cooked_rabbit
+화로 · 훈연기 · 모닥불 | minecraft:cooked_salmon | 120.00 | 120.00 | +0% | minecraft:cooked_salmon
+화로 · 훈연기 · 모닥불 | farmersdelight:fried_egg | 6.00 | 6.00 | +0% | farmersdelight:fried_egg
+화로 · 훈연기 · 모닥불 | kaleidoscope_cookery:cooked_cow_offal | 26.67 | 29.33 | +10% | kaleidoscope_cookery:chopping_board/cooked_cow_offal
+화로 · 훈연기 · 모닥불 | kaleidoscope_cookery:cooked_cut_small_meats | 13.33 | 14.67 | +10% | kaleidoscope_cookery:chopping_board/cooked_cut_small_meats_from_chicken
+화로 · 훈연기 · 모닥불 | kaleidoscope_cookery:cooked_lamb_chops | 26.67 | 29.33 | +10% | kaleidoscope_cookery:chopping_board/cooked_lamb_chops
+화로 · 훈연기 · 모닥불 | kaleidoscope_cookery:cooked_pork_belly | 16.67 | 18.33 | +10% | kaleidoscope_cookery:chopping_board/cooked_pork_belly
+화로 · 훈연기 · 모닥불 | farmersdelight:beef_patty | 40.00 | 44.00 | +10% | farmersdelight:beef_patty
+화로 · 훈연기 · 모닥불 | farmersdelight:cooked_bacon | 25.00 | 27.50 | +10% | farmersdelight:cooked_bacon
+화로 · 훈연기 · 모닥불 | farmersdelight:cooked_chicken_cuts | 20.00 | 22.00 | +10% | farmersdelight:cooked_chicken_cuts
+화로 · 훈연기 · 모닥불 | farmersdelight:cooked_cod_slice | 60.00 | 66.00 | +10% | farmersdelight:cooked_cod_slice
+화로 · 훈연기 · 모닥불 | farmersdelight:cooked_mutton_chops | 40.00 | 44.00 | +10% | farmersdelight:cooked_mutton_chops
+화로 · 훈연기 · 모닥불 | farmersdelight:cooked_salmon_slice | 60.00 | 66.00 | +10% | farmersdelight:cooked_salmon_slice
+화로 · 훈연기 · 모닥불 | minecraft:bread | 42.00 | 46.20 | +10% | farmersdelight:bread_from_smelting
+화로 · 훈연기 · 모닥불 | kaleidoscope_cookery:samsa | 36.05 | 62.70 | +74% | minecraft:samsa_from_campfire_cooking
+화로 · 훈연기 · 모닥불 | kaleidoscope_cookery:cooked_meatball | 46.67 | 110.00 | +136% | minecraft:cooked_meatball_from_campfire_cooking
+조합대 (본전) | farmersdelight:shepherds_pie_block | 162.50 | 162.50 | -0% | farmersdelight:shepherds_pie_block
+조합대 (본전) | minecraft:cake | 134.50 | 134.50 | +0% | minecraft:cake
+조합대 (본전) | minecraft:mushroom_stew | 17.00 | 17.00 | +0% | farmersdelight:cooking/mushroom_stew
+조합대 (본전) | farmersdelight:grilled_salmon | 107.00 | 107.00 | +0% | farmersdelight:grilled_salmon
+조합대 (본전) | farmersdelight:mixed_salad | 101.00 | 101.00 | +0% | farmersdelight:mixed_salad
+조합대 (본전) | farmersdelight:roast_chicken_block | 189.00 | 189.00 | +0% | farmersdelight:roast_chicken_block
+조합대 (본전) | farmersdelight:roasted_mutton_chops | 125.00 | 125.00 | +0% | farmersdelight:roasted_mutton_chops
+조합대 (본전) | farmersdelight:steak_and_potatoes | 125.00 | 125.00 | +0% | farmersdelight:steak_and_potatoes
+조합대 (본전) | kaleidoscope_cookery:apple_skewer | 101.00 | 101.00 | +0% | kaleidoscope_cookery:apple_skewer
+조합대 (본전) | kaleidoscope_cookery:chorus_fruit_skewer | 13.00 | 13.00 | +0% | kaleidoscope_cookery:chorus_fruit_skewer
+조합대 (본전) | kaleidoscope_cookery:cold_roasted_meat | 241.00 | 241.00 | +0% | kaleidoscope_cookery:cold_roasted_meat
+조합대 (본전) | kaleidoscope_cookery:glow_berry_skewer | 17.00 | 17.00 | +0% | kaleidoscope_cookery:glow_berry_skewer
+조합대 (본전) | kaleidoscope_cookery:raw_meatball | 46.67 | 46.67 | +0% | kaleidoscope_cookery:raw_meatball
+조합대 (본전) | kaleidoscope_cookery:sweet_berry_skewer | 13.00 | 13.00 | +0% | kaleidoscope_cookery:sweet_berry_skewer
+조합대 (본전) | farmersdelight:fruit_salad | 66.00 | 66.00 | +0% | farmersdelight:fruit_salad
+조합대 (본전) | farmersdelight:honey_cookie | 12.00 | 12.00 | +0% | farmersdelight:honey_cookie
+조합대 (본전) | farmersdelight:kelp_roll | 31.00 | 31.00 | +0% | farmersdelight:kelp_roll
+조합대 (본전) | farmersdelight:melon_popsicle | 9.00 | 9.00 | +0% | farmersdelight:melon_popsicle
+조합대 (본전) | farmersdelight:pie_crust | 121.50 | 121.50 | +0% | farmersdelight:pie_crust
+조합대 (본전) | farmersdelight:sweet_berry_cookie | 10.75 | 10.75 | +0% | farmersdelight:sweet_berry_cookie
+조합대 (본전) | farmersdelight:wheat_dough | 42.00 | 42.00 | +0% | farmersdelight:wheat_dough_from_egg
+조합대 (본전) | minecraft:cookie | 12.50 | 12.50 | +0% | minecraft:cookie
+조합대 (본전) | minecraft:pumpkin_pie | 12.00 | 12.00 | +0% | minecraft:pumpkin_pie
+조합대 (본전) | farmersdelight:barbecue_stick | 72.56 | 72.60 | +0% | farmersdelight:barbecue_stick
+조합대 (본전) | farmersdelight:hamburger | 120.91 | 121.31 | +0% | farmersdelight:hamburger
+조합대 (본전) | farmersdelight:bacon_sandwich | 85.91 | 86.31 | +0% | farmersdelight:bacon_sandwich
+조합대 (본전) | farmersdelight:mutton_wrap | 67.57 | 67.98 | +1% | farmersdelight:mutton_wrap
+조합대 (본전) | farmersdelight:chicken_sandwich | 52.47 | 52.91 | +1% | farmersdelight:chicken_sandwich
+잔치 한 접시 (본전) | farmersdelight:shepherds_pie | 41.63 | 41.62 | -0% | 잔치 farmersdelight:shepherds_pie_block ÷ 4 + minecraft:bowl
+잔치 한 접시 (본전) | farmersdelight:roast_chicken | 48.25 | 48.25 | +0% | 잔치 farmersdelight:roast_chicken_block ÷ 4 + minecraft:bowl
+잔치 한 접시 (블록째 팔면 보너스) | farmersdelight:gleaming_salad | 120.92 | 60.46 | -50% | 잔치 farmersdelight:gleaming_salad_block ÷ 4 + minecraft:bowl
+잔치 한 접시 (블록째 팔면 보너스) | farmersdelight:honey_glazed_ham | - | 34.08 | - | 잔치 farmersdelight:honey_glazed_ham_block ÷ 4 + minecraft:bowl
+잔치 한 접시 (블록째 팔면 보너스) | brewinandchewin:fiery_fondue | - | 39.30 | - | 잔치 brewinandchewin:fiery_fondue_pot ÷ 3 + minecraft:bowl
+잔치 한 접시 (블록째 팔면 보너스) | farmersdelight:stuffed_pumpkin | 21.50 | 23.05 | +7% | 잔치 farmersdelight:stuffed_pumpkin_block ÷ 4 + minecraft:bowl
+조합대 (광물, 그대로) | farmersdelight:gleaming_salad_block | 479.67 | 239.83 | -50% | farmersdelight:gleaming_salad_block
+조합대 (광물, 그대로) | kaleidoscope_cookery:golden_salad | 6009.67 | 3004.83 | -50% | kaleidoscope_cookery:golden_salad
+조합대 (광물, 그대로) | minecraft:golden_apple | 2450.00 | 1225.00 | -50% | minecraft:golden_apple
+조합대 (광물, 그대로) | minecraft:golden_carrot | 286.67 | 143.33 | -50% | minecraft:golden_carrot
+조합대 | farmersdelight:bacon_and_eggs | 63.00 | 63.00 | +0% | farmersdelight:bacon_and_eggs
+조합대 | farmersdelight:honey_glazed_ham_block | - | 134.30 | - | farmersdelight:honey_glazed_ham_block
+조합대 | farmersdelight:rice_roll_medley_block | 342.00 | 342.00 | +0% | farmersdelight:rice_roll_medley_block
+조합대 | kaleidoscope_cookery:caterpillar_skewer | - | 20.50 | - | kaleidoscope_cookery:caterpillar_skewer
+조합대 | kaleidoscope_cookery:cold_style_sashimi | 164.00 | 164.00 | +0% | kaleidoscope_cookery:cold_style_sashimi
+조합대 | kaleidoscope_cookery:desert_style_sashimi | 165.00 | 165.00 | +0% | kaleidoscope_cookery:desert_style_sashimi
+조합대 | kaleidoscope_cookery:end_style_sashimi | 179.00 | 179.00 | +0% | kaleidoscope_cookery:end_style_sashimi
+조합대 | farmersdelight:cod_roll | 62.00 | 62.00 | +0% | farmersdelight:cod_roll
+조합대 | farmersdelight:salmon_roll | 62.00 | 62.00 | +0% | farmersdelight:salmon_roll
+조합대 | brewinandchewin:ham_and_cheese_sandwich | - | 99.95 | - | brewinandchewin:ham_and_cheese_sandwich
+조합대 | farm_and_charm:farmers_breakfast | 102.41 | 102.98 | +1% | farm_and_charm:farmers_breakfast
+조합대 | farmersdelight:stuffed_potato | 48.17 | 48.67 | +1% | farmersdelight:stuffed_potato
+조합대 | farmersdelight:egg_sandwich | 12.91 | 13.31 | +3% | farmersdelight:egg_sandwich
+정한 값 | kaleidoscope_cookery:caterpillar | - | 20.00 | - | 같은 값: kaleidoscope_cookery:lettuce
+정한 값 | kaleidoscope_cookery:dark_cuisine | - | 1.00 | - | 요리에 실패하면 나오는 것
+정한 값 | kaleidoscope_cookery:suspicious_stir_fry | - | 1.00 | - | 요리에 실패하면 나오는 것
+
+# 잔치 블록의 한 접시 = 블록 매입가 ÷ 접시 수 + 그릇을 되판 값 (6가지)
+farmersdelight:roast_chicken = farmersdelight:roast_chicken_block 159.70 ÷ 4 + minecraft:bowl 0.50 → 40.43 G (요리사 48.25)
+farmersdelight:stuffed_pumpkin = farmersdelight:stuffed_pumpkin_block 90.20 ÷ 4 + minecraft:bowl 0.50 → 23.05 G
+farmersdelight:honey_glazed_ham = farmersdelight:honey_glazed_ham_block 134.30 ÷ 4 + minecraft:bowl 0.50 → 34.08 G
+farmersdelight:shepherds_pie = farmersdelight:shepherds_pie_block 149.25 ÷ 4 + minecraft:bowl 0.50 → 37.81 G (요리사 41.62)
+farmersdelight:gleaming_salad = farmersdelight:gleaming_salad_block 239.83 ÷ 4 + minecraft:bowl 0.50 → 60.46 G
+brewinandchewin:fiery_fondue = brewinandchewin:fiery_fondue_pot 116.41 (돌려받는 minecraft:cauldron · minecraft:bone 1160.50 뺌) ÷ 3 + minecraft:bowl 0.50 → 39.30 G
