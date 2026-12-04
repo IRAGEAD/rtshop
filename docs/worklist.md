@@ -1846,3 +1846,15 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - CR-1 더 물음 (12-04 23:19) "프리즈 로그를 어디서 확인해?" — 답 (23:2x): 게임(클라이언트)이 적는다 — 서버 폴더가 아니라 게임 폴더의
   logs/rtshop-freeze.log (CurseForge: 내 모드팩 → RT1 - 2 우클릭 → 폴더 열기 → logs, 보통 C:\Users\<이름>\curseforge\minecraft\Instances\RT1 - 2\logs).
   게임을 켤 때 "멈춤 기록기 켜짐" 한 줄, 5초 넘게 멈추면 기록, 풀리면 "풀림" 한 줄. 4 MB 를 넘으면 rtshop-freeze.log.old 로. 멈췄을 때의 파일과 logs 의 latest.log · debug.log 를 보내 달라고 함.
+- CR-1 기록 받음 (12-04 23:21) rtshop-freeze.log + 게임 latest.log ("debug 파일은 찾지 못했어.") — 분석 (23:3x):
+  ① 11~15초 멈춤 5번 (21:24 · 21:25 · 21:51 두 번 · 22:40) = RT Shop 탓: 상점 편집기 저장 · /rtshop reload → ShopServer.reload 가
+     RecipeRules.applyAndSync 와 ItemPolicy.afterShops 에서 PlayerList.reloadResources() 를 두 번 → 접속한 모든 게임이 데이터팩 동기화 2번
+     (JEI 를 처음부터 두 번 다시 켬 3.5~7초씩 + TaCZ 총 팩 · Iron's 주문 설정). 멈춘 때 화면은 ShopEditScreen(4) · ChatScreen(1).
+     → 3.94.14: 조합법이 실제로 바뀐 때만 · 한 번만 보낸다 (전/후 조합법 비교: 같은 객체 또는 같은 네트워크 내용이면 같음).
+  ② 23:18 완전히 굳음 (풀림 없음, 로그 끝) = Epic Fight 20.14.17 버그: SPChangeLivingMotion → ConcurrentLinkAnimation 이 시간 % 0 = NaN →
+     AnimationClip.getPoseInTime 의 이진 찾기 while 이 NaN 이면 끝나지 않음 (TransformSheet.getInterpolationInfo 도 같음, 최신 20.15.2 에도 그대로).
+     → 3.94.14: 믹스인으로 두 곳의 시간이 NaN · 무한이면 0 으로 (Epic Fight 가 없으면 건너뜀).
+  ③ PC 가상 메모리(커밋) 바닥: 남은 것 26.9 GB(20:32) → 8.7 → 6.0 → 2.2 → 0.9 → 0.5 GB(23:18) / 65.5 GB (RAM 61.6 + 페이지 파일 약 4 GB),
+     RAM 은 16 GB 남음. 게임 힙 잡은 것 8.5 → 14.9 GB (최대 16 GB), 나머지는 같은 PC 의 서버 · 다른 프로그램. 0 이 되면 크래시 보고서 없이 꺼지거나 PC 가 굳을 수 있음.
+     → 사용자에게 권함: 페이지 파일 16~32 GB · 게임 메모리 16 → 12 GB · 서버 -Xmx 확인 · 창 모드(최대화) · hs_err_pid*.log 있으면 보내기.
+  접속할 때 13.2초 = JEI 시작 + 서버 조합법 받고 다시 시작(정상) · DH 데이터베이스 6.7초 — RT Shop 과 무관.
