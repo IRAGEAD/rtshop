@@ -154,7 +154,7 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   기본 B&C 퐁뒤 = 3접시 +그릇 −가마솥 −뼈): 한 접시 = (블록 매입가 − 돌려받는 것) ÷ 수 + 그릇을 되판 값 — 돌려받는 것은 블록 값에 든 값(사는 값 × (1 + 손요리 마진)과 그냥 판 값 중 큰 쪽;
   가마솥은 상점에 없어 그냥 판 값이 0 이라 빼지 않으면 접시로 가마솥 값까지 받고 가마솥도 남았다), 블록에 본전 값이 있으면 한 접시도 (본전 − 돌려받는 것) ÷ 수 + 그릇을 사는 값. 접시에 조합법이 있으면 그대로.
   pricing.json 8판(PricingConfig.writeCk7: cookEvenCrafting · priceSameAs · failedDishes · feastServingPricing · feastServings — 없을 때만 적음).
-  /rtshop export 의 **cook_profit.txt** = ShopLoader.cookProfit / cookProfitLines (갈래: 조리 도구 · 화로 · 조합대(본전) · 잔치 한 접시(본전 · 블록째 보너스) · 조합대(광물) …, 재료를 산 값 · 요리사가 받는 값 · 이익).
+  /rtshop export 의 **cook_profit.txt** = ShopLoader.cookProfit / cookProfitLines (갈래: 조리 도구 · 화로 · 조합대(본전) · 잔치 한 접시(본전 · 블록째 보너스) · 조합대(금, 그대로) …, 재료를 산 값 · 요리사가 받는 값 · 이익).
   '재료를 산 값' = 지금 상점 항목에서 실제로 살 수 있는 것만 사고(식당 메뉴 포함), 나머지는 직접 만드는 가장 싼 길 — purchaseCostsMin 의 relax 를 모든 아이템으로
   (purchaseCosts 는 처음 값이 정해진 길을 다시 낮추지 않아, 가격표에 없는 KC 소를 채운 반죽을 F&C 반죽 · 닭 부위 · 당근 36.27 G 대신 75.33 G 로 셈해 삼사가 −17% 로 보였다 — 실제로는 +73%;
   ShopLoader.cookCostDiag 가 손해가 보일 때 값 셈 때 · 지금의 재료를 시험 기록에 적는다). 본전 값 자체는 경제 점검과 같은 셈(relax = 음식 · 가공품)이라 가장 싼 길보다 조금 높을 수 있다 — 시험은 손해만 본다.
