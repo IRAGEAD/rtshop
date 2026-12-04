@@ -141,7 +141,10 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   조합대 음식 34 모두 적자(가운데 −49%) — 3.94.7 GA-5 「조합대 음식 = 재료를 그냥 판 값」 + 3.88 「조합대 음식엔 요리사 보너스 없음」. (반죽 · 다진 고기 같은 중간 재료는 상인이 팔지 않는다 — 값 셈의 '올린 값'은 안쪽 값일 뿐.)
   사용자 고름 (11:3x): ① 「요리사만 본전」 ② 「제값으로」(조합법이 없어 자리값 300 이 남던 잔치 한 접시 5 · 실패 요리 2 · 애벌레). 조합대 음식의 이익은 0 — 이익을 원하면 고르게 물어 둠(사서 바로 만들어 팔기만 해도 불어나는 길).
   ① `ShopLoader.applyCookEven`(GA-5 다음, cheapest): p.instant 음식마다 가장 싼 조합대 조합법의 재료를 사는 값(supply · refunds, 마진 없음)과 모든 길(flex 빼고) 가운데 가장 싼 값의 작은 쪽 = Price.cookEven.
-  광물(MINERAL_TAGS = forge:ingots · nuggets · gems · raw_materials · ores 와 그것으로만 채우는 칸이 있는 조합대 결과물, 4단계)로 만드는 조합법은 빼서 황금 사과 · 당근 · 샐러드는 그대로(lastCookEvenMineral).
+  금(MINERAL_TAGS = forge:ingots/gold · nuggets/gold · storage_blocks/gold · raw_materials/gold · ores/gold + MINERAL_ITEMS, 그것으로만 채우는 칸이 있는 조합대 결과물, 4단계)으로 만드는 조합법은 빼서
+  황금 사과 · 당근 · 샐러드 · 반짝이 샐러드는 그대로(lastCookEvenMineral). 철 · 보석까지 넣었더니 빈 양동이 → 우유 양동이 → forge:milk 로 번져 파이 껍질 · 셰퍼드 파이까지 빠졌다.
+  값 셈의 '살 수 있는 것'은 `realSupply` — 식당이 요리 · 음료 칸을 맡으면(Restaurant.takesDishes) 그 칸에만 있는 음식은 살 수 없는 것으로 (supply 는 식당이 끄기 전 값이라 익힌 베이컨 · 생선 조각을
+  2배 값에 사는 것으로 셈해 본전 값이 경제 점검보다 높았고, 굽기 상한(applyBakeCap · buyRoutes)도 사지 못하는 KC 삼사 속을 상인 값으로 셈해 −17% 였다).
   Price.price ≥ cookEven + 1. `Restaurant.build`: 그 품목의 식당 매입가 = cookEven (Entry.cookEven, 서버에만), 판매가 ≥ cookEven + 1. `ShopServer.sellUnit · sellUnitWith(…, discountPct) · jobSellMultiplier`:
   cookEven 품목은 직업 · 칭호 보너스 없이 × (1 − 단골 할인%) — 할인받아 산 재료 값과 같게. 식품 상인은 그대로(누구에게나 재료를 그냥 판 값).
   EconomyAudit: sellEff 에 단골 할인, B 에 「요리사 본전 (CK-7 ①)」 허용(재료 값의 2% + 0.05 G — 그릇을 되팔 때의 칭호 효과 · 반올림), C 의 sellBase 는 cookEven 식당 품목을 뺌(요리사가 아닌 사람의 값),

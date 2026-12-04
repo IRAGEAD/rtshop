@@ -2758,8 +2758,12 @@ public final class ShopLoader {
     /** 같은 값 · 실패 요리로 값을 정한 것: 아이템 → 매입가. */
     public static final Map<String, Double> lastSameAsForTest = new java.util.concurrent.ConcurrentHashMap<>();
 
-    /** 금 · 철 같은 광물 — 이것으로 만드는 음식은 요리사 본전에서 뺀다 (사용자 12-04 11:3x 「금으로 만드는 황금 사과 · 당근 · 샐러드는 그대로」). */
-    static final String[] MINERAL_TAGS = {"forge:ingots", "forge:nuggets", "forge:gems", "forge:raw_materials", "forge:ores"};
+    /**
+     * 금 — 이것으로 만드는 음식은 요리사 본전에서 뺀다 (사용자 12-04 11:3x 「금으로 만드는 황금 사과 · 당근 · 샐러드는 그대로」).
+     * 철 · 보석까지 넣으면 빈 양동이(철) → 우유 양동이 → 우유 꼬리표로 번져 파이 껍질 · 셰퍼드 파이까지 빠졌다 (그릇은 돌려받는다).
+     */
+    static final String[] MINERAL_TAGS = {"forge:ingots/gold", "forge:nuggets/gold", "forge:storage_blocks/gold", "forge:raw_materials/gold", "forge:ores/gold"};
+    static final String[] MINERAL_ITEMS = {"minecraft:gold_ingot", "minecraft:gold_nugget", "minecraft:gold_block", "minecraft:raw_gold"};
 
     /**
      * 3.94.13 (CK-7 ② 「제값으로」): 조합법이 없어 자리값(300 G, 식당 165 G)이 남던 음식 — 애벌레는 상추와 같은 값(priceSameAs),
@@ -2898,9 +2902,9 @@ public final class ShopLoader {
         }
     }
 
-    /** 광물 꼬리표의 아이템 + 그것으로만 채워지는 재료 칸이 있는 조합대 조합법의 결과물 (금 주괴 → 황금 사과 → 황금 샐러드, 4 단계까지). */
+    /** 금 + 그것으로만 채워지는 재료 칸이 있는 조합대 조합법의 결과물 (금 주괴 → 황금 사과 → 황금 샐러드, 4 단계까지). */
     private static Set<String> mineralItems(RecipeScan.Scan scan, List<RecipeSolver.Recipe> usable) {
-        Set<String> m = new HashSet<>();
+        Set<String> m = new HashSet<>(List.of(MINERAL_ITEMS));
         for (String t : MINERAL_TAGS) {
             try {
                 m.addAll(scan.env.tagItems(t));
