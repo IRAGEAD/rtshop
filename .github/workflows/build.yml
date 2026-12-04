@@ -605,6 +605,9 @@ jobs:
               echo "== $J"; unzip -l "$J" | grep -iE "\.class" | grep -iE "ranged_weapon|rangedweapon" | awk '{print $4}' | head -n 80
               rm -rf /tmp/rwa/x && mkdir -p /tmp/rwa/x && (cd /tmp/rwa/x && unzip -q -o "$GITHUB_WORKSPACE/$J" '*ranged_weapon*' '*.mixins.json' 'fabric.mod.json' 'META-INF/mods.toml' 2>/dev/null || true)
               find /tmp/rwa/x -name '*.json' -o -name '*.toml' | head -n 20 | while read F; do echo "--- $F"; head -c 1500 "$F"; echo; done
+              for C in $(find /tmp/rwa/x -name 'ScalingUtil*.class' -o -name 'EntityAttributes_RangedWeapon*.class' -o -name 'ArrowExtension*.class' -o -name 'RangedConfig.class'); do
+                echo "######## FULL $C"; javap -p -c -constants "$C" 2>&1 | head -n 400
+              done
               find /tmp/rwa/x -name '*.class' | grep -iE "mixin|Bow|Crossbow|Ranged|Projectile|Shoot|Arrow" | head -n 30 | while read C; do
                 echo "######## $C"; javap -p -c "$C" 2>&1 | grep -vE "^\s+[0-9]+: (aload|iload|fload|dload|astore|istore|fstore|dstore|dup|pop|return|areturn|ireturn|freturn|nop|iconst|fconst|dconst|aconst)" | head -n 160
               done
