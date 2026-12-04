@@ -3014,11 +3014,16 @@ public final class ShopLoader {
         Map<String, Double> sellV = sellSupply(out.prices, ratio);
         Map<String, Double> buy = supply(out.prices);
         Set<String> craftable = new HashSet<>();
+        Map<String, Double> pcost = new HashMap<>(buy);
         if (scan != null) {
             for (RecipeSolver.Recipe r : scan.recipes) {
                 for (RecipeSolver.Out o : r.outputs) {
                     craftable.add(o.item);
                 }
+            }
+            if (scan.env != null) {
+                RecipeSolver.setRefunds(refunds(out.prices, pc));
+                pcost = RecipeSolver.purchaseCosts(buy, inGameRecipes(scan), scan.env, new RecipeSolver.Config());
             }
         }
         for (Feast f : feasts(pc)) {
@@ -3027,25 +3032,29 @@ public final class ShopLoader {
             if (bp == null || sp == null || bp == sp || sp.explicitPrice || sp.fixedSell || craftable.contains(f.serving())) {
                 continue;
             }
-            double left = 0;   // 다 떠 내면 돌려받는 것 (퐁뒤의 가마솥 · 뼈): 블록 값에서 뺀다 — 빼지 않으면 가마솥 값을 접시로 받고 가마솥도 남는다
+            // 다 떠 내면 돌려받는 것 (퐁뒤의 가마솥 · 뼈): 블록 값에서 뺀다 — 빼지 않으면 가마솥 값을 접시로 받고 가마솥도 남아 다시 쓴다.
+            // 블록 값에 든 그것의 값은 사는 값(+ 손요리 마진) 또는 그냥 팔 때의 값 — 큰 쪽을 뺀다 (접시를 모아 팔아 블록보다 남지 않게)
+            double left = 0, leftBuy = 0;
             for (String lo : f.leftovers()) {
-                left += sellV.getOrDefault(lo, 0.0);
+                double b = pcost.getOrDefault(lo, 0.0);
+                leftBuy += b;
+                left += Math.max(sellV.getOrDefault(lo, 0.0), b * (1.0 + pc.handCookedMargin));
             }
-            double blockSell = (bp.sellUnit >= 0 ? bp.sellUnit : bp.price * ratio) - left;
-            if (blockSell <= 0) {
-                continue;
-            }
+            double blockSell = Math.max(0, (bp.sellUnit >= 0 ? bp.sellUnit : bp.price * ratio) - left);
             double bowlSell = f.container() == null ? 0 : sellV.getOrDefault(f.container(), 0.0);
-            double bowlBuy = f.container() == null ? 0 : buy.getOrDefault(f.container(), bowlSell);
+            double bowlBuy = f.container() == null ? 0 : buy.getOrDefault(f.container(), pcost.getOrDefault(f.container(), bowlSell));
             double unit = blockSell / f.servings() + bowlSell;
+            if (unit <= 0) {
+                unit = 0.01;
+            }
             sp.sellUnit = unit;
             sp.instant = true;
             sp.handMade = false;
             sp.cookable = false;
             sp.dynamicFood = false;
-            sp.cost = bp.cost > left ? (bp.cost - left) / f.servings() + bowlBuy : -1;
+            sp.cost = bp.cost > leftBuy ? (bp.cost - leftBuy) / f.servings() + bowlBuy : -1;
             sp.basis = "잔치 " + f.block() + " ÷ " + f.servings() + (f.container() == null ? "" : " + " + f.container());
-            sp.cookEven = bp.cookEven > left ? (bp.cookEven - left) / f.servings() + bowlBuy : -1;
+            sp.cookEven = bp.cookEven > leftBuy ? (bp.cookEven - leftBuy) / f.servings() + bowlBuy : -1;
             if (sp.cookEven > 0 && sp.cookEven <= unit + 0.01) {
                 sp.cookEven = -1;
             }
