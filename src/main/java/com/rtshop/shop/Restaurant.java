@@ -214,6 +214,19 @@ public final class Restaurant {
 
     private static final String EMPTY_NOTE = "rtshop.restaurant.empty";
 
+    /**
+     * 3.94.13 (CK-7): 식당이 식품 상인의 요리 · 음료를 맡는가 (install 이 식품 상인의 그 칸을 '팔지 않음'으로 바꾼다).
+     * 그러면 값 셈에서 그 칸의 음식은 상인에게서 살 수 없는 것으로 본다 (ShopLoader.realSupply).
+     */
+    public static boolean takesDishes() {
+        try {
+            Config c = config();
+            return c.enabled && !c.sourceSellsDishes && c.categories.contains("dish");
+        } catch (Throwable t) {
+            return true;
+        }
+    }
+
     /** 이 모드가 만든 식당 상점인가 (같은 이름의 상점 파일을 직접 만들어 둔 경우는 일반 상점으로 둔다). */
     public static boolean is(ShopData d) {
         return d != null && ID.equals(d.id) && EMPTY_NOTE.equals(d.emptyNote);

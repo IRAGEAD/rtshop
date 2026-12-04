@@ -1851,6 +1851,24 @@ public final class ShopLoader {
     }
 
     /**
+     * 3.94.13 (CK-7): 게임에서 정말 상인에게서 살 수 있는 일반 아이템의 가장 싼 값. 식당이 요리 · 음료 칸을 맡으면(Restaurant.takesDishes)
+     * 식품 상인은 그 칸의 음식(손질한 재료 · 익힌 재료 · 반죽 속 등)을 팔지 않는다 — 그런 것은 산 재료로 직접 만드는 값으로 센다.
+     * (supply 는 식당이 그 칸을 끄기 전의 값이라, 사지 못하는 싼 중간 재료로 굽기 음식 · 요리사 본전 값을 낮게 셈했다 — KC 삼사 −17%.)
+     */
+    static Map<String, Double> realSupply(Map<String, Price> prices) {
+        Map<String, Double> m = supply(prices);
+        if (!Restaurant.takesDishes()) {
+            return m;
+        }
+        for (Price p : prices.values()) {
+            if (isPlain(p.stack) && (p.dynamicFood || p.stack.isEdible()) && !p.rawStock) {
+                m.remove(itemId(p.stack));
+            }
+        }
+        return m;
+    }
+
+    /**
      * 운영자가 조합법 편집기(/rtshop recipes)에서 막은 조리법인가: 그 조리법 하나(ID) · 그 모드 전부(mod:) · 그 아이템을 만드는 것 전부(item:).
      * 막힌 조리법으로는 만들 수 없으므로 음식 매입가의 기준("남은 조리법 가운데 가장 비싼 것")에서 뺀다 (C-6).
      */
@@ -2249,7 +2267,7 @@ public final class ShopLoader {
         List<RecipeSolver.Recipe> usable = inGameRecipes(scan);
         Map<String, List<RecipeSolver.Recipe>> makers = byOutput(scan, Set.of());
         RecipeSolver.setRefunds(refunds(prices, pc));
-        Map<String, Double> sup = supply(prices);
+        Map<String, Double> sup = realSupply(prices);   // 3.94.13: 정말 살 수 있는 것만
         cheapSupplyIgnoring(sup, raised);
         // 3.88 경제 A 가: 손질한 음식 재료는 사는 값과 직접 손질하는 값 가운데 싼 쪽
         Map<String, Double> pcost = pc.trueIntermediateCost ? RecipeSolver.purchaseCostsMin(sup, usable, scan.env, cfg, trueCostItems(prices, scan.result))
@@ -2817,17 +2835,7 @@ public final class ShopLoader {
         RecipeSolver.setRefunds(refunds(out.prices, pc));
         // 실제로 상인에게서 살 수 있는 것만: 요리 · 음료 칸의 음식은 식당이 만들면 식품 상인이 팔지 않는다 (Restaurant.install) — 그런 재료(익힌 베이컨 ·
         // 달걀 프라이 · 생선 조각 …)는 산 재료로 직접 만드는 값으로 (경제 점검의 '사서 만들어 팔기'와 같은 셈)
-        Map<String, Double> sup = new HashMap<>();
-        for (Price p : out.prices.values()) {
-            if (!p.buyableSomewhere || !isPlain(p.stack) || p.price <= 0) {
-                continue;
-            }
-            if ((p.dynamicFood || p.stack.isEdible()) && !p.rawStock) {
-                continue;
-            }
-            sup.merge(itemId(p.stack), (double) p.price, Math::min);
-        }
-        Map<String, Double> pcost = RecipeSolver.purchaseCostsMin(sup, usable, scan.env, cfg, trueCostItems(out));
+        Map<String, Double> pcost = RecipeSolver.purchaseCostsMin(realSupply(out.prices), usable, scan.env, cfg, trueCostItems(out));
         Set<String> mineral = mineralItems(scan, usable);
         for (Price p : out.prices.values()) {
             if (!p.instant || !isPlain(p.stack) || !p.sellableSomewhere || p.fixedSell || !(p.dynamicFood || p.stack.isEdible())) {
@@ -3027,7 +3035,7 @@ public final class ShopLoader {
         }
         double ratio = pc.sellRatio > 0 ? pc.sellRatio : 0.5;
         Map<String, Double> sellV = sellSupply(out.prices, ratio);
-        Map<String, Double> buy = supply(out.prices);
+        Map<String, Double> buy = realSupply(out.prices);
         Set<String> craftable = new HashSet<>();
         Map<String, Double> pcost = new HashMap<>(buy);
         if (scan != null) {
@@ -3112,7 +3120,7 @@ public final class ShopLoader {
         RecipeSolver.Config cfg = new RecipeSolver.Config();
         cfg.flatExtra.putAll(pc.flatExtra);
         RecipeSolver.setRefunds(refunds(out.prices, pc));
-        Map<String, Double> sup = supply(out.prices);
+        Map<String, Double> sup = realSupply(out.prices);   // 3.94.13: 식당이 맡아 식품 상인이 팔지 않는 요리 칸 음식은 직접 만드는 값으로
         cheapSupplyIgnoring(sup, out.raisedIntermediates);   // 반죽 · 손질한 고기는 상점가(올려 둔 값) 대신 직접 만드는 값으로
         Map<String, Double> pcost = pc.trueIntermediateCost ? RecipeSolver.purchaseCostsMin(sup, inGameRecipes(scan), scan.env, cfg, trueCostItems(out))
                 : RecipeSolver.purchaseCosts(sup, inGameRecipes(scan), scan.env, cfg);
@@ -3747,7 +3755,7 @@ public final class ShopLoader {
 
         /** 재료를 모두 사서 만들어 팔아도 손해가 없어야 하는 갈래인가 (광물로 만드는 조합대 음식 · 값을 모르는 것은 빼고). */
         public boolean guarded() {
-            return cost > 0 && (kind.equals(KIND_TOOL) || kind.equals(KIND_EVEN) || kind.equals(KIND_FURNACE) || kind.equals(KIND_FEAST));
+            return cost > 0 && (kind.equals(KIND_TOOL) || kind.equals(KIND_EVEN) || kind.equals(KIND_FURNACE) || kind.equals(KIND_FEAST) || kind.equals(KIND_TABLE));
         }
     }
 
