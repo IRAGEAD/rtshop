@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-12-03 밤 — 3.94.12 까지 배포: 염색한 태클 박스 · 셰이커로 마을 잔에 따르기 · 게임 멈춤 기록기 · 칵테일 효과 1/6 + 악용 막기 / 3.94.11: 보스 장비가 상점에 올랐다 빠졌다 하던 것)
+# 이어받기 안내 (2026-12-04 낮 — 3.94.13 까지 배포: 요리사가 조합대 음식을 팔면 본전 · 잔치 한 접시 · 실패 요리 · 애벌레 제값 · B&C 음식을 상인이 모두 사 줌 / 3.94.12: 태클 박스 · 셰이커 · 멈춤 기록기 · 칵테일)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -27,7 +27,10 @@
 - 보조 에이전트는 쓰지 마. 칭호 패시브 수치 상향은 취소된 요청이야.
 
 [지금 상태]
-- 배포된 것은 3.94.12 까지야 (main · v5). **3.94.7 부터 네트워크 판이 26 이라 서버와 모든 사람의 RT Shop 이 같은 판이어야 접속돼** (옛 판이면 들어올 때 바로 알려 줌).
+- 배포된 것은 3.94.13 까지야 (main · v5). **3.94.7 부터 네트워크 판이 26 이라 서버와 모든 사람의 RT Shop 이 같은 판이어야 접속돼** (옛 판이면 들어올 때 바로 알려 줌).
+  3.94.13 = 내 요청 "요리사가 아직도 적자가 나는 것 같은데" · "재료를 모두 상인에게서 구매해서 판매할 때 기준으로 이익이 나는 것이 맞아?" → 조리 도구 · 화로 요리는 이익, 조합대 음식 34가지만 적자였음 →
+  내가 고른 「요리사만 본전」(요리사가 식당에 팔면 재료를 산 값, 금으로 만드는 음식은 그대로) · 「제값으로」(잔치 한 접시 = 블록 ÷ 접시 수 + 그릇, 실패한 요리 1 G, 애벌레 = 상추) /
+  내 요청 "brewin' and chewin' 모드의 음식들이 상인들에게서 구매와 판매가 모두 막혀 있어" → 김치 · 육포 · 피클 · 피자 조각 · 샌드위치 · 퐁뒤 같은 B&C 음식 9가지가 어느 상점에도 없던 것 — 모두 식품 상인이 사 줌.
   3.94.12 = 내 요청 "tackle box가 마을에 깔리지 않아"(염색한 16색도) · "마을 안에서 쉐이커를 들고 컵에 우클릭했을 때 칵테일이 따라지지 않는 문제" ·
   "게임 크래시 문제"(서버 로그로 본 것: 크래시가 아니라 게임 쪽 멈춤 → 멈추면 게임 폴더 logs/rtshop-freeze.log 에 그 순간을 적는 기록기, 아직 까닭은 못 찾음 — 다음 멈춤 기록을 받아 본다) ·
   "칵테일들의 효과도 조정" → 내가 고른 「② 시간 1/6 + 센 것 약하게」 · 음파 「한 번에 20 까지」(config/rtshop/drinks.json) + 악용 4가지 막기.
@@ -91,7 +94,7 @@
 ## 2. 저장소와 올리는 법
 
 - 저장소: GitHub `IRAGEAD/rtshop` (Forge 1.20.1 모드 "RT Shop"). 배포 가지 **main** (v5 는 main 과 같게 맞춰 둠).
-- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만, 3.92.0 = v5-next44, 3.92.1 = v5-next45, 3.92.2 = v5-next46, 3.93.0 = v5-next47, 3.93.1 = v5-next48, 3.93.2 = v5-next49, 3.94.0 = v5-next50, 3.94.1 = v5-next51, 3.94.2 = v5-next52, 3.94.3 = v5-next53, 3.94.4 = v5-next54, 3.94.5 = v5-next55, 3.94.6 = v5-next56, 3.94.7 = v5-next57, 3.94.8 = v5-next58, 3.94.9 = v5-next59, 3.94.10 = v5-next60, 3.94.11 = v5-next61, 3.94.12 = v5-next62 → 다음은 v5-next63. v5-next59-bc · v5-next60-bc 는 Brewin' And Chewin' 시험용 가지(모드팩 시험 결과를 ci-fullpack-bc 에 올림 — main 에 합치지 않음) v5-test-noextra 는 비교 시험용 가지 — main 에 합치지 않는다).
+- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만, 3.92.0 = v5-next44, 3.92.1 = v5-next45, 3.92.2 = v5-next46, 3.93.0 = v5-next47, 3.93.1 = v5-next48, 3.93.2 = v5-next49, 3.94.0 = v5-next50, 3.94.1 = v5-next51, 3.94.2 = v5-next52, 3.94.3 = v5-next53, 3.94.4 = v5-next54, 3.94.5 = v5-next55, 3.94.6 = v5-next56, 3.94.7 = v5-next57, 3.94.8 = v5-next58, 3.94.9 = v5-next59, 3.94.10 = v5-next60, 3.94.11 = v5-next61, 3.94.12 = v5-next62, 3.94.13 = v5-next63 → 다음은 v5-next64. v5-next59-bc · v5-next60-bc · v5-next63-bc 는 Brewin' And Chewin' 시험용 가지(모드팩 시험 결과를 ci-fullpack-bc 에 올림 — main 에 합치지 않음) v5-test-noextra 는 비교 시험용 가지 — main 에 합치지 않는다).
   시험이 다 통과하면 `git fetch origin main && git merge-base --is-ancestor FETCH_HEAD HEAD && git push origin HEAD:main` (main 이 조상인지 먼저 확인), 그다음 `git push origin HEAD:v5`.
 - 커밋 메시지 끝에는 그 세션이 알려 주는 귀속 줄(Co-Authored-By …, Claude-Session …)을 붙입니다.
 - **시험(CI)**: `.github/workflows/build.yml` — build(기본 서버·클라이언트 자체 점검, 약 12분) · integration · inspect · fullpack(모드팩 전체에서 점검 + 스크린샷, 약 30~40분).
@@ -132,6 +135,28 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(12-04 낮) 3.94.13 — CK-7 요리사 본전 · 잔치 한 접시 / BC-2 B&C 음식** (worklist 「12-04 낮 요청」, 작업 가지 v5-next63 · 시험 가지 v5-next63-bc → ci-fullpack-bc, 시험 Test39413).
+  사용자 11:17 "요리사가 아직도 적자가 나는 것 같은데, 한번 확인해줘." · 11:41 "요리사가 재료를 모두 상인에게서 구매해서 판매할 때 기준으로 이익이 나는 것이 맞아? 지금은 계속해서 적자가 나는 것 같아."
+  → 모드팩 시험(run 47126784408)의 식당 269가지를 '재료를 모두 상인에게서 산 값'으로 다시 셈: 조리 도구 요리 219 모두 이익(가운데 +78%, 가장 적은 것 +27%) · 화로 음식 16 모두 이익(+10~21%) ·
+  조합대 음식 34 모두 적자(가운데 −49%) — 3.94.7 GA-5 「조합대 음식 = 재료를 그냥 판 값」 + 3.88 「조합대 음식엔 요리사 보너스 없음」. (반죽 · 다진 고기 같은 중간 재료는 상인이 팔지 않는다 — 값 셈의 '올린 값'은 안쪽 값일 뿐.)
+  사용자 고름 (11:3x): ① 「요리사만 본전」 ② 「제값으로」(조합법이 없어 자리값 300 이 남던 잔치 한 접시 5 · 실패 요리 2 · 애벌레). 조합대 음식의 이익은 0 — 이익을 원하면 고르게 물어 둠(사서 바로 만들어 팔기만 해도 불어나는 길).
+  ① `ShopLoader.applyCookEven`(GA-5 다음, cheapest): p.instant 음식마다 가장 싼 조합대 조합법의 재료를 사는 값(supply · refunds, 마진 없음)과 모든 길(flex 빼고) 가운데 가장 싼 값의 작은 쪽 = Price.cookEven.
+  광물(MINERAL_TAGS = forge:ingots · nuggets · gems · raw_materials · ores 와 그것으로만 채우는 칸이 있는 조합대 결과물, 4단계)로 만드는 조합법은 빼서 황금 사과 · 당근 · 샐러드는 그대로(lastCookEvenMineral).
+  Price.price ≥ cookEven + 1. `Restaurant.build`: 그 품목의 식당 매입가 = cookEven (Entry.cookEven, 서버에만), 판매가 ≥ cookEven + 1. `ShopServer.sellUnit · sellUnitWith(…, discountPct) · jobSellMultiplier`:
+  cookEven 품목은 직업 · 칭호 보너스 없이 × (1 − 단골 할인%) — 할인받아 산 재료 값과 같게. 식품 상인은 그대로(누구에게나 재료를 그냥 판 값).
+  EconomyAudit: sellEff 에 단골 할인, B 에 「요리사 본전 (CK-7 ①)」 허용(재료 값의 2% + 0.05 G — 그릇을 되팔 때의 칭호 효과 · 반올림), C 의 sellBase 는 cookEven 식당 품목을 뺌(요리사가 아닌 사람의 값),
+  computeEffectExclusions 는 본전 음식 길을 건너뜀(재료의 칭호 할인을 없애지 않게).
+  ② `applySameAsAndFailed`(applyRecipePricing 맨 앞): pricing.json priceSameAs(애벌레 = 상추) · failedDishes(다크 요리 · 수상한 볶음 1 G) → fixedSell · instant(보너스 없음). 애벌레 튀김 원가 301 → 상추 값 기준.
+  `applyFeastServings`(본전 다음): FD FeastBlock 반사(getServingItem(BlockState) · getMaxServings(), 접시의 craftRemainder = 그릇) + pricing.json feastServings("접시*수 +그릇 -다 떠 내면 돌려받는것",
+  기본 B&C 퐁뒤 = 3접시 +그릇 −가마솥 −뼈): 한 접시 = (블록 매입가 − 돌려받는 것) ÷ 수 + 그릇을 되판 값, 블록에 본전 값이 있으면 한 접시도 (본전 − 돌려받는 것) ÷ 수 + 그릇을 사는 값. 접시에 조합법이 있으면 그대로.
+  pricing.json 8판(PricingConfig.writeCk7: cookEvenCrafting · priceSameAs · failedDishes · feastServingPricing · feastServings — 없을 때만 적음).
+  /rtshop export 의 **cook_profit.txt** = ShopLoader.cookProfit / cookProfitLines (갈래: 조리 도구 · 화로 · 조합대(본전) · 잔치 한 접시(본전 · 블록째 보너스) · 조합대(광물) …, 재료를 산 값 · 요리사가 받는 값 · 이익).
+  시험 Test39413: 본전 값 · 식당 판매 실제 흐름(요리사 4개) · 케이크 직접 셈 · 금 음식 그대로 · 할인 · cook_profit 손해 0(조리 도구 · 화로 · 조합대(본전) · 잔치(본전)) · 잔치 한 접시 · 실패 요리 · 애벌레 · pricing.json 8판.
+  SelfTest 식당 점검은 본전 품목을 따로 셈 (idx 고를 때 cookEven 은 뺌).
+  **BC-2** 사용자 11:36 "지금 전체적으로 brewin' and chewin' 모드의 음식들이 상인들에게서 구매와 판매가 모두 막혀 있어." → 사용자 서버 로그(12-03 20:48, 3.94.11)에도 술통 술 16 · 치즈는 식품 상인에 오름.
+  그러나 B&C 음식 35가지 중 9가지(술통에서 익히는 김치 · 육포 · 피클 · 훈제 청어 · 코코아 퍼지 = brewinandchewin:fermenting 의 아이템 결과, 피자 · 키슈 조각, 햄 치즈 샌드위치, 퐁뒤 한 접시)가
+  어느 자동 규칙에도 맞지 않아 아무 상점에도 없었다 → food_bnc 조각에 규칙 셋 (술통 음식 · 퐁뒤 냄비 farmersdelight:cooking · 그 밖의 B&C 음식, 치즈 조각은 notTags brewinandchewin:cheese_wedges 로 빼서
+  식재료로 남김) + APPENDED food+food_bnc@2 (기존 서버의 food.json 에 한 번). 요리 · 술은 다른 모드 요리처럼 상인이 사 주기만 한다(파는 것은 식당 메뉴). 시험 가지 v5-next63-bc 가 B&C 음식을 하나씩 실제로 팔아 봄.
 - **(12-03 밤) 3.94.12 — TP-3 염색한 태클 박스도 마을에 · TP-4 셰이커 · CR-1 멈춤 기록기 · CT-1 칵테일** (worklist 「12-03 밤 요청」, 작업 가지 v5-next62, 시험 Test39412). 사용자 21:03 "그런데 tackle box가 마을에 깔리지 않아."
   까닭: Starcatcher 의 태클 박스는 기본 starcatcher:tackle_box 와 염색한 16색 tackle_box_<색>(white · lime · orange · red · gray · light_gray · black · brown · yellow · pink ·
   magenta · purple · blue · light_blue · cyan · green)이 따로 있는데, 3.94.7 TP-2 의 land.json castleZonePlaceable 줄 "starcatcher:*tackle_box" 는 기본 것만 맞았다
