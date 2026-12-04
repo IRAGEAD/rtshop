@@ -1058,6 +1058,9 @@ public final class ShopServer {
 
     /** 직업 판매 보너스: 어부는 수산물, 요리사는 손으로 조리한 요리, 광부는 캐낸 광석 · 원석 · 보석 (3.67.0). */
     public static double jobSellMultiplier(ServerPlayer player, ShopData.Entry entry) {
+        if (entry.cookEven) {
+            return cookEvenFactor(com.rtshop.rank.Ranks.effect(player, "buy_discount"));   // 3.94.13 (CK-7 ①): 요리사 본전
+        }
         if (noSellBonus(loaded, entry.stack)) {
             return 1.0;   // 3.94.8 (EC-1): 보증금 · 본전 품목
         }
@@ -1080,6 +1083,9 @@ public final class ShopServer {
      * (비싼 재료 요리일수록 보너스가 끝없이 커지던 것). 어부 · 광부 보너스와 칭호 효과는 그대로.
      */
     public static double sellUnit(ServerPlayer player, ShopData.Entry entry, double unit) {
+        if (entry.cookEven) {
+            return unit * cookEvenFactor(com.rtshop.rank.Ranks.effect(player, "buy_discount"));   // 3.94.13 (CK-7 ①): 요리사 본전
+        }
         if (noSellBonus(loaded, entry.stack)) {
             return unit;   // 3.94.8 (EC-1): 보증금 · 본전 품목은 보너스 없이
         }
@@ -1088,10 +1094,27 @@ public final class ShopServer {
     }
 
     /**
+     * 3.94.13 (CK-7 ① 「요리사만 본전」): 식당의 조합대 음식(매입가 = 재료를 모두 상인에게서 산 값)은 직업 · 칭호 보너스 없이,
+     * 칭호 '단골 할인'을 받는 사람은 그 할인만큼 덜 받는다 — 재료를 할인받아 샀으니 본전이 그만큼 낮다 (할인으로 사서 본전 값에 팔아 남지 않게).
+     */
+    public static double cookEvenFactor(double discountPct) {
+        return 1.0 - Math.max(0, Math.min(100, discountPct)) / 100.0;
+    }
+
+    /**
      * 3.94.8 (EC-1): sellUnit 의 셈을 보너스 크기를 직접 받아 한다 — 경제 점검(EconomyAudit)이 직업 · 칭호 보너스의 가장 큰 값으로 같은 셈을 하려고.
      * titlePct = 칭호 '장사 수완' 퍼센트.
      */
     public static double sellUnitWith(ShopLoader.Loaded l, ShopData.Entry entry, double unit, double fishSell, double oreSell, double dishSell, double titlePct) {
+        return sellUnitWith(l, entry, unit, fishSell, oreSell, dishSell, titlePct, 0);
+    }
+
+    /** 3.94.13 (CK-7): discountPct = 칭호 '단골 할인' 퍼센트 (요리사 본전 품목에만 쓰인다). */
+    public static double sellUnitWith(ShopLoader.Loaded l, ShopData.Entry entry, double unit, double fishSell, double oreSell, double dishSell, double titlePct,
+                                      double discountPct) {
+        if (entry.cookEven) {
+            return unit * cookEvenFactor(discountPct);
+        }
         if (noSellBonus(l, entry.stack)) {
             return unit;
         }

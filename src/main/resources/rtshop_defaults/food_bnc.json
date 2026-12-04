@@ -1,4 +1,9 @@
 {
+ "_설명": [
+  "Brewin' And Chewin' 의 음식 (3.94.10 BC-1 · 3.94.13 BC-2). 기본 food.json 에 덧붙는 조각 — 같은 match 의 규칙이 이미 있으면 건너뜁니다.",
+  "① 술통에서 따르는 술 → 「음료·주류」 ② 술통에서 익히는 음식(김치 · 육포 · 피클 · 훈제 청어 · 코코아 퍼지) ③ 조리 냄비로 만드는 것(불타는 퐁뒤 냄비 — 그릇으로 3접시)",
+  "④ 그 밖의 B&C 음식(피자 · 키슈 조각, 햄 치즈 샌드위치, 퐁뒤 한 접시) → 「요리」. 치즈 조각은 식재료라 빼고 (식품 상인이 식재료로 팝니다). 값은 모두 재료 값 기준."
+ ],
  "auto": [
   {
    "match": {
@@ -13,6 +18,57 @@
     ]
    },
    "category": "drink",
+   "formula": "fixed",
+   "price": 300,
+   "dynamic": true,
+   "looseSell": true
+  },
+  {
+   "match": {
+    "mods": [
+     "brewinandchewin"
+    ],
+    "recipeTypes": [
+     "brewinandchewin:fermenting"
+    ],
+    "classes": [
+     "food"
+    ]
+   },
+   "category": "dish",
+   "formula": "fixed",
+   "price": 300,
+   "dynamic": true,
+   "looseSell": true
+  },
+  {
+   "match": {
+    "mods": [
+     "brewinandchewin"
+    ],
+    "recipeTypes": [
+     "farmersdelight:cooking"
+    ]
+   },
+   "category": "dish",
+   "formula": "fixed",
+   "price": 300,
+   "dynamic": true,
+   "looseSell": true
+  },
+  {
+   "match": {
+    "mods": [
+     "brewinandchewin"
+    ],
+    "classes": [
+     "food"
+    ],
+    "notTags": [
+     "brewinandchewin:cheese_wedges"
+    ]
+   },
+   "category": "dish",
    "formula": "fixed",
    "price": 300,
    "dynamic": true,

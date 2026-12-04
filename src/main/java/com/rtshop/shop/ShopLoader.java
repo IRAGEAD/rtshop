@@ -135,6 +135,11 @@ public final class ShopLoader {
         /** 3.88 (경제 C 가): 조합대로 바로 만드는 길이 가장 싼 음식 — 재료비 그대로, 손요리 마진 · 요리사 보너스 · 식당 덧값 없음. */
         public boolean instant;
         /**
+         * 3.94.13 (CK-7, 고른 것 ① 「요리사만 본전」): 0 보다 크면 — 조합대로 만드는 음식을 요리사가 식당에 팔 때 받는 1개 값 = 재료를 모두 상인에게서 산 값
+         * (가장 싼 조합대 조합법, 돌려받는 그릇은 되판 값을 뺌). 식품 상인 · 다른 사람에게는 sellUnit(재료를 그냥 판 값) 그대로.
+         */
+        public double cookEven = -1;
+        /**
          * 3.85 (사용자 11-29 M-46 "조금 비싼 값에" → "자동 값의 1.5배"): 0 보다 크면 이 품목의 사는 값 = 자동 값(레시피 원가의 2배, 장비 값 올리기 포함) × 이 배수.
          * 원가를 모르면 상점 파일의 price 가 자동 값을 대신한다. 상점 파일 items 의 "autoMarkup".
          */
@@ -254,7 +259,8 @@ public final class ShopLoader {
             "food+food_potions@2",   // 3.88 (N-16): 신속의 물약 둘 (이미 있는 물약은 그대로)
             "general+general_retry@1",   // 3.90 (P-4): 잡화점의 보스 재도전권 15,000 G
             "blacksmith+blacksmith_rough@1",   // 3.94.3 (SU-1): 장비 상인의 광물 칸에 Spelunkery 의 거친 진사 240 G · 거친 청금석 48 G (64개 납품 뒤 구매)
-            "food+food_bnc@1"};   // 3.94.10 (BC-1): Brewin' And Chewin' 의 술통 술을 「음료·주류」로 (술집 술처럼, 값은 재료 값 기준)
+            "food+food_bnc@1",   // 3.94.10 (BC-1): Brewin' And Chewin' 의 술통 술을 「음료·주류」로 (술집 술처럼, 값은 재료 값 기준)
+            "food+food_bnc@2"};   // 3.94.13 (BC-2, 사용자 12-04 11:36 "brewin' and chewin' 모드의 음식들이 상인들에게서 구매와 판매가 모두 막혀"): 술통에서 익히는 음식 · 퐁뒤 냄비 · 그 밖의 B&C 음식
 
     /** 한 번만 하는 상점 파일 고치기 (3.74.0 부터): 이름 → 할 일. 기록(added_shops.txt)에 이름이 없을 때 한 번. */
     public static final String[] MIGRATED = {"food-skip-farmer@1", "food-skip-fisher@1",
@@ -1219,6 +1225,7 @@ public final class ShopLoader {
 
     private static void applyRecipePricing(RecipeScan.Scan scan, PricingConfig pc, Loaded out) {
         Map<String, Price> prices = out.prices;
+        applySameAsAndFailed(prices, pc);   // 3.94.13 (CK-7 ②): 애벌레 = 상추 · 실패한 요리 1 G (조합법 값 셈 전에 — 그것으로 만드는 요리의 원가도 따라옴)
         // 기준 가격: 상점에서 실제로 살 수 있는 고정 가격 품목만
         Map<String, Double> base = new HashMap<>();
         Map<String, Double> hints = new HashMap<>();
@@ -1385,6 +1392,8 @@ public final class ShopLoader {
         }
         applyBakeCap(scan, pc, out);   // 3.87 (M-67 ① 가): 손질 뒤 굽기로 끝나는 음식은 그 길의 재료비 + 살짝
         applyInstantSellCap(scan, pc, out);   // 3.94.7 (GA-5): 조합대로 만드는 음식은 재료를 그냥 판 값까지
+        applyCookEven(scan, pc, out);   // 3.94.13 (CK-7 ①): 그 음식을 요리사가 식당에 팔면 재료를 산 값만큼 (본전)
+        applyFeastServings(scan, pc, out);   // 3.94.13 (CK-7 ②): 잔치 블록의 한 접시 = 블록 값 ÷ 접시 수 + 그릇
         // 가격 근거(어떤 재료 기준으로 값을 매겼는지)를 상점 화면에 보여 주기 위해 정리한다
         for (Price p : prices.values()) {
             if (!p.finished || p.basis.isEmpty() || p.purchaseBasis) {
@@ -2717,6 +2726,346 @@ public final class ShopLoader {
         RtShop.LOGGER.info("[rtshop] {}", out.notes.get(out.notes.size() - 1));
     }
 
+    // ------------------------------------------------------------------ 3.94.13 (CK-7)
+
+    /** 3.94.13 (CK-7) 점검용: 요리사 본전 값을 준 음식 (아이템 ID → {재료를 그냥 판 값(매입가), 요리사 본전 값}). */
+    public static final Map<String, double[]> lastCookEvenForTest = new java.util.concurrent.ConcurrentHashMap<>();
+    /** 금 · 철 같은 광물로 만드는 조합법만 있어 요리사 본전을 주지 않은 조합대 음식 (사용자 「황금 사과 · 당근 · 샐러드는 그대로」). */
+    public static final Set<String> lastCookEvenMineral = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    /** 잔치 한 접시로 값을 정한 것: 접시 → {블록 매입가, 접시 수, 그릇을 되판 값, 새 매입가, 요리사 본전 값}. */
+    public static final Map<String, double[]> lastFeastForTest = new java.util.concurrent.ConcurrentHashMap<>();
+    public static final List<String> lastFeastLines = new java.util.concurrent.CopyOnWriteArrayList<>();
+    /** 같은 값 · 실패 요리로 값을 정한 것: 아이템 → 매입가. */
+    public static final Map<String, Double> lastSameAsForTest = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** 금 · 철 같은 광물 — 이것으로 만드는 음식은 요리사 본전에서 뺀다 (사용자 12-04 11:3x 「금으로 만드는 황금 사과 · 당근 · 샐러드는 그대로」). */
+    static final String[] MINERAL_TAGS = {"forge:ingots", "forge:nuggets", "forge:gems", "forge:raw_materials", "forge:ores"};
+
+    /**
+     * 3.94.13 (CK-7 ② 「제값으로」): 조합법이 없어 자리값(300 G, 식당 165 G)이 남던 음식 — 애벌레는 상추와 같은 값(priceSameAs),
+     * 요리에 실패하면 나오는 다크 요리 · 수상한 볶음은 1 G (failedDishes). 조합법 값 셈 전에 정해, 그것으로 만드는 요리(애벌레 튀김 등)의 원가도 따라온다.
+     * 운영자가 상점 파일에 값을 적은 것은 그대로.
+     */
+    private static void applySameAsAndFailed(Map<String, Price> prices, PricingConfig pc) {
+        lastSameAsForTest.clear();
+        double ratio = pc.sellRatio > 0 ? pc.sellRatio : 0.5;
+        for (Map.Entry<String, String> e : pc.priceSameAs.entrySet()) {
+            Price p = prices.get(e.getKey());
+            Price q = prices.get(e.getValue());
+            if (p == null || q == null || p == q || p.explicitPrice || p.fixedSell) {
+                continue;
+            }
+            double qs = q.sellUnit >= 0 ? q.sellUnit : q.price * ratio;
+            if (qs <= 0) {
+                continue;
+            }
+            p.sellUnit = qs;
+            p.price = Math.max(1, q.price);
+            fixedFood(p, "같은 값: " + e.getValue());
+            lastSameAsForTest.put(e.getKey(), qs);
+        }
+        for (String id : pc.failedDishes) {
+            Price p = prices.get(id);
+            if (p == null || p.explicitPrice || p.fixedSell) {
+                continue;
+            }
+            p.sellUnit = 1;
+            p.price = 2;
+            fixedFood(p, "요리에 실패하면 나오는 것");
+            lastSameAsForTest.put(id, 1.0);
+        }
+    }
+
+    private static void fixedFood(Price p, String basis) {
+        p.fixedSell = true;
+        p.dynamicFood = false;
+        p.instant = true;   // 손요리가 아니다: 요리사 보너스 · 식당 덧값 없음
+        p.handMade = false;
+        p.cookable = false;
+        p.basis = basis;
+    }
+
+    private static void applyCookEven(RecipeScan.Scan scan, PricingConfig pc, Loaded out) {
+        cheapest(() -> {
+            applyCookEvenInner(scan, pc, out);
+            return null;
+        });
+    }
+
+    /**
+     * 3.94.13 (CK-7, 사용자 12-04 11:17 "요리사가 아직도 적자가 나는 것 같은데" · 11:41 "재료를 모두 상인에게서 구매해서 판매할 때 기준으로 이익이 나는 것이 맞아?"
+     * → 고른 것 ① 「요리사만 본전」): GA-5 로 '재료를 그냥 팔 때의 값'까지 내린 조합대 음식(케이크 −51% · 샌드위치 · 햄버거 · 꼬치 등 34가지)을
+     * 요리사가 식당에 팔면 재료를 모두 상인에게서 산 값(가장 싼 조합대 조합법, 돌려받는 그릇은 되판 값을 뺌)만큼 받는다 — 손해도 이익도 없음.
+     * 다른 길(냄비 · 화로)이 더 싸면 그 값까지만 (싼 길로 만들어 본전 값에 팔아 남지 않게). 금 · 철 같은 광물로만 만드는 음식은 그대로.
+     * 식당의 그 품목 판매가는 이 값 + 1 G 이상 (사서 되팔아 남지 않게). 식품 상인 · 다른 사람에게 파는 값은 그대로.
+     */
+    private static void applyCookEvenInner(RecipeScan.Scan scan, PricingConfig pc, Loaded out) {
+        lastCookEvenForTest.clear();
+        lastCookEvenMineral.clear();
+        for (Price p : out.prices.values()) {
+            p.cookEven = -1;
+        }
+        if (scan == null || scan.env == null || !pc.cookEvenCrafting) {
+            return;
+        }
+        double ratio = pc.sellRatio > 0 ? pc.sellRatio : 0.5;
+        RecipeSolver.Config cfg = new RecipeSolver.Config();   // 마진 · 수고비 없이: 재료를 사는 값만
+        List<RecipeSolver.Recipe> usable = inGameRecipes(scan);
+        Map<String, List<RecipeSolver.Recipe>> makers = byOutput(scan, Set.of());
+        RecipeSolver.setRefunds(refunds(out.prices, pc));
+        Map<String, Double> pcost = RecipeSolver.purchaseCosts(supply(out.prices), usable, scan.env, cfg);
+        Set<String> mineral = mineralItems(scan, usable);
+        for (Price p : out.prices.values()) {
+            if (!p.instant || !isPlain(p.stack) || !p.sellableSomewhere || p.fixedSell || !(p.dynamicFood || p.stack.isEdible())) {
+                continue;
+            }
+            String id = itemId(p.stack);
+            List<RecipeSolver.Recipe> rs = makers.get(id);
+            if (rs == null) {
+                continue;
+            }
+            double craft = -1;
+            double any = -1;
+            boolean mineralSeen = false;
+            for (RecipeSolver.Recipe r : rs) {
+                if (r == null || r.type == null || (pc.flexDishPricing && isFlexRecipe(r))) {
+                    continue;
+                }
+                double v = RecipeSolver.purchaseRequirement(r, id, pcost, scan.env, cfg, null);
+                if (v <= 0.005) {
+                    continue;
+                }
+                if (any < 0 || v < any) {
+                    any = v;
+                }
+                if (!r.type.startsWith("minecraft:crafting")) {
+                    continue;
+                }
+                if (needsMineral(r, scan.env, mineral)) {
+                    mineralSeen = true;
+                    continue;
+                }
+                if (craft < 0 || v < craft) {
+                    craft = v;
+                }
+            }
+            if (craft <= 0) {
+                if (mineralSeen) {
+                    lastCookEvenMineral.add(id);
+                }
+                continue;
+            }
+            double even = Math.min(craft, any);   // 냄비 · 화로처럼 더 싼 길이 있으면 그 값까지
+            double now = p.sellUnit >= 0 ? p.sellUnit : p.price * ratio;
+            if (p.explicitPrice && p.buyableSomewhere && p.price <= even) {
+                even = p.price - 1;   // 운영자가 적은 사는 값보다 비싸게 사 주지 않는다 (사서 되팔기)
+            }
+            if (even <= now + 0.01) {
+                continue;
+            }
+            p.cookEven = even;
+            if (!p.explicitPrice) {
+                p.price = Math.max(p.price, (int) Math.ceil(even - 1.0e-9) + 1);   // 식당에서 사서 식당에 되팔아 남지 않게
+            }
+            lastCookEvenForTest.put(id, new double[]{now, even});
+        }
+        if (!lastCookEvenForTest.isEmpty()) {
+            out.notes.add("조합대로 만드는 음식 " + lastCookEvenForTest.size() + "종은 요리사가 식당에 팔면 재료를 상인에게서 산 값만큼 받습니다 (본전, pricing.json 의 cookEvenCrafting)"
+                    + (lastCookEvenMineral.isEmpty() ? "" : " — 광물로 만드는 " + lastCookEvenMineral.size() + "종은 그대로: " + String.join(", ", new java.util.TreeSet<>(lastCookEvenMineral))));
+            RtShop.LOGGER.info("[rtshop] {}", out.notes.get(out.notes.size() - 1));
+        }
+    }
+
+    /** 광물 꼬리표의 아이템 + 그것으로만 채워지는 재료 칸이 있는 조합대 조합법의 결과물 (금 주괴 → 황금 사과 → 황금 샐러드, 4 단계까지). */
+    private static Set<String> mineralItems(RecipeScan.Scan scan, List<RecipeSolver.Recipe> usable) {
+        Set<String> m = new HashSet<>();
+        for (String t : MINERAL_TAGS) {
+            try {
+                m.addAll(scan.env.tagItems(t));
+            } catch (Throwable ignored) {
+            }
+        }
+        for (int pass = 0; pass < 4; pass++) {
+            boolean grew = false;
+            for (RecipeSolver.Recipe r : usable) {
+                if (r == null || r.type == null || !r.type.startsWith("minecraft:crafting") || r.outputs.isEmpty() || !needsMineral(r, scan.env, m)) {
+                    continue;
+                }
+                for (RecipeSolver.Out o : r.outputs) {
+                    grew |= m.add(o.item);
+                }
+            }
+            if (!grew) {
+                break;
+            }
+        }
+        return m;
+    }
+
+    /** 이 조합법에 광물로만 채워지는 재료 칸이 있는가. */
+    private static boolean needsMineral(RecipeSolver.Recipe r, RecipeSolver.Env env, Set<String> mineral) {
+        for (RecipeSolver.Ing ing : r.ingredients) {
+            if (ing == null || ing.alts == null || ing.alts.isEmpty()) {
+                continue;
+            }
+            boolean all = true;
+            for (String alt : ing.alts) {
+                Collection<String> items = alt.startsWith("#") ? env.tagItems(alt.substring(1)) : List.of(alt);
+                if (items == null || items.isEmpty()) {
+                    all = false;
+                    break;
+                }
+                for (String it : items) {
+                    if (!mineral.contains(it)) {
+                        all = false;
+                        break;
+                    }
+                }
+                if (!all) {
+                    break;
+                }
+            }
+            if (all) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** 잔치 블록 하나: 블록 아이템 · 한 접시 · 접시 수 · 접시마다 드는 그릇(없으면 null) · 다 떠 내면 돌려받는 것(가마솥 · 뼈 등). */
+    public record Feast(String block, String serving, int servings, String container, List<String> leftovers) {
+    }
+
+    /** 지금 게임의 잔치 블록 (Farmer's Delight 의 FeastBlock 을 저절로 + pricing.json 의 feastServings). */
+    public static List<Feast> feasts(PricingConfig pc) {
+        Map<String, Feast> m = new LinkedHashMap<>();
+        for (net.minecraft.world.level.block.Block b : ForgeRegistries.BLOCKS) {
+            Feast f = fdFeast(b);
+            if (f != null) {
+                m.putIfAbsent(f.block(), f);
+            }
+        }
+        for (Map.Entry<String, String> e : pc.feastServings.entrySet()) {
+            try {
+                // "접시*수 +그릇 -돌려받는것 -돌려받는것" (띄어 쓰기로 나눔)
+                String[] tok = e.getValue().trim().replace("+", " +").split("\\s+");
+                String head = tok[0];
+                String container = null;
+                List<String> left = new ArrayList<>();
+                for (int i = 1; i < tok.length; i++) {
+                    String t = tok[i].trim();
+                    if (t.startsWith("+") && t.length() > 1 && findItem(t.substring(1)) != null) container = t.substring(1);
+                    else if (t.startsWith("-") && t.length() > 1 && findItem(t.substring(1)) != null) left.add(t.substring(1));
+                }
+                int star = head.indexOf('*');
+                String serving = (star > 0 ? head.substring(0, star) : head).trim();
+                int n = star > 0 ? Integer.parseInt(head.substring(star + 1).trim()) : 1;
+                if (n > 0 && findItem(e.getKey()) != null && findItem(serving) != null) {
+                    m.put(e.getKey().trim(), new Feast(e.getKey().trim(), serving, n, container, List.copyOf(left)));
+                }
+            } catch (Exception ex) {
+                RtShop.LOGGER.warn("[rtshop] pricing.json 의 feastServings '{}' 를 읽지 못했습니다: {}", e.getKey(), ex.toString());
+            }
+        }
+        return new ArrayList<>(m.values());
+    }
+
+    /** Farmer's Delight 의 잔치 블록이면 그 접시 · 접시 수 (반사: FeastBlock.getServingItem(BlockState) · getMaxServings()). */
+    private static Feast fdFeast(net.minecraft.world.level.block.Block b) {
+        try {
+            boolean fd = false;
+            for (Class<?> k = b.getClass(); k != null; k = k.getSuperclass()) {
+                if (k.getName().equals("vectorwing.farmersdelight.common.block.FeastBlock")) {
+                    fd = true;
+                    break;
+                }
+            }
+            if (!fd) {
+                return null;
+            }
+            java.lang.reflect.Method serving = b.getClass().getMethod("getServingItem", net.minecraft.world.level.block.state.BlockState.class);
+            java.lang.reflect.Method max = b.getClass().getMethod("getMaxServings");
+            ItemStack s = (ItemStack) serving.invoke(b, b.defaultBlockState());
+            int n = ((Number) max.invoke(b)).intValue();
+            Item blockItem = b.asItem();
+            if (s == null || s.isEmpty() || n <= 0 || blockItem == null || blockItem == Items.AIR) {
+                return null;
+            }
+            ItemStack rem = s.getCraftingRemainingItem();
+            return new Feast(itemId(new ItemStack(blockItem)), itemId(s), n, rem.isEmpty() ? null : itemId(rem), List.of());
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /**
+     * 3.94.13 (CK-7 ② 「제값으로」): 잔치 블록에서 그릇으로 떠 내는 한 접시(통닭 · 꿀 바른 햄 · 셰퍼드 파이 · 속 채운 호박 · 반짝이 샐러드 · B&C 퐁뒤)는
+     * 조합법이 없어 자리값(식당 165 G)이 남아, 블록 하나를 4접시로 떠서 660 G 에 팔 수 있었다 → 한 접시 = 블록 매입가 ÷ 접시 수 + 그릇을 되판 값.
+     * 블록에 요리사 본전 값이 있으면 한 접시에도 (그 값 ÷ 접시 수 + 그릇을 사는 값). 손요리가 아니다 (요리사 보너스 · 식당 덧값 없음 — 블록째 팔면 받는다).
+     * 접시에 조합법이 있으면(김밥 모둠의 김밥처럼) 그대로.
+     */
+    private static void applyFeastServings(RecipeScan.Scan scan, PricingConfig pc, Loaded out) {
+        lastFeastForTest.clear();
+        lastFeastLines.clear();
+        if (!pc.feastServingPricing) {
+            return;
+        }
+        double ratio = pc.sellRatio > 0 ? pc.sellRatio : 0.5;
+        Map<String, Double> sellV = sellSupply(out.prices, ratio);
+        Map<String, Double> buy = supply(out.prices);
+        Set<String> craftable = new HashSet<>();
+        if (scan != null) {
+            for (RecipeSolver.Recipe r : scan.recipes) {
+                for (RecipeSolver.Out o : r.outputs) {
+                    craftable.add(o.item);
+                }
+            }
+        }
+        for (Feast f : feasts(pc)) {
+            Price bp = out.prices.get(f.block());
+            Price sp = out.prices.get(f.serving());
+            if (bp == null || sp == null || bp == sp || sp.explicitPrice || sp.fixedSell || craftable.contains(f.serving())) {
+                continue;
+            }
+            double left = 0;   // 다 떠 내면 돌려받는 것 (퐁뒤의 가마솥 · 뼈): 블록 값에서 뺀다 — 빼지 않으면 가마솥 값을 접시로 받고 가마솥도 남는다
+            for (String lo : f.leftovers()) {
+                left += sellV.getOrDefault(lo, 0.0);
+            }
+            double blockSell = (bp.sellUnit >= 0 ? bp.sellUnit : bp.price * ratio) - left;
+            if (blockSell <= 0) {
+                continue;
+            }
+            double bowlSell = f.container() == null ? 0 : sellV.getOrDefault(f.container(), 0.0);
+            double bowlBuy = f.container() == null ? 0 : buy.getOrDefault(f.container(), bowlSell);
+            double unit = blockSell / f.servings() + bowlSell;
+            sp.sellUnit = unit;
+            sp.instant = true;
+            sp.handMade = false;
+            sp.cookable = false;
+            sp.dynamicFood = false;
+            sp.cost = bp.cost > left ? (bp.cost - left) / f.servings() + bowlBuy : -1;
+            sp.basis = "잔치 " + f.block() + " ÷ " + f.servings() + (f.container() == null ? "" : " + " + f.container());
+            sp.cookEven = bp.cookEven > left ? (bp.cookEven - left) / f.servings() + bowlBuy : -1;
+            if (sp.cookEven > 0 && sp.cookEven <= unit + 0.01) {
+                sp.cookEven = -1;
+            }
+            int price = buyPrice(unit, Math.max(pc.foodBuyMultiplier, 1.0 / ratio));
+            if (sp.cookEven > 0) {
+                price = Math.max(price, (int) Math.ceil(sp.cookEven - 1.0e-9) + 1);
+            }
+            sp.price = price;
+            lastFeastForTest.put(f.serving(), new double[]{blockSell, f.servings(), bowlSell, unit, sp.cookEven});
+            lastFeastLines.add(String.format(Locale.ROOT, "%s = %s %.2f%s ÷ %d%s → %.2f G%s", f.serving(), f.block(), blockSell,
+                    left > 0 ? String.format(Locale.ROOT, " (돌려받는 %s %.2f 뺌)", String.join(" · ", f.leftovers()), left) : "", f.servings(),
+                    f.container() == null ? "" : String.format(Locale.ROOT, " + %s %.2f", f.container(), bowlSell), unit,
+                    sp.cookEven > 0 ? String.format(Locale.ROOT, " (요리사 %.2f)", sp.cookEven) : ""));
+        }
+        if (!lastFeastLines.isEmpty()) {
+            out.notes.add("잔치 블록의 한 접시 " + lastFeastLines.size() + "종의 값을 블록 값 ÷ 접시 수 + 그릇으로: " + String.join(", ", lastFeastLines));
+            RtShop.LOGGER.info("[rtshop] {}", out.notes.get(out.notes.size() - 1));
+        }
+    }
+
     /** 3.87: 굽기로 끝나는 조리법 (화로 · 훈연기 · 용광로 · 모닥불). */
     static final Set<String> BAKE_TYPES = Set.of("minecraft:smelting", "minecraft:smoking", "minecraft:blasting", "minecraft:campfire_cooking");
 
@@ -2831,6 +3180,15 @@ public final class ShopLoader {
      * 요리사 판매 보너스를 받는 '손으로 조리한 요리'인가: 수고비가 붙는 조리법으로 값이 정해졌고,
      * 상점 재료를 화로에 바로 넣어 만드는 길이 없는 것 (있으면 화로 자동화 + 보너스로 돈을 찍어 낼 수 있음).
      */
+    /** 3.94.13 (CK-7 ①): 이 음식을 요리사가 식당에 팔 때 받는 본전 값 (없으면 -1). */
+    public static double cookEven(Loaded loaded, ItemStack stack) {
+        if (loaded == null || stack == null || stack.isEmpty() || !isPlain(stack)) {
+            return -1;
+        }
+        Price p = loaded.prices.get(key(stack));
+        return p == null ? -1 : p.cookEven;
+    }
+
     public static boolean handCooked(Loaded loaded, ItemStack stack) {
         Price p = loaded.prices.get(key(stack));
         if (p == null || loaded.solved == null || p.autoMin > 0 || p.instant) {
@@ -3352,6 +3710,124 @@ public final class ShopLoader {
         return p;
     }
 
+    /**
+     * 3.94.13 (CK-7, 사용자 12-04 11:41 "요리사가 재료를 모두 상인에게서 구매해서 판매할 때 기준으로 이익이 나는 것이 맞아?"): 식당 요리 하나.
+     * cost = 재료를 모두 상인에게서 사서 만드는 값 (손질한 재료는 산 재료로 직접 손질, 조리 도구 요리는 가장 비싼 조합법), gets = 요리사가 식당 주인에게 팔 때 받는 값
+     * (요리사 판매 보너스 · 한 개 상한 · 식당 덧값, 칭호 효과 없음).
+     */
+    public record CookProfit(String item, String kind, double cost, double gets, String basis) {
+        public double pct() {
+            return cost > 0 ? (gets / cost - 1) * 100 : 0;
+        }
+
+        /** 재료를 모두 사서 만들어 팔아도 손해가 없어야 하는 갈래인가 (광물로 만드는 조합대 음식 · 값을 모르는 것은 빼고). */
+        public boolean guarded() {
+            return cost > 0 && (kind.equals(KIND_TOOL) || kind.equals(KIND_EVEN) || kind.equals(KIND_FURNACE) || kind.equals(KIND_FEAST));
+        }
+    }
+
+    public static final String KIND_TOOL = "조리 도구", KIND_FURNACE = "화로 · 훈연기 · 모닥불", KIND_EVEN = "조합대 (본전)", KIND_MINERAL = "조합대 (광물, 그대로)",
+            KIND_TABLE = "조합대", KIND_FEAST = "잔치 한 접시 (본전)", KIND_FEAST_PLAIN = "잔치 한 접시 (블록째 팔면 보너스)", KIND_FIXED = "정한 값", KIND_OTHER = "그 밖";
+
+    /** 3.94.13 (CK-7): 식당 요리마다 요리사가 재료를 모두 상인에게서 사서 만들어 팔 때의 값 (/rtshop export 의 cook_profit.txt · 시험). */
+    public static List<CookProfit> cookProfit(Loaded l) {
+        List<CookProfit> out = new ArrayList<>();
+        ShopData rest = l == null ? null : l.shops.get(Restaurant.ID);
+        if (rest == null) {
+            return out;
+        }
+        double dish = EconomyAudit.jobMax("dishSell");
+        for (ShopData.Entry e : rest.entries) {
+            if (!e.sellable || !isPlain(e.stack)) {
+                continue;
+            }
+            String id = itemId(e.stack);
+            Price p = l.prices.get(id);
+            if (p == null) {
+                continue;
+            }
+            double gets = ShopServer.sellUnitWith(l, e, e.sellUnit, 0, 0, dish, 0);
+            double need = p.purchaseNeed > 0 ? p.purchaseNeed : p.cost;
+            String kind;
+            double cost;
+            double[] bake = lastBakeCapForTest.get(id);
+            if (lastFeastForTest.containsKey(id)) {
+                // 조합대로 만드는 잔치는 한 접시도 본전, 조리 도구로 만드는 잔치(속 채운 호박)는 블록째 팔 때 요리사 보너스 — 한 접시는 블록 값을 나눈 것
+                kind = p.cookEven > 0 ? KIND_FEAST : KIND_FEAST_PLAIN;
+                cost = p.cookEven > 0 ? p.cookEven : p.cost;
+            } else if (p.cookEven > 0) {
+                kind = KIND_EVEN;
+                cost = p.cookEven;
+            } else if (lastCookEvenMineral.contains(id)) {
+                kind = KIND_MINERAL;
+                cost = need;
+            } else if (lastSameAsForTest.containsKey(id)) {
+                kind = KIND_FIXED;
+                cost = -1;
+            } else if (p.instant) {
+                kind = KIND_TABLE;
+                cost = need;
+            } else if (bake != null && bake.length > 2) {
+                kind = KIND_FURNACE;
+                cost = bake[2];   // 굽기로 끝나는 가장 싼 길의 재료비 (그 길로 만들면 본전 + bakeMargin)
+            } else if (p.autoMin > 0) {
+                kind = KIND_FURNACE;
+                cost = p.autoMin;
+            } else if (handCooked(l, e.stack)) {
+                kind = KIND_TOOL;
+                cost = need;
+            } else {
+                kind = KIND_OTHER;
+                cost = need;
+            }
+            out.add(new CookProfit(id, kind, cost, gets, p.basis == null ? "" : p.basis));
+        }
+        return out;
+    }
+
+    public static List<String> cookProfitLines(Loaded l) {
+        List<CookProfit> rows = cookProfit(l);
+        List<String> lines = new ArrayList<>();
+        lines.add("# 요리사가 재료를 모두 상인에게서 사서 만들어 식당 주인에게 팔 때 (3.94.13 CK-7) — " + rows.size() + "가지");
+        lines.add("# 재료를 산 값: 손질한 재료(반죽 · 다진 고기)는 산 재료로 직접 손질, 조리 도구 요리는 가장 비싼 조합법 · 받는 값: 요리사 +"
+                + Math.round(EconomyAudit.jobMax("dishSell") * 100) + "% (한 개 " + Math.round(PricingConfig.get().dishBonusCap) + " G 까지) · 식당 덧값, 칭호 효과 없음");
+        lines.add("# 조합대 (본전) = 재료를 산 값 그대로 (사용자 고름 「요리사만 본전」) · 조합대 (광물, 그대로) = 금 · 철로 만드는 것은 재료를 그냥 판 값 · 화로 = 굽기로 끝나는 가장 싼 길 기준");
+        Map<String, List<CookProfit>> by = new LinkedHashMap<>();
+        for (String k : new String[]{KIND_TOOL, KIND_FURNACE, KIND_EVEN, KIND_FEAST, KIND_FEAST_PLAIN, KIND_MINERAL, KIND_TABLE, KIND_FIXED, KIND_OTHER}) {
+            by.put(k, new ArrayList<>());
+        }
+        for (CookProfit r : rows) {
+            by.computeIfAbsent(r.kind(), k -> new ArrayList<>()).add(r);
+        }
+        for (Map.Entry<String, List<CookProfit>> e : by.entrySet()) {
+            List<CookProfit> list = e.getValue();
+            if (list.isEmpty()) {
+                continue;
+            }
+            List<Double> pct = new ArrayList<>();
+            int loss = 0;
+            for (CookProfit r : list) {
+                if (r.cost() > 0) {
+                    pct.add(r.pct());
+                    if (r.gets() + 0.01 < r.cost()) loss++;
+                }
+            }
+            java.util.Collections.sort(pct);
+            lines.add(String.format(Locale.ROOT, "# %s %d가지%s", e.getKey(), list.size(), pct.isEmpty() ? ""
+                    : String.format(Locale.ROOT, " — 이익 가운데 %+.0f%% · 가장 적은 것 %+.0f%% · 손해 %d가지", pct.get(pct.size() / 2), pct.get(0), loss)));
+        }
+        lines.add("# 갈래 | 아이템 | 재료를 산 값 | 요리사가 받는 값 | 이익 | 값의 근거");
+        for (Map.Entry<String, List<CookProfit>> e : by.entrySet()) {
+            List<CookProfit> list = new ArrayList<>(e.getValue());
+            list.sort(Comparator.comparingDouble(CookProfit::pct));
+            for (CookProfit r : list) {
+                lines.add(String.format(Locale.ROOT, "%s | %s | %s | %.2f | %s | %s", r.kind(), r.item(), r.cost() > 0 ? String.format(Locale.ROOT, "%.2f", r.cost()) : "-",
+                        r.gets(), r.cost() > 0 ? String.format(Locale.ROOT, "%+.0f%%", r.pct()) : "-", r.basis()));
+            }
+        }
+        return lines;
+    }
+
     /** 현재 적용된 가격표를 config/rtshop/export/ 에 내보낸다. */
     public static int export(Loaded loaded) throws Exception {
         Path dir = FMLPaths.CONFIGDIR.get().resolve("rtshop").resolve("export");
@@ -3398,6 +3874,18 @@ public final class ShopLoader {
             fc.append(line).append('\n');
         }
         Files.writeString(dir.resolve("food_cap.txt"), fc.toString(), StandardCharsets.UTF_8);
+        // 3.94.13 (CK-7): 요리사가 재료를 모두 상인에게서 사서 만들어 식당에 팔 때의 값 · 잔치 한 접시
+        try {
+            List<String> cp = new ArrayList<>(cookProfitLines(loaded));
+            if (!lastFeastLines.isEmpty()) {
+                cp.add("");
+                cp.add("# 잔치 블록의 한 접시 = 블록 매입가 ÷ 접시 수 + 그릇을 되판 값 (" + lastFeastLines.size() + "가지)");
+                cp.addAll(lastFeastLines);
+            }
+            Files.writeString(dir.resolve("cook_profit.txt"), String.join("\n", cp) + "\n", StandardCharsets.UTF_8);
+        } catch (Throwable t) {
+            RtShop.LOGGER.warn("[rtshop] cook_profit.txt 를 쓰지 못했습니다", t);
+        }
         // 3.94.8 (EC-1): 돈이 불어나는 길을 모두 찾는 경제 점검
         try {
             EconomyAudit.write(dir, EconomyAudit.run(loaded, net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer()));

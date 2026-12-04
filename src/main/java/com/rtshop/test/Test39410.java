@@ -342,8 +342,9 @@ final class Test39410 {
         } catch (Exception ex) {
             present = false;
         }
-        SelfTest.check("3.94.10 BC-1 an existing food merchant file gets the keg-drink rule once (the tavern rule stays), a new one has it already",
-                first == 1 && again == 0 && present, "first " + first + " again " + again + " present " + present);
+        // 3.94.13 (BC-2): 조각에 규칙이 넷 (술통 술 · 술통 음식 · 퐁뒤 냄비 · 그 밖의 B&C 음식) — 한 번에 넷, 두 번째는 0
+        SelfTest.check("3.94.10 BC-1 an existing food merchant file gets the keg-drink rule once (the tavern rule stays), a new one has it already (3.94.13 BC-2: and the three B&C food rules)",
+                first == 4 && again == 0 && present, "first " + first + " again " + again + " present " + present);
         // 옛 pricing.json 옮기기: 술통 마진 · 수고비 · B&C 꿀이 없으면 더하고, 있으면 그대로
         com.google.gson.JsonObject old = json("{\"margins\":{\"kaleidoscope_tavern:barrel\":0.05},\"labor\":{\"kaleidoscope_tavern:barrel\":20.0},\"fluidCosts\":{\"minecraft:milk\":\"minecraft:milk_bucket*1\"}}");
         com.google.gson.JsonObject mine = json("{\"margins\":{\"brewinandchewin:fermenting\":0.3},\"labor\":{\"brewinandchewin:fermenting\":5.0},\"fluidCosts\":{\"brewinandchewin:honey\":\"minecraft:honey_bottle*2\"}}");

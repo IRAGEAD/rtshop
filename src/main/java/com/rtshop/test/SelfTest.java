@@ -1769,6 +1769,11 @@ public final class SelfTest {
             crash("3.94.12", t);
         }
         try {
+            Test39413.run(server, level, a);
+        } catch (Throwable t) {
+            crash("3.94.13", t);
+        }
+        try {
             cleanup(server, level, a, b, gx, y, gz);
         } catch (Throwable t) {
             RtShop.LOGGER.warn("[rtshop-selftest] cleanup failed", t);
@@ -2959,17 +2964,22 @@ public final class SelfTest {
         for (ShopData.Entry e : rest.entries) {
             int fi = findEntry(food, f -> ItemStack.isSameItemSameTags(f.stack, e.stack));
             // 3.88 (경제 C 가): 식당 덧값은 손으로 조리한 요리에만 (조합대 · 화로 음식은 식품 상인과 같은 값)
-            if (fi < 0 || Math.abs(e.sellUnit - food.entries.get(fi).sellUnit * com.rtshop.shop.Restaurant.bonusFor(ShopServer.loaded(), e.stack, rc)) > 1e-6 || !e.sellable) {
+            // 3.94.13 (CK-7 ①): 조합대 음식은 요리사에게 재료를 산 값(본전) — 식당 판매가는 그보다 비싸다
+            double even = ShopLoader.cookEven(ShopServer.loaded(), e.stack);
+            double want = fi < 0 ? -1 : food.entries.get(fi).sellUnit * com.rtshop.shop.Restaurant.bonusFor(ShopServer.loaded(), e.stack, rc);
+            boolean ce = fi >= 0 && even > want + 1e-6;
+            if (ce) want = even;
+            if (fi < 0 || Math.abs(e.sellUnit - want) > 1e-6 || !e.sellable || e.cookEven != ce) {
                 bad.add(ShopLoader.itemId(e.stack) + " sell");
-            } else if (e.price <= food.entries.get(fi).sellUnit * worst) {
+            } else if (e.price <= food.entries.get(fi).sellUnit * worst || (ce && e.price <= even)) {
                 bad.add(ShopLoader.itemId(e.stack) + " price " + e.price);
             }
         }
-        check("every hand-cooked dish pays 5% more than the food merchant (instant and furnace food the same), and buying it back never pays (even for a cook)", bad.isEmpty(),
-                bad.isEmpty() ? null : bad.subList(0, Math.min(5, bad.size())));
-        // 팔 요리: 값이 1G 이상 나오는 것 (처음부터 메뉴에 있는 바닐라 음식은 빼고)
-        int idx = findEntry(rest, e -> e.sellUnit >= 2 && e.stack.getMaxStackSize() >= 8);
-        if (idx < 0) idx = findEntry(rest, e -> e.sellUnit >= 1);
+        check("every hand-cooked dish pays 5% more than the food merchant (instant and furnace food the same; 3.94.13 table food: what its ingredients cost), "
+                + "and buying it back never pays (even for a cook)", bad.isEmpty(), bad.isEmpty() ? null : bad.subList(0, Math.min(5, bad.size())));
+        // 팔 요리: 값이 1G 이상 나오는 것 (처음부터 메뉴에 있는 바닐라 음식은 빼고). 요리사 본전 음식은 아래 Test39413 이 따로 본다
+        int idx = findEntry(rest, e -> !e.cookEven && e.sellUnit >= 2 && e.stack.getMaxStackSize() >= 8);
+        if (idx < 0) idx = findEntry(rest, e -> !e.cookEven && e.sellUnit >= 1);
         if (idx < 0) {
             info("no dish with a sell price; skipping the selling checks");
             rc.vanillaAlways = vanillaWas;

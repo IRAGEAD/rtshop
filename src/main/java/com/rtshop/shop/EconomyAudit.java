@@ -167,7 +167,13 @@ public final class EconomyAudit {
 
     /** 이 품목에 이 아이템을 (가장 큰 효과로) 팔 때 1개 값. */
     static double sellEff(ShopLoader.Loaded l, Effects fx, ShopData d, ShopData.Entry e, ItemStack s) {
-        return ShopServer.sellUnitWith(l, e, d.sellUnitFor(e, s), fx.fishSell, fx.oreSell, fx.dishSell, fx.titleSellPct);
+        return ShopServer.sellUnitWith(l, e, d.sellUnitFor(e, s), fx.fishSell, fx.oreSell, fx.dishSell, fx.titleSellPct, fx.discountPct);
+    }
+
+    /** 3.94.13 (CK-7 ①): 요리사 본전 값을 받는 조합대 음식인가 (식당에서 재료를 산 값만큼). */
+    static boolean cookEvenItem(ShopLoader.Loaded l, String id) {
+        ShopLoader.Price p = l == null || id == null ? null : l.prices.get(id);
+        return p != null && p.cookEven > 0;
     }
 
     /** 이 아이템(꼬리표 포함 그대로)을 어느 상점에 팔 때 가장 많이 받는 1개 값 (가장 큰 효과). 팔 곳이 없으면 0. where[0] = 상점. */
@@ -480,7 +486,8 @@ public final class EconomyAudit {
                     sellMax.put(id, v);
                     sellAt.put(id, d.id);
                 }
-                sellBase.merge(id, d.sellUnitFor(se, plain), Math::max);
+                // 3.94.13 (CK-7 ①): C(내 재료를 가공해서 팔기)는 요리사가 아닌 사람의 값으로 — 요리사 본전 값은 '재료를 산 값'이라 재료를 그냥 판 값보다 크다 (고른 설계)
+                if (!se.cookEven) sellBase.merge(id, d.sellUnitFor(se, plain), Math::max);
             }
         }
         RecipeSolver.Config cfg0 = new RecipeSolver.Config();
@@ -526,6 +533,10 @@ public final class EconomyAudit {
             if (allowed == null && allFood && AUTO_TYPES.contains(r.type) && prepared(f, pcostBuy, buyMin)
                     && gain <= f.in * (Math.max(0, PricingConfig.get().bakeMargin) + 0.05) + 1.0e-6) {   // 설계 몫 10% + 칭호 효과
                 allowed = "손질한 재료를 굽는 음식 — 굽기로 끝나는 요리는 본전보다 bakeMargin 만큼 (3.87 M-67 가)";
+            }
+            // 3.94.13 (CK-7 ①): 요리사 본전 값은 재료를 산 값 그대로 — 남는 것은 그릇을 되팔 때의 칭호 효과 · 반올림 차이뿐 (재료 값의 2% + 0.05 G 까지)
+            if (allowed == null && allFood && cookEvenItem(l, main) && gain <= f.in * 0.02 + 0.05) {
+                allowed = "요리사 본전 (CK-7 ①) — 재료를 산 값 그대로, 남는 것은 그릇 · 칭호 효과의 반올림 차이";
             }
             rep.findings.add(new Finding("B 사서 만들어 팔기", main, gain, String.format(Locale.ROOT, "%s [%s] 재료를 사는 값 %.2f (%s) → %s 을 %s 에 %.2f G",
                     r.id, r.type, f.in, picks(f), outs(f), sellAt.get(main), out), allowed));
@@ -797,6 +808,9 @@ public final class EconomyAudit {
                         boolean allFood = foodE >= 0.9 * outE;
                         if (!any || outE <= fE.in + 1.0e-4 || fE.in <= 0.005) continue;
                         if (allFood && !crafting(r) && !AUTO_TYPES.contains(r.type)) continue;   // 요리사 조리 도구 요리: 이익이 설계
+                        boolean even = false;
+                        for (RecipeSolver.Out o : fE.outs) even |= cookEvenItem(l, o.item);
+                        if (allFood && even) continue;   // 3.94.13 (CK-7 ①): 요리사 본전 — 할인 몫은 파는 값에서 이미 뺐다 (재료의 칭호 할인을 없애지 않는다)
                         RecipeSolver.setRefunds(sellB);
                         RecipeSolver.Flow fB = RecipeSolver.flow(r, pcB, l.scan.env);
                         RecipeSolver.setRefunds(sellE);

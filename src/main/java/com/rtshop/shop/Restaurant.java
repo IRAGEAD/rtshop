@@ -261,10 +261,17 @@ public final class Restaurant {
             double up = bonusFor(out, e.stack, c);
             double sell = e.sellUnit * up;
             long price = Math.max(Math.round(e.price * c.priceMultiplier), (long) Math.ceil(e.sellUnit * worst + 1.0e-6) + 1);
+            // 3.94.13 (CK-7 ① 「요리사만 본전」): 조합대 음식은 요리사에게 재료를 모두 상인에게서 산 값만큼 (식당 판매가는 그보다 1 G 이상 비싸게)
+            double even = ShopLoader.cookEven(out, e.stack);
+            boolean ce = even > sell + 1.0e-6;
+            if (ce) {
+                sell = even;
+                price = Math.max(price, (long) Math.ceil(even - 1.0e-9) + 1);
+            }
             price = Math.max(1, Math.min(2_000_000_000L, price));
             boolean onMenu = unlocked.containsKey(ShopLoader.key(e.stack)) || c.vanillaAlways && vanilla(e.stack);
             entries.add(new ShopData.Entry(e.stack, (int) price, sell, e.category, e.looseSell,
-                    onMenu, true, false, e.recipe, e.recipeOut).withFlex(e.flexUnit * up));
+                    onMenu, true, false, e.recipe, e.recipeOut).withFlex(e.flexUnit * up).withCookEven(ce));
         }
         ShopData d = new ShopData(ID, version, c.title, c.npcName, c.profession, cats, entries,
                 src.starMult, src.fishBase, src.fishBonus, src.fishGolden, src.fishNoInfo);

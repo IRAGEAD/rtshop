@@ -98,6 +98,25 @@ public final class PricingConfig {
      * (순식간에 사서 만들어 팔기를 끝없이 되풀이할 수 있어서). 시간이 걸리는 조리(냄비 · 육수 냄비 · 찜기 · 술통)는 그대로.
      */
     public boolean instantAtCost = true;
+    /**
+     * 3.94.13 (CK-7, 사용자 12-04 11:17 "요리사가 아직도 적자가 나는 것 같은데" → 고른 것 ① 「요리사만 본전」): 조합대로 만드는 음식(케이크 · 샌드위치 · 꼬치 등)을
+     * 요리사가 식당에 팔면 재료를 모두 상인에게서 산 값(가장 싼 조합법)만큼 받는다 — 손해도 이익도 없음. 다른 사람과 식품 상인은 그대로(재료를 그냥 판 값).
+     * 금 · 철 같은 광물로 만드는 음식(황금 사과 · 황금 당근 · 황금 샐러드)은 그대로. false = 끄기.
+     */
+    public boolean cookEvenCrafting = true;
+    /**
+     * 3.94.13 (CK-7 ② 「제값으로」): 조합법이 없어 자리값(300 G)이 남던 음식의 값을 다른 품목과 같게 — 아이템 → 같은 값으로 칠 품목.
+     * 애벌레 = 상추 (상추를 거두면 10% 로 나옴).
+     */
+    public final Map<String, String> priceSameAs = new LinkedHashMap<>(Map.of("kaleidoscope_cookery:caterpillar", "kaleidoscope_cookery:lettuce"));
+    /** 3.94.13 (CK-7 ②): 요리에 실패하면 나오는 것 (재료 하나로도 나옴) — 1 G 에 산다. */
+    public final java.util.Set<String> failedDishes = new java.util.LinkedHashSet<>(List.of("kaleidoscope_cookery:dark_cuisine", "kaleidoscope_cookery:suspicious_stir_fry"));
+    /**
+     * 3.94.13 (CK-7 ②): 잔치 블록에서 그릇으로 떠 내는 한 접시(조합법이 없는 것) = 블록 값 ÷ 접시 수 + 그릇. Farmer's Delight 의 잔치 블록은 저절로 읽고,
+     * 그 밖의 블록은 feastServings 에 "블록 아이템": "접시 아이템*접시 수 +그릇 -다 떠 내면 돌려받는 것" 으로 적는다 (B&C 퐁뒤: 그릇으로 3접시, 다 뜨면 가마솥 · 뼈). false = 끄기.
+     */
+    public boolean feastServingPricing = true;
+    public final Map<String, String> feastServings = new LinkedHashMap<>(Map.of("brewinandchewin:fiery_fondue_pot", "brewinandchewin:fiery_fondue*3 +minecraft:bowl -minecraft:cauldron -minecraft:bone"));
     /** 요리 재료인데 어느 상점에서도 팔지 않는 농산물·식재료를 식품 상인에 자동으로 올린다. */
     public boolean autoListFoodIngredients = true;
     /** 자동으로 올린 재료 중 값을 알 수 없는(먹을 수 없는) 것의 판매가. 먹을 수 있는 것은 포만감 공식 가격 × 2. */
@@ -120,8 +139,9 @@ public final class PricingConfig {
      */
     public double fishBaseMultiplier = 1.7;
     /** pricing.json 의 판: 2 = 3.67.0 (물고기 매입가 85%). 3 = 3.88 (경제 A · B · C 설정을 파일에 적음). */
-    /** 5 (3.94.7 CK-5 · GA-5): dishBonusCap 50 → 100 (옛 기본값일 때만), instantSellCap · typicalIngredients 를 적음. 6 (3.94.8 EC-1): noBonusItems 를 적음. */
-    public static final int FILE_VERSION = 7;
+    /** 5 (3.94.7 CK-5 · GA-5): dishBonusCap 50 → 100 (옛 기본값일 때만), instantSellCap · typicalIngredients 를 적음. 6 (3.94.8 EC-1): noBonusItems 를 적음.
+     *  8 (3.94.13 CK-7): cookEvenCrafting · priceSameAs · failedDishes · feastServingPricing · feastServings 를 적음. */
+    public static final int FILE_VERSION = 8;
     /** 3.94.10 (BC-1): Brewin' And Chewin' 의 술통 발효 조합법 종류. */
     public static final String KEG = "brewinandchewin:fermenting";
     /** 통에서 익히는 술의 마진 · 수고비 (3.94.5 부터. 그 앞은 0.15 · 50). */
@@ -283,6 +303,32 @@ public final class PricingConfig {
         return n;
     }
 
+    /** 3.94.13 (CK-7): 새 설정 칸을 파일에 적는다 (이미 있으면 그대로). */
+    public static void writeCk7(JsonObject o, PricingConfig c) {
+        if (!o.has("cookEvenCrafting")) o.addProperty("cookEvenCrafting", c.cookEvenCrafting);
+        if (!o.has("priceSameAs")) {
+            JsonObject m = new JsonObject();
+            c.priceSameAs.forEach(m::addProperty);
+            o.add("priceSameAs", m);
+        }
+        if (!o.has("failedDishes")) o.add("failedDishes", strings(c.failedDishes));
+        if (!o.has("feastServingPricing")) o.addProperty("feastServingPricing", c.feastServingPricing);
+        if (!o.has("feastServings")) {
+            JsonObject m = new JsonObject();
+            c.feastServings.forEach(m::addProperty);
+            o.add("feastServings", m);
+        }
+    }
+
+    private static void readStrings(JsonObject o, String key, Map<String, String> target) {
+        if (o.has(key) && o.get(key).isJsonObject()) {
+            target.clear();
+            for (Map.Entry<String, JsonElement> e : o.getAsJsonObject(key).entrySet()) {
+                if (e.getValue().isJsonPrimitive()) target.put(e.getKey().trim(), e.getValue().getAsString().trim());
+            }
+        }
+    }
+
     private static void readDoubles(JsonObject o, String key, Map<String, Double> target) {
         if (o.has(key) && o.get(key).isJsonObject()) {
             target.clear();
@@ -335,6 +381,14 @@ public final class PricingConfig {
                     c.noBonusItems.clear();
                     for (com.google.gson.JsonElement e : o.getAsJsonArray("noBonusItems")) c.noBonusItems.add(e.getAsString().trim());
                 }
+                if (o.has("cookEvenCrafting")) c.cookEvenCrafting = o.get("cookEvenCrafting").getAsBoolean();
+                if (o.has("feastServingPricing")) c.feastServingPricing = o.get("feastServingPricing").getAsBoolean();
+                readStrings(o, "priceSameAs", c.priceSameAs);
+                readStrings(o, "feastServings", c.feastServings);
+                if (o.has("failedDishes") && o.get("failedDishes").isJsonArray()) {
+                    c.failedDishes.clear();
+                    for (com.google.gson.JsonElement e : o.getAsJsonArray("failedDishes")) c.failedDishes.add(e.getAsString().trim());
+                }
                 if (o.has("autoListFoodIngredients")) c.autoListFoodIngredients = o.get("autoListFoodIngredients").getAsBoolean();
                 if (o.has("autoIngredientPrice")) c.autoIngredientPrice = Math.max(1, o.get("autoIngredientPrice").getAsInt());
                 if (o.has("fishBaseMultiplier")) c.fishBaseMultiplier = Math.max(0, o.get("fishBaseMultiplier").getAsDouble());
@@ -361,6 +415,8 @@ public final class PricingConfig {
                     if (!o.has("noBonusItems")) o.add("noBonusItems", strings(c.noBonusItems));
                     // 3.94.10 (BC-1): 술통 발효의 마진 · 수고비와 B&C 꿀 — 파일에 없을 때만 더한다 (운영자가 적은 값은 그대로)
                     if (fileVer < 7) migrateKeg(o);
+                    // 3.94.13 (CK-7): 요리사 본전 · 같은 값 · 실패 요리 · 잔치 한 접시 — 파일에 없을 때만 적는다
+                    writeCk7(o, c);
                     // 3.88: 새 설정 (경제 A · B · C) 을 파일에 적어 둔다 (이미 있으면 그대로)
                     if (!o.has("trueIntermediateCost")) o.addProperty("trueIntermediateCost", c.trueIntermediateCost);
                     if (!o.has("dishBonusCap")) o.addProperty("dishBonusCap", c.dishBonusCap);
@@ -409,6 +465,9 @@ public final class PricingConfig {
                 help.add("instantSellCap (3.94.7): 조합대로 만들 수 있는 음식은 그 재료를 그냥 팔 때의 값의 합까지만 삽니다 (황금 사과 2,450 → 약 1,225 G, 식당 · 상점 값도 그 2배로). "
                         + "typicalIngredients (3.94.7): 음식 조합법의 재료 칸에 상점에서 바로 사는 후보가 있으면 그 가운데서만 골라 값을 셉니다 (다른 모드의 손질로 갈아타는 가장 싼 길 대신 보통 재료)");
                 help.add("noBonusItems (3.94.8): 보증금 품목 — 칭호 효과(단골 할인 · 장사 수완)와 직업 판매 보너스를 붙이지 않습니다 (빈 양동이 보증금 450 G · 물 양동이 451 G 를 할인받아 사서 보너스를 받고 되팔면 남던 것). 값은 그대로");
+                help.add("cookEvenCrafting (3.94.13): 조합대로 만드는 음식을 요리사가 식당에 팔면 재료를 모두 상인에게서 산 값만큼 (본전). 금 · 철 같은 광물로 만드는 음식은 빼고. "
+                        + "priceSameAs: 조합법이 없는 음식을 다른 품목과 같은 값으로 (애벌레 = 상추) · failedDishes: 요리에 실패하면 나오는 것 (1 G) · "
+                        + "feastServingPricing · feastServings: 잔치 블록에서 떠 내는 한 접시 = (블록 값 − 다 떠 내면 돌려받는 것) ÷ 접시 수 + 그릇 (Farmer's Delight 잔치는 저절로, 그 밖은 \"블록\": \"접시*수 +그릇 -돌려받는것\")");
                 help.add("fluidCosts: 레시피에 쓰이는 액체 1회분을 '아이템ID*개수'로 환산 · typeExtras: 레시피 파일에 없지만 실제로 드는 재료");
                 help.add("물고기 매입가 = 기준 매입가(상점 판매가×sellRatio) × fishBaseMultiplier × (1 ± fishWeightBonus). 무거울수록 비쌈");
                 help.add("fishGoldenMultiplier: 황금 물고기 배율 · fishNoInfoMultiplier: 무게 정보가 없는 물고기(상점에서 산 것 등) 배율");
@@ -433,6 +492,7 @@ public final class PricingConfig {
                 o.addProperty("instantSellCap", c.instantSellCap);
                 o.addProperty("typicalIngredients", c.typicalIngredients);
                 o.add("noBonusItems", strings(c.noBonusItems));
+                writeCk7(o, c);
                 o.addProperty("autoListFoodIngredients", c.autoListFoodIngredients);
                 o.addProperty("autoIngredientPrice", c.autoIngredientPrice);
                 o.addProperty("version", FILE_VERSION);

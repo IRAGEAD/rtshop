@@ -61,9 +61,19 @@ public final class ShopData {
          * 최상급(Superb)만은 냄비를 거의 채워야 나오므로 정식 조리법과 같은 값(sellUnit)이다.
          */
         public double flexUnit;
+        /**
+         * 3.94.13 (CK-7 ① 「요리사만 본전」, 서버에만 — 화면으로 보내지 않음): 식당의 조합대 음식 — 매입가(sellUnit)가 재료를 모두 상인에게서 산 값이다.
+         * 직업 · 칭호 보너스를 붙이지 않고, 단골 할인을 받는 사람은 그만큼 덜 받는다 (할인받아 산 재료 값과 같게 — ShopServer.sellUnitWith).
+         */
+        public boolean cookEven;
 
         public Entry withFlex(double unit) {
             this.flexUnit = unit;
+            return this;
+        }
+
+        public Entry withCookEven(boolean v) {
+            this.cookEven = v;
             return this;
         }
 
