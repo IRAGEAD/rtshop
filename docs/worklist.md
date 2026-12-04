@@ -1843,3 +1843,6 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   칸: deathLossMinPercent 5 · deathLossMaxPercent 30 (죽으면 들고 있는 Gold 의 5~30% 무작위, 예금은 안전) · checkDeathLoss true (들고 있던 수표도 같은 비율) ·
   revivalSickness true · revivalSicknessSeconds 300 (부활 후유증 켜기 · 시간, 10~3600초). 후유증 세기(최대 체력 −30% · 이동 속도 −20%)는 코드에 고정 (DeathPenalty.HEALTH_CUT · SPEED_CUT).
   게임 안 명령어 · 후유증 세기 설정을 원하면 만들 수 있다고 물음 (답을 기다림).
+- CR-1 더 물음 (12-04 23:19) "프리즈 로그를 어디서 확인해?" — 답 (23:2x): 게임(클라이언트)이 적는다 — 서버 폴더가 아니라 게임 폴더의
+  logs/rtshop-freeze.log (CurseForge: 내 모드팩 → RT1 - 2 우클릭 → 폴더 열기 → logs, 보통 C:\Users\<이름>\curseforge\minecraft\Instances\RT1 - 2\logs).
+  게임을 켤 때 "멈춤 기록기 켜짐" 한 줄, 5초 넘게 멈추면 기록, 풀리면 "풀림" 한 줄. 4 MB 를 넘으면 rtshop-freeze.log.old 로. 멈췄을 때의 파일과 logs 의 latest.log · debug.log 를 보내 달라고 함.
