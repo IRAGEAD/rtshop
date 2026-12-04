@@ -3616,32 +3616,32 @@ final class ClientSelfTest2 {
         // 3.94.14 (CR-1, 사용자 12-04 23:21 기록): 상점 저장 · /rtshop reload 가 조합법을 두 번 다시 보내 모든 게임이 JEI 를 두 번 다시 켰다 (11~15초 멈춤).
         // 이제 조합법이 그대로면 보내지 않고, 바뀌었으면 한 번 보낸다 — 게임 쪽에서 받은 횟수(RecipesUpdatedEvent)로 본다.
         add(mc -> {
-            RECIPE_UPD_39414 = FreezeWatchClient.recipeUpdates;
-            SYNC_39414 = syncCounts39414();
+            ClientSelfTest2.RECIPE_UPD_39414 = FreezeWatchClient.recipeUpdates;
+            ClientSelfTest2.SYNC_39414 = syncCounts39414();
             onServer(mc, sp -> ShopServer.reload(sp.server));
             waitTicks(40);
         });
         add(mc -> {
-            int upd = FreezeWatchClient.recipeUpdates - RECIPE_UPD_39414;
+            int upd = FreezeWatchClient.recipeUpdates - ClientSelfTest2.RECIPE_UPD_39414;
             int[] d = syncDelta39414();
             check("3.94.14 CR-1 reloading the shops (shop editor save · /rtshop reload) with no recipe change sends no recipes to the game "
                             + "(before: twice, and every game restarted JEI twice — 11–15 s frozen)",
                     upd == 0 && d[0] == 1 && d[1] == 0 && d[2] == 0,
                     "game got recipes " + upd + " times · skipped " + d[0] + " changed " + d[1] + " sent " + d[2] + " · " + com.rtshop.rules.RecipeRules.lastSyncReason);
-            TARGET_39414 = null;
+            ClientSelfTest2.TARGET_39414 = null;
             for (String id : new String[]{"minecraft:tnt", "minecraft:crafting_table", "minecraft:stick", "minecraft:torch"}) {
                 if (mc.level != null && mc.level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(id)).isPresent()) {
-                    TARGET_39414 = id;
+                    ClientSelfTest2.TARGET_39414 = id;
                     break;
                 }
             }
-            RECIPE_UPD_39414 = FreezeWatchClient.recipeUpdates;
-            SYNC_39414 = syncCounts39414();
-            String target = TARGET_39414;
+            ClientSelfTest2.RECIPE_UPD_39414 = FreezeWatchClient.recipeUpdates;
+            ClientSelfTest2.SYNC_39414 = syncCounts39414();
+            String target = ClientSelfTest2.TARGET_39414;
             onServer(mc, sp -> {
                 if (target == null) return;
                 try {
-                    RULES_39414 = com.rtshop.rules.RecipeRules.Rules.fromJson(com.rtshop.rules.RecipeRules.get().toJson());
+                    ClientSelfTest2.RULES_39414 = com.rtshop.rules.RecipeRules.Rules.fromJson(com.rtshop.rules.RecipeRules.get().toJson());
                     com.rtshop.rules.RecipeRules.Rules off = com.rtshop.rules.RecipeRules.Rules.fromJson(com.rtshop.rules.RecipeRules.get().toJson());
                     off.disabled.add(target);
                     com.rtshop.rules.RecipeRules.save(off);
@@ -3653,17 +3653,17 @@ final class ClientSelfTest2 {
             waitTicks(40);
         });
         add(mc -> {
-            int upd = FreezeWatchClient.recipeUpdates - RECIPE_UPD_39414;
+            int upd = FreezeWatchClient.recipeUpdates - ClientSelfTest2.RECIPE_UPD_39414;
             int[] d = syncDelta39414();
-            String target = TARGET_39414;
+            String target = ClientSelfTest2.TARGET_39414;
             boolean gone = target != null && mc.level != null && mc.level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(target)).isEmpty();
             check("3.94.14 CR-1 when a recipe did change (" + target + " blocked), the shops' reload sends the recipes once — one JEI restart — and the game gets the change",
                     upd == 1 && d[1] == 1 && d[2] == 1 && gone,
                     "game got recipes " + upd + " times · changed " + d[1] + " sent " + d[2] + " · gone " + gone + " · " + com.rtshop.rules.RecipeRules.lastSyncReason);
-            RECIPE_UPD_39414 = FreezeWatchClient.recipeUpdates;
+            ClientSelfTest2.RECIPE_UPD_39414 = FreezeWatchClient.recipeUpdates;
             onServer(mc, sp -> {
                 try {
-                    if (RULES_39414 != null) com.rtshop.rules.RecipeRules.save(RULES_39414);
+                    if (ClientSelfTest2.RULES_39414 != null) com.rtshop.rules.RecipeRules.save(ClientSelfTest2.RULES_39414);
                     ShopServer.reload(sp.server);
                 } catch (Exception e) {
                     com.rtshop.RtShop.LOGGER.warn("[rtshop-clienttest] 3.94.14 could not restore the recipe rules", e);
@@ -3672,8 +3672,8 @@ final class ClientSelfTest2 {
             waitTicks(40);
         });
         add(mc -> {
-            int upd = FreezeWatchClient.recipeUpdates - RECIPE_UPD_39414;
-            String target = TARGET_39414;
+            int upd = FreezeWatchClient.recipeUpdates - ClientSelfTest2.RECIPE_UPD_39414;
+            String target = ClientSelfTest2.TARGET_39414;
             boolean back = target != null && mc.level != null && mc.level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(target)).isPresent();
             check("3.94.14 CR-1 putting the recipe rules back sends once more and " + target + " can be made again", upd == 1 && back, "game got recipes " + upd + " times · back " + back);
             String st = FreezeWatchClient.describe(mc);

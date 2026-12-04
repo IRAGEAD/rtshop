@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-12-04 낮 — 3.94.13 까지 배포: 요리사가 조합대 음식을 팔면 본전 · 잔치 한 접시 · 실패 요리 · 애벌레 제값 · B&C 음식을 상인이 모두 사 줌 / 3.94.12: 태클 박스 · 셰이커 · 멈춤 기록기 · 칵테일)
+# 이어받기 안내 (2026-12-05 새벽 — 3.94.14 까지 배포: 상점 저장 때 모든 게임이 11~15초 멈추던 것 · Epic Fight 애니메이션 무한 반복 막기 / 3.94.13: 요리사 본전 · 잔치 한 접시 · B&C 음식)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -27,7 +27,10 @@
 - 보조 에이전트는 쓰지 마. 칭호 패시브 수치 상향은 취소된 요청이야.
 
 [지금 상태]
-- 배포된 것은 3.94.13 까지야 (main · v5). **3.94.7 부터 네트워크 판이 26 이라 서버와 모든 사람의 RT Shop 이 같은 판이어야 접속돼** (옛 판이면 들어올 때 바로 알려 줌).
+- 배포된 것은 3.94.14 까지야 (main · v5). **3.94.7 부터 네트워크 판이 26 이라 서버와 모든 사람의 RT Shop 이 같은 판이어야 접속돼** (옛 판이면 들어올 때 바로 알려 줌).
+  3.94.14 = 내가 보낸 멈춤 기록(rtshop-freeze.log · latest.log)으로 찾은 것: ① 상점 편집 저장 · /rtshop reload 마다 서버가 조합법을 모든 사람에게 두 번 다시 보내
+  모든 게임이 JEI 를 두 번 처음부터 다시 켜 11~15초 멈춤 → 조합법이 실제로 바뀐 때만 한 번 보냄 / ② 23:18 완전히 굳은 것 = Epic Fight 버그(애니메이션 시간이 NaN 이면 끝나지 않는 반복)
+  → RT Shop 이 그 시간을 0 으로 바꿈 / ③ PC 가상 메모리 바닥(0.5 GB 남음) → 페이지 파일 키우기 · 게임 메모리 12 GB 등 PC 설정을 권함(코드 아님).
   3.94.13 = 내 요청 "요리사가 아직도 적자가 나는 것 같은데" · "재료를 모두 상인에게서 구매해서 판매할 때 기준으로 이익이 나는 것이 맞아?" → 조리 도구 · 화로 요리는 이익, 조합대 음식 34가지만 적자였음 →
   내가 고른 「요리사만 본전」(요리사가 식당에 팔면 재료를 산 값, 금으로 만드는 음식은 그대로) · 「제값으로」(잔치 한 접시 = 블록 ÷ 접시 수 + 그릇, 실패한 요리 1 G, 애벌레 = 상추) /
   내 요청 "brewin' and chewin' 모드의 음식들이 상인들에게서 구매와 판매가 모두 막혀 있어" → 김치 · 육포 · 피클 · 피자 조각 · 샌드위치 · 퐁뒤 같은 B&C 음식 9가지가 어느 상점에도 없던 것 — 모두 식품 상인이 사 줌.
@@ -94,7 +97,7 @@
 ## 2. 저장소와 올리는 법
 
 - 저장소: GitHub `IRAGEAD/rtshop` (Forge 1.20.1 모드 "RT Shop"). 배포 가지 **main** (v5 는 main 과 같게 맞춰 둠).
-- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만, 3.92.0 = v5-next44, 3.92.1 = v5-next45, 3.92.2 = v5-next46, 3.93.0 = v5-next47, 3.93.1 = v5-next48, 3.93.2 = v5-next49, 3.94.0 = v5-next50, 3.94.1 = v5-next51, 3.94.2 = v5-next52, 3.94.3 = v5-next53, 3.94.4 = v5-next54, 3.94.5 = v5-next55, 3.94.6 = v5-next56, 3.94.7 = v5-next57, 3.94.8 = v5-next58, 3.94.9 = v5-next59, 3.94.10 = v5-next60, 3.94.11 = v5-next61, 3.94.12 = v5-next62, 3.94.13 = v5-next63 → 다음은 v5-next64. v5-next59-bc · v5-next60-bc · v5-next63-bc 는 Brewin' And Chewin' 시험용 가지(모드팩 시험 결과를 ci-fullpack-bc 에 올림 — main 에 합치지 않음) v5-test-noextra 는 비교 시험용 가지 — main 에 합치지 않는다).
+- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만, 3.92.0 = v5-next44, 3.92.1 = v5-next45, 3.92.2 = v5-next46, 3.93.0 = v5-next47, 3.93.1 = v5-next48, 3.93.2 = v5-next49, 3.94.0 = v5-next50, 3.94.1 = v5-next51, 3.94.2 = v5-next52, 3.94.3 = v5-next53, 3.94.4 = v5-next54, 3.94.5 = v5-next55, 3.94.6 = v5-next56, 3.94.7 = v5-next57, 3.94.8 = v5-next58, 3.94.9 = v5-next59, 3.94.10 = v5-next60, 3.94.11 = v5-next61, 3.94.12 = v5-next62, 3.94.13 = v5-next63, 3.94.14 = v5-next64 → 다음은 v5-next65. v5-next59-bc · v5-next60-bc · v5-next63-bc 는 Brewin' And Chewin' 시험용 가지(모드팩 시험 결과를 ci-fullpack-bc 에 올림 — main 에 합치지 않음) v5-test-noextra 는 비교 시험용 가지 — main 에 합치지 않는다).
   시험이 다 통과하면 `git fetch origin main && git merge-base --is-ancestor FETCH_HEAD HEAD && git push origin HEAD:main` (main 이 조상인지 먼저 확인), 그다음 `git push origin HEAD:v5`.
 - 커밋 메시지 끝에는 그 세션이 알려 주는 귀속 줄(Co-Authored-By …, Claude-Session …)을 붙입니다.
 - **시험(CI)**: `.github/workflows/build.yml` — build(기본 서버·클라이언트 자체 점검, 약 12분) · integration · inspect · fullpack(모드팩 전체에서 점검 + 스크린샷, 약 30~40분).
@@ -135,6 +138,17 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(12-05 새벽) 3.94.14 — CR-1 멈춤 까닭 두 가지 고침** (worklist 「12-04 밤 요청」, 작업 가지 v5-next64, 시험 Test39414 · ClientSelfTest2 끝 · ClientSelfTest 조합법 편집기).
+  사용자 23:21 rtshop-freeze.log + 게임 latest.log → ① 11~15초 멈춤 5번이 모두 상점 편집 화면(ShopEditScreen 4 · ChatScreen 1)에서: `ShopServer.reload` 가
+  `RecipeRules.applyAndSync`(→ PlayerList.reloadResources) 와 `ItemPolicy.afterShops`(→ reloadResources) 로 데이터팩 동기화를 두 번 → 접속한 모든 게임이 JEI 를 두 번 처음부터 다시 켬
+  (3.5~7초씩) + TaCZ 총 팩 · Iron's 주문 설정 다시 받음. 이제 `ShopServer.reload` 처음에 `RecipeRules.snapshot`, 끝에 `RecipeRules.syncIfChanged` 한 번
+  (`difference`: 같은 객체 또는 RecipeSerializer.toNetwork 바이트가 같으면 같음 — 직접 만든 조합법은 적용할 때마다 새 객체). afterShops 는 apply 만. 조합법 규칙 편집기(applyAndSync)도 바뀐 때만.
+  세는 것: RecipeRules.syncSkipped · syncChanged · syncSent · lastSyncReason. 게임 쪽 `FreezeWatchClient.recipeUpdates`(RecipesUpdatedEvent) — 멈춤 기록의 게임 줄에 「조합법 받음 N번 (마지막 시각)」.
+  ② 23:18 굳음(풀림 없이 로그 끝): Epic Fight 20.14.17 SPChangeLivingMotion → ClientAnimator.offAllLayers → ConcurrentLinkAnimation.getPoseByTime(`elapsed % getTotalTime()` 이 0 이면 NaN)
+  → AimAnimation → `AnimationClip.getPoseInTime` 의 이진 찾기 while 이 NaN 이면 끝나지 않음 (`TransformSheet.getInterpolationInfo` 도 같은 모양, 최신 20.15.2 에도 그대로).
+  `EfClipNanGuardMixin` · `EfSheetNanGuardMixin`(@Pseudo, 공통, @ModifyVariable HEAD argsOnly) → `compat.EfNanGuard.time`: NaN · 무한이면 0 (처음 · 1000번째마다 로그, fixed 셈).
+  ③ 가상 메모리(커밋) 남은 것 26.9 → 0.5 GB / 65.5 GB(RAM 61.6 + 페이지 파일 약 4 GB) — 같은 PC 에 서버 · 게임 힙 16 GB. 사용자에게 페이지 파일 16~32 GB · 게임 12 GB · 서버 -Xmx · 창 모드 · hs_err_pid 를 권함.
+  CI inspect 에 Epic Fight 애니메이션 클래스 javap(ci-inspect 의 ef-nan.txt). 워크플로의 한 run 칸이 식 길이 21000 을 넘으면 디스패치가 422 — 새 조사는 따로 단계로.
 - **(12-04 낮) 3.94.13 — CK-7 요리사 본전 · 잔치 한 접시 / BC-2 B&C 음식** (worklist 「12-04 낮 요청」, 작업 가지 v5-next63 · 시험 가지 v5-next63-bc → ci-fullpack-bc, 시험 Test39413).
   사용자 11:17 "요리사가 아직도 적자가 나는 것 같은데, 한번 확인해줘." · 11:41 "요리사가 재료를 모두 상인에게서 구매해서 판매할 때 기준으로 이익이 나는 것이 맞아? 지금은 계속해서 적자가 나는 것 같아."
   → 모드팩 시험(run 47126784408)의 식당 269가지를 '재료를 모두 상인에게서 산 값'으로 다시 셈: 조리 도구 요리 219 모두 이익(가운데 +78%, 가장 적은 것 +27%) · 화로 음식 16 모두 이익(+10~21%) ·
