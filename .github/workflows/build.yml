@@ -596,6 +596,20 @@ jobs:
               done
             fi
           } > /tmp/inspect/dc7-voicecmd.txt 2>&1 || true
+      - name: Inspect the ranged weapon API (3.94.15 BW-1)
+        run: |
+          mkdir -p /tmp/inspect /tmp/rwa
+          # 3.94.15 (BW-1): Archers · Arsenal 활의 화살 속도 · 피해를 정하는 곳 (시험에서 화살 속도 18~22, 피해 = 능력치 × 6 으로 나옴 — 게임에서도 그런지)
+          {
+            for J in $(ls packcache/*.jar | grep -iE "ranged|archers" ); do
+              echo "== $J"; unzip -l "$J" | grep -iE "\.class" | grep -iE "ranged_weapon|rangedweapon" | awk '{print $4}' | head -n 80
+              rm -rf /tmp/rwa/x && mkdir -p /tmp/rwa/x && (cd /tmp/rwa/x && unzip -q -o "$GITHUB_WORKSPACE/$J" '*ranged_weapon*' '*.mixins.json' 'fabric.mod.json' 'META-INF/mods.toml' 2>/dev/null || true)
+              find /tmp/rwa/x -name '*.json' -o -name '*.toml' | head -n 20 | while read F; do echo "--- $F"; head -c 1500 "$F"; echo; done
+              find /tmp/rwa/x -name '*.class' | grep -iE "mixin|Bow|Crossbow|Ranged|Projectile|Shoot|Arrow" | head -n 30 | while read C; do
+                echo "######## $C"; javap -p -c "$C" 2>&1 | grep -vE "^\s+[0-9]+: (aload|iload|fload|dload|astore|istore|fstore|dstore|dup|pop|return|areturn|ireturn|freturn|nop|iconst|fconst|dconst|aconst)" | head -n 160
+              done
+            done
+          } > /tmp/inspect/rwa.txt 2>&1 || true
       - name: Inspect Epic Fight animation time search (3.94.14 CR-1)
         run: |
           mkdir -p /tmp/inspect
