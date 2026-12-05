@@ -1924,3 +1924,5 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   까닭: 무기 설명서의 「무기 종류」는 Epic Fight 의 무기 분류(WeaponCategory)를 그대로 썼는데, 모드의 메이스 · 너클은 Epic Fight 에서 검 동작을 빌려 「검」.
   고침 (3.94.18): `EfWeapons.kind` — Epic Fight 분류의 갈래(장검 · 대검 · 태도 → 검 …)가 직업 무기 분류(둔기 · 주먹·너클 · 단검 · 창 …)와 다르면 직업 무기 분류 이름.
   덧붙여 `WeaponTypes.classifyPath` — 검(SwordItem) 클래스 규칙은 이름 규칙을 모두 본 뒤에 (설정에서 검 종류가 위에 있어도 mace · knuckle 이 먼저). 시험 Test39418 · ClientSelfTest2 (철 메이스 설명서).
+- 3.94.18 배포 (12-05 23:2x, main · v5 = df63f705): 시험 — 기본 ALL PASS · 모드팩 서버 ALL PASS (1367) · 모드팩 게임 화면 404/406
+  (실패 2개는 이사벨 그리기 3.71 · 3.77 — 바로 전(3.94.17)에는 통과, 규칙대로 넘김. 철 메이스 설명서 「sword → 둔기」 통과). 다음 가지는 v5-next69.
