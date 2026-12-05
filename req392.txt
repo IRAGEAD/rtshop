@@ -1,0 +1,1163 @@
+== jar packcache/spmovesets-1.20.1-2.0-SU.jar
+== 1. data/ 아래 (worldgen · structures · tags/worldgen · forge)
+   data/forge/loot_modifiers/global_loot_modifiers.json 180
+   data/minecraft/worldgen/structure/village_desert.json 455
+   data/minecraft/worldgen/structure/village_plains.json 455
+   data/minecraft/worldgen/structure/village_savanna.json 458
+   data/minecraft/worldgen/structure/village_snowy.json 452
+   data/minecraft/worldgen/structure/village_taiga.json 452
+   data/spmovesets/loot_modifiers/runas_cities.json 86
+   data/spmovesets/loot_modifiers/runas_common.json 86
+   data/spmovesets/loot_modifiers/runas_fortresses.json 90
+   data/spmovesets/loot_modifiers/runas_temples.json 87
+   data/spmovesets/structures/arena/asura_choque.nbt 344345
+   data/spmovesets/structures/arena/bufon_pirotecnico.nbt 163014
+   data/spmovesets/structures/arena/ciervo_glacial.nbt 272039
+   data/spmovesets/structures/arena/coloso_magma.nbt 266316
+   data/spmovesets/structures/arena/cubo_vacio.nbt 190450
+   data/spmovesets/structures/arena/custodio_inmovil.nbt 228836
+   data/spmovesets/structures/arena/dama_ventisca.nbt 277799
+   data/spmovesets/structures/arena/ent_ancestral.nbt 277885
+   data/spmovesets/structures/arena/goddy_ofanim.nbt 67235
+   data/spmovesets/structures/arena/goddy_serafin.nbt 199337
+   data/spmovesets/structures/arena/kitsune_niebla.nbt 325476
+   data/spmovesets/structures/arena/leviatan.nbt 426313
+   data/spmovesets/structures/arena/mantis_orquidea.nbt 221296
+   data/spmovesets/structures/arena/monje_vacio.nbt 323722
+   data/spmovesets/structures/arena/nita_leviatan.nbt 71453
+   data/spmovesets/structures/arena/nita_tejedora.nbt 48656
+   data/spmovesets/structures/arena/ofanim.nbt 333518
+   data/spmovesets/structures/arena/oni_taiko.nbt 175941
+   data/spmovesets/structures/arena/pangolin_sismico.nbt 445158
+   data/spmovesets/structures/arena/portal_leviatan.nbt 99295
+   data/spmovesets/structures/arena/portal_ofanim.nbt 183394
+   data/spmovesets/structures/arena/portal_serafin_caido.nbt 183394
+   data/spmovesets/structures/arena/portal_tejedora_estrellas.nbt 99295
+   data/spmovesets/structures/arena/rey_liche.nbt 186129
+   data/spmovesets/structures/arena/ronin_bruma.nbt 196407
+   data/spmovesets/structures/arena/salamandra_reina.nbt 286234
+   data/spmovesets/structures/arena/serafin_caido.nbt 346187
+   data/spmovesets/structures/arena/tejedora_estrellas.nbt 190602
+   data/spmovesets/structures/arena/wyvern_tormenta.nbt 300815
+   data/spmovesets/structures/boss_arena.nbt 113
+   data/spmovesets/structures/realm/goddy_pasillo.nbt 28697
+   data/spmovesets/structures/realm/nita_pasillo.nbt 22474
+   data/spmovesets/structures/santuario/desert.nbt 23963
+   data/spmovesets/structures/santuario/plains.nbt 30808
+   data/spmovesets/structures/santuario/savanna.nbt 22684
+   data/spmovesets/structures/santuario/snowy.nbt 22530
+   data/spmovesets/structures/santuario/taiga.nbt 30516
+   data/spmovesets/tags/worldgen/biome/has_structure/arena_asura_choque.json 95
+   data/spmovesets/tags/worldgen/biome/has_structure/arena_bufon_pirotecnico.json 85
+   data/spmovesets/tags/worldgen/biome/has_structure/arena_ciervo_glacial.json 86
+   data/spmovesets/tags/worldgen/biome/has_structure/arena_coloso_magma.json 145
+   data/spmovesets/tags/worldgen/biome/has_structure/arena_cubo_vacio.json 50
+   data/spmovesets/tags/worldgen/biome/has_structure/arena_custodio_inmovil.json 55
+   data/spmovesets/tags/worldgen/biome/has_structure/arena_dama_ventisca.json 85
+   data/spmovesets/tags/worldgen/biome/has_structure/arena_ent_ancestral.json 50
+   data/spmovesets/tags/worldgen/biome/has_structure/arena_kitsune_niebla.json 107
+   data/spmovesets/tags/worldgen/biome/has_structure/arena_leviatan.json 50
+   data/spmovesets/tags/worldgen/biome/has_structure/arena_mantis_orquidea.json 89
+   data/spmovesets/tags/worldgen/biome/has_structure/arena_monje_vacio.json 85
+   data/spmovesets/tags/worldgen/biome/has_structure/arena_ofanim.json 56
+   data/spmovesets/tags/worldgen/biome/has_structure/arena_oni_taiko.json 56
+   data/spmovesets/tags/worldgen/biome/has_structure/arena_pangolin_sismico.json 51
+   data/spmovesets/tags/worldgen/biome/has_structure/arena_rey_liche.json 79
+   data/spmovesets/tags/worldgen/biome/has_structure/arena_ronin_bruma.json 82
+   data/spmovesets/tags/worldgen/biome/has_structure/arena_salamandra_reina.json 89
+   data/spmovesets/tags/worldgen/biome/has_structure/arena_serafin_caido.json 98
+   data/spmovesets/tags/worldgen/biome/has_structure/arena_tejedora_estrellas.json 80
+   data/spmovesets/tags/worldgen/biome/has_structure/arena_wyvern_tormenta.json 132
+   data/spmovesets/tags/worldgen/structure/arenas.json 992
+   data/spmovesets/worldgen/biome/abismo.json 289
+   data/spmovesets/worldgen/biome/empireo.json 294
+   data/spmovesets/worldgen/structure/arena_asura_choque.json 231
+   data/spmovesets/worldgen/structure/arena_bufon_pirotecnico.json 241
+   data/spmovesets/worldgen/structure/arena_ciervo_glacial.json 235
+   data/spmovesets/worldgen/structure/arena_coloso_magma.json 231
+   data/spmovesets/worldgen/structure/arena_cubo_vacio.json 227
+   data/spmovesets/worldgen/structure/arena_custodio_inmovil.json 239
+   data/spmovesets/worldgen/structure/arena_dama_ventisca.json 233
+   data/spmovesets/worldgen/structure/arena_ent_ancestral.json 233
+   data/spmovesets/worldgen/structure/arena_kitsune_niebla.json 235
+   data/spmovesets/worldgen/structure/arena_leviatan.json 223
+   data/spmovesets/worldgen/structure/arena_mantis_orquidea.json 237
+   data/spmovesets/worldgen/structure/arena_monje_vacio.json 229
+   data/spmovesets/worldgen/structure/arena_ofanim.json 219
+   data/spmovesets/worldgen/structure/arena_oni_taiko.json 225
+   data/spmovesets/worldgen/structure/arena_pangolin_sismico.json 239
+   data/spmovesets/worldgen/structure/arena_rey_liche.json 225
+   data/spmovesets/worldgen/structure/arena_ronin_bruma.json 229
+   data/spmovesets/worldgen/structure/arena_salamandra_reina.json 240
+   data/spmovesets/worldgen/structure/arena_serafin_caido.json 233
+   data/spmovesets/worldgen/structure/arena_tejedora_estrellas.json 243
+   data/spmovesets/worldgen/structure/arena_wyvern_tormenta.json 237
+   data/spmovesets/worldgen/structure/portal_leviatan.json 230
+   data/spmovesets/worldgen/structure/portal_ofanim.json 226
+   data/spmovesets/worldgen/structure/portal_serafin_caido.json 240
+   data/spmovesets/worldgen/structure/portal_tejedora_estrellas.json 250
+   data/spmovesets/worldgen/structure_set/arena_asura_choque.json 347
+   data/spmovesets/worldgen/structure_set/arena_bufon_pirotecnico.json 352
+   data/spmovesets/worldgen/structure_set/arena_ciervo_glacial.json 349
+   data/spmovesets/worldgen/structure_set/arena_coloso_magma.json 347
+   data/spmovesets/worldgen/structure_set/arena_cubo_vacio.json 345
+   data/spmovesets/worldgen/structure_set/arena_custodio_inmovil.json 351
+   data/spmovesets/worldgen/structure_set/arena_dama_ventisca.json 348
+   data/spmovesets/worldgen/structure_set/arena_ent_ancestral.json 348
+   data/spmovesets/worldgen/structure_set/arena_kitsune_niebla.json 349
+   data/spmovesets/worldgen/structure_set/arena_leviatan.json 344
+   data/spmovesets/worldgen/structure_set/arena_mantis_orquidea.json 350
+   data/spmovesets/worldgen/structure_set/arena_monje_vacio.json 346
+   data/spmovesets/worldgen/structure_set/arena_ofanim.json 342
+   data/spmovesets/worldgen/structure_set/arena_oni_taiko.json 344
+   data/spmovesets/worldgen/structure_set/arena_pangolin_sismico.json 351
+   data/spmovesets/worldgen/structure_set/arena_rey_liche.json 344
+   data/spmovesets/worldgen/structure_set/arena_ronin_bruma.json 346
+   data/spmovesets/worldgen/structure_set/arena_salamandra_reina.json 251
+   data/spmovesets/worldgen/structure_set/arena_serafin_caido.json 349
+   data/spmovesets/worldgen/structure_set/arena_tejedora_estrellas.json 354
+   data/spmovesets/worldgen/structure_set/arena_wyvern_tormenta.json 350
+== 2. 덮어쓴 바닐라 파일 · template_pool · processor_list · structure_set 내용
+---- data/minecraft/tags/blocks/dragon_immune.json
+{
+  "replace": false,
+  "values": [
+    "spmovesets:velo_portal"
+  ]
+}
+
+---- data/minecraft/tags/blocks/mineable/pickaxe.json
+{
+  "replace": false,
+  "values": [
+    "spmovesets:oro_celestial",
+    "spmovesets:oro_celestial_cincelado",
+    "spmovesets:oro_celestial_slab",
+    "spmovesets:oro_celestial_stairs",
+    "spmovesets:piedra_estelar"
+  ]
+}
+
+---- data/minecraft/tags/blocks/wither_immune.json
+{
+  "replace": false,
+  "values": [
+    "spmovesets:velo_portal"
+  ]
+}
+
+---- data/minecraft/worldgen/structure/village_desert.json
+{
+  "type": "spmovesets:village",
+  "biomes": "#minecraft:has_structure/village_desert",
+  "max_distance_from_center": 80,
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "santuario": "desert",
+  "size": 6,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": 0
+  },
+  "start_pool": "minecraft:village/desert/town_centers",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "use_expansion_hack": true
+}
+
+---- data/minecraft/worldgen/structure/village_plains.json
+{
+  "type": "spmovesets:village",
+  "biomes": "#minecraft:has_structure/village_plains",
+  "max_distance_from_center": 80,
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "santuario": "plains",
+  "size": 6,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": 0
+  },
+  "start_pool": "minecraft:village/plains/town_centers",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "use_expansion_hack": true
+}
+
+---- data/minecraft/worldgen/structure/village_savanna.json
+{
+  "type": "spmovesets:village",
+  "biomes": "#minecraft:has_structure/village_savanna",
+  "max_distance_from_center": 80,
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "santuario": "savanna",
+  "size": 6,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": 0
+  },
+  "start_pool": "minecraft:village/savanna/town_centers",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "use_expansion_hack": true
+}
+
+---- data/minecraft/worldgen/structure/village_snowy.json
+{
+  "type": "spmovesets:village",
+  "biomes": "#minecraft:has_structure/village_snowy",
+  "max_distance_from_center": 80,
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "santuario": "snowy",
+  "size": 6,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": 0
+  },
+  "start_pool": "minecraft:village/snowy/town_centers",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "use_expansion_hack": true
+}
+
+---- data/minecraft/worldgen/structure/village_taiga.json
+{
+  "type": "spmovesets:village",
+  "biomes": "#minecraft:has_structure/village_taiga",
+  "max_distance_from_center": 80,
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "santuario": "taiga",
+  "size": 6,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": 0
+  },
+  "start_pool": "minecraft:village/taiga/town_centers",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "use_expansion_hack": true
+}
+
+---- data/spmovesets/worldgen/structure_set/arena_asura_choque.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 2026197928,
+    "separation": 12,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "spmovesets:arena_asura_choque",
+      "weight": 1
+    }
+  ]
+}
+
+---- data/spmovesets/worldgen/structure_set/arena_bufon_pirotecnico.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 2026245442,
+    "separation": 12,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "spmovesets:arena_bufon_pirotecnico",
+      "weight": 1
+    }
+  ]
+}
+
+---- data/spmovesets/worldgen/structure_set/arena_ciervo_glacial.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 2026142495,
+    "separation": 12,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "spmovesets:arena_ciervo_glacial",
+      "weight": 1
+    }
+  ]
+}
+
+---- data/spmovesets/worldgen/structure_set/arena_coloso_magma.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 2026102900,
+    "separation": 12,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "spmovesets:arena_coloso_magma",
+      "weight": 1
+    }
+  ]
+}
+
+---- data/spmovesets/worldgen/structure_set/arena_cubo_vacio.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 2026253361,
+    "separation": 12,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "spmovesets:arena_cubo_vacio",
+      "weight": 1
+    }
+  ]
+}
+
+---- data/spmovesets/worldgen/structure_set/arena_custodio_inmovil.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 2026261280,
+    "separation": 12,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "spmovesets:arena_custodio_inmovil",
+      "weight": 1
+    }
+  ]
+}
+
+---- data/spmovesets/worldgen/structure_set/arena_dama_ventisca.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 2026150414,
+    "separation": 12,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "spmovesets:arena_dama_ventisca",
+      "weight": 1
+    }
+  ]
+}
+
+---- data/spmovesets/worldgen/structure_set/arena_ent_ancestral.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 2026221685,
+    "separation": 12,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "spmovesets:arena_ent_ancestral",
+      "weight": 1
+    }
+  ]
+}
+
+---- data/spmovesets/worldgen/structure_set/arena_kitsune_niebla.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 2026126657,
+    "separation": 12,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "spmovesets:arena_kitsune_niebla",
+      "weight": 1
+    }
+  ]
+}
+
+---- data/spmovesets/worldgen/structure_set/arena_leviatan.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 2026182090,
+    "separation": 12,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "spmovesets:portal_leviatan",
+      "weight": 1
+    }
+  ]
+}
+
+---- data/spmovesets/worldgen/structure_set/arena_mantis_orquidea.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 2026229604,
+    "separation": 12,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "spmovesets:arena_mantis_orquidea",
+      "weight": 1
+    }
+  ]
+}
+
+---- data/spmovesets/worldgen/structure_set/arena_monje_vacio.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 2026213766,
+    "separation": 12,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "spmovesets:arena_monje_vacio",
+      "weight": 1
+    }
+  ]
+}
+
+---- data/spmovesets/worldgen/structure_set/arena_ofanim.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 2026174171,
+    "separation": 12,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "spmovesets:portal_ofanim",
+      "weight": 1
+    }
+  ]
+}
+
+---- data/spmovesets/worldgen/structure_set/arena_oni_taiko.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 2026237523,
+    "separation": 12,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "spmovesets:arena_oni_taiko",
+      "weight": 1
+    }
+  ]
+}
+
+---- data/spmovesets/worldgen/structure_set/arena_pangolin_sismico.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 2026205847,
+    "separation": 12,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "spmovesets:arena_pangolin_sismico",
+      "weight": 1
+    }
+  ]
+}
+
+---- data/spmovesets/worldgen/structure_set/arena_rey_liche.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 2026158333,
+    "separation": 12,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "spmovesets:arena_rey_liche",
+      "weight": 1
+    }
+  ]
+}
+
+---- data/spmovesets/worldgen/structure_set/arena_ronin_bruma.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 2026118738,
+    "separation": 12,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "spmovesets:arena_ronin_bruma",
+      "weight": 1
+    }
+  ]
+}
+
+---- data/spmovesets/worldgen/structure_set/arena_salamandra_reina.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 2026110819,
+    "separation": 12,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "spmovesets:arena_salamandra_reina",
+      "weight": 1
+    }
+  ]
+}
+
+---- data/spmovesets/worldgen/structure_set/arena_serafin_caido.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 2026166252,
+    "separation": 12,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "spmovesets:portal_serafin_caido",
+      "weight": 1
+    }
+  ]
+}
+
+---- data/spmovesets/worldgen/structure_set/arena_tejedora_estrellas.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 2026190009,
+    "separation": 12,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "spmovesets:portal_tejedora_estrellas",
+      "weight": 1
+    }
+  ]
+}
+
+---- data/spmovesets/worldgen/structure_set/arena_wyvern_tormenta.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 2026134576,
+    "separation": 12,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "spmovesets:arena_wyvern_tormenta",
+      "weight": 1
+    }
+  ]
+}
+
+== 2b. data/spmovesets/worldgen/structure/*.json (앞의 4개 + portal_*)
+---- data/spmovesets/worldgen/structure/arena_asura_choque.json
+{
+  "type": "spmovesets:boss_arena",
+  "arena": "asura_choque",
+  "biomes": "#spmovesets:has_structure/arena_asura_choque",
+  "spawn_overrides": {},
+  "step": "top_layer_modification",
+  "terrain_adaptation": "beard_box"
+}
+
+---- data/spmovesets/worldgen/structure/arena_bufon_pirotecnico.json
+{
+  "type": "spmovesets:boss_arena",
+  "arena": "bufon_pirotecnico",
+  "biomes": "#spmovesets:has_structure/arena_bufon_pirotecnico",
+  "spawn_overrides": {},
+  "step": "top_layer_modification",
+  "terrain_adaptation": "beard_box"
+}
+
+---- data/spmovesets/worldgen/structure/arena_ciervo_glacial.json
+{
+  "type": "spmovesets:boss_arena",
+  "arena": "ciervo_glacial",
+  "biomes": "#spmovesets:has_structure/arena_ciervo_glacial",
+  "spawn_overrides": {},
+  "step": "top_layer_modification",
+  "terrain_adaptation": "beard_box"
+}
+
+---- data/spmovesets/worldgen/structure/arena_coloso_magma.json
+{
+  "type": "spmovesets:boss_arena",
+  "arena": "coloso_magma",
+  "biomes": "#spmovesets:has_structure/arena_coloso_magma",
+  "spawn_overrides": {},
+  "step": "top_layer_modification",
+  "terrain_adaptation": "beard_box"
+}
+
+---- data/spmovesets/worldgen/structure/portal_leviatan.json
+{
+  "type": "spmovesets:boss_arena",
+  "arena": "portal_leviatan",
+  "biomes": "#spmovesets:has_structure/arena_leviatan",
+  "spawn_overrides": {},
+  "step": "top_layer_modification",
+  "terrain_adaptation": "beard_box"
+}
+
+---- data/spmovesets/worldgen/structure/portal_ofanim.json
+{
+  "type": "spmovesets:boss_arena",
+  "arena": "portal_ofanim",
+  "biomes": "#spmovesets:has_structure/arena_ofanim",
+  "spawn_overrides": {},
+  "step": "top_layer_modification",
+  "terrain_adaptation": "beard_box"
+}
+
+---- data/spmovesets/worldgen/structure/portal_serafin_caido.json
+{
+  "type": "spmovesets:boss_arena",
+  "arena": "portal_serafin_caido",
+  "biomes": "#spmovesets:has_structure/arena_serafin_caido",
+  "spawn_overrides": {},
+  "step": "top_layer_modification",
+  "terrain_adaptation": "beard_box"
+}
+
+---- data/spmovesets/worldgen/structure/portal_tejedora_estrellas.json
+{
+  "type": "spmovesets:boss_arena",
+  "arena": "portal_tejedora_estrellas",
+  "biomes": "#spmovesets:has_structure/arena_tejedora_estrellas",
+  "spawn_overrides": {},
+  "step": "top_layer_modification",
+  "terrain_adaptation": "beard_box"
+}
+
+== 3. 이름에 gacha 가 든 파일
+   assets/spmovesets/animations/altar_gacha_aro.animation.json
+   assets/spmovesets/animations/altar_gacha_capullo.animation.json
+   assets/spmovesets/blockstates/gacha.json
+   assets/spmovesets/geo/altar_gacha_aro.geo.json
+   assets/spmovesets/geo/altar_gacha_capullo.geo.json
+   assets/spmovesets/models/block/gacha.json
+   assets/spmovesets/models/item/gacha.json
+   assets/spmovesets/models/item/gacha_aro.json
+   assets/spmovesets/models/item/gacha_aro_3d.json
+   assets/spmovesets/models/item/gacha_aro_icono.json
+   assets/spmovesets/models/item/gacha_capullo_3d.json
+   assets/spmovesets/models/item/gacha_capullo_icono.json
+   assets/spmovesets/models/item/gacha_fruta_key.json
+   assets/spmovesets/textures/entity/altar_gacha_aro.png
+   assets/spmovesets/textures/entity/altar_gacha_aro_glowmask.png
+   assets/spmovesets/textures/entity/altar_gacha_capullo.png
+   assets/spmovesets/textures/entity/altar_gacha_capullo_glowmask.png
+   assets/spmovesets/textures/gacha/frame.png
+   assets/spmovesets/textures/gacha/halo.png
+   assets/spmovesets/textures/item/gacha_aro.png
+   assets/spmovesets/textures/item/gacha_aro.png.mcmeta
+   assets/spmovesets/textures/item/gacha_capullo.png
+   assets/spmovesets/textures/item/gacha_capullo.png.mcmeta
+   assets/spmovesets/textures/item/gacha_fruta_key.png
+   assets/spmovesets/textures/item/gacha_fruta_key.png.mcmeta
+   data/spmovesets/advancements/recipes/misc/gacha_fruta_key_from_fragments.json
+   data/spmovesets/recipes/gacha_fruta_key_from_fragments.json
+   spmovesets/spmovesets/Gacha/AltarStyle$1.class
+   spmovesets/spmovesets/Gacha/AltarStyle$Ring.class
+   spmovesets/spmovesets/Gacha/AltarStyle.class
+   spmovesets/spmovesets/Gacha/GachaBlock$1.class
+   spmovesets/spmovesets/Gacha/GachaBlock.class
+   spmovesets/spmovesets/Gacha/GachaBlockEntity.class
+   spmovesets/spmovesets/Gacha/GachaBlockItem$1.class
+   spmovesets/spmovesets/Gacha/GachaBlockItem.class
+   spmovesets/spmovesets/Gacha/GachaFruits$Entry.class
+   spmovesets/spmovesets/Gacha/GachaFruits$Rarity.class
+   spmovesets/spmovesets/Gacha/GachaFruits.class
+   spmovesets/spmovesets/Gacha/GachaRoll.class
+   spmovesets/spmovesets/Gacha/GachaShow$1.class
+   spmovesets/spmovesets/Gacha/GachaShow.class
+   spmovesets/spmovesets/Gacha/GachaWheel$1.class
+   spmovesets/spmovesets/Gacha/GachaWheel$Ending.class
+   spmovesets/spmovesets/Gacha/GachaWheel$State.class
+   spmovesets/spmovesets/Gacha/GachaWheel.class
+   spmovesets/spmovesets/Gacha/ModBlockEntities.class
+   spmovesets/spmovesets/Gacha/client/GachaAltarItemRenderer.class
+   spmovesets/spmovesets/Gacha/client/GachaAltarModel$Res.class
+   spmovesets/spmovesets/Gacha/client/GachaAltarModel.class
+   spmovesets/spmovesets/Gacha/client/GachaBlockRenderer$1.class
+   spmovesets/spmovesets/Gacha/client/GachaBlockRenderer$Ring.class
+   spmovesets/spmovesets/Gacha/client/GachaBlockRenderer.class
+   spmovesets/spmovesets/Gacha/client/GachaParticles$1.class
+   spmovesets/spmovesets/Gacha/client/GachaParticles$Altar.class
+   spmovesets/spmovesets/Gacha/client/GachaParticles.class
+   spmovesets/spmovesets/Gacha/client/GachaRenderTypes.class
+   spmovesets/spmovesets/Gacha/client/GachaRenderers.class
+   spmovesets/spmovesets/Gacha/client/GachaReveals$Shape.class
+   spmovesets/spmovesets/Gacha/client/GachaReveals.class
+   spmovesets/spmovesets/config/BalanceNetwork$OpenGachaPacket.class
+   spmovesets/spmovesets/config/BalanceNetwork$RequestGachaPacket.class
+   spmovesets/spmovesets/config/BalanceNetwork$SaveGachaPacket.class
+   spmovesets/spmovesets/config/GachaConfigData$Entry.class
+   spmovesets/spmovesets/config/GachaConfigData.class
+   spmovesets/spmovesets/config/client/GachaConfigScreen.class
+   spmovesets/spmovesets/gametest/GachaConfigGameTests.class
+   spmovesets/spmovesets/gametest/GachaPrizeGameTests.class
+   spmovesets/spmovesets/gametest/SurvivalGachaBlastGameTests.class
+   spmovesets/spmovesets/gametest/SurvivalGachaGameTests.class
+   spmovesets/spmovesets/items/GachaKey.class
+   spmovesets/spmovesets/survival/GachaHarvest.class
+== 3b. lang 의 gacha · block 이름
+   block.spmovesets.frost_barrier = Frost Barrier
+   block.spmovesets.gacha = Gacha Altar
+   Invocas al goblin, que te sigue. Agachado + click para mandarlo a un enemigo. = Summon the goblin, which follows you. Sneak + click to give it orders: hunt, guard or come back.
+   spmovesets.gacha.busy = The altar is still busy
+   spmovesets.gacha.mythic_broadcast = %s pulled a MYTHIC: %s
+   spmovesets.gacha.no_key = You need a key to use the gacha
+   spmovesets.gacha.nothing = Nothing this time...
+   spmovesets.gacha.fragment = Nothing this time... but the altar drops a Key Fragment.
+   spmovesets.gacha.styled_name = %s: %s
+   spmovesets.gacha.style.capullo = Golden Bud
+   spmovesets.gacha.style.aro = The Hoop
+   item.spmovesets.gacha_fruta_key = Gacha Key
+   spmovesets.item.fragmento_llave.tip = Eight around the crafting table, with the centre empty, make a Gacha Key.
+   spmovesets.manual.survival.start.intro = Fruits come from the §fGacha Altar§r, and in this world the altars are in village §fshrines§r. This is how you get your first one:
+   spmovesets.manual.survival.start.step.1.text = The first time you arrive in this world you get %s gacha keys and this manual. Each roll uses one.
+   spmovesets.manual.survival.start.step.2.text = %s of villages have one: a stone pyramid with a gacha altar and a chest at the top. Each kind of village has its own (plains, desert, savanna, taiga and snow).
+   spmovesets.manual.survival.bosses.map = Every village cartographer also sells %s to %s element maps, each of a different element, for %s emeralds and %s to %s gacha keys each. There are maps for every element except Goddy's and Nita's: only the night peddler sells those two. Using a map unfolds it and marks the nearest undefeated boss of its element (for Goddy's and Nita's bosses, at their portal). If none is left within reach, it isn't used up: try it somewhere else.
+   spmovesets.config.section.gacha = Gacha
+   spmovesets.config.world.confirm_survival = Survival recipes, runes in chests and Survival loot turn on. Boss arenas and gacha shrines will appear in new terrain.
+   spmovesets.mode.survival.point.2 = Gacha shrines in %s %% of villages
+   spmovesets.survival.kit = You start with %s gacha keys and the Survival Manual: open it to see where to go from here.
+   spmovesets.adv.survival.primera_tirada.description = Roll a Gacha Altar with a key.
+   spmovesets.config.gacha.summary = All fruits add up to %s %%; %s %% of rolls give nothing.
+   spmovesets.config.gacha.over_100 = The chances add up to more than 100 %%: lower some before saving.
+   spmovesets.config.gacha.bad_chance = Each chance goes from 0 to 100 %%.
+   spmovesets.config.gacha.on = Enabled
+   spmovesets.config.gacha.off = Disabled
+   spmovesets.config.gacha.tip.on = It comes out of the gacha and can be eaten. Click to disable it.
+   spmovesets.config.gacha.tip.off = It doesn't come out of the gacha (its share counts as "nothing"), it can't be eaten and whoever already has it can't use it. Click to enable it.
+   spmovesets.config.gacha.tip.factory = Factory value: %s %%
+   spmovesets.config.gacha.fragment_sub = when no fruit comes up
+   spmovesets.config.gacha.tip.fragment = If a roll gives no fruit, the chance that the altar drops a fragment. Eight make a key.
+   spmovesets.config.gacha.saved = Gacha saved.
+   spmovesets.config.gacha.reverted = Changes discarded.
+   spmovesets.config.gacha.reset_done = Gacha back to factory: original chances and every fruit enabled.
+   spmovesets.config.hub.gacha = Fruit chances and which are enabled
+   spmovesets.manual.welcome.7 = This book explains everything, from how to get your first fruit to how the gacha odds are split or which attacks each boss has.
+   spmovesets.manual.first_steps.2 = Get a gacha key
+   spmovesets.manual.fruit.3 = Gacha
+   spmovesets.manual.fruit.18 = At the gacha altar: %s per roll (%s).
+   spmovesets.manual.gacha.1 = The §fGacha Altar§r is the way to get fruits. Each roll spends a §fkey§r and everyone nearby sees it.
+   spmovesets.manual.gacha.2 = Key in hand
+   spmovesets.manual.gacha.3 = Right-click the altar's pedestal with the key. If someone is rolling, wait for them to finish.
+   spmovesets.manual.gacha.4 = The wheel
+   spmovesets.manual.gacha.5 = A ring with every fruit spins in front of the altar and slows down. The tension says a lot: an epic gives a nudge at the end, and a mythic seems to stop... and bursts into gold.
+   spmovesets.manual.gacha.6 = The reveal
+   spmovesets.manual.gacha.7 = Each fruit presents itself with its own show and flies toward you. Only whoever rolled can pick it up, until it despawns after 5 minutes.
+   spmovesets.manual.gacha.8 = Mythics
+   spmovesets.manual.gacha.9 = When someone gets a mythic, it's announced in chat to the whole server.
+   spmovesets.manual.gacha.10 = Odds per roll
+   spmovesets.manual.gacha.11 = Most of the time nothing comes out
+   spmovesets.manual.gacha.12 = All the fruits together add up to %s. %s of the rolls the wheel stops between two fruits.
+   spmovesets.manual.gacha.fragment_title = Key fragments
+   spmovesets.manual.gacha.fragment = When nothing comes up, %s of the time the altar drops a §fKey Fragment§r (%s of all rolls). Eight around the crafting table, with the centre empty, make a new key.
+   spmovesets.manual.gacha.fragment_row = Eight fragments in a ring on the crafting table = one key
+   spmovesets.manual.gacha.13 = World
+   spmovesets.manual.gacha.14 = Gacha
+   spmovesets.manual.gacha.15 = The altar: how to roll and what comes out
+   spmovesets.manual.admin.11 = Fruits disabled in the beta don't appear in the gacha, in creative, their bosses, or in this book.
+   block.spmovesets.oro_celestial = Celestial Gold
+   block.spmovesets.oro_celestial_cincelado = Chiseled Celestial Gold
+   block.spmovesets.oro_celestial_slab = Celestial Gold Slab
+   block.spmovesets.oro_celestial_stairs = Celestial Gold Stairs
+   block.spmovesets.piedra_estelar = Starstone
+   block.spmovesets.velo_portal = Portal Veil
+   spmovesets.portal.cerrado = The portal is sealed: hand %s gacha keys to its lock (right-click).
+   spmovesets.portal.faltan_llaves = It takes %s gacha keys to open it (you have %s).
+   spmovesets.portal.abriendo = %s hands over %s gacha keys: the portal opens for good.
+   spmovesets.manual.survival.bosses.portal = These four have no arena: their §fportal§r appears in their biomes, sealed. It opens only once, for good and for everyone, when someone hands %s gacha keys to its lock (right-click). It leads to their realm, the Empyrean or the Starry Abyss: a corridor and, at its end, the boss hall. Beating the boss opens the way out, back to the portal.
+== 3c. 구조물 조각(nbt) 가운데 gacha 블록이 든 것 (압축을 풀어 글자로 찾는다)
+   data/spmovesets/structures/arena/asura_choque.nbt 4583036 gacha=[] ids=[]
+   data/spmovesets/structures/arena/bufon_pirotecnico.nbt 2235294 gacha=[] ids=[]
+   data/spmovesets/structures/arena/ciervo_glacial.nbt 3613484 gacha=[] ids=[]
+   data/spmovesets/structures/arena/coloso_magma.nbt 3438584 gacha=[] ids=[]
+   data/spmovesets/structures/arena/cubo_vacio.nbt 2651941 gacha=[] ids=[]
+   data/spmovesets/structures/arena/custodio_inmovil.nbt 3215528 gacha=[] ids=[]
+   data/spmovesets/structures/arena/dama_ventisca.nbt 3720475 gacha=[] ids=[]
+   data/spmovesets/structures/arena/ent_ancestral.nbt 3721865 gacha=[] ids=[]
+   data/spmovesets/structures/arena/goddy_ofanim.nbt 862025 gacha=[] ids=['spmovesets:oro_celestial', 'spmovesets:oro_celestial_cincelado', 'spmovesets:oro_celestial_slab', 'spmovesets:oro_celestial_stairs']
+   data/spmovesets/structures/arena/goddy_serafin.nbt 2592047 gacha=[] ids=['spmovesets:oro_celestial', 'spmovesets:oro_celestial_cincelado', 'spmovesets:piedra_estelar']
+   data/spmovesets/structures/arena/kitsune_niebla.nbt 4313025 gacha=[] ids=[]
+   data/spmovesets/structures/arena/leviatan.nbt 5672899 gacha=[] ids=[]
+   data/spmovesets/structures/arena/mantis_orquidea.nbt 3033136 gacha=[] ids=[]
+   data/spmovesets/structures/arena/monje_vacio.nbt 4386973 gacha=[] ids=[]
+   data/spmovesets/structures/arena/nita_leviatan.nbt 927404 gacha=[] ids=['spmovesets:oro_celestial', 'spmovesets:piedra_estelar']
+   data/spmovesets/structures/arena/nita_tejedora.nbt 603529 gacha=[] ids=['spmovesets:oro_celestial', 'spmovesets:oro_celestial_stairs', 'spmovesets:piedra_estelar']
+   data/spmovesets/structures/arena/ofanim.nbt 4523204 gacha=[] ids=[]
+   data/spmovesets/structures/arena/oni_taiko.nbt 2447938 gacha=[] ids=[]
+   data/spmovesets/structures/arena/pangolin_sismico.nbt 5989395 gacha=[] ids=[]
+   data/spmovesets/structures/arena/portal_leviatan.nbt 1412604 gacha=[] ids=['spmovesets:oro_celestial', 'spmovesets:piedra_estelar']
+   data/spmovesets/structures/arena/portal_ofanim.nbt 2551256 gacha=[] ids=['spmovesets:oro_celestial', 'spmovesets:oro_celestial_cincelado', 'spmovesets:oro_celestial_slab', 'spmovesets:oro_celestial_stairs']
+   data/spmovesets/structures/arena/portal_serafin_caido.nbt 2551256 gacha=[] ids=['spmovesets:oro_celestial', 'spmovesets:oro_celestial_cincelado', 'spmovesets:oro_celestial_slab', 'spmovesets:oro_celestial_stairs']
+   data/spmovesets/structures/arena/portal_tejedora_estrellas.nbt 1412604 gacha=[] ids=['spmovesets:oro_celestial', 'spmovesets:piedra_estelar']
+   data/spmovesets/structures/arena/rey_liche.nbt 2516055 gacha=[] ids=[]
+   data/spmovesets/structures/arena/ronin_bruma.nbt 2681816 gacha=[] ids=[]
+   data/spmovesets/structures/arena/salamandra_reina.nbt 3855157 gacha=[] ids=[]
+   data/spmovesets/structures/arena/serafin_caido.nbt 4593838 gacha=[] ids=[]
+   data/spmovesets/structures/arena/tejedora_estrellas.nbt 2572547 gacha=[] ids=[]
+   data/spmovesets/structures/arena/wyvern_tormenta.nbt 3984097 gacha=[] ids=[]
+   data/spmovesets/structures/boss_arena.nbt 114 gacha=[] ids=[]
+   data/spmovesets/structures/realm/goddy_pasillo.nbt 356381 gacha=[] ids=['spmovesets:oro_celestial', 'spmovesets:oro_celestial_cincelado', 'spmovesets:oro_celestial_slab', 'spmovesets:oro_celestial_stairs', 'spmovesets:velo_portal']
+   data/spmovesets/structures/realm/nita_pasillo.nbt 270845 gacha=[] ids=['spmovesets:oro_celestial', 'spmovesets:piedra_estelar', 'spmovesets:velo_portal']
+   data/spmovesets/structures/santuario/desert.nbt 306589 gacha=['spmovesets:gacha'] ids=['spmovesets:chests/santuario', 'spmovesets:gacha']
+   data/spmovesets/structures/santuario/plains.nbt 394010 gacha=['spmovesets:gacha'] ids=['spmovesets:chests/santuario', 'spmovesets:gacha']
+   data/spmovesets/structures/santuario/savanna.nbt 293476 gacha=['spmovesets:gacha'] ids=['spmovesets:chests/santuario', 'spmovesets:gacha']
+   data/spmovesets/structures/santuario/snowy.nbt 282998 gacha=['spmovesets:gacha'] ids=['spmovesets:chests/santuario', 'spmovesets:gacha']
+   data/spmovesets/structures/santuario/taiga.nbt 384577 gacha=['spmovesets:gacha'] ids=['spmovesets:chests/santuario', 'spmovesets:gacha']
+== 3d. 클래스 이름에 Gacha · Structure · Village · Jigsaw · Feature 가 든 것
+   spmovesets/spmovesets/Gacha/AltarStyle$1.class
+   spmovesets/spmovesets/Gacha/AltarStyle$Ring.class
+   spmovesets/spmovesets/Gacha/AltarStyle.class
+   spmovesets/spmovesets/Gacha/GachaBlock$1.class
+   spmovesets/spmovesets/Gacha/GachaBlock.class
+   spmovesets/spmovesets/Gacha/GachaBlockEntity.class
+   spmovesets/spmovesets/Gacha/GachaBlockItem$1.class
+   spmovesets/spmovesets/Gacha/GachaBlockItem.class
+   spmovesets/spmovesets/Gacha/GachaFruits$Entry.class
+   spmovesets/spmovesets/Gacha/GachaFruits$Rarity.class
+   spmovesets/spmovesets/Gacha/GachaFruits.class
+   spmovesets/spmovesets/Gacha/GachaRoll.class
+   spmovesets/spmovesets/Gacha/GachaShow$1.class
+   spmovesets/spmovesets/Gacha/GachaShow.class
+   spmovesets/spmovesets/Gacha/GachaWheel$1.class
+   spmovesets/spmovesets/Gacha/GachaWheel$Ending.class
+   spmovesets/spmovesets/Gacha/GachaWheel$State.class
+   spmovesets/spmovesets/Gacha/GachaWheel.class
+   spmovesets/spmovesets/Gacha/ModBlockEntities.class
+   spmovesets/spmovesets/Gacha/client/GachaAltarItemRenderer.class
+   spmovesets/spmovesets/Gacha/client/GachaAltarModel$Res.class
+   spmovesets/spmovesets/Gacha/client/GachaAltarModel.class
+   spmovesets/spmovesets/Gacha/client/GachaBlockRenderer$1.class
+   spmovesets/spmovesets/Gacha/client/GachaBlockRenderer$Ring.class
+   spmovesets/spmovesets/Gacha/client/GachaBlockRenderer.class
+   spmovesets/spmovesets/Gacha/client/GachaParticles$1.class
+   spmovesets/spmovesets/Gacha/client/GachaParticles$Altar.class
+   spmovesets/spmovesets/Gacha/client/GachaParticles.class
+   spmovesets/spmovesets/Gacha/client/GachaRenderTypes.class
+   spmovesets/spmovesets/Gacha/client/GachaRenderers.class
+   spmovesets/spmovesets/Gacha/client/GachaReveals$Shape.class
+   spmovesets/spmovesets/Gacha/client/GachaReveals.class
+   spmovesets/spmovesets/config/BalanceNetwork$OpenGachaPacket.class
+   spmovesets/spmovesets/config/BalanceNetwork$RequestGachaPacket.class
+   spmovesets/spmovesets/config/BalanceNetwork$SaveGachaPacket.class
+   spmovesets/spmovesets/config/GachaConfigData$Entry.class
+   spmovesets/spmovesets/config/GachaConfigData.class
+   spmovesets/spmovesets/config/client/GachaConfigScreen.class
+   spmovesets/spmovesets/gametest/ArenaStructureCommandsGameTests$1.class
+   spmovesets/spmovesets/gametest/ArenaStructureCommandsGameTests$Outcome.class
+   spmovesets/spmovesets/gametest/ArenaStructureCommandsGameTests$Run$1.class
+   spmovesets/spmovesets/gametest/ArenaStructureCommandsGameTests$Run.class
+   spmovesets/spmovesets/gametest/ArenaStructureCommandsGameTests.class
+   spmovesets/spmovesets/gametest/GachaConfigGameTests.class
+   spmovesets/spmovesets/gametest/GachaPrizeGameTests.class
+   spmovesets/spmovesets/gametest/SurvivalGachaBlastGameTests.class
+   spmovesets/spmovesets/gametest/SurvivalGachaGameTests.class
+   spmovesets/spmovesets/items/GachaKey.class
+   spmovesets/spmovesets/survival/GachaHarvest.class
+   spmovesets/spmovesets/survival/world/SurvivalWorldgen.class
+   spmovesets/spmovesets/survival/world/arena/ArenaStructureCommands.class
+   spmovesets/spmovesets/survival/world/arena/ArenaWorldgen.class
+   spmovesets/spmovesets/survival/world/arena/BossArenaStructure.class
+   spmovesets/spmovesets/survival/world/santuario/SantuarioVillageStructure.class
+   spmovesets/spmovesets/survival/world/santuario/SantuarioWorldgen.class
+== 4. 보스 모드의 structure_set
+== block_factorys_bosses packcache/block_factorys_bosses-2.1.2-forge-1.20.1.jar
+---- data/block_factorys_bosses/worldgen/structure_set/dragon_tower.json
+{
+  "structures": [
+    {
+      "structure": "block_factorys_bosses:dragon_tower",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 96,
+    "separation": 24,
+    "salt": 178711064
+  }
+}
+---- data/block_factorys_bosses/worldgen/structure_set/kraken_ship.json
+{
+  "structures": [
+    {
+      "structure": "block_factorys_bosses:kraken_ship",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 52,
+    "separation": 24,
+    "salt": 496078896
+  }
+}
+---- data/block_factorys_bosses/worldgen/structure_set/sandworm_nest.json
+{
+  "structures": [
+    {
+      "structure": "block_factorys_bosses:sandworm_nest",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 45,
+    "separation": 30,
+    "salt": 1779810129
+  }
+}
+---- data/block_factorys_bosses/worldgen/structure_set/underworld_arena.json
+{
+	"structures": [
+		{
+			"structure": "block_factorys_bosses:underworld_arena",
+			"weight": 1
+		}
+	],
+	"placement": {
+		"type": "minecraft:random_spread",
+		"spacing": 48,
+		"separation": 40,
+		"salt": 565960105,
+		"exclusion_zone": {
+			"chunk_count": 8,
+			"other_set": "minecraft:nether_complexes"
+		}
+	}
+}
+---- data/block_factorys_bosses/worldgen/structure_set/yeti_hideout.json
+{
+  "structures": [
+    {
+      "structure": "block_factorys_bosses:yeti_hideout",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 30,
+    "separation": 25,
+    "salt": 787478644
+  }
+}
+== fdbosses packcache/fdbosses-3.2-1.20.1.jar
+---- data/fdbosses/worldgen/structure_set/chesed_arena.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 5456445,
+    "separation": 50,
+    "spacing": 100
+  },
+  "structures": [
+    {
+      "structure": "fdbosses:chesed_arena",
+      "weight": 1
+    }
+  ]
+}
+---- data/fdbosses/worldgen/structure_set/geburah_arena.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 5456445,
+    "separation": 50,
+    "spacing": 100
+  },
+  "structures": [
+    {
+      "structure": "fdbosses:geburah_arena",
+      "weight": 1
+    }
+  ]
+}
+---- data/fdbosses/worldgen/structure_set/malkuth_arena.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 97896464,
+    "separation": 80,
+    "spacing": 100
+  },
+  "structures": [
+    {
+      "structure": "fdbosses:malkuth_arena",
+      "weight": 1
+    }
+  ]
+}
+== bomd packcache/BOMD-Forge-1.20.1-1.1.2.jar
+---- data/bosses_of_mass_destruction/worldgen/structure_set/gauntlet_arena.json
+{
+  "structures": [
+    {
+      "structure": "bosses_of_mass_destruction:gauntlet_arena",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 499672,
+    "spacing": 32,
+    "separation": 16,
+    "type": "minecraft:random_spread"
+  }
+}
+
+---- data/bosses_of_mass_destruction/worldgen/structure_set/lich_tower.json
+{
+  "structures": [
+    {
+      "structure": "bosses_of_mass_destruction:lich_tower",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 1230784,
+    "spacing": 100,
+    "separation": 50,
+    "type": "minecraft:random_spread"
+  }
+}
+
+---- data/bosses_of_mass_destruction/worldgen/structure_set/obsidilith_arena.json
+{
+  "structures": [
+    {
+      "structure": "bosses_of_mass_destruction:obsidilith_arena",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 499672,
+    "spacing": 64,
+    "separation": 32,
+    "type": "minecraft:random_spread"
+  }
+}
+
+---- data/bosses_of_mass_destruction/worldgen/structure_set/void_blossom.json
+{
+  "structures": [
+    {
+      "structure": "bosses_of_mass_destruction:void_blossom",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 574839,
+    "spacing": 64,
+    "separation": 24,
+    "type": "minecraft:random_spread"
+  }
+}
+

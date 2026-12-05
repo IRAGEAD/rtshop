@@ -1,0 +1,1839 @@
+jar packcache/minevegas-casino-neoforge-1.20.1-1.1.2.jar
+#### fr/minevegas/casino/CasinoBetRules$Snapshot.class (71 lines)
+   Compiled from "CasinoBetRules.java"
+   public final class fr.minevegas.casino.CasinoBetRules$Snapshot extends java.lang.Record {
+     private final java.util.Set<net.minecraft.world.item.Item> bets;
+   
+     private final java.util.Set<net.minecraft.world.item.Item> notBets;
+   
+     private final java.util.List<net.minecraft.world.item.Item> betsInOrder;
+   
+     private final int version;
+   
+     public fr.minevegas.casino.CasinoBetRules$Snapshot(java.util.Set<net.minecraft.world.item.Item>, java.util.Set<net.minecraft.world.item.Item>, java.util.List<net.minecraft.world.item.Item>, int);
+       Code:
+            0: aload_0
+            1: invokespecial #28                 // Method java/lang/Record."<init>":()V
+            4: aload_0
+            5: aload_1
+            6: putfield      #30                 // Field bets:Ljava/util/Set;
+            9: aload_0
+           10: aload_2
+           11: putfield      #32                 // Field notBets:Ljava/util/Set;
+           14: aload_0
+           15: aload_3
+           16: putfield      #34                 // Field betsInOrder:Ljava/util/List;
+           19: aload_0
+           20: iload         4
+           22: putfield      #36                 // Field version:I
+           25: return
+   
+     public final java.lang.String toString();
+       Code:
+            0: aload_0
+            1: invokedynamic #56,  0             // InvokeDynamic #0:toString:(Lfr/minevegas/casino/CasinoBetRules$Snapshot;)Ljava/lang/String;
+            6: areturn
+   
+     public final int hashCode();
+       Code:
+            0: aload_0
+            1: invokedynamic #61,  0             // InvokeDynamic #0:hashCode:(Lfr/minevegas/casino/CasinoBetRules$Snapshot;)I
+            6: ireturn
+   
+     public final boolean equals(java.lang.Object);
+       Code:
+            0: aload_0
+            1: aload_1
+            2: invokedynamic #66,  0             // InvokeDynamic #0:equals:(Lfr/minevegas/casino/CasinoBetRules$Snapshot;Ljava/lang/Object;)Z
+            7: ireturn
+   
+     public java.util.Set<net.minecraft.world.item.Item> bets();
+       Code:
+            0: aload_0
+            1: getfield      #30                 // Field bets:Ljava/util/Set;
+            4: areturn
+   
+     public java.util.Set<net.minecraft.world.item.Item> notBets();
+       Code:
+            0: aload_0
+            1: getfield      #32                 // Field notBets:Ljava/util/Set;
+            4: areturn
+   
+     public java.util.List<net.minecraft.world.item.Item> betsInOrder();
+       Code:
+            0: aload_0
+            1: getfield      #34                 // Field betsInOrder:Ljava/util/List;
+            4: areturn
+   
+     public int version();
+       Code:
+            0: aload_0
+            1: getfield      #36                 // Field version:I
+            4: ireturn
+   }
+#### fr/minevegas/casino/CasinoBetRules.class (618 lines)
+   Compiled from "CasinoBetRules.java"
+   public final class fr.minevegas.casino.CasinoBetRules extends net.minecraft.world.level.saveddata.SavedData {
+     public static final int NOT_A_BET;
+   
+     public static final int BET;
+   
+     public static final int DEFAULTS;
+   
+     private static final org.slf4j.Logger LOGGER;
+   
+     static final com.mojang.serialization.Codec<fr.minevegas.casino.CasinoBetRules> CODEC;
+   
+     private static final int PIECE;
+   
+     private static final java.lang.String FILE;
+   
+     private static final java.util.concurrent.atomic.AtomicInteger VERSIONS;
+   
+     private static volatile fr.minevegas.casino.CasinoBetRules$Snapshot current;
+   
+     private static fr.minevegas.casino.CasinoBetRules loaded;
+   
+     private final java.util.Set<net.minecraft.resources.ResourceLocation> bets;
+   
+     private final java.util.Set<net.minecraft.resources.ResourceLocation> notBets;
+   
+     private java.lang.String machineSettings;
+   
+     private boolean stale;
+   
+     private fr.minevegas.casino.CasinoBetRules();
+       Code:
+            0: aload_0
+            1: invokespecial #64                 // Method net/minecraft/world/level/saveddata/SavedData."<init>":()V
+            4: aload_0
+            5: new           #66                 // class java/util/LinkedHashSet
+            8: dup
+            9: invokespecial #67                 // Method java/util/LinkedHashSet."<init>":()V
+           12: putfield      #69                 // Field bets:Ljava/util/Set;
+           15: aload_0
+           16: new           #66                 // class java/util/LinkedHashSet
+           19: dup
+           20: invokespecial #67                 // Method java/util/LinkedHashSet."<init>":()V
+           23: putfield      #71                 // Field notBets:Ljava/util/Set;
+           26: aload_0
+           27: ldc           #73                 // String {}
+           29: putfield      #75                 // Field machineSettings:Ljava/lang/String;
+           32: return
+   
+     private fr.minevegas.casino.CasinoBetRules(java.util.List<net.minecraft.resources.ResourceLocation>, java.util.List<net.minecraft.resources.ResourceLocation>, java.util.List<java.lang.String>);
+       Code:
+            0: aload_0
+            1: invokespecial #64                 // Method net/minecraft/world/level/saveddata/SavedData."<init>":()V
+            4: aload_0
+            5: new           #66                 // class java/util/LinkedHashSet
+            8: dup
+            9: invokespecial #67                 // Method java/util/LinkedHashSet."<init>":()V
+           12: putfield      #69                 // Field bets:Ljava/util/Set;
+           15: aload_0
+           16: new           #66                 // class java/util/LinkedHashSet
+           19: dup
+           20: invokespecial #67                 // Method java/util/LinkedHashSet."<init>":()V
+           23: putfield      #71                 // Field notBets:Ljava/util/Set;
+           26: aload_0
+           27: ldc           #73                 // String {}
+           29: putfield      #75                 // Field machineSettings:Ljava/lang/String;
+           32: aload_0
+           33: aload_3
+           34: invokeinterface #84,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+           39: ifeq          47
+           42: ldc           #73                 // String {}
+           44: goto          53
+           47: ldc           #86                 // String
+           49: aload_3
+           50: invokestatic  #92                 // Method java/lang/String.join:(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;
+           53: putfield      #75                 // Field machineSettings:Ljava/lang/String;
+           56: aload_0
+           57: getfield      #69                 // Field bets:Ljava/util/Set;
+           60: aload_1
+           61: invokeinterface #98,  2           // InterfaceMethod java/util/Set.addAll:(Ljava/util/Collection;)Z
+           66: pop
+           67: aload_0
+           68: getfield      #71                 // Field notBets:Ljava/util/Set;
+           71: aload_2
+           72: invokeinterface #98,  2           // InterfaceMethod java/util/Set.addAll:(Ljava/util/Collection;)Z
+           77: pop
+           78: return
+   
+     private static fr.minevegas.casino.CasinoBetRules load(net.minecraft.nbt.CompoundTag);
+       Code:
+            0: getstatic     #105                // Field CODEC:Lcom/mojang/serialization/Codec;
+            3: getstatic     #111                // Field net/minecraft/nbt/NbtOps.f_128958_:Lnet/minecraft/nbt/NbtOps;
+            6: aload_0
+            7: invokeinterface #117,  3          // InterfaceMethod com/mojang/serialization/Codec.parse:(Lcom/mojang/serialization/DynamicOps;Ljava/lang/Object;)Lcom/mojang/serialization/DataResult;
+           12: getstatic     #119                // Field LOGGER:Lorg/slf4j/Logger;
+           15: dup
+           16: invokestatic  #125                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+           19: pop
+           20: invokedynamic #146,  0            // InvokeDynamic #0:accept:(Lorg/slf4j/Logger;)Ljava/util/function/Consumer;
+           25: invokevirtual #152                // Method com/mojang/serialization/DataResult.resultOrPartial:(Ljava/util/function/Consumer;)Ljava/util/Optional;
+           28: invokedynamic #162,  0            // InvokeDynamic #1:get:()Ljava/util/function/Supplier;
+           33: invokevirtual #168                // Method java/util/Optional.orElseGet:(Ljava/util/function/Supplier;)Ljava/lang/Object;
+           36: checkcast     #2                  // class fr/minevegas/casino/CasinoBetRules
+           39: areturn
+   
+     public net.minecraft.nbt.CompoundTag m_7176_(net.minecraft.nbt.CompoundTag);
+       Code:
+            0: aload_1
+            1: getstatic     #105                // Field CODEC:Lcom/mojang/serialization/Codec;
+            4: getstatic     #111                // Field net/minecraft/nbt/NbtOps.f_128958_:Lnet/minecraft/nbt/NbtOps;
+            7: aload_0
+            8: invokeinterface #175,  3          // InterfaceMethod com/mojang/serialization/Codec.encodeStart:(Lcom/mojang/serialization/DynamicOps;Ljava/lang/Object;)Lcom/mojang/serialization/DataResult;
+           13: iconst_0
+           14: invokedynamic #182,  0            // InvokeDynamic #2:accept:()Ljava/util/function/Consumer;
+           19: invokevirtual #186                // Method com/mojang/serialization/DataResult.getOrThrow:(ZLjava/util/function/Consumer;)Ljava/lang/Object;
+           22: checkcast     #188                // class net/minecraft/nbt/CompoundTag
+           25: invokevirtual #191                // Method net/minecraft/nbt/CompoundTag.m_128391_:(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/nbt/CompoundTag;
+           28: pop
+           29: aload_1
+           30: areturn
+   
+     private java.lang.String machineSettings();
+       Code:
+            0: aload_0
+            1: getfield      #194                // Field stale:Z
+            4: ifeq          26
+            7: aload_0
+            8: getstatic     #196                // Field loaded:Lfr/minevegas/casino/CasinoBetRules;
+           11: if_acmpne     26
+           14: aload_0
+           15: invokestatic  #201                // Method fr/minevegas/casino/CasinoSettings.saveWorld:()Ljava/lang/String;
+           18: putfield      #75                 // Field machineSettings:Ljava/lang/String;
+           21: aload_0
+           22: iconst_0
+           23: putfield      #194                // Field stale:Z
+           26: aload_0
+           27: getfield      #75                 // Field machineSettings:Ljava/lang/String;
+           30: areturn
+   
+     private static java.util.List<java.lang.String> pieces(java.lang.String);
+       Code:
+            0: aload_0
+            1: ldc           #73                 // String {}
+            3: invokevirtual #208                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+            6: ifeq          13
+            9: invokestatic  #212                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+           12: areturn
+           13: new           #214                // class java/util/ArrayList
+           16: dup
+           17: invokespecial #215                // Method java/util/ArrayList."<init>":()V
+           20: astore_1
+           21: iconst_0
+           22: istore_2
+           23: iload_2
+           24: aload_0
+           25: invokevirtual #219                // Method java/lang/String.length:()I
+           28: if_icmpge     64
+           31: aload_1
+           32: aload_0
+           33: iload_2
+           34: aload_0
+           35: invokevirtual #219                // Method java/lang/String.length:()I
+           38: iload_2
+           39: sipush        20000
+           42: iadd
+           43: invokestatic  #225                // Method java/lang/Math.min:(II)I
+           46: invokevirtual #229                // Method java/lang/String.substring:(II)Ljava/lang/String;
+           49: invokeinterface #232,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+           54: pop
+           55: iinc_w        2, 20000
+           61: goto          23
+           64: aload_1
+           65: areturn
+   
+     public static fr.minevegas.casino.CasinoBetRules$Snapshot current();
+       Code:
+            0: getstatic     #237                // Field current:Lfr/minevegas/casino/CasinoBetRules$Snapshot;
+            3: areturn
+   
+     static void load(net.minecraft.server.MinecraftServer);
+       Code:
+            0: aload_0
+            1: invokevirtual #244                // Method net/minecraft/server/MinecraftServer.m_129783_:()Lnet/minecraft/server/level/ServerLevel;
+            4: invokevirtual #250                // Method net/minecraft/server/level/ServerLevel.m_8895_:()Lnet/minecraft/world/level/storage/DimensionDataStorage;
+            7: invokedynamic #259,  0            // InvokeDynamic #3:apply:()Ljava/util/function/Function;
+           12: invokedynamic #162,  0            // InvokeDynamic #1:get:()Ljava/util/function/Supplier;
+           17: ldc           #47                 // String roulettecasino_bet_rules
+           19: invokevirtual #265                // Method net/minecraft/world/level/storage/DimensionDataStorage.m_164861_:(Ljava/util/function/Function;Ljava/util/function/Supplier;Ljava/lang/String;)Lnet/minecraft/world/
+           22: checkcast     #2                  // class fr/minevegas/casino/CasinoBetRules
+           25: putstatic     #196                // Field loaded:Lfr/minevegas/casino/CasinoBetRules;
+           28: getstatic     #196                // Field loaded:Lfr/minevegas/casino/CasinoBetRules;
+           31: getfield      #75                 // Field machineSettings:Ljava/lang/String;
+           34: invokestatic  #268                // Method fr/minevegas/casino/CasinoSettings.loadWorld:(Ljava/lang/String;)V
+           37: getstatic     #196                // Field loaded:Lfr/minevegas/casino/CasinoBetRules;
+           40: getfield      #69                 // Field bets:Ljava/util/Set;
+           43: getstatic     #196                // Field loaded:Lfr/minevegas/casino/CasinoBetRules;
+           46: getfield      #71                 // Field notBets:Ljava/util/Set;
+           49: invokestatic  #272                // Method snapshot:(Ljava/util/Collection;Ljava/util/Collection;)Lfr/minevegas/casino/CasinoBetRules$Snapshot;
+           52: putstatic     #237                // Field current:Lfr/minevegas/casino/CasinoBetRules$Snapshot;
+           55: return
+   
+     static void unload();
+       Code:
+            0: aconst_null
+            1: putstatic     #196                // Field loaded:Lfr/minevegas/casino/CasinoBetRules;
+            4: invokestatic  #278                // Method fr/minevegas/casino/CasinoSettings.reset:()V
+            7: invokestatic  #212                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+           10: invokestatic  #212                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+           13: invokestatic  #272                // Method snapshot:(Ljava/util/Collection;Ljava/util/Collection;)Lfr/minevegas/casino/CasinoBetRules$Snapshot;
+           16: putstatic     #237                // Field current:Lfr/minevegas/casino/CasinoBetRules$Snapshot;
+           19: return
+   
+     static void sendTo(net.minecraft.server.level.ServerPlayer);
+       Code:
+            0: getstatic     #196                // Field loaded:Lfr/minevegas/casino/CasinoBetRules;
+            3: ifnull        25
+            6: getstatic     #286                // Field fr/minevegas/casino/platform/Services.PLATFORM:Lfr/minevegas/casino/platform/CasinoPlatform;
+            9: aload_0
+           10: getstatic     #196                // Field loaded:Lfr/minevegas/casino/CasinoBetRules;
+           13: invokevirtual #290                // Method payload:()Lfr/minevegas/casino/CasinoBetRules$RulesPayload;
+           16: invokeinterface #296,  3          // InterfaceMethod fr/minevegas/casino/platform/CasinoPlatform.sendToPlayer:(Lnet/minecraft/server/level/ServerPlayer;Lfr/minevegas/casino/CasinoBetRules$RulesPayload;)V
+           21: aload_0
+           22: invokestatic  #299                // Method fr/minevegas/casino/CasinoSettings.sendWorldTo:(Lnet/minecraft/server/level/ServerPlayer;)V
+           25: return
+   
+     static void edit(net.minecraft.server.level.ServerPlayer, fr.minevegas.casino.CasinoBetRules$EditPayload);
+       Code:
+            0: getstatic     #196                // Field loaded:Lfr/minevegas/casino/CasinoBetRules;
+            3: ifnonnull     7
+            6: return
+            7: aload_0
+            8: invokevirtual #308                // Method net/minecraft/server/level/ServerPlayer.m_7500_:()Z
+           11: ifeq          44
+           14: aload_0
+           15: invokevirtual #312                // Method net/minecraft/server/level/ServerPlayer.m_21205_:()Lnet/minecraft/world/item/ItemStack;
+           18: getstatic     #318                // Field fr/minevegas/casino/CroupierHandItem.ITEM:Lnet/minecraft/world/item/Item;
+           21: invokevirtual #324                // Method net/minecraft/world/item/ItemStack.m_150930_:(Lnet/minecraft/world/item/Item;)Z
+           24: ifne          40
+           27: aload_0
+           28: invokevirtual #327                // Method net/minecraft/server/level/ServerPlayer.m_21206_:()Lnet/minecraft/world/item/ItemStack;
+           31: getstatic     #318                // Field fr/minevegas/casino/CroupierHandItem.ITEM:Lnet/minecraft/world/item/Item;
+           34: invokevirtual #324                // Method net/minecraft/world/item/ItemStack.m_150930_:(Lnet/minecraft/world/item/Item;)Z
+           37: ifeq          44
+           40: iconst_1
+           41: goto          45
+           44: iconst_0
+           45: istore_2
+           46: iload_2
+           47: ifeq          60
+           50: getstatic     #196                // Field loaded:Lfr/minevegas/casino/CasinoBetRules;
+           53: aload_1
+           54: invokevirtual #330                // Method apply:(Lfr/minevegas/casino/CasinoBetRules$EditPayload;)Z
+           57: ifne          76
+           60: getstatic     #286                // Field fr/minevegas/casino/platform/Services.PLATFORM:Lfr/minevegas/casino/platform/CasinoPlatform;
+           63: aload_0
+           64: getstatic     #196                // Field loaded:Lfr/minevegas/casino/CasinoBetRules;
+           67: invokevirtual #290                // Method payload:()Lfr/minevegas/casino/CasinoBetRules$RulesPayload;
+           70: invokeinterface #296,  3          // InterfaceMethod fr/minevegas/casino/platform/CasinoPlatform.sendToPlayer:(Lnet/minecraft/server/level/ServerPlayer;Lfr/minevegas/casino/CasinoBetRules$RulesPayload;)V
+           75: return
+           76: getstatic     #196                // Field loaded:Lfr/minevegas/casino/CasinoBetRules;
+           79: invokevirtual #333                // Method m_77762_:()V
+           82: getstatic     #196                // Field loaded:Lfr/minevegas/casino/CasinoBetRules;
+           85: getfield      #69                 // Field bets:Ljava/util/Set;
+           88: getstatic     #196                // Field loaded:Lfr/minevegas/casino/CasinoBetRules;
+           91: getfield      #71                 // Field notBets:Ljava/util/Set;
+           94: invokestatic  #272                // Method snapshot:(Ljava/util/Collection;Ljava/util/Collection;)Lfr/minevegas/casino/CasinoBetRules$Snapshot;
+           97: putstatic     #237                // Field current:Lfr/minevegas/casino/CasinoBetRules$Snapshot;
+          100: getstatic     #196                // Field loaded:Lfr/minevegas/casino/CasinoBetRules;
+          103: invokevirtual #290                // Method payload:()Lfr/minevegas/casino/CasinoBetRules$RulesPayload;
+          106: astore_3
+          107: aload_0
+          108: getfield      #336                // Field net/minecraft/server/level/ServerPlayer.f_8924_:Lnet/minecraft/server/MinecraftServer;
+          111: invokevirtual #340                // Method net/minecraft/server/MinecraftServer.m_6846_:()Lnet/minecraft/server/players/PlayerList;
+          114: invokevirtual #345                // Method net/minecraft/server/players/PlayerList.m_11314_:()Ljava/util/List;
+          117: invokeinterface #349,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+          122: astore        4
+          124: aload         4
+          126: invokeinterface #354,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+          131: ifeq          160
+          134: aload         4
+          136: invokeinterface #357,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+          141: checkcast     #305                // class net/minecraft/server/level/ServerPlayer
+          144: astore        5
+          146: getstatic     #286                // Field fr/minevegas/casino/platform/Services.PLATFORM:Lfr/minevegas/casino/platform/CasinoPlatform;
+          149: aload         5
+          151: aload_3
+          152: invokeinterface #296,  3          // InterfaceMethod fr/minevegas/casino/platform/CasinoPlatform.sendToPlayer:(Lnet/minecraft/server/level/ServerPlayer;Lfr/minevegas/casino/CasinoBetRules$RulesPayload;)V
+          157: goto          124
+          160: aload_1
+          161: invokevirtual #360                // Method fr/minevegas/casino/CasinoBetRules$EditPayload.action:()I
+          164: lookupswitch  { // 2
+                          0: 204
+                          1: 192
+                    default: 216
+               }
+          192: aload_1
+          193: invokevirtual #364                // Method fr/minevegas/casino/CasinoBetRules$EditPayload.item:()Lnet/minecraft/resources/ResourceLocation;
+          196: invokedynamic #376,  0            // InvokeDynamic #4:makeConcatWithConstants:(Lnet/minecraft/resources/ResourceLocation;)Ljava/lang/String;
+          201: goto          219
+          204: aload_1
+          205: invokevirtual #364                // Method fr/minevegas/casino/CasinoBetRules$EditPayload.item:()Lnet/minecraft/resources/ResourceLocation;
+          208: invokedynamic #379,  0            // InvokeDynamic #5:makeConcatWithConstants:(Lnet/minecraft/resources/ResourceLocation;)Ljava/lang/String;
+          213: goto          219
+          216: ldc_w         #381                // String the bets are the casino\'s own again
+          219: astore        4
+          221: getstatic     #119                // Field LOGGER:Lorg/slf4j/Logger;
+          224: ldc_w         #383                // String [MineVegas Casino] {} (croupier\'s hand): {}
+          227: aload_0
+          228: invokevirtual #387                // Method net/minecraft/server/level/ServerPlayer.m_7755_:()Lnet/minecraft/network/chat/Component;
+          231: invokeinterface #392,  1          // InterfaceMethod net/minecraft/network/chat/Component.getString:()Ljava/lang/String;
+          236: aload         4
+          238: invokeinterface #396,  4          // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+          243: return
+   
+     private boolean apply(fr.minevegas.casino.CasinoBetRules$EditPayload);
+       Code:
+            0: aload_1
+            1: invokevirtual #360                // Method fr/minevegas/casino/CasinoBetRules$EditPayload.action:()I
+            4: iconst_2
+            5: if_icmpne     58
+            8: aload_0
+            9: getfield      #69                 // Field bets:Ljava/util/Set;
+           12: invokeinterface #402,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+           17: ifeq          32
+           20: aload_0
+           21: getfield      #71                 // Field notBets:Ljava/util/Set;
+           24: invokeinterface #402,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+           29: ifne          36
+           32: iconst_1
+           33: goto          37
+           36: iconst_0
+           37: istore_2
+           38: aload_0
+           39: getfield      #69                 // Field bets:Ljava/util/Set;
+           42: invokeinterface #405,  1          // InterfaceMethod java/util/Set.clear:()V
+           47: aload_0
+           48: getfield      #71                 // Field notBets:Ljava/util/Set;
+           51: invokeinterface #405,  1          // InterfaceMethod java/util/Set.clear:()V
+           56: iload_2
+           57: ireturn
+           58: getstatic     #411                // Field net/minecraft/core/registries/BuiltInRegistries.f_257033_:Lnet/minecraft/core/DefaultedRegistry;
+           61: aload_1
+           62: invokevirtual #364                // Method fr/minevegas/casino/CasinoBetRules$EditPayload.item:()Lnet/minecraft/resources/ResourceLocation;
+           65: invokeinterface #417,  2          // InterfaceMethod net/minecraft/core/DefaultedRegistry.m_6612_:(Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;
+           70: getstatic     #422                // Field net/minecraft/world/item/Items.f_41852_:Lnet/minecraft/world/item/Item;
+           73: invokevirtual #425                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+           76: checkcast     #427                // class net/minecraft/world/item/Item
+           79: astore_2
+           80: aload_2
+           81: getstatic     #422                // Field net/minecraft/world/item/Items.f_41852_:Lnet/minecraft/world/item/Item;
+           84: if_acmpeq     94
+           87: aload_2
+           88: getstatic     #318                // Field fr/minevegas/casino/CroupierHandItem.ITEM:Lnet/minecraft/world/item/Item;
+           91: if_acmpne     96
+           94: iconst_0
+           95: ireturn
+           96: new           #320                // class net/minecraft/world/item/ItemStack
+           99: dup
+          100: aload_2
+          101: invokespecial #430                // Method net/minecraft/world/item/ItemStack."<init>":(Lnet/minecraft/world/level/ItemLike;)V
+          104: invokestatic  #436                // Method fr/minevegas/casino/CasinoBets.acceptsByTags:(Lnet/minecraft/world/item/ItemStack;)Z
+          107: istore_3
+          108: aload_1
+          109: invokevirtual #360                // Method fr/minevegas/casino/CasinoBetRules$EditPayload.action:()I
+          112: lookupswitch  { // 2
+                          0: 182
+                          1: 140
+                    default: 224
+               }
+          140: aload_0
+          141: getfield      #71                 // Field notBets:Ljava/util/Set;
+          144: aload_1
+          145: invokevirtual #364                // Method fr/minevegas/casino/CasinoBetRules$EditPayload.item:()Lnet/minecraft/resources/ResourceLocation;
+          148: invokeinterface #439,  2          // InterfaceMethod java/util/Set.remove:(Ljava/lang/Object;)Z
+          153: iload_3
+          154: ifne          177
+          157: aload_0
+          158: getfield      #69                 // Field bets:Ljava/util/Set;
+          161: aload_1
+          162: invokevirtual #364                // Method fr/minevegas/casino/CasinoBetRules$EditPayload.item:()Lnet/minecraft/resources/ResourceLocation;
+          165: invokeinterface #440,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+          170: ifeq          177
+          173: iconst_1
+          174: goto          178
+          177: iconst_0
+          178: ior
+          179: goto          225
+          182: aload_0
+          183: getfield      #69                 // Field bets:Ljava/util/Set;
+          186: aload_1
+          187: invokevirtual #364                // Method fr/minevegas/casino/CasinoBetRules$EditPayload.item:()Lnet/minecraft/resources/ResourceLocation;
+          190: invokeinterface #439,  2          // InterfaceMethod java/util/Set.remove:(Ljava/lang/Object;)Z
+          195: iload_3
+          196: ifeq          219
+          199: aload_0
+          200: getfield      #71                 // Field notBets:Ljava/util/Set;
+          203: aload_1
+          204: invokevirtual #364                // Method fr/minevegas/casino/CasinoBetRules$EditPayload.item:()Lnet/minecraft/resources/ResourceLocation;
+          207: invokeinterface #440,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+          212: ifeq          219
+          215: iconst_1
+          216: goto          220
+          219: iconst_0
+          220: ior
+          221: goto          225
+          224: iconst_0
+          225: ireturn
+   
+     static void settingsChanged();
+       Code:
+            0: getstatic     #196                // Field loaded:Lfr/minevegas/casino/CasinoBetRules;
+            3: ifnull        19
+            6: getstatic     #196                // Field loaded:Lfr/minevegas/casino/CasinoBetRules;
+            9: iconst_1
+           10: putfield      #194                // Field stale:Z
+           13: getstatic     #196                // Field loaded:Lfr/minevegas/casino/CasinoBetRules;
+           16: invokevirtual #333                // Method m_77762_:()V
+           19: return
+   
+     private fr.minevegas.casino.CasinoBetRules$RulesPayload payload();
+       Code:
+            0: new           #9                  // class fr/minevegas/casino/CasinoBetRules$RulesPayload
+            3: dup
+            4: aload_0
+            5: getfield      #69                 // Field bets:Ljava/util/Set;
+            8: invokestatic  #447                // InterfaceMethod java/util/List.copyOf:(Ljava/util/Collection;)Ljava/util/List;
+           11: aload_0
+           12: getfield      #71                 // Field notBets:Ljava/util/Set;
+           15: invokestatic  #447                // InterfaceMethod java/util/List.copyOf:(Ljava/util/Collection;)Ljava/util/List;
+           18: invokespecial #450                // Method fr/minevegas/casino/CasinoBetRules$RulesPayload."<init>":(Ljava/util/List;Ljava/util/List;)V
+           21: areturn
+   
+     static void receive(fr.minevegas.casino.CasinoBetRules$RulesPayload);
+       Code:
+            0: aload_0
+            1: invokevirtual #454                // Method fr/minevegas/casino/CasinoBetRules$RulesPayload.bets:()Ljava/util/List;
+            4: aload_0
+            5: invokevirtual #456                // Method fr/minevegas/casino/CasinoBetRules$RulesPayload.notBets:()Ljava/util/List;
+            8: invokestatic  #272                // Method snapshot:(Ljava/util/Collection;Ljava/util/Collection;)Lfr/minevegas/casino/CasinoBetRules$Snapshot;
+           11: putstatic     #237                // Field current:Lfr/minevegas/casino/CasinoBetRules$Snapshot;
+           14: return
+   
+     static void forget();
+       Code:
+            0: invokestatic  #459                // Method fr/minevegas/casino/CasinoSettings.forget:()V
+            3: invokestatic  #212                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+            6: invokestatic  #212                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+            9: invokestatic  #272                // Method snapshot:(Ljava/util/Collection;Ljava/util/Collection;)Lfr/minevegas/casino/CasinoBetRules$Snapshot;
+           12: putstatic     #237                // Field current:Lfr/minevegas/casino/CasinoBetRules$Snapshot;
+           15: return
+   
+     private static fr.minevegas.casino.CasinoBetRules$Snapshot snapshot(java.util.Collection<net.minecraft.resources.ResourceLocation>, java.util.Collection<net.minecraft.resources.ResourceLocation>);
+       Code:
+            0: new           #214                // class java/util/ArrayList
+            3: dup
+            4: invokespecial #215                // Method java/util/ArrayList."<init>":()V
+            7: astore_2
+            8: aload_0
+            9: invokeinterface #463,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+           14: astore_3
+           15: aload_3
+           16: invokeinterface #354,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+           21: ifeq          70
+           24: aload_3
+           25: invokeinterface #357,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+           30: checkcast     #465                // class net/minecraft/resources/ResourceLocation
+           33: astore        4
+           35: getstatic     #411                // Field net/minecraft/core/registries/BuiltInRegistries.f_257033_:Lnet/minecraft/core/DefaultedRegistry;
+           38: aload         4
+           40: invokeinterface #417,  2          // InterfaceMethod net/minecraft/core/DefaultedRegistry.m_6612_:(Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;
+           45: invokedynamic #475,  0            // InvokeDynamic #6:test:()Ljava/util/function/Predicate;
+           50: invokevirtual #479                // Method java/util/Optional.filter:(Ljava/util/function/Predicate;)Ljava/util/Optional;
+           53: aload_2
+           54: dup
+           55: invokestatic  #125                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+           58: pop
+           59: invokedynamic #485,  0            // InvokeDynamic #7:accept:(Ljava/util/List;)Ljava/util/function/Consumer;
+           64: invokevirtual #489                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+           67: goto          15
+           70: new           #491                // class java/util/HashSet
+           73: dup
+           74: invokespecial #492                // Method java/util/HashSet."<init>":()V
+           77: astore_3
+           78: aload_1
+           79: invokeinterface #463,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+           84: astore        4
+           86: aload         4
+           88: invokeinterface #354,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+           93: ifeq          143
+           96: aload         4
+           98: invokeinterface #357,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+          103: checkcast     #465                // class net/minecraft/resources/ResourceLocation
+          106: astore        5
+          108: getstatic     #411                // Field net/minecraft/core/registries/BuiltInRegistries.f_257033_:Lnet/minecraft/core/DefaultedRegistry;
+          111: aload         5
+          113: invokeinterface #417,  2          // InterfaceMethod net/minecraft/core/DefaultedRegistry.m_6612_:(Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;
+          118: invokedynamic #497,  0            // InvokeDynamic #8:test:()Ljava/util/function/Predicate;
+          123: invokevirtual #479                // Method java/util/Optional.filter:(Ljava/util/function/Predicate;)Ljava/util/Optional;
+          126: aload_3
+          127: dup
+          128: invokestatic  #125                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+          131: pop
+          132: invokedynamic #501,  0            // InvokeDynamic #9:accept:(Ljava/util/Set;)Ljava/util/function/Consumer;
+          137: invokevirtual #489                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+          140: goto          86
+          143: new           #11                 // class fr/minevegas/casino/CasinoBetRules$Snapshot
+          146: dup
+          147: aload_2
+          148: invokestatic  #504                // InterfaceMethod java/util/Set.copyOf:(Ljava/util/Collection;)Ljava/util/Set;
+          151: aload_3
+          152: invokestatic  #504                // InterfaceMethod java/util/Set.copyOf:(Ljava/util/Collection;)Ljava/util/Set;
+          155: aload_2
+          156: invokestatic  #447                // InterfaceMethod java/util/List.copyOf:(Ljava/util/Collection;)Ljava/util/List;
+          159: getstatic     #506                // Field VERSIONS:Ljava/util/concurrent/atomic/AtomicInteger;
+          162: invokevirtual #511                // Method java/util/concurrent/atomic/AtomicInteger.incrementAndGet:()I
+          165: invokespecial #514                // Method fr/minevegas/casino/CasinoBetRules$Snapshot."<init>":(Ljava/util/Set;Ljava/util/Set;Ljava/util/List;I)V
+          168: areturn
+   
+     private static boolean lambda$snapshot$6(net.minecraft.world.item.Item);
+       Code:
+            0: aload_0
+            1: getstatic     #422                // Field net/minecraft/world/item/Items.f_41852_:Lnet/minecraft/world/item/Item;
+            4: if_acmpeq     11
+            7: iconst_1
+            8: goto          12
+           11: iconst_0
+           12: ireturn
+   
+     private static boolean lambda$snapshot$5(net.minecraft.world.item.Item);
+       Code:
+            0: aload_0
+            1: getstatic     #422                // Field net/minecraft/world/item/Items.f_41852_:Lnet/minecraft/world/item/Item;
+            4: if_acmpeq     11
+            7: iconst_1
+            8: goto          12
+           11: iconst_0
+           12: ireturn
+   
+     private static void lambda$save$4(java.lang.String);
+       Code:
+            0: new           #524                // class java/lang/IllegalArgumentException
+            3: dup
+            4: aload_0
+            5: invokespecial #526                // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+            8: athrow
+   
+     private static com.mojang.datafixers.kinds.App lambda$static$3(com.mojang.serialization.codecs.RecordCodecBuilder$Instance);
+       Code:
+            0: aload_0
+            1: getstatic     #532                // Field net/minecraft/resources/ResourceLocation.f_135803_:Lcom/mojang/serialization/Codec;
+            4: invokeinterface #536,  1          // InterfaceMethod com/mojang/serialization/Codec.listOf:()Lcom/mojang/serialization/Codec;
+            9: ldc_w         #537                // String bets
+           12: invokestatic  #212                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+           15: invokeinterface #541,  3          // InterfaceMethod com/mojang/serialization/Codec.optionalFieldOf:(Ljava/lang/String;Ljava/lang/Object;)Lcom/mojang/serialization/MapCodec;
+           20: invokedynamic #548,  0            // InvokeDynamic #10:apply:()Ljava/util/function/Function;
+           25: invokevirtual #554                // Method com/mojang/serialization/MapCodec.forGetter:(Ljava/util/function/Function;)Lcom/mojang/serialization/codecs/RecordCodecBuilder;
+           28: getstatic     #532                // Field net/minecraft/resources/ResourceLocation.f_135803_:Lcom/mojang/serialization/Codec;
+           31: invokeinterface #536,  1          // InterfaceMethod com/mojang/serialization/Codec.listOf:()Lcom/mojang/serialization/Codec;
+           36: ldc_w         #556                // String not_bets
+           39: invokestatic  #212                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+           42: invokeinterface #541,  3          // InterfaceMethod com/mojang/serialization/Codec.optionalFieldOf:(Ljava/lang/String;Ljava/lang/Object;)Lcom/mojang/serialization/MapCodec;
+           47: invokedynamic #561,  0            // InvokeDynamic #11:apply:()Ljava/util/function/Function;
+           52: invokevirtual #554                // Method com/mojang/serialization/MapCodec.forGetter:(Ljava/util/function/Function;)Lcom/mojang/serialization/codecs/RecordCodecBuilder;
+           55: getstatic     #565                // Field com/mojang/serialization/Codec.STRING:Lcom/mojang/serialization/codecs/PrimitiveCodec;
+           58: invokeinterface #568,  1          // InterfaceMethod com/mojang/serialization/codecs/PrimitiveCodec.listOf:()Lcom/mojang/serialization/Codec;
+           63: ldc_w         #570                // String machine_settings
+           66: invokestatic  #212                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+           69: invokeinterface #541,  3          // InterfaceMethod com/mojang/serialization/Codec.optionalFieldOf:(Ljava/lang/String;Ljava/lang/Object;)Lcom/mojang/serialization/MapCodec;
+           74: invokedynamic #575,  0            // InvokeDynamic #12:apply:()Ljava/util/function/Function;
+           79: invokevirtual #554                // Method com/mojang/serialization/MapCodec.forGetter:(Ljava/util/function/Function;)Lcom/mojang/serialization/codecs/RecordCodecBuilder;
+           82: invokevirtual #579                // Method com/mojang/serialization/codecs/RecordCodecBuilder$Instance.group:(Lcom/mojang/datafixers/kinds/App;Lcom/mojang/datafixers/kinds/App;Lcom/mojang/datafixers/kinds/Ap
+           85: aload_0
+           86: invokedynamic #589,  0            // InvokeDynamic #13:apply:()Lcom/mojang/datafixers/util/Function3;
+           91: invokevirtual #592                // Method com/mojang/datafixers/Products$P3.apply:(Lcom/mojang/datafixers/kinds/Applicative;Lcom/mojang/datafixers/util/Function3;)Lcom/mojang/datafixers/kinds/App;
+           94: areturn
+   
+     private static java.util.List lambda$static$2(fr.minevegas.casino.CasinoBetRules);
+       Code:
+            0: aload_0
+            1: invokevirtual #596                // Method machineSettings:()Ljava/lang/String;
+            4: invokestatic  #598                // Method pieces:(Ljava/lang/String;)Ljava/util/List;
+            7: areturn
+   
+     private static java.util.List lambda$static$1(fr.minevegas.casino.CasinoBetRules);
+       Code:
+            0: aload_0
+            1: getfield      #71                 // Field notBets:Ljava/util/Set;
+            4: invokestatic  #447                // InterfaceMethod java/util/List.copyOf:(Ljava/util/Collection;)Ljava/util/List;
+            7: areturn
+   
+     private static java.util.List lambda$static$0(fr.minevegas.casino.CasinoBetRules);
+       Code:
+            0: aload_0
+            1: getfield      #69                 // Field bets:Ljava/util/Set;
+            4: invokestatic  #447                // InterfaceMethod java/util/List.copyOf:(Ljava/util/Collection;)Ljava/util/List;
+            7: areturn
+   
+     static {};
+       Code:
+            0: invokestatic  #606                // Method com/mojang/logging/LogUtils.getLogger:()Lorg/slf4j/Logger;
+            3: putstatic     #119                // Field LOGGER:Lorg/slf4j/Logger;
+            6: invokedynamic #611,  0            // InvokeDynamic #14:apply:()Ljava/util/function/Function;
+           11: invokestatic  #615                // Method com/mojang/serialization/codecs/RecordCodecBuilder.create:(Ljava/util/function/Function;)Lcom/mojang/serialization/Codec;
+           14: putstatic     #105                // Field CODEC:Lcom/mojang/serialization/Codec;
+           17: new           #508                // class java/util/concurrent/atomic/AtomicInteger
+           20: dup
+           21: invokespecial #616                // Method java/util/concurrent/atomic/AtomicInteger."<init>":()V
+           24: putstatic     #506                // Field VERSIONS:Ljava/util/concurrent/atomic/AtomicInteger;
+           27: new           #11                 // class fr/minevegas/casino/CasinoBetRules$Snapshot
+           30: dup
+           31: invokestatic  #619                // InterfaceMethod java/util/Set.of:()Ljava/util/Set;
+           34: invokestatic  #619                // InterfaceMethod java/util/Set.of:()Ljava/util/Set;
+           37: invokestatic  #212                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+           40: iconst_0
+           41: invokespecial #514                // Method fr/minevegas/casino/CasinoBetRules$Snapshot."<init>":(Ljava/util/Set;Ljava/util/Set;Ljava/util/List;I)V
+           44: putstatic     #237                // Field current:Lfr/minevegas/casino/CasinoBetRules$Snapshot;
+           47: return
+   }
+#### fr/minevegas/casino/CasinoBets.class (733 lines)
+   Compiled from "CasinoBets.java"
+   public final class fr.minevegas.casino.CasinoBets {
+     public static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> BETS;
+   
+     public static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> NOT_BETS;
+   
+     private static final java.util.List<java.lang.String> UNFINISHED;
+   
+     private static final java.util.List<java.lang.String> FINISHED_FORMS;
+   
+     private static final java.lang.String INGOTS;
+   
+     private static final java.lang.String GEMS;
+   
+     private static final java.lang.String STORAGE_BLOCKS;
+   
+     private static final java.lang.String RAW;
+   
+     private static final java.util.List<java.lang.String> TAG_ORDER;
+   
+     private fr.minevegas.casino.CasinoBets();
+       Code:
+            0: aload_0
+            1: invokespecial #46                 // Method java/lang/Object."<init>":()V
+            4: return
+   
+     private static java.lang.Iterable<net.minecraft.core.Holder<net.minecraft.world.item.Item>> commonMembers(java.lang.String);
+       Code:
+            0: new           #53                 // class java/util/LinkedHashSet
+            3: dup
+            4: invokespecial #54                 // Method java/util/LinkedHashSet."<init>":()V
+            7: astore_1
+            8: ldc           #56                 // String c
+           10: ldc           #58                 // String forge
+           12: invokestatic  #64                 // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+           15: invokeinterface #68,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+           20: astore_2
+           21: aload_2
+           22: invokeinterface #76,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+           27: ifeq          107
+           30: aload_2
+           31: invokeinterface #80,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+           36: checkcast     #82                 // class java/lang/String
+           39: astore_3
+           40: getstatic     #88                 // Field net/minecraft/core/registries/BuiltInRegistries.f_257033_:Lnet/minecraft/core/DefaultedRegistry;
+           43: getstatic     #94                 // Field net/minecraft/core/registries/Registries.f_256913_:Lnet/minecraft/resources/ResourceKey;
+           46: new           #96                 // class net/minecraft/resources/ResourceLocation
+           49: dup
+           50: aload_3
+           51: aload_0
+           52: invokespecial #99                 // Method net/minecraft/resources/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+           55: invokestatic  #105                // Method net/minecraft/tags/TagKey.m_203882_:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/tags/TagKey;
+           58: invokeinterface #111,  2          // InterfaceMethod net/minecraft/core/DefaultedRegistry.m_206058_:(Lnet/minecraft/tags/TagKey;)Ljava/lang/Iterable;
+           63: invokeinterface #114,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+           68: astore        4
+           70: aload         4
+           72: invokeinterface #76,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+           77: ifeq          104
+           80: aload         4
+           82: invokeinterface #80,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+           87: checkcast     #14                 // class net/minecraft/core/Holder
+           90: astore        5
+           92: aload_1
+           93: aload         5
+           95: invokeinterface #118,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+          100: pop
+          101: goto          70
+          104: goto          21
+          107: aload_0
+          108: bipush        47
+          110: invokevirtual #122                // Method java/lang/String.indexOf:(I)I
+          113: istore_2
+          114: iload_2
+          115: ifle          224
+          118: aload_0
+          119: iconst_0
+          120: iload_2
+          121: invokevirtual #126                // Method java/lang/String.substring:(II)Ljava/lang/String;
+          124: astore_3
+          125: aload_0
+          126: iload_2
+          127: iconst_1
+          128: iadd
+          129: invokevirtual #129                // Method java/lang/String.substring:(I)Ljava/lang/String;
+          132: astore        4
+          134: aload_3
+          135: ldc           #131                // String storage_blocks
+          137: invokevirtual #134                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+          140: ifeq          148
+          143: ldc           #136                // String blocks
+          145: goto          149
+          148: aload_3
+          149: astore        5
+          151: getstatic     #88                 // Field net/minecraft/core/registries/BuiltInRegistries.f_257033_:Lnet/minecraft/core/DefaultedRegistry;
+          154: getstatic     #94                 // Field net/minecraft/core/registries/Registries.f_256913_:Lnet/minecraft/resources/ResourceKey;
+          157: new           #96                 // class net/minecraft/resources/ResourceLocation
+          160: dup
+          161: ldc           #56                 // String c
+          163: aload         4
+          165: aload         5
+          167: invokedynamic #148,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+          172: invokespecial #99                 // Method net/minecraft/resources/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+          175: invokestatic  #105                // Method net/minecraft/tags/TagKey.m_203882_:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/tags/TagKey;
+          178: invokeinterface #111,  2          // InterfaceMethod net/minecraft/core/DefaultedRegistry.m_206058_:(Lnet/minecraft/tags/TagKey;)Ljava/lang/Iterable;
+          183: invokeinterface #114,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+          188: astore        6
+          190: aload         6
+          192: invokeinterface #76,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+          197: ifeq          224
+          200: aload         6
+          202: invokeinterface #80,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+          207: checkcast     #14                 // class net/minecraft/core/Holder
+          210: astore        7
+          212: aload_1
+          213: aload         7
+          215: invokeinterface #118,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+          220: pop
+          221: goto          190
+          224: aload_1
+          225: areturn
+   
+     private static java.lang.String commonPath(net.minecraft.tags.TagKey<net.minecraft.world.item.Item>);
+       Code:
+            0: aload_0
+            1: invokevirtual #168                // Method net/minecraft/tags/TagKey.f_203868_:()Lnet/minecraft/resources/ResourceLocation;
+            4: astore_1
+            5: ldc           #56                 // String c
+            7: aload_1
+            8: invokevirtual #172                // Method net/minecraft/resources/ResourceLocation.m_135827_:()Ljava/lang/String;
+           11: invokevirtual #134                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+           14: ifne          32
+           17: ldc           #58                 // String forge
+           19: aload_1
+           20: invokevirtual #172                // Method net/minecraft/resources/ResourceLocation.m_135827_:()Ljava/lang/String;
+           23: invokevirtual #134                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+           26: ifne          32
+           29: ldc           #174                // String
+           31: areturn
+           32: aload_1
+           33: invokevirtual #177                // Method net/minecraft/resources/ResourceLocation.m_135815_:()Ljava/lang/String;
+           36: astore_2
+           37: ldc           #56                 // String c
+           39: aload_1
+           40: invokevirtual #172                // Method net/minecraft/resources/ResourceLocation.m_135827_:()Ljava/lang/String;
+           43: invokevirtual #134                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+           46: ifeq          158
+           49: aload_2
+           50: bipush        47
+           52: invokevirtual #122                // Method java/lang/String.indexOf:(I)I
+           55: ifge          158
+           58: ldc           #179                // String ingots
+           60: ldc           #181                // String gems
+           62: ldc           #136                // String blocks
+           64: ldc           #183                // String ores
+           66: ldc           #185                // String nuggets
+           68: ldc           #187                // String dusts
+           70: invokestatic  #190                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+           73: invokeinterface #68,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+           78: astore_3
+           79: aload_3
+           80: invokeinterface #76,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+           85: ifeq          158
+           88: aload_3
+           89: invokeinterface #80,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+           94: checkcast     #82                 // class java/lang/String
+           97: astore        4
+           99: aload         4
+          101: invokedynamic #195,  0            // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+          106: astore        5
+          108: aload_2
+          109: aload         5
+          111: invokevirtual #199                // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+          114: ifeq          155
+          117: aload         4
+          119: ldc           #136                // String blocks
+          121: invokevirtual #134                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+          124: ifeq          132
+          127: ldc           #131                // String storage_blocks
+          129: goto          134
+          132: aload         4
+          134: aload_2
+          135: iconst_0
+          136: aload_2
+          137: invokevirtual #203                // Method java/lang/String.length:()I
+          140: aload         5
+          142: invokevirtual #203                // Method java/lang/String.length:()I
+          145: isub
+          146: invokevirtual #126                // Method java/lang/String.substring:(II)Ljava/lang/String;
+          149: invokedynamic #206,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+          154: areturn
+          155: goto          79
+          158: aload_2
+          159: areturn
+   
+     public static boolean accepts(net.minecraft.world.item.ItemStack);
+       Code:
+            0: aload_0
+            1: invokevirtual #216                // Method net/minecraft/world/item/ItemStack.m_41619_:()Z
+            4: ifeq          9
+            7: iconst_0
+            8: ireturn
+            9: invokestatic  #220                // Method fr/minevegas/casino/CasinoBetRules.current:()Lfr/minevegas/casino/CasinoBetRules$Snapshot;
+           12: astore_1
+           13: aload_1
+           14: invokevirtual #224                // Method fr/minevegas/casino/CasinoBetRules$Snapshot.notBets:()Ljava/util/Set;
+           17: aload_0
+           18: invokevirtual #228                // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+           21: invokeinterface #231,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+           26: ifeq          31
+           29: iconst_0
+           30: ireturn
+           31: aload_1
+           32: invokevirtual #234                // Method fr/minevegas/casino/CasinoBetRules$Snapshot.bets:()Ljava/util/Set;
+           35: aload_0
+           36: invokevirtual #228                // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+           39: invokeinterface #231,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+           44: ifne          54
+           47: aload_0
+           48: invokestatic  #237                // Method acceptsByTags:(Lnet/minecraft/world/item/ItemStack;)Z
+           51: ifeq          58
+           54: iconst_1
+           55: goto          59
+           58: iconst_0
+           59: ireturn
+   
+     public static boolean acceptsByTags(net.minecraft.world.item.ItemStack);
+       Code:
+            0: aload_0
+            1: invokevirtual #216                // Method net/minecraft/world/item/ItemStack.m_41619_:()Z
+            4: ifne          17
+            7: aload_0
+            8: getstatic     #243                // Field NOT_BETS:Lnet/minecraft/tags/TagKey;
+           11: invokevirtual #247                // Method net/minecraft/world/item/ItemStack.m_204117_:(Lnet/minecraft/tags/TagKey;)Z
+           14: ifeq          19
+           17: iconst_0
+           18: ireturn
+           19: aload_0
+           20: getstatic     #249                // Field BETS:Lnet/minecraft/tags/TagKey;
+           23: invokevirtual #247                // Method net/minecraft/world/item/ItemStack.m_204117_:(Lnet/minecraft/tags/TagKey;)Z
+           26: ifeq          31
+           29: iconst_1
+           30: ireturn
+           31: aload_0
+           32: invokevirtual #228                // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+           35: invokevirtual #255                // Method net/minecraft/world/item/Item.m_204114_:()Lnet/minecraft/core/Holder$Reference;
+           38: astore_1
+           39: aload_1
+           40: invokestatic  #259                // Method vanilla:(Lnet/minecraft/core/Holder;)Z
+           43: ifne          57
+           46: aload_1
+           47: invokestatic  #262                // Method finishedWithBlock:(Lnet/minecraft/core/Holder;)Z
+           50: ifeq          57
+           53: iconst_1
+           54: goto          58
+           57: iconst_0
+           58: ireturn
+   
+     public static java.util.List<net.minecraft.world.item.Item> bettableItems();
+       Code:
+            0: invokestatic  #220                // Method fr/minevegas/casino/CasinoBetRules.current:()Lfr/minevegas/casino/CasinoBetRules$Snapshot;
+            3: astore_0
+            4: new           #268                // class java/util/ArrayList
+            7: dup
+            8: invokespecial #269                // Method java/util/ArrayList."<init>":()V
+           11: astore_1
+           12: getstatic     #88                 // Field net/minecraft/core/registries/BuiltInRegistries.f_257033_:Lnet/minecraft/core/DefaultedRegistry;
+           15: getstatic     #249                // Field BETS:Lnet/minecraft/tags/TagKey;
+           18: invokeinterface #111,  2          // InterfaceMethod net/minecraft/core/DefaultedRegistry.m_206058_:(Lnet/minecraft/tags/TagKey;)Ljava/lang/Iterable;
+           23: invokeinterface #114,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+           28: astore_2
+           29: aload_2
+           30: invokeinterface #76,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+           35: ifeq          89
+           38: aload_2
+           39: invokeinterface #80,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+           44: checkcast     #14                 // class net/minecraft/core/Holder
+           47: astore_3
+           48: new           #213                // class net/minecraft/world/item/ItemStack
+           51: dup
+           52: aload_3
+           53: invokeinterface #272,  1          // InterfaceMethod net/minecraft/core/Holder.m_203334_:()Ljava/lang/Object;
+           58: checkcast     #274                // class net/minecraft/world/level/ItemLike
+           61: invokespecial #277                // Method net/minecraft/world/item/ItemStack."<init>":(Lnet/minecraft/world/level/ItemLike;)V
+           64: invokestatic  #279                // Method accepts:(Lnet/minecraft/world/item/ItemStack;)Z
+           67: ifeq          86
+           70: aload_1
+           71: aload_3
+           72: invokeinterface #272,  1          // InterfaceMethod net/minecraft/core/Holder.m_203334_:()Ljava/lang/Object;
+           77: checkcast     #251                // class net/minecraft/world/item/Item
+           80: invokeinterface #280,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+           85: pop
+           86: goto          29
+           89: aload_1
+           90: invokedynamic #299,  0            // InvokeDynamic #3:applyAsInt:()Ljava/util/function/ToIntFunction;
+           95: invokestatic  #305                // InterfaceMethod java/util/Comparator.comparingInt:(Ljava/util/function/ToIntFunction;)Ljava/util/Comparator;
+           98: invokeinterface #309,  2          // InterfaceMethod java/util/List.sort:(Ljava/util/Comparator;)V
+          103: new           #53                 // class java/util/LinkedHashSet
+          106: dup
+          107: aload_1
+          108: invokespecial #312                // Method java/util/LinkedHashSet."<init>":(Ljava/util/Collection;)V
+          111: astore_2
+          112: getstatic     #88                 // Field net/minecraft/core/registries/BuiltInRegistries.f_257033_:Lnet/minecraft/core/DefaultedRegistry;
+          115: invokeinterface #313,  1          // InterfaceMethod net/minecraft/core/DefaultedRegistry.iterator:()Ljava/util/Iterator;
+          120: astore_3
+          121: aload_3
+          122: invokeinterface #76,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+          127: ifeq          193
+          130: aload_3
+          131: invokeinterface #80,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+          136: checkcast     #251                // class net/minecraft/world/item/Item
+          139: astore        4
+          141: aload_2
+          142: aload         4
+          144: invokeinterface #231,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+          149: ifne          190
+          152: aload_0
+          153: invokevirtual #234                // Method fr/minevegas/casino/CasinoBetRules$Snapshot.bets:()Ljava/util/Set;
+          156: aload         4
+          158: invokeinterface #231,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+          163: ifne          190
+          166: new           #213                // class net/minecraft/world/item/ItemStack
+          169: dup
+          170: aload         4
+          172: invokespecial #277                // Method net/minecraft/world/item/ItemStack."<init>":(Lnet/minecraft/world/level/ItemLike;)V
+          175: invokestatic  #279                // Method accepts:(Lnet/minecraft/world/item/ItemStack;)Z
+          178: ifeq          190
+          181: aload_2
+          182: aload         4
+          184: invokeinterface #118,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+          189: pop
+          190: goto          121
+          193: aload_2
+          194: aload_0
+          195: invokevirtual #316                // Method fr/minevegas/casino/CasinoBetRules$Snapshot.betsInOrder:()Ljava/util/List;
+          198: invokeinterface #320,  2          // InterfaceMethod java/util/Set.addAll:(Ljava/util/Collection;)Z
+          203: pop
+          204: aload_2
+          205: invokestatic  #324                // InterfaceMethod java/util/List.copyOf:(Ljava/util/Collection;)Ljava/util/List;
+          208: areturn
+   
+     private static int tagRank(net.minecraft.world.item.Item);
+       Code:
+            0: getstatic     #88                 // Field net/minecraft/core/registries/BuiltInRegistries.f_257033_:Lnet/minecraft/core/DefaultedRegistry;
+            3: aload_0
+            4: invokeinterface #333,  2          // InterfaceMethod net/minecraft/core/DefaultedRegistry.m_7981_:(Ljava/lang/Object;)Lnet/minecraft/resources/ResourceLocation;
+            9: astore_1
+           10: ldc_w         #335                // String minecraft
+           13: aload_1
+           14: invokevirtual #172                // Method net/minecraft/resources/ResourceLocation.m_135827_:()Ljava/lang/String;
+           17: invokevirtual #134                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+           20: ifeq          38
+           23: getstatic     #337                // Field TAG_ORDER:Ljava/util/List;
+           26: aload_1
+           27: invokevirtual #177                // Method net/minecraft/resources/ResourceLocation.m_135815_:()Ljava/lang/String;
+           30: invokeinterface #339,  2          // InterfaceMethod java/util/List.indexOf:(Ljava/lang/Object;)I
+           35: goto          39
+           38: iconst_m1
+           39: istore_2
+           40: iload_2
+           41: ifge          55
+           44: getstatic     #337                // Field TAG_ORDER:Ljava/util/List;
+           47: invokeinterface #342,  1          // InterfaceMethod java/util/List.size:()I
+           52: goto          56
+           55: iload_2
+           56: ireturn
+   
+     private static boolean vanilla(net.minecraft.core.Holder<net.minecraft.world.item.Item>);
+       Code:
+            0: ldc_w         #335                // String minecraft
+            3: getstatic     #88                 // Field net/minecraft/core/registries/BuiltInRegistries.f_257033_:Lnet/minecraft/core/DefaultedRegistry;
+            6: aload_0
+            7: invokeinterface #272,  1          // InterfaceMethod net/minecraft/core/Holder.m_203334_:()Ljava/lang/Object;
+           12: checkcast     #251                // class net/minecraft/world/item/Item
+           15: invokeinterface #333,  2          // InterfaceMethod net/minecraft/core/DefaultedRegistry.m_7981_:(Ljava/lang/Object;)Lnet/minecraft/resources/ResourceLocation;
+           20: invokevirtual #172                // Method net/minecraft/resources/ResourceLocation.m_135827_:()Ljava/lang/String;
+           23: invokevirtual #134                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+           26: ireturn
+   
+     private static boolean finishedWithBlock(net.minecraft.core.Holder<net.minecraft.world.item.Item>);
+       Code:
+            0: aload_0
+            1: invokestatic  #347                // Method unfinished:(Lnet/minecraft/core/Holder;)Z
+            4: ifeq          9
+            7: iconst_0
+            8: ireturn
+            9: aload_0
+           10: invokeinterface #351,  1          // InterfaceMethod net/minecraft/core/Holder.m_203616_:()Ljava/util/stream/Stream;
+           15: invokeinterface #354,  1          // InterfaceMethod java/util/stream/Stream.iterator:()Ljava/util/Iterator;
+           20: astore_1
+           21: aload_1
+           22: invokeinterface #76,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+           27: ifeq          105
+           30: aload_1
+           31: invokeinterface #80,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+           36: checkcast     #101                // class net/minecraft/tags/TagKey
+           39: astore_2
+           40: aload_2
+           41: ldc           #32                 // String ingots/
+           43: invokestatic  #357                // Method material:(Lnet/minecraft/tags/TagKey;Ljava/lang/String;)Ljava/lang/String;
+           46: astore_3
+           47: aload_2
+           48: ldc           #35                 // String gems/
+           50: invokestatic  #357                // Method material:(Lnet/minecraft/tags/TagKey;Ljava/lang/String;)Ljava/lang/String;
+           53: astore        4
+           55: aload_2
+           56: ldc           #38                 // String storage_blocks/
+           58: invokestatic  #357                // Method material:(Lnet/minecraft/tags/TagKey;Ljava/lang/String;)Ljava/lang/String;
+           61: astore        5
+           63: aload_3
+           64: ifnull        74
+           67: aload_3
+           68: invokestatic  #360                // Method hasBlock:(Ljava/lang/String;)Z
+           71: ifne          100
+           74: aload         4
+           76: ifnull        87
+           79: aload         4
+           81: invokestatic  #360                // Method hasBlock:(Ljava/lang/String;)Z
+           84: ifne          100
+           87: aload         5
+           89: ifnull        102
+           92: aload         5
+           94: invokestatic  #363                // Method finished:(Ljava/lang/String;)Z
+           97: ifeq          102
+          100: iconst_1
+          101: ireturn
+          102: goto          21
+          105: aload_0
+          106: getstatic     #368                // Field net/minecraft/tags/ItemTags.f_13160_:Lnet/minecraft/tags/TagKey;
+          109: invokeinterface #371,  2          // InterfaceMethod net/minecraft/core/Holder.m_203656_:(Lnet/minecraft/tags/TagKey;)Z
+          114: ifne          119
+          117: iconst_0
+          118: ireturn
+          119: getstatic     #88                 // Field net/minecraft/core/registries/BuiltInRegistries.f_257033_:Lnet/minecraft/core/DefaultedRegistry;
+          122: aload_0
+          123: invokeinterface #272,  1          // InterfaceMethod net/minecraft/core/Holder.m_203334_:()Ljava/lang/Object;
+          128: checkcast     #251                // class net/minecraft/world/item/Item
+          131: invokeinterface #333,  2          // InterfaceMethod net/minecraft/core/DefaultedRegistry.m_7981_:(Ljava/lang/Object;)Lnet/minecraft/resources/ResourceLocation;
+          136: invokevirtual #177                // Method net/minecraft/resources/ResourceLocation.m_135815_:()Ljava/lang/String;
+          139: astore_2
+          140: aload_2
+          141: invokestatic  #374                // Method simple:(Ljava/lang/String;)Z
+          144: ifeq          158
+          147: aload_2
+          148: invokestatic  #360                // Method hasBlock:(Ljava/lang/String;)Z
+          151: ifeq          158
+          154: iconst_1
+          155: goto          159
+          158: iconst_0
+          159: ireturn
+   
+     private static boolean unfinished(net.minecraft.core.Holder<net.minecraft.world.item.Item>);
+       Code:
+            0: aload_0
+            1: invokeinterface #351,  1          // InterfaceMethod net/minecraft/core/Holder.m_203616_:()Ljava/util/stream/Stream;
+            6: invokedynamic #391,  0            // InvokeDynamic #4:test:()Ljava/util/function/Predicate;
+           11: invokeinterface #395,  2          // InterfaceMethod java/util/stream/Stream.anyMatch:(Ljava/util/function/Predicate;)Z
+           16: ireturn
+   
+     private static java.lang.String material(net.minecraft.tags.TagKey<net.minecraft.world.item.Item>, java.lang.String);
+       Code:
+            0: aload_0
+            1: invokestatic  #398                // Method commonPath:(Lnet/minecraft/tags/TagKey;)Ljava/lang/String;
+            4: astore_2
+            5: aload_2
+            6: aload_1
+            7: invokevirtual #401                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+           10: ifne          15
+           13: aconst_null
+           14: areturn
+           15: aload_2
+           16: aload_1
+           17: invokevirtual #203                // Method java/lang/String.length:()I
+           20: invokevirtual #129                // Method java/lang/String.substring:(I)Ljava/lang/String;
+           23: astore_3
+           24: aload_3
+           25: invokestatic  #374                // Method simple:(Ljava/lang/String;)Z
+           28: ifeq          35
+           31: aload_3
+           32: goto          36
+           35: aconst_null
+           36: areturn
+   
+     private static boolean simple(java.lang.String);
+       Code:
+            0: aload_0
+            1: invokevirtual #404                // Method java/lang/String.isEmpty:()Z
+            4: ifne          29
+            7: aload_0
+            8: bipush        47
+           10: invokevirtual #122                // Method java/lang/String.indexOf:(I)I
+           13: ifge          29
+           16: aload_0
+           17: ldc           #41                 // String raw_
+           19: invokevirtual #401                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+           22: ifne          29
+           25: iconst_1
+           26: goto          30
+           29: iconst_0
+           30: ireturn
+   
+     private static boolean hasBlock(java.lang.String);
+       Code:
+            0: aload_0
+            1: invokedynamic #407,  0            // InvokeDynamic #5:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+            6: invokestatic  #409                // Method commonMembers:(Ljava/lang/String;)Ljava/lang/Iterable;
+            9: invokeinterface #114,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+           14: astore_1
+           15: aload_1
+           16: invokeinterface #76,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+           21: ifeq          46
+           24: aload_1
+           25: invokeinterface #80,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+           30: checkcast     #14                 // class net/minecraft/core/Holder
+           33: astore_2
+           34: aload_2
+           35: invokestatic  #412                // Method finishedItem:(Lnet/minecraft/core/Holder;)Z
+           38: ifeq          43
+           41: iconst_1
+           42: ireturn
+           43: goto          15
+           46: iconst_0
+           47: ireturn
+   
+     private static boolean finished(java.lang.String);
+       Code:
+            0: getstatic     #414                // Field FINISHED_FORMS:Ljava/util/List;
+            3: invokeinterface #68,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+            8: astore_1
+            9: aload_1
+           10: invokeinterface #76,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+           15: ifeq          80
+           18: aload_1
+           19: invokeinterface #80,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+           24: checkcast     #82                 // class java/lang/String
+           27: astore_2
+           28: aload_2
+           29: aload_0
+           30: invokedynamic #417,  0            // InvokeDynamic #6:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+           35: invokestatic  #409                // Method commonMembers:(Ljava/lang/String;)Ljava/lang/Iterable;
+           38: invokeinterface #114,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+           43: astore_3
+           44: aload_3
+           45: invokeinterface #76,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+           50: ifeq          77
+           53: aload_3
+           54: invokeinterface #80,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+           59: checkcast     #14                 // class net/minecraft/core/Holder
+           62: astore        4
+           64: aload         4
+           66: invokestatic  #412                // Method finishedItem:(Lnet/minecraft/core/Holder;)Z
+           69: ifeq          74
+           72: iconst_1
+           73: ireturn
+           74: goto          44
+           77: goto          9
+           80: getstatic     #88                 // Field net/minecraft/core/registries/BuiltInRegistries.f_257033_:Lnet/minecraft/core/DefaultedRegistry;
+           83: getstatic     #368                // Field net/minecraft/tags/ItemTags.f_13160_:Lnet/minecraft/tags/TagKey;
+           86: invokeinterface #111,  2          // InterfaceMethod net/minecraft/core/DefaultedRegistry.m_206058_:(Lnet/minecraft/tags/TagKey;)Ljava/lang/Iterable;
+           91: invokeinterface #114,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+           96: astore_1
+           97: aload_1
+           98: invokeinterface #76,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+          103: ifeq          155
+          106: aload_1
+          107: invokeinterface #80,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+          112: checkcast     #14                 // class net/minecraft/core/Holder
+          115: astore_2
+          116: aload_0
+          117: getstatic     #88                 // Field net/minecraft/core/registries/BuiltInRegistries.f_257033_:Lnet/minecraft/core/DefaultedRegistry;
+          120: aload_2
+          121: invokeinterface #272,  1          // InterfaceMethod net/minecraft/core/Holder.m_203334_:()Ljava/lang/Object;
+          126: checkcast     #251                // class net/minecraft/world/item/Item
+          129: invokeinterface #333,  2          // InterfaceMethod net/minecraft/core/DefaultedRegistry.m_7981_:(Ljava/lang/Object;)Lnet/minecraft/resources/ResourceLocation;
+          134: invokevirtual #177                // Method net/minecraft/resources/ResourceLocation.m_135815_:()Ljava/lang/String;
+          137: invokevirtual #134                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+          140: ifeq          152
+          143: aload_2
+          144: invokestatic  #412                // Method finishedItem:(Lnet/minecraft/core/Holder;)Z
+          147: ifeq          152
+          150: iconst_1
+          151: ireturn
+          152: goto          97
+          155: iconst_0
+          156: ireturn
+   
+     private static boolean finishedItem(net.minecraft.core.Holder<net.minecraft.world.item.Item>);
+       Code:
+            0: aload_0
+            1: getstatic     #249                // Field BETS:Lnet/minecraft/tags/TagKey;
+            4: invokeinterface #371,  2          // InterfaceMethod net/minecraft/core/Holder.m_203656_:(Lnet/minecraft/tags/TagKey;)Z
+            9: ifne          26
+           12: aload_0
+           13: invokestatic  #259                // Method vanilla:(Lnet/minecraft/core/Holder;)Z
+           16: ifne          30
+           19: aload_0
+           20: invokestatic  #347                // Method unfinished:(Lnet/minecraft/core/Holder;)Z
+           23: ifne          30
+           26: iconst_1
+           27: goto          31
+           30: iconst_0
+           31: ireturn
+   
+     private static boolean lambda$unfinished$0(net.minecraft.tags.TagKey);
+       Code:
+            0: aload_0
+            1: invokestatic  #398                // Method commonPath:(Lnet/minecraft/tags/TagKey;)Ljava/lang/String;
+            4: astore_1
+            5: getstatic     #420                // Field UNFINISHED:Ljava/util/List;
+            8: invokeinterface #68,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+           13: astore_2
+           14: aload_2
+           15: invokeinterface #76,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+           20: ifeq          59
+           23: aload_2
+           24: invokeinterface #80,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+           29: checkcast     #82                 // class java/lang/String
+           32: astore_3
+           33: aload_1
+           34: aload_3
+           35: invokevirtual #134                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+           38: ifne          54
+           41: aload_1
+           42: aload_3
+           43: invokedynamic #423,  0            // InvokeDynamic #7:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+           48: invokevirtual #401                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+           51: ifeq          56
+           54: iconst_1
+           55: ireturn
+           56: goto          14
+           59: iconst_0
+           60: ireturn
+   
+     static {};
+       Code:
+            0: getstatic     #94                 // Field net/minecraft/core/registries/Registries.f_256913_:Lnet/minecraft/resources/ResourceKey;
+            3: ldc_w         #425                // String bets
+            6: invokestatic  #430                // Method fr/minevegas/casino/RouletteMod.id:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+            9: invokestatic  #105                // Method net/minecraft/tags/TagKey.m_203882_:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/tags/TagKey;
+           12: putstatic     #249                // Field BETS:Lnet/minecraft/tags/TagKey;
+           15: getstatic     #94                 // Field net/minecraft/core/registries/Registries.f_256913_:Lnet/minecraft/resources/ResourceKey;
+           18: ldc_w         #432                // String not_bets
+           21: invokestatic  #430                // Method fr/minevegas/casino/RouletteMod.id:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+           24: invokestatic  #105                // Method net/minecraft/tags/TagKey.m_203882_:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/tags/TagKey;
+           27: putstatic     #243                // Field NOT_BETS:Lnet/minecraft/tags/TagKey;
+           30: ldc           #183                // String ores
+           32: ldc_w         #434                // String raw_materials
+           35: ldc           #185                // String nuggets
+           37: ldc           #187                // String dusts
+           39: invokestatic  #437                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+           42: putstatic     #420                // Field UNFINISHED:Ljava/util/List;
+           45: ldc           #32                 // String ingots/
+           47: ldc           #35                 // String gems/
+           49: ldc_w         #439                // String dusts/
+           52: invokestatic  #442                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+           55: putstatic     #414                // Field FINISHED_FORMS:Ljava/util/List;
+           58: bipush        18
+           60: anewarray     #82                 // class java/lang/String
+           63: dup
+           64: iconst_0
+           65: ldc_w         #443                // String coal
+           68: aastore
+           69: dup
+           70: iconst_1
+           71: ldc_w         #445                // String coal_block
+           74: aastore
+           75: dup
+           76: iconst_2
+           77: ldc_w         #447                // String copper_ingot
+           80: aastore
+           81: dup
+           82: iconst_3
+           83: ldc_w         #449                // String copper_block
+           86: aastore
+           87: dup
+           88: iconst_4
+           89: ldc_w         #451                // String iron_ingot
+           92: aastore
+           93: dup
+           94: iconst_5
+           95: ldc_w         #453                // String iron_block
+           98: aastore
+           99: dup
+          100: bipush        6
+          102: ldc_w         #455                // String gold_ingot
+          105: aastore
+          106: dup
+          107: bipush        7
+          109: ldc_w         #457                // String gold_block
+          112: aastore
+          113: dup
+          114: bipush        8
+          116: ldc_w         #459                // String redstone
+          119: aastore
+          120: dup
+          121: bipush        9
+          123: ldc_w         #461                // String redstone_block
+          126: aastore
+          127: dup
+          128: bipush        10
+          130: ldc_w         #463                // String lapis_lazuli
+          133: aastore
+          134: dup
+          135: bipush        11
+          137: ldc_w         #465                // String lapis_block
+          140: aastore
+          141: dup
+          142: bipush        12
+          144: ldc_w         #467                // String emerald
+          147: aastore
+          148: dup
+          149: bipush        13
+          151: ldc_w         #469                // String emerald_block
+          154: aastore
+          155: dup
+          156: bipush        14
+          158: ldc_w         #471                // String diamond
+          161: aastore
+          162: dup
+          163: bipush        15
+          165: ldc_w         #473                // String diamond_block
+          168: aastore
+          169: dup
+          170: bipush        16
+          172: ldc_w         #475                // String netherite_ingot
+          175: aastore
+          176: dup
+          177: bipush        17
+          179: ldc_w         #477                // String netherite_block
+          182: aastore
+          183: invokestatic  #480                // InterfaceMethod java/util/List.of:([Ljava/lang/Object;)Ljava/util/List;
+          186: putstatic     #337                // Field TAG_ORDER:Ljava/util/List;
+          189: return
+   }
+#### fr/minevegas/casino/CasinoExchange$Rule.class (102 lines)
+   Compiled from "CasinoExchange.java"
+   public final class fr.minevegas.casino.CasinoExchange$Rule extends java.lang.Record {
+     private final java.lang.String stake;
+   
+     private final java.lang.String item;
+   
+     private final int count;
+   
+     private final boolean profit;
+   
+     public fr.minevegas.casino.CasinoExchange$Rule(java.lang.String, java.lang.String, int, boolean);
+       Code:
+            0: aload_0
+            1: invokespecial #25                 // Method java/lang/Record."<init>":()V
+            4: aload_1
+            5: ldc           #26                 // String stake
+            7: invokestatic  #32                 // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+           10: pop
+           11: aload_2
+           12: ldc           #33                 // String item
+           14: invokestatic  #32                 // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+           17: pop
+           18: aload_1
+           19: invokestatic  #39                 // Method net/minecraft/resources/ResourceLocation.m_135820_:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+           22: ifnull        32
+           25: aload_2
+           26: invokestatic  #39                 // Method net/minecraft/resources/ResourceLocation.m_135820_:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+           29: ifnonnull     42
+           32: new           #43                 // class java/lang/IllegalArgumentException
+           35: dup
+           36: ldc           #45                 // String Invalid exchange item identifier
+           38: invokespecial #48                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+           41: athrow
+           42: iload_3
+           43: iconst_1
+           44: if_icmplt     53
+           47: iload_3
+           48: bipush        64
+           50: if_icmple     67
+           53: new           #43                 // class java/lang/IllegalArgumentException
+           56: dup
+           57: iload_3
+           58: invokedynamic #60,  0             // InvokeDynamic #0:makeConcatWithConstants:(I)Ljava/lang/String;
+           63: invokespecial #48                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+           66: athrow
+           67: aload_0
+           68: aload_1
+           69: putfield      #62                 // Field stake:Ljava/lang/String;
+           72: aload_0
+           73: aload_2
+           74: putfield      #64                 // Field item:Ljava/lang/String;
+           77: aload_0
+           78: iload_3
+           79: putfield      #66                 // Field count:I
+           82: aload_0
+           83: iload         4
+           85: putfield      #68                 // Field profit:Z
+           88: return
+   
+     public final java.lang.String toString();
+       Code:
+            0: aload_0
+            1: invokedynamic #88,  0             // InvokeDynamic #1:toString:(Lfr/minevegas/casino/CasinoExchange$Rule;)Ljava/lang/String;
+            6: areturn
+   
+     public final int hashCode();
+       Code:
+            0: aload_0
+            1: invokedynamic #93,  0             // InvokeDynamic #1:hashCode:(Lfr/minevegas/casino/CasinoExchange$Rule;)I
+            6: ireturn
+   
+     public final boolean equals(java.lang.Object);
+       Code:
+            0: aload_0
+            1: aload_1
+            2: invokedynamic #98,  0             // InvokeDynamic #1:equals:(Lfr/minevegas/casino/CasinoExchange$Rule;Ljava/lang/Object;)Z
+            7: ireturn
+   
+     public java.lang.String stake();
+       Code:
+            0: aload_0
+            1: getfield      #62                 // Field stake:Ljava/lang/String;
+            4: areturn
+   
+     public java.lang.String item();
+       Code:
+            0: aload_0
+            1: getfield      #64                 // Field item:Ljava/lang/String;
+            4: areturn
+   
+     public int count();
+       Code:
+            0: aload_0
+            1: getfield      #66                 // Field count:I
+            4: ireturn
+   
+     public boolean profit();
+       Code:
+            0: aload_0
+            1: getfield      #68                 // Field profit:Z
+            4: ireturn
+   }
+#### fr/minevegas/casino/CasinoExchange.class (279 lines)
+   Compiled from "CasinoExchange.java"
+   public final class fr.minevegas.casino.CasinoExchange {
+     private fr.minevegas.casino.CasinoExchange();
+       Code:
+            0: aload_0
+            1: invokespecial #12                 // Method java/lang/Object."<init>":()V
+            4: return
+   
+     public static java.util.List<net.minecraft.world.item.ItemStack> payout(net.minecraft.world.item.ItemStack, int, int, int, fr.minevegas.casino.CasinoExchange$Rule, boolean);
+       Code:
+            0: aload_0
+            1: ldc           #19                 // String stake
+            3: invokestatic  #25                 // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+            6: pop
+            7: aload_0
+            8: invokevirtual #31                 // Method net/minecraft/world/item/ItemStack.m_41619_:()Z
+           11: ifeq          18
+           14: invokestatic  #37                 // InterfaceMethod java/util/List.of:()Ljava/util/List;
+           17: areturn
+           18: iload         5
+           20: ifeq          45
+           23: new           #39                 // class java/util/ArrayList
+           26: dup
+           27: invokespecial #40                 // Method java/util/ArrayList."<init>":()V
+           30: astore        6
+           32: aload         6
+           34: aload_0
+           35: aload_0
+           36: invokevirtual #44                 // Method net/minecraft/world/item/ItemStack.m_41613_:()I
+           39: invokestatic  #48                 // Method add:(Ljava/util/List;Lnet/minecraft/world/item/ItemStack;I)V
+           42: aload         6
+           44: areturn
+           45: iload_1
+           46: iflt          53
+           49: iload_2
+           50: ifgt          63
+           53: new           #50                 // class java/lang/IllegalArgumentException
+           56: dup
+           57: ldc           #52                 // String Invalid payout multiplier
+           59: invokespecial #55                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+           62: athrow
+           63: aload_0
+           64: invokevirtual #44                 // Method net/minecraft/world/item/ItemStack.m_41613_:()I
+           67: i2l
+           68: iload_1
+           69: invokestatic  #61                 // Method java/lang/Math.multiplyExact:(JI)J
+           72: lstore        6
+           74: new           #39                 // class java/util/ArrayList
+           77: dup
+           78: invokespecial #40                 // Method java/util/ArrayList."<init>":()V
+           81: astore        8
+           83: aload_0
+           84: aload         4
+           86: invokestatic  #65                 // Method target:(Lnet/minecraft/world/item/ItemStack;Lfr/minevegas/casino/CasinoExchange$Rule;)Lnet/minecraft/world/item/Item;
+           89: astore        9
+           91: aload         9
+           93: ifnonnull     112
+           96: aload         8
+           98: aload_0
+           99: lload         6
+          101: iload_2
+          102: iload_3
+          103: invokestatic  #69                 // Method share:(JII)I
+          106: invokestatic  #48                 // Method add:(Ljava/util/List;Lnet/minecraft/world/item/ItemStack;I)V
+          109: goto          221
+          112: aload         4
+          114: invokevirtual #74                 // Method fr/minevegas/casino/CasinoExchange$Rule.profit:()Z
+          117: ifne          152
+          120: aload         8
+          122: new           #27                 // class net/minecraft/world/item/ItemStack
+          125: dup
+          126: aload         9
+          128: invokespecial #77                 // Method net/minecraft/world/item/ItemStack."<init>":(Lnet/minecraft/world/level/ItemLike;)V
+          131: lload         6
+          133: aload         4
+          135: invokevirtual #80                 // Method fr/minevegas/casino/CasinoExchange$Rule.count:()I
+          138: invokestatic  #61                 // Method java/lang/Math.multiplyExact:(JI)J
+          141: iload_2
+          142: iload_3
+          143: invokestatic  #69                 // Method share:(JII)I
+          146: invokestatic  #48                 // Method add:(Ljava/util/List;Lnet/minecraft/world/item/ItemStack;I)V
+          149: goto          221
+          152: aload_0
+          153: invokevirtual #44                 // Method net/minecraft/world/item/ItemStack.m_41613_:()I
+          156: i2l
+          157: iload_2
+          158: invokestatic  #61                 // Method java/lang/Math.multiplyExact:(JI)J
+          161: lstore        10
+          163: aload         8
+          165: aload_0
+          166: lload         10
+          168: lload         6
+          170: invokestatic  #84                 // Method java/lang/Math.min:(JJ)J
+          173: iload_2
+          174: iload_3
+          175: invokestatic  #69                 // Method share:(JII)I
+          178: invokestatic  #48                 // Method add:(Ljava/util/List;Lnet/minecraft/world/item/ItemStack;I)V
+          181: lconst_0
+          182: lload         6
+          184: lload         10
+          186: lsub
+          187: invokestatic  #87                 // Method java/lang/Math.max:(JJ)J
+          190: lstore        12
+          192: aload         8
+          194: new           #27                 // class net/minecraft/world/item/ItemStack
+          197: dup
+          198: aload         9
+          200: invokespecial #77                 // Method net/minecraft/world/item/ItemStack."<init>":(Lnet/minecraft/world/level/ItemLike;)V
+          203: lload         12
+          205: aload         4
+          207: invokevirtual #80                 // Method fr/minevegas/casino/CasinoExchange$Rule.count:()I
+          210: invokestatic  #61                 // Method java/lang/Math.multiplyExact:(JI)J
+          213: iload_2
+          214: iload_3
+          215: invokestatic  #69                 // Method share:(JII)I
+          218: invokestatic  #48                 // Method add:(Ljava/util/List;Lnet/minecraft/world/item/ItemStack;I)V
+          221: aload         8
+          223: areturn
+   
+     private static net.minecraft.world.item.Item target(net.minecraft.world.item.ItemStack, fr.minevegas.casino.CasinoExchange$Rule);
+       Code:
+            0: aload_1
+            1: ifnull        33
+            4: getstatic     #109                // Field net/minecraft/core/registries/BuiltInRegistries.f_257033_:Lnet/minecraft/core/DefaultedRegistry;
+            7: aload_0
+            8: invokevirtual #113                // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+           11: invokeinterface #119,  2          // InterfaceMethod net/minecraft/core/DefaultedRegistry.m_7981_:(Ljava/lang/Object;)Lnet/minecraft/resources/ResourceLocation;
+           16: new           #121                // class net/minecraft/resources/ResourceLocation
+           19: dup
+           20: aload_1
+           21: invokevirtual #124                // Method fr/minevegas/casino/CasinoExchange$Rule.stake:()Ljava/lang/String;
+           24: invokespecial #125                // Method net/minecraft/resources/ResourceLocation."<init>":(Ljava/lang/String;)V
+           27: invokevirtual #129                // Method net/minecraft/resources/ResourceLocation.equals:(Ljava/lang/Object;)Z
+           30: ifne          35
+           33: aconst_null
+           34: areturn
+           35: aload_1
+           36: invokevirtual #74                 // Method fr/minevegas/casino/CasinoExchange$Rule.profit:()Z
+           39: ifne          80
+           42: aload_1
+           43: invokevirtual #80                 // Method fr/minevegas/casino/CasinoExchange$Rule.count:()I
+           46: iconst_1
+           47: if_icmpne     80
+           50: new           #121                // class net/minecraft/resources/ResourceLocation
+           53: dup
+           54: aload_1
+           55: invokevirtual #124                // Method fr/minevegas/casino/CasinoExchange$Rule.stake:()Ljava/lang/String;
+           58: invokespecial #125                // Method net/minecraft/resources/ResourceLocation."<init>":(Ljava/lang/String;)V
+           61: new           #121                // class net/minecraft/resources/ResourceLocation
+           64: dup
+           65: aload_1
+           66: invokevirtual #132                // Method fr/minevegas/casino/CasinoExchange$Rule.item:()Ljava/lang/String;
+           69: invokespecial #125                // Method net/minecraft/resources/ResourceLocation."<init>":(Ljava/lang/String;)V
+           72: invokevirtual #129                // Method net/minecraft/resources/ResourceLocation.equals:(Ljava/lang/Object;)Z
+           75: ifeq          80
+           78: aconst_null
+           79: areturn
+           80: getstatic     #109                // Field net/minecraft/core/registries/BuiltInRegistries.f_257033_:Lnet/minecraft/core/DefaultedRegistry;
+           83: new           #121                // class net/minecraft/resources/ResourceLocation
+           86: dup
+           87: aload_1
+           88: invokevirtual #132                // Method fr/minevegas/casino/CasinoExchange$Rule.item:()Ljava/lang/String;
+           91: invokespecial #125                // Method net/minecraft/resources/ResourceLocation."<init>":(Ljava/lang/String;)V
+           94: invokeinterface #136,  2          // InterfaceMethod net/minecraft/core/DefaultedRegistry.m_6612_:(Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;
+           99: getstatic     #141                // Field net/minecraft/world/item/Items.f_41852_:Lnet/minecraft/world/item/Item;
+          102: invokevirtual #147                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+          105: checkcast     #71                 // class net/minecraft/world/item/Item
+          108: astore_2
+          109: aload_2
+          110: getstatic     #141                // Field net/minecraft/world/item/Items.f_41852_:Lnet/minecraft/world/item/Item;
+          113: if_acmpne     120
+          116: aconst_null
+          117: goto          121
+          120: aload_2
+          121: areturn
+   
+     private static int share(long, int, int);
+       Code:
+            0: lload_0
+            1: iload_2
+            2: i2l
+            3: ldiv
+            4: lload_0
+            5: iload_2
+            6: i2l
+            7: lrem
+            8: lconst_0
+            9: lcmp
+           10: ifne          17
+           13: iconst_0
+           14: goto          18
+           17: iconst_1
+           18: i2l
+           19: ladd
+           20: lstore        4
+           22: lload         4
+           24: ldc2_w        #148                // long 2147483647l
+           27: lcmp
+           28: ifle          41
+           31: new           #151                // class java/lang/ArithmeticException
+           34: dup
+           35: ldc           #153                // String Exchange payment exceeds the supported item count
+           37: invokespecial #154                // Method java/lang/ArithmeticException."<init>":(Ljava/lang/String;)V
+           40: athrow
+           41: lload_0
+           42: iload_2
+           43: iload_3
+           44: invokestatic  #157                // Method fr/minevegas/casino/FairPayout.share:(JII)I
+           47: ireturn
+   
+     private static void add(java.util.List<net.minecraft.world.item.ItemStack>, net.minecraft.world.item.ItemStack, int);
+       Code:
+            0: iload_2
+            1: ifgt          5
+            4: return
+            5: iconst_1
+            6: aload_1
+            7: invokevirtual #162                // Method net/minecraft/world/item/ItemStack.m_41741_:()I
+           10: invokestatic  #165                // Method java/lang/Math.max:(II)I
+           13: istore_3
+           14: aload_0
+           15: invokeinterface #169,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+           20: astore        4
+           22: aload         4
+           24: invokeinterface #174,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+           29: ifeq          105
+           32: aload         4
+           34: invokeinterface #178,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+           39: checkcast     #27                 // class net/minecraft/world/item/ItemStack
+           42: astore        5
+           44: aload         5
+           46: aload_1
+           47: invokestatic  #182                // Method net/minecraft/world/item/ItemStack.m_150942_:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z
+           50: ifne          56
+           53: goto          22
+           56: iconst_0
+           57: iload_3
+           58: aload         5
+           60: invokevirtual #162                // Method net/minecraft/world/item/ItemStack.m_41741_:()I
+           63: invokestatic  #184                // Method java/lang/Math.min:(II)I
+           66: aload         5
+           68: invokevirtual #44                 // Method net/minecraft/world/item/ItemStack.m_41613_:()I
+           71: isub
+           72: invokestatic  #165                // Method java/lang/Math.max:(II)I
+           75: istore        6
+           77: iload         6
+           79: iload_2
+           80: invokestatic  #184                // Method java/lang/Math.min:(II)I
+           83: istore        7
+           85: aload         5
+           87: iload         7
+           89: invokevirtual #188                // Method net/minecraft/world/item/ItemStack.m_41769_:(I)V
+           92: iload_2
+           93: iload         7
+           95: isub
+           96: istore_2
+           97: iload_2
+           98: ifne          102
+          101: return
+          102: goto          22
+          105: iload_2
+          106: ifle          137
+          109: iload_3
+          110: iload_2
+          111: invokestatic  #184                // Method java/lang/Math.min:(II)I
+          114: istore        4
+          116: aload_0
+          117: aload_1
+          118: iload         4
+          120: invokevirtual #192                // Method net/minecraft/world/item/ItemStack.m_255036_:(I)Lnet/minecraft/world/item/ItemStack;
+          123: invokeinterface #194,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+          128: pop
+          129: iload_2
+          130: iload         4
+          132: isub
+          133: istore_2
+          134: goto          105
+          137: return
+   }
+--- data/roulettecasino/tags/items/bets.json
+{
+  "replace": false,
+  "values": [
+    "minecraft:coal",
+    "minecraft:coal_block",
+    "minecraft:copper_ingot",
+    "minecraft:copper_block",
+    "minecraft:iron_ingot",
+    "minecraft:iron_block",
+    "minecraft:gold_ingot",
+    "minecraft:gold_block",
+    "minecraft:redstone",
+    "minecraft:redstone_block",
+    "minecraft:lapis_lazuli",
+    "minecraft:lapis_block",
+    "minecraft:emerald",
+    "minecraft:emerald_block",
+    "minecraft:diamond",
+    "minecraft:diamond_block",
+    "minecraft:netherite_ingot",
+    "minecraft:netherite_block"
+  ]
+}
+--- data/roulettecasino/tags/items/not_bets.json
+{
+  "replace": false,
+  "values": []
+}
+

@@ -1,0 +1,13 @@
+== BOMD-Forge-1.20.1-1.1.2.jar mixin-configs: mixins.bosses_of_mass_destruction.refmap.json calls:2
+== DistantHorizons-3.3.3-1.20.1-fabric-forge.jar mixin-configs: - calls:10
+== L_Enders_Cataclysm-3.31.jar mixin-configs: cataclysm.mixins.json calls:0
+== Quark-4.0-462.jar mixin-configs: quark.mixins.refmap.json calls:0
+== YungsBetterDungeons-1.20-Forge-4.0.4.jar mixin-configs: - calls:2
+== Zeta-1.0-31.jar mixin-configs: zeta.mixins.refmap.json calls:0
+== block_factorys_bosses-2.1.2-forge-1.20.1.jar mixin-configs: - calls:2
+== integrated_api-forge-1.20.1-1.10.0.jar mixin-configs: integrated_api-common.mixins.json calls:4
+== irons_spellbooks-1.20.1-3.16.4.jar mixin-configs: - calls:1
+== modernfix-forge-5.28.9-mc1.20.1.jar mixin-configs: modernfix-modernfix.mixins.json calls:7
+== mowziesmobs-1.8.2.jar mixin-configs: - calls:1
+== spmovesets-1.20.1-2.0-SU.jar mixin-configs: - calls:5
+== supplementaries-1.20-3.1.45-forge.jar mixin-configs: - calls:8

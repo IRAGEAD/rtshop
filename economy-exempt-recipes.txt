@@ -1,0 +1,5281 @@
+######## BetterNether-20.0.13-forge.jar | data/betternether/recipes/lapis_pile_to_lapis.json | minecraft:lapis_lazuli
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "betternether:lapis_pile"
+    }
+  },
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "result": {
+    "item": "minecraft:lapis_lazuli"
+  },
+  "show_notification": true
+}
+######## FarmersDelight-1.20.1-1.3.4.jar | data/farmersdelight/recipes/cutting/allium.json | minecraft:magenta_dye
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "minecraft:allium"
+    }
+  ],
+  "result": [
+    {
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:tool_action",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "forge:tools/knives"
+    }
+  ]
+}
+######## FarmersDelight-1.20.1-1.3.4.jar | data/farmersdelight/recipes/cutting/wild_onions.json | minecraft:magenta_dye
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "farmersdelight:wild_onions"
+    }
+  ],
+  "result": [
+    {
+      "item": "farmersdelight:onion"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.1,
+      "item": "minecraft:lime_dye"
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:tool_action",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "forge:tools/knives"
+    }
+  ]
+}
+######## FarmersDelight-1.20.1-1.3.4.jar | data/farmersdelight/recipes/integration/create/milling/wild_onions.json | minecraft:magenta_dye
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "farmersdelight:wild_onions"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:magenta_dye",
+      "count": 1
+    },
+    {
+      "item": "minecraft:magenta_dye",
+      "count": 3,
+      "chance": 0.2
+    },
+    {
+      "item": "minecraft:lime_dye",
+      "count": 1,
+      "chance": 0.1
+    }
+  ],
+  "processingTime": 50
+}
+######## FarmersDelight-1.20.1-1.3.4.jar | data/farmersdelight/recipes/integration/immersiveengineering/crusher/wild_onions.json | minecraft:magenta_dye
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "type": "immersiveengineering:crusher",
+  "secondaries": [
+    {
+      "chance": 0.2,
+      "output": {
+        "item": "minecraft:magenta_dye",
+        "count": 3
+      }
+    },
+    {
+      "chance": 0.1,
+      "output": {
+        "item": "minecraft:lime_dye",
+        "count": 1
+      }
+    }
+  ],
+  "result": {
+    "count": 1,
+    "base_ingredient": {
+      "item": "minecraft:magenta_dye"
+    }
+  },
+  "input": {
+    "item": "farmersdelight:wild_onions"
+  },
+  "energy": 3200
+}
+######## Quark-4.0-462.jar | data/quark/recipes/tweaks/crafting/utility/coral/bubble_to_magenta.json | minecraft:magenta_dye
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "magenta_dye",
+  "ingredients": [
+    [
+      {
+        "item": "minecraft:bubble_coral"
+      },
+      {
+        "item": "minecraft:bubble_coral_fan"
+      }
+    ]
+  ],
+  "result": {
+    "item": "minecraft:magenta_dye"
+  },
+  "conditions": [
+    {
+      "type": "quark:flag",
+      "flag": "coral_to_dye"
+    }
+  ]
+}
+
+######## Quark-4.0-462.jar | data/quark/recipes/building/crafting/compressed/gunpowder_sack_uncompress.json | minecraft:gunpowder
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "quark:gunpowder_sack"
+    }
+  ],
+  "result": {
+    "item": "minecraft:gunpowder",
+    "count": 9
+  },
+  "conditions": [
+    {
+      "type": "quark:flag",
+        "flag": "gunpowder_sack"
+    }
+  ]
+} 
+######## Quark-4.0-462.jar | data/quark/recipes/building/crafting/compressed/charcoal_block_uncompress.json | minecraft:charcoal
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "quark:charcoal_block"
+    }
+  ],
+  "result": {
+    "item": "minecraft:charcoal",
+    "count": 9
+  },
+  "conditions": [
+    {
+      "type": "quark:flag",
+        "flag": "charcoal_block"
+    }
+  ]
+} 
+######## adorablehamsterpets-3.7.0-1.20.1+forge.jar | data/adorablehamsterpets/recipes/charcoal_from_smelting_acorn.json | minecraft:charcoal
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.15,
+  "group": "charcoal",
+  "ingredient": {
+    "item": "adorablehamsterpets:acorn"
+  },
+  "result": "minecraft:charcoal"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/netherite_scrap_from_blasting_netherite_heavy_crossbow.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:netherite_heavy_crossbow"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/netherite_scrap_from_blasting_netherite_longbow.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:netherite_longbow"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/netherite_scrap_from_blasting_netherite_ranger_armor_chest.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:netherite_ranger_armor_chest"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/netherite_scrap_from_blasting_netherite_ranger_armor_feet.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:netherite_ranger_armor_feet"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/netherite_scrap_from_blasting_netherite_ranger_armor_head.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:netherite_ranger_armor_head"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/netherite_scrap_from_blasting_netherite_ranger_armor_legs.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:netherite_ranger_armor_legs"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/netherite_scrap_from_blasting_netherite_rapid_crossbow.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:netherite_rapid_crossbow"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/netherite_scrap_from_blasting_netherite_shortbow.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:netherite_shortbow"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/netherite_scrap_from_blasting_netherite_spear.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:netherite_spear"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/netherite_scrap_from_smelting_netherite_heavy_crossbow.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:netherite_heavy_crossbow"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/netherite_scrap_from_smelting_netherite_longbow.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:netherite_longbow"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/netherite_scrap_from_smelting_netherite_ranger_armor_chest.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:netherite_ranger_armor_chest"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/netherite_scrap_from_smelting_netherite_ranger_armor_feet.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:netherite_ranger_armor_feet"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/netherite_scrap_from_smelting_netherite_ranger_armor_head.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:netherite_ranger_armor_head"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/netherite_scrap_from_smelting_netherite_ranger_armor_legs.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:netherite_ranger_armor_legs"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/netherite_scrap_from_smelting_netherite_rapid_crossbow.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:netherite_rapid_crossbow"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/netherite_scrap_from_smelting_netherite_shortbow.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:netherite_shortbow"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/netherite_scrap_from_smelting_netherite_spear.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:netherite_spear"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/scute_from_blasting_ranger_armor_chest.json | minecraft:scute
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:ranger_armor_chest"
+  },
+  "result": "minecraft:scute"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/scute_from_blasting_ranger_armor_feet.json | minecraft:scute
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:ranger_armor_feet"
+  },
+  "result": "minecraft:scute"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/scute_from_blasting_ranger_armor_head.json | minecraft:scute
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:ranger_armor_head"
+  },
+  "result": "minecraft:scute"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/scute_from_blasting_ranger_armor_legs.json | minecraft:scute
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:ranger_armor_legs"
+  },
+  "result": "minecraft:scute"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/scute_from_smelting_ranger_armor_chest.json | minecraft:scute
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:ranger_armor_chest"
+  },
+  "result": "minecraft:scute"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/scute_from_smelting_ranger_armor_feet.json | minecraft:scute
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:ranger_armor_feet"
+  },
+  "result": "minecraft:scute"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/scute_from_smelting_ranger_armor_head.json | minecraft:scute
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:ranger_armor_head"
+  },
+  "result": "minecraft:scute"
+}
+######## archers-forge-3.1.4+1.20.1.jar | data/archers/recipes/scute_from_smelting_ranger_armor_legs.json | minecraft:scute
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "archers:ranger_armor_legs"
+  },
+  "result": "minecraft:scute"
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/crushing/coal_ore.json | minecraft:coal
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:coal_ore"
+    }
+  ],
+  "processingTime": 150,
+  "results": [
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "chance": 0.75,
+      "item": "minecraft:coal"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    },
+    {
+      "chance": 0.125,
+      "item": "minecraft:cobblestone"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/crushing/compat/elementaryores/ore_coal_end.json | minecraft:coal
+{
+  "type": "create:crushing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "elementaryores"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "elementaryores:ore_coal_end"
+    }
+  ],
+  "processingTime": 350,
+  "results": [
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:coal"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    },
+    {
+      "chance": 0.12,
+      "item": "minecraft:end_stone"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/crushing/compat/elementaryores/ore_coal_nether.json | minecraft:coal
+{
+  "type": "create:crushing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "elementaryores"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "elementaryores:ore_coal_nether"
+    }
+  ],
+  "processingTime": 350,
+  "results": [
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:coal"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    },
+    {
+      "chance": 0.12,
+      "item": "minecraft:netherrack"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/crushing/compat/elementaryores/ore_diamond_end.json | minecraft:diamond
+{
+  "type": "create:crushing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "elementaryores"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "elementaryores:ore_diamond_end"
+    }
+  ],
+  "processingTime": 350,
+  "results": [
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:diamond"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    },
+    {
+      "chance": 0.12,
+      "item": "minecraft:end_stone"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/crushing/compat/elementaryores/ore_diamond_nether.json | minecraft:diamond
+{
+  "type": "create:crushing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "elementaryores"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "elementaryores:ore_diamond_nether"
+    }
+  ],
+  "processingTime": 350,
+  "results": [
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:diamond"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    },
+    {
+      "chance": 0.12,
+      "item": "minecraft:netherrack"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/crushing/compat/elementaryores/ore_emerald_end.json | minecraft:emerald
+{
+  "type": "create:crushing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "elementaryores"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "elementaryores:ore_emerald_end"
+    }
+  ],
+  "processingTime": 350,
+  "results": [
+    {
+      "item": "minecraft:emerald"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:emerald"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    },
+    {
+      "chance": 0.12,
+      "item": "minecraft:end_stone"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/crushing/compat/elementaryores/ore_emerald_nether.json | minecraft:emerald
+{
+  "type": "create:crushing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "elementaryores"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "elementaryores:ore_emerald_nether"
+    }
+  ],
+  "processingTime": 350,
+  "results": [
+    {
+      "item": "minecraft:emerald"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:emerald"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    },
+    {
+      "chance": 0.12,
+      "item": "minecraft:netherrack"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/crushing/compat/elementaryores/ore_lapis_end.json | minecraft:lapis_lazuli
+{
+  "type": "create:crushing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "elementaryores"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "elementaryores:ore_lapis_end"
+    }
+  ],
+  "processingTime": 350,
+  "results": [
+    {
+      "count": 10,
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    },
+    {
+      "chance": 0.12,
+      "item": "minecraft:end_stone"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/crushing/compat/elementaryores/ore_lapis_nether.json | minecraft:lapis_lazuli
+{
+  "type": "create:crushing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "elementaryores"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "elementaryores:ore_lapis_nether"
+    }
+  ],
+  "processingTime": 350,
+  "results": [
+    {
+      "count": 10,
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    },
+    {
+      "chance": 0.12,
+      "item": "minecraft:netherrack"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/crushing/deepslate_coal_ore.json | minecraft:coal
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:deepslate_coal_ore"
+    }
+  ],
+  "processingTime": 300,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:coal"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:coal"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    },
+    {
+      "chance": 0.125,
+      "item": "minecraft:cobbled_deepslate"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/crushing/deepslate_diamond_ore.json | minecraft:diamond
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:deepslate_diamond_ore"
+    }
+  ],
+  "processingTime": 450,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:diamond"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:diamond"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    },
+    {
+      "chance": 0.125,
+      "item": "minecraft:cobbled_deepslate"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/crushing/deepslate_emerald_ore.json | minecraft:emerald
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:deepslate_emerald_ore"
+    }
+  ],
+  "processingTime": 450,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:emerald"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:emerald"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    },
+    {
+      "chance": 0.125,
+      "item": "minecraft:cobbled_deepslate"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/crushing/deepslate_lapis_ore.json | minecraft:lapis_lazuli
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:deepslate_lapis_ore"
+    }
+  ],
+  "processingTime": 350,
+  "results": [
+    {
+      "count": 12,
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "chance": 0.5,
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    },
+    {
+      "chance": 0.125,
+      "item": "minecraft:cobbled_deepslate"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/crushing/diamond_horse_armor.json | minecraft:diamond
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:diamond_horse_armor"
+    }
+  ],
+  "processingTime": 200,
+  "results": [
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "chance": 0.5,
+      "count": 2,
+      "item": "minecraft:leather"
+    },
+    {
+      "chance": 0.1,
+      "count": 3,
+      "item": "minecraft:diamond"
+    },
+    {
+      "chance": 0.25,
+      "count": 2,
+      "item": "minecraft:string"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/crushing/diamond_ore.json | minecraft:diamond
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:diamond_ore"
+    }
+  ],
+  "processingTime": 350,
+  "results": [
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "chance": 0.75,
+      "item": "minecraft:diamond"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    },
+    {
+      "chance": 0.125,
+      "item": "minecraft:cobblestone"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/crushing/emerald_ore.json | minecraft:emerald
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:emerald_ore"
+    }
+  ],
+  "processingTime": 350,
+  "results": [
+    {
+      "item": "minecraft:emerald"
+    },
+    {
+      "chance": 0.75,
+      "item": "minecraft:emerald"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    },
+    {
+      "chance": 0.125,
+      "item": "minecraft:cobblestone"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/crushing/lapis_ore.json | minecraft:lapis_lazuli
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:lapis_ore"
+    }
+  ],
+  "processingTime": 250,
+  "results": [
+    {
+      "count": 10,
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "chance": 0.5,
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    },
+    {
+      "chance": 0.125,
+      "item": "minecraft:cobblestone"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/filling/gunpowder.json | minecraft:gunpowder
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "create:cinder_flour"
+    },
+    {
+      "amount": 25,
+      "fluid": "create:potion",
+      "nbt": {
+        "Bottle": "REGULAR",
+        "Potion": "minecraft:harming"
+      }
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:gunpowder"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/allium.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "minecraft:allium"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.1,
+      "count": 2,
+      "item": "minecraft:purple_dye"
+    },
+    {
+      "chance": 0.1,
+      "item": "minecraft:pink_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/atmospheric/gilia.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "atmospheric"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "atmospheric:gilia"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:purple_dye"
+    },
+    {
+      "chance": 0.1,
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.1,
+      "item": "minecraft:pink_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/autumnity/autumn_crocus.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "autumnity"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "autumnity:autumn_crocus"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.1,
+      "count": 2,
+      "item": "minecraft:pink_dye"
+    },
+    {
+      "chance": 0.1,
+      "item": "minecraft:purple_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/biomesoplenty/pink_daffodil.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "biomesoplenty"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "biomesoplenty:pink_daffodil"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:pink_dye"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.05,
+      "item": "minecraft:cyan_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/biomesoplenty/wildflower.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "biomesoplenty"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "biomesoplenty:wildflower"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.1,
+      "item": "minecraft:lime_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/biomeswevegone/allium_flower_bush.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "biomeswevegone"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "biomeswevegone:allium_flower_bush"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 3,
+      "item": "minecraft:purple_dye"
+    },
+    {
+      "chance": 0.05,
+      "count": 2,
+      "item": "minecraft:green_dye"
+    },
+    {
+      "chance": 0.25,
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/biomeswevegone/daffodil.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "biomeswevegone"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "biomeswevegone:daffodil"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:pink_dye"
+    },
+    {
+      "chance": 0.1,
+      "item": "minecraft:green_dye"
+    },
+    {
+      "chance": 0.1,
+      "item": "minecraft:magenta_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/biomeswevegone/fairy_slipper.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "biomeswevegone"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "biomeswevegone:fairy_slipper"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.1,
+      "count": 2,
+      "item": "minecraft:pink_dye"
+    },
+    {
+      "chance": 0.1,
+      "item": "minecraft:yellow_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/biomeswevegone/foxglove.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "biomeswevegone"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "biomeswevegone:foxglove"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:pink_dye"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:yellow_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/biomeswevegone/guzmania.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "biomeswevegone"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "biomeswevegone:guzmania"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:pink_dye"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:yellow_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/biomeswevegone/lazarus_bellflower.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "biomeswevegone"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "biomeswevegone:lazarus_bellflower"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.1,
+      "item": "minecraft:green_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/biomeswevegone/magenta_amaranth.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "biomeswevegone"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "biomeswevegone:magenta_amaranth"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 3,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.05,
+      "count": 2,
+      "item": "minecraft:green_dye"
+    },
+    {
+      "chance": 0.25,
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/biomeswevegone/magenta_tulip.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "biomeswevegone"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "biomeswevegone:magenta_tulip"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.1,
+      "item": "minecraft:lime_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/biomeswevegone/pink_allium.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "biomeswevegone"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "biomeswevegone:pink_allium"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.1,
+      "count": 2,
+      "item": "minecraft:pink_dye"
+    },
+    {
+      "chance": 0.1,
+      "item": "minecraft:purple_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/biomeswevegone/pink_allium_flower_bush.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "biomeswevegone"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "biomeswevegone:pink_allium_flower_bush"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 3,
+      "item": "minecraft:purple_dye"
+    },
+    {
+      "chance": 0.05,
+      "count": 2,
+      "item": "minecraft:green_dye"
+    },
+    {
+      "chance": 0.25,
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/biomeswevegone/protea_flower.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "biomeswevegone"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "biomeswevegone:protea_flower"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.1,
+      "item": "minecraft:lime_dye"
+    },
+    {
+      "chance": 0.05,
+      "item": "minecraft:purple_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/biomeswevegone/purple_rose.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "biomeswevegone"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "biomeswevegone:purple_rose"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:purple_dye"
+    },
+    {
+      "chance": 0.1,
+      "item": "minecraft:magenta_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/biomeswevegone/richea.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "biomeswevegone"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "biomeswevegone:richea"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.1,
+      "item": "minecraft:pink_dye"
+    },
+    {
+      "chance": 0.05,
+      "item": "minecraft:yellow_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/biomeswevegone/tall_allium.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "biomeswevegone"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "biomeswevegone:tall_allium"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 3,
+      "item": "minecraft:purple_dye"
+    },
+    {
+      "chance": 0.05,
+      "count": 2,
+      "item": "minecraft:purple_dye"
+    },
+    {
+      "chance": 0.25,
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/biomeswevegone/tall_pink_allium.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "biomeswevegone"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "biomeswevegone:tall_pink_allium"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 3,
+      "item": "minecraft:pink_dye"
+    },
+    {
+      "chance": 0.05,
+      "count": 2,
+      "item": "minecraft:pink_dye"
+    },
+    {
+      "chance": 0.25,
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/botania/magenta_petal.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "botania:petals/magenta"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "item": "minecraft:magenta_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/environmental/magenta_hibiscus.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "environmental"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "environmental:magenta_hibiscus"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.1,
+      "item": "minecraft:magenta_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/regions_unexplored/bleeding_heart.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "regions_unexplored"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "regions_unexplored:bleeding_heart"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.1,
+      "item": "minecraft:pink_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/regions_unexplored/cactus_flower.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "regions_unexplored"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "regions_unexplored:cactus_flower"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.2,
+      "item": "minecraft:purple_dye"
+    },
+    {
+      "chance": 0.1,
+      "item": "minecraft:green_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/regions_unexplored/fireweed.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "regions_unexplored"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "regions_unexplored:fireweed"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/regions_unexplored/glistering_bloom.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "regions_unexplored"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "regions_unexplored:glistering_bloom"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:pink_dye"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:light_blue_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/regions_unexplored/hyssop.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "regions_unexplored"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "regions_unexplored:hyssop"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:purple_dye"
+    },
+    {
+      "chance": 0.1,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.1,
+      "item": "minecraft:green_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/compat/regions_unexplored/magenta_snowbelle.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "regions_unexplored"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "regions_unexplored:magenta_snowbelle"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:magenta_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/lilac.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "minecraft:lilac"
+    }
+  ],
+  "processingTime": 100,
+  "results": [
+    {
+      "count": 3,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:purple_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/milling/peony.json | minecraft:magenta_dye
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "minecraft:peony"
+    }
+  ],
+  "processingTime": 100,
+  "results": [
+    {
+      "count": 3,
+      "item": "minecraft:pink_dye"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:magenta_dye"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:pink_dye"
+    }
+  ]
+}
+######## create-1.20.1-6.0.8.jar | data/create/recipes/splashing/crushed_raw_zinc.json | minecraft:gunpowder
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "create:crushed_raw_zinc"
+    }
+  ],
+  "results": [
+    {
+      "count": 9,
+      "item": "create:zinc_nugget"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:gunpowder"
+    }
+  ]
+}
+######## irons_spellbooks-1.20.1-3.16.4.jar | data/irons_spellbooks/recipes/ancient_debris_from_pyrium.json | minecraft:ancient_debris
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 200,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "irons_spellbooks:pyrium_ingot"
+  },
+  "result": { "item": "minecraft:ancient_debris",
+    "count": 5
+  }
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/diamond_from_blasting_diamond_necklace.json | minecraft:diamond
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:diamond_necklace"
+  },
+  "result": "minecraft:diamond"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/diamond_from_smelting_diamond_necklace.json | minecraft:diamond
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:diamond_necklace"
+  },
+  "result": "minecraft:diamond"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/emerald_from_blasting_emerald_necklace.json | minecraft:emerald
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:emerald_necklace"
+  },
+  "result": "minecraft:emerald"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/emerald_from_smelting_emerald_necklace.json | minecraft:emerald
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:emerald_necklace"
+  },
+  "result": "minecraft:emerald"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_blasting_netherite_citrine_necklace.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_citrine_necklace"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_blasting_netherite_citrine_ring.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_citrine_ring"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_blasting_netherite_jade_necklace.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_jade_necklace"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_blasting_netherite_jade_ring.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_jade_ring"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_blasting_netherite_ruby_necklace.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_ruby_necklace"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_blasting_netherite_ruby_ring.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_ruby_ring"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_blasting_netherite_sapphire_necklace.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_sapphire_necklace"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_blasting_netherite_sapphire_ring.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_sapphire_ring"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_blasting_netherite_tanzanite_necklace.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_tanzanite_necklace"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_blasting_netherite_tanzanite_ring.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_tanzanite_ring"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_blasting_netherite_topaz_necklace.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_topaz_necklace"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_blasting_netherite_topaz_ring.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_topaz_ring"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_smelting_netherite_citrine_necklace.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_citrine_necklace"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_smelting_netherite_citrine_ring.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_citrine_ring"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_smelting_netherite_jade_necklace.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_jade_necklace"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_smelting_netherite_jade_ring.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_jade_ring"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_smelting_netherite_ruby_necklace.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_ruby_necklace"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_smelting_netherite_ruby_ring.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_ruby_ring"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_smelting_netherite_sapphire_necklace.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_sapphire_necklace"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_smelting_netherite_sapphire_ring.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_sapphire_ring"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_smelting_netherite_tanzanite_necklace.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_tanzanite_necklace"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_smelting_netherite_tanzanite_ring.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_tanzanite_ring"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_smelting_netherite_topaz_necklace.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_topaz_necklace"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## jewelry-forge-2.4.0+1.20.1.jar | data/jewelry/recipes/netherite_scrap_from_smelting_netherite_topaz_ring.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "jewelry:netherite_topaz_ring"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## kaleidoscopecookery-1.7.0-forge-mc1.20.1.jar | data/kaleidoscope_cookery/recipes/millstone/coal_from_coal_ore.json | minecraft:coal
+{
+  "type": "kaleidoscope_cookery:millstone",
+  "ingredient": {
+    "item": "minecraft:coal_ore"
+  },
+  "result": {
+    "count": 3,
+    "item": "minecraft:coal"
+  }
+}
+######## kaleidoscopecookery-1.7.0-forge-mc1.20.1.jar | data/kaleidoscope_cookery/recipes/millstone/coal_from_deepslate_coal_ore.json | minecraft:coal
+{
+  "type": "kaleidoscope_cookery:millstone",
+  "ingredient": {
+    "item": "minecraft:deepslate_coal_ore"
+  },
+  "result": {
+    "count": 3,
+    "item": "minecraft:coal"
+  }
+}
+######## kaleidoscopecookery-1.7.0-forge-mc1.20.1.jar | data/kaleidoscope_cookery/recipes/millstone/diamond_from_deepslate_diamond_ore.json | minecraft:diamond
+{
+  "type": "kaleidoscope_cookery:millstone",
+  "ingredient": {
+    "item": "minecraft:deepslate_diamond_ore"
+  },
+  "result": {
+    "count": 2,
+    "item": "minecraft:diamond"
+  }
+}
+######## kaleidoscopecookery-1.7.0-forge-mc1.20.1.jar | data/kaleidoscope_cookery/recipes/millstone/diamond_from_diamond_ore.json | minecraft:diamond
+{
+  "type": "kaleidoscope_cookery:millstone",
+  "ingredient": {
+    "item": "minecraft:diamond_ore"
+  },
+  "result": {
+    "count": 2,
+    "item": "minecraft:diamond"
+  }
+}
+######## kaleidoscopecookery-1.7.0-forge-mc1.20.1.jar | data/kaleidoscope_cookery/recipes/millstone/emerald_from_deepslate_emerald_ore.json | minecraft:emerald
+{
+  "type": "kaleidoscope_cookery:millstone",
+  "ingredient": {
+    "item": "minecraft:deepslate_emerald_ore"
+  },
+  "result": {
+    "count": 2,
+    "item": "minecraft:emerald"
+  }
+}
+######## kaleidoscopecookery-1.7.0-forge-mc1.20.1.jar | data/kaleidoscope_cookery/recipes/millstone/emerald_from_emerald_ore.json | minecraft:emerald
+{
+  "type": "kaleidoscope_cookery:millstone",
+  "ingredient": {
+    "item": "minecraft:emerald_ore"
+  },
+  "result": {
+    "count": 2,
+    "item": "minecraft:emerald"
+  }
+}
+######## kaleidoscopecookery-1.7.0-forge-mc1.20.1.jar | data/kaleidoscope_cookery/recipes/millstone/gunpowder_from_flint.json | minecraft:gunpowder
+{
+  "type": "kaleidoscope_cookery:millstone",
+  "ingredient": {
+    "item": "minecraft:flint"
+  },
+  "result": {
+    "item": "minecraft:gunpowder"
+  }
+}
+######## kaleidoscopecookery-1.7.0-forge-mc1.20.1.jar | data/kaleidoscope_cookery/recipes/millstone/lapis_lazuli_from_deepslate_lapis_ore.json | minecraft:lapis_lazuli
+{
+  "type": "kaleidoscope_cookery:millstone",
+  "ingredient": {
+    "item": "minecraft:deepslate_lapis_ore"
+  },
+  "result": {
+    "count": 7,
+    "item": "minecraft:lapis_lazuli"
+  }
+}
+######## kaleidoscopecookery-1.7.0-forge-mc1.20.1.jar | data/kaleidoscope_cookery/recipes/millstone/lapis_lazuli_from_lapis_ore.json | minecraft:lapis_lazuli
+{
+  "type": "kaleidoscope_cookery:millstone",
+  "ingredient": {
+    "item": "minecraft:lapis_ore"
+  },
+  "result": {
+    "count": 7,
+    "item": "minecraft:lapis_lazuli"
+  }
+}
+######## kaleidoscopecookery-1.7.0-forge-mc1.20.1.jar | data/kaleidoscope_cookery/recipes/millstone/magenta_dye_from_allium.json | minecraft:magenta_dye
+{
+  "type": "kaleidoscope_cookery:millstone",
+  "ingredient": {
+    "item": "minecraft:allium"
+  },
+  "result": {
+    "count": 2,
+    "item": "minecraft:magenta_dye"
+  }
+}
+######## kaleidoscopecookery-1.7.0-forge-mc1.20.1.jar | data/kaleidoscope_cookery/recipes/millstone/magenta_dye_from_lilac.json | minecraft:magenta_dye
+{
+  "type": "kaleidoscope_cookery:millstone",
+  "ingredient": {
+    "item": "minecraft:lilac"
+  },
+  "result": {
+    "count": 3,
+    "item": "minecraft:magenta_dye"
+  }
+}
+######## letsdo-farm_and_charm-forge-1.0.14.jar | data/farm_and_charm/recipes/mincer/diamond_from_horse_armor.json | minecraft:diamond
+{
+  "type": "farm_and_charm:mincer",
+  "ingredient": {
+    "item": "minecraft:diamond_horse_armor"
+  },
+  "recipe_type": "METAL",
+  "result": {
+    "item": "minecraft:diamond",
+    "count": 1
+  }
+}
+######## letsdo-farm_and_charm-forge-1.0.14.jar | data/farm_and_charm/recipes/mincer/emerald_from_deepslate_emerald_ore.json | minecraft:emerald
+{
+  "type": "farm_and_charm:mincer",
+  "ingredient": {
+    "item": "minecraft:deepslate_emerald_ore"
+  },
+  "recipe_type": "METAL",
+  "result": {
+    "item": "minecraft:emerald",
+    "count": 3
+  }
+}
+######## letsdo-farm_and_charm-forge-1.0.14.jar | data/farm_and_charm/recipes/mincer/emerald_from_emerald_ore.json | minecraft:emerald
+{
+  "type": "farm_and_charm:mincer",
+  "ingredient": {
+    "item": "minecraft:emerald_ore"
+  },
+  "recipe_type": "METAL",
+  "result": {
+    "item": "minecraft:emerald",
+    "count": 2
+  }
+}
+######## letsdo-farm_and_charm-forge-1.0.14.jar | data/farm_and_charm/recipes/mincer/lapis_from_deepslate_lapis_ore.json | minecraft:lapis_lazuli
+{
+  "type": "farm_and_charm:mincer",
+  "ingredient": {
+    "item": "minecraft:deepslate_lapis_ore"
+  },
+  "recipe_type": "METAL",
+  "result": {
+    "item": "minecraft:lapis_lazuli",
+    "count": 6
+  }
+}
+######## letsdo-farm_and_charm-forge-1.0.14.jar | data/farm_and_charm/recipes/mincer/lapis_from_lapis_ore.json | minecraft:lapis_lazuli
+{
+  "type": "farm_and_charm:mincer",
+  "ingredient": {
+    "item": "minecraft:lapis_ore"
+  },
+  "recipe_type": "METAL",
+  "result": {
+    "item": "minecraft:lapis_lazuli",
+    "count": 5
+  }
+}
+######## mowziesmobs-1.8.2.jar | data/mowziesmobs/recipes/charcoal_from_clawed_log.json | minecraft:charcoal
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.15,
+  "ingredient": {
+    "item": "mowziesmobs:clawed_log"
+  },
+  "result": "minecraft:charcoal"
+}
+######## mowziesmobs-1.8.2.jar | data/mowziesmobs/recipes/grottol_blast.json | minecraft:diamond
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "mowziesmobs:captured_grottol"
+  },
+  "result": "minecraft:diamond",
+  "experience": 1.0,
+  "cookingtime": 200
+}
+######## mowziesmobs-1.8.2.jar | data/mowziesmobs/recipes/grottol_smelt.json | minecraft:diamond
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "mowziesmobs:captured_grottol"
+  },
+  "result": "minecraft:diamond",
+  "experience": 1.0,
+  "cookingtime": 200
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_blasting_netherite_claymore.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_claymore"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_blasting_netherite_crusader_armor_chest.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_crusader_armor_chest"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_blasting_netherite_crusader_armor_feet.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_crusader_armor_feet"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_blasting_netherite_crusader_armor_head.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_crusader_armor_head"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_blasting_netherite_crusader_armor_legs.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_crusader_armor_legs"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_blasting_netherite_great_hammer.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_great_hammer"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_blasting_netherite_holy_staff.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_holy_staff"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_blasting_netherite_holy_wand.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_holy_wand"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_blasting_netherite_kite_shield.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_kite_shield"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_blasting_netherite_mace.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_mace"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_blasting_netherite_prior_robe_chest.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_prior_robe_chest"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_blasting_netherite_prior_robe_feet.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_prior_robe_feet"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_blasting_netherite_prior_robe_head.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_prior_robe_head"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_blasting_netherite_prior_robe_legs.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_prior_robe_legs"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_smelting_netherite_claymore.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_claymore"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_smelting_netherite_crusader_armor_chest.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_crusader_armor_chest"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_smelting_netherite_crusader_armor_feet.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_crusader_armor_feet"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_smelting_netherite_crusader_armor_head.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_crusader_armor_head"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_smelting_netherite_crusader_armor_legs.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_crusader_armor_legs"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_smelting_netherite_great_hammer.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_great_hammer"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_smelting_netherite_holy_staff.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_holy_staff"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_smelting_netherite_holy_wand.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_holy_wand"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_smelting_netherite_kite_shield.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_kite_shield"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_smelting_netherite_mace.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_mace"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_smelting_netherite_prior_robe_chest.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_prior_robe_chest"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_smelting_netherite_prior_robe_feet.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_prior_robe_feet"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_smelting_netherite_prior_robe_head.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_prior_robe_head"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## paladins-forge-3.1.3+1.20.1.jar | data/paladins/recipes/netherite_scrap_from_smelting_netherite_prior_robe_legs.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "paladins:netherite_prior_robe_legs"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_blasting_netherite_assassin_armor_chest.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_assassin_armor_chest"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_blasting_netherite_assassin_armor_feet.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_assassin_armor_feet"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_blasting_netherite_assassin_armor_head.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_assassin_armor_head"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_blasting_netherite_assassin_armor_legs.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_assassin_armor_legs"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_blasting_netherite_berserker_armor_chest.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_berserker_armor_chest"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_blasting_netherite_berserker_armor_feet.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_berserker_armor_feet"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_blasting_netherite_berserker_armor_head.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_berserker_armor_head"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_blasting_netherite_berserker_armor_legs.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_berserker_armor_legs"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_blasting_netherite_dagger.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_dagger"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_blasting_netherite_double_axe.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_double_axe"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_blasting_netherite_glaive.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_glaive"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_blasting_netherite_sickle.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_sickle"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_smelting_netherite_assassin_armor_chest.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_assassin_armor_chest"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_smelting_netherite_assassin_armor_feet.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_assassin_armor_feet"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_smelting_netherite_assassin_armor_head.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_assassin_armor_head"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_smelting_netherite_assassin_armor_legs.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_assassin_armor_legs"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_smelting_netherite_berserker_armor_chest.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_berserker_armor_chest"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_smelting_netherite_berserker_armor_feet.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_berserker_armor_feet"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_smelting_netherite_berserker_armor_head.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_berserker_armor_head"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_smelting_netherite_berserker_armor_legs.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_berserker_armor_legs"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_smelting_netherite_dagger.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_dagger"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_smelting_netherite_double_axe.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_double_axe"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_smelting_netherite_glaive.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_glaive"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## rogues-forge-3.1.3+1.20.1.jar | data/rogues/recipes/netherite_scrap_from_smelting_netherite_sickle.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "rogues:netherite_sickle"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/overrides/recipes/crushing/andesite_diamond_ore.json | spelunkery:rough_diamond
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:andesite_diamond_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "spelunkery:rough_diamond",
+      "count": 2
+    },
+    {
+      "item": "spelunkery:rough_diamond",
+      "chance": 0.5
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:andesite",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 350
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/overrides/recipes/crushing/andesite_redstone_ore.json | spelunkery:rough_cinnabar
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:andesite_redstone_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "spelunkery:rough_cinnabar",
+      "count": 2
+    },
+    {
+      "item": "spelunkery:rough_cinnabar",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:andesite",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 250
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/overrides/recipes/crushing/calcite_redstone_ore.json | spelunkery:rough_cinnabar
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:calcite_redstone_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "spelunkery:rough_cinnabar",
+      "count": 3
+    },
+    {
+      "item": "minecraft:redstone",
+      "chance": 0.5
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:calcite",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 350
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/overrides/recipes/crushing/deepslate_diamond_ore.json | spelunkery:rough_diamond
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:deepslate_diamond_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "spelunkery:rough_diamond",
+      "count": 2
+    },
+    {
+      "item": "spelunkery:rough_diamond",
+      "chance": 0.25
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:cobbled_deepslate",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 450
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/overrides/recipes/crushing/deepslate_redstone_ore.json | spelunkery:rough_cinnabar
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:deepslate_redstone_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "spelunkery:rough_cinnabar",
+      "count": 3
+    },
+    {
+      "item": "minecraft:redstone",
+      "chance": 0.5
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:cobbled_deepslate",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 350
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/overrides/recipes/crushing/diamond_ore.json | spelunkery:rough_diamond
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:diamond_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "spelunkery:rough_diamond"
+    },
+    {
+      "item": "spelunkery:rough_diamond",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:cobblestone",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 350
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/overrides/recipes/crushing/diorite_diamond_ore.json | spelunkery:rough_diamond
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:diorite_diamond_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "spelunkery:rough_diamond"
+    },
+    {
+      "item": "spelunkery:rough_diamond",
+      "chance": 0.5
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:diorite",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 350
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/overrides/recipes/crushing/diorite_redstone_ore.json | spelunkery:rough_cinnabar
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:diorite_redstone_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "spelunkery:rough_cinnabar",
+      "count": 2
+    },
+    {
+      "item": "spelunkery:rough_cinnabar",
+      "chance": 0.25
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:diorite",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 250
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/overrides/recipes/crushing/granite_diamond_ore.json | spelunkery:rough_diamond
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:granite_diamond_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "spelunkery:rough_diamond"
+    },
+    {
+      "item": "spelunkery:rough_diamond",
+      "chance": 0.5
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:granite",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 350
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/overrides/recipes/crushing/granite_redstone_ore.json | spelunkery:rough_cinnabar
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:granite_redstone_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "spelunkery:rough_cinnabar",
+      "count": 3
+    },
+    {
+      "item": "spelunkery:rough_cinnabar",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:granite",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 250
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/overrides/recipes/crushing/redstone_ore.json | spelunkery:rough_cinnabar
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:redstone_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "spelunkery:rough_cinnabar",
+      "count": 2
+    },
+    {
+      "item": "minecraft:redstone",
+      "chance": 0.5
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:cobblestone",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 250
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/overrides/recipes/crushing/smooth_basalt_diamond_ore.json | spelunkery:rough_diamond
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:smooth_basalt_diamond_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "spelunkery:rough_diamond",
+      "count": 2
+    },
+    {
+      "item": "spelunkery:rough_diamond",
+      "chance": 0.25
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:basalt",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 450
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/overrides/recipes/crushing/tuff_diamond_ore.json | spelunkery:rough_diamond
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:tuff_diamond_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "spelunkery:rough_diamond",
+      "count": 2
+    },
+    {
+      "item": "spelunkery:rough_diamond",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:tuff",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 350
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/overrides/recipes/crushing/tuff_redstone_ore.json | spelunkery:rough_cinnabar
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:tuff_redstone_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "spelunkery:rough_cinnabar",
+      "count": 3
+    },
+    {
+      "item": "spelunkery:rough_cinnabar",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:tuff",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 250
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/charcoal_from_lump.json | minecraft:charcoal
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "spelunkery:charcoal_lump"
+    },
+    {
+      "item": "spelunkery:charcoal_lump"
+    },
+    {
+      "item": "spelunkery:charcoal_lump"
+    },
+    {
+      "item": "spelunkery:charcoal_lump"
+    },
+    {
+      "item": "spelunkery:charcoal_lump"
+    },
+    {
+      "item": "spelunkery:charcoal_lump"
+    },
+    {
+      "item": "spelunkery:charcoal_lump"
+    },
+    {
+      "item": "spelunkery:charcoal_lump"
+    }
+  ],
+  "result": {
+    "item": "minecraft:charcoal"
+  }
+}
+
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/cinnabar_from_block.json | spelunkery:cinnabar
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "spelunkery:cinnabar_block"
+    }
+  ],
+  "result": {
+    "item": "spelunkery:cinnabar",
+    "count": 9
+  }
+}
+
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/cinnabar_from_shard.json | spelunkery:cinnabar
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "spelunkery:cinnabar_shard"
+    }
+  },
+  "result": {
+    "item": "spelunkery:cinnabar"
+  }
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/coal_from_lump.json | minecraft:coal
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "spelunkery:coal_lump"
+    },
+    {
+      "item": "spelunkery:coal_lump"
+    },
+    {
+      "item": "spelunkery:coal_lump"
+    },
+    {
+      "item": "spelunkery:coal_lump"
+    },
+    {
+      "item": "spelunkery:coal_lump"
+    },
+    {
+      "item": "spelunkery:coal_lump"
+    },
+    {
+      "item": "spelunkery:coal_lump"
+    },
+    {
+      "item": "spelunkery:coal_lump"
+    }
+  ],
+  "result": {
+    "item": "minecraft:coal"
+  }
+}
+
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/coal_ore_blasting.json | minecraft:coal
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "tag": "spelunkery:coal_ores"
+  },
+  "result": "minecraft:coal",
+  "experience": 0.1,
+  "cookingtime": 100
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/coal_ore_smelting.json | minecraft:coal
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "tag": "spelunkery:coal_ores"
+  },
+  "result": "minecraft:coal",
+  "experience": 0.1,
+  "cookingtime": 200
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/crushing/andesite_coal_ore.json | minecraft:coal
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:andesite_coal_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "minecraft:coal",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:andesite",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 150
+}
+
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/crushing/andesite_diamond_ore.json | minecraft:diamond
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:andesite_diamond_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:diamond",
+      "count": 2
+    },
+    {
+      "item": "minecraft:diamond",
+      "chance": 0.5
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:andesite",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 350
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/crushing/andesite_emerald_ore.json | minecraft:emerald
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:andesite_emerald_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:emerald"
+    },
+    {
+      "item": "minecraft:emerald",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:andesite",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 350
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/crushing/andesite_lapis_ore.json | minecraft:lapis_lazuli
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:andesite_lapis_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:lapis_lazuli",
+      "count": 12
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:andesite",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 250
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/crushing/diorite_coal_ore.json | minecraft:coal
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:diorite_coal_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:coal",
+      "count": 2
+    },
+    {
+      "item": "minecraft:coal",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:diorite",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 150
+}
+
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/crushing/diorite_diamond_ore.json | minecraft:diamond
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:diorite_diamond_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "minecraft:diamond",
+      "chance": 0.5
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:diorite",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 350
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/crushing/diorite_emerald_ore.json | minecraft:emerald
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:diorite_emerald_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:emerald"
+    },
+    {
+      "item": "minecraft:emerald",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:diorite",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 350
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/crushing/diorite_lapis_ore.json | minecraft:lapis_lazuli
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:diorite_lapis_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:lapis_lazuli",
+      "count": 11
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:diorite",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 250
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/crushing/granite_coal_ore.json | minecraft:coal
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:granite_coal_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "minecraft:coal",
+      "chance": 0.5
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:granite",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 150
+}
+
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/crushing/granite_diamond_ore.json | minecraft:diamond
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:granite_diamond_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "minecraft:diamond",
+      "chance": 0.5
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:granite",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 350
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/crushing/granite_emerald_ore.json | minecraft:emerald
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:granite_emerald_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:emerald"
+    },
+    {
+      "item": "minecraft:emerald",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:granite",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 350
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/crushing/granite_lapis_ore.json | minecraft:lapis_lazuli
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:granite_lapis_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:lapis_lazuli",
+      "count": 5
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "chance": 0.5
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:granite",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 250
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/crushing/sandstone_lapis_ore.json | minecraft:lapis_lazuli
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:sandstone_lapis_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:lapis_lazuli",
+      "count": 3
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "chance": 0.5
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:sandstone",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 250
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/crushing/smooth_basalt_diamond_ore.json | minecraft:diamond
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:smooth_basalt_diamond_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:diamond",
+      "count": 2
+    },
+    {
+      "item": "minecraft:diamond",
+      "chance": 0.25
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:basalt",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 450
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/crushing/tuff_coal_ore.json | minecraft:coal
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:tuff_coal_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:coal",
+      "count": 8
+    },
+    {
+      "item": "minecraft:coal",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:tuff",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 150
+}
+
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/crushing/tuff_diamond_ore.json | minecraft:diamond
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:tuff_diamond_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:diamond",
+      "count": 2
+    },
+    {
+      "item": "minecraft:diamond",
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:tuff",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 350
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/crushing/tuff_emerald_ore.json | minecraft:emerald
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:tuff_emerald_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:emerald",
+      "count": 18
+    },
+    {
+      "item": "minecraft:emerald",
+      "count": 9,
+      "chance": 0.75
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:tuff",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 350
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/crushing/tuff_lapis_ore.json | minecraft:lapis_lazuli
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "spelunkery:tuff_lapis_ore"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:lapis_lazuli",
+      "count": 14
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "chance": 0.5
+    },
+    {
+      "item": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "item": "minecraft:tuff",
+      "chance": 0.125
+    }
+  ],
+  "processingTime": 250
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/diamond_from_shard.json | minecraft:diamond
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "spelunkery:diamond_shard"
+    }
+  },
+  "result": {
+    "item": "minecraft:diamond"
+  }
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/diamond_ore_blasting.json | minecraft:diamond
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "tag": "spelunkery:diamond_ores"
+  },
+  "result": "minecraft:diamond",
+  "experience": 1.0,
+  "cookingtime": 100
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/diamond_ore_smelting.json | minecraft:diamond
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "tag": "spelunkery:diamond_ores"
+  },
+  "result": "minecraft:diamond",
+  "experience": 1.0,
+  "cookingtime": 200
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/emerald_from_shard.json | minecraft:emerald
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "spelunkery:emerald_shard"
+    }
+  },
+  "result": {
+    "item": "minecraft:emerald"
+  }
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/emerald_ore_blasting.json | minecraft:emerald
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "tag": "spelunkery:emerald_ores"
+  },
+  "result": "minecraft:emerald",
+  "experience": 1.0,
+  "cookingtime": 100
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/emerald_ore_smelting.json | minecraft:emerald
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "tag": "spelunkery:emerald_ores"
+  },
+  "result": "minecraft:emerald",
+  "experience": 1.0,
+  "cookingtime": 200
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/gunpowder.json | minecraft:gunpowder
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:charcoal"
+    },
+    {
+      "item": "spelunkery:saltpeter"
+    },
+    {
+      "item": "spelunkery:sulfur"
+    }
+  ],
+  "result": {
+    "item": "minecraft:gunpowder",
+    "count": 3
+  }
+}
+
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/lapis_from_shard.json | minecraft:lapis_lazuli
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "spelunkery:lapis_lazuli_shard"
+    }
+  },
+  "result": {
+    "item": "minecraft:lapis_lazuli"
+  }
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/lapis_ore_blasting.json | minecraft:lapis_lazuli
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "tag": "spelunkery:lapis_ores"
+  },
+  "result": "minecraft:lapis_lazuli",
+  "experience": 0.9,
+  "cookingtime": 100
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/lapis_ore_smelting.json | minecraft:lapis_lazuli
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "tag": "spelunkery:lapis_ores"
+  },
+  "result": "minecraft:lapis_lazuli",
+  "experience": 0.9,
+  "cookingtime": 200
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/rough_cinnabar_from_block.json | spelunkery:rough_cinnabar
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "spelunkery:rough_cinnabar_block"
+    }
+  ],
+  "result": {
+    "item": "spelunkery:rough_cinnabar",
+    "count": 9
+  }
+}
+
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/rough_cinnabar_from_shard.json | spelunkery:rough_cinnabar
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "spelunkery:rough_cinnabar_shard"
+    }
+  },
+  "result": {
+    "item": "spelunkery:rough_cinnabar"
+  }
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/rough_diamond_from_block.json | spelunkery:rough_diamond
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "spelunkery:rough_diamond_block"
+    }
+  ],
+  "result": {
+    "item": "spelunkery:rough_diamond",
+    "count": 9
+  }
+}
+
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/rough_diamond_from_shard.json | spelunkery:rough_diamond
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "spelunkery:rough_diamond_shard"
+    }
+  },
+  "result": {
+    "item": "spelunkery:rough_diamond"
+  }
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/sandpaper_polishing/cinnabar.json | spelunkery:cinnabar
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:sandpaper_polishing",
+  "ingredients": [
+    {
+      "item": "spelunkery:rough_cinnabar"
+    }
+  ],
+  "results": [
+    {
+      "item": "spelunkery:cinnabar"
+    }
+  ]
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/sandpaper_polishing/diamond.json | minecraft:diamond
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:sandpaper_polishing",
+  "ingredients": [
+    {
+      "item": "spelunkery:rough_diamond"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:diamond"
+    }
+  ]
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/sandpaper_polishing/emerald.json | minecraft:emerald
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:sandpaper_polishing",
+  "ingredients": [
+    {
+      "item": "spelunkery:rough_emerald"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:emerald"
+    }
+  ]
+}
+######## spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/sandpaper_polishing/lapis.json | minecraft:lapis_lazuli
+{
+  "conditions": [
+    {
+      "modid": "create",
+      "type": "forge:mod_loaded"
+    }
+  ],
+  "type": "create:sandpaper_polishing",
+  "ingredients": [
+    {
+      "item": "spelunkery:rough_lazurite"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:lapis_lazuli"
+    }
+  ]
+}
+######## starcatcher-3.3.10-FORGE-1.20.1.jar | data/starcatcher/recipes/sculk_bait.json | starcatcher:sculk_bait
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "minecraft:sculk"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "item": "starcatcher:sculk_bait"
+  }
+}
+######## starcatcher-3.3.10-FORGE-1.20.1.jar | data/starcatcher/recipes/sculk_bait_from_sculk_catalyst.json | starcatcher:sculk_bait
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "minecraft:sculk_catalyst"
+    }
+  ],
+  "result": {
+    "count": 16,
+    "item": "starcatcher:sculk_bait"
+  }
+}
+######## starcatcher-3.3.10-FORGE-1.20.1.jar | data/starcatcher/recipes/sculk_bait_from_sculkfish.json | starcatcher:sculk_bait
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "starcatcher:sculkfish"
+    }
+  ],
+  "result": {
+    "count": 16,
+    "item": "starcatcher:sculk_bait"
+  }
+}
+######## starcatcher-3.3.10-FORGE-1.20.1.jar | data/starcatcher/recipes/steady_bobber.json | starcatcher:steady_bobber
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "starcatcher:bobber"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    " IS",
+    "CBC",
+    "SC "
+  ],
+  "result": {
+    "item": "starcatcher:steady_bobber"
+  },
+  "show_notification": true
+}
+######## supplementaries-1.20-3.1.45-forge.jar | data/supplementaries/recipes/integration/lapis_bricks_fd.json | minecraft:lapis_lazuli
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "supplementaries:lapis_bricks"
+    }
+  ],
+  "result": [
+    {
+      "count": 4,
+      "item": "minecraft:lapis_lazuli"
+    }
+  ],
+  "tool": {
+    "type": "farmersdelight:tool_action",
+    "action": "pickaxe_dig"
+  },
+  "conditions": [
+    {
+      "modid": "farmersdelight",
+      "type": "forge:mod_loaded"
+    },
+    {
+      "type": "supplementaries:flag",
+      "flag": "lapis_bricks"
+    }
+  ]
+}
+######## supplementaries-1.20-3.1.45-forge.jar | data/supplementaries/recipes/soap/tipped_arrow.json | minecraft:arrow
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:tipped_arrow"
+    },
+    {
+      "item": "supplementaries:soap"
+    }
+
+  ],
+  "result": {
+    "item": "minecraft:arrow",
+    "count": 1
+  },
+  "conditions": [
+    {
+      "type": "supplementaries:flag",
+      "flag": "soap"
+    }
+  ]
+}
+
+######## tacz-forge-1.20.1-1.2.0-hotfix.jar | data/tacz/recipes/gunpowder.json | minecraft:gunpowder
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "item": "minecraft:gunpowder",
+    "count": 3
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:flint"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:charcoal"
+    },
+    {
+      "item": "minecraft:charcoal"
+    },
+    {
+      "item": "minecraft:charcoal"
+    }
+  ]
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/lapis_lazuli_from_blasting_wizard_robe_chest.json | minecraft:lapis_lazuli
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:wizard_robe_chest"
+  },
+  "result": "minecraft:lapis_lazuli"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/lapis_lazuli_from_blasting_wizard_robe_feet.json | minecraft:lapis_lazuli
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:wizard_robe_feet"
+  },
+  "result": "minecraft:lapis_lazuli"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/lapis_lazuli_from_blasting_wizard_robe_head.json | minecraft:lapis_lazuli
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:wizard_robe_head"
+  },
+  "result": "minecraft:lapis_lazuli"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/lapis_lazuli_from_blasting_wizard_robe_legs.json | minecraft:lapis_lazuli
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:wizard_robe_legs"
+  },
+  "result": "minecraft:lapis_lazuli"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/lapis_lazuli_from_smelting_wizard_robe_chest.json | minecraft:lapis_lazuli
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:wizard_robe_chest"
+  },
+  "result": "minecraft:lapis_lazuli"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/lapis_lazuli_from_smelting_wizard_robe_feet.json | minecraft:lapis_lazuli
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:wizard_robe_feet"
+  },
+  "result": "minecraft:lapis_lazuli"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/lapis_lazuli_from_smelting_wizard_robe_head.json | minecraft:lapis_lazuli
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:wizard_robe_head"
+  },
+  "result": "minecraft:lapis_lazuli"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/lapis_lazuli_from_smelting_wizard_robe_legs.json | minecraft:lapis_lazuli
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:wizard_robe_legs"
+  },
+  "result": "minecraft:lapis_lazuli"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_blasting_netherite_arcane_robe_chest.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_arcane_robe_chest"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_blasting_netherite_arcane_robe_feet.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_arcane_robe_feet"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_blasting_netherite_arcane_robe_head.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_arcane_robe_head"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_blasting_netherite_arcane_robe_legs.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_arcane_robe_legs"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_blasting_netherite_fire_robe_chest.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_fire_robe_chest"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_blasting_netherite_fire_robe_feet.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_fire_robe_feet"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_blasting_netherite_fire_robe_head.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_fire_robe_head"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_blasting_netherite_fire_robe_legs.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_fire_robe_legs"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_blasting_netherite_frost_robe_chest.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_frost_robe_chest"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_blasting_netherite_frost_robe_feet.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_frost_robe_feet"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_blasting_netherite_frost_robe_head.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_frost_robe_head"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_blasting_netherite_frost_robe_legs.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_frost_robe_legs"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_blasting_staff_netherite_arcane.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:staff_netherite_arcane"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_blasting_staff_netherite_fire.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:staff_netherite_fire"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_blasting_staff_netherite_frost.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:staff_netherite_frost"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_blasting_wand_netherite_arcane.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:wand_netherite_arcane"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_blasting_wand_netherite_fire.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:wand_netherite_fire"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_blasting_wand_netherite_frost.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:wand_netherite_frost"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_smelting_netherite_arcane_robe_chest.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_arcane_robe_chest"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_smelting_netherite_arcane_robe_feet.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_arcane_robe_feet"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_smelting_netherite_arcane_robe_head.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_arcane_robe_head"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_smelting_netherite_arcane_robe_legs.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_arcane_robe_legs"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_smelting_netherite_fire_robe_chest.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_fire_robe_chest"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_smelting_netherite_fire_robe_feet.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_fire_robe_feet"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_smelting_netherite_fire_robe_head.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_fire_robe_head"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_smelting_netherite_fire_robe_legs.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_fire_robe_legs"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_smelting_netherite_frost_robe_chest.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_frost_robe_chest"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_smelting_netherite_frost_robe_feet.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_frost_robe_feet"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_smelting_netherite_frost_robe_head.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_frost_robe_head"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_smelting_netherite_frost_robe_legs.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:netherite_frost_robe_legs"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_smelting_staff_netherite_arcane.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:staff_netherite_arcane"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_smelting_staff_netherite_fire.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:staff_netherite_fire"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_smelting_staff_netherite_frost.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:staff_netherite_frost"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_smelting_wand_netherite_arcane.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:wand_netherite_arcane"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_smelting_wand_netherite_fire.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:wand_netherite_fire"
+  },
+  "result": "minecraft:netherite_scrap"
+}
+######## wizards-forge-3.1.3+1.20.1.jar | data/wizards/recipes/netherite_scrap_from_smelting_wand_netherite_frost.json | minecraft:netherite_scrap
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": {
+    "item": "wizards:wand_netherite_frost"
+  },
+  "result": "minecraft:netherite_scrap"
+}
