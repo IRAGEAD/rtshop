@@ -2486,7 +2486,8 @@ public final class ShopLoader {
         // 3.94.8 (EC-1, 사용자 12-03 08:11 "이러한 문제가 다시는 발생하지 않도록 … 확실하게 점검해줘"): 상점 파일의 값의 절반에 사 주는 기본 재료(화살 · 폭죽 · 염료 · 분광 화살 …)도
         // 만들어 팔면 재료보다 더 받던 것이라 함께 내린다 (화살: 부싯돌 + 막대기 + 깃털 3.5 G → 화살 4 개 10 G 이던 것). 매입가를 직접 적은 것 · 음식은 그대로.
         // 기준 광물도 광물이 아닌 것으로 만드는 길이 있으면 그 재료 값까지 (숯: 음식을 화로에 태운 숯 덩이 8 개 0.8 G → 숯 8 G 이던 것) — craftBest 가 광물 재료의 길은 뺀다.
-        return isPlain(p.stack) && p.sellableSomewhere && !p.fixedSell && nonFood(p, res);
+        // 3.94.15 (GP-2): 성능 값을 매긴 장비는 플레이어가 만들 수 없다 (조합법이 막혔거나 없음) — 팔 때 = 산 값의 20%, 재료 값과 견주지 않는다
+        return isPlain(p.stack) && p.sellableSomewhere && !p.fixedSell && !p.perfPriced && nonFood(p, res);
     }
 
     /** 3.94.8: 고른 재료 가운데 광물(기준 광물 · 주괴 · 원석 · 보석 · 조각 · 가루 · 광석 · 광물 블록)이 있는가. */
@@ -2537,7 +2538,8 @@ public final class ShopLoader {
             double best = craftBest(p, id, makers, pcost, l.scan, cfg, l.solved, ratio, by, l.prices);
             double now = p.sellUnit >= 0 ? p.sellUnit : p.price * ratio;
             if (best >= 0 && now > best * mul + 0.02) {
-                left.add(exempt ? String.format(Locale.ROOT, "%s 매입가 %.1f · 재료 값의 합 %.1f (%s) — %s", id, now, best * mul, by[0], p.anchor ? "기준 광물" : p.fixedSell ? "매입가를 직접 적음" : "음식")
+                left.add(exempt ? String.format(Locale.ROOT, "%s 매입가 %.1f · 재료 값의 합 %.1f (%s) — %s", id, now, best * mul, by[0],
+                                p.anchor ? "기준 광물" : p.fixedSell ? "매입가를 직접 적음" : p.perfPriced ? "만들 수 없는 장비 (성능 값, 조합법은 게임에서 막힘)" : "음식")
                         : String.format(Locale.ROOT, "%s %.2f>%.2f (%s)", id, now, best * mul, by[0]));
             }
         }

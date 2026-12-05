@@ -8926,6 +8926,9 @@ public final class SelfTest {
             if (p.cost < 0 || !ShopLoader.isPlain(p.stack) || p.fixedSell || !p.sellableSomewhere) {
                 continue; // 매입하지 않는 품목(건축 자재 등)은 매입가가 의미가 없다
             }
+            if (p.perfPriced) {
+                continue; // 3.94.15 (GP-2): 만들 수 없는 장비 (조합법이 게임에서 막힘) — 성능 값의 20% 에 사 준다. 처음 읽을 때의 조합법 목록에는 아직 남아 있을 수 있다
+            }
             boolean food = p.stack.isEdible() || p.dynamicFood || (l.solved != null && l.solved.processed.contains(ShopLoader.itemId(p.stack)));
             if (food) {
                 if (!p.finished) {
