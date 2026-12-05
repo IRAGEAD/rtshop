@@ -185,9 +185,18 @@ public final class WeaponTypes {
         if (!weaponLike(item)) {
             return NONE; // 무기가 아닌 물건(사탕수수 등)이 이름 때문에 무기로 분류되지 않게
         }
+        return classifyPath(item, path, types);
+    }
+
+    /**
+     * 클래스 · 이름 규칙 (위에서부터 처음 맞는 종류).
+     * 3.94.18 (WC-1, 사용자 12-05 21:58 "너클, 메이스와 같은 무기들의 카테고리가 검으로 표시"): 검(SwordItem) 클래스 규칙은 이름 규칙을 모두 본 뒤에 —
+     * 모드의 메이스 · 너클 · 망치 · 창 · 단검도 대개 SwordItem 이라, 설정에서 검 종류가 위에 있으면 이름(mace · knuckle …)보다 먼저 「검」이 되었다.
+     */
+    public static String classifyPath(Item item, String path, List<Type> types) {
         for (Type t : types) {
             for (String c : t.classes) {
-                if (classMatch(item, c)) {
+                if (!"sword".equals(c) && classMatch(item, c)) {
                     return t.id;
                 }
             }
@@ -200,6 +209,11 @@ public final class WeaponTypes {
                 if (path.endsWith(e)) {
                     return t.id;
                 }
+            }
+        }
+        for (Type t : types) {
+            if (t.classes.contains("sword") && classMatch(item, "sword")) {
+                return t.id;
             }
         }
         return NONE;

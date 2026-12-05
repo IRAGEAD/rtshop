@@ -171,6 +171,37 @@ public final class EfWeapons {
     }
 
     /** 이 물건의 무기 정보. Epic Fight 가 없거나 무기 능력이 없는 물건이면 null. */
+    /** Epic Fight 무기 분류의 갈래 (직업 무기 종류 ID 와 견줄 수 있게). */
+    public static String family(String efCategory) {
+        String c = efCategory == null ? "" : efCategory.toLowerCase(Locale.ROOT);
+        int colon = c.indexOf(':');
+        if (colon >= 0) c = c.substring(colon + 1);
+        return switch (c) {
+            case "sword", "longsword", "greatsword", "tachi", "uchigatana" -> "sword";
+            case "dagger" -> "dagger";
+            case "spear", "trident" -> "spear";
+            case "axe" -> "axe";
+            case "fist" -> "fist";
+            case "hoe", "pickaxe", "shovel" -> "tool";
+            case "ranged", "bow" -> "bow";
+            default -> c;
+        };
+    }
+
+    /**
+     * 3.94.18 (WC-1, 사용자 12-05 21:58 "너클, 메이스와 같은 무기들의 카테고리가 검으로 표시되는 문제"): 설명서에 적을 「무기 종류」.
+     * 모드의 메이스 · 너클은 Epic Fight 에서 검의 동작을 빌려 쓰는 일이 많아 Epic Fight 분류가 「검」이다 — Epic Fight 분류의 갈래가
+     * 직업 무기 분류(이름 · 클래스로 정한 둔기 · 주먹·너클 · 단검 · 창 …)와 다르면 직업 무기 분류를 쓴다 ("job:blunt").
+     * 같은 갈래면 Epic Fight 쪽이 더 자세하다 (장검 · 대검 · 태도 …: "ef:greatsword").
+     */
+    public static String kind(String efCategory, String jobType) {
+        String ef = efCategory == null ? "" : efCategory.toLowerCase(Locale.ROOT);
+        if (jobType == null || jobType.isEmpty() || "none".equals(jobType) || "vanilla".equals(jobType) || "premium".equals(jobType) || "magic".equals(jobType)) {
+            return "ef:" + ef;
+        }
+        return family(ef).equals(jobType) ? "ef:" + ef : "job:" + jobType;
+    }
+
     public static Info info(Player p, ItemStack s) {
         Object cap = capability(s);
         if (cap == null) return null;

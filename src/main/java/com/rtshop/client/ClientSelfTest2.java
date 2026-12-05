@@ -1555,6 +1555,28 @@ final class ClientSelfTest2 {
             mc.setScreen(null);
             waitTicks(5);
         });
+        // 3.94.18 (WC-1): 검 동작을 빌린 메이스의 설명서는 「둔기」라고 적는다 (모드팩에 Paladins 가 있을 때)
+        add(mc -> {
+            net.minecraft.world.item.Item mace = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("paladins", "iron_mace"));
+            if (mace != null && mace != net.minecraft.world.item.Items.AIR) {
+                ClientHooks.openWeaponManual(new ItemStack(mace));
+                waitTicks(10);
+            }
+        });
+        add(mc -> {
+            net.minecraft.world.item.Item mace = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("paladins", "iron_mace"));
+            if (mace == null || mace == net.minecraft.world.item.Items.AIR) return;
+            if (mc.screen instanceof WeaponManualScreen w) {
+                String want = com.rtshop.story.StoryText.tl(HudLang.storyCode(), com.rtshop.job.JobConfig.get().typeName("blunt"));
+                check("3.94.18 WC-1 the iron mace's manual says its kind is blunt (" + want + "), not sword, even if Epic Fight lends it a sword's moves",
+                        w.kindForTest().equals(want), w.categoryForTest() + " → " + w.kindForTest());
+                shot(mc, "123b_weapon_manual_mace");
+            } else {
+                check("3.94.18 WC-1 the iron mace's manual opens", false, mc.screen);
+            }
+            mc.setScreen(null);
+            waitTicks(5);
+        });
         // 이야기 물건 읽기: 연대기 페이지를 펼치면 기록관이 적은 이름들이 쪽마다 나온다
         add(mc -> {
             onServer(mc, sp -> {

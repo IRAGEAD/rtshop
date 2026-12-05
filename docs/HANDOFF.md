@@ -145,6 +145,9 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(12-05 밤) 3.94.18 — WC-1 너클 · 메이스가 「검」으로 보이지 않게** (worklist 「12-05 밤 요청」, 작업 가지 v5-next68, 시험 Test39418 · ClientSelfTest2 123b).
+  무기 설명서(WeaponManualScreen)의 「무기 종류」: `EfWeapons.kind(efCategory, JobConfig.baseWeaponType)` — Epic Fight 분류의 갈래(`family`)가 직업 무기 분류 ID 와 다르면 그 직업 분류 이름(typeName).
+  `WeaponTypes.classifyPath`: 클래스 "sword" 규칙은 모든 이름 규칙 뒤의 마지막 기회 (기본 설정은 검이 맨 아래라 결과 같음).
 - **(12-05 오후) 3.94.17 — SN-1 조사 수첩은 처음 한 번만** (worklist 「12-05 오후 요청」, 작업 가지 v5-next67, 시험 Test39417).
   `Guide.giveNotebook`: 받았는지를 `Codex.Rec.notebookGiven` (세계 장부 rtshop_codex 의 "notebook") 에 — 몸의 ForgeData 표시(rtshop_notebook_given)는 죽거나 엔드에서 나오면
   사라져 들어올 때마다 다시 줬다. 예전 표시는 읽기만 (있으면 받은 것), "notebook" 칸이 없던 저장은 guide 를 받은 사람이면 받은 것.

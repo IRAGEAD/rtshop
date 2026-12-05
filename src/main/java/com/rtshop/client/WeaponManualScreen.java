@@ -43,6 +43,13 @@ public class WeaponManualScreen extends Screen {
         return category;
     }
 
+    private String kindShown = "";
+
+    /** 점검용: 설명서에 적힌 무기 종류 (3.94.18). */
+    public String kindForTest() {
+        return kindShown;
+    }
+
     public int comboForTest() {
         return combo;
     }
@@ -136,8 +143,17 @@ public class WeaponManualScreen extends Screen {
         category = info.category();
         skillId = info.skill();
         combo = info.combo();
-        String catKey = "rtshop.manual.cat." + category;
-        String cat = I18n.exists(catKey) ? I18n.get(catKey) : category.replace('_', ' ');
+        // 3.94.18 (WC-1): Epic Fight 분류가 직업 무기 분류와 다른 갈래면 (검 동작을 빌린 메이스 · 너클 …) 직업 무기 분류 이름으로
+        String cat;
+        com.rtshop.job.JobConfig jc = com.rtshop.job.JobConfig.get();
+        String kind = EfWeapons.kind(category, jc.baseWeaponType(weapon));
+        if (kind.startsWith("job:")) {
+            cat = com.rtshop.story.StoryText.tl(HudLang.storyCode(), jc.typeName(kind.substring(4)));
+        } else {
+            String catKey = "rtshop.manual.cat." + category;
+            cat = I18n.exists(catKey) ? I18n.get(catKey) : category.replace('_', ' ');
+        }
+        kindShown = cat;
         body(Component.translatable("rtshop.manual.kind", cat), Ui.C_INK);
 
         // 드는 방식(한 손·양손·쌍수…)마다 연속 공격과 특수기가 다를 수 있다: 같은 것끼리는 묶어서 적는다
