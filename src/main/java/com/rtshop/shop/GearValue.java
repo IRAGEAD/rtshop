@@ -43,18 +43,25 @@ public final class GearValue {
         public final double share;
         /** 다듬은 사는 값 (모드 배수를 곱하기 전). */
         public final int price;
+        /** 덧붙임 (3.94.16: 느린 무기 · 고급 재료 하한). */
+        public final String note;
 
         Value(String kind, double index, double tier, double share, double price) {
+            this(kind, index, tier, share, price, "");
+        }
+
+        Value(String kind, double index, double tier, double share, double price, String note) {
             this.kind = kind;
             this.index = index;
             this.tier = tier;
             this.share = share;
             this.price = round(price);
+            this.note = note == null ? "" : note;
         }
 
         /** 값 계산의 근거 (상점의 basis · 내보내기에 적는다). */
         public String basis() {
-            return String.format(Locale.ROOT, "성능 %s %.2f → 단계 %.2f", kind.equals("armor") ? "A" : "S", index, tier);
+            return String.format(Locale.ROOT, "성능 %s %.2f → 단계 %.2f", kind.equals("armor") ? "A" : "S", index, tier) + (note.isEmpty() ? "" : " · " + note);
         }
     }
 
@@ -122,9 +129,44 @@ public final class GearValue {
     static Value melee(ItemStack s, PricingConfig pc) {
         Stats st = stats(s, EquipmentSlot.MAINHAND);
         if (st.spell()) return null;   // Arsenal 의 마법 지팡이 등: 성능이 주문 위력이라 근접 성능으로 잴 수 없다 — 지금 값 그대로
-        double S = meleeIndex(st.add("minecraft:generic.attack_damage"), st.add("minecraft:generic.attack_speed"));
+        return meleeValue(st.add("minecraft:generic.attack_damage"), st.add("minecraft:generic.attack_speed"), premium(s, pc), pc);
+    }
+
+    /**
+     * 3.94.16 (GP-4, 사용자 12-05 12:16 "한방이 센 무기는 공격 속도가 느린 만큼 … 저렴하게" → 고른 것 「느린 만큼, 네더라이트 같은 고급 재료는 그래도 값이 좀 있게」):
+     * 검(초당 1.6)보다 느린 무기는 성능 S × √(속도 ÷ 1.6) — 초당 피해(한 방 × 속도)가 같으면 같은 값. 검보다 빠르거나 같은 무기는 3.94.15 그대로.
+     * 고급 재료(네더라이트 · 루비 · 에테르늄) 느린 무기는 네더라이트급 값(gearTierNetherite)까지는 받는다 — 단, 3.94.15 값보다 비싸지지는 않게.
+     */
+    public static Value meleeValue(double attackDamage, double attackSpeed, boolean premium, PricingConfig pc) {
+        double spd = 4 + attackSpeed;
+        double S0 = meleeIndex(attackDamage, attackSpeed);
+        double S = slowIndex(S0, spd, pc);
         double T = tierS(S);
-        return new Value("weapon", S, T, 1, weaponPrice(T, pc));
+        double p = weaponPrice(T, pc);
+        String note = S < S0 ? String.format(Locale.ROOT, "느린 무기 (초당 %.2f, 3.94.15 S %.2f)", spd, S0) : "";
+        if (S < S0 && premium) {
+            double floor = Math.min(weaponPrice(tierS(S0), pc), pc.gearTierNetherite);
+            if (floor > p) {
+                p = floor;
+                note += " · 고급 재료 하한";
+            }
+        }
+        return new Value("weapon", S, T, 1, p, note);
+    }
+
+    /** 느린 무기의 성능: 검 속도(gearSlowSpeed)보다 느리면 느린 만큼 — 초당 피해 기준. */
+    public static double slowIndex(double S, double speed, PricingConfig pc) {
+        if (pc.gearSlowSpeed <= 0 || speed >= pc.gearSlowSpeed) return S;
+        return S * Math.sqrt(Math.max(0.05, speed) / pc.gearSlowSpeed);
+    }
+
+    /** 고급 재료로 만든 무기인가 — 아이템 ID 에 gearPremiumWords (네더라이트 · 루비 · 에테르늄) 가 든 것. */
+    public static boolean premium(ItemStack s, PricingConfig pc) {
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(s.getItem());
+        if (id == null) return false;
+        String path = id.getPath();
+        for (String w : pc.gearPremiumWords) if (!w.isEmpty() && path.contains(w)) return true;
+        return false;
     }
 
     static boolean rwa(Class<?> k, String name) {

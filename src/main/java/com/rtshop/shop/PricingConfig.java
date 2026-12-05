@@ -130,6 +130,13 @@ public final class PricingConfig {
     public double gearArmorSet = 2.0;
     /** 성능으로 값을 매긴 장비를 상점에 팔 때 받는 몫 (사는 값의 20%). */
     public double gearSellRatio = 0.20;
+    /**
+     * 3.94.16 (GP-4, 사용자 12-05 12:16 "한방이 센 무기는 공격 속도가 느린 만큼 … 저렴하게" → 고른 것 「느린 만큼, 네더라이트 같은 고급 재료는 그래도 값이 좀 있게」):
+     * 공격 속도가 이것(검 1.6)보다 느린 근접 무기는 초당 피해로 성능을 잰다 (성능 × √(속도 ÷ 1.6)). 0 = 끔 (3.94.15 처럼).
+     */
+    public double gearSlowSpeed = 1.6;
+    /** 고급 재료 (아이템 ID 에 든 말): 느린 무기라도 네더라이트급 값(gearTierNetherite)까지는 — 3.94.15 값보다 비싸지지는 않게. */
+    public List<String> gearPremiumWords = new ArrayList<>(List.of("netherite", "ruby", "aeternium"));
     /** 요리 재료인데 어느 상점에서도 팔지 않는 농산물·식재료를 식품 상인에 자동으로 올린다. */
     public boolean autoListFoodIngredients = true;
     /** 자동으로 올린 재료 중 값을 알 수 없는(먹을 수 없는) 것의 판매가. 먹을 수 있는 것은 포만감 공식 가격 × 2. */
@@ -154,8 +161,9 @@ public final class PricingConfig {
     /** pricing.json 의 판: 2 = 3.67.0 (물고기 매입가 85%). 3 = 3.88 (경제 A · B · C 설정을 파일에 적음). */
     /** 5 (3.94.7 CK-5 · GA-5): dishBonusCap 50 → 100 (옛 기본값일 때만), instantSellCap · typicalIngredients 를 적음. 6 (3.94.8 EC-1): noBonusItems 를 적음.
      *  8 (3.94.13 CK-7): cookEvenCrafting · priceSameAs · failedDishes · feastServingPricing · feastServings 를 적음.
-     *  9 (3.94.15 GP-2): gearPerformancePricing · gearTier* · gearArmorSet · gearSellRatio 를 적음. */
-    public static final int FILE_VERSION = 9;
+     *  9 (3.94.15 GP-2): gearPerformancePricing · gearTier* · gearArmorSet · gearSellRatio 를 적음.
+     * 10 (3.94.16 GP-4): gearSlowSpeed · gearPremiumWords 를 적음. */
+    public static final int FILE_VERSION = 10;
     /** 3.94.10 (BC-1): Brewin' And Chewin' 의 술통 발효 조합법 종류. */
     public static final String KEG = "brewinandchewin:fermenting";
     /** 통에서 익히는 술의 마진 · 수고비 (3.94.5 부터. 그 앞은 0.15 · 50). */
@@ -331,6 +339,28 @@ public final class PricingConfig {
         if (!o.has("gearSellRatio")) o.addProperty("gearSellRatio", c.gearSellRatio);
     }
 
+    /** 3.94.16 (GP-4): 느린 무기 · 고급 재료 — 파일에 없을 때만 적는다. */
+    public static void writeGp4(JsonObject o, PricingConfig c) {
+        if (!o.has("gearSlowSpeed")) o.addProperty("gearSlowSpeed", c.gearSlowSpeed);
+        if (!o.has("gearPremiumWords")) {
+            JsonArray a = new JsonArray();
+            c.gearPremiumWords.forEach(a::add);
+            o.add("gearPremiumWords", a);
+        }
+    }
+
+    static void readGp4(JsonObject o, PricingConfig c) {
+        if (o.has("gearSlowSpeed")) c.gearSlowSpeed = Math.max(0, Math.min(10, o.get("gearSlowSpeed").getAsDouble()));
+        if (o.has("gearPremiumWords") && o.get("gearPremiumWords").isJsonArray()) {
+            List<String> w = new ArrayList<>();
+            for (JsonElement e : o.getAsJsonArray("gearPremiumWords")) {
+                String t = e.getAsString().trim().toLowerCase(java.util.Locale.ROOT);
+                if (!t.isEmpty()) w.add(t);
+            }
+            c.gearPremiumWords = w;
+        }
+    }
+
     static void readGp2(JsonObject o, PricingConfig c) {
         if (o.has("gearPerformancePricing")) c.gearPerformancePricing = o.get("gearPerformancePricing").getAsBoolean();
         if (o.has("gearTierIron")) c.gearTierIron = Math.max(1, o.get("gearTierIron").getAsDouble());
@@ -429,6 +459,7 @@ public final class PricingConfig {
                     for (com.google.gson.JsonElement e : o.getAsJsonArray("failedDishes")) c.failedDishes.add(e.getAsString().trim());
                 }
                 readGp2(o, c);
+                readGp4(o, c);
                 if (o.has("autoListFoodIngredients")) c.autoListFoodIngredients = o.get("autoListFoodIngredients").getAsBoolean();
                 if (o.has("autoIngredientPrice")) c.autoIngredientPrice = Math.max(1, o.get("autoIngredientPrice").getAsInt());
                 if (o.has("fishBaseMultiplier")) c.fishBaseMultiplier = Math.max(0, o.get("fishBaseMultiplier").getAsDouble());
@@ -459,6 +490,8 @@ public final class PricingConfig {
                     writeCk7(o, c);
                     // 3.94.15 (GP-2): 조합법이 막힌 장비의 성능 값 — 파일에 없을 때만 적는다
                     writeGp2(o, c);
+                    // 3.94.16 (GP-4): 느린 무기는 초당 피해로 · 고급 재료 하한
+                    writeGp4(o, c);
                     // 3.88: 새 설정 (경제 A · B · C) 을 파일에 적어 둔다 (이미 있으면 그대로)
                     if (!o.has("trueIntermediateCost")) o.addProperty("trueIntermediateCost", c.trueIntermediateCost);
                     if (!o.has("dishBonusCap")) o.addProperty("dishBonusCap", c.dishBonusCap);
@@ -513,6 +546,8 @@ public final class PricingConfig {
                 help.add("gearPerformancePricing (3.94.15): 플레이어가 만들 수 없는 무기 · 방어구 · 활은 성능 단계로 값을 매깁니다 — 무기 한 자루 철급 gearTierIron · 다이아급 gearTierDiamond · "
                         + "네더라이트급 gearTierNetherite, 그 위 한 단계마다 × gearTierStep (단계 gearTierMax 까지), 방어구 한 벌 = 무기 × gearArmorSet (조각은 부위 몫), 팔 때 사는 값의 gearSellRatio. "
                         + "편집기 · 상점 파일에 값을 적은 것과 방패 · 도구 · 지팡이는 그대로. false = 예전처럼 재료 · 조합법 값");
+                help.add("gearSlowSpeed (3.94.16): 공격 속도가 이보다 느린 근접 무기는 초당 피해로 값을 매깁니다 (느린 만큼 싸게, 0 = 끔) · gearPremiumWords: 이 말이 아이템 ID 에 든 고급 재료 무기는 "
+                        + "느려도 네더라이트급 값(gearTierNetherite)까지는 받습니다 (3.94.15 값보다 비싸지지는 않게)");
                 help.add("fluidCosts: 레시피에 쓰이는 액체 1회분을 '아이템ID*개수'로 환산 · typeExtras: 레시피 파일에 없지만 실제로 드는 재료");
                 help.add("물고기 매입가 = 기준 매입가(상점 판매가×sellRatio) × fishBaseMultiplier × (1 ± fishWeightBonus). 무거울수록 비쌈");
                 help.add("fishGoldenMultiplier: 황금 물고기 배율 · fishNoInfoMultiplier: 무게 정보가 없는 물고기(상점에서 산 것 등) 배율");
@@ -539,6 +574,7 @@ public final class PricingConfig {
                 o.add("noBonusItems", strings(c.noBonusItems));
                 writeCk7(o, c);
                 writeGp2(o, c);
+                writeGp4(o, c);
                 o.addProperty("autoListFoodIngredients", c.autoListFoodIngredients);
                 o.addProperty("autoIngredientPrice", c.autoIngredientPrice);
                 o.addProperty("version", FILE_VERSION);

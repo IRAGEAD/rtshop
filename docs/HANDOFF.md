@@ -142,6 +142,9 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(12-05 낮) 3.94.16 — GP-4 한 방이 센 느린 무기는 싸게** (worklist 「12-05 낮 요청」, 작업 가지 v5-next66, 시험 Test39416).
+  고름 「느린 만큼 낮추되 네더라이트와 같은 고급 재료는 그래도 가격이 좀 있게」: `GearValue.meleeValue` — 검(gearSlowSpeed 1.6)보다 느리면 S × √(속도 ÷ 1.6) (초당 피해 기준, 단계 기준선 8.07 · 8.93 · 10.06 은 그대로),
+  `premium` (ID 에 gearPremiumWords netherite · ruby · aeternium) 이고 느려서 값이 내려간 무기는 max(새 값, min(3.94.15 값, gearTierNetherite)). 검 속도 이상 · 활 · 방어구는 그대로. pricing.json 10판.
 - **(12-05 아침) 3.94.15 — BM-1 보스 인원 보정 · BW-1 활 단계 맞춤 · GP-1/GP-2 만들 수 없는 장비는 성능 값** (worklist 「12-05 새벽 요청」, 작업 가지 v5-next65, 시험 Test39415).
   BM-1 (고름 「체력 +80%」): `PartyConfig.bossHealthPerMember 0.80 · bossDamagePerMember 0.0 · BOSS_SCALE_VERSION 3` (옛 기본값 1.2 · 0.05 · 0.5 만 한 번 옮김), 알림 `rtshop.party.boss_scaled_hp`(인원 · +체력% · 한 사람 몫%).
   BW-1 (고름 「같은 단계끼리 맞춤」): `rules.RangedBalance` — ItemAttributeModifierEvent(LOWEST)에서 활 무기 API 의 `ranged_weapon:damage` 덧셈(가장 큰 것)을 같은 UUID · 이름으로 고른 값으로
