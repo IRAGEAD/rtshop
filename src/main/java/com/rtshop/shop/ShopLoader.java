@@ -873,6 +873,14 @@ public final class ShopLoader {
             }
             if (p.perfPriced && !p.fixedSell) p.sellUnit = p.price * pc.gearSellRatio;   // 팔 때 = 산 값의 20%
         }
+        // 3.94.15 (GP-2): 성능 값의 20% 에 사 주는 장비를 게임 안의 조합법(녹이기 등)으로 가공해 팔면 더 받는 일이 없게 — 팔 때 값의 하한 = 나오는 것의 매입가 합
+        if (scan != null) {
+            try {
+                applyPerfSellFloor(scan, prices, out);
+            } catch (Throwable t) {
+                RtShop.LOGGER.warn("[rtshop] 성능 값 장비의 가공 하한을 맞추지 못했습니다: {}", t.toString());
+            }
+        }
         if (raised[0] + raised[1] + raised[2] > 0) {
             com.rtshop.rules.ItemPolicy.Config ip = com.rtshop.rules.ItemPolicy.get();
             out.notes.add(String.format(java.util.Locale.ROOT, "무기 · 장비 %d종의 사는 값을 올렸습니다 (item_policy.json 의 gearRaise): %s배 %d종 · %s배 %d종 · %s배 %d종 — 상점이 사 주는 값(매입가)은 그대로",
@@ -1008,6 +1016,51 @@ public final class ShopLoader {
                     + "성능으로 잴 수 없어 그대로 둔 것 %d종 (마법 지팡이 · 특수한 활 · 지키는 능력치가 없는 착용품)", n, up, down, before, after, out.perfSkipped.size());
             out.notes.add(msg);
             RtShop.LOGGER.info("[rtshop] {}", msg);
+        }
+    }
+
+    /**
+     * 3.94.15 (GP-2): 성능 값을 매긴 장비 하나만 넣는 게임 안의 조합법 (Archers 의 「네더라이트 순찰자 갑옷 → 네더라이트 파편」 녹이기 등)이 있으면,
+     * 그 장비를 팔 때 받는 값을 나오는 것의 매입가 합 이상으로 (경제 점검 C 「가공해서 더 받기」 · CP-1). 사는 값보다 비싸지면 사는 값도 그 2배까지.
+     */
+    private static void applyPerfSellFloor(RecipeScan.Scan scan, Map<String, Price> prices, Loaded out) {
+        Map<String, Price> perf = new HashMap<>();
+        for (Price p : prices.values()) {
+            if (p.perfPriced && !p.fixedSell && isPlain(p.stack)) perf.put(itemId(p.stack), p);
+        }
+        if (perf.isEmpty()) return;
+        List<String> raised = new ArrayList<>();
+        for (RecipeSolver.Recipe r : inGameRecipes(scan)) {
+            if (r.ingredients.size() != 1 || r.outputs.isEmpty()) continue;
+            RecipeSolver.Ing ing = r.ingredients.get(0);
+            if (ing.count <= 0) continue;
+            double outV = 0;
+            for (RecipeSolver.Out o : r.outputs) {
+                Price q = prices.get(o.item);
+                if (q == null || !q.sellableSomewhere || q.sellUnit <= 0 || !isPlain(q.stack)) continue;
+                outV += q.sellUnit * o.count;
+            }
+            if (outV <= 0) continue;
+            double per = outV / ing.count;
+            Set<String> alts = new HashSet<>();
+            for (String a : ing.alts) {
+                if (a.startsWith("#")) {
+                    if (scan.env != null) alts.addAll(scan.env.tagItems(a.substring(1)));
+                } else {
+                    alts.add(a);
+                }
+            }
+            for (String a : alts) {
+                Price p = perf.get(a);
+                if (p == null || p.sellUnit >= per - 1.0e-9) continue;
+                double before = p.sellUnit;
+                p.sellUnit = per;
+                if (p.price < 2 * per) p.price = Math.max(p.price, Pricing.nice(2 * per));
+                raised.add(String.format(Locale.ROOT, "%s %.0f→%.0f (%s)", a, before, per, r.id));
+            }
+        }
+        if (!raised.isEmpty()) {
+            out.notes.add("성능 값 장비 가운데 녹이면 더 받던 것의 매입가를 나오는 것의 값으로 올렸습니다: " + String.join(", ", raised));
         }
     }
 
