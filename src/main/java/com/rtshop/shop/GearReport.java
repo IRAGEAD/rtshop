@@ -187,6 +187,15 @@ public final class GearReport {
             Item item = s.getItem();
             String kind = kind(s);
             ShopLoader.Price p = l == null ? null : l.prices.get(ShopLoader.key(s));
+            if (p == null && l != null) {
+                // 상점이 꼬리표를 붙여 파는 것 (Iron's Spellbooks 의 주문 칸 등) — 같은 아이템의 값
+                for (ShopLoader.Price q : l.prices.values()) {
+                    if (!q.stack.isEmpty() && q.stack.getItem() == item && q.buyableSomewhere) {
+                        p = q;
+                        break;
+                    }
+                }
+            }
             String craft;
             if (craftable.contains(item)) craft = "open";
             else {
@@ -234,7 +243,7 @@ public final class GearReport {
                     String.format(Locale.ROOT, "%.2f", hit), String.format(Locale.ROOT, "%.2f", spd), String.format(Locale.ROOT, "%.2f", hit * spd),
                     slot.getName(), String.format(Locale.ROOT, "%.2f", num(at, Attributes.ARMOR)), String.format(Locale.ROOT, "%.2f", num(at, Attributes.ARMOR_TOUGHNESS)),
                     String.format(Locale.ROOT, "%.3f", num(at, Attributes.KNOCKBACK_RESISTANCE)), wt, String.valueOf(formula), ax.toString(),
-                    p != null && p.perfPriced && l != null ? String.valueOf(l.perfPrices.getOrDefault(id, p.price)) : "-",
+                    p != null && p.perfPriced && l != null ? String.valueOf(l.perfPrices.getOrDefault(ShopLoader.key(p.stack), p.price)) : "-",
                     p != null && p.perfPriced ? String.valueOf(p.perfBefore) : "-", p != null && p.perfPriced ? p.perfBasis : "")).append('\n');
             rows++;
         }

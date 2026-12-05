@@ -988,7 +988,7 @@ public final class ShopLoader {
         int n = 0, up = 0, down = 0;
         long before = 0, after = 0;
         for (Price p : prices.values()) {
-            if (!p.buyableSomewhere || p.exact || p.exactPrice > 0 || p.explicitPrice || p.autoMarkup > 0 || p.stack.isEmpty() || !isPlain(p.stack)) continue;
+            if (!p.buyableSomewhere || p.exact || p.exactPrice > 0 || p.explicitPrice || p.autoMarkup > 0 || p.stack.isEmpty() || !perfStackOk(p.stack)) continue;
             String kind = GearReport.kind(p.stack);
             if (!"weapon".equals(kind) && !"armor".equals(kind) && !"ranged".equals(kind)) continue;
             // 활 모양으로 쓰는 다른 물건 (귀환 · 이동 표, 지팡이 등)은 장비가 아니다
@@ -996,7 +996,7 @@ public final class ShopLoader {
             if (!view.blocked(p.stack.getItem(), gated)) continue;
             GearValue.Value v = GearValue.of(p.stack, pc);
             if (v == null) {
-                out.perfSkipped.add(itemId(p.stack));
+                out.perfSkipped.add(key(p.stack));
                 continue;
             }
             p.perfBefore = p.price;
@@ -1004,7 +1004,7 @@ public final class ShopLoader {
             p.perfPriced = true;
             p.perfBasis = v.basis();
             if (!p.fixedSell) p.sellUnit = p.price * pc.gearSellRatio;
-            out.perfPrices.put(itemId(p.stack), p.price);
+            out.perfPrices.put(key(p.stack), p.price);
             n++;
             before += p.perfBefore;
             after += p.price;
@@ -1017,6 +1017,20 @@ public final class ShopLoader {
             out.notes.add(msg);
             RtShop.LOGGER.info("[rtshop] {}", msg);
         }
+    }
+
+    /**
+     * 3.94.15 (GP-2): 성능 값을 매길 수 있는 상점 물건 — 꼬리표가 없거나, 모드가 처음부터 붙여 파는 꼬리표(Iron's Spellbooks 의 주문 칸 · 옷 모양 등)만 있는 것.
+     * 마법 부여 · 능력치 꼬리표 · RT Shop 의 강화 표시가 붙은 것은 그 값이 성능 식에 들지 않으므로 그대로 둔다.
+     */
+    static boolean perfStackOk(ItemStack s) {
+        if (isPlain(s)) return true;
+        CompoundTag t = s.getTag();
+        if (t == null) return true;
+        for (String k : t.getAllKeys()) {
+            if (k.equals("Enchantments") || k.equals("StoredEnchantments") || k.equals("AttributeModifiers") || k.startsWith("rtshop")) return false;
+        }
+        return true;
     }
 
     /**

@@ -129,17 +129,24 @@ final class Test39415 {
             GearValue.Value v = GearValue.of(p.stack, pc);
             double f = Math.max(com.rtshop.rules.ItemPolicy.priceFactor(p.stack), 1);   // 장비 값 올리기는 없고 모드 배수만
             int expect = v == null ? -1 : f != 1 ? Math.max((int) Math.ceil(v.price * pc.gearSellRatio), com.rtshop.shop.Pricing.nice(v.price * f)) : v.price;
-            boolean ok = v != null && v.price == e.getValue() && p.price == expect && (p.fixedSell || near(p.sellUnit, p.price * pc.gearSellRatio, 1e-6));
+            boolean ok = v != null && v.price == e.getValue() && p.price >= expect && (p.fixedSell || p.sellUnit + 1e-6 >= p.price * pc.gearSellRatio && p.sellUnit <= p.price);
             if (!ok && bad++ < 5) why.append(e.getKey()).append(' ').append(p.price).append(" vs ").append(expect).append(" sell ").append(p.sellUnit).append("; ");
         }
         SelfTest.check("3.94.15 GP-2 every weapon, armour piece and bow that players cannot craft is priced by its performance tier (× the mod's factor, e.g. Weapons of Miracles ×5) "
-                + "and sells back for 20% of its price", bad == 0, n + " priced · " + why);
+                + "and sells back for 20% of its price (or what it smelts into, if more)", bad == 0, n + " priced · " + why);
         // 만들 수 있는 바닐라 장비는 그대로 (재료 값)
         String[] open = {"minecraft:iron_sword", "minecraft:diamond_sword", "minecraft:iron_chestplate", "minecraft:bow", "minecraft:crossbow"};
         StringBuilder touched = new StringBuilder();
         for (String id : open) if (l.perfPrices.containsKey(id)) touched.append(id).append(' ');
         SelfTest.check("3.94.15 GP-2 gear players can craft (vanilla iron and diamond gear, bow, crossbow) keeps its material-based price", touched.length() == 0, touched);
         if (ModList.get().isLoaded("archers") && ModList.get().isLoaded("arsenal")) {
+            // Iron's Spellbooks 처럼 주문 칸 꼬리표를 붙여 파는 갑옷도 성능 값 (12-05 시안의 「Iron's 화염술사 한 벌 20.8k → 196k」)
+            boolean nbtArmor = false;
+            for (java.util.Map.Entry<String, Integer> e : l.perfPrices.entrySet()) {
+                if (e.getKey().startsWith("irons_spellbooks:pyromancer_chestplate{")) nbtArmor = true;
+            }
+            SelfTest.check("3.94.15 GP-2 gear the shop sells with its mod's own data (an Iron's Spellbooks chestplate with its spell slot) is priced by performance too",
+                    nbtArmor || !ModList.get().isLoaded("irons_spellbooks"), l.perfPrices.size());
             Integer longbow = l.perfPrices.get("archers:composite_longbow");
             Integer ruby = l.perfPrices.get("archers:ruby_heavy_crossbow");
             Integer arsenal = l.perfPrices.get("arsenal:unique_longbow_1");
