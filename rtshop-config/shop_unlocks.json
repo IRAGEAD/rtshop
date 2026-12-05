@@ -1,0 +1,54 @@
+{
+  "_help": [
+    "3.89 (N-23 · N-24): shops 의 상인에게 납품(판매)해야 살 수 있는 품목. 사람마다 따로 기록합니다 (world/data/rtshop_shop_unlocks.dat).",
+    "stackCategories 의 품목: 그 아이템을 stackAmount 개(0 = 그 아이템의 한 묶음, 보통 64개, stackAmounts 에 적은 아이템은 그 수) 팔면 살 수 있습니다. stackExclude 는 뺄 것.",
+    "deliveryPay: 납품으로 치는 몫에 주는 값 (평소 매입가에 곱함, 0.25 = 25%). 구매가 열린 뒤에 파는 것은 평소대로 받습니다.",
+    "craftCategories 의 품목 가운데 craftItems 에 맞는 것: 직접 만든 적이 있고(조합대 · 대장장이 작업대, 게임 통계) 그것 하나를 팔면 살 수 있습니다.",
+    "  만드는 방법(조합대 · 대장장이 작업대 조합법)이 없는 것은 어떻게 얻었든 하나를 팔면 됩니다. craftExclude 는 뺄 것.",
+    "craftRecipesOpen (3.90): true 면 직접 만들어 납품해야 하는 장비의 조합법을 item_policy 의 '지팡이 · 상점에 오른 장비 · 모드 장비는 못 만든다' 규칙에서 빼 줍니다 (만들 수 있어야 납품할 수 있으므로). false 면 그 규칙대로 막힙니다 — 그때는 구한 것 하나를 팔면 열립니다.",
+    "이름 형식: \"모드:이름\", * 는 아무 글자. 뒤에 @구분,구분 을 붙이면 그 구분에서만 (예: \"epicfight:*@weapon,ranged\").",
+    "enabled: false 면 모두 그냥 살 수 있습니다. OP: /rtshop unlocks <플레이어> (보기 · all · reset · <아이템>)"
+  ],
+  "version": 2,
+  "enabled": true,
+  "shops": [
+    "blacksmith"
+  ],
+  "stackCategories": [
+    "mineral",
+    "enhance"
+  ],
+  "stackExclude": [
+    "*smithing_template*",
+    "rtshop:*"
+  ],
+  "stackAmount": 0,
+  "stackAmounts": {
+    "minecraft:netherite_scrap": 16,
+    "minecraft:netherite_ingot": 16
+  },
+  "deliveryPay": 0.25,
+  "craftCategories": [
+    "weapon",
+    "ranged",
+    "armor",
+    "shield",
+    "tool"
+  ],
+  "craftItems": [
+    "minecraft:*",
+    "epicfight:*@weapon,ranged",
+    "wizards:*staff*",
+    "wizards:*wand*",
+    "paladins:*staff*",
+    "paladins:*wand*",
+    "irons_spellbooks:*staff*",
+    "irons_spellbooks:*wand*",
+    "irons_spellbooks:*cane*",
+    "irons_spellbooks:lightning_rod"
+  ],
+  "craftExclude": [
+    "irons_spellbooks:wandering_*"
+  ],
+  "craftRecipesOpen": true
+}

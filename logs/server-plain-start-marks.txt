@@ -1,0 +1,27 @@
+2009:[13:25:57] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+2010:[13:25:57] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+2011:[13:25:57] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+2012:[13:25:57] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+2013:[13:25:57] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+2014:[13:25:57] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+2017:[13:25:59] [Server thread/INFO] [minecraft/DedicatedServer]: Done (7.740s)! For help, type "help"
+2243:[13:26:12] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+2246:[13:26:14] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+2247:[13:26:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+2248:[13:26:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/spiral_abyss:spiral_abyss
+2249:[13:26:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/irons_spellbooks:pocket_dimension
+2250:[13:26:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/spmovesets:abismo
+2251:[13:26:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/illusioner:corrupted_void
+2252:[13:26:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/rtshop:memory
+2253:[13:26:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/spmovesets:empireo
+2254:[13:26:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+2255:[13:26:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+2256:[13:26:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+2257:[13:26:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (spiral_abyss): All chunks are saved
+2258:[13:26:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (pocket_dimension): All chunks are saved
+2259:[13:26:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (abismo): All chunks are saved
+2260:[13:26:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (corrupted_void): All chunks are saved
+2261:[13:26:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (memory): All chunks are saved
+2262:[13:26:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (empireo): All chunks are saved
+2263:[13:26:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+2264:[13:26:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

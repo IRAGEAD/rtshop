@@ -1,0 +1,14 @@
+RT Shop client self-test (shader on: on photon_v1.4.zip)
+PASS  the shader pack is on for these pictures (Oculus with the pack's photon)  [on photon_v1.4.zip]
+PASS  with the shader on, the enhance anvil's runes and gem light up when someone stands near it, and the glow is really drawn  [1.0 drawn=11]
+PASS  3.75 with the shader on, the anvil glow is one see-through layer only (the opaque self-glowing layer that popped and bled is not drawn)  [sh=11 add=0]
+PASS  with the shader on, the trace to look at is listed on the screen side  [1]
+PASS  with the shader on, the orb on its pedestal is drawn (orb, rim glow and rings) with the extra glowing layer the shader needs  [6 core=6]
+PASS  with the shader on, the rune altar scene draws the orb with its glow kept close around it  [ACTIVE rim=0.1796921659437428]
+PASS  3.79 with the shader on, codex and bounty portraits are mobs, not spawn eggs (measured off-screen, or drawn the old way if that comes out blank)  [old 0 | pig=ok zombie=ok skeleton=ok creeper=ok spider=ok enderman=ok ravager=ok wither=ok firefly=big hydrogen_jellyfish=ok naga=big flying_pig=big jungle_skeleton=ok skull=ok chesed=ok chesed_monolith=ok | pig pixels 2708]
+PASS  3.79 with the shader on, the zombie, skeleton, creeper, spider, enderman and ravager portraits are drawn and measured (their own model, not Epic Fight's)  [6/6 | pig pixels 2708]
+PASS  3.90.1 with the shader on, the Ember Stone leaderboard draws its glow in the see-through stage only (the self-lit way painted the whole face black), with its names  [placed=true shader-way=11 eyes-way=0 rows=5 title=이번 주 · 총 수익]
+PASS  3.94.6 SG-1 no RT Shop event handler or packet task threw during the whole screen test (the safety net caught nothing)  [[]]
+PASS  3.94.8 DC-7 every RT Shop packet sent during the screen test stays under 75% of the vanilla size limits (1 MiB to the client, 32 KiB to the server)  [S2C StoryPacket=195203, S2C EnhancePacket=1743, S2C MagicPacket=1405, S2C ItemStatsPacket=690, S2C JobSyncPacket=386, S2C QuestHudPacket=184, S2C NoticePacket=65, C2S UiCommandPacket=23, S2C BalancePacket=6, S2C PvpPacket=4, S2C PartyPacket=3]
+
+RESULT: ALL PASS (11 checks)

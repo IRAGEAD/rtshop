@@ -1,0 +1,20 @@
+{
+  "_help": [
+    "3.94: server.properties 의 online-mode 를 바꿨을 때 플레이어 기록을 새 UUID 로 옮깁니다 (서버가 켜질 때 저절로, 어느 방향이든). 고치기 전의 파일은 <월드>/rtshop_uuid_backup/<시각>/ 에 남습니다.",
+    "pairs: 이름 · 정품 UUID(online) · 오프라인 UUID(offline) · 마지막으로 옮긴 쪽(last). 화이트리스트 · OP · 이름 캐시에서 저절로 찾습니다. 빠진 사람은 게임에서 /rtshop uuid add <이름> <정품 UUID> (다음에 켤 때 옮김).",
+    "enabled: false 면 아무것도 옮기지 않습니다. scanChunks: false 면 청크 안의 주인 UUID(펫 · 진열대)는 건드리지 않습니다 (큰 월드에서 켜지는 시간을 줄일 때)."
+  ],
+  "enabled": true,
+  "scanChunks": true,
+  "pairs": [
+    {
+      "name": "UuidTester",
+      "online": "6a5b4c3d-2e1f-4a0b-9c8d-7e6f5a4b3c2d",
+      "offline": "8f94f086-f376-3ad3-8135-74ff4e00b819",
+      "last": "offline"
+    }
+  ],
+  "log": [
+    "20261205-132552 online-mode=false [UuidTester] — 파일 이름 3 · NBT 파일 2 · 글 파일 0 · 청크 0 (지역 파일 0) · 바꾼 곳 4"
+  ]
+}

@@ -1,0 +1,306 @@
+lines: 2264, levels: {'INFO': 1303, 'WARN': 175, 'ERROR': 36}
+from 13:24:48 to 13:26:15
+
+== ERROR by logger (top 40)
+    12  mixin/
+    10  ne.mi.co.ForgeHooks/
+     6  ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM
+     4  minecraft/TagLoader
+     2  co.cr.in.IntegratedAPI/
+     1  Moonlight/
+     1  co.pl.sp.bo.BossEnvironmentCatalog/
+
+== ERROR messages, same shape grouped (top 70)
+     2  ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM | Attempted to load class net/minecraft/client/player/LocalPlayer for invalid dist DEDICATED_SERVER
+     1  Mixin config betternether.mixins.common.json does not specify "minVersion" property
+     1  Mixin config betternether.mixins.client.json does not specify "minVersion" property
+     1  Mixin config extralib.mixins.json does not specify "minVersion" property
+     1  Mixin config fabric-item-group-api-v1.mixins.json does not specify "minVersion" property
+     1  Mixin config fabric-item-group-api-v1.client.mixins.json does not specify "minVersion" property
+     1  Mixin config fabric-item-api-v1.client.mixins.json does not specify "minVersion" property
+     1  Mixin config fabric-data-attachment-api-v1.mixins.json does not specify "minVersion" property
+     1  Mixin config fabric-data-attachment-api-v1.client.mixins.json does not specify "minVersion" property
+     1  Mixin config extraquests.mixins.json does not specify "minVersion" property
+     1  Mixin config yacl.mixins.json does not specify "minVersion" property
+     1  Attempted to load class net/minecraft/client/MouseHandler for invalid dist DEDICATED_SERVER
+     1  Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER
+     1  Attempted to load class net/minecraft/client/renderer/LevelRenderer for invalid dist DEDICATED_SERVER
+     1  Attempted to load class net/minecraft/client/renderer/entity/EntityRenderDispatcher for invalid dist DEDICATED_SERVER
+     1  accessories-common.mixins.json:ContainerMixin: Interface mixin contains a non-public method! Found extendHasAnyMatching(Ljava/util/function/Predicate;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V in accessories-common.mixins.json:ContainerMixin
+     1  Fabric API detected! This is not a Fabric mod, so please dont report related issues to MoonlightLib or its dependant. This can usually happen with connector or when having a mod that does NOT have a proper Forge native implementation. This can easily lead to poor compatibility and issues. Proceed ar
+     1  Couldn't load tag idas:has_structure/byg_redwood_biomes as it is missing following references: byg:redwood_thicket (from idas_forge-1.13.0+1.20.1.jar)
+     1  Couldn't load tag idas:has_structure/bopmohogany_biomes as it is missing following references: biomesoplenty:rainforest (from idas_forge-1.13.0+1.20.1.jar)
+     1  Couldn't load tag idas:has_structure/bygmohogany_biomes as it is missing following references: byg:tropical_rainforest (from idas_forge-1.13.0+1.20.1.jar)
+     1  Couldn't load tag idas:has_structure/bopredwood_biomes as it is missing following references: biomesoplenty:redwood_forest (from idas_forge-1.13.0+1.20.1.jar)
+     1  Invalid boss environment in spiral_abyss:mob_pools/boss.json for mowziesmobs:ferrous_wroughtnaut: flat_room cannot contain decorations, water or pillars
+     1  Couldn't parse element loot_tables:idas:chests/dread_citadel/dread_citadel
+     1  Couldn't parse element loot_tables:idas:chests/enchantingtower/enchantingtower_basic_ars
+     1  Couldn't parse element loot_tables:idas:chests/dread_citadel/dread_citadel_throne
+     1  Couldn't parse element loot_tables:idas:chests/haunted_manor/if_haunted_manor
+     1  Couldn't parse element loot_tables:idas:chests/labyrinth/if_labyrinth_tomb
+     1  Couldn't parse element loot_tables:idas:chests/dread_citadel/dread_citadel_library
+     1  Couldn't parse element loot_tables:idas:chests/archmages_tower/archmages_tower_treasure
+     1  Couldn't parse element loot_tables:idas:chests/archmages_tower/archmages_tower_library
+     1  Couldn't parse element loot_tables:idas:chests/enchantingtower/enchantingtower_top_ars
+     1  Couldn't parse element loot_tables:idas:chests/archmages_tower/archmages_tower
+     1  Integrated API Error: Couldn't parse spawner mob list idas:dread_citadel
+     1  Integrated API Error: Couldn't parse spawner mob list idas:archmages_tower
+     1  Injection error: LVT in net/minecraft/world/entity/npc/VillagerTrades$EmeraldsForVillagerTypeItem::m_213663_(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/util/RandomSource;)Lnet/minecraft/world/item/trading/MerchantOffer; has incompatible changes at opcode 34 in callback fabric-object-builder-v
+
+== WARN by logger (top 40)
+    54  de.ar.re.re.fo.RegistrarManagerImpl/
+    39  mixin/
+    18  minecraft/SynchedEntityData
+    12  ne.ni.ne.NeoBackports/
+     7  epicfight/
+     5  ne.mi.ja.se.JarSelector/
+     5  or.be.wo.to.ut.Logger/
+     5  sp.sp.su.wo.sa.SantuarioWorldgen/
+     4  ne.mi.fm.lo.mo.ModFileParser/LOADING
+     4  minecraft/DedicatedServer
+     4  co.rt.RtShop/
+     3  ne.mi.fm.lo.mo.ModFile/
+     3  co.pl.sp.bo.BossEnvironmentCatalog/
+     2  KubeJS/
+     2  minecraft/VanillaPackResourcesBuilder
+     2  ModernFix/
+     1  ne.mi.fm.lo.mo.ModDiscoverer/SCAN
+     1  minecraft/MappedRegistry
+     1  e4mc/
+     1  Di.se.di.co.Initializer/
+     1  co.pl.sp.en.FloorRewards/
+     1  minecraft/MinecraftServer
+
+== WARN messages, same shape grouped (top 50)
+     9  minecraft/SynchedEntityData | defineId called for: class net.minecraft.world.entity.boss.wither.WitherBoss from class yesman.epicfight.world.capabilities.entitypatch.boss.WitherPat
+     6  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / artifacts:mimic] was not realized!
+     5  or.be.wo.to.ut.Logger/ | [bclib] No Center Island Biomes found. Forcing use of vanilla center.
+     4  minecraft/SynchedEntityData | defineId called for: class net.minecraft.world.entity.LivingEntity from class yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch
+     3  mixin/ | Method overwrite conflict for m_N_ in mixins.irons_spellbooks.json:LecternBlockEntityMixin, previously written by net.mehvahdjukaar.amendments.mixins.
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:dumbo_octopus] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:roly_poly] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:dragonfly] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:weevil] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:snail] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:otter] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:koi_fish] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:ladybug] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:jumping_spider] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:stag_beetle] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:leaf_insect] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:stick_bug] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:shima_enaga] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:ferret] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:red_panda] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:sea_bunny] was not realized!
+     2  mixin/ | Error loading class: com/mojang/blazeNd/platform/InputConstants$Key (java.lang.ClassNotFoundException: com.mojang.blazeNd.platform.InputConstants$Key)
+     2  mixin/ | @Final field f_N_:[I in mixins.epicfight.json:common.MixinWitherBoss should be final
+     1  Locator {mods folder locator at /home/runner/work/rtshop/rtshop/server/mods} returned 3 files which are client-side-only mods, but we're on a dedicated server. They will be skipped!
+     1  Mod file /home/runner/work/rtshop/rtshop/server/libraries/net/minecraftforge/fmlcore/1.20.1-47.4.29/fmlcore-1.20.1-47.4.29.jar is missing mods.toml file
+     1  Mod file /home/runner/work/rtshop/rtshop/server/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.4.29/javafmllanguage-1.20.1-47.4.29.jar is missing mods.toml file
+     1  Mod file /home/runner/work/rtshop/rtshop/server/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.4.29/lowcodelanguage-1.20.1-47.4.29.jar is missing mods.toml file
+     1  Mod file /home/runner/work/rtshop/rtshop/server/libraries/net/minecraftforge/mclanguage/1.20.1-47.4.29/mclanguage-1.20.1-47.4.29.jar is missing mods.toml file
+     1  Attempted to select two dependency jars from JarJar which have the same identification: Mod File:  and Mod File: . Using Mod File: 
+     1  Attempted to select a dependency jar for JarJar which was passed in as source: invincible. Using Mod File: /home/runner/work/rtshop/rtshop/server/mods/epic-fight-invincible-lib-20.14.8.2-mc1.20.1-forge.jar
+     1  Attempted to select a dependency jar for JarJar which was passed in as source: geckolib. Using Mod File: /home/runner/work/rtshop/rtshop/server/mods/geckolib-forge-1.20.1-4.8.6.jar
+     1  Attempted to select a dependency jar for JarJar which was passed in as source: vix. Using Mod File: /home/runner/work/rtshop/rtshop/server/mods/VIX-1.20-1.3.6-all.jar
+     1  Attempted to select a dependency jar for JarJar which was passed in as source: shield_api. Using Mod File: /home/runner/work/rtshop/rtshop/server/mods/shield_api-forge-2.2.0+1.20.1.jar
+     1  fdbosses-3.2-1.20.1.jar contains an invalid 'accessTransformers' TOML entry. Should be e.g. accessTransformers = ["META-INF/accesstransformer.cfg", "META-INF/extra_at.cfg"] or accessTransformers = [] for no ATs. Falling back to default.
+     1  fdlib-1.0.9-1.20.1.jar contains an invalid 'accessTransformers' TOML entry. Should be e.g. accessTransformers = ["META-INF/accesstransformer.cfg", "META-INF/extra_at.cfg"] or accessTransformers = [] for no ATs. Falling back to default.
+     1  cinematiccataclysm-1.0.1-1.20.1.jar contains an invalid 'accessTransformers' TOML entry. Should be e.g. accessTransformers = ["META-INF/accesstransformer.cfg", "META-INF/extra_at.cfg"] or accessTransformers = [] for no ATs. Falling back to default.
+     1  Reference map 'handcrafted-forge-1.20.1-forge-refmap.json' for handcrafted.mixins.json could not be read. If this is a development environment you can ignore this message
+     1  Reference map 'epicfight_animation.refmap.json' for epicfightx.mixins.json could not be read. If this is a development environment you can ignore this message
+     1  Reference map 'cristellib-forge-refmap.json' for cristellib.mixins.json could not be read. If this is a development environment you can ignore this message
+     1  Reference map 'efdualwield_expansion.refmap.json' for efdualwield_expansion.mixins.json could not be read. If this is a development environment you can ignore this message
+     1  Reference map 'kaleidoscope_tavern.refmap.json' for kaleidoscope_tavern.mixins.json could not be read. If this is a development environment you can ignore this message
+     1  Reference map 'CerbonsAPI-Forge-1.20.1-forge-refmap.json' for cerbons_api.mixins.json could not be read. If this is a development environment you can ignore this message
+     1  Reference map 'smallships-forge-refmap.json' for smallships.mixins.json could not be read. If this is a development environment you can ignore this message
+     1  Error loading class: tschipp/carryon/common/config/ListHandler (java.lang.ClassNotFoundException: tschipp.carryon.common.config.ListHandler)
+     1  @Mixin target tschipp.carryon.common.config.ListHandler was not found tinymultiblocklib.mixins.json:carryon.ListHandlerMixin
+     1  Error loading class: tschipp/carryon/common/carry/PickupHandler (java.lang.ClassNotFoundException: tschipp.carryon.common.carry.PickupHandler)
+     1  @Mixin target tschipp.carryon.common.carry.PickupHandler was not found tinymultiblocklib.mixins.json:carryon.PickupHandlerMixin
+     1  Error loading class: net/minecraft/client/MouseHandler (java.lang.RuntimeException: Attempted to load class net/minecraft/client/MouseHandler for invalid dist DEDICATED_SERVER)
+     1  @Mixin target net.minecraft.client.MouseHandler was not found fabric-screen-api-v1.mixins.json:MouseMixin
+     1  Error loading class: net/minecraft/client/gui/screens/Screen (java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER)
+
+== ERROR messages, resource paths collapsed to the mod name (all, up to 250)
+     2  ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM | Attempted to load class net/minecraft/client/player/LocalPlayer for invalid dist DEDICATED_SERVER
+     2  minecraft/TagLoader | Couldn't load tag idas:* as it is missing following references: byg:* (from idas_forge-N.N.N+N.N.N.jar)
+     2  minecraft/TagLoader | Couldn't load tag idas:* as it is missing following references: biomesoplenty:* (from idas_forge-N.N.N+N.N.N.jar)
+     2  co.cr.in.IntegratedAPI/ | Integrated API Error: Couldn't parse spawner mob list idas:*
+          -> java.lang.Exception: Error: iceandfire:dread_lich is not a valid entity ID!
+     1  mixin/ | Mixin config betternether.mixins.common.json does not specify "minVersion" property
+     1  mixin/ | Mixin config betternether.mixins.client.json does not specify "minVersion" property
+     1  mixin/ | Mixin config extralib.mixins.json does not specify "minVersion" property
+     1  mixin/ | Mixin config fabric-item-group-api-vN.mixins.json does not specify "minVersion" property
+     1  mixin/ | Mixin config fabric-item-group-api-vN.client.mixins.json does not specify "minVersion" property
+     1  mixin/ | Mixin config fabric-item-api-vN.client.mixins.json does not specify "minVersion" property
+     1  mixin/ | Mixin config fabric-data-attachment-api-vN.mixins.json does not specify "minVersion" property
+     1  mixin/ | Mixin config fabric-data-attachment-api-vN.client.mixins.json does not specify "minVersion" property
+     1  mixin/ | Mixin config extraquests.mixins.json does not specify "minVersion" property
+     1  mixin/ | Mixin config yacl.mixins.json does not specify "minVersion" property
+     1  ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM | Attempted to load class net/minecraft/client/MouseHandler for invalid dist DEDICATED_SERVER
+     1  ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM | Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER
+     1  ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM | Attempted to load class net/minecraft/client/renderer/LevelRenderer for invalid dist DEDICATED_SERVER
+     1  ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM | Attempted to load class net/minecraft/client/renderer/entity/EntityRenderDispatcher for invalid dist DEDICATED_SERVER
+     1  mixin/ | accessories-common.mixins.json:ContainerMixin: Interface mixin contains a non-public method! Found extendHasAnyMatching(Ljava/util/function/Predicate;Lorg/spongepowered/a
+          -> org.spongepowered.asm.mixin.transformer.throwables.InvalidInterfaceMixinException: Interface mixin contains a non-public method! Found extendHasAnyMatching(Ljava/util/function/Predicate;Lorg/spongepowered/asm/mixin/injec
+     1  Moonlight/ | Fabric API detected! This is not a Fabric mod, so please dont report related issues to MoonlightLib or its dependant. This can usually happen with connector or when havin
+          -> Mods that bundled Fabric API: [net.minecraftforge.fml.loading.moddiscovery.ModInfo@101a461c]
+     1  co.pl.sp.bo.BossEnvironmentCatalog/ | Invalid boss environment in spiral_abyss:* for mowziesmobs:*: flat_room cannot contain decorations, water or pillars
+     1  ne.mi.co.ForgeHooks/ | Couldn't parse element loot_tables:*:chests/dread_citadel/dread_citadel
+          -> com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:dread_shard'
+     1  ne.mi.co.ForgeHooks/ | Couldn't parse element loot_tables:*:chests/enchantingtower/enchantingtower_basic_ars
+          -> com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:magebloom_fiber'
+     1  ne.mi.co.ForgeHooks/ | Couldn't parse element loot_tables:*:chests/dread_citadel/dread_citadel_throne
+          -> com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:dread_shard'
+     1  ne.mi.co.ForgeHooks/ | Couldn't parse element loot_tables:*:chests/haunted_manor/if_haunted_manor
+          -> com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:silver_nugget'
+     1  ne.mi.co.ForgeHooks/ | Couldn't parse element loot_tables:*:chests/labyrinth/if_labyrinth_tomb
+          -> com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:sapphire_gem'
+     1  ne.mi.co.ForgeHooks/ | Couldn't parse element loot_tables:*:chests/dread_citadel/dread_citadel_library
+          -> com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:dread_shard'
+     1  ne.mi.co.ForgeHooks/ | Couldn't parse element loot_tables:*:chests/archmages_tower/archmages_tower_treasure
+          -> com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:ritual_burrowing'
+     1  ne.mi.co.ForgeHooks/ | Couldn't parse element loot_tables:*:chests/archmages_tower/archmages_tower_library
+          -> com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:worn_notebook'
+     1  ne.mi.co.ForgeHooks/ | Couldn't parse element loot_tables:*:chests/enchantingtower/enchantingtower_top_ars
+          -> com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:scryer_scroll'
+     1  ne.mi.co.ForgeHooks/ | Couldn't parse element loot_tables:*:chests/archmages_tower/archmages_tower
+          -> com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:magebloom_fiber'
+     1  mixin/ | Injection error: LVT in net/minecraft/world/entity/npc/VillagerTrades$EmeraldsForVillagerTypeItem::m_N_(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/util/RandomSourc
+          -> Expected: [Lnet/minecraft/world/item/ItemStack;]
+
+== WARN messages, resource paths collapsed to the mod name (top 120)
+    48  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:* / crittersandcompanions:*] was not realized!
+    10  ne.ni.ne.NeoBackports/ | Recipe starcatcher:* has a result with an 'id' field, probably caused by using Itemstack.CODEC. Please use BackportCodecs.ITEM_STACK_RECIPE codec or change the field to '
+     9  minecraft/SynchedEntityData | defineId called for: class net.minecraft.world.entity.boss.wither.WitherBoss from class yesman.epicfight.world.capabilities.entitypatch.boss.WitherPatch
+     6  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:* / artifacts:*] was not realized!
+     5  or.be.wo.to.ut.Logger/ | [bclib] No Center Island Biomes found. Forcing use of vanilla center.
+     5  sp.sp.su.wo.sa.SantuarioWorldgen/ | [SPMovesets] La aldea minecraft:* no es la del mod (otro mod o un datapack ha puesto la suya): en Survival no tendrá santuario del gacha
+     4  minecraft/SynchedEntityData | defineId called for: class net.minecraft.world.entity.LivingEntity from class yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch
+     2  mixin/ | Error loading class: com/mojang/blazeNd/platform/InputConstants$Key (java.lang.ClassNotFoundException: com.mojang.blazeNd.platform.InputConstants$Key)
+     2  mixin/ | @Final field f_N_:[I in mixins.epicfight.json:*MixinWitherBoss should be final
+     2  mixin/ | Method overwrite conflict for m_N_ in mixins.irons_spellbooks.json:LecternBlockEntityMixin, previously written by net.mehvahdjukaar.amendments.mixins.LecternBlockEntityUp
+     2  epicfight/ | Item Capability Exception: No item named cataclysm:*
+     2  co.rt.RtShop/ | [rtshop] (general) 알 수 없는 아이템이라 건너뜁니다: smallships:*
+     1  ne.mi.fm.lo.mo.ModDiscoverer/SCAN | Locator {mods folder locator at /home/runner/work/rtshop/rtshop/server/mods} returned N files which are client-side-only mods, but we're on a dedicated server. They will 
+     1  ne.mi.fm.lo.mo.ModFileParser/LOADING | Mod file /home/runner/work/rtshop/rtshop/server/libraries/net/minecraftforge/fmlcore/N.N.N-N.N.N/fmlcore-N.N.N-N.N.N.jar is missing mods.toml file
+     1  ne.mi.fm.lo.mo.ModFileParser/LOADING | Mod file /home/runner/work/rtshop/rtshop/server/libraries/net/minecraftforge/javafmllanguage/N.N.N-N.N.N/javafmllanguage-N.N.N-N.N.N.jar is missing mods.toml file
+     1  ne.mi.fm.lo.mo.ModFileParser/LOADING | Mod file /home/runner/work/rtshop/rtshop/server/libraries/net/minecraftforge/lowcodelanguage/N.N.N-N.N.N/lowcodelanguage-N.N.N-N.N.N.jar is missing mods.toml file
+     1  ne.mi.fm.lo.mo.ModFileParser/LOADING | Mod file /home/runner/work/rtshop/rtshop/server/libraries/net/minecraftforge/mclanguage/N.N.N-N.N.N/mclanguage-N.N.N-N.N.N.jar is missing mods.toml file
+     1  ne.mi.ja.se.JarSelector/ | Attempted to select two dependency jars from JarJar which have the same identification: Mod File:  and Mod File: . Using Mod File: 
+     1  ne.mi.ja.se.JarSelector/ | Attempted to select a dependency jar for JarJar which was passed in as source: invincible. Using Mod File: /home/runner/work/rtshop/rtshop/server/mods/epic-fight-invincib
+     1  ne.mi.ja.se.JarSelector/ | Attempted to select a dependency jar for JarJar which was passed in as source: geckolib. Using Mod File: /home/runner/work/rtshop/rtshop/server/mods/geckolib-forge-N.N.N-
+     1  ne.mi.ja.se.JarSelector/ | Attempted to select a dependency jar for JarJar which was passed in as source: vix. Using Mod File: /home/runner/work/rtshop/rtshop/server/mods/VIX-N.N-N.N.N-all.jar
+     1  ne.mi.ja.se.JarSelector/ | Attempted to select a dependency jar for JarJar which was passed in as source: shield_api. Using Mod File: /home/runner/work/rtshop/rtshop/server/mods/shield_api-forge-N.
+     1  ne.mi.fm.lo.mo.ModFile/ | fdbosses-N.N-N.N.N.jar contains an invalid 'accessTransformers' TOML entry. Should be e.g. accessTransformers = ["META-INF/accesstransformer.cfg", "META-INF/extra_at.cfg"
+     1  ne.mi.fm.lo.mo.ModFile/ | fdlib-N.N.N-N.N.N.jar contains an invalid 'accessTransformers' TOML entry. Should be e.g. accessTransformers = ["META-INF/accesstransformer.cfg", "META-INF/extra_at.cfg"]
+     1  ne.mi.fm.lo.mo.ModFile/ | cinematiccataclysm-N.N.N-N.N.N.jar contains an invalid 'accessTransformers' TOML entry. Should be e.g. accessTransformers = ["META-INF/accesstransformer.cfg", "META-INF/e
+     1  mixin/ | Reference map 'handcrafted-forge-N.N.N-forge-refmap.json' for handcrafted.mixins.json could not be read. If this is a development environment you can ignore this message
+     1  mixin/ | Reference map 'epicfight_animation.refmap.json' for epicfightx.mixins.json could not be read. If this is a development environment you can ignore this message
+     1  mixin/ | Reference map 'cristellib-forge-refmap.json' for cristellib.mixins.json could not be read. If this is a development environment you can ignore this message
+     1  mixin/ | Reference map 'efdualwield_expansion.refmap.json' for efdualwield_expansion.mixins.json could not be read. If this is a development environment you can ignore this messag
+     1  mixin/ | Reference map 'kaleidoscope_tavern.refmap.json' for kaleidoscope_tavern.mixins.json could not be read. If this is a development environment you can ignore this message
+     1  mixin/ | Reference map 'CerbonsAPI-Forge-N.N.N-forge-refmap.json' for cerbons_api.mixins.json could not be read. If this is a development environment you can ignore this message
+     1  mixin/ | Reference map 'smallships-forge-refmap.json' for smallships.mixins.json could not be read. If this is a development environment you can ignore this message
+     1  mixin/ | Error loading class: tschipp/carryon/common/config/ListHandler (java.lang.ClassNotFoundException: tschipp.carryon.common.config.ListHandler)
+     1  mixin/ | @Mixin target tschipp.carryon.common.config.ListHandler was not found tinymultiblocklib.mixins.json:*ListHandlerMixin
+     1  mixin/ | Error loading class: tschipp/carryon/common/carry/PickupHandler (java.lang.ClassNotFoundException: tschipp.carryon.common.carry.PickupHandler)
+     1  mixin/ | @Mixin target tschipp.carryon.common.carry.PickupHandler was not found tinymultiblocklib.mixins.json:*PickupHandlerMixin
+     1  mixin/ | Error loading class: net/minecraft/client/MouseHandler (java.lang.RuntimeException: Attempted to load class net/minecraft/client/MouseHandler for invalid dist DEDICATED_S
+     1  mixin/ | @Mixin target net.minecraft.client.MouseHandler was not found fabric-screen-api-vN.mixins.json:MouseMixin
+     1  mixin/ | Error loading class: net/minecraft/client/gui/screens/Screen (java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist
+     1  mixin/ | @Mixin target net.minecraft.client.gui.screens.Screen was not found fabric-screen-api-vN.mixins.json:ScreenAccessor
+     1  mixin/ | Error loading class: net/minecraft/client/renderer/LevelRenderer (java.lang.RuntimeException: Attempted to load class net/minecraft/client/renderer/LevelRenderer for inva
+     1  mixin/ | @Mixin target net.minecraft.client.renderer.LevelRenderer was not found accessories-common.mixins.json:LevelRendererAccessor
+     1  mixin/ | Error loading class: net/minecraft/server/network/ServerCommonPacketListenerImpl (java.lang.ClassNotFoundException: net.minecraft.server.network.ServerCommonPacketListene
+     1  mixin/ | @Mixin target net.minecraft.server.network.ServerCommonPacketListenerImpl was not found eNmc.mixins.json:ServerCommonPacketListenerImplAccessor
+     1  mixin/ | Error loading class: net/minecraft/client/player/KeyboardInput (java.lang.ClassNotFoundException: net.minecraft.client.player.KeyboardInput)
+     1  mixin/ | @Mixin target net.minecraft.client.player.KeyboardInput was not found fdlib.mixins.json:KeyboardInputMixin
+     1  mixin/ | Error loading class: net/saksolm/monsterexpansion/entity/custom/AbstractLargeMonster (java.lang.ClassNotFoundException: net.saksolm.monsterexpansion.entity.custom.Abstrac
+     1  mixin/ | Error loading class: net/minecraft/client/renderer/entity/EntityRenderDispatcher (java.lang.RuntimeException: Attempted to load class net/minecraft/client/renderer/entity
+     1  mixin/ | @Mixin target net.minecraft.client.renderer.entity.EntityRenderDispatcher was not found smallships-common.mixins.json:*EntityRenderDispatcherMixin
+     1  mixin/ | Error loading class: noobanidus/mods/lootr/config/ConfigManager (java.lang.ClassNotFoundException: noobanidus.mods.lootr.config.ConfigManager)
+     1  mixin/ | @Mixin target noobanidus.mods.lootr.config.ConfigManager was not found quark_integrations.mixins.json:*ConfigManagerMixin
+     1  mixin/ | Static binding violation: PRIVATE @Overwrite method m_N_ in modernfix-modernfix.mixins.json:*TagOrElementLocationMixin cannot reduce visibiliy of PUBLIC target method, vi
+     1  mixin/ | @Final field delegatesByName:Ljava/util/Map; in modernfix-modernfix.mixins.json:*ForgeRegistryMixin should be final
+     1  mixin/ | @Final field delegatesByValue:Ljava/util/Map; in modernfix-modernfix.mixins.json:*ForgeRegistryMixin should be final
+     1  mixin/ | @Inject(@At("INVOKE")) Shift.BY=N on crittersandcompanions.mixins.json:LivingEntityMixin::handler$ceaN$onDie exceeds the maximum allowed value: N. Increase the value of m
+     1  mixin/ | Method overwrite conflict for m_N_ in mixins.irons_spellbooks.json:LecternBlockEntityMixin, previously written by net.mehvahdjukaar.amendments.mixins.LecternBlockEntityMi
+     1  mixin/ | @Inject(@At("INVOKE")) Shift.BY=N on accessories-common.mixins.json:NbtCompoundMixin::handler$zndN$adjustCheckForListVariants exceeds the maximum allowed value: N. Increa
+     1  KubeJS/ | Plugin dev.latvian.mods.kubejs.forge.BuiltinKubeJSForgeClientPlugin does not load on server side, skipping
+     1  KubeJS/ | Plugin dev.latvian.mods.kubejs.integration.forge.gamestages.GameStagesIntegration does not have required mod gamestages loaded, skipping
+     1  minecraft/SynchedEntityData | defineId called for: class net.minecraft.world.entity.player.Player from class yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch
+     1  mixin/ | Static binding violation: PRIVATE @Overwrite method m_N_ in modernfix-modernfix.mixins.json:*TagEntryMixin cannot reduce visibiliy of PUBLIC target method, visibility wil
+     1  ne.ni.ne.NeoBackports/ | Registered data attachment: net.minecraftforge.common.capabilities.Capability@Nbebc without specifying what it can attach to, defaulting to ALL. This might be bad for per
+     1  ne.ni.ne.NeoBackports/ | Registered data attachment: net.minecraftforge.common.capabilities.Capability@NdN without specifying what it can attach to, defaulting to ALL. This might be bad for perfo
+     1  minecraft/SynchedEntityData | defineId called for: class net.minecraft.world.entity.TamableAnimal from class reascer.wom.world.entity.mob.EnderHand
+     1  minecraft/SynchedEntityData | defineId called for: class net.minecraft.world.entity.TamableAnimal from class reascer.wom.world.entity.mob.TargetingHelper
+     1  minecraft/VanillaPackResourcesBuilder | Assets URL 'union:*%N!/assets/.mcassetsroot' uses unexpected schema
+     1  minecraft/VanillaPackResourcesBuilder | Assets URL 'union:*%N!/data/.mcassetsroot' uses unexpected schema
+     1  co.pl.sp.bo.BossEnvironmentCatalog/ | Ignoring boss decoration for mowziesmobs:*: block entities are not supported: minecraft:*; keeping its terrain
+     1  co.pl.sp.bo.BossEnvironmentCatalog/ | Ignoring boss decoration for block_factorys_bosses:*: block entities are not supported: minecraft:*; keeping its terrain
+     1  co.pl.sp.bo.BossEnvironmentCatalog/ | Ignoring boss terrain for block_factorys_bosses:*: unsupported terrain/decoration block: minecraft:*
+     1  epicfight/ | Skill efn:* doesn't exist in the registry.
+     1  epicfight/ | Skill pNnero_ec:* doesn't exist in the registry.
+     1  epicfight/ | Can't find a particle type epicfight:* in invincible:*
+     1  epicfight/ | Item Capability Exception: No item named efn:*
+     1  epicfight/ | Item Capability Exception: No item named epicfight:*
+     1  minecraft/MappedRegistry | Not all defined tags for registry ResourceKey[minecraft:* / minecraft:*] are present in data pack: idas:* idas:* idas:* idas:*
+     1  ModernFix/ | Initial datapack load took N.N s
+     1  minecraft/DedicatedServer | **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+     1  minecraft/DedicatedServer | The server will make no attempt to authenticate usernames. Beware.
+     1  minecraft/DedicatedServer | While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+     1  minecraft/DedicatedServer | To change this, set "online-mode" to "true" in the server.properties file.
+     1  e4mc/ | eNmc running on Dedicated Server; This works, but isn't recommended as eNmc is designed for short-lived LAN servers
+     1  co.rt.RtShop/ | [rtshop] UUID 옮기기: 플레이어 기록을 오프라인 UUID 로 옮겼습니다: UuidTester (파일 이름 N · NBT 파일 N · 글 파일 N · 청크 N (지역 파일 N) · 바꾼 곳 N). 고치기 전의 파일: 월드 폴더의 rtshop_uuid_backup/N-N
+     1  Di.se.di.co.Initializer/ | Distant Horizons: GN Garbage collector detected.
+     1  minecraft/SynchedEntityData | defineId called for: class com.cerbon.bosses_of_mass_destruction.entity.custom.obsidilith.ObsidilithEntity from class com.cerbon.bosses_of_mass_destruction.entity.custom.
+     1  minecraft/SynchedEntityData | defineId called for: class com.cerbon.bosses_of_mass_destruction.entity.util.BaseEntity from class com.cerbon.bosses_of_mass_destruction.entity.custom.void_blossom.hitbox
+     1  co.pl.sp.en.FloorRewards/ | [Spiral Abyss] Ignoring unavailable reward loot table minecraft:* (missing or failed to load). Check the configured ID and data/minecraft/loot_tables/chests/shater.json; 
+     1  co.rt.RtShop/ | [rtshop] 이야기 잠금: 이야기 건축물 N곳이 진행과 상관없이 풀려 있습니다 (mowziesmobs:* mowziesmobs:* mowziesmobs:* mowziesmobs:* …) — 새 땅에 바로 생깁니다. 다시 잠그려면 /rtshop staged relock
+     1  ModernFix/ | Dedicated server took N.N seconds to load
+     1  minecraft/MinecraftServer | Can't keep up! Is the server overloaded? Running Nms or N ticks behind
+
+== by topic (ERROR + WARN)
+    51  mixin
+          e.g. Mixin config betternether.mixins.common.json does not specify "minVersion" property
+          e.g. Mixin config betternether.mixins.client.json does not specify "minVersion" property
+          e.g. Mixin config extralib.mixins.json does not specify "minVersion" property
+          e.g. Mixin config fabric-item-group-api-v1.mixins.json does not specify "minVersion" property
+    10  recipe
+          e.g. Recipe starcatcher:jungle_tackle_box_boat has a result with an 'id' field, probably caused by using Itemstack.CODEC. Please use BackportCodecs.ITEM_STACK_RECIPE codec or change the field to 'item' so 
+          e.g. Recipe starcatcher:bamboo_tackle_box_boat has a result with an 'id' field, probably caused by using Itemstack.CODEC. Please use BackportCodecs.ITEM_STACK_RECIPE codec or change the field to 'item' so 
+          e.g. Recipe starcatcher:dark_oak_tackle_box_boat has a result with an 'id' field, probably caused by using Itemstack.CODEC. Please use BackportCodecs.ITEM_STACK_RECIPE codec or change the field to 'item' s
+          e.g. Recipe starcatcher:cherry_tackle_box_boat has a result with an 'id' field, probably caused by using Itemstack.CODEC. Please use BackportCodecs.ITEM_STACK_RECIPE codec or change the field to 'item' so 
+    11  loot table
+          e.g. Couldn't parse element loot_tables:idas:chests/dread_citadel/dread_citadel
+          e.g. Couldn't parse element loot_tables:idas:chests/enchantingtower/enchantingtower_basic_ars
+          e.g. Couldn't parse element loot_tables:idas:chests/dread_citadel/dread_citadel_throne
+          e.g. Couldn't parse element loot_tables:idas:chests/haunted_manor/if_haunted_manor
+     0  advancement
+     4  tag
+          e.g. Couldn't load tag idas:has_structure/byg_redwood_biomes as it is missing following references: byg:redwood_thicket (from idas_forge-1.13.0+1.20.1.jar)
+          e.g. Couldn't load tag idas:has_structure/bopmohogany_biomes as it is missing following references: biomesoplenty:rainforest (from idas_forge-1.13.0+1.20.1.jar)
+          e.g. Couldn't load tag idas:has_structure/bygmohogany_biomes as it is missing following references: byg:tropical_rainforest (from idas_forge-1.13.0+1.20.1.jar)
+          e.g. Couldn't load tag idas:has_structure/bopredwood_biomes as it is missing following references: biomesoplenty:redwood_forest (from idas_forge-1.13.0+1.20.1.jar)
+     0  missing texture
+     0  missing model
+     0  sound
+    15  lang / translation
+          e.g. Mod file /home/runner/work/rtshop/rtshop/server/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.4.29/javafmllanguage-1.20.1-47.4.29.jar is missing mods.toml file
+          e.g. Mod file /home/runner/work/rtshop/rtshop/server/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.4.29/lowcodelanguage-1.20.1-47.4.29.jar is missing mods.toml file
+          e.g. Mod file /home/runner/work/rtshop/rtshop/server/libraries/net/minecraftforge/mclanguage/1.20.1-47.4.29/mclanguage-1.20.1-47.4.29.jar is missing mods.toml file
+          e.g. Error loading class: tschipp/carryon/common/config/ListHandler (java.lang.ClassNotFoundException: tschipp.carryon.common.config.ListHandler)
+     1  can't keep up
+          e.g. Can't keep up! Is the server overloaded? Running 2226ms or 44 ticks behind
+    26  exception
+          e.g. Error loading class: tschipp/carryon/common/config/ListHandler (java.lang.ClassNotFoundException: tschipp.carryon.common.config.ListHandler)
+          e.g. Error loading class: tschipp/carryon/common/carry/PickupHandler (java.lang.ClassNotFoundException: tschipp.carryon.common.carry.PickupHandler)
+          e.g. Error loading class: net/minecraft/client/MouseHandler (java.lang.RuntimeException: Attempted to load class net/minecraft/client/MouseHandler for invalid dist DEDICATED_SERVER)
+          e.g. Error loading class: net/minecraft/client/gui/screens/Screen (java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER)
+     0  registry / missing
+     2  network / packet
+          e.g. Error loading class: net/minecraft/server/network/ServerCommonPacketListenerImpl (java.lang.ClassNotFoundException: net.minecraft.server.network.ServerCommonPacketListenerImpl)
+          e.g. @Mixin target net.minecraft.server.network.ServerCommonPacketListenerImpl was not found e4mc.mixins.json:ServerCommonPacketListenerImplAccessor

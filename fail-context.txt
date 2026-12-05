@@ -1,0 +1,27 @@
+11279-[13:44:50] [Render thread/INFO]: [rtshop-clienttest] PASS  3.63 npc looks are cheap to draw: a figure sends at most a few hundred quads, and the faces turned away from the camera are skipped  [116 sent / 93 skipped]
+11280-[13:44:50] [Render thread/INFO]: [rtshop-clienttest] PASS  3.64 npc name tags are drawn only up close: within the set distance yes, beyond it no (0 = as far as before, never past 64 blocks), and the NPCs standing right here have theirs  [16 drawn=303 skipped=0]
+11281-[13:44:51] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 5022ms or 100 ticks behind
+11282-[13:44:51] [Render thread/INFO]: [rtshop-clienttest] PASS  3.61 boss camera: during a boss entrance the camera leaves the player's eyes and stands near the boss  [true spiral (9.611843144526096, 125.45202057516052, 5.347105932569109)]
+11283-[13:44:53] [Worker-Main-1/WARN]: Integrated API: Empty or nonexistent pool: idas:ancient_mines/ancient_mines_entrance2 which is being called from not a SinglePoolElement class
+11284-[13:44:54] [Worker-Main-1/WARN]: Integrated API: Empty or nonexistent pool: idas:ancient_mines/ancient_mines_entrance2 which is being called from not a SinglePoolElement class
+11285-[13:44:56] [Render thread/INFO]: [rtshop-clienttest] PASS  3.61 boss camera: when the entrance ends the camera is back in the player's eyes  [LocalPlayer['Dev'/498, l='ClientLevel', x=7.70, y=124.00, z=1.50]]
+11286-[13:44:58] [Worker-Main-1/WARN]: Integrated API: Empty or nonexistent pool: idas:ancient_mines/ancient_mines_entrance2 which is being called from not a SinglePoolElement class
+11287-[13:44:58] [Render thread/INFO]: [rtshop-clienttest] PASS  3.71 boss entrance can be skipped (key 'skip scene', Enter by default): it was skippable, the skip took  [true skips 1 cam false key Enter]
+11288-[13:45:04] [Worker-Main-1/WARN]: Integrated API: Empty or nonexistent pool: idas:ancient_mines/ancient_mines_entrance2 which is being called from not a SinglePoolElement class
+11289-[13:45:09] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2007ms or 40 ticks behind
+11290-[13:45:09] [Render thread/INFO]: [rtshop-clienttest] PASS  3.71 npc looks move: arms and legs are their own parts (a skirt or long coat keeps the legs still), walking swings arms against legs, standing sways the arms a little  [[101, 163, 28, 34, 0, 0] [100, 72, 12, 6, 26, 32] legs [-0.49180707, 0.49180707, 0.07486542, 0.627426, -0.627426, 0.0, 0.0] skirt [-0.49180707, 0.49180707, 0.07486542
+11291:[13:45:09] [Render thread/INFO]: [rtshop-clienttest] FAIL  3.71 a companion (Isabel) wears her own look instead of a villager's  [2932 look 'isabel' drawn 0]
+--
+11308-[13:45:20] [Render thread/INFO]: [rtshop-clienttest] PASS  3.72 stocks: the price board (block, command, certificate) only shows prices  [com.rtshop.client.StockScreen@3b9434b3]
+11309-[13:45:20] [Render thread/INFO]: [System] [CHAT] FPS 진단을 5초 동안 합니다. 평소처럼 움직이세요 (FPS 가 떨어지는 곳이면 더 좋습니다).
+11310-[13:45:26] [Render thread/INFO]: [System] [CHAT] FPS 진단: 평균 2 · 가장 낮음 2 · 그래픽 카드 기다림 1% · 시간을 많이 쓴 모드: DistantHorizons 85%, mixin:iris 6%, punchy 1%, tacz 1%, embeddium 1%
+11311-[13:45:26] [Render thread/INFO]: [System] [CHAT] 결과 파일: 게임 폴더의 rtshop-fpscheck-20261205-134526.txt (이 파일을 보내 주세요)
+11312-[13:45:29] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 5150ms or 103 ticks behind
+11313-[13:45:30] [Render thread/INFO]: [rtshop-clienttest] PASS  3.73 /fpscheck samples the render thread for a few seconds and writes a report (FPS, GPU wait, time by mod) into the game folder  [52 lines · /home/runner/work/rtshop/rtshop/client/rtshop-fpscheck-20261205-134526.txt · RT Shop FPS check · 2026-12-05 13:45:26 · RT Shop 3.94.18 · mods 214
+11314-GPU: llvmpipe (LLVM 22.1.2, 256 bits) · Mesa · OpenGL 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1
+11315-CPU 코어 4 · Java 17.0.21.1 · 메모리 5657 / 9216 MB
+11316-화면 1280x720 · 렌더 거리 2 (실제 2) · 시뮬레이션 5 · 그래픽 fast · 최대 FPS 30 · 수직 동기화 true · 구름 O]
+11317-[13:45:31] [Render thread/INFO]: [System] [CHAT] [시세판] 새 길이 닦인다는 소문 — 토지 조합 +3.9%
+11318-[13:45:31] [Render thread/INFO]: [rtshop-clienttest] PASS  3.76 the exchange window shows a forged certificate exactly like a real one (two clean rows), the exposed one in red, and a [Check] button for the seal check  [[2, 1] check true]
+11319-[13:45:32] [Render thread/INFO]: [rtshop-clienttest] PASS  3.76 an exposed forgery says so in its name and tooltip (others show nothing)  [ | 위조 증서 · 어업 조합 10주 | 일련번호 No. 000006 | 발행 12-06 · 산 값 한 주 396 G | 위조 판명 — 거래소가 밝힘]
+11320:[13:45:45] [Render thread/INFO]: [rtshop-clienttest] FAIL  3.77 while Isabel is taken in the story she is not drawn on that player's screen (no figure, no name), and she is back once Ignis sleeps  [2943 look '_absent' skipped 0 → back 'isabel']

@@ -1,0 +1,16 @@
+1791:[13:25:52] [Server thread/INFO] [co.rt.RtShop/]: [rtshop] UUID 옮기기: 화이트리스트 · OP 목록 2개를 오프라인 UUID 로 맞췄습니다.
+1792:[13:25:52] [Server thread/INFO] [co.rt.RtShop/]: [rtshop] UUID 옮기기: online-mode=false → 1명의 기록을 오프라인 UUID 로 옮깁니다. 백업: /home/runner/work/rtshop/rtshop/server/world/rtshop_uuid_backup/20261205-132552
+1804:[13:25:52] [Server thread/INFO] [co.rt.RtShop/]: [rtshop] UUID 옮기기: 청크 파일 25/105 …
+1805:[13:25:52] [Server thread/INFO] [co.rt.RtShop/]: [rtshop] UUID 옮기기: 청크 파일 50/105 …
+1806:[13:25:52] [Server thread/INFO] [co.rt.RtShop/]: [rtshop] UUID 옮기기: 청크 파일 75/105 …
+1815:[13:25:52] [Server thread/INFO] [co.rt.RtShop/]: [rtshop] UUID 옮기기: 청크 파일 100/105 …
+1816:[13:25:52] [Server thread/INFO] [co.rt.RtShop/]: [rtshop] UUID 옮기기 끝: [UuidTester] — 파일 이름 3 · NBT 파일 2 · 글 파일 0 · 청크 0 (지역 파일 0) · 바꾼 곳 4
+1817:[13:25:52] [Server thread/WARN] [co.rt.RtShop/]: [rtshop] UUID 옮기기: 플레이어 기록을 오프라인 UUID 로 옮겼습니다: UuidTester (파일 이름 3 · NBT 파일 2 · 글 파일 0 · 청크 0 (지역 파일 0) · 바꾼 곳 4). 고치기 전의 파일: 월드 폴더의 rtshop_uuid_backup/20261205-132552
+PASS  playerdata moved to the offline UUID
+PASS  the player file holds the offline UUID inside
+PASS  advancements and stats moved
+PASS  the data file holds the offline UUID (ints, text, key)
+PASS  whitelist.json and ops.json name the offline UUID
+PASS  the files as they were are kept in rtshop_uuid_backup
+PASS  uuid_migrate.json remembers the pair
+PASS  the server started after moving the records
