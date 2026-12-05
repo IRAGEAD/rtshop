@@ -93,7 +93,6 @@ public final class RangedBalance {
     /** 아이템 → 피해 (이 모드팩에 있는 것만). 설정을 읽을 때마다 다시 만든다. */
     private static volatile Map<Item, Double> byItem;
     private static volatile Attribute attr;
-    private static volatile boolean attrLooked;
     public static volatile int replaced;
 
     public static Path path() {
@@ -142,16 +141,17 @@ public final class RangedBalance {
         return c;
     }
 
+    /** 활 무기 API 의 원거리 피해 능력치 (없으면 null — 찾은 것만 기억한다: 능력치가 등록되기 전에 불려도 나중에 다시 찾게). */
     static Attribute attribute() {
-        if (!attrLooked) {
-            try {
-                attr = ForgeRegistries.ATTRIBUTES.getValue(DAMAGE);
-            } catch (Throwable ignored) {
-                attr = null;
-            }
-            attrLooked = true;
+        Attribute a = attr;
+        if (a != null) return a;
+        try {
+            a = ForgeRegistries.ATTRIBUTES.getValue(DAMAGE);
+        } catch (Throwable ignored) {
+            a = null;
         }
-        return attr;
+        if (a != null) attr = a;
+        return a;
     }
 
     static Map<Item, Double> byItem() {
