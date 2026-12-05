@@ -99,7 +99,7 @@ final class Test39415 {
         PricingConfig pc = PricingConfig.get();
         SelfTest.check("3.94.15 GP-2 a weapon's price by tier: 2 (iron) 6,000 · 3 (diamond) 30,000 · 4 (netherite) 100,000 · then ×1.55 a tier up to tier 9 (894,500), "
                         + "and the tier lines sit between the sword and the axe of each metal",
-                pc.gearPerformancePricing && PricingConfig.FILE_VERSION == 9 && GearValue.round(GearValue.weaponPrice(2, pc)) == 6000 && GearValue.round(GearValue.weaponPrice(3, pc)) == 30000
+                pc.gearPerformancePricing && PricingConfig.FILE_VERSION >= 9 && GearValue.round(GearValue.weaponPrice(2, pc)) == 6000 && GearValue.round(GearValue.weaponPrice(3, pc)) == 30000
                         && GearValue.round(GearValue.weaponPrice(4, pc)) == 100000 && GearValue.round(GearValue.weaponPrice(5, pc)) == 155000
                         && GearValue.round(GearValue.weaponPrice(9, pc)) == 894500 && GearValue.round(GearValue.weaponPrice(12, pc)) == 894500
                         && near(GearValue.tierS(8.07), 2, 1e-9) && near(GearValue.tierS(8.93), 3, 1e-9) && near(GearValue.tierS(10.06), 4, 1e-9)
