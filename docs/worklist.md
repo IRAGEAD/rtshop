@@ -1911,3 +1911,4 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   까닭: 3.75 부터 받은 표시를 몸(ForgeData 의 rtshop_notebook_given)에만 적었는데, 죽어서 되살아나거나 엔드에서 나오면 새 몸으로 옮겨지지 않는다 (Forge 는 PlayerPersisted 만 옮김).
   수첩을 가방이 아닌 곳(상자 등)에 두면 그 뒤 들어올 때마다 다시 받음. 고침 (3.94.17): 안내서처럼 세계 장부(rtshop_codex)에 사람마다 notebook 을 적고,
   이 칸이 없던 예전 저장은 안내서를 받은 사람이면 받은 것으로 (업데이트 뒤 한 권 더 받는 일 없게). 시험 Test39417.
+- 3.94.17 배포 (12-05 17:0x, main · v5 = 7a1b28af): 시험 — 기본 ALL PASS · 모드팩 서버 ALL PASS. 다음 가지는 v5-next68.
