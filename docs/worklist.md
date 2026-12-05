@@ -1891,3 +1891,5 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   (앞서 알린 배포 시각 12:50 은 시각을 잘못 본 것 — 고름 시각도 07:4x · 08:4x 로 고침.)
 - 3.94.15 만듦 (12-05 09:1x): BM-1 · BW-1 (`rules.RangedBalance`, config/rtshop/ranged.json) · GP-1/GP-2 (`shop.GearValue` · `ShopLoader.applyPerformancePricing` · `ItemPolicy.CraftView`, pricing.json 9판).
   고른 시안에서 하나 더: 성능으로 잴 수 없는 것 — Arsenal 마법 지팡이 10종(성능이 주문 위력) · 배낭(방어 0) · 특수 활(자동 장전 쇠뇌 · Air Malachite · 새총) — 은 지금 값 그대로 (바꾸려면 시안을 보이고 고른 뒤).
+  시험에서 고친 것: 처음 읽을 때 남은 막힌 조합법의 원가로 「재료보다 비싸게 사 줌」에 잡히던 것 (성능 값 장비는 만들 수 없으니 견주지 않음) ·
+  Archers 네더라이트 순찰자 갑옷이 녹이면 파편(1,500)이 되는데 팔면 1,060 — 녹여 나오는 것의 값까지 팔 때 값을 올림 · Iron's 갑옷 · 검처럼 주문 칸 꼬리표를 붙여 파는 것도 성능 값 (시안과 같게).

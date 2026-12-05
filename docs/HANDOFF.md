@@ -150,6 +150,9 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   인 것의 사는 값을 성능 값으로, 팔 때 = 최종 사는 값 × 0.20 (모드 배수 WoM ×5 는 곱하고 gearRaise 는 안 함). 편집기 exact · exactPrice · 상점 파일 값 · autoMarkup · 마법 능력치 무기 · 방어 0 착용품 · 특수 활은 그대로
   (Loaded.perfPrices · perfSkipped, Price.perfPriced · perfBasis · perfBefore, gear.tsv 의 perf · perfBefore · perfBasis 칸). 설정 pricing.json 9판: gearPerformancePricing · gearTier* · gearArmorSet · gearSellRatio.
   GearReport: 활을 쏘기 전 쏘는 사람의 움직임을 0 으로 (앞선 폭발로 밀린 속도 15 가 화살에 더해져 6배로 보이던 것), 다 당긴 틱 = 기본 피해 × 속도(이어지는 값)의 97%.
+  덧붙인 것: 모드가 꼬리표를 붙여 파는 장비(Iron's 주문 칸 · 옷 모양)도 성능 값 (`ShopLoader.perfStackOk` — 마법 부여 · AttributeModifiers · rtshop* 꼬리표는 그대로), perfPrices 는 값 키(key) 로.
+  성능 값 장비는 craftCapTarget 이 아님 (처음 읽을 때의 조합법 목록에 아직 남은 막힌 조합법의 원가로 CP-1 · 「재료보다 비싸게 사 줌」 점검에 잡히던 것).
+  `applyPerfSellFloor`: 성능 값 장비 하나만 넣는 게임 안 조합법(Archers 네더라이트 순찰자 갑옷 → 네더라이트 파편 녹이기)이 있으면 팔 때 값 ≥ 나오는 것의 매입가 합 (경제 점검 C).
 - **(12-05 새벽) 3.94.14 — CR-1 멈춤 까닭 두 가지 고침** (worklist 「12-04 밤 요청」, 작업 가지 v5-next64, 시험 Test39414 · ClientSelfTest2 끝 · ClientSelfTest 조합법 편집기).
   사용자 23:21 rtshop-freeze.log + 게임 latest.log → ① 11~15초 멈춤 5번이 모두 상점 편집 화면(ShopEditScreen 4 · ChatScreen 1)에서: `ShopServer.reload` 가
   `RecipeRules.applyAndSync`(→ PlayerList.reloadResources) 와 `ItemPolicy.afterShops`(→ reloadResources) 로 데이터팩 동기화를 두 번 → 접속한 모든 게임이 JEI 를 두 번 처음부터 다시 켬
