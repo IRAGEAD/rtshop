@@ -276,16 +276,21 @@ public final class Codex {
         public final Map<String, Integer> kills = new LinkedHashMap<>();
         public final Map<String, Long> first = new LinkedHashMap<>();
         public boolean given, guideGiven;
+        /**
+         * 3.94.17 (SN-1): 조사 수첩을 받았나. 예전에는 몸(ForgeData)에만 적어 죽거나 엔드에서 나오면 지워져 다음에 들어올 때 또 받았다.
+         * 이 장부가 없던 저장(3.94.16 이전)은 안내서를 받은 사람이면 받은 것으로 (3.75 부터 들어올 때 한 권씩 줬다).
+         */
+        public boolean notebookGiven;
     }
 
     public static class Data extends SavedData {
         final Map<UUID, Rec> recs = new HashMap<>();
 
-        Rec of(UUID id) {
+        public Rec of(UUID id) {
             return recs.computeIfAbsent(id, k -> new Rec());
         }
 
-        static Data load(CompoundTag t) {
+        public static Data load(CompoundTag t) {
             Data d = new Data();
             ListTag ps = t.getList("players", Tag.TAG_COMPOUND);
             for (int i = 0; i < ps.size(); i++) {
@@ -298,6 +303,7 @@ public final class Codex {
                 for (String key : f.getAllKeys()) r.first.put(key, f.getLong(key));
                 r.given = c.getBoolean("given");
                 r.guideGiven = c.getBoolean("guide");
+                r.notebookGiven = c.contains("notebook") ? c.getBoolean("notebook") : r.guideGiven;
                 d.recs.put(c.getUUID("id"), r);
             }
             return d;
@@ -322,6 +328,7 @@ public final class Codex {
                 c.put("first", f);
                 c.putBoolean("given", r.given);
                 c.putBoolean("guide", r.guideGiven);
+                c.putBoolean("notebook", r.notebookGiven);
                 ps.add(c);
             }
             t.put("players", ps);

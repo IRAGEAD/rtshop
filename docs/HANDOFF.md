@@ -144,6 +144,9 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(12-05 오후) 3.94.17 — SN-1 조사 수첩은 처음 한 번만** (worklist 「12-05 오후 요청」, 작업 가지 v5-next67, 시험 Test39417).
+  `Guide.giveNotebook`: 받았는지를 `Codex.Rec.notebookGiven` (세계 장부 rtshop_codex 의 "notebook") 에 — 몸의 ForgeData 표시(rtshop_notebook_given)는 죽거나 엔드에서 나오면
+  사라져 들어올 때마다 다시 줬다. 예전 표시는 읽기만 (있으면 받은 것), "notebook" 칸이 없던 저장은 guide 를 받은 사람이면 받은 것.
 - **(12-05 낮) 3.94.16 — GP-4 한 방이 센 느린 무기는 싸게** (worklist 「12-05 낮 요청」, 작업 가지 v5-next66, 시험 Test39416).
   고름 「느린 만큼 낮추되 네더라이트와 같은 고급 재료는 그래도 가격이 좀 있게」: `GearValue.meleeValue` — 검(gearSlowSpeed 1.6)보다 느리면 S × √(속도 ÷ 1.6) (초당 피해 기준, 단계 기준선 8.07 · 8.93 · 10.06 은 그대로),
   `premium` (ID 에 gearPremiumWords netherite · ruby · aeternium) 이고 느려서 값이 내려간 무기는 max(새 값, min(3.94.15 값, gearTierNetherite)). 검 속도 이상 · 활 · 방어구는 그대로. pricing.json 10판.

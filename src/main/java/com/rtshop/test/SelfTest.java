@@ -183,7 +183,7 @@ public final class SelfTest {
         // W-3: 조사 수첩도 도감 · 안내서처럼 아이템 (한 번 받고, 잡화점에서 다시 산다)
         for (int i = 0; i < a.getInventory().getContainerSize(); i++)
             if (a.getInventory().getItem(i).is(ModItems.SURVEY_NOTEBOOK.get())) a.getInventory().setItem(i, ItemStack.EMPTY);
-        a.getPersistentData().remove(com.rtshop.story.Guide.NOTEBOOK_TAG);
+        com.rtshop.story.Guide.forgetNotebookForTest(a);
         boolean nbGiven = com.rtshop.story.Guide.giveNotebook(a) && a.getInventory().contains(new ItemStack(ModItems.SURVEY_NOTEBOOK.get()));
         boolean nbOnce = !com.rtshop.story.Guide.giveNotebook(a);
         ShopData general375 = ShopServer.shops().get("general");
@@ -1787,6 +1787,11 @@ public final class SelfTest {
             Test39416.run(server, level, a);
         } catch (Throwable t) {
             crash("3.94.16", t);
+        }
+        try {
+            Test39417.run(server, level, a);
+        } catch (Throwable t) {
+            crash("3.94.17", t);
         }
         try {
             cleanup(server, level, a, b, gx, y, gz);

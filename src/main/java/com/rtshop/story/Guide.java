@@ -149,15 +149,38 @@ public final class Guide {
         giveNotebook(p);
     }
 
+    /** 예전(3.75~3.94.16)에 몸(ForgeData)에 적던 표시 — 죽거나 엔드에서 나오면 지워진다. 지금은 읽기만 (있으면 받은 것). */
     public static final String NOTEBOOK_TAG = "rtshop_notebook_given";
 
-    /** 조사 수첩을 아직 받지 않았으면 한 권. 줬으면 true. */
+    /**
+     * 조사 수첩을 아직 받지 않았으면 한 권. 줬으면 true.
+     * 3.94.17 (SN-1, 사용자 12-05 16:29 "첫 1회 이후에도 게임에 참가할 때 마다 조사 수첩이 새로 인벤토리에 지급되는 오류"):
+     * 받았는지는 안내서와 같은 세계 장부(도감 rtshop_codex)에 사람마다 적는다 — 몸에 적던 표시는 죽어서 되살아나거나 엔드에서 나오면
+     * 새 몸으로 옮겨지지 않아, 수첩을 상자에 두고 다니던 사람은 그 뒤 들어올 때 또 받았다.
+     */
     public static boolean giveNotebook(ServerPlayer p) {
-        if (p.getPersistentData().getBoolean(NOTEBOOK_TAG)) return false;
-        p.getPersistentData().putBoolean(NOTEBOOK_TAG, true);
+        Codex.Data d = Codex.data(p.server);
+        Codex.Rec r = d.of(p.getUUID());
+        if (r.notebookGiven || p.getPersistentData().getBoolean(NOTEBOOK_TAG)) {
+            if (!r.notebookGiven) {
+                r.notebookGiven = true;
+                d.setDirty();
+            }
+            return false;
+        }
+        r.notebookGiven = true;
+        d.setDirty();
         ItemStack book = new ItemStack(com.rtshop.item.ModItems.SURVEY_NOTEBOOK.get());
         if (p.getInventory().contains(book)) return false;
         if (!p.getInventory().add(book)) p.drop(book, false);
         return true;
+    }
+
+    /** 점검용: 받은 기록을 지운다 (장부 · 예전 표시 모두). */
+    public static void forgetNotebookForTest(ServerPlayer p) {
+        Codex.Data d = Codex.data(p.server);
+        d.of(p.getUUID()).notebookGiven = false;
+        d.setDirty();
+        p.getPersistentData().remove(NOTEBOOK_TAG);
     }
 }
