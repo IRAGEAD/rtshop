@@ -3951,10 +3951,13 @@ public final class SelfTest {
             ShopData tb = trial.shops.get("blacksmith");
             ShopLoader.Price swordNow = trial.prices.get("minecraft:diamond_sword");
             // 3.80: 값 배수(x3)와 무기 · 장비 값 올리기(다이아 검은 x2)가 겹치면 큰 쪽만 — 올리기 전 값의 3배
-            check("a shop ban removes the item from every NPC shop (arrows), and a price factor multiplies the shop price (diamond sword x3, the larger of it and the gear raise)",
+            // 3.94.15 (GP-2): 바닐라 장비까지 막도록 넓히면 다이아 검은 만들 수 없어 바탕 값이 성능 값 (26,050) — 배수 ×3 은 그 위에
+            double base380 = swordNow != null && swordNow.perfPriced ? trial.perfPrices.getOrDefault("minecraft:diamond_sword", 0) : swordBase;
+            check("a shop ban removes the item from every NPC shop (arrows), and a price factor multiplies the shop price (diamond sword x3, the larger of it and the gear raise; "
+                            + "3.94.15: on its performance price when it can't be crafted)",
                     tb != null && findEntry(tb, e -> e.stack.is(Items.ARROW)) < 0 && findEntry(tb, e -> e.stack.is(Items.SPECTRAL_ARROW)) >= 0
-                            && swordNow != null && swordBase > 0 && Math.abs(swordNow.price - swordBase * 3.0) <= swordBase * 0.1,
-                    swordBase + " -> " + (swordNow == null ? "missing" : swordNow.price) + " skipped " + com.rtshop.rules.ItemPolicy.skippedForTest());
+                            && swordNow != null && base380 > 0 && Math.abs(swordNow.price - base380 * 3.0) <= base380 * 0.1,
+                    swordBase + " (perf " + base380 + ") -> " + (swordNow == null ? "missing" : swordNow.price) + " skipped " + com.rtshop.rules.ItemPolicy.skippedForTest());
             net.minecraft.world.item.crafting.RecipeManager prm = server.getRecipeManager();
             check("gear listed in a shop cannot be crafted (iron sword, with the rule widened to vanilla), a kept item still can (iron pickaxe), ordinary things too (bread), a banned recipe is gone (TNT)",
                     prm.byKey(new ResourceLocation("minecraft:iron_sword")).isEmpty() && prm.byKey(new ResourceLocation("minecraft:iron_pickaxe")).isPresent()

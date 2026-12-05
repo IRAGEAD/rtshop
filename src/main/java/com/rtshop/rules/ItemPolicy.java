@@ -1030,6 +1030,78 @@ public final class ItemPolicy {
         return recipeReason(recipe, output) != null;
     }
 
+    /**
+     * 3.94.15 (GP-2, 사용자 12-05 03:43 "제작이 막혀있는 무기나 장비들은 가격 책정 기준을 … 성능에 따라"): 값 계산 한 번 동안 쓰는 「플레이어가 만들 수 있는가」.
+     * 상점을 읽는 중에는 게임의 조합법이 아직 지난 상태일 수 있어, 원래 조합법(데이터팩)에 조합법 규칙(끈 것 · 직접 만든 것)과 아이템 규칙을 다시 대어 본다.
+     */
+    public static final class CraftView {
+        /** 규칙이 끄지 않은 원래 조합법의 결과 (통째로 막은 모드의 조합법은 뺌). */
+        final Set<Item> made = new HashSet<>();
+        /** 직접 만든 조합법(편집기)의 결과 — 아이템 규칙과 상관없이 만들 수 있다. */
+        final Set<Item> custom = new HashSet<>();
+        /** 서버가 있어 조합법을 셀 수 있었나 (없으면 조합법 유무는 보지 않는다). */
+        public final boolean known;
+
+        CraftView(boolean known) {
+            this.known = known;
+        }
+
+        /**
+         * 상점에서 파는 이 장비를 플레이어가 만들 수 없는가 (조합법이 막혔거나 아예 없음). 상점에 오른 장비라 「상점 · 뽑기에 오른 장비」(listed) 규칙에 든다고 보고 셈한다
+         * (서버를 켜고 처음 읽을 때도 다시 읽을 때와 같게). 납품 해금으로 조합법을 여는 장비(craftGatedNow)는 만들 수 있는 것으로 친다.
+         */
+        public boolean blocked(Item item, Set<Item> craftGatedNow) {
+            if (item == null || item == Items.AIR) return false;
+            ResourceLocation id = id(item);
+            if (id == null) return false;
+            if (custom.contains(item)) return false;
+            if (known && !made.contains(item)) return true;   // 만드는 조합법이 없거나 규칙이 모두 껐다
+            State s = st();
+            if (!s.c.enabled) return false;
+            try {
+                if (extreme(new ItemStack(item))) return true;
+            } catch (Throwable ignored) {
+            }
+            if (s.keep.hit(id)) return false;
+            if (s.recipeBan.hit(id)) return true;
+            if (s.boss.contains(item)) return false;
+            if (craftGatedNow != null && craftGatedNow.contains(item)) return false;
+            if (s.c.recipeBanStaffs && staff(item)) return true;
+            if (ours(id) || (vanilla(id) && !s.c.vanillaGearToo)) return false;
+            if (s.c.recipeBanListedGear && gear(item)) return true;
+            return s.c.modGearShopOnly && gear(item) && !(s.c.shopBannedKeepOwnWays && s.shopBan.hit(id));
+        }
+    }
+
+    public static CraftView craftView(MinecraftServer server) {
+        CraftView v = new CraftView(server != null);
+        if (server == null) return v;
+        State s = st();
+        RecipeRules.Rules rules = RecipeRules.get();
+        for (Recipe<?> r : RecipeRules.originals(server)) {
+            try {
+                if (rules.custom.containsKey(r.getId().toString())) continue;
+                if (s.c.enabled && s.c.recipeBanMods.contains(r.getId().getNamespace())) continue;
+                ResourceLocation made = RecipeRules.outputId(r, server);
+                if (made == null || RecipeRules.disabled(rules, r.getId(), made)) continue;
+                Item it = ForgeRegistries.ITEMS.getValue(made);
+                if (it != null && it != Items.AIR) v.made.add(it);
+            } catch (Throwable ignored) {
+            }
+        }
+        for (String k : rules.custom.keySet()) {
+            try {
+                if (rules.disabled.contains(k)) continue;
+                Recipe<?> r = server.getRecipeManager().byKey(new ResourceLocation(k)).orElse(null);
+                ResourceLocation made = r == null ? null : RecipeRules.outputId(r, server);
+                Item it = made == null ? null : ForgeRegistries.ITEMS.getValue(made);
+                if (it != null && it != Items.AIR) v.custom.add(it);
+            } catch (Throwable ignored) {
+            }
+        }
+        return v;
+    }
+
     // ------------------------------------------------------------------ 셈
 
     /** 보스 아이템을 셈한다 (상점을 읽기 전에). */

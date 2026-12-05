@@ -117,6 +117,19 @@ public final class PricingConfig {
      */
     public boolean feastServingPricing = true;
     public final Map<String, String> feastServings = new LinkedHashMap<>(Map.of("brewinandchewin:fiery_fondue_pot", "brewinandchewin:fiery_fondue*3 +minecraft:bowl -minecraft:cauldron -minecraft:bone"));
+    /**
+     * 3.94.15 (GP-2, 사용자 12-05 03:43 "제작이 막혀있는 무기나 장비들은 가격 책정 기준을 제작 재료나 어려운 정도가 아닌 성능에 따라" → 고른 것 「지금 수준」):
+     * 플레이어가 만들 수 없는(조합법이 막혔거나 없는) 무기 · 방어구 · 활은 성능 단계로 값을 매긴다 (GearValue). false = 예전처럼 재료 · 조합법 값.
+     */
+    public boolean gearPerformancePricing = true;
+    /** 단계 2 (철급) · 3 (다이아급) · 4 (네더라이트급) 무기 한 자루 값. 단계 사이는 곱셈으로 잇는다. */
+    public double gearTierIron = 6000, gearTierDiamond = 30000, gearTierNetherite = 100000;
+    /** 네더라이트급 위로 한 단계마다 × 이 값 · 철급 아래로 한 단계마다 ÷ gearTierBelow · 단계 상한. */
+    public double gearTierStep = 1.55, gearTierBelow = 3, gearTierMax = 9;
+    /** 방어구 한 벌 = 같은 단계 무기 값 × 이 값 (조각은 부위 몫: 머리 · 발 15% · 몸 40% · 다리 30%). */
+    public double gearArmorSet = 2.0;
+    /** 성능으로 값을 매긴 장비를 상점에 팔 때 받는 몫 (사는 값의 20%). */
+    public double gearSellRatio = 0.20;
     /** 요리 재료인데 어느 상점에서도 팔지 않는 농산물·식재료를 식품 상인에 자동으로 올린다. */
     public boolean autoListFoodIngredients = true;
     /** 자동으로 올린 재료 중 값을 알 수 없는(먹을 수 없는) 것의 판매가. 먹을 수 있는 것은 포만감 공식 가격 × 2. */
@@ -140,8 +153,9 @@ public final class PricingConfig {
     public double fishBaseMultiplier = 1.7;
     /** pricing.json 의 판: 2 = 3.67.0 (물고기 매입가 85%). 3 = 3.88 (경제 A · B · C 설정을 파일에 적음). */
     /** 5 (3.94.7 CK-5 · GA-5): dishBonusCap 50 → 100 (옛 기본값일 때만), instantSellCap · typicalIngredients 를 적음. 6 (3.94.8 EC-1): noBonusItems 를 적음.
-     *  8 (3.94.13 CK-7): cookEvenCrafting · priceSameAs · failedDishes · feastServingPricing · feastServings 를 적음. */
-    public static final int FILE_VERSION = 8;
+     *  8 (3.94.13 CK-7): cookEvenCrafting · priceSameAs · failedDishes · feastServingPricing · feastServings 를 적음.
+     *  9 (3.94.15 GP-2): gearPerformancePricing · gearTier* · gearArmorSet · gearSellRatio 를 적음. */
+    public static final int FILE_VERSION = 9;
     /** 3.94.10 (BC-1): Brewin' And Chewin' 의 술통 발효 조합법 종류. */
     public static final String KEG = "brewinandchewin:fermenting";
     /** 통에서 익히는 술의 마진 · 수고비 (3.94.5 부터. 그 앞은 0.15 · 50). */
@@ -304,6 +318,31 @@ public final class PricingConfig {
     }
 
     /** 3.94.13 (CK-7): 새 설정 칸을 파일에 적는다 (이미 있으면 그대로). */
+    /** 3.94.15 (GP-2): 성능 값 설정 — 파일에 없을 때만 적는다 (운영자가 적은 값은 그대로). */
+    public static void writeGp2(JsonObject o, PricingConfig c) {
+        if (!o.has("gearPerformancePricing")) o.addProperty("gearPerformancePricing", c.gearPerformancePricing);
+        if (!o.has("gearTierIron")) o.addProperty("gearTierIron", c.gearTierIron);
+        if (!o.has("gearTierDiamond")) o.addProperty("gearTierDiamond", c.gearTierDiamond);
+        if (!o.has("gearTierNetherite")) o.addProperty("gearTierNetherite", c.gearTierNetherite);
+        if (!o.has("gearTierStep")) o.addProperty("gearTierStep", c.gearTierStep);
+        if (!o.has("gearTierBelow")) o.addProperty("gearTierBelow", c.gearTierBelow);
+        if (!o.has("gearTierMax")) o.addProperty("gearTierMax", c.gearTierMax);
+        if (!o.has("gearArmorSet")) o.addProperty("gearArmorSet", c.gearArmorSet);
+        if (!o.has("gearSellRatio")) o.addProperty("gearSellRatio", c.gearSellRatio);
+    }
+
+    static void readGp2(JsonObject o, PricingConfig c) {
+        if (o.has("gearPerformancePricing")) c.gearPerformancePricing = o.get("gearPerformancePricing").getAsBoolean();
+        if (o.has("gearTierIron")) c.gearTierIron = Math.max(1, o.get("gearTierIron").getAsDouble());
+        if (o.has("gearTierDiamond")) c.gearTierDiamond = Math.max(1, o.get("gearTierDiamond").getAsDouble());
+        if (o.has("gearTierNetherite")) c.gearTierNetherite = Math.max(1, o.get("gearTierNetherite").getAsDouble());
+        if (o.has("gearTierStep")) c.gearTierStep = Math.max(1, Math.min(10, o.get("gearTierStep").getAsDouble()));
+        if (o.has("gearTierBelow")) c.gearTierBelow = Math.max(1, Math.min(10, o.get("gearTierBelow").getAsDouble()));
+        if (o.has("gearTierMax")) c.gearTierMax = Math.max(1, Math.min(20, o.get("gearTierMax").getAsDouble()));
+        if (o.has("gearArmorSet")) c.gearArmorSet = Math.max(0.1, Math.min(10, o.get("gearArmorSet").getAsDouble()));
+        if (o.has("gearSellRatio")) c.gearSellRatio = Math.max(0, Math.min(0.9, o.get("gearSellRatio").getAsDouble()));
+    }
+
     public static void writeCk7(JsonObject o, PricingConfig c) {
         if (!o.has("cookEvenCrafting")) o.addProperty("cookEvenCrafting", c.cookEvenCrafting);
         if (!o.has("priceSameAs")) {
@@ -389,6 +428,7 @@ public final class PricingConfig {
                     c.failedDishes.clear();
                     for (com.google.gson.JsonElement e : o.getAsJsonArray("failedDishes")) c.failedDishes.add(e.getAsString().trim());
                 }
+                readGp2(o, c);
                 if (o.has("autoListFoodIngredients")) c.autoListFoodIngredients = o.get("autoListFoodIngredients").getAsBoolean();
                 if (o.has("autoIngredientPrice")) c.autoIngredientPrice = Math.max(1, o.get("autoIngredientPrice").getAsInt());
                 if (o.has("fishBaseMultiplier")) c.fishBaseMultiplier = Math.max(0, o.get("fishBaseMultiplier").getAsDouble());
@@ -417,6 +457,8 @@ public final class PricingConfig {
                     if (fileVer < 7) migrateKeg(o);
                     // 3.94.13 (CK-7): 요리사 본전 · 같은 값 · 실패 요리 · 잔치 한 접시 — 파일에 없을 때만 적는다
                     writeCk7(o, c);
+                    // 3.94.15 (GP-2): 조합법이 막힌 장비의 성능 값 — 파일에 없을 때만 적는다
+                    writeGp2(o, c);
                     // 3.88: 새 설정 (경제 A · B · C) 을 파일에 적어 둔다 (이미 있으면 그대로)
                     if (!o.has("trueIntermediateCost")) o.addProperty("trueIntermediateCost", c.trueIntermediateCost);
                     if (!o.has("dishBonusCap")) o.addProperty("dishBonusCap", c.dishBonusCap);
@@ -468,6 +510,9 @@ public final class PricingConfig {
                 help.add("cookEvenCrafting (3.94.13): 조합대로 만드는 음식을 요리사가 식당에 팔면 재료를 모두 상인에게서 산 값만큼 (본전). 금 · 철 같은 광물로 만드는 음식은 빼고. "
                         + "priceSameAs: 조합법이 없는 음식을 다른 품목과 같은 값으로 (애벌레 = 상추) · failedDishes: 요리에 실패하면 나오는 것 (1 G) · "
                         + "feastServingPricing · feastServings: 잔치 블록에서 떠 내는 한 접시 = (블록 값 − 다 떠 내면 돌려받는 것) ÷ 접시 수 + 그릇 (Farmer's Delight 잔치는 저절로, 그 밖은 \"블록\": \"접시*수 +그릇 -돌려받는것\")");
+                help.add("gearPerformancePricing (3.94.15): 플레이어가 만들 수 없는 무기 · 방어구 · 활은 성능 단계로 값을 매깁니다 — 무기 한 자루 철급 gearTierIron · 다이아급 gearTierDiamond · "
+                        + "네더라이트급 gearTierNetherite, 그 위 한 단계마다 × gearTierStep (단계 gearTierMax 까지), 방어구 한 벌 = 무기 × gearArmorSet (조각은 부위 몫), 팔 때 사는 값의 gearSellRatio. "
+                        + "편집기 · 상점 파일에 값을 적은 것과 방패 · 도구 · 지팡이는 그대로. false = 예전처럼 재료 · 조합법 값");
                 help.add("fluidCosts: 레시피에 쓰이는 액체 1회분을 '아이템ID*개수'로 환산 · typeExtras: 레시피 파일에 없지만 실제로 드는 재료");
                 help.add("물고기 매입가 = 기준 매입가(상점 판매가×sellRatio) × fishBaseMultiplier × (1 ± fishWeightBonus). 무거울수록 비쌈");
                 help.add("fishGoldenMultiplier: 황금 물고기 배율 · fishNoInfoMultiplier: 무게 정보가 없는 물고기(상점에서 산 것 등) 배율");
@@ -493,6 +538,7 @@ public final class PricingConfig {
                 o.addProperty("typicalIngredients", c.typicalIngredients);
                 o.add("noBonusItems", strings(c.noBonusItems));
                 writeCk7(o, c);
+                writeGp2(o, c);
                 o.addProperty("autoListFoodIngredients", c.autoListFoodIngredients);
                 o.addProperty("autoIngredientPrice", c.autoIngredientPrice);
                 o.addProperty("version", FILE_VERSION);

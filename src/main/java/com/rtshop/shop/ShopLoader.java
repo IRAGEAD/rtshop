@@ -144,6 +144,15 @@ public final class ShopLoader {
          * 원가를 모르면 상점 파일의 price 가 자동 값을 대신한다. 상점 파일 items 의 "autoMarkup".
          */
         public double autoMarkup;
+        /**
+         * 3.94.15 (GP-2, 고른 것 「지금 수준」): 플레이어가 만들 수 없는 무기 · 방어구 · 활이라 사는 값을 성능 단계로 매겼다 (GearValue).
+         * 팔 때 받는 값 = 사는 값 × gearSellRatio, 장비 값 올리기(gearRaise)는 하지 않음 (모드 배수는 곱함).
+         */
+        public boolean perfPriced;
+        /** 성능 값의 근거 ("성능 S 8.85 → 단계 2.91"). basis(조합법 ID)는 그대로 둔다. */
+        public String perfBasis = "";
+        /** 성능 값을 매기기 전의 사는 값 (점검용). */
+        public int perfBefore = -1;
     }
 
     private static final class Ref {
@@ -182,6 +191,9 @@ public final class ShopLoader {
         /** 3.87: applyPurchaseFloor 가 화로 길을 막으려고 상점가를 올린 중간 재료 (반죽 · 손질한 고기 등) — 실제로는 직접 만들어 쓰므로 '사서 만드는 값'에서는 만드는 값으로 센다. */
         public final Set<String> raisedIntermediates = new java.util.HashSet<>();
         public long loadMillis;
+        /** 3.94.15 (GP-2): 성능 단계로 값을 매긴 품목 (아이템 ID → 사는 값, 모드 배수 전) · 만들 수 없지만 성능으로 잴 수 없어 그대로 둔 장비. */
+        public final Map<String, Integer> perfPrices = new LinkedHashMap<>();
+        public final Set<String> perfSkipped = new java.util.TreeSet<>();
         public long pricingMillis;
         /** 3.94.8 (EC-1): 아이템 1 개를 상점에서 사거나(가장 큰 단골 할인) 산 재료로 만들어 마련하는 가장 싼 값 — 주민 '물건 → 에메랄드' 거래의 개수 하한이 쓴다. */
         public Map<String, Double> buyCosts = Map.of();
@@ -829,6 +841,13 @@ public final class ShopLoader {
                 if (p.sellUnit < 0 || !p.fixedSell) p.sellUnit = Math.min(c, p.price * pc.sellRatio);
             }
         }
+        // 3.94.15 (GP-2): 플레이어가 만들 수 없는 무기 · 방어구 · 활 = 성능 단계 값 (재료 · 조합법 값 대신)
+        try {
+            applyPerformancePricing(raws, prices, pc, out, server);
+        } catch (Throwable t) {
+            RtShop.LOGGER.error("[rtshop] 장비의 성능 값을 매기는 중 오류 (재료 · 조합법 값 그대로)", t);
+            out.notes.add("장비 성능 값 계산 실패: " + t);
+        }
         for (Price p : prices.values()) {
             if (p.sellUnit < 0) {
                 p.sellUnit = p.price * pc.sellRatio;
@@ -841,7 +860,7 @@ public final class ShopLoader {
             if (p.exact) continue;   // 3.90.1 (P-11): 편집기에서 정한 값은 그대로 사는 값
             if (p.exactPrice > 0) continue;   // 자동 상품의 값만 고친 것 — 아래에서 덮는다
             double factor = com.rtshop.rules.ItemPolicy.priceFactor(p.stack);
-            double gear = com.rtshop.rules.ItemPolicy.gearRaise(p.stack, p.price);
+            double gear = p.perfPriced ? 1 : com.rtshop.rules.ItemPolicy.gearRaise(p.stack, p.price);   // 3.94.15 (GP-2): 성능 값은 그대로 (모드 배수만)
             if (gear > 1) {
                 if (gear >= com.rtshop.rules.ItemPolicy.get().gearRaiseHigh) raised[2]++;
                 else if (gear >= com.rtshop.rules.ItemPolicy.get().gearRaiseMid) raised[1]++;
@@ -852,6 +871,7 @@ public final class ShopLoader {
                 p.price = (int) Math.max(Math.max(1, Math.ceil(p.sellUnit)), Pricing.nice(p.price * f));
                 if (factor != 1) com.rtshop.rules.ItemPolicy.noteRaised(p.stack);
             }
+            if (p.perfPriced && !p.fixedSell) p.sellUnit = p.price * pc.gearSellRatio;   // 팔 때 = 산 값의 20%
         }
         if (raised[0] + raised[1] + raised[2] > 0) {
             com.rtshop.rules.ItemPolicy.Config ip = com.rtshop.rules.ItemPolicy.get();
@@ -938,6 +958,57 @@ public final class ShopLoader {
         RtShop.LOGGER.info("[rtshop] 가격표 준비 {} ms (레시피 {}개, 원가 계산 {} ms)", out.loadMillis,
                 scan == null ? 0 : scan.recipes.size(), out.pricingMillis);
         return out;
+    }
+
+    /**
+     * 3.94.15 (GP-2, 사용자 12-05 03:43 "제작이 막혀있는 무기나 장비들은 가격 책정 기준을 제작 재료나 어려운 정도가 아닌 성능에 따라 조정해줘" → 고른 것 「지금 수준」):
+     * 상점에서 파는 무기 · 방어구 · 활 가운데 플레이어가 만들 수 없는 것 (조합법이 막혔거나 없음 — 납품 해금으로 여는 장비는 만들 수 있는 것으로 침)은
+     * 사는 값을 성능 단계 값으로 (GearValue). 편집기(exact) · 상점 파일에 값을 적은 것 · autoMarkup 품목 · 성능으로 잴 수 없는 것은 그대로.
+     */
+    private static void applyPerformancePricing(List<Raw> raws, Map<String, Price> prices, PricingConfig pc, Loaded out, MinecraftServer server) {
+        if (!pc.gearPerformancePricing) return;
+        // 납품 해금으로 조합법을 여는 장비 (값 계산 중이라 상점 파일의 항목으로 본다)
+        Set<Item> gated = new HashSet<>();
+        for (Raw r : raws) {
+            for (Ref ref : r.refs) {
+                Price p = prices.get(ref.key);
+                if (p == null || p.stack.isEmpty()) continue;
+                if (ShopUnlocks.craftKindRaw(r.id, ref.category, ShopUnlocks.key(p.stack), ref.buy, ref.sell)) gated.add(p.stack.getItem());
+            }
+        }
+        com.rtshop.rules.ItemPolicy.CraftView view = com.rtshop.rules.ItemPolicy.craftView(server);
+        int n = 0, up = 0, down = 0;
+        long before = 0, after = 0;
+        for (Price p : prices.values()) {
+            if (!p.buyableSomewhere || p.exact || p.exactPrice > 0 || p.explicitPrice || p.autoMarkup > 0 || p.stack.isEmpty() || !isPlain(p.stack)) continue;
+            String kind = GearReport.kind(p.stack);
+            if (!"weapon".equals(kind) && !"armor".equals(kind) && !"ranged".equals(kind)) continue;
+            // 활 모양으로 쓰는 다른 물건 (귀환 · 이동 표, 지팡이 등)은 장비가 아니다
+            if ("ranged".equals(kind) && !(p.stack.getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem)) continue;
+            if (!view.blocked(p.stack.getItem(), gated)) continue;
+            GearValue.Value v = GearValue.of(p.stack, pc);
+            if (v == null) {
+                out.perfSkipped.add(itemId(p.stack));
+                continue;
+            }
+            p.perfBefore = p.price;
+            p.price = Math.max(1, v.price);
+            p.perfPriced = true;
+            p.perfBasis = v.basis();
+            if (!p.fixedSell) p.sellUnit = p.price * pc.gearSellRatio;
+            out.perfPrices.put(itemId(p.stack), p.price);
+            n++;
+            before += p.perfBefore;
+            after += p.price;
+            if (p.price > p.perfBefore) up++;
+            else if (p.price < p.perfBefore) down++;
+        }
+        if (n > 0 || !out.perfSkipped.isEmpty()) {
+            String msg = String.format(Locale.ROOT, "만들 수 없는 무기 · 방어구 · 활 %d종의 사는 값을 성능 단계로 매겼습니다 (오름 %d · 내림 %d, 합 %,d → %,d G, 모드 배수 전) — "
+                    + "성능으로 잴 수 없어 그대로 둔 것 %d종 (마법 지팡이 · 특수한 활 · 지키는 능력치가 없는 착용품)", n, up, down, before, after, out.perfSkipped.size());
+            out.notes.add(msg);
+            RtShop.LOGGER.info("[rtshop] {}", msg);
+        }
     }
 
     /**

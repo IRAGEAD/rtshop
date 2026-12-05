@@ -139,6 +139,17 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(12-05 아침) 3.94.15 — BM-1 보스 인원 보정 · BW-1 활 단계 맞춤 · GP-1/GP-2 만들 수 없는 장비는 성능 값** (worklist 「12-05 새벽 요청」, 작업 가지 v5-next65, 시험 Test39415).
+  BM-1 (고름 「체력 +80%」): `PartyConfig.bossHealthPerMember 0.80 · bossDamagePerMember 0.0 · BOSS_SCALE_VERSION 3` (옛 기본값 1.2 · 0.05 · 0.5 만 한 번 옮김), 알림 `rtshop.party.boss_scaled_hp`(인원 · +체력% · 한 사람 몫%).
+  BW-1 (고름 「같은 단계끼리 맞춤」): `rules.RangedBalance` — ItemAttributeModifierEvent(LOWEST)에서 활 무기 API 의 `ranged_weapon:damage` 덧셈(가장 큰 것)을 같은 UUID · 이름으로 고른 값으로
+  (양손 모두, 장비 능력치 편집기 값이 있으면 그것이 먼저). 성능 = 한 발 피해 ÷ √당기는 초: 기본 8 · 다음 9 · 네더라이트 10 · 루비 11 · Arsenal 12 → 19종 (config/rtshop/ranged.json, 게임 쪽 설명은 각자의 파일 = 기본값).
+  활 무기 API: 화살 피해 = 피해 능력치 × 당긴 정도 (기본 피해 × 속도), 활 · 쇠뇌 아이템의 getDefaultAttributeModifiers(오른손 · 왼손)에 능력치를 넣는 mixin.
+  GP-2 (고름 「지금 수준」): `shop.GearValue` (근접 S = (1+공격력)×√(4+공격 속도), 활 S = 피해 ÷ √당기는 초 (바닐라 활 · 쇠뇌 그 자체와 활 무기 API 의 활 · 쇠뇌만), 방어구 A = (방어 + 단단함 ½ + 밀려남 ×10 + 직업 능력치) ÷ 부위 몫
+  → 단계 → 무기 철급 6,000 · 다이아급 30,000 · 네더라이트급 100,000 · 그 위 ×1.55 (단계 9 까지), 방어구 조각 = 2 × 무기 × 부위 몫, 10만 G 부터 500 단위). `ShopLoader.applyPerformancePricing` 은 sellUnit 기본값 앞에서
+  사고팔 수 있는 무기 · 방어구 · 활 가운데 `ItemPolicy.CraftView.blocked`(원래 조합법 + 조합법 규칙(끈 것 · 직접 만든 것) + 아이템 규칙을 listed 로 보고 다시 셈, 납품 해금 장비 = `ShopUnlocks.craftKindRaw` 는 만들 수 있음)
+  인 것의 사는 값을 성능 값으로, 팔 때 = 최종 사는 값 × 0.20 (모드 배수 WoM ×5 는 곱하고 gearRaise 는 안 함). 편집기 exact · exactPrice · 상점 파일 값 · autoMarkup · 마법 능력치 무기 · 방어 0 착용품 · 특수 활은 그대로
+  (Loaded.perfPrices · perfSkipped, Price.perfPriced · perfBasis · perfBefore, gear.tsv 의 perf · perfBefore · perfBasis 칸). 설정 pricing.json 9판: gearPerformancePricing · gearTier* · gearArmorSet · gearSellRatio.
+  GearReport: 활을 쏘기 전 쏘는 사람의 움직임을 0 으로 (앞선 폭발로 밀린 속도 15 가 화살에 더해져 6배로 보이던 것), 다 당긴 틱 = 기본 피해 × 속도(이어지는 값)의 97%.
 - **(12-05 새벽) 3.94.14 — CR-1 멈춤 까닭 두 가지 고침** (worklist 「12-04 밤 요청」, 작업 가지 v5-next64, 시험 Test39414 · ClientSelfTest2 끝 · ClientSelfTest 조합법 편집기).
   사용자 23:21 rtshop-freeze.log + 게임 latest.log → ① 11~15초 멈춤 5번이 모두 상점 편집 화면(ShopEditScreen 4 · ChatScreen 1)에서: `ShopServer.reload` 가
   `RecipeRules.applyAndSync`(→ PlayerList.reloadResources) 와 `ItemPolicy.afterShops`(→ reloadResources) 로 데이터팩 동기화를 두 번 → 접속한 모든 게임이 JEI 를 두 번 처음부터 다시 켬

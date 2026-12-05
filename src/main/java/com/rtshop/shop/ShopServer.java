@@ -102,6 +102,7 @@ public final class ShopServer {
         com.rtshop.story.BossMusic.reload();
         ShopUnlocks.reload();
         com.rtshop.rules.MobRules.reload();
+        com.rtshop.rules.RangedBalance.reload();   // 3.94.15 (BW-1): 활 피해 — 상점의 활 값(성능)이 이 피해로 셈한다
         com.rtshop.rules.FoodRules.reload();
         com.rtshop.rules.TownSpawn.reload();
         com.rtshop.raid.AbyssWeekly.reload();

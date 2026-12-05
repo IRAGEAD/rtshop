@@ -55,6 +55,8 @@ public final class GearReport {
     public static int lastRows, lastBows;
     /** 점검용: 바닐라 활을 완전히 당겼을 때 (피해, 당긴 틱). */
     public static int[] lastVanillaBow = {-1, -1};
+    /** 점검용: 활 ID → {다 당겼을 때 기본 피해 × 속도, 맞힌 피해, 다 당긴 틱}. */
+    public static final Map<String, double[]> lastFull = new java.util.concurrent.ConcurrentHashMap<>();
 
     static final int[] DRAW_TICKS = {5, 10, 15, 20, 25, 30, 40, 60, 100};
 
@@ -176,7 +178,8 @@ public final class GearReport {
         StringBuilder sb = new StringBuilder();
         sb.append("# 3.94.15 무기 · 장비의 값과 성능 (BW-1 · GP-1 · GP-2). craft: open = 지금 만들 수 있음, blocked:<까닭> = 조합법이 막힘, none = 조합법 없음\n");
         sb.append("# hit = 1 + 공격력 덧셈, spd = 4 + 공격 속도 덧셈, dps = hit × spd, formula = Pricing.gear (능력치 공식)\n");
-        sb.append("id\tmod\tkind\tcategory\tshops\tbuy\tsell\tcost\tbasis\tgacha\tcraft\trarity\tdurability\tfireRes\thit\tspd\tdps\tslot\tarmor\ttough\tkbres\tweaponType\tformula\tattrs\n");
+        sb.append("# perf = 3.94.15 (GP-2) 성능 단계로 매긴 사는 값 (모드 배수 전) · perfBefore = 그 전의 값 · perfBasis = 성능 → 단계\n");
+        sb.append("id\tmod\tkind\tcategory\tshops\tbuy\tsell\tcost\tbasis\tgacha\tcraft\trarity\tdurability\tfireRes\thit\tspd\tdps\tslot\tarmor\ttough\tkbres\tweaponType\tformula\tattrs\tperf\tperfBefore\tperfBasis\n");
         int rows = 0;
         for (Map.Entry<String, ItemStack> en : stacks.entrySet()) {
             String id = en.getKey();
@@ -230,7 +233,9 @@ public final class GearReport {
                     String.join(",", gacha.getOrDefault(id, Set.of())), craft, rarity, String.valueOf(s.getMaxDamage()), String.valueOf(item.isFireResistant()),
                     String.format(Locale.ROOT, "%.2f", hit), String.format(Locale.ROOT, "%.2f", spd), String.format(Locale.ROOT, "%.2f", hit * spd),
                     slot.getName(), String.format(Locale.ROOT, "%.2f", num(at, Attributes.ARMOR)), String.format(Locale.ROOT, "%.2f", num(at, Attributes.ARMOR_TOUGHNESS)),
-                    String.format(Locale.ROOT, "%.3f", num(at, Attributes.KNOCKBACK_RESISTANCE)), wt, String.valueOf(formula), ax.toString())).append('\n');
+                    String.format(Locale.ROOT, "%.3f", num(at, Attributes.KNOCKBACK_RESISTANCE)), wt, String.valueOf(formula), ax.toString(),
+                    p != null && p.perfPriced && l != null ? String.valueOf(l.perfPrices.getOrDefault(id, p.price)) : "-",
+                    p != null && p.perfPriced ? String.valueOf(p.perfBefore) : "-", p != null && p.perfPriced ? p.perfBasis : "")).append('\n');
             rows++;
         }
         Files.writeString(dir.resolve("gear.tsv"), sb.toString(), StandardCharsets.UTF_8);
@@ -243,6 +248,7 @@ public final class GearReport {
     /** 활 · 쇠뇌: 모든 아이템 가운데 활 모양으로 쓰는 것을 당기는 시간마다 쏘아 잰다. */
     static void writeBows(Path dir, ServerLevel level, Player shooter, Map<String, ItemStack> listed, Map<String, Set<String>> shops,
                           Map<String, int[]> buy, Map<String, Set<String>> gacha) throws Exception {
+        lastFull.clear();
         StringBuilder sb = new StringBuilder();
         sb.append("# 3.94.15 (BW-1) 활 · 쇠뇌를 당기는 틱마다 실제로 쏘아 잰 것 (든 활의 능력치를 쏘는 사람에게 걸고): 틱:맞힌 피해/셈한 피해(기본×속도, *=치명)\n");
         sb.append("# 맞힌 피해 = 방어 0 인 표적(체력 1000)에 화살을 맞혀 줄어든 체력 (치명은 끄고), 셈한 피해 = 올림(속도 × 기본 피해)\n");
@@ -267,6 +273,8 @@ public final class GearReport {
             String err = "";
             int best = -1, bestTicks = -1;
             double[] prod = new double[DRAW_TICKS.length];
+            double[] hits = new double[DRAW_TICKS.length];
+            java.util.Arrays.fill(hits, -1);
             double maxProd = 0;
             for (int ti = 0; ti < DRAW_TICKS.length; ti++) {
                 int t = DRAW_TICKS[ti];
@@ -280,22 +288,26 @@ public final class GearReport {
                     projectile = sh.projectile;
                     shots.append(t).append(':').append(sh.hit >= 0 ? String.format(Locale.ROOT, "%.1f", sh.hit) : "?").append('/').append(sh.dmg).append('(')
                             .append(String.format(Locale.ROOT, "%.2f×%.2f", sh.base, sh.speed)).append(sh.crit ? "*" : "").append(')');
-                    // 맞힌 피해를 잴 수 있으면 그것으로 (활 모드가 피해를 따로 정하는 경우), 아니면 셈한 피해
-                    prod[ti] = sh.hit >= 0 ? sh.hit : sh.base * sh.speed;
+                    // 다 당겼는지는 이어지는 값(기본 피해 × 속도)으로 본다 — 맞힌 피해는 올림이라 6 · 7 로 흔들린다. 기본 피해가 없는 것만 맞힌 피해로
+                    prod[ti] = sh.base * sh.speed > 0 ? sh.base * sh.speed : Math.max(0, sh.hit);
+                    hits[ti] = sh.hit;
                     maxProd = Math.max(maxProd, prod[ti]);
                 } catch (Throwable e) {
                     err = e.toString().replace('\t', ' ');
                 }
             }
             // 다 당긴 때 = 기본 피해 × 속도가 가장 큰 값의 97% 에 처음 닿는 틱 (화살 속도에 작은 흔들림이 있어 올림한 피해는 6 · 7 로 오간다)
+            double fullProd = -1;
             for (int ti = 0; ti < DRAW_TICKS.length && maxProd > 0; ti++) {
                 if (prod[ti] >= 0.97 * maxProd) {
                     bestTicks = DRAW_TICKS[ti];
-                    best = (int) Math.ceil(maxProd - 1.0e-6);
+                    fullProd = prod[ti];
+                    best = hits[ti] >= 0 ? (int) Math.round(hits[ti]) : (int) Math.ceil(prod[ti] - 1.0e-6);
                     break;
                 }
             }
             if (item == Items.BOW) lastVanillaBow = new int[]{best, bestTicks};
+            lastFull.put(id, new double[]{fullProd, best, bestTicks});
             Map<String, String> at = attrs(proto, EquipmentSlot.MAINHAND);
             StringBuilder ax = new StringBuilder();
             for (Map.Entry<String, String> e : at.entrySet()) {
@@ -363,6 +375,10 @@ public final class GearReport {
 
     /** 한 번 쏜다: ticks 만큼 당겼다 놓는다 (쇠뇌는 그만큼 감은 뒤 쏜다). 나간 것이 없으면 null. */
     static Shot shoot(ServerLevel level, Player shooter, ItemStack bow, int dur, int ticks, boolean cross) {
+        // 쏘는 사람의 움직임이 화살에 더해진다 — 앞선 시험의 폭발 등으로 밀려 있으면 화살이 몇 배로 빨라 보인다 (BW-1 조사에서 6배)
+        shooter.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        shooter.setOnGround(true);
+        shooter.fallDistance = 0;
         shooter.setItemInHand(InteractionHand.MAIN_HAND, bow);
         shooter.getInventory().setItem(9, new ItemStack(Items.ARROW, 64));
         shooter.getInventory().setItem(10, new ItemStack(Items.ARROW, 64));

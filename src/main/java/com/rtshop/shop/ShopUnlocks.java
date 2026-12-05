@@ -259,6 +259,17 @@ public final class ShopUnlocks {
         return Kind.NONE;
     }
 
+    /**
+     * 3.94.15 (GP-2): kind(...) 가 CRAFT 인가를 상점 파일 단계에서 (값 계산 중이라 ShopData 가 아직 없을 때) — 매입가 > 0 은 아직 모르니 사고팔 수 있는가만 본다.
+     * 값 계산이 「납품 해금으로 조합법을 여는 장비」를 만들 수 있는 것으로 보게 한다.
+     */
+    public static boolean craftKindRaw(String shopId, String category, String itemKey, boolean buyable, boolean sellable) {
+        Config c = config();
+        if (!c.enabled || !c.craftRecipesOpen || !buyable || !sellable || shopId == null || !c.shops.contains(shopId) || itemKey == null || itemKey.isEmpty()) return false;
+        if (c.stackCategories.contains(category)) return false;
+        return c.craftCategories.contains(category) && matches(c.craftItems, itemKey, category) && !matches(c.craftExclude, itemKey, category);
+    }
+
     /** 납품해야 하는 수: 아이템마다 정한 수 → 설정의 수 → 그 아이템의 한 묶음 (보통 64개). */
     public static int need(ShopData.Entry e) {
         Config c = config();
