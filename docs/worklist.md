@@ -1968,3 +1968,6 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   (config/spell_engine/client.json5 "spell_hotbar_1_defer": "NONE") ③ 왼쪽 Alt(「주문 단축 바 무시」)를 누른 채 1 = 아이템 칸 1.
 - ER-1 (12-06 13:30) "이 오류가 뜨는 이유" (스크린샷: Error loading mods — "Mod jei requires mezz_config 0.6.10 or above, and below 1.0.0 / Currently, mezz_config is not installed",
   crash-2026-12-06_13.30.12-fml.txt) — 질문: 게임이 켜지지 않는 까닭.
+  답 (13:3x, 바꾸는 것 없음): RT Shop 이 아니라 JEI — 게임의 JEI 가 새 판으로 바뀌었고 새 판은 mezz 의 설정 라이브러리 MezzConfig(mezz_config 0.6.10 이상 1.0.0 미만)가 따로 있어야 함.
+  모드팩 시험의 JEI 는 15.56.0.205 (MezzConfig 필요 없음, 시험 통과). 고치기: ① MezzConfig 1.20.1 Forge 판을 mods 에 ② 또는 JEI 를 15.56.0.205 로 되돌리기 (서버 · 다른 사람도 같은 판으로).
+  RT Shop 의 JEI 연동(RtShopJeiPlugin)은 registerGuiHandlers 만 써서 새 JEI 에서도 문제 없을 것.
