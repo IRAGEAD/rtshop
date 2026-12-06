@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-12-06 밤 — 3.94.21 까지 배포: 1장 위더 너프(체력 ×0.5 · 주는 피해 ×0.65) + 보스 검토 보고 docs/review_bosses_39421.md / 3.94.20: 마을에서 교배로 태어난 새끼 · 내 공격에 내 펫이 다치지 않음 / 3.94.19: 펫 넣어 두기)
+# 이어받기 안내 (2026-12-06 밤 — 3.94.22 까지 배포: 엔더 드래곤 · 뒤틀린 워든을 「보통」으로 (체력 ×0.75 · 주는 피해 ×0.65) + 1장 이후 보스 검토 docs/review_bosses_ch2plus_39422.md / 3.94.21: 1장 위더 너프(체력 ×0.5 · 주는 피해 ×0.65) + docs/review_bosses_39421.md / 3.94.20: 마을에서 교배로 태어난 새끼 · 내 공격에 내 펫이 다치지 않음)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -11,6 +11,7 @@
 [먼저 읽을 것]
 1. docs/HANDOFF.md — 1절 약속, 2절 올리는 법(시험 · 배포 · jar 받기), 3절 글 생성기, 4절 지금 상태, 7절 함정
 2. docs/worklist.md — 요청 기록 (맨 아래가 최신: 「12-06 오후 요청」 = 3.94.20 뒤의 질문과 답)
+2-000. docs/review_bosses_ch2plus_39422.md — 1장 이후의 보스 검토 (BR-3): 다시 잰 체력 · 방어, 애쉬로드(방어 25) · 대격변 보스의 초당 피해 상한과 인원 보정, **6절 = 내가 골라야 할 것**
 2-00. docs/review_bosses_39421.md — 보스 검토 (BR-2): 위더의 남은 것(마지막 1/3 투사체 면역) · 엔더 드래곤 실제 체력 400 · 뒤틀린 워든 · 내가 골라야 할 것
 2-0. docs/review_3946.md — 전체 오류 검토 (RV-3): 고친 것 · 다른 모드의 오류 분류 · 내가 직접 볼 것
 2-1. docs/review_3931.md — 오류가 나기 쉬운 곳 열 가지와 검토 결과 (RV-1)
@@ -28,7 +29,9 @@
 - 보조 에이전트는 쓰지 마. 칭호 패시브 수치 상향은 취소된 요청이야.
 
 [지금 상태]
-- 배포된 것은 3.94.21 까지야 (main · v5). **3.94.7 부터 네트워크 판이 26 이라 서버와 모든 사람의 RT Shop 이 같은 판이어야 접속돼** (옛 판이면 들어올 때 바로 알려 줌).
+- 배포된 것은 3.94.22 까지야 (main · v5). **3.94.7 부터 네트워크 판이 26 이라 서버와 모든 사람의 RT Shop 이 같은 판이어야 접속돼** (옛 판이면 들어올 때 바로 알려 줌).
+  3.94.22 = 내 요청 "엔더 드래곤과 뒤틀린 워든 모두 보통으로 변경해줘." → 엔더 드래곤(Ender Dragon Plus 로 실제 체력 400) 체력 ×0.75 = 300 · 주는 피해 −35%, 뒤틀린 워든 500 → 375 · 주는 피해 −35% (party.json bossHealthMul · bossDamageMul) /
+  내 요청 "1장 이후의 모든 보스들도 한번 검토해줘." → docs/review_bosses_ch2plus_39422.md (수치는 안 바꿈 — 6절에서 내가 골라야 함: 애쉬로드 · 시로크의 체력 배율 / 대격변 보스 8종의 인원 보정 / 강철의 기사가 주는 피해).
   3.94.21 = 내 요청 "1장의 첫 보스인 위더를 너프시켜줘. 지금 너무 강해서 클리어를 한 사람이 아예 없어." → 까닭은 모드팩의 Wither: Reincarnated (체력 600 · 해골 16 · 큰 해골 22 + 폭발 18 · 돌진 30) →
   내가 고른 「나. 보통」(체력 배율 0.75 → 0.5 = 혼자 300 · 2명 540 · 4명 1,020, 위더가 주는 피해 −35%) · 끌 공격 「모두 그대로」 (config/rtshop/party.json 의 bossHealthMul · 새 칸 bossDamageMul) /
   내 요청 "이후의 다른 보스들도 위더와 같이 너무 강해 클리어가 불가한 일이 생기진 않을지 검토해줘." → docs/review_bosses_39421.md (수치는 안 바꿈 — 내가 골라야 할 것: 위더 마지막 1/3 의 투사체 면역 · 엔더 드래곤(실제 체력 400) · 뒤틀린 워든을 미리 낮출지).
@@ -83,7 +86,7 @@
   + 히든 직업 점검(도구를 잃으면 스승에게서 다시 받기) + 새 모드 3개(Fancy World Animations · Punchy! x Tiny Takeover · Cinematic Cookery) 확인
 - 새 모드 3개는 **클라이언트에만** 넣어야 해 (Cinematic Cookery 는 전용 서버에 넣으면 서버가 켜지지 않아). 시험 목록은 .github/scripts/pack_extra.json.
 - 나는 문제 때문에 월드를 새로 만들 예정이야. 새 월드에서 내가 확인한 결과를 알려 주면 거기서부터 이어 가 줘 (docs/review_checklist.md 의 3.93.0 · 3.92.x 항목).
-- 아직 내 답을 기다리는 것: ⓪ (12-06 밤, docs/review_bosses_39421.md) 위더의 마지막 단계 투사체 면역을 그대로 · 절반 · 없앰 가운데 무엇으로 할지, 엔더 드래곤 · 뒤틀린 워든을 위더와 같은 「보통」으로 미리 낮출지 — 내가 고르기 전엔 바꾸지 마. ① 모우지 · 대격변 보스가 진행과 상관없이 나왔던 까닭은 끝내 확인하지 못했어 — 새 월드에서도 나오면 /rtshop staged 결과와 서버 로그를 줄게.
+- 아직 내 답을 기다리는 것: ⓪ (12-06 밤, docs/review_bosses_39421.md) 위더의 마지막 단계 투사체 면역을 그대로 · 절반 · 없앰 가운데 무엇으로 할지 (답 안 함 = 지금은 그대로), docs/review_bosses_ch2plus_39422.md 6절의 셋(애쉬로드 · 시로크 체력 배율 / 대격변 보스의 인원 보정 / 강철의 기사 피해) — 내가 고르기 전엔 바꾸지 마. ① 모우지 · 대격변 보스가 진행과 상관없이 나왔던 까닭은 끝내 확인하지 못했어 — 새 월드에서도 나오면 /rtshop staged 결과와 서버 로그를 줄게.
   ② 직업별 실제 수입 — 게임에서 /rtshop income 을 치고 config/rtshop/export/income.txt 를 줄게 (지금 표는 추정: 농부 3.1만 · 어부 3.5만 · 광부 3.2만 · 요리사 냄비 3.3만 · 술 · 칵테일 2.6만 G/시간).
   ③ 키 · 클릭이 없는 나머지 도움말(어디서 사는지 · 무엇으로 만드는지)도 말투 없는 글로 바꿀지 ④ 칵테일 수입이 너무 낮게 느껴지면 통 수고비를 20 → 30 G 쯤으로 올릴지 (해 보고 말할게).
   ⑤ 데스 페널티를 게임 안에서 바꾸는 명령어 · 부활 후유증 세기 설정을 만들지 (12-04 DP-1 — 지금은 config/rtshop/economy.json 을 고치고 /rtshop reload). 내가 만들라고 하기 전엔 만들지 마.
@@ -92,7 +95,7 @@
 - 서버는 인증이 안 되는 친구 때문에 online-mode=false 로 돌리고 있어 (닉네임만 알면 누구나 그 사람으로 들어올 수 있다는 것은 들었어 — 친구 문제가 풀리면 true 로 돌릴게, 기록은 3.94.0 이 따라 옮겨 줘).
 - 마을은 MCA Selector 로 새 월드의 같은 좌표에 옮겼어 (방법 · 유의점 docs/town_transplant.md).
 - 오류가 났다는 노란 글(「⚠ 오류를 막았습니다 …」)을 보면 logs/rtshop-errors.log 파일을 줄게. 그 파일로 원인을 찾아 줘.
-- 새 작업은 가지 v5-next72 에서 해 줘 (없으면 main 에서 만들어). 다음 판은 3.94.22.
+- 새 작업은 가지 v5-next73 에서 해 줘 (없으면 main 에서 만들어). 다음 판은 3.94.23.
 - 기본 시험의 화면 점검에서 늘 나오는 실패 5건(강화 룬 판 1건 · 마법 뽑기 4건)은 모드가 없는 환경이라 생기는 것이니 그대로 둬.
 - 모드팩 전체 시험의 화면 점검은 가끔 한 건이 시간 때문에 떨어져 (12-02 에는 「탈출권을 손에 듦」 · 「진홍의 달」 · 「탈출 뒤에도 세계가 돈다」 가 한 번씩, 12-01 에 「녹인 항해일지」 읽기 창 · 「진홍의 달」 기력 유지가 한 번씩, 12-05 에 「진홍의 달」 · 이사벨 그리기(3.71 · 3.77)가 한 번씩 — 다시 돌리면 통과). 같은 항목이 두 번 연달아 떨어질 때만 원인을 찾아 줘.
 
@@ -118,7 +121,7 @@
 ## 2. 저장소와 올리는 법
 
 - 저장소: GitHub `IRAGEAD/rtshop` (Forge 1.20.1 모드 "RT Shop"). 배포 가지 **main** (v5 는 main 과 같게 맞춰 둠).
-- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만, 3.92.0 = v5-next44, 3.92.1 = v5-next45, 3.92.2 = v5-next46, 3.93.0 = v5-next47, 3.93.1 = v5-next48, 3.93.2 = v5-next49, 3.94.0 = v5-next50, 3.94.1 = v5-next51, 3.94.2 = v5-next52, 3.94.3 = v5-next53, 3.94.4 = v5-next54, 3.94.5 = v5-next55, 3.94.6 = v5-next56, 3.94.7 = v5-next57, 3.94.8 = v5-next58, 3.94.9 = v5-next59, 3.94.10 = v5-next60, 3.94.11 = v5-next61, 3.94.12 = v5-next62, 3.94.13 = v5-next63, 3.94.14 = v5-next64, 3.94.15 = v5-next65, 3.94.16 = v5-next66, 3.94.17 = v5-next67, 3.94.18 = v5-next68, 3.94.19 = v5-next69, 3.94.20 = v5-next70, 3.94.21 = v5-next71 → 다음은 v5-next72. v5-next59-bc · v5-next60-bc · v5-next63-bc 는 Brewin' And Chewin' 시험용 가지(모드팩 시험 결과를 ci-fullpack-bc 에 올림 — main 에 합치지 않음) v5-test-noextra 는 비교 시험용 가지 — main 에 합치지 않는다).
+- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만, 3.92.0 = v5-next44, 3.92.1 = v5-next45, 3.92.2 = v5-next46, 3.93.0 = v5-next47, 3.93.1 = v5-next48, 3.93.2 = v5-next49, 3.94.0 = v5-next50, 3.94.1 = v5-next51, 3.94.2 = v5-next52, 3.94.3 = v5-next53, 3.94.4 = v5-next54, 3.94.5 = v5-next55, 3.94.6 = v5-next56, 3.94.7 = v5-next57, 3.94.8 = v5-next58, 3.94.9 = v5-next59, 3.94.10 = v5-next60, 3.94.11 = v5-next61, 3.94.12 = v5-next62, 3.94.13 = v5-next63, 3.94.14 = v5-next64, 3.94.15 = v5-next65, 3.94.16 = v5-next66, 3.94.17 = v5-next67, 3.94.18 = v5-next68, 3.94.19 = v5-next69, 3.94.20 = v5-next70, 3.94.21 = v5-next71, 3.94.22 = v5-next72 → 다음은 v5-next73. v5-next59-bc · v5-next60-bc · v5-next63-bc 는 Brewin' And Chewin' 시험용 가지(모드팩 시험 결과를 ci-fullpack-bc 에 올림 — main 에 합치지 않음) v5-test-noextra 는 비교 시험용 가지 — main 에 합치지 않는다).
   시험이 다 통과하면 `git fetch origin main && git merge-base --is-ancestor FETCH_HEAD HEAD && git push origin HEAD:main` (main 이 조상인지 먼저 확인), 그다음 `git push origin HEAD:v5`.
 - 커밋 메시지 끝에는 그 세션이 알려 주는 귀속 줄(Co-Authored-By …, Claude-Session …)을 붙입니다.
 - **시험(CI)**: `.github/workflows/build.yml` — build(기본 서버·클라이언트 자체 점검, 약 12분) · integration · inspect · fullpack(모드팩 전체에서 점검 + 스크린샷, 약 30~40분).
@@ -160,6 +163,13 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(12-06 밤) 3.94.22 — BN-1 엔더 드래곤 · 뒤틀린 워든 「보통」 · BR-3 1장 이후 보스 검토** (worklist 「12-06 밤 요청」, 작업 가지 v5-next72, 시험 Test39422).
+  BN-1: `PartyConfig.TUNED_3_94_22` (minecraft:ender_dragon · ydtwo:twisted_warden) 체력 배율 0.75 · 주는 피해 0.65, `BOSS_TUNE_VERSION 2` — `upgradeTune(health, damage, from)` 가 옛 파일에 그 칸이 없을 때만 한 번 적음 (1 = 위더 0.75 → 0.5).
+  뒤틀린 워든은 받는 피해에 자기 한도가 있다: 한 방 30 · 투사체 절반(hurt 안, 이벤트 앞) + **1초(20틱)에 30 까지** (LivingDamageEvent LOWEST 의 `reserveFinalIncomingDamage` — 우리 배율 뒤의 최종 피해에) → 플레이어 DPS 가 30 아래라 체력 배율이 통한다.
+  BR-3: `docs/review_bosses_ch2plus_39422.md`. **PackDiag 의 보스 표에 「세계에 들어온 뒤」 칸** (`joined`: onFinalizeSpawn + addFreshEntity 뒤의 값 — 헬바르 280 · 방어 10, 시로크 200, 애쉬로드 방어 25, 엔더 드래곤 400) + 주는 피해 배율 칸.
+  **Cataclysm 3.31 의 보스는 hurt() 안에서(= LivingHurtEvent 앞, 우리 배율로 나누기 전) 한 방 상한 damageCap · 초당 상한 dpsCap(damageBucket) · 거리 상한 rangeCap 을 건다** → 우리 배율이 M 이면 초당 최대 = dpsCap ÷ M (인원이 늘어도 못 넘음).
+  인원 보정을 보스별로 다르게 하려면 새 칸이 필요 (사용자가 6절의 2번에서 「나」 · 「다」를 고르면: 보스별 인원 보정 배율 맵을 `BossScale.healthMul` 에).
+  시험 (run 47650535162): 기본 ALL PASS (1276) · 모드팩 서버 ALL PASS (1393) · 모드팩 게임 화면 ALL PASS (406).
 - **(12-06 밤) 3.94.21 — WN-1 1장 위더 너프 · BR-2 보스 검토** (worklist 「12-06 오후 요청」의 WN-1 · BR-2, 작업 가지 v5-next71, 시험 Test39421).
   WN-1 (고름 「나. 보통」 · 공격 「모두 그대로」): `PartyConfig.WITHER_HEALTH_MUL 0.5` (옛 기본값 0.75 그대로인 파일만 `upgradeWitherHealth` 로 한 번 — `bossTuneVersion 1`),
   새 칸 `bossDamageMul` (보스별 「주는 피해」 배율, 기본 위더 0.65) → `BossScale.onHurt` 의 플레이어 쪽: `dealer(source)` (때린 이 → 쏜 것의 주인 → 직접 닿은 것) 의 `dealtMul` × 인원 공격력 보정.
