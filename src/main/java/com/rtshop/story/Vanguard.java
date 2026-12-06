@@ -130,8 +130,15 @@ public final class Vanguard {
         com.rtshop.notice.Notice.send(p, Component.literal(StoryText.pick(p, ko, en)).withStyle(ChatFormatting.GOLD));
     }
 
+    /** 점검용: 이 사람의 기다림 · 알림 기록을 지운다. */
+    public static void resetForTest(UUID owner) {
+        LAST.remove(owner);
+        AWAY.remove(owner);
+        HINTED.remove(owner);
+    }
+
     /** 매초: 불러낼 것이 있는지 · 치울 것이 있는지. */
-    static void update(ServerPlayer p) {
+    public static void update(ServerPlayer p) {
         UUID id = p.getUUID();
         Map<String, Integer> need = need(p);
         if (need.isEmpty()) {

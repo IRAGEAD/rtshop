@@ -89,6 +89,39 @@ final class Test39424 {
                         gone + " " + allRemoved);
             }
 
+            // 매초 도는 흐름 그대로 (Vanguard.update): 마을 밖 땅 위에 서 있으면 곁에 나타나고, 또 돌려도 겹쳐 부르지 않고, 다 잡은 것으로 치면 치운다
+            net.minecraft.world.Difficulty keepDifficulty = level.getDifficulty();
+            try {
+                if (keepDifficulty == net.minecraft.world.Difficulty.PEACEFUL) server.setDifficulty(net.minecraft.world.Difficulty.NORMAL, true);
+                for (int i = 0; i < q.objectives.size(); i++) pr[i] = 0;
+                Vanguard.dismiss(a.getUUID());
+                Vanguard.resetForTest(a.getUUID());
+                BlockPos here = a.blockPosition();
+                BlockPos found = Vanguard.findBase(level, a);
+                boolean open = level.dimension() == net.minecraft.world.level.Level.OVERWORLD && !LandManager.inCastleZone(level, here) && LandManager.landAt(level, here) == null
+                        && level.canSeeSky(here.above()) && !a.isCreative() && !a.isSpectator();
+                if (found == null || !open) {
+                    SelfTest.info("3.94.24 RQ-2: the every-second flow is not checked here (no room for the vanguard around the test player: spot " + found + ", open " + open + ")");
+                } else {
+                    double east = found.getX() + 0.5 - a.getX(), flat = Math.sqrt(east * east + Math.pow(found.getZ() + 0.5 - a.getZ(), 2));
+                    Vanguard.update(a);
+                    int first = Vanguard.alive(a.getUUID());
+                    Vanguard.update(a);
+                    int again = Vanguard.alive(a.getUUID());
+                    for (int i = 0; i < q.objectives.size(); i++) pr[i] = q.objectives.get(i).count;
+                    Vanguard.update(a);
+                    int after = Vanguard.alive(a.getUUID());
+                    SelfTest.check("3.94.24 RQ-2 the every-second flow: standing on open ground outside the town with the quest in progress, the vanguard of five appears 14 to 22 blocks away "
+                                    + "(no second group while it lives), and once everything is counted it is cleared away",
+                            first == 5 && again == 5 && after == 0 && flat >= 12 && flat <= 24, first + " " + again + " " + after + " at " + String.format(java.util.Locale.ROOT, "%.1f", flat)
+                                    + " blocks (east " + String.format(java.util.Locale.ROOT, "%.1f", east) + ")");
+                }
+            } finally {
+                Vanguard.dismiss(a.getUUID());
+                Vanguard.resetForTest(a.getUUID());
+                if (keepDifficulty != level.getDifficulty()) server.setDifficulty(keepDifficulty, true);
+            }
+
             // 서버가 꺼졌다 켜져 남은 것: 청크와 함께 불러올 때 지운다. 새로 들어오는 것 · 표시 없는 것은 그대로
             Vindicator orphan = EntityType.VINDICATOR.create(level), fresh = EntityType.VINDICATOR.create(level), plain = EntityType.VINDICATOR.create(level);
             if (orphan == null || fresh == null || plain == null) {
