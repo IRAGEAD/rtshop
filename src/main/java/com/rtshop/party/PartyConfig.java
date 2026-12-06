@@ -37,10 +37,36 @@ public final class PartyConfig {
      * 2장의 보스 ×2 · 3장의 보스 ×2.5 (네라키스는 방어 20 이라 그대로) · 4장의 보스 ×1.3 · 종장의 이그니스 ×1.6.
      * 여러 장에 나오는 위더 · 워든과 엔더 드래곤 · 엘더 가디언 · 스킬라 · 월드 보스는 그대로.
      */
+    /**
+     * 3.94.21 (WN-1, 사용자 12-06 20:16 "1장의 첫 보스인 위더를 너프시켜줘. 지금 너무 강해서 클리어를 한 사람이 아예 없어." → 표를 보고 고른 「나. 보통」):
+     * 위더(모드팩의 Wither: Reincarnated 가 체력 600 · 해골 16 · 큰 해골 22 + 폭발 18 · 돌진 30 으로 바꿔 놓음)의 체력 배율 0.75 → 0.5
+     * (혼자 450 → 300 = 바닐라 위더, 2명 540 · 4명 1,020) + 위더가 플레이어에게 주는 피해 ×0.65 (−35%, 아래 bossDamageMul).
+     * 옛 기본값(0.75) 그대로인 파일만 한 번 옮긴다 (bossTuneVersion 1). 운영자가 고친 값은 그대로.
+     */
+    public static final double WITHER_HEALTH_MUL = 0.5, OLD_WITHER_HEALTH_MUL = 0.75, WITHER_DAMAGE_MUL = 0.65;
+    public static final int BOSS_TUNE_VERSION = 1;
+    /**
+     * 3.94.21 (WN-1): 보스별 「주는 피해」 배율 (엔티티 ID → 배율, 1 = 그대로 · 0.65 = −35%). 그 보스가 (쏜 것 · 터뜨린 것도) 플레이어에게 주는 피해에 곱한다 —
+     * 방어구 계산 앞(LivingHurtEvent)이라 방어구 · 저항은 그 뒤에 그대로 든다. 인원별 공격력 보정(bossDamagePerMember)과 곱해진다. 레이드 보스는 빼고.
+     * 불 · 시듦 같은 지속 피해(때린 이가 없는 피해)는 그대로.
+     */
+    public final java.util.Map<String, Double> bossDamageMul = new java.util.LinkedHashMap<>();
+
+    public static java.util.Map<String, Double> defaultBossDamageMul() {
+        java.util.Map<String, Double> m = new java.util.LinkedHashMap<>();
+        m.put("minecraft:wither", WITHER_DAMAGE_MUL);
+        return m;
+    }
+
+    /** 3.94.21 (WN-1): 옛 파일의 위더 체력 배율이 그때의 기본값(0.75) 그대로면 새 기본값(0.5)으로. 운영자가 고친 값은 그대로. */
+    public static double upgradeWitherHealth(double mul) {
+        return mul == OLD_WITHER_HEALTH_MUL ? WITHER_HEALTH_MUL : mul;
+    }
+
     public static java.util.Map<String, Double> defaultBossHealthMul() {
         java.util.Map<String, Double> m = new java.util.LinkedHashMap<>();
         m.put("bosses_of_mass_destruction:lich", 0.8);
-        m.put("minecraft:wither", 0.75);
+        m.put("minecraft:wither", WITHER_HEALTH_MUL);   // 3.94.21 (WN-1): 0.75 → 0.5
         for (String id : CHAPTER2_BOSSES) m.put(id, 2.0);
         for (String id : CHAPTER3_BOSSES) m.put(id, 2.5);
         for (String id : CHAPTER4_BOSSES) m.put(id, 1.3);
@@ -138,6 +164,7 @@ public final class PartyConfig {
         c.bosses.addAll(DEFAULT_BOSSES);
         c.arenaBosses.addAll(DEFAULT_ARENA_BOSSES);
         c.bossHealthMul.putAll(defaultBossHealthMul());
+        c.bossDamageMul.putAll(defaultBossDamageMul());
         return c;
     }
 
@@ -195,8 +222,23 @@ public final class PartyConfig {
                         }
                     }
                 }
+                if (o.has("bossDamageMul") && o.get("bossDamageMul").isJsonObject()) {
+                    c.bossDamageMul.clear();   // 파일에 적힌 것만 쓴다. 이 칸이 없는 옛 파일은 기본값(위더 0.65)이 한 번 적힌다
+                    for (java.util.Map.Entry<String, JsonElement> e : o.getAsJsonObject("bossDamageMul").entrySet()) {
+                        try {
+                            c.bossDamageMul.put(e.getKey(), Math.max(0.05, Math.min(10, e.getValue().getAsDouble())));
+                        } catch (Exception ignored) {
+                        }
+                    }
+                }
+                // 3.94.21 (WN-1): 위더 체력 배율이 옛 기본값 그대로면 한 번 새 기본값으로
+                boolean tuneOld = (o.has("bossTuneVersion") ? o.get("bossTuneVersion").getAsInt() : 0) < BOSS_TUNE_VERSION;
+                if (tuneOld) {
+                    Double w = c.bossHealthMul.get("minecraft:wither");
+                    if (w != null) c.bossHealthMul.put("minecraft:wither", upgradeWitherHealth(w));
+                }
                 int added = o.has("bossesAdded") ? o.get("bossesAdded").getAsInt() : 0;
-                if (upgradeBosses(c.bosses, o.has("bosses"), o.has("bossesAdded"), added) || !o.has("bossCreditFairShare") || !o.has("bossHealthMul") || scaleOld) {
+                if (upgradeBosses(c.bosses, o.has("bosses"), o.has("bossesAdded"), added) || !o.has("bossCreditFairShare") || !o.has("bossHealthMul") || scaleOld || tuneOld) {
                     // 3.90 · 3.90.4: 새 보스(선장 카스 · 월드 보스 셋)와 새 설정 칸을 예전 파일에도 적는다 (3.33 의 보스가 아직 없던 파일이면 그것도)
                     Files.writeString(f, new GsonBuilder().setPrettyPrinting().create().toJson(c.toJson()), StandardCharsets.UTF_8);
                 }
@@ -250,6 +292,12 @@ public final class PartyConfig {
         JsonObject hm = new JsonObject();
         for (java.util.Map.Entry<String, Double> e : bossHealthMul.entrySet()) hm.addProperty(e.getKey(), e.getValue());
         o.add("bossHealthMul", hm);
+        o.addProperty("_help_damage", "3.94.21: bossDamageMul = 보스별 '주는 피해' 배율 — \"엔티티 ID\": 배율 (1 = 그대로, 0.65 = 35% 약하게). 그 보스가 (쏜 것 · 터뜨린 것도) 플레이어에게 주는 피해에 곱한다 "
+                + "(방어구 계산 앞). 불 · 시듦 같은 지속 피해는 그대로. 위더는 Wither: Reincarnated 모드가 해골 16 · 큰 해골 22 + 폭발 18 · 돌진 30 으로 올려 놓아 0.65 가 기본값.");
+        JsonObject dm = new JsonObject();
+        for (java.util.Map.Entry<String, Double> e : bossDamageMul.entrySet()) dm.addProperty(e.getKey(), e.getValue());
+        o.add("bossDamageMul", dm);
+        o.addProperty("bossTuneVersion", BOSS_TUNE_VERSION);
         o.addProperty("shareRadius", shareRadius);
         o.addProperty("noFriendlyFire", noFriendlyFire);
         JsonArray b = new JsonArray();

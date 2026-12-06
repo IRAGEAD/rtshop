@@ -56,6 +56,25 @@ public final class BossScale {
     }
 
     /**
+     * 3.94.21 (WN-1): 보스별 「주는 피해」 배율 (party.json bossDamageMul, 없으면 1). 레이드 보스는 그대로.
+     */
+    public static double dealtMul(Entity boss) {
+        java.util.Map<String, Double> m = PartyConfig.get().bossDamageMul;
+        if (m.isEmpty() || boss.getTags().contains(com.rtshop.raid.Raid.BOSS_TAG)) return 1.0;
+        Double v = m.get(BossCredit.id(boss));
+        return v == null || v <= 0 ? 1.0 : v;
+    }
+
+    /** 3.94.21 (WN-1): 이 피해를 준 것 — 때린 이, 없으면 쏜 것의 주인(해골 · 화살), 그것도 없으면 직접 닿은 것. */
+    public static Entity dealer(net.minecraft.world.damagesource.DamageSource source) {
+        Entity attacker = source.getEntity();
+        if (attacker != null) return attacker;
+        Entity direct = source.getDirectEntity();
+        if (direct instanceof net.minecraft.world.entity.projectile.Projectile pr && pr.getOwner() != null) return pr.getOwner();
+        return direct;
+    }
+
+    /**
      * 이 보스가 받는 피해를 나누는 수 = 인원 배율 × 보스별 배율, 천장(party.json bossHealthMulCap)까지.
      * 3.90.4 (Q-7, 사용자 "처치가 불가능할 정도로 강하게 하진 말아줘"): 두 배율이 곱해져 끝없이 커지지 않게 천장을 둔다 (기본 20, 0 = 없음).
      */
@@ -171,10 +190,12 @@ public final class BossScale {
                 return;
             }
             // 플레이어가 맞았다: 때린 것이 인원이 적힌 보스면 (그 보스가 쏜 것 · 터뜨린 것도) 피해를 올린다
-            Entity attacker = event.getSource().getEntity();
+            // 3.94.21 (WN-1): 보스별 「주는 피해」 배율도 같은 자리에서 (혼자여도 걸린다)
+            Entity attacker = dealer(event.getSource());
             if (attacker != null && attacker != victim) {
                 int n = members(attacker);
-                if (n > 1) event.setAmount((float) (event.getAmount() * damageMul(n)));
+                double mul = (n > 1 ? damageMul(n) : 1.0) * dealtMul(attacker);
+                if (mul != 1.0) event.setAmount((float) (event.getAmount() * mul));
             }
         } catch (Throwable t) {
             RtShop.LOGGER.debug("[rtshop] boss scale", t);
