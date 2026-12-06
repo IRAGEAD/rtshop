@@ -2034,3 +2034,6 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   답 (23:3x, 바꾸는 것 없음): ① 게임 안 — 순위 기록원 [순위 보기] 창의 「주간 보상」 줄 오른쪽 ✎ 단추(OP) → 1 · 2 · 3위 Gold → 「이 종목」 / 「모든 종목에 저장」
   ② 명령어 `/rtshop rank reward <종목|all> <1위> <2위> <3위>` (종목: kills · bosses · earned · spent · gold · quests · bounties · raids)
   ③ 파일 config/rtshop/ranks.json — rewards(기본 20,000 · 10,000 · 5,000) · categoryRewards · rewardNeedsOthers(기본 1) · resetDay(1=월) · resetHour(기본 5) → /rtshop reload. 보상은 Gold 만. `/rtshop rank settle` = 지금 마감.
+  BN-2 · BN-3 고친 것 (3.94.23): party.json — bossHealthMul 애쉬로드 2 → 1.2 · 시로크 2 → 1.5 (옛 기본값일 때만), 새 칸 bossMemberScale (대격변 8종 0.5), witherProjectileShare 0.5, bossDamageMul 강철의 기사 0.65 (bossTuneVersion 3).
+  위더 투사체: rules.WitherArmor + mixin.WitherArmorMixin — 모드팩 시험에서 Wither: Reincarnated 와 함께 확인 (갑옷 상태에서 화살: 몫 0 = 0 · 0.5 = 10 · 1 = 20, 칼 20). 시험 Test39423.
+- 3.94.23 배포 (12-06 23:5x, main · v5): BN-2 · BN-3. 시험 — 기본 ALL PASS (1280) · 모드팩 서버 ALL PASS (1398) · 모드팩 게임 화면 ALL PASS (406). 다음 가지는 v5-next74.
