@@ -4,6 +4,7 @@ import com.rtshop.RtShop;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -15,6 +16,7 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.living.BabyEntitySpawnEvent;
 import net.minecraftforge.event.entity.living.MobSpawnEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -32,6 +34,7 @@ import java.util.List;
  *       누가 탔거나 무엇에 실린 것, 이름표를 붙인 것, 갑옷 거치대, land.json castleCreatureKeep 에 적은 것 (카지노의 딜러 등).</li>
  *   <li>공용 구역(산 토지 밖)에서는 그 밖의 생물이 저절로 생기지 않고(자연 · 새끼 · 행사 …), 1초마다 들어온 것 · 이미 있던 것을 지운다 (떨어뜨리는 것 없이).</li>
  *   <li>플레이어가 산 땅 위의 동물은 그대로 두고, 몬스터는 산 땅 위에서도 지운다.</li>
+ *   <li>3.94.20 (BR-1): 사람이 기른 동물이 교배로 낳은 새끼는 남는다 ({@link #onBred}).</li>
  * </ul>
  * land.json 의 castleNoCreatures=false 면 끈다.
  */
@@ -41,7 +44,10 @@ public final class ZoneCreatures {
     }
 
     /** 점검용: 지운 수 · 막은 스폰 수. */
-    public static volatile int removedForTest, blockedForTest;
+    public static volatile int removedForTest, blockedForTest, bredForTest;
+
+    /** 3.94.20 (BR-1): 사람이 기른 동물이 교배로 낳은 새끼의 표시 (rtshop 으로 시작 → 마을에 있어도 된다). */
+    public static final String BRED_TAG = "rtshop_bred";
     private static long lastLog;
     private static int sinceLog;
 
@@ -165,6 +171,48 @@ public final class ZoneCreatures {
                 blockedForTest++;
             }
         } catch (Throwable ignored) {
+        }
+    }
+
+    /**
+     * 3.94.20 (BR-1, 사용자 12-06 11:48 "마을 안에서 동물을 교배시켜서 나온 생물이 사라지지 않게 해줘."):
+     * 사람이 먹이를 주어 낳게 한 새끼, 또는 마을에 있어도 되는 부모(내 말 · 펫 · 이름표 · 끈 …)가 낳은 새끼에 {@link #BRED_TAG} 를 붙여 남긴다
+     * (세계에 들어오기 전에 붙으므로 {@link #onJoin} 이 막지 않는다). 마을 공용 구역에서는 내 것만 만질 수 있어 교배하는 것은 내 말 · 펫 · 탈것인데,
+     * 바닐라의 말 · 당나귀 · 라마의 새끼는 길들지 않은 채 태어나 바로 지워졌다.
+     * 먹이를 준 사람이 있으면 그 사람의 것으로 적는다 ({@link Mounts#OWNER_KEY} — 마을 · 남의 땅에서도 끌고 갈 수 있게, 길들이기는 바닐라 그대로).
+     * 몬스터(호글린 등)의 새끼는 그대로 지운다. 다른 모드가 새끼를 바꾼 뒤에 보도록 늦게(LOW) 본다.
+     */
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onBred(BabyEntitySpawnEvent event) {
+        try {
+            onBred$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("ZoneCreatures.onBred", rtshop$t);
+        }
+    }
+
+    private static void onBred$safe(BabyEntitySpawnEvent event) {
+        AgeableMob child = event.getChild();
+        if (child == null || child.level().isClientSide() || monster(child)) return;
+        Mob pa = event.getParentA(), pb = event.getParentB();
+        Player p = event.getCausedByPlayer();
+        // 먹이를 준 사람: 이벤트가 접속한 사람만 알려 주므로(먹인 뒤 나간 사람은 빠짐) 부모의 저장 자료(LoveCause)로도 찾는다
+        java.util.UUID cause = p != null ? p.getUUID() : loveCause(pa);
+        if (cause == null) cause = loveCause(pb);
+        if (cause == null && !(pa != null && keep(pa)) && !(pb != null && keep(pb))) return;   // 아무도 기르지 않은 동물끼리
+        child.addTag(BRED_TAG);
+        if (cause != null && Mounts.ownerOf(child) == null) child.getPersistentData().putUUID(Mounts.OWNER_KEY, cause);
+        bredForTest++;
+    }
+
+    /** 이 동물에게 먹이를 주어 사랑에 빠지게 한 사람 (바닐라의 LoveCause, 없으면 null). */
+    static java.util.UUID loveCause(Mob m) {
+        if (!(m instanceof net.minecraft.world.entity.animal.Animal)) return null;
+        try {
+            net.minecraft.nbt.CompoundTag t = m.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+            return t.hasUUID("LoveCause") ? t.getUUID("LoveCause") : null;
+        } catch (Throwable ignored) {
+            return null;
         }
     }
 

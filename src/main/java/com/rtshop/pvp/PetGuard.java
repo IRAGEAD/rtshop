@@ -36,7 +36,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * <li>그렇게 맞다가 남의 손에 죽을 때: 죽지 않고 체력 1 로 petDownSeconds 초 동안 빈사 상태 — 움직이지 못하고(앉힘 · 구속) 아무것에도 더 맞지 않는다.
  *     그 뒤 일어나 잠깐 재생 효과를 받는다.</li>
  * </ul>
- * pvp.json: petGuard · petDownSeconds.
+ * 3.94.20 (OP-1, 사용자 12-06 11:54 "내 공격에는 내 말, 펫 등이 데미지를 입지 않도록 해줘."): 주인의 공격(직접 · 화살 · 주문 · 기술 · 그 사람의 펫)은
+ * 제 펫 · 말 · 탈것에 들어가지 않는다 ({@link #ownCompanion}). 교배로 내 것이 된 소 · 돼지 같은 가축은 그대로 잡을 수 있다.
+ * pvp.json: petGuard · petDownSeconds · ownPetSafe.
  */
 @Mod.EventBusSubscriber(modid = RtShop.MODID)
 public final class PetGuard {
@@ -47,7 +49,34 @@ public final class PetGuard {
     public static final String DOWN_TAG = "rtshop_downed_until";
     private static final Map<UUID, Long> LAST_WARN = new ConcurrentHashMap<>();
     /** 점검용: 마지막으로 막은 · 쓰러뜨린 횟수. */
-    public static volatile int blockedForTest, downedForTest;
+    public static volatile int blockedForTest, downedForTest, ownBlockedForTest;
+
+    /**
+     * 3.94.20 (OP-1): 주인의 공격에서 지킬 펫 · 탈것인가 — 길들인 동물, 말 종류(교배로 내 것이 된 망아지도), 펫 소환권으로 부른 것(Fantasy Mounts 등),
+     * 주인이 적힌 그 밖의 생물(OwnableEntity), 안장을 얹은 탈것(돼지 · 스트라이더). 교배로 내 것이 된 소 · 돼지 · 닭 같은 가축은 아니다 (잡아먹을 수 있게).
+     * 주인이 누구인지는 {@link com.rtshop.land.Mounts#ownerOf} 로 따로 본다.
+     */
+    public static boolean companion(LivingEntity e) {
+        if (e == null || e instanceof Player) return false;
+        if (e instanceof TamableAnimal t) return t.isTame();
+        if (e instanceof net.minecraft.world.entity.animal.horse.AbstractHorse) return true;
+        if (e.getTags().contains(com.rtshop.item.PetSummonItem.PET_TAG)) return true;
+        try {
+            if (e instanceof OwnableEntity o && o.getOwnerUUID() != null) return true;
+        } catch (Throwable ignored) {
+        }
+        return e instanceof net.minecraft.world.entity.Saddleable s && s.isSaddled();
+    }
+
+    /** 3.94.20 (OP-1): 이 사람이 제 펫 · 말 · 탈것을 때리는가 (그러면 맞지 않는다). */
+    public static boolean ownCompanion(ServerPlayer attacker, LivingEntity victim) {
+        if (attacker == null || !PvpConfig.get().ownPetSafe || !companion(victim)) return false;
+        try {
+            return attacker.getUUID().equals(com.rtshop.land.Mounts.ownerOf(victim));
+        } catch (Throwable t) {
+            return false;
+        }
+    }
 
     /** 주인이 있는 펫인가 (몬스터 · 소환수 · 플레이어는 아니다). */
     public static boolean pet(Entity e) {
@@ -119,8 +148,13 @@ public final class PetGuard {
             event.setCanceled(true);   // 빈사 상태: 아무것에도 더 맞지 않는다
             return;
         }
-        if (!pet(victim)) return;
         ServerPlayer attacker = Pvp.attackerOf(event.getSource(), victim.getServer());
+        if (ownCompanion(attacker, victim)) {   // 3.94.20 (OP-1): 내 공격(칼 · 활 · 주문 · 기술 · 내 펫의 공격)에 내 펫 · 말 · 탈것은 맞지 않는다
+            event.setCanceled(true);
+            ownBlockedForTest++;
+            return;
+        }
+        if (!pet(victim)) return;
         if (attacker == null || attacker instanceof FakePlayer) return;
         String why = denyReason(attacker, victim);
         if (why == null) return;
