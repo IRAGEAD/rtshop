@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-12-06 아침 — 3.94.19 까지 배포: 펫 넣어 두기 (웅크린 채 종이로 펫 소환권에) / 3.94.18: 너클 · 메이스가 「검」으로 보이지 않게 / 3.94.17: 조사 수첩은 처음 한 번만)
+# 이어받기 안내 (2026-12-06 낮 — 3.94.20 까지 배포: 마을에서 교배로 태어난 새끼는 남음 · 내 공격에 내 펫 · 말이 다치지 않음 / 3.94.19: 펫 넣어 두기 / 3.94.18: 너클 · 메이스가 「검」으로 보이지 않게)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -27,7 +27,9 @@
 - 보조 에이전트는 쓰지 마. 칭호 패시브 수치 상향은 취소된 요청이야.
 
 [지금 상태]
-- 배포된 것은 3.94.19 까지야 (main · v5). **3.94.7 부터 네트워크 판이 26 이라 서버와 모든 사람의 RT Shop 이 같은 판이어야 접속돼** (옛 판이면 들어올 때 바로 알려 줌).
+- 배포된 것은 3.94.20 까지야 (main · v5). **3.94.7 부터 네트워크 판이 26 이라 서버와 모든 사람의 RT Shop 이 같은 판이어야 접속돼** (옛 판이면 들어올 때 바로 알려 줌).
+  3.94.20 = 내 요청 "마을 안에서 동물을 교배시켜서 나온 생물이 사라지지 않게" → 먹이를 줘서 태어난 새끼(또는 마을에 있어도 되는 부모의 새끼)는 남고 먹인 사람의 것 /
+  "내 공격에는 내 말, 펫 등이 데미지를 입지 않도록" → 칼 · 활 · 주문 · 기술 · 내 펫의 공격이 내 펫 · 말 · 탈것에 들어가지 않음 (교배한 가축은 잡을 수 있음).
   3.94.19 = 내 질문 "펫을 보관하거나 보이지 않게 하는 방법이 있어?" → 내 요청 "펫 넣어 두기 기능을 만들어줘" → 웅크린 채 종이를 들고 내 펫을 우클릭하면 펫이 펫 소환권에 들어가고(종이 1장),
   그 소환권을 땅에 쓰면 같은 펫이 이름 · 체력 · 장비 · 펫 가방째 다시 나옴 (빈 손 웅크림 우클릭은 햄스터 볼주머니 · 탈것 가방이 써서 종이로).
   3.94.18 = 내 요청 "너클, 메이스와 같은 무기들의 카테고리가 검으로 표시되는 문제" → 무기 설명서는 Epic Fight 분류가 다른 갈래면 무기 분류 이름 (메이스 = 둔기, 너클 = 주먹·너클).
@@ -107,7 +109,7 @@
 ## 2. 저장소와 올리는 법
 
 - 저장소: GitHub `IRAGEAD/rtshop` (Forge 1.20.1 모드 "RT Shop"). 배포 가지 **main** (v5 는 main 과 같게 맞춰 둠).
-- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만, 3.92.0 = v5-next44, 3.92.1 = v5-next45, 3.92.2 = v5-next46, 3.93.0 = v5-next47, 3.93.1 = v5-next48, 3.93.2 = v5-next49, 3.94.0 = v5-next50, 3.94.1 = v5-next51, 3.94.2 = v5-next52, 3.94.3 = v5-next53, 3.94.4 = v5-next54, 3.94.5 = v5-next55, 3.94.6 = v5-next56, 3.94.7 = v5-next57, 3.94.8 = v5-next58, 3.94.9 = v5-next59, 3.94.10 = v5-next60, 3.94.11 = v5-next61, 3.94.12 = v5-next62, 3.94.13 = v5-next63, 3.94.14 = v5-next64, 3.94.15 = v5-next65, 3.94.16 = v5-next66, 3.94.17 = v5-next67, 3.94.18 = v5-next68, 3.94.19 = v5-next69 → 다음은 v5-next70. v5-next59-bc · v5-next60-bc · v5-next63-bc 는 Brewin' And Chewin' 시험용 가지(모드팩 시험 결과를 ci-fullpack-bc 에 올림 — main 에 합치지 않음) v5-test-noextra 는 비교 시험용 가지 — main 에 합치지 않는다).
+- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만, 3.92.0 = v5-next44, 3.92.1 = v5-next45, 3.92.2 = v5-next46, 3.93.0 = v5-next47, 3.93.1 = v5-next48, 3.93.2 = v5-next49, 3.94.0 = v5-next50, 3.94.1 = v5-next51, 3.94.2 = v5-next52, 3.94.3 = v5-next53, 3.94.4 = v5-next54, 3.94.5 = v5-next55, 3.94.6 = v5-next56, 3.94.7 = v5-next57, 3.94.8 = v5-next58, 3.94.9 = v5-next59, 3.94.10 = v5-next60, 3.94.11 = v5-next61, 3.94.12 = v5-next62, 3.94.13 = v5-next63, 3.94.14 = v5-next64, 3.94.15 = v5-next65, 3.94.16 = v5-next66, 3.94.17 = v5-next67, 3.94.18 = v5-next68, 3.94.19 = v5-next69, 3.94.20 = v5-next70 → 다음은 v5-next71. v5-next59-bc · v5-next60-bc · v5-next63-bc 는 Brewin' And Chewin' 시험용 가지(모드팩 시험 결과를 ci-fullpack-bc 에 올림 — main 에 합치지 않음) v5-test-noextra 는 비교 시험용 가지 — main 에 합치지 않는다).
   시험이 다 통과하면 `git fetch origin main && git merge-base --is-ancestor FETCH_HEAD HEAD && git push origin HEAD:main` (main 이 조상인지 먼저 확인), 그다음 `git push origin HEAD:v5`.
 - 커밋 메시지 끝에는 그 세션이 알려 주는 귀속 줄(Co-Authored-By …, Claude-Session …)을 붙입니다.
 - **시험(CI)**: `.github/workflows/build.yml` — build(기본 서버·클라이언트 자체 점검, 약 12분) · integration · inspect · fullpack(모드팩 전체에서 점검 + 스크린샷, 약 30~40분).
@@ -148,6 +150,11 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(12-06 낮) 3.94.20 — BR-1 마을에서 교배로 태어난 새끼 · OP-1 내 공격에 내 펫이 다치지 않음** (worklist 「12-06 낮 요청」, 작업 가지 v5-next70, 시험 Test39420).
+  BR-1 `ZoneCreatures.onBred` (BabyEntitySpawnEvent LOW): 먹인 사람(이벤트의 플레이어, 없으면 부모 NBT 의 LoveCause)이 있거나 부모가 `keep` 이면 새끼에 `BRED_TAG`(rtshop_bred)
+  → 마을의 keep(태그 rtshop*) — 먹인 사람이 있으면 `Mounts.OWNER_KEY` (길들이기는 그대로). 몬스터의 새끼는 표시 없음. 알에서 깨는 것(거북 · 스니퍼 · 개구리)은 아직 아님.
+  OP-1 `PetGuard.ownCompanion` (onAttack 맨 앞): `Pvp.attackerOf` 가 `Mounts.ownerOf(피해자)` 이고 `companion`(길들인 TamableAnimal · AbstractHorse 전부 · PET_TAG · 주인 있는 OwnableEntity · 안장 얹은 Saddleable)이면 취소.
+  OWNER_KEY 만 있는 가축(교배한 소 등)은 companion 이 아니라 잡을 수 있음. pvp.json 4판 `ownPetSafe`. 안내서 32판 PvP 쪽.
 - **(12-06 아침) 3.94.19 — PT-2 펫 넣어 두기** (worklist 「12-06 아침 요청」, 작업 가지 v5-next69, 시험 Test39419).
   `item.PetStore` (EntityInteract HIGH): 웅크림 + 손의 종이 + 내 펫(`pet` = PET_TAG · 길들인 TamableAnimal · 길들인 AbstractHorse, `Mounts.ownerOf` 가 나 — 모르면 `Mounts.mine`, 마법 소환 `summoned` 은 아님)
   → `saveAsPassenger` 자료(자리 · 움직임 · 끈 · 태운 것은 뺌)를 펫 소환권 NBT `stored_pet` · `stored_by` 에 담아 가방(차면 발밑), 종이 1장. 누가 탄 펫 · 빈사(PetGuard) · 1MB(`maxBytes`) 넘는 자료는 거절, 끈은 그 자리에.
