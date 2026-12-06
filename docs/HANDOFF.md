@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-12-06 밤 — 배포된 것은 3.94.20 까지. **3.94.21 (1장 위더 너프 + 보스 검토 보고)은 시험을 모두 통과했고 가지 v5-next71 에 있음 — main 에 올리는 것만 남음** / 3.94.20: 마을에서 교배로 태어난 새끼 · 내 공격에 내 펫이 다치지 않음 / 3.94.19: 펫 넣어 두기)
+# 이어받기 안내 (2026-12-06 밤 — 3.94.21 까지 배포: 1장 위더 너프(체력 ×0.5 · 주는 피해 ×0.65) + 보스 검토 보고 docs/review_bosses_39421.md / 3.94.20: 마을에서 교배로 태어난 새끼 · 내 공격에 내 펫이 다치지 않음 / 3.94.19: 펫 넣어 두기)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -28,8 +28,7 @@
 - 보조 에이전트는 쓰지 마. 칭호 패시브 수치 상향은 취소된 요청이야.
 
 [지금 상태]
-- 배포된 것은 3.94.20 까지야 (main · v5). **3.94.7 부터 네트워크 판이 26 이라 서버와 모든 사람의 RT Shop 이 같은 판이어야 접속돼** (옛 판이면 들어올 때 바로 알려 줌).
-  **3.94.21 은 만들어서 시험까지 통과했지만(가지 v5-next71) 아직 main 에 올리지 못했어** — 12-06 밤 세션에서 main 으로의 푸시가 자동 승인 검사에 막혔어. 내가 채팅에서 직접 "main 에 올려 줘"라고 하면 올리고 jar 를 보내 줘.
+- 배포된 것은 3.94.21 까지야 (main · v5). **3.94.7 부터 네트워크 판이 26 이라 서버와 모든 사람의 RT Shop 이 같은 판이어야 접속돼** (옛 판이면 들어올 때 바로 알려 줌).
   3.94.21 = 내 요청 "1장의 첫 보스인 위더를 너프시켜줘. 지금 너무 강해서 클리어를 한 사람이 아예 없어." → 까닭은 모드팩의 Wither: Reincarnated (체력 600 · 해골 16 · 큰 해골 22 + 폭발 18 · 돌진 30) →
   내가 고른 「나. 보통」(체력 배율 0.75 → 0.5 = 혼자 300 · 2명 540 · 4명 1,020, 위더가 주는 피해 −35%) · 끌 공격 「모두 그대로」 (config/rtshop/party.json 의 bossHealthMul · 새 칸 bossDamageMul) /
   내 요청 "이후의 다른 보스들도 위더와 같이 너무 강해 클리어가 불가한 일이 생기진 않을지 검토해줘." → docs/review_bosses_39421.md (수치는 안 바꿈 — 내가 골라야 할 것: 위더 마지막 1/3 의 투사체 면역 · 엔더 드래곤(실제 체력 400) · 뒤틀린 워든을 미리 낮출지).
@@ -93,7 +92,7 @@
 - 서버는 인증이 안 되는 친구 때문에 online-mode=false 로 돌리고 있어 (닉네임만 알면 누구나 그 사람으로 들어올 수 있다는 것은 들었어 — 친구 문제가 풀리면 true 로 돌릴게, 기록은 3.94.0 이 따라 옮겨 줘).
 - 마을은 MCA Selector 로 새 월드의 같은 좌표에 옮겼어 (방법 · 유의점 docs/town_transplant.md).
 - 오류가 났다는 노란 글(「⚠ 오류를 막았습니다 …」)을 보면 logs/rtshop-errors.log 파일을 줄게. 그 파일로 원인을 찾아 줘.
-- 가지 v5-next71 에 3.94.21 이 올라가 있어 (시험 통과, main 에 올리는 것만 남음). 그것을 올린 뒤의 새 작업은 v5-next72 (main 에서 만들어), 다음 판은 3.94.22.
+- 새 작업은 가지 v5-next72 에서 해 줘 (없으면 main 에서 만들어). 다음 판은 3.94.22.
 - 기본 시험의 화면 점검에서 늘 나오는 실패 5건(강화 룬 판 1건 · 마법 뽑기 4건)은 모드가 없는 환경이라 생기는 것이니 그대로 둬.
 - 모드팩 전체 시험의 화면 점검은 가끔 한 건이 시간 때문에 떨어져 (12-02 에는 「탈출권을 손에 듦」 · 「진홍의 달」 · 「탈출 뒤에도 세계가 돈다」 가 한 번씩, 12-01 에 「녹인 항해일지」 읽기 창 · 「진홍의 달」 기력 유지가 한 번씩, 12-05 에 「진홍의 달」 · 이사벨 그리기(3.71 · 3.77)가 한 번씩 — 다시 돌리면 통과). 같은 항목이 두 번 연달아 떨어질 때만 원인을 찾아 줘.
 
@@ -119,7 +118,7 @@
 ## 2. 저장소와 올리는 법
 
 - 저장소: GitHub `IRAGEAD/rtshop` (Forge 1.20.1 모드 "RT Shop"). 배포 가지 **main** (v5 는 main 과 같게 맞춰 둠).
-- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만, 3.92.0 = v5-next44, 3.92.1 = v5-next45, 3.92.2 = v5-next46, 3.93.0 = v5-next47, 3.93.1 = v5-next48, 3.93.2 = v5-next49, 3.94.0 = v5-next50, 3.94.1 = v5-next51, 3.94.2 = v5-next52, 3.94.3 = v5-next53, 3.94.4 = v5-next54, 3.94.5 = v5-next55, 3.94.6 = v5-next56, 3.94.7 = v5-next57, 3.94.8 = v5-next58, 3.94.9 = v5-next59, 3.94.10 = v5-next60, 3.94.11 = v5-next61, 3.94.12 = v5-next62, 3.94.13 = v5-next63, 3.94.14 = v5-next64, 3.94.15 = v5-next65, 3.94.16 = v5-next66, 3.94.17 = v5-next67, 3.94.18 = v5-next68, 3.94.19 = v5-next69, 3.94.20 = v5-next70, 3.94.21 = v5-next71 (시험 통과 · main 에 올리기 전) → 다음은 v5-next72. v5-next59-bc · v5-next60-bc · v5-next63-bc 는 Brewin' And Chewin' 시험용 가지(모드팩 시험 결과를 ci-fullpack-bc 에 올림 — main 에 합치지 않음) v5-test-noextra 는 비교 시험용 가지 — main 에 합치지 않는다).
+- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만, 3.92.0 = v5-next44, 3.92.1 = v5-next45, 3.92.2 = v5-next46, 3.93.0 = v5-next47, 3.93.1 = v5-next48, 3.93.2 = v5-next49, 3.94.0 = v5-next50, 3.94.1 = v5-next51, 3.94.2 = v5-next52, 3.94.3 = v5-next53, 3.94.4 = v5-next54, 3.94.5 = v5-next55, 3.94.6 = v5-next56, 3.94.7 = v5-next57, 3.94.8 = v5-next58, 3.94.9 = v5-next59, 3.94.10 = v5-next60, 3.94.11 = v5-next61, 3.94.12 = v5-next62, 3.94.13 = v5-next63, 3.94.14 = v5-next64, 3.94.15 = v5-next65, 3.94.16 = v5-next66, 3.94.17 = v5-next67, 3.94.18 = v5-next68, 3.94.19 = v5-next69, 3.94.20 = v5-next70, 3.94.21 = v5-next71 → 다음은 v5-next72. v5-next59-bc · v5-next60-bc · v5-next63-bc 는 Brewin' And Chewin' 시험용 가지(모드팩 시험 결과를 ci-fullpack-bc 에 올림 — main 에 합치지 않음) v5-test-noextra 는 비교 시험용 가지 — main 에 합치지 않는다).
   시험이 다 통과하면 `git fetch origin main && git merge-base --is-ancestor FETCH_HEAD HEAD && git push origin HEAD:main` (main 이 조상인지 먼저 확인), 그다음 `git push origin HEAD:v5`.
 - 커밋 메시지 끝에는 그 세션이 알려 주는 귀속 줄(Co-Authored-By …, Claude-Session …)을 붙입니다.
 - **시험(CI)**: `.github/workflows/build.yml` — build(기본 서버·클라이언트 자체 점검, 약 12분) · integration · inspect · fullpack(모드팩 전체에서 점검 + 스크린샷, 약 30~40분).
@@ -128,6 +127,7 @@
   - fullpack 은 **main 에서는 결과를 가지에 올리지 않습니다** (v5-next 가지에서 돌린 것만 올라감). fullpack 은 실패해도 실행 전체는 초록으로 보이니(continue-on-error) job 의 결론을 따로 봅니다.
   - fullpack 결과: 가지 `ci-fullpack-screenshots` (강제 푸시되므로 `git fetch origin +ci-fullpack-screenshots:refs/remotes/origin/ci-fullpack-screenshots`). 안에 `rtshop-selftest.txt`, `rtshop-clienttest.txt`, 스크린샷, `log-summary.txt`, `diag.txt`. 커밋 메시지의 run 번호로 어느 실행 것인지 확인.
   - 다른 모드를 들여다본 결과: 가지 `ci-inspect` (같은 방식으로 fetch).
+- **(12-06) main 으로의 푸시가 세션의 자동 승인 검사에 막힐 수 있습니다** (3.94.21 때 한 번): 시험이 끝났는데 막히면 우회하지 말고, 사용자에게 채팅에서 직접 "main 에 올려 줘"라고 해 달라고 한 뒤 다시 올립니다.
 - **올리기**: 위의 `git push origin HEAD:main`. main 의 build 가 통과하면 릴리스 `latest` 가 바뀝니다 (약 10분, 그 뒤 자산을 받음).
   - 자산 번호: `gh api repos/IRAGEAD/rtshop/releases/tags/latest -q '.name, .published_at, (.assets[]|"\(.id) \(.name)")'`
   - 받기: `gh api -H "Accept: application/octet-stream" repos/IRAGEAD/rtshop/releases/assets/<id> > rtshop-<판>.jar` → 사용자에게 보냄.
@@ -160,7 +160,7 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
-- **(12-06 밤) 3.94.21 — WN-1 1장 위더 너프 · BR-2 보스 검토** (worklist 「12-06 오후 요청」의 WN-1 · BR-2, 작업 가지 v5-next71, 시험 Test39421 — **main 에 올리기 전**).
+- **(12-06 밤) 3.94.21 — WN-1 1장 위더 너프 · BR-2 보스 검토** (worklist 「12-06 오후 요청」의 WN-1 · BR-2, 작업 가지 v5-next71, 시험 Test39421).
   WN-1 (고름 「나. 보통」 · 공격 「모두 그대로」): `PartyConfig.WITHER_HEALTH_MUL 0.5` (옛 기본값 0.75 그대로인 파일만 `upgradeWitherHealth` 로 한 번 — `bossTuneVersion 1`),
   새 칸 `bossDamageMul` (보스별 「주는 피해」 배율, 기본 위더 0.65) → `BossScale.onHurt` 의 플레이어 쪽: `dealer(source)` (때린 이 → 쏜 것의 주인 → 직접 닿은 것) 의 `dealtMul` × 인원 공격력 보정.
   때린 이가 없는 피해(불 · 시듦) · 레이드 보스는 그대로. 위더가 센 까닭 = 모드팩의 Wither: Reincarnated 1.0.5 (설정 `config/witherreincarnated-common.toml`: Health 600 · Wither Skull Damage 16 · Dangerous 22 + 폭발 18 · Charge 30 · Laser 3,
