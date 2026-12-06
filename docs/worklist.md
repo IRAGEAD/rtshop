@@ -2037,3 +2037,6 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   BN-2 · BN-3 고친 것 (3.94.23): party.json — bossHealthMul 애쉬로드 2 → 1.2 · 시로크 2 → 1.5 (옛 기본값일 때만), 새 칸 bossMemberScale (대격변 8종 0.5), witherProjectileShare 0.5, bossDamageMul 강철의 기사 0.65 (bossTuneVersion 3).
   위더 투사체: rules.WitherArmor + mixin.WitherArmorMixin — 모드팩 시험에서 Wither: Reincarnated 와 함께 확인 (갑옷 상태에서 화살: 몫 0 = 0 · 0.5 = 10 · 1 = 20, 칼 20). 시험 Test39423.
 - 3.94.23 배포 (12-06 23:5x, main · v5): BN-2 · BN-3. 시험 — 기본 ALL PASS (1280) · 모드팩 서버 ALL PASS (1398) · 모드팩 게임 화면 ALL PASS (406). 다음 가지는 v5-next74.
+
+## 12-06 밤 요청 3 (작업 가지 v5-next74)
+- RQ-1 (12-06 23:55) "종이 울리면 퀘스트에서 파괴수와 변명자를 만나는 방법" — 질문: 「종이 울리면」 퀘스트의 처치 목표(파괴수 · 변명자)를 어디서 어떻게 만나는가.
