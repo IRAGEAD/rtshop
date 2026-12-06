@@ -1971,3 +1971,5 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   답 (13:3x, 바꾸는 것 없음): RT Shop 이 아니라 JEI — 게임의 JEI 가 새 판으로 바뀌었고 새 판은 mezz 의 설정 라이브러리 MezzConfig(mezz_config 0.6.10 이상 1.0.0 미만)가 따로 있어야 함.
   모드팩 시험의 JEI 는 15.56.0.205 (MezzConfig 필요 없음, 시험 통과). 고치기: ① MezzConfig 1.20.1 Forge 판을 mods 에 ② 또는 JEI 를 15.56.0.205 로 되돌리기 (서버 · 다른 사람도 같은 판으로).
   RT Shop 의 JEI 연동(RtShopJeiPlugin)은 registerGuiHandlers 만 써서 새 JEI 에서도 문제 없을 것.
+- ER-2 (12-06 13:34) "mezzconfig를 넣었더니 이렇게 떠" (스크린샷: Failed to connect — mismatched mod channel list / The server is missing the following mods: MezzConfig 0.7.1) —
+  질문: 게임 쪽에만 MezzConfig 0.7.1 을 넣어 서버와 통신 목록이 달라짐.
