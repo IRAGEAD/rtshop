@@ -1973,3 +1973,5 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   RT Shop 의 JEI 연동(RtShopJeiPlugin)은 registerGuiHandlers 만 써서 새 JEI 에서도 문제 없을 것.
 - ER-2 (12-06 13:34) "mezzconfig를 넣었더니 이렇게 떠" (스크린샷: Failed to connect — mismatched mod channel list / The server is missing the following mods: MezzConfig 0.7.1) —
   질문: 게임 쪽에만 MezzConfig 0.7.1 을 넣어 서버와 통신 목록이 달라짐.
+  답 (13:3x, 바꾸는 것 없음): MezzConfig 는 서버와 통신하는 모드라 게임에만 있으면 접속이 막힘. ① (권함) 게임 쪽을 서버와 같게 — mezz_config 0.7.1 과 새 JEI 를 빼고
+  jei-1.20.1-forge-15.56.0.205 (모드팩 시험 판)로 ② 모두 새 판 — 서버에도 MezzConfig 0.7.1 + 새 JEI, 그러면 다른 사람 게임도 모두 맞춰야 할 수 있음.
