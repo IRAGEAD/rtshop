@@ -1966,3 +1966,5 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   기본이 '없음'이고, 없으면 client 설정 spell_hotbar_1_defer(기본 HOTBAR_KEY_1)대로 바닐라 1번 키를 빌려 써서 1을 누르면 주문이 나가고 아이템 칸 1이 골라지지 않음.
   ① 조작 → 키 설정 → 「주문 단축 바 슬롯 1」에 다른 키(비우면 다시 1) ② 모드 → Spell Engine → 설정 「주문 단축 바 슬롯 1 대체」= NONE
   (config/spell_engine/client.json5 "spell_hotbar_1_defer": "NONE") ③ 왼쪽 Alt(「주문 단축 바 무시」)를 누른 채 1 = 아이템 칸 1.
+- ER-1 (12-06 13:30) "이 오류가 뜨는 이유" (스크린샷: Error loading mods — "Mod jei requires mezz_config 0.6.10 or above, and below 1.0.0 / Currently, mezz_config is not installed",
+  crash-2026-12-06_13.30.12-fml.txt) — 질문: 게임이 켜지지 않는 까닭.
