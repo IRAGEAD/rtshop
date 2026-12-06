@@ -1,0 +1,121 @@
+package com.rtshop.test;
+
+import com.rtshop.land.LandManager;
+import com.rtshop.land.ZoneCreatures;
+import com.rtshop.quest.QuestDef;
+import com.rtshop.quest.QuestManager;
+import com.rtshop.story.Vanguard;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Ravager;
+import net.minecraft.world.entity.monster.Vindicator;
+import net.minecraft.world.item.AxeItem;
+import net.minecraftforge.common.util.FakePlayer;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * 3.94.24 자체 점검 — RQ-2 (사용자 12-06 23:57 "퀘스트를 받으면 선두 무리가 나타나게 해줘."):
+ * 「종이 울리면」(story_1_24)을 진행 중이면 남은 처치 수만큼(파괴수 1 · 변명자 4) 선두 무리가 나타나고, 그 몹은 주인이 적히고 저절로 사라지지 않으며,
+ * 마을은 그 몹을 남겨 두지 않고, 퀘스트가 끝나면 치우고, 서버를 다시 켠 뒤 남은 것은 불러올 때 지운다.
+ */
+final class Test39424 {
+    private Test39424() {
+    }
+
+    static void run(MinecraftServer server, ServerLevel level, FakePlayer a) {
+        String quest = "story_1_24";
+        QuestDef q = QuestManager.loaded().quests.get(quest);
+        if (q == null) {
+            SelfTest.check("3.94.24 RQ-2 the quest 'When the Bell Rings' (story_1_24) exists", false, "missing");
+            return;
+        }
+        int[] before = QuestManager.progressOf(a).active.get(quest);
+        try {
+            QuestManager.progressOf(a).active.remove(quest);
+            Map<String, Integer> none = Vanguard.need(a);
+            QuestManager.progressOf(a).active.put(quest, new int[q.objectives.size()]);
+            Map<String, Integer> all = new LinkedHashMap<>(Vanguard.need(a));
+            int[] pr = QuestManager.progressOf(a).active.get(quest);
+            for (int i = 0; i < q.objectives.size(); i++) {
+                QuestDef.Objective o = q.objectives.get(i);
+                if ("minecraft:ravager".equals(o.target)) pr[i] = 1;
+                if ("minecraft:vindicator".equals(o.target)) pr[i] = 3;
+            }
+            Map<String, Integer> left = new LinkedHashMap<>(Vanguard.need(a));
+            for (int i = 0; i < q.objectives.size(); i++) pr[i] = q.objectives.get(i).count;
+            Map<String, Integer> done = Vanguard.need(a);
+            SelfTest.check("3.94.24 RQ-2 while 'When the Bell Rings' is in progress the vanguard is what is still left to defeat: 1 Ravager and 4 Vindicators at first, "
+                            + "1 Vindicator after the Ravager and three of them fell, nothing once all are counted or when the quest is not taken",
+                    none.isEmpty() && Integer.valueOf(1).equals(all.get("minecraft:ravager")) && Integer.valueOf(4).equals(all.get("minecraft:vindicator")) && all.size() == 2
+                            && left.size() == 1 && Integer.valueOf(1).equals(left.get("minecraft:vindicator")) && done.isEmpty(),
+                    none + " " + all + " " + left + " " + done);
+
+            // 불러내기: 시험 자리(마을 밖)에 그대로 세워 본다 — 자리 고르기(findBase)는 지형에 달려 있어 여기서는 규칙만 본다
+            BlockPos base = a.blockPosition().offset(5, 0, 0);
+            if (LandManager.inCastleZone(level, base)) {
+                SelfTest.info("3.94.24 RQ-2: the test spot is inside the town zone — spawning is not checked here");
+            } else {
+                Vanguard.dismiss(a.getUUID());
+                int spawnedBefore = Vanguard.spawned;
+                List<Mob> made = Vanguard.spawnAt(level, a, base, all);
+                int ravagers = 0, vindicators = 0, axes = 0, marked = 0, lasting = 0, keptByTown = 0;
+                for (Mob m : made) {
+                    if (m instanceof Ravager) ravagers++;
+                    if (m instanceof Vindicator) {
+                        vindicators++;
+                        if (m.getMainHandItem().getItem() instanceof AxeItem) axes++;
+                    }
+                    if (a.getUUID().toString().equals(m.getPersistentData().getString(Vanguard.KEY)) && Vanguard.isVanguard(m)) marked++;
+                    if (m.isPersistenceRequired()) lasting++;
+                    if (ZoneCreatures.keep(m)) keptByTown++;
+                }
+                int aliveNow = Vanguard.alive(a.getUUID());
+                SelfTest.check("3.94.24 RQ-2 the vanguard that is called: 1 Ravager and 4 Vindicators (each with an axe), marked as this player's, they do not despawn on their own, "
+                                + "and the town does not keep them (a raider that chases you into Vestalia is still removed)",
+                        made.size() == 5 && ravagers == 1 && vindicators == 4 && axes == 4 && marked == 5 && lasting == 5 && keptByTown == 0 && aliveNow == 5
+                                && Vanguard.spawned == spawnedBefore + 5,
+                        made.size() + " r" + ravagers + " v" + vindicators + " axes " + axes + " marked " + marked + " lasting " + lasting + " kept " + keptByTown + " alive " + aliveNow);
+                int gone = Vanguard.dismiss(a.getUUID());
+                boolean allRemoved = true;
+                for (Mob m : made) allRemoved &= m.isRemoved();
+                SelfTest.check("3.94.24 RQ-2 when the quest ends (or the player leaves) the vanguard is cleared away", gone == made.size() && allRemoved && Vanguard.alive(a.getUUID()) == 0,
+                        gone + " " + allRemoved);
+            }
+
+            // 서버가 꺼졌다 켜져 남은 것: 청크와 함께 불러올 때 지운다. 새로 들어오는 것 · 표시 없는 것은 그대로
+            Vindicator orphan = EntityType.VINDICATOR.create(level), fresh = EntityType.VINDICATOR.create(level), plain = EntityType.VINDICATOR.create(level);
+            if (orphan == null || fresh == null || plain == null) {
+                SelfTest.check("3.94.24 RQ-2 left-over vanguard after a restart (test mobs could not be made)", false, "null");
+            } else {
+                try {
+                    orphan.getPersistentData().putString(Vanguard.KEY, a.getUUID().toString());
+                    fresh.getPersistentData().putString(Vanguard.KEY, a.getUUID().toString());
+                    int orphansBefore = Vanguard.orphans;
+                    EntityJoinLevelEvent fromDisk = new EntityJoinLevelEvent(orphan, level, true), newly = new EntityJoinLevelEvent(fresh, level, false),
+                            other = new EntityJoinLevelEvent(plain, level, true);
+                    Vanguard.onJoin(fromDisk);
+                    Vanguard.onJoin(newly);
+                    Vanguard.onJoin(other);
+                    SelfTest.check("3.94.24 RQ-2 a vanguard raider left in the world by a restart is removed when its chunk loads; a newly called one and ordinary raiders are untouched",
+                            fromDisk.isCanceled() && !newly.isCanceled() && !other.isCanceled() && Vanguard.orphans == orphansBefore + 1,
+                            fromDisk.isCanceled() + " " + newly.isCanceled() + " " + other.isCanceled());
+                } finally {
+                    orphan.discard();
+                    fresh.discard();
+                    plain.discard();
+                }
+            }
+        } finally {
+            Vanguard.dismiss(a.getUUID());
+            if (before == null) QuestManager.progressOf(a).active.remove(quest);
+            else QuestManager.progressOf(a).active.put(quest, before);
+        }
+    }
+}
