@@ -44,7 +44,28 @@ public final class PartyConfig {
      * 옛 기본값(0.75) 그대로인 파일만 한 번 옮긴다 (bossTuneVersion 1). 운영자가 고친 값은 그대로.
      */
     public static final double WITHER_HEALTH_MUL = 0.5, OLD_WITHER_HEALTH_MUL = 0.75, WITHER_DAMAGE_MUL = 0.65;
-    public static final int BOSS_TUNE_VERSION = 1;
+    /**
+     * 3.94.22 (BN-1, 사용자 12-06 21:36 "엔더 드래곤과 뒤틀린 워든 모두 보통으로 변경해줘." — 위더와 같은 「보통」):
+     * 엔더 드래곤(Ender Dragon Plus 가 세계에 들어올 때 체력 400 · 기술 피해 = 10 × 배율, 종언의 신성 30 으로 바꿔 놓음) 체력 ×0.75 (400 → 300) · 주는 피해 ×0.65,
+     * 뒤틀린 워든(ydtwo, 체력 500 · 공격 20) 체력 ×0.75 (500 → 375) · 주는 피해 ×0.65. 옛 파일에는 그 칸이 없을 때만 한 번 적는다 (bossTuneVersion 2).
+     */
+    public static final List<String> TUNED_3_94_22 = List.of("minecraft:ender_dragon", "ydtwo:twisted_warden");
+    public static final double TUNED_HEALTH_MUL = 0.75, TUNED_DAMAGE_MUL = 0.65;
+    public static final int BOSS_TUNE_VERSION = 2;
+
+    /** 옛 파일을 지금 판으로: 1 = 위더 체력 0.75 → 0.5 (옛 기본값일 때만), 2 = 엔더 드래곤 · 뒤틀린 워든의 두 배율 (그 칸이 없을 때만). */
+    public static void upgradeTune(java.util.Map<String, Double> health, java.util.Map<String, Double> damage, int from) {
+        if (from < 1) {
+            Double w = health.get("minecraft:wither");
+            if (w != null) health.put("minecraft:wither", upgradeWitherHealth(w));
+        }
+        if (from < 2) {
+            for (String id : TUNED_3_94_22) {
+                health.putIfAbsent(id, TUNED_HEALTH_MUL);
+                damage.putIfAbsent(id, TUNED_DAMAGE_MUL);
+            }
+        }
+    }
     /**
      * 3.94.21 (WN-1): 보스별 「주는 피해」 배율 (엔티티 ID → 배율, 1 = 그대로 · 0.65 = −35%). 그 보스가 (쏜 것 · 터뜨린 것도) 플레이어에게 주는 피해에 곱한다 —
      * 방어구 계산 앞(LivingHurtEvent)이라 방어구 · 저항은 그 뒤에 그대로 든다. 인원별 공격력 보정(bossDamagePerMember)과 곱해진다. 레이드 보스는 빼고.
@@ -55,6 +76,7 @@ public final class PartyConfig {
     public static java.util.Map<String, Double> defaultBossDamageMul() {
         java.util.Map<String, Double> m = new java.util.LinkedHashMap<>();
         m.put("minecraft:wither", WITHER_DAMAGE_MUL);
+        for (String id : TUNED_3_94_22) m.put(id, TUNED_DAMAGE_MUL);   // 3.94.22 (BN-1)
         return m;
     }
 
@@ -67,6 +89,7 @@ public final class PartyConfig {
         java.util.Map<String, Double> m = new java.util.LinkedHashMap<>();
         m.put("bosses_of_mass_destruction:lich", 0.8);
         m.put("minecraft:wither", WITHER_HEALTH_MUL);   // 3.94.21 (WN-1): 0.75 → 0.5
+        for (String id : TUNED_3_94_22) m.put(id, TUNED_HEALTH_MUL);   // 3.94.22 (BN-1): 엔더 드래곤 400 → 300 · 뒤틀린 워든 500 → 375
         for (String id : CHAPTER2_BOSSES) m.put(id, 2.0);
         for (String id : CHAPTER3_BOSSES) m.put(id, 2.5);
         for (String id : CHAPTER4_BOSSES) m.put(id, 1.3);
@@ -232,11 +255,10 @@ public final class PartyConfig {
                     }
                 }
                 // 3.94.21 (WN-1): 위더 체력 배율이 옛 기본값 그대로면 한 번 새 기본값으로
-                boolean tuneOld = (o.has("bossTuneVersion") ? o.get("bossTuneVersion").getAsInt() : 0) < BOSS_TUNE_VERSION;
-                if (tuneOld) {
-                    Double w = c.bossHealthMul.get("minecraft:wither");
-                    if (w != null) c.bossHealthMul.put("minecraft:wither", upgradeWitherHealth(w));
-                }
+                // 3.94.22 (BN-1): 엔더 드래곤 · 뒤틀린 워든의 배율이 없는 파일에는 한 번 적는다
+                int tune = o.has("bossTuneVersion") ? o.get("bossTuneVersion").getAsInt() : 0;
+                boolean tuneOld = tune < BOSS_TUNE_VERSION;
+                if (tuneOld) upgradeTune(c.bossHealthMul, c.bossDamageMul, tune);
                 int added = o.has("bossesAdded") ? o.get("bossesAdded").getAsInt() : 0;
                 if (upgradeBosses(c.bosses, o.has("bosses"), o.has("bossesAdded"), added) || !o.has("bossCreditFairShare") || !o.has("bossHealthMul") || scaleOld || tuneOld) {
                     // 3.90 · 3.90.4: 새 보스(선장 카스 · 월드 보스 셋)와 새 설정 칸을 예전 파일에도 적는다 (3.33 의 보스가 아직 없던 파일이면 그것도)
@@ -293,7 +315,8 @@ public final class PartyConfig {
         for (java.util.Map.Entry<String, Double> e : bossHealthMul.entrySet()) hm.addProperty(e.getKey(), e.getValue());
         o.add("bossHealthMul", hm);
         o.addProperty("_help_damage", "3.94.21: bossDamageMul = 보스별 '주는 피해' 배율 — \"엔티티 ID\": 배율 (1 = 그대로, 0.65 = 35% 약하게). 그 보스가 (쏜 것 · 터뜨린 것도) 플레이어에게 주는 피해에 곱한다 "
-                + "(방어구 계산 앞). 불 · 시듦 같은 지속 피해는 그대로. 위더는 Wither: Reincarnated 모드가 해골 16 · 큰 해골 22 + 폭발 18 · 돌진 30 으로 올려 놓아 0.65 가 기본값.");
+                + "(방어구 계산 앞). 불 · 시듦 같은 지속 피해는 그대로. 위더는 Wither: Reincarnated 모드가 해골 16 · 큰 해골 22 + 폭발 18 · 돌진 30 으로 올려 놓아 0.65 가 기본값. "
+                + "3.94.22: 엔더 드래곤(Ender Dragon Plus: 체력 400 · 기술 최대 30) · 뒤틀린 워든도 체력 0.75 · 주는 피해 0.65.");
         JsonObject dm = new JsonObject();
         for (java.util.Map.Entry<String, Double> e : bossDamageMul.entrySet()) dm.addProperty(e.getKey(), e.getValue());
         o.add("bossDamageMul", dm);

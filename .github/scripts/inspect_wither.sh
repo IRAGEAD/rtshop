@@ -102,3 +102,23 @@ digest 'block_factorys_bosses' boss-bossesrise
 digest 'aquamirae' boss-aquamirae
 digest 'bosses.?of.?mass|bomd' boss-bomd
 ls -la /tmp/inspect | grep boss-
+
+# BR-3 (사용자 12-06 21:36 "1장 이후의 모든 보스들도 한번 검토해줘."): 2 · 3 · 4장 보스 모드
+digest 'mowziesmobs' boss-mowzie
+digest 'fdbosses' boss-fdbosses
+digest 'illusioner' boss-illusioner
+{
+  F=/tmp/wr/src-cata/com/github/L_Ender/cataclysm/config/CMCommonConfig.java
+  echo "== CMCommonConfig: sections and defaults"; grep -nE 'static class |public static (double|int|boolean|float) [A-Za-z_]+ *= ' "$F" | cut -c1-200 | head -n 700
+} > /tmp/inspect/boss-cataclysm-defaults.txt 2>&1
+{
+  S=/tmp/wr/src-boss-bomd
+  echo "== BOMD config classes"; for F in $(grep -rlE 'class [A-Za-z]*Config' "$S" --include=*.java | head -n 20); do echo "######## ${F#$S/}"; grep -nE '(double|int|float|boolean|long) [A-Za-z_]+ *= *[-0-9.a-z]+' "$F" | cut -c1-200 | head -n 60; done
+} > /tmp/inspect/boss-bomd-config.txt 2>&1
+# 뒤틀린 워든: 받는 피해(투사체) · 주는 피해 처리기 — 작업 로그로만
+T=/tmp/wr/src-boss-ydtwo/com/yd2
+echo "##TW hurt"; sed -n '2700,2750p' "$T/entity/boss/TwistedWardenEntity.java" | cut -c1-240
+echo "##TW damage cap events"; sed -n '28,75p' "$T/event/TwistedWardenDamageCapEvents.java" | cut -c1-260
+echo "##TW combat util"; sed -n '58,100p' "$T/entity/util/TwistedWardenCombatUtil.java" | cut -c1-240
+echo "##TW events list"; ls "$T/event/" 2>/dev/null | head -n 60
+echo "##TW end"

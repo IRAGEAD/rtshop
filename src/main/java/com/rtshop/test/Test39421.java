@@ -28,8 +28,8 @@ final class Test39421 {
         SelfTest.check("3.94.21 WN-1 the Wither's defaults the user chose: health ×0.5 (600 → 300 alone, was ×0.75 = 450) and the damage it deals ×0.65 (−35%); "
                         + "party.json has the new bossDamageMul and bossTuneVersion entries",
                 Double.valueOf(0.5).equals(fresh.bossHealthMul.get("minecraft:wither")) && Double.valueOf(0.65).equals(fresh.bossDamageMul.get("minecraft:wither"))
-                        && fresh.bossDamageMul.size() == 1 && json.has("bossDamageMul") && json.getAsJsonObject("bossDamageMul").get("minecraft:wither").getAsDouble() == 0.65
-                        && json.get("bossTuneVersion").getAsInt() == PartyConfig.BOSS_TUNE_VERSION && PartyConfig.BOSS_TUNE_VERSION == 1,
+                        && json.has("bossDamageMul") && json.getAsJsonObject("bossDamageMul").get("minecraft:wither").getAsDouble() == 0.65
+                        && json.get("bossTuneVersion").getAsInt() == PartyConfig.BOSS_TUNE_VERSION,
                 fresh.bossHealthMul.get("minecraft:wither") + " " + fresh.bossDamageMul);
         SelfTest.check("3.94.21 WN-1 only a file that still has the old default (0.75) is moved to 0.5 — a value the operator set stays",
                 PartyConfig.upgradeWitherHealth(0.75) == 0.5 && PartyConfig.upgradeWitherHealth(0.6) == 0.6 && PartyConfig.upgradeWitherHealth(1.0) == 1.0

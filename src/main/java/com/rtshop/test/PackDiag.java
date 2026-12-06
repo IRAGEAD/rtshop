@@ -159,7 +159,8 @@ final class PackDiag {
             }
         }
         // 3.90.4 (Q-1): 보스별 체력 표 — 세워 본 개체의 실제 최대 체력(그 모드의 설정이 적용된 값) · 방어 · 공격력
-        out.add("== bosses (id | name | max health | armor | toughness | attack | health mul)");
+        // 3.94.22 (BR-3): 모드가 "세계에 들어올 때" 능력치를 바꾸는 보스가 있다 (엔더 드래곤 200 → 400, Bosses'Rise 의 설정값) — 만든 직후 값 뒤에 들어온 뒤의 값도 적는다
+        out.add("== bosses (id | name | max health | armor | toughness | attack | health mul | after joining the world: max health / health / armor / toughness / attack | damage mul)");
         java.util.Set<String> bossIds = new java.util.LinkedHashSet<>(com.rtshop.party.PartyConfig.DEFAULT_BOSSES);
         bossIds.addAll(com.rtshop.party.PartyConfig.DEFAULT_ARENA_BOSSES);
         bossIds.addAll(com.rtshop.story.StoryArena.defaults().keySet());
@@ -179,6 +180,7 @@ final class PackDiag {
                     double tough = l.getAttribute(Attributes.ARMOR_TOUGHNESS) == null ? 0 : l.getAttributeValue(Attributes.ARMOR_TOUGHNESS);
                     double atk = l.getAttribute(Attributes.ATTACK_DAMAGE) == null ? 0 : l.getAttributeValue(Attributes.ATTACK_DAMAGE);
                     line += String.format(Locale.ROOT, " | %.1f | %.1f | %.1f | %.1f | %.2f", l.getMaxHealth(), armor, tough, atk, com.rtshop.party.BossScale.bossMul(l));
+                    line += " | " + joined(server, l) + String.format(Locale.ROOT, " | %.2f", com.rtshop.party.BossScale.dealtMul(l));
                 }
                 e.discard();
                 out.add(line);
@@ -191,6 +193,41 @@ final class PackDiag {
             Files.createDirectories(p.getParent());
             Files.write(p, out, StandardCharsets.UTF_8);
         } catch (Exception ignored) {
+        }
+    }
+
+    /** 3.94.22 (BR-3): 세계에 넣어 본 뒤의 능력치 (스폰 마무리 + 들어오기 이벤트를 거친 값). 같은 틱에 바로 치운다. */
+    private static String joined(MinecraftServer server, LivingEntity l) {
+        try {
+            net.minecraft.server.level.ServerLevel level = server.overworld();
+            net.minecraft.core.BlockPos sp = level.getSharedSpawnPos();
+            l.setPos(sp.getX() + 0.5, Math.min(level.getMaxBuildHeight() - 8, sp.getY() + 60), sp.getZ() + 0.5);
+            String how = "";
+            if (l instanceof net.minecraft.world.entity.Mob mob) {
+                try {
+                    net.minecraftforge.event.ForgeEventFactory.onFinalizeSpawn(mob, level, level.getCurrentDifficultyAt(mob.blockPosition()),
+                            net.minecraft.world.entity.MobSpawnType.COMMAND, null, null);
+                } catch (Throwable t) {
+                    how = " (finalize: " + t.getClass().getSimpleName() + ")";
+                }
+            }
+            boolean in = false;
+            try {
+                in = level.addFreshEntity(l);
+            } catch (Throwable t) {
+                how += " (join: " + t.getClass().getSimpleName() + ")";
+            }
+            double armor = l.getAttribute(Attributes.ARMOR) == null ? 0 : l.getAttributeValue(Attributes.ARMOR);
+            double tough = l.getAttribute(Attributes.ARMOR_TOUGHNESS) == null ? 0 : l.getAttributeValue(Attributes.ARMOR_TOUGHNESS);
+            double atk = l.getAttribute(Attributes.ATTACK_DAMAGE) == null ? 0 : l.getAttributeValue(Attributes.ATTACK_DAMAGE);
+            return String.format(Locale.ROOT, "%.1f / %.1f / %.1f / %.1f / %.1f", l.getMaxHealth(), l.getHealth(), armor, tough, atk) + (in ? "" : " (not joined)") + how;
+        } catch (Throwable t) {
+            return "error " + t;
+        } finally {
+            try {
+                l.discard();
+            } catch (Throwable ignored) {
+            }
         }
     }
 
