@@ -31,3 +31,46 @@ J="$(ls packcache/*.jar | grep -i 'witherreincarnated' | head -1)"
   done
 } > "$OUT" 2>&1
 wc -c "$OUT"
+
+# BR-2 (사용자 12-06 20:25 "이후의 다른 보스들도 … 검토해줘"): 보스를 통째로 바꾸는 다른 모드의 설정 칸과 피해 · 회복 · 무적 줄 (같은 방식, 소스는 올리지 않음)
+digest() {  # $1 = jar 이름 무늬, $2 = 결과 파일
+  local J; J="$(ls packcache/*.jar | grep -iE "$1" | head -1)"
+  local S=/tmp/wr/src-$2
+  {
+    echo "== jar: $J"
+    [ -z "$J" ] && { echo "not found"; return 0; }
+    rm -rf /tmp/wr/y && mkdir -p /tmp/wr/y "$S" && (cd /tmp/wr/y && unzip -q -o "$GITHUB_WORKSPACE/$J")
+    echo "== mods.toml"; head -c 900 /tmp/wr/y/META-INF/mods.toml; echo
+    echo "== classes"; (cd /tmp/wr/y && find . -name '*.class' | sed 's#^\./##' | sort | head -n 250)
+    echo "== data files"; (cd /tmp/wr/y && find data -type f 2>/dev/null | sort | head -n 120)
+    echo "== bundled config files"; (cd /tmp/wr/y && find . -maxdepth 3 -name '*.toml' -o -maxdepth 3 -name '*.json5' | head -n 10)
+    java -jar /tmp/cfr.jar "$GITHUB_WORKSPACE/$J" --outputdir "$S" --silent true > /tmp/wr/cfr-$2.log 2>&1 || echo "cfr failed"
+    echo "== config classes (settings: key · default · comment)"
+    for F in $(grep -rlE 'ForgeConfigSpec|ModConfigSpec' "$S" --include=*.java | head -n 6); do
+      echo "######## ${F#$S/}"; grep -nE 'comment\(|define|push\(|pop\(' "$F" | cut -c1-400 | head -n 300
+    done
+    echo "== attributes"
+    grep -rnE 'Attributes\.[A-Za-z_0-9]+, *[-0-9.]+|m_22268_\(' "$S" --include=*.java | sed "s#^$S/##" | cut -c1-400 | head -n 80
+    echo "== damage · heal · invulnerability lines (no client classes)"
+    grep -rnE '\.hurt\(|\.m_6469_\(|\.heal\(|\.m_5634_\(|setHealth\(|m_21153_\(|isInvulnerableTo|m_6673_|InvulnerableTicks|DamageTypeTags|new DamageSource|\.explode\(|m_254849_|getMaxHealth\(\)|m_21233_\(\)|invulnerableTime|f_19802_' \
+        "$S" --include=*.java | grep -viE '/client/|Renderer|Model|Layer|Particle' | sed "s#^$S/##" | cut -c1-300 | head -n 400
+  } > "/tmp/inspect/$2.txt" 2>&1
+  wc -c "/tmp/inspect/$2.txt"
+}
+digest 'enderdragonplus|ender.?dragon.?plus' boss-enderdragonplus
+digest 'reincarnated.?x.?epic|reincarnated_x' boss-reincarnated-ef
+digest 'ydtwo|deep.?dark.?two|twisted' boss-ydtwo
+ls packcache | grep -iE 'dragon|reincarnat|ydtwo|warden|wither' > /tmp/inspect/boss-jars.txt
+
+# 위더의 hurt · 회복 · 갑옷(화살 면역) 판정만 작업 로그로 (가지에는 올리지 않음)
+W=/tmp/wr/src/com/alexander/witherreincarnated/mixin/WitherBossMixin.java
+echo "##WR hurt"; sed -n '178,206p' "$W" | cut -c1-260
+echo "##WR aiStep"; sed -n '240,300p' "$W" | grep -nE 'heal|m_5634_|m_21153_|m_21223_|m_21233_|phase|Phase|0\.[0-9]+f|m_31502_|m_31510_|m_20334_|m_20256_|getY|m_20186_' | cut -c1-260 | head -n 60
+echo "##WR serverAiStep"; sed -n '298,380p' "$W" | grep -nE 'heal|m_5634_|m_21153_|m_21223_|m_21233_|0\.[0-9]+f|m_31502_|m_31510_|% *[0-9]+|f_19797_|m_5448_|m_6710_' | cut -c1-260 | head -n 60
+echo "##WR isPowered"; sed -n '474,490p' "$W" | cut -c1-260
+echo "##WR skull heal/damage"; sed -n '88,104p' /tmp/wr/src/com/alexander/witherreincarnated/mixin/WitherSkullMixin.java | cut -c1-330
+echo "##WR charge"; sed -n '100,122p' /tmp/wr/src/com/alexander/witherreincarnated/ai/goals/wither/WitherChargeGoal.java | cut -c1-260
+echo "##WR phase1 target"; sed -n '30,40p' /tmp/wr/src/com/alexander/witherreincarnated/ai/goals/wither/WitherTargetNearestPlayerGoal.java | cut -c1-330
+echo "##WR goals"; ls /tmp/wr/src/com/alexander/witherreincarnated/ai/goals/wither/ 2>/dev/null
+echo "##WR fly"; grep -nE 'm_20186_|getY|height|Height|m_20334_' /tmp/wr/src/com/alexander/witherreincarnated/ai/goals/wither/*.java | cut -c1-240 | head -n 50
+echo "##EF compat"; for F in $(find /tmp/wr/src-boss-reincarnated-ef -name '*.java' | head -n 30); do echo "--- ${F#/tmp/wr/src-boss-reincarnated-ef/}"; grep -nE 'Attributes|impact|IMPACT|STUN|stun|ARMOR_NEGATION|MAX_STRIKES|damage|Damage' "$F" | cut -c1-220 | head -n 25; done
