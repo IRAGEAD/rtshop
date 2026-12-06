@@ -2031,3 +2031,6 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - BN-3 (12-06 22:46) "강철의 기사 피해도 줄여줘." — 강철의 기사(호르스, mowziesmobs:ferrous_wroughtnaut)가 주는 피해 −35% (보고서 6절 3번의 「나」: 공격 30 → 19.5 · 내려찍기 45 → 29).
   BN-2 의 ③(그대로)을 바꿈 — 3.94.23 에 함께 (party.json bossDamageMul 0.65, 옛 파일에는 그 칸이 없을 때만).
 - LB-1 (12-06 23:30) "주간 리더보드 보상 설정법" — 질문: 주간 리더보드 보상을 어디서 어떻게 정하는가 (설정 파일 · 명령어 · 게임 안 화면).
+  답 (23:3x, 바꾸는 것 없음): ① 게임 안 — 순위 기록원 [순위 보기] 창의 「주간 보상」 줄 오른쪽 ✎ 단추(OP) → 1 · 2 · 3위 Gold → 「이 종목」 / 「모든 종목에 저장」
+  ② 명령어 `/rtshop rank reward <종목|all> <1위> <2위> <3위>` (종목: kills · bosses · earned · spent · gold · quests · bounties · raids)
+  ③ 파일 config/rtshop/ranks.json — rewards(기본 20,000 · 10,000 · 5,000) · categoryRewards · rewardNeedsOthers(기본 1) · resetDay(1=월) · resetHour(기본 5) → /rtshop reload. 보상은 Gold 만. `/rtshop rank settle` = 지금 마감.
