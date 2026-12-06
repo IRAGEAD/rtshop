@@ -122,3 +122,11 @@ echo "##TW damage cap events"; sed -n '28,75p' "$T/event/TwistedWardenDamageCapE
 echo "##TW combat util"; sed -n '58,100p' "$T/entity/util/TwistedWardenCombatUtil.java" | cut -c1-240
 echo "##TW events list"; ls "$T/event/" 2>/dev/null | head -n 60
 echo "##TW end"
+# 뒤틀린 워든의 「피해 예산」(일정 시간에 받는 피해의 한도) — 작업 로그로만
+TWE="$T/entity/boss/TwistedWardenEntity.java"
+echo "##TW budget"
+grep -nE 'DamageBudget|reserveFinalIncomingDamage|bypassesCustomDamageLimit|damageBudget|DAMAGE_BUDGET|BUDGET|budget|damageWindow|DAMAGE_WINDOW|DAMAGE_LIMIT|damageLimit' "$TWE" | cut -c1-240 | head -n 60
+for M in 'float getRemainingDamageBudget' 'float reserveFinalIncomingDamage' 'boolean bypassesCustomDamageLimit' 'boolean shouldBlockRearProjectile' 'boolean isVomitProjectileSwallowWindow'; do
+  N=$(grep -nE "$M" "$TWE" | head -1 | cut -d: -f1); [ -n "$N" ] && { echo "--- $M @ $N"; sed -n "${N},$((N+28))p" "$TWE" | cut -c1-240; }
+done
+echo "##TW budget end"
