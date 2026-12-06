@@ -613,6 +613,8 @@ jobs:
               done
             done
           } > /tmp/inspect/rwa.txt 2>&1 || true
+      - name: Inspect Wither Reincarnated (3.94.21 WN-1)
+        run: bash .github/scripts/inspect_wither.sh || true
       - name: Inspect Epic Fight animation time search (3.94.14 CR-1)
         run: |
           mkdir -p /tmp/inspect
