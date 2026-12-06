@@ -1962,3 +1962,7 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 ## 12-06 오후 요청 (작업 가지 v5-next71)
 - SE-1 (12-06 13:13) "spell engine에서 화면의 좌하단에 보이는 1번 키로 발동되는 기능을 비활성화하거나 다른 키로 바꾸는 방법이 없을까?" (스크린샷: 왼쪽 아래 주문 칸에 「1」) —
   질문: Spell Engine 주문 단축 칸(spell hotbar)의 1번 키를 끄거나 다른 키로 바꾸는 법.
+  답 (13:2x, 바꾸는 것 없음 — 각자 게임 쪽 설정): Spell Engine 1.10.10 (모드팩과 같은 판) 소스로 확인 — 「주문 단축 바 슬롯 1」(keybindings.spell_engine.spell_hotbar_1)은
+  기본이 '없음'이고, 없으면 client 설정 spell_hotbar_1_defer(기본 HOTBAR_KEY_1)대로 바닐라 1번 키를 빌려 써서 1을 누르면 주문이 나가고 아이템 칸 1이 골라지지 않음.
+  ① 조작 → 키 설정 → 「주문 단축 바 슬롯 1」에 다른 키(비우면 다시 1) ② 모드 → Spell Engine → 설정 「주문 단축 바 슬롯 1 대체」= NONE
+  (config/spell_engine/client.json5 "spell_hotbar_1_defer": "NONE") ③ 왼쪽 Alt(「주문 단축 바 무시」)를 누른 채 1 = 아이템 칸 1.
