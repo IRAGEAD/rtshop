@@ -19,6 +19,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.TamableAnimal;
@@ -208,6 +209,10 @@ public class PetSummonItem extends Item {
             t.setInSittingPose(false);
         } else if (e instanceof AbstractHorse h && !p.getUUID().equals(h.getOwnerUUID())) {
             h.tameWithName(p);
+        }
+        // 체력은 넣어 둘 때 그대로 — 바닐라 늑대는 불러올 때 길들임(setTame)이 체력을 20 으로 채운다 (넣었다 꺼내 다 낫지 않게)
+        if (e instanceof LivingEntity le && data.contains("Health", Tag.TAG_ANY_NUMERIC) && data.getFloat("Health") > 0) {
+            le.setHealth(Math.min(data.getFloat("Health"), le.getMaxHealth()));
         }
         if (level.getEntity(e.getUUID()) != null) {
             e.setUUID(UUID.randomUUID());

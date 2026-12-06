@@ -160,7 +160,9 @@ final class Test39419 {
                     && Math.abs(bw0.getHealth() - 7f) < 0.01 && bw0.getCollarColor() == DyeColor.LIME && a.getUUID().equals(bw0.getOwnerUUID())
                     && bw0.getTags().contains(PetSummonItem.PET_TAG) && !bw0.isOrderedToSit() && bw0.getUUID().equals(wid);
             SelfTest.check("3.94.19 PT-2 using the ticket brings the same wolf back (name, 7 health, lime collar, owner, same UUID, standing) and uses the ticket up",
-                    ur.consumesAction() && same && a.getMainHandItem().isEmpty(), ur + " " + describe(back) + " hand=" + a.getMainHandItem());
+                    ur.consumesAction() && same && a.getMainHandItem().isEmpty(), ur + " " + describe(back) + " hand=" + a.getMainHandItem()
+                            + (back instanceof Wolf x ? " hp=" + x.getHealth() + " collar=" + x.getCollarColor() + " tag=" + x.getTags().contains(PetSummonItem.PET_TAG)
+                            + " sit=" + x.isOrderedToSit() + " sameUuid=" + x.getUUID().equals(wid) : ""));
             if (!(back instanceof Wolf bw)) {
                 return;
             }
