@@ -239,13 +239,13 @@ final class Test39419 {
             EntityType<?> summonedHorse = null;
             for (EntityType<?> t : ForgeRegistries.ENTITY_TYPES) {
                 ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(t);
-                if (id != null && id.getNamespace().equals("irons_spellbooks") && id.getPath().contains("horse")) {
+                if (id != null && id.getNamespace().equals("irons_spellbooks") && (id.getPath().contains("horse") || id.getPath().contains("steed"))) {
                     summonedHorse = t;
                     break;
                 }
             }
             if (summonedHorse == null) {
-                SelfTest.info("3.94.19 PT-2 Iron's Spellbooks is not in this pack — the summoned horse is checked in the full pack");
+                SelfTest.info("3.94.19 PT-2 no spell-summoned horse (irons_spellbooks …horse / …steed) in this pack — spell summons are refused by their mod name anyway");
             } else {
                 Entity sh = summonedHorse.create(level);
                 if (sh instanceof AbstractHorse h) h.tameWithName(a);
