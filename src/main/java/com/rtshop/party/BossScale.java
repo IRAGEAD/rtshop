@@ -41,6 +41,19 @@ public final class BossScale {
         return 1.0 + Math.max(0, members - 1) * PartyConfig.get().bossHealthPerMember;
     }
 
+    /** 3.94.23 (BN-2): 보스별 인원 보정의 몫 (party.json bossMemberScale, 없으면 1). */
+    public static double memberScale(Entity boss) {
+        java.util.Map<String, Double> m = PartyConfig.get().bossMemberScale;
+        if (boss == null || m.isEmpty()) return 1.0;
+        Double v = m.get(BossCredit.id(boss));
+        return v == null || v < 0 ? 1.0 : v;
+    }
+
+    /** 3.94.23 (BN-2): 이 보스의 인원 배율 = 1 + (인원 − 1) × bossHealthPerMember × 그 보스의 몫. */
+    public static double healthMul(Entity boss, int members) {
+        return 1.0 + Math.max(0, members - 1) * PartyConfig.get().bossHealthPerMember * memberScale(boss);
+    }
+
     public static double damageMul(int members) {
         return 1.0 + Math.max(0, members - 1) * PartyConfig.get().bossDamagePerMember;
     }
@@ -80,7 +93,7 @@ public final class BossScale {
      */
     public static double totalMul(Entity boss) {
         int n = members(boss);
-        double mul = (n > 1 ? healthMul(n) : 1.0) * bossMul(boss);
+        double mul = (n > 1 ? healthMul(boss, n) : 1.0) * bossMul(boss);
         double cap = PartyConfig.get().bossHealthMulCap;
         return cap > 0 && mul > cap ? cap : mul;
     }
@@ -122,7 +135,7 @@ public final class BossScale {
         if (!c.bossScale) n = 1;
         boss.getPersistentData().putInt(TAG, n);
         if (n > 1 && tell != null) {
-            Component msg = scaledMessage(n);
+            Component msg = scaledMessage(boss, n);
             for (ServerPlayer p : tell) com.rtshop.notice.Notice.send(p, msg, false);
         }
         return true;
@@ -137,6 +150,15 @@ public final class BossScale {
         return (damageMul(n) > 1.0 + 1.0e-9
                 ? Component.translatable("rtshop.party.boss_scaled", n, percent(healthMul(n)), percent(damageMul(n)))
                 : Component.translatable("rtshop.party.boss_scaled_hp", n, percent(healthMul(n)), share(n))).withStyle(ChatFormatting.GOLD);
+    }
+
+    /** 3.94.23 (BN-2): 그 보스의 인원 보정(몫을 곱한 것)으로 알린다 — 대격변 보스는 4명이면 「+120%」. */
+    public static Component scaledMessage(Entity boss, int n) {
+        double hm = healthMul(boss, n);
+        String share = String.valueOf(Math.round(hm / Math.max(1, n) * 100.0));
+        return (damageMul(n) > 1.0 + 1.0e-9
+                ? Component.translatable("rtshop.party.boss_scaled", n, percent(hm), percent(damageMul(n)))
+                : Component.translatable("rtshop.party.boss_scaled_hp", n, percent(hm), share)).withStyle(ChatFormatting.GOLD);
     }
 
     /** 3.94.15 (BM-1): 한 사람이 깎아야 하는 몫 (%) = 인원 배율 ÷ 인원 × 100 (보스별 배율은 혼자일 때도 같으니 빼고). */
@@ -185,6 +207,9 @@ public final class BossScale {
                         n = members(victim);
                     }
                 }
+                // 3.94.23 (BN-2): 갑옷 상태의 위더가 받아들인 플레이어의 투사체는 정해 둔 몫만 (rules.WitherArmor)
+                float open = com.rtshop.rules.WitherArmor.scale(event.getSource(), event.getAmount());
+                if (open != event.getAmount()) event.setAmount(open);
                 double mul = totalMul(victim);
                 if (mul != 1.0) event.setAmount((float) (event.getAmount() / mul));
                 return;

@@ -51,7 +51,30 @@ public final class PartyConfig {
      */
     public static final List<String> TUNED_3_94_22 = List.of("minecraft:ender_dragon", "ydtwo:twisted_warden");
     public static final double TUNED_HEALTH_MUL = 0.75, TUNED_DAMAGE_MUL = 0.65;
-    public static final int BOSS_TUNE_VERSION = 2;
+    public static final int BOSS_TUNE_VERSION = 3;
+    /**
+     * 3.94.23 (BN-2, 사용자 12-06 22:45 "모두 네 추천대로 진행해줘." — docs/review_bosses_ch2plus_39422.md 6절의 추천안):
+     * ① 방어가 높은데 체력까지 2배였던 두 보스: 애쉬로드(방어 25) ×2 → ×1.2 (250 → 300), 시로크(방어 20 · 실제 체력 200) ×2 → ×1.5 (→ 300). 옛 기본값(2.0) 그대로일 때만 옮긴다.
+     * ② bossMemberScale: 보스별 「인원 보정의 몫」 (엔티티 ID → 배율, 1 = 그대로 · 0.5 = 한 명마다 +80% 대신 +40% · 0 = 인원 보정 없음).
+     *    Cataclysm 의 보스는 1초에 받는 피해에 상한(dpsCap 13 ~ 20)이 있고 그 상한이 우리 배율로 나누기 전에 걸려, 사람이 늘어도 초당 깎는 양이 늘지 않는다 → 8종은 0.5.
+     * ③ witherProjectileShare: 위더가 갑옷 상태(Wither: Reincarnated 는 체력 1/3 이하)일 때 플레이어의 투사체(화살 · 주문 투사체)가 주는 피해의 몫.
+     *    0 = 모드 그대로(모두 튕김) · 0.5 = 절반만 받음 (기본) · 1 = 온전히 받음. mixin.WitherArmorMixin · rules.WitherArmor.
+     */
+    public static final String ASHLORD = "block_factorys_bosses:infernal_dragon", SIROK = "block_factorys_bosses:sandworm";
+    /** 3.94.23 (BN-3, 사용자 12-06 22:46 "강철의 기사 피해도 줄여줘."): 강철의 기사(공격 30 · 내려찍기 45)가 주는 피해 ×0.65 (19.5 · 29.3). 옛 파일에는 그 칸이 없을 때만. */
+    public static final String WROUGHTNAUT = "mowziesmobs:ferrous_wroughtnaut";
+    public static final double ASHLORD_HEALTH_MUL = 1.2, SIROK_HEALTH_MUL = 1.5, OLD_CHAPTER2_HEALTH_MUL = 2.0;
+    public static final List<String> DPS_CAPPED_BOSSES = List.of("cataclysm:netherite_monstrosity", "cataclysm:ancient_remnant", "cataclysm:the_harbinger",
+            "cataclysm:the_leviathan", "cataclysm:ender_guardian", "cataclysm:maledictus", "cataclysm:ignis", "cataclysm:scylla");
+    public static final double DPS_CAPPED_MEMBER_SCALE = 0.5;
+    public final java.util.Map<String, Double> bossMemberScale = new java.util.LinkedHashMap<>();
+    public double witherProjectileShare = 0.5;
+
+    public static java.util.Map<String, Double> defaultBossMemberScale() {
+        java.util.Map<String, Double> m = new java.util.LinkedHashMap<>();
+        for (String id : DPS_CAPPED_BOSSES) m.put(id, DPS_CAPPED_MEMBER_SCALE);
+        return m;
+    }
 
     /** 옛 파일을 지금 판으로: 1 = 위더 체력 0.75 → 0.5 (옛 기본값일 때만), 2 = 엔더 드래곤 · 뒤틀린 워든의 두 배율 (그 칸이 없을 때만). */
     public static void upgradeTune(java.util.Map<String, Double> health, java.util.Map<String, Double> damage, int from) {
@@ -65,6 +88,12 @@ public final class PartyConfig {
                 damage.putIfAbsent(id, TUNED_DAMAGE_MUL);
             }
         }
+        if (from < 3) {
+            Double ash = health.get(ASHLORD), sirok = health.get(SIROK);
+            if (ash != null && ash == OLD_CHAPTER2_HEALTH_MUL) health.put(ASHLORD, ASHLORD_HEALTH_MUL);
+            if (sirok != null && sirok == OLD_CHAPTER2_HEALTH_MUL) health.put(SIROK, SIROK_HEALTH_MUL);
+            damage.putIfAbsent(WROUGHTNAUT, TUNED_DAMAGE_MUL);
+        }
     }
     /**
      * 3.94.21 (WN-1): 보스별 「주는 피해」 배율 (엔티티 ID → 배율, 1 = 그대로 · 0.65 = −35%). 그 보스가 (쏜 것 · 터뜨린 것도) 플레이어에게 주는 피해에 곱한다 —
@@ -77,6 +106,7 @@ public final class PartyConfig {
         java.util.Map<String, Double> m = new java.util.LinkedHashMap<>();
         m.put("minecraft:wither", WITHER_DAMAGE_MUL);
         for (String id : TUNED_3_94_22) m.put(id, TUNED_DAMAGE_MUL);   // 3.94.22 (BN-1)
+        m.put(WROUGHTNAUT, TUNED_DAMAGE_MUL);                           // 3.94.23 (BN-3)
         return m;
     }
 
@@ -91,6 +121,8 @@ public final class PartyConfig {
         m.put("minecraft:wither", WITHER_HEALTH_MUL);   // 3.94.21 (WN-1): 0.75 → 0.5
         for (String id : TUNED_3_94_22) m.put(id, TUNED_HEALTH_MUL);   // 3.94.22 (BN-1): 엔더 드래곤 400 → 300 · 뒤틀린 워든 500 → 375
         for (String id : CHAPTER2_BOSSES) m.put(id, 2.0);
+        m.put(ASHLORD, ASHLORD_HEALTH_MUL);   // 3.94.23 (BN-2): 방어 25
+        m.put(SIROK, SIROK_HEALTH_MUL);       // 3.94.23 (BN-2): 방어 20 · 실제 체력 200
         for (String id : CHAPTER3_BOSSES) m.put(id, 2.5);
         for (String id : CHAPTER4_BOSSES) m.put(id, 1.3);
         m.put("cataclysm:ignis", 1.6);
@@ -188,6 +220,7 @@ public final class PartyConfig {
         c.arenaBosses.addAll(DEFAULT_ARENA_BOSSES);
         c.bossHealthMul.putAll(defaultBossHealthMul());
         c.bossDamageMul.putAll(defaultBossDamageMul());
+        c.bossMemberScale.putAll(defaultBossMemberScale());
         return c;
     }
 
@@ -255,7 +288,17 @@ public final class PartyConfig {
                     }
                 }
                 // 3.94.21 (WN-1): 위더 체력 배율이 옛 기본값 그대로면 한 번 새 기본값으로
-                // 3.94.22 (BN-1): 엔더 드래곤 · 뒤틀린 워든의 배율이 없는 파일에는 한 번 적는다
+                if (o.has("bossMemberScale") && o.get("bossMemberScale").isJsonObject()) {
+                    c.bossMemberScale.clear();   // 파일에 적힌 것만 쓴다. 이 칸이 없는 옛 파일은 기본값(대격변 8종 0.5)이 한 번 적힌다
+                    for (java.util.Map.Entry<String, JsonElement> e : o.getAsJsonObject("bossMemberScale").entrySet()) {
+                        try {
+                            c.bossMemberScale.put(e.getKey(), Math.max(0, Math.min(10, e.getValue().getAsDouble())));
+                        } catch (Exception ignored) {
+                        }
+                    }
+                }
+                if (o.has("witherProjectileShare")) c.witherProjectileShare = Math.max(0, Math.min(1, o.get("witherProjectileShare").getAsDouble()));
+                // 3.94.22 (BN-1): 엔더 드래곤 · 뒤틀린 워든의 배율이 없는 파일에는 한 번 적는다. 3.94.23 (BN-2): 애쉬로드 · 시로크가 옛 기본값(2.0)이면 새 값으로
                 int tune = o.has("bossTuneVersion") ? o.get("bossTuneVersion").getAsInt() : 0;
                 boolean tuneOld = tune < BOSS_TUNE_VERSION;
                 if (tuneOld) upgradeTune(c.bossHealthMul, c.bossDamageMul, tune);
@@ -321,6 +364,13 @@ public final class PartyConfig {
         for (java.util.Map.Entry<String, Double> e : bossDamageMul.entrySet()) dm.addProperty(e.getKey(), e.getValue());
         o.add("bossDamageMul", dm);
         o.addProperty("bossTuneVersion", BOSS_TUNE_VERSION);
+        o.addProperty("_help_members", "3.94.23: bossMemberScale = 보스별 '인원 보정의 몫' — \"엔티티 ID\": 배율 (1 = bossHealthPerMember 그대로, 0.5 = 절반, 0 = 그 보스는 인원 보정 없음). "
+                + "Cataclysm 의 보스는 1초에 받는 피해에 상한이 있어 사람이 늘어도 초당 깎는 양이 늘지 않으므로 8종은 0.5 (한 명마다 +40%). "
+                + "witherProjectileShare = 위더가 갑옷 상태(체력 1/3 이하)일 때 플레이어의 화살 · 주문 투사체가 주는 피해의 몫 (0 = 모두 튕김(그 모드 그대로), 0.5 = 절반, 1 = 온전히).");
+        JsonObject ms = new JsonObject();
+        for (java.util.Map.Entry<String, Double> e : bossMemberScale.entrySet()) ms.addProperty(e.getKey(), e.getValue());
+        o.add("bossMemberScale", ms);
+        o.addProperty("witherProjectileShare", witherProjectileShare);
         o.addProperty("shareRadius", shareRadius);
         o.addProperty("noFriendlyFire", noFriendlyFire);
         JsonArray b = new JsonArray();

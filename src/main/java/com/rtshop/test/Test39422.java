@@ -35,7 +35,7 @@ final class Test39422 {
                         + "damage dealt ×0.65; the Wither keeps ×0.5 / ×0.65",
                 defaults && PartyConfig.TUNED_3_94_22.contains("minecraft:ender_dragon") && PartyConfig.TUNED_3_94_22.contains("ydtwo:twisted_warden")
                         && Double.valueOf(0.5).equals(fresh.bossHealthMul.get("minecraft:wither")) && Double.valueOf(0.65).equals(fresh.bossDamageMul.get("minecraft:wither"))
-                        && fresh.bossDamageMul.size() == 3 && fresh.toJson().get("bossTuneVersion").getAsInt() == 2,
+                        && fresh.toJson().get("bossTuneVersion").getAsInt() == PartyConfig.BOSS_TUNE_VERSION,
                 fresh.bossDamageMul + " " + fresh.bossHealthMul.get("minecraft:ender_dragon"));
 
         // 옛 파일: 3.94.20 (판 0, 위더 0.75) · 3.94.21 (판 1, 위더 0.5 + 피해 칸에 위더만) · 운영자가 드래곤을 직접 적어 둔 파일
@@ -48,11 +48,11 @@ final class Test39422 {
         Map<String, Double> h2 = new LinkedHashMap<>(Map.of("minecraft:wither", 0.5)), d2 = new LinkedHashMap<>();
         PartyConfig.upgradeTune(h2, d2, 2);
         SelfTest.check("3.94.22 BN-1 an older party.json gets the two bosses once (from 3.94.20: also the Wither 0.75 → 0.5; from 3.94.21: only the two new ones); "
-                        + "what the operator wrote stays, and a file already at this version is left alone",
+                        + "what the operator wrote stays, and a 3.94.22 file only gets what 3.94.23 added (the Wroughtnaut's damage)",
                 h0.get("minecraft:wither") == 0.5 && h0.get("minecraft:ender_dragon") == 0.75 && h0.get("ydtwo:twisted_warden") == 0.75 && d0.get("ydtwo:twisted_warden") == 0.65
                         && h1.get("minecraft:wither") == 0.5 && h1.get("minecraft:ender_dragon") == 0.75 && d1.get("minecraft:ender_dragon") == 0.65 && d1.get("ydtwo:twisted_warden") == 0.65
                         && hOp.get("minecraft:wither") == 0.9 && hOp.get("minecraft:ender_dragon") == 1.5 && dOp.get("minecraft:ender_dragon") == 1.0 && hOp.get("ydtwo:twisted_warden") == 0.75
-                        && h2.size() == 1 && d2.isEmpty(),
+                        && h2.size() == 1 && d2.size() == 1 && d2.get(PartyConfig.WROUGHTNAUT) == 0.65,
                 h0 + " " + d0 + " | " + h1 + " " + d1 + " | " + hOp + " " + dOp + " | " + h2 + " " + d2);
 
         PartyConfig c = PartyConfig.get();
