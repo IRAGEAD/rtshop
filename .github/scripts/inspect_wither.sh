@@ -74,3 +74,31 @@ echo "##WR phase1 target"; sed -n '30,40p' /tmp/wr/src/com/alexander/witherreinc
 echo "##WR goals"; ls /tmp/wr/src/com/alexander/witherreincarnated/ai/goals/wither/ 2>/dev/null
 echo "##WR fly"; grep -nE 'm_20186_|getY|height|Height|m_20334_' /tmp/wr/src/com/alexander/witherreincarnated/ai/goals/wither/*.java | cut -c1-240 | head -n 50
 echo "##EF compat"; for F in $(find /tmp/wr/src-boss-reincarnated-ef -name '*.java' | head -n 30); do echo "--- ${F#/tmp/wr/src-boss-reincarnated-ef/}"; grep -nE 'Attributes|impact|IMPACT|STUN|stun|ARMOR_NEGATION|MAX_STRIKES|damage|Damage' "$F" | cut -c1-220 | head -n 25; done
+
+# BR-2 (2): 엔더 드래곤 기술 표 · 위더의 Epic Fight 패치 · 뒤틀린 워든 · 대격변 설정 기본값 · 그 밖의 보스 모드
+{
+  S=/tmp/wr/src-boss-enderdragonplus
+  echo "== skills (key, name, cooldown, damage multiplier, weight)"; grep -nE 'new (EdpConfig\.)?Skill\(' "$S/com/enderdragonplus/EdpConfig.java" | cut -c1-260
+  echo "== max health / stage"; sed -n '100,126p' "$S/com/enderdragonplus/EnderDragonPlus.java" | cut -c1-240
+  echo "== damage calls"; grep -rnE 'damage\(|hurtPlayers|this\.attack\(\)|\.damage\.get\(\)|Multiplier\.get\(\)|MULTIPLIER\.get\(\)' "$S/com/enderdragonplus/dragon" | sed "s#^$S/##" | cut -c1-260 | head -n 120
+  echo "== brain: stage · shield · invulnerable"; grep -nE 'stage|Stage|shield|Shield|invulnerab|m_6469_|m_21153_|m_5634_|canUse|weight' "$S/com/enderdragonplus/dragon/DragonBrain.java" | cut -c1-240 | head -n 120
+  echo "== dragon mixin"; grep -nE '@Inject|@ModifyArg|@Redirect|method *=|m_6469_|hurt|m_21153_|cap' "$S/com/enderdragonplus/mixin/EnderDragonMixin.java" | cut -c1-240 | head -n 60
+} > /tmp/inspect/boss-enderdragonplus-skills.txt 2>&1
+{
+  echo "== epicfight mob patch for the wither"; (cd /tmp/wr && rm -rf z && mkdir z && cd z && unzip -q -o "$GITHUB_WORKSPACE/$(ls "$GITHUB_WORKSPACE"/packcache/*.jar | xargs -n1 basename | grep -i 'reincarnated_x' | head -1 | sed 's#^#packcache/#')" 'data/*' 2>/dev/null; head -c 9000 data/minecraft/epicfight_mobpatch/wither.json)
+} > /tmp/inspect/boss-wither-efpatch.txt 2>&1
+YD=""
+for J in packcache/*.jar; do if unzip -p "$J" META-INF/mods.toml 2>/dev/null | grep -q 'modId *= *"ydtwo"'; then YD="$(basename "$J")"; fi; done
+echo "ydtwo jar: $YD" >> /tmp/inspect/boss-jars.txt
+[ -n "$YD" ] && digest "$(printf '%s' "$YD" | sed 's/[][().+*?^$|\\]/./g')" boss-ydtwo
+{
+  CJ="$(ls packcache/*.jar | grep -i 'L_Enders_Cataclysm' | head -1)"; echo "== $CJ"
+  java -jar /tmp/cfr.jar "$GITHUB_WORKSPACE/$CJ" --outputdir /tmp/wr/src-cata --silent true --jarfilter 'com\.github\.L_Ender\.cataclysm\.config\..*' > /tmp/wr/cfr-cata.log 2>&1 || echo "cfr failed"
+  for F in $(find /tmp/wr/src-cata -name '*.java' | sort); do
+    echo "######## ${F#/tmp/wr/src-cata/}"; grep -nE 'define|comment\(|push\(|= *[-0-9.]+[dDfF]?;|= (true|false);' "$F" | grep -iE 'cap|health|damage|heal|range|immune|block|projectile|cooldown|push\(|Multiplier' | cut -c1-260 | head -n 400
+  done
+} > /tmp/inspect/boss-cataclysm-config.txt 2>&1
+digest 'block_factorys_bosses' boss-bossesrise
+digest 'aquamirae' boss-aquamirae
+digest 'bosses.?of.?mass|bomd' boss-bomd
+ls -la /tmp/inspect | grep boss-
