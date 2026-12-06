@@ -194,16 +194,33 @@ public final class Vanguard {
 
     /** 선두 무리가 설 만한 자리인가: 땅 위 · 물이 아님 · 파괴수가 들어갈 틈 · 마을(여유 10칸)과 남의 땅 밖 · 높이 차 10칸 안. */
     public static boolean fits(ServerLevel level, BlockPos spot, int nearY) {
-        if (spot == null || Math.abs(spot.getY() - nearY) > 10) return false;
-        if (!level.getBlockState(spot.below()).isFaceSturdy(level, spot.below(), Direction.UP)) return false;
-        if (!level.getFluidState(spot).isEmpty() || !level.getFluidState(spot.below()).isEmpty()) return false;
-        if (!level.noCollision(EntityType.RAVAGER.getAABB(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5))) return false;
+        return whyNot(level, spot, nearY).isEmpty();
+    }
+
+    /** 설 수 없는 까닭 (설 수 있으면 빈 글) — 점검 · 진단용. */
+    public static String whyNot(ServerLevel level, BlockPos spot, int nearY) {
+        if (spot == null) return "chunk not loaded";
+        if (Math.abs(spot.getY() - nearY) > 10) return "height " + spot.getY() + " vs " + nearY;
+        if (!level.getBlockState(spot.below()).isFaceSturdy(level, spot.below(), Direction.UP)) return "no solid ground at " + spot.getY();
+        if (!level.getFluidState(spot).isEmpty() || !level.getFluidState(spot.below()).isEmpty()) return "water";
+        if (!level.noCollision(EntityType.RAVAGER.getAABB(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5))) return "no room";
         for (int dx = -ZONE_MARGIN; dx <= ZONE_MARGIN; dx += ZONE_MARGIN) {
             for (int dz = -ZONE_MARGIN; dz <= ZONE_MARGIN; dz += ZONE_MARGIN) {
-                if (LandManager.inCastleZone(level, spot.offset(dx, 0, dz))) return false;
+                if (LandManager.inCastleZone(level, spot.offset(dx, 0, dz))) return "town";
             }
         }
-        return LandManager.landAt(level, spot) == null;
+        return LandManager.landAt(level, spot) == null ? "" : "claimed land";
+    }
+
+    /** 점검 · 진단용: 이 사람 곁의 후보 자리마다 설 수 없는 까닭. */
+    public static String explain(ServerLevel level, ServerPlayer p) {
+        StringBuilder sb = new StringBuilder();
+        for (int deg : ANGLES) {
+            double rad = Math.toRadians(deg);
+            BlockPos spot = surface(level, (int) Math.floor(p.getX() + Math.cos(rad) * DISTANCES[0]), (int) Math.floor(p.getZ() + Math.sin(rad) * DISTANCES[0]));
+            sb.append(deg).append("°: ").append(whyNot(level, spot, p.blockPosition().getY())).append("; ");
+        }
+        return sb.toString();
     }
 
     /** 플레이어 곁에서 무리의 가운데 자리를 찾는다 (동쪽부터 둘러본다). 없으면 null. */

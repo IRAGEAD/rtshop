@@ -89,19 +89,41 @@ final class Test39424 {
                         gone + " " + allRemoved);
             }
 
-            // 매초 도는 흐름 그대로 (Vanguard.update): 마을 밖 땅 위에 서 있으면 곁에 나타나고, 또 돌려도 겹쳐 부르지 않고, 다 잡은 것으로 치면 치운다
+            // 매초 도는 흐름 그대로 (Vanguard.update): 마을 밖 땅 위에 서 있으면 곁에 나타나고, 또 돌려도 겹쳐 부르지 않고, 다 잡은 것으로 치면 치운다.
+            // 시험용 플레이어는 청크를 불러오지 않고 땅 위에 서 있지도 않으므로: 둘레 청크를 불러오고, 발밑 땅 위로 옮긴다 (땅이 없는 세계면 동쪽에 돌 바닥을 잠깐 깐다).
             net.minecraft.world.Difficulty keepDifficulty = level.getDifficulty();
+            double ax = a.getX(), ay = a.getY(), az = a.getZ();
+            java.util.Map<BlockPos, net.minecraft.world.level.block.state.BlockState> pad = new java.util.LinkedHashMap<>();
             try {
                 if (keepDifficulty == net.minecraft.world.Difficulty.PEACEFUL) server.setDifficulty(net.minecraft.world.Difficulty.NORMAL, true);
                 for (int i = 0; i < q.objectives.size(); i++) pr[i] = 0;
                 Vanguard.dismiss(a.getUUID());
                 Vanguard.resetForTest(a.getUUID());
                 BlockPos here = a.blockPosition();
+                for (int cx = -2; cx <= 2; cx++) for (int cz = -2; cz <= 2; cz++) level.getChunk((here.getX() >> 4) + cx, (here.getZ() >> 4) + cz);
+                BlockPos top = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, here);
+                boolean ground = level.getBlockState(top.below()).isFaceSturdy(level, top.below(), net.minecraft.core.Direction.UP);
+                if (ground) {
+                    a.setPos(ax, top.getY(), az);
+                } else {
+                    BlockPos c = here.offset(18, -1, 0);
+                    for (int dx = -3; dx <= 3; dx++) {
+                        for (int dz = -3; dz <= 3; dz++) {
+                            for (int dy = 0; dy <= 4; dy++) {
+                                BlockPos b = c.offset(dx, dy, dz);
+                                pad.put(b, level.getBlockState(b));
+                                level.setBlock(b, dy == 0 ? net.minecraft.world.level.block.Blocks.STONE.defaultBlockState() : net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+                            }
+                        }
+                    }
+                }
+                here = a.blockPosition();
                 BlockPos found = Vanguard.findBase(level, a);
                 boolean open = level.dimension() == net.minecraft.world.level.Level.OVERWORLD && !LandManager.inCastleZone(level, here) && LandManager.landAt(level, here) == null
                         && level.canSeeSky(here.above()) && !a.isCreative() && !a.isSpectator();
                 if (found == null || !open) {
-                    SelfTest.info("3.94.24 RQ-2: the every-second flow is not checked here (no room for the vanguard around the test player: spot " + found + ", open " + open + ")");
+                    SelfTest.info("3.94.24 RQ-2: the every-second flow is not checked here (no room for the vanguard around the test player — ground " + ground + ", open " + open
+                            + ": " + Vanguard.explain(level, a) + ")");
                 } else {
                     double east = found.getX() + 0.5 - a.getX(), flat = Math.sqrt(east * east + Math.pow(found.getZ() + 0.5 - a.getZ(), 2));
                     Vanguard.update(a);
@@ -114,11 +136,13 @@ final class Test39424 {
                     SelfTest.check("3.94.24 RQ-2 the every-second flow: standing on open ground outside the town with the quest in progress, the vanguard of five appears 14 to 22 blocks away "
                                     + "(no second group while it lives), and once everything is counted it is cleared away",
                             first == 5 && again == 5 && after == 0 && flat >= 12 && flat <= 24, first + " " + again + " " + after + " at " + String.format(java.util.Locale.ROOT, "%.1f", flat)
-                                    + " blocks (east " + String.format(java.util.Locale.ROOT, "%.1f", east) + ")");
+                                    + " blocks (east " + String.format(java.util.Locale.ROOT, "%.1f", east) + ", ground " + ground + ")");
                 }
             } finally {
                 Vanguard.dismiss(a.getUUID());
                 Vanguard.resetForTest(a.getUUID());
+                for (java.util.Map.Entry<BlockPos, net.minecraft.world.level.block.state.BlockState> e : pad.entrySet()) level.setBlock(e.getKey(), e.getValue(), 3);
+                a.setPos(ax, ay, az);
                 if (keepDifficulty != level.getDifficulty()) server.setDifficulty(keepDifficulty, true);
             }
 
