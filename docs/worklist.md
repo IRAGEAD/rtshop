@@ -1986,3 +1986,9 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   권함: 페이지 파일 키우기(12-05 에 권한 것, 아직 안 됨) · 드라이버 깨끗이 다시 깔기 · 다시 나면 셰이더 끄고 비교. 12-05 21:42 의 disconnects 한 줄은 싱글 월드에서 나가기(멈춤 7.6초는 DH 정리) — 오늘 일과 무관.
   (이 세션은 저장소 쓰기 권한이 아직 붙지 않아 이 기록은 로컬 커밋 — 권한이 붙으면 올림.)
 - RP-1 (12-06 18:30) "모드팩의 활들을 수리하는 방법" — 질문: 모드팩의 활(바닐라 · Archers · Arsenal 등)을 수리하는 길 (모루 재료 · 합치기 · RT Shop 규칙).
+  살핀 것: RT Shop 은 모루 수리를 막지 않음 (EnchantRules.onAnvil 은 오른쪽 칸이 인챈트 북 · 인챈트 붙은 물건일 때만 결과를 비움). 수선(Mending)은 인챈트 길을 다 막아 새로 얻을 수 없음. RT Shop 자체의 수리 기능(NPC · 강화 모루)은 없음.
+  모드 소스(ZsoltMolnarrr/Archers 1.20.1 = 3.1.4 · legacy/1.20.1 = 1.3.0 둘 다 같음, Arsenal 1.20.1 = 1.5.1)의 수리 재료: composite_longbow 뼈 · mechanic_shortbow 레드스톤 · royal_longbow 금 주괴 ·
+  rapid_crossbow 레드스톤 · heavy_crossbow 다이아몬드 · netherite 활 · 쇠뇌 4종 네더라이트 주괴 · ruby 쇠뇌 2종 betternether:nether_ruby (BetterNether 는 상점 · 전리품 · 블록 드랍 · 조합법이 모두 막혀 얻을 길 없음) ·
+  Arsenal unique_longbow_1 · _sw 금 블록 · _2 네더라이트 파편 · unique_heavy_crossbow_1 네더라이트 파편 · _2 뼈 블록 · _sw 금 블록. 바닐라 활 · 쇠뇌 · Iron's 자동장전 쇠뇌는 재료 없음 (같은 것 둘 합치기만).
+  마을 공용 구역에서 누구나 쓰는 블록 기본값에 바닐라 모루(minecraft:anvil)는 없음 → 내 땅 · 마을 밖에서.
+  답 (18:4x, 바꾸는 것 없음): 위 표 + 조합창 합치기는 새 아이템이 되어 강화 단계(NBT rtshop_enh)가 사라지니 모루로. 루비 쇠뇌 수리 재료를 바꿀지 · 마을에 모루를 열지는 사용자에게 물음.
