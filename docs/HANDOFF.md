@@ -167,7 +167,7 @@
 ## 2. 저장소와 올리는 법
 
 - 저장소: GitHub `IRAGEAD/rtshop` (Forge 1.20.1 모드 "RT Shop"). 배포 가지 **main** (v5 는 main 과 같게 맞춰 둠).
-- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만, 3.92.0 = v5-next44, 3.92.1 = v5-next45, 3.92.2 = v5-next46, 3.93.0 = v5-next47, 3.93.1 = v5-next48, 3.93.2 = v5-next49, 3.94.0 = v5-next50, 3.94.1 = v5-next51, 3.94.2 = v5-next52, 3.94.3 = v5-next53, 3.94.4 = v5-next54, 3.94.5 = v5-next55, 3.94.6 = v5-next56, 3.94.7 = v5-next57, 3.94.8 = v5-next58, 3.94.9 = v5-next59, 3.94.10 = v5-next60, 3.94.11 = v5-next61, 3.94.12 = v5-next62, 3.94.13 = v5-next63, 3.94.14 = v5-next64, 3.94.15 = v5-next65, 3.94.16 = v5-next66, 3.94.17 = v5-next67, 3.94.18 = v5-next68, 3.94.19 = v5-next69, 3.94.20 = v5-next70, 3.94.21 = v5-next71, 3.94.22 = v5-next72, 3.94.23 = v5-next73, 3.94.24 = v5-next74, 3.94.25 = v5-next75 → 다음은 v5-next76. v5-next59-bc · v5-next60-bc · v5-next63-bc 는 Brewin' And Chewin' 시험용 가지(모드팩 시험 결과를 ci-fullpack-bc 에 올림 — main 에 합치지 않음) v5-test-noextra 는 비교 시험용 가지 — main 에 합치지 않는다).
+- 새 세션에서는: 저장소를 붙이고(쓰기 권한) `git clone` → **main 에서 `v5-nextN` 가지를 새로 만들어** 작업합니다 (3.91.0 = v5-next41, 3.91.1 = v5-next42, v5-next43 = 확인 기록만, 3.92.0 = v5-next44, 3.92.1 = v5-next45, 3.92.2 = v5-next46, 3.93.0 = v5-next47, 3.93.1 = v5-next48, 3.93.2 = v5-next49, 3.94.0 = v5-next50, 3.94.1 = v5-next51, 3.94.2 = v5-next52, 3.94.3 = v5-next53, 3.94.4 = v5-next54, 3.94.5 = v5-next55, 3.94.6 = v5-next56, 3.94.7 = v5-next57, 3.94.8 = v5-next58, 3.94.9 = v5-next59, 3.94.10 = v5-next60, 3.94.11 = v5-next61, 3.94.12 = v5-next62, 3.94.13 = v5-next63, 3.94.14 = v5-next64, 3.94.15 = v5-next65, 3.94.16 = v5-next66, 3.94.17 = v5-next67, 3.94.18 = v5-next68, 3.94.19 = v5-next69, 3.94.20 = v5-next70, 3.94.21 = v5-next71, 3.94.22 = v5-next72, 3.94.23 = v5-next73, 3.94.24 = v5-next74, 3.94.25 = v5-next75, 3.95.0 = v5-next76 → 다음은 v5-next77. v5-next59-bc · v5-next60-bc · v5-next63-bc 는 Brewin' And Chewin' 시험용 가지(모드팩 시험 결과를 ci-fullpack-bc 에 올림 — main 에 합치지 않음) v5-test-noextra 는 비교 시험용 가지 — main 에 합치지 않는다).
   시험이 다 통과하면 `git fetch origin main && git merge-base --is-ancestor FETCH_HEAD HEAD && git push origin HEAD:main` (main 이 조상인지 먼저 확인), 그다음 `git push origin HEAD:v5`.
 - 커밋 메시지 끝에는 그 세션이 알려 주는 귀속 줄(Co-Authored-By …, Claude-Session …)을 붙입니다.
 - **시험(CI)**: `.github/workflows/build.yml` — build(기본 서버·클라이언트 자체 점검, 약 12분) · integration · inspect · fullpack(모드팩 전체에서 점검 + 스크린샷, 약 30~40분).
@@ -234,7 +234,13 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   자동 규칙이 올리는 물건(`autoWouldList`)은 지워 자동 값으로, 나머지(운영자가 더한 것)와 exclude · title · npcName · profession · 그 품목들의 categories 는 그대로. 표식 `prices-reset@3.95.0`, `/rtshop prices reset` → `resetPricesNext`.
   시험용 `ShopLoader.mergeForTest` · `freshDefaultsForTest`, `Test395.oldTiers()` · `scaled(새 값, 옛 값)` (옛 점검이 셈법을 3.94.15 단계 값으로 보게).
   네트워크 판 27 (QuestOpenPacket: 퀘스트마다 summary · note, 끝에 remote · next / QuestHudPacket: 앞에 remote). 안내서 판 30 (en2/p1328.py).
-  시험: RUN_RESULTS_395
+  시험 1차 (run 47792548630, perf 포함): 기본 · 모드 일부 통과, 모드팩 서버 1건 (구리 마법서가 장비 값 올리기 절반에 같이 내려가 300 G — 사용자가 정한 600 G 라 magic.json 에 price 600 · exact true) ·
+  모드팩 화면 4건 (진홍의 달 = 늘 있는 시간 탓 · 퀘스트 HUD 3건 — 서버 점검이 떨어져 UUID 단계가 건너뛰어진 세계였고, 자동 보고 대화가 다른 점검의 화면을 가로챌 수 있어
+  화면 점검 동안에는 `ClientQuestHud.suppressForTest` 로 끄고 전용 단계에서만 켬 + HUD 점검에 서버 쪽 상태(setupDiag)).
+  시험 2차 (run 47805173760, v5-next76): 기본 ALL PASS (1314) · 모드 일부 ALL PASS (1342) · 모드팩 서버 ALL PASS (1432) · 모드팩 게임 화면 ALL PASS (416) · 셰이더 11. 기본 화면 점검은 늘 나오는 5건만.
+  모드팩 상점 값 (3.94.25 와 견줌): 장비 상인 525종 · 식품 상인(칼 · 냄비 뚜껑) 4 · 농작물 상인(낫) 1 · 마법 상점(마법서 넷, 구리는 600 그대로) 4 · 잡화점(귀환권) 2 — 장비는 절반, 그 밖은 0. 보석 매입가는 그대로(흔한 600 G …).
+  성능 측정 (perf, 메모 1): 전용 서버 + 모드팩 — 한 틱 평균 idle 1.0 ms · 몹 0.7 ms (p95 2 ms), RT Shop 몫 0.1 ~ 0.6%. 무거운 것은 땅 만들기 · 빛 계산(바닐라) · Spiral Abyss 의 믹스인(처음 켤 때 12%) · Distant Horizons.
+  화면 FPS 는 CI 의 그래픽 없는 기계라 뜻이 없음 — 실제 서버의 Spark 기록이 있어야 다른 모드를 잡을 수 있음.
 - **(12-07 오후) 3.94.25 — JQ-2 · CK-6 · DP-4 · RP-2: 기다리던 답 ③ ~ ⑥** (worklist 「12-07 낮 요청 3」, 작업 가지 v5-next75, 시험 Test39425 · ClientSelfTest 의 JQ-2 한 줄).
   **JQ-2 대사 줄**: `client/QuestText.MOD_LINE` 이 `[모드ID:say] 내용` 을 읽는다 — 그 모드가 있을 때만 보이고, 도움말(tip)이 아니라 보통 줄(`Line.mod == null`)이라 대화 창에서는 NPC 의 말로, 퀘스트 창에서는 본문으로 나온다.
   `[모드ID] 내용` 은 예전 그대로 도움말(「도움말 · 모드 이름」). job_quests.json 의 intro · progress 는 **말 → [모드:say] → [모드](키 · 클릭)** 순서. 바꾼 도구 `tools/jq2_say_lines_39425.py` (한 번용 — 16 퀘스트 · 18줄 · 글 32개, 영어 en2/p1292.py).
