@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-12-07 오후 — 3.94.25 까지 배포: 직업 퀘스트의 키 · 클릭 없는 도움말을 스승의 대사로([모드:say]) · 통 수고비 30 G · /rtshop death 와 부활 후유증 세기 설정 · 루비 쇠뇌를 화염 루비로 수리 / 3.94.24: 1장 「종이 울리면」을 받으면 마을 밖에서 선두 무리(파괴수 1 · 변명자 4)가 나타남 / 3.94.23: 보스 검토의 추천안 (애쉬로드 · 시로크 · 대격변 인원 보정 절반 · 위더 투사체 절반 · 강철의 기사 피해) / 3.94.22: 엔더 드래곤 · 뒤틀린 워든 「보통」 / 3.94.21: 위더 너프)
+# 이어받기 안내 (2026-12-07 저녁 — 3.95.0 까지 배포: 시험 플레이 메모 47항목 검토(FB-1)의 1단계 — 어디서나 보고 · 이어지는 의뢰도 그 자리에서 · 대화 상자 한 문장씩 · 건너뛰기 · 소리 프리셋 · 보스 공략 메모 · HUD 의 찾는 법 · 귀환권 1,000 · 3,000 G / 시장 경제(EC-2) — 장비 값 절반 · 강화 보석 처음부터 판매 · 저장한 가격도 새 설정대로 / 3.94.25: 직업 퀘스트 도움말을 스승의 대사로 · 통 수고비 30 G · /rtshop death · 루비 쇠뇌를 화염 루비로 수리)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -17,9 +17,10 @@
 저장소는 GitHub IRAGEAD/rtshop 이야. 쓰기 권한으로 붙여 줘.
 
 [먼저 읽을 것]
-0. 저장소를 받으면 main 에서 새 가지 v5-next76 을 만들어 줘 (git checkout -b v5-next76). 3.94.25 까지의 코드와 문서는 모두 main 에 있어.
+0. 저장소를 받으면 main 에서 새 가지 v5-next77 을 만들어 줘 (git checkout -b v5-next77). 3.95.0 까지의 코드와 문서는 모두 main 에 있어.
 1. docs/HANDOFF.md — 1절 약속, 2절 올리는 법(시험 · 배포 · jar 받기), 3절 글 생성기, 4절 지금 상태, 7절 함정
-2. docs/worklist.md — 요청 기록 (맨 아래가 최신: 「12-07 낮 요청 3」 = 3.94.25 — 도움말을 대사로 · 칵테일 수입 · 데스 페널티 명령어 · 루비 쇠뇌 수리 재료)
+1-1. docs/review_feedback_1207.md — 내 시험 플레이 메모 47항목의 판정과 「대격변」 단계 계획 (1단계 = 3.95.0 으로 끝. 2단계 연출은 대화 화면 시안 세 가지를, 3단계 돈과 장비는 표를 보여 주고 내가 고를 차례)
+2. docs/worklist.md — 요청 기록 (맨 아래가 최신: 「12-07 저녁 요청」 = 3.95.0 — FB-1 1단계 · EC-2 시장 경제)
 2-000. docs/review_bosses_ch2plus_39422.md — 1장 이후의 보스 검토 (BR-3): 다시 잰 체력 · 방어, 애쉬로드(방어 25) · 대격변 보스의 초당 피해 상한과 인원 보정, **6절 = 내가 골라야 할 것**
 2-00. docs/review_bosses_39421.md — 보스 검토 (BR-2): 위더의 남은 것(마지막 1/3 투사체 면역) · 엔더 드래곤 실제 체력 400 · 뒤틀린 워든 · 내가 골라야 할 것
 2-0. docs/review_3946.md — 전체 오류 검토 (RV-3): 고친 것 · 다른 모드의 오류 분류 · 내가 직접 볼 것
@@ -38,7 +39,17 @@
 - 보조 에이전트는 쓰지 마. 칭호 패시브 수치 상향은 취소된 요청이야.
 
 [지금 상태]
-- 배포된 것은 3.94.25 까지야 (main · v5). **3.94.7 부터 네트워크 판이 26 이라 서버와 모든 사람의 RT Shop 이 같은 판이어야 접속돼** (옛 판이면 들어올 때 바로 알려 줌).
+- 배포된 것은 3.95.0 까지야 (main · v5). **3.95.0 부터 네트워크 판이 27 이라 서버와 모든 사람의 RT Shop 이 같은 판이어야 접속돼** (옛 판이면 들어올 때 바로 알려 줌).
+  3.95.0 = 내 요청 (12-07 17:21) "이 메모의 내용을 읽어보고 … rtshop에 대격변이 있어야 할 것 같아." → 47항목 판정과 6단계 계획(docs/review_feedback_1207.md), 내 답 네 가지
+  (보고 · 다음 의뢰만 어디서나 / 글자 소리 없이, 넘길 때만 / 세계관 살리고 주인공 중심으로 / 귀환권 1,000 · 3,000 G) 로 1단계를 만듦:
+  ① 목표를 다 채우면 돌아가지 않아도 됨 — 조용해지면(가까운 적 없음 · 몇 초 동안 맞지 않음) 그 자리에서 보고 대화가 열리고, 채팅의 [✉ 지금 보고하기] · 수첩의 [✉ 보고하기] 로도 엶 (HUD 편집 창에서 사람마다 끔).
+     앞 퀘스트에 이어지는 다음 의뢰도 그 자리에서. 처음 받는 의뢰 · 마을의 다른 사람에게 말을 거는 목표는 찾아감. 서버 설정 story_systems.json 의 remoteTalk (report · off).
+  ② 대화 상자가 한 문장씩, 넘길 때 소리, ♪ 단추로 소리 다섯 가지, [⏭ 건너뛰기](Tab) → 의뢰서 + 줄거리. 보스 퀘스트는 끝에 공략 메모 (config/rtshop/boss_notes.json, 31종).
+  ③ 퀘스트 HUD 가 자리를 모르는 다음 걸음에 찾는 법(조사대 나침반 · 기억의 문)을 적음. 귀환권 1,000 G · 고급 3,000 G.
+  3.95.0 에 함께 = 내 요청 (12-07 17:53) "시장 경제도 다시 검토, 수정하고 내가 따로 저장한 가격도 네 설정대로 바뀌도록 해줘." → 내 답 「가. 모두 절반」 · 「처음부터 판매」:
+  장비 값 단계 철 3,000 · 다이아 15,000 · 네더라이트 50,000 G (×1.55 · WoM ×5 그대로) · 그 밖의 장비 값 올리기 ×1 · ×1.5 · ×2.5 → 모든 장비가 전의 절반쯤 /
+  강화 보석을 장비 상인이 처음부터 팜 (흔한 1,200 · 고운 2,000 · 네더 3,500 · 희귀 6,000 G), Spelunkery 강화 재료도 납품 없이 /
+  내가 저장한 값(상점 편집기 · 설정 파일)도 판을 올린 뒤 처음 켤 때 한 번 새 설정대로 (전 파일은 config/rtshop/backup/shops_before_3.95.0_…, 직접 더한 품목 · 지운 품목 · 상점 이름은 그대로). 다시 하려면 /rtshop prices reset.
   3.94.25 = 내 답 (12-07 14:29, 기다리던 ③ ~ ⑥) "키, 클릭이 없는 나머지 도움말은 자연스러운 대사 형식으로 하고, 칵테일 수입은 상향, 데스 페널티 명령어와 부활 후유증 세기 설정도 만들기, 루비 쇠뇌 2종의 수리 재료를 다른 재료로 바꿔줘." →
   ① 직업 선행 퀘스트 16개의 키 · 클릭이 없는 도움말 18줄이 스승이 직접 하는 말로 (그 모드가 있을 때만 나옴, 키 · 클릭이 든 조작 도움말은 도움말 칸 그대로)
   ② 통(· B&C 술통) 수고비 20 → 30 G — 익힌 술 한 병 약 +10 G, 칵테일 한 잔 약 +30 G (config/rtshop/pricing.json 의 labor, 옛 기본값일 때만 저절로 옮김)
@@ -125,7 +136,12 @@
 - 마을은 MCA Selector 로 새 월드의 같은 좌표에 옮겼어 (방법 · 유의점 docs/town_transplant.md).
 - 오류가 났다는 노란 글(「⚠ 오류를 막았습니다 …」)을 보면 logs/rtshop-errors.log 파일을 줄게. 그 파일로 원인을 찾아 줘.
   3.94.25 (12-07, 다시 묻지 마): 키 · 클릭이 없는 도움말은 스승의 대사로 / 통 수고비 30 G / 루비 쇠뇌 수리 재료는 화염 루비 (내가 다른 재료를 말하면 그때 바꿈).
-- 새 작업은 가지 v5-next76 에서 해 줘 (없으면 main 에서 만들어). 다음 판은 3.94.26.
+  3.95.0 (12-07 저녁, 다시 묻지 마): 보고 방식 「보고 · 다음 의뢰만 어디서나」 / 대사 소리 기본 「넘길 때만」 / 이야기 방향 「세계관 살리고 주인공 중심으로」 / 귀환권 1,000 · 3,000 G /
+  장비 값 「모두 절반」 / 강화 보석 「처음부터 판매」 / 저장한 가격도 새 설정대로 (백업 남김, 직접 더한 것은 그대로).
+- 새 작업은 가지 v5-next77 에서 해 줘 (없으면 main 에서 만들어). 다음 판은 3.95.1 (2단계 연출을 만들면 3.96.0).
+- 「대격변」 다음 차례 (docs/review_feedback_1207.md 3 · 5절): ⑨ 2단계 연출 — 대화 화면 시안 세 가지(말하는 사람의 정면 모습 · 둘 · 셋일 때 칸 나누기 · 대화 카메라)를 그림으로 보여 주고 내가 고름.
+  ⑩ 3단계 돈과 장비 — 표를 보여 주고 내가 고름: 강화 비용표 · 랭킹 보상(종합 뽑기권) · 농부 땅 · 원격 상점 대안(이동 상인 호출권) · 14번 인챈트 2칸 · 퀘스트 대여 장비 목록 · 효과 화살 그림 · 무한 인챈트는 3장부터.
+  ⑪ 4단계 성장(생활 직업 레벨 · 스킬 트리 · 전직 · 직업 시련) · 5단계 이야기 다시 쓰기(주인공 중심, 장마다 한 판) · 6단계 기습 습격 · 경매는 그 뒤.
 - 기본 시험의 화면 점검에서 늘 나오는 실패 5건(강화 룬 판 1건 · 마법 뽑기 4건)은 모드가 없는 환경이라 생기는 것이니 그대로 둬.
 - 모드팩 전체 시험의 화면 점검은 가끔 한 건이 시간 때문에 떨어져 (12-02 에는 「탈출권을 손에 듦」 · 「진홍의 달」 · 「탈출 뒤에도 세계가 돈다」 가 한 번씩, 12-01 에 「녹인 항해일지」 읽기 창 · 「진홍의 달」 기력 유지가 한 번씩, 12-05 에 「진홍의 달」 · 이사벨 그리기(3.71 · 3.77)가 한 번씩 — 다시 돌리면 통과). 같은 항목이 두 번 연달아 떨어질 때만 원인을 찾아 줘.
 
@@ -198,6 +214,27 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(12-07 저녁) 3.95.0 — FB-1 1단계(흐름) · EC-2 시장 경제** (worklist 「12-07 저녁 요청」, 작업 가지 v5-next76, 시험 Test395 · ClientSelfTest2 의 3.95.0 묶음, 계획 docs/review_feedback_1207.md).
+  **어디서나 보고**: `QuestManager.REMOTE = −2` (멀리서 연 대화의 엔티티 번호 — sessionOk 는 음수면 거리를 안 봄). `openRemote(p, npc)` → `remoteReason`(그에게 보고할 것 · 그의 대화 목표 · 그가 주는 chainNext) 이 있어야 열림 →
+  `onTalkOwn`(그 사람이 주거나 받는 퀘스트의 **그 사람과의** TALK 만, 장면 없는 것) → `Dialogue.pendingSceneOwn` 이 있으면 `openRemoteScene`(장면 다 보면 `sceneDoneRemote` → 다시 openRemote), 없으면 sendDialog(remoteViews).
+  `reportRemote(p, 퀘스트)` = 받는 사람으로 openRemote. 명령 `/rtshop quest remote report <퀘스트>` · `remote talk <NPC>` (화면 단추 · 채팅 단추 · 자동 열기가 보냄).
+  handleAction ACCEPT: 멀리서는 `chainNext`(requires 가 있고 받을 수 있는 것)만, 받은 뒤 `afterAccept` 가 그 사람과의 TALK 를 바로 채우거나 장면을 엶 (가까이서도 — 「대화만 하는 퀘스트는 단추 한 번」).
+  `notifyProgress`: 다 채우면 (remoteOn 이고 지금 받는 사람과 이야기하는 중이 아니면) 알림 `objectives_done_remote` + 채팅 [✉ 지금 보고하기] (RUN_COMMAND). `nowTalking` = 지금 이야기하는 NPC (onTalk · onTalkOwn · afterAccept 가 둘러쌈).
+  `nextTalks(p, 제외)` = 보고 · 다음 의뢰가 있는 다른 사람 넷까지 → QuestOpenPacket.next → 대화의 [✉ … 와(과) 이야기하기 (멀리서)]. QuestOpenPacket.remote 이면 이름표 「· 멀리서」, 일상 대화 단추 없음.
+  화면 쪽 `ClientQuestHud.set(목록, remote)`: 접속 뒤 첫 목록은 건너뛰고(primed), 새로 ready 가 된 퀘스트(「_」로 시작하는 HUD 줄 제외)를 PENDING 에 → `tick()` (ClientEvents) 이 조용할 때(`quietReason`: 창 없음 · 살아 있음 · 날지 않음 · 맞은 지 60틱 · 12칸 안에 Monster 없음 · 연 지 100틱, 다 채운 뒤 40틱) 하나씩 보고 명령을 보냄.
+  ClientConfig.remoteAutoOpen (HUD 편집 창의 「다 하면 보고 대화 열기」). 수첩(QuestScreen 수첩 모드)에 READY · 기억의 문 아님 · remote 이면 [✉ 보고하기].
+  **대화 상자 (TalkUi)**: `sentencePages(font, 글, 폭, 4)` — 「. ! ? … 。」 뒤의 띄어쓰기로 나누고 6글자(괄호 · 따옴표 빼고) 아래 한마디만 다음 문장과(두 줄 안에서), 네 줄 넘는 문장은 낱말 사이에서.
+  소리 프리셋 page(기본: 넘길 때 나무 단추) · soft · paper · classic(옛 소리) · off — ClientConfig.talkSound, 옛 칸 dialogueSound=false 면 off 그대로. 단추 ♪ = `TalkUi.cycle()`.
+  QuestTalkScreen: 보스 공략 메모 쪽(갈래 "tip", 머리 `rtshop.qtalk.boss_note`), [⏭ 건너뛰기](Tab) → OFFER + `skipped` → 의뢰서 위에 줄거리(QuestView.summary, 없으면 `lastSaid`) · 공략 메모. ACCEPT 뒤 바로 READY 가 되면 `select(now)`.
+  DialogueScreen: 장면도 한 문장씩, `skipLines()` 는 남은 말을 대화 기록에 남기고 endLines (장면이면 talk done 을 보냄 → 목표는 그대로 채워짐).
+  **보스 공략 메모**: `story.BossNotes` (config/rtshop/boss_notes.json, 판이 오르면 새 보스만 더함, /rtshop reload) → `forQuest(p, q)` = 첫 KILL 목표 중 메모가 있는 것 (이야기 언어로). QuestView.note (끝낸 퀘스트는 "").
+  **HUD 의 찾는 법**: `QuestManager.hudHint` — 자리를 모르면 where 에 `hint:arena`(StoryArena.supports) · `hint:compass`(STRUCTURE) → 화면이 `rtshop.qhud.hint_*` 글로. QuestMapMarks 는 「;」 넷이 아니면 무시.
+  **EC-2**: PricingConfig 판 12 `migrateGearHalf` (운영자 값도 덮음 — 사용자가 그렇게 고름), `GEAR_TIERS_OLD` = 6,000 · 30,000 · 100,000. ItemPolicy.Config 판 15 (gearRaise 1 · 1.5 · 2.5 덮음). ShopUnlocks 판 3 (`ENHANCE_FREE`).
+  `ShopLoader.resetSavedPrices` (loadAll 의 1단계 앞, 서버가 있을 때만): `freshDefaults`(임시 폴더에 DEFAULTS + installAdded(force)) 와 상점마다 `mergeFresh` — 같은 열쇠(item|nbt|seed)는 새 기본 항목,
+  자동 규칙이 올리는 물건(`autoWouldList`)은 지워 자동 값으로, 나머지(운영자가 더한 것)와 exclude · title · npcName · profession · 그 품목들의 categories 는 그대로. 표식 `prices-reset@3.95.0`, `/rtshop prices reset` → `resetPricesNext`.
+  시험용 `ShopLoader.mergeForTest` · `freshDefaultsForTest`, `Test395.oldTiers()` · `scaled(새 값, 옛 값)` (옛 점검이 셈법을 3.94.15 단계 값으로 보게).
+  네트워크 판 27 (QuestOpenPacket: 퀘스트마다 summary · note, 끝에 remote · next / QuestHudPacket: 앞에 remote). 안내서 판 30 (en2/p1328.py).
+  시험: RUN_RESULTS_395
 - **(12-07 오후) 3.94.25 — JQ-2 · CK-6 · DP-4 · RP-2: 기다리던 답 ③ ~ ⑥** (worklist 「12-07 낮 요청 3」, 작업 가지 v5-next75, 시험 Test39425 · ClientSelfTest 의 JQ-2 한 줄).
   **JQ-2 대사 줄**: `client/QuestText.MOD_LINE` 이 `[모드ID:say] 내용` 을 읽는다 — 그 모드가 있을 때만 보이고, 도움말(tip)이 아니라 보통 줄(`Line.mod == null`)이라 대화 창에서는 NPC 의 말로, 퀘스트 창에서는 본문으로 나온다.
   `[모드ID] 내용` 은 예전 그대로 도움말(「도움말 · 모드 이름」). job_quests.json 의 intro · progress 는 **말 → [모드:say] → [모드](키 · 클릭)** 순서. 바꾼 도구 `tools/jq2_say_lines_39425.py` (한 번용 — 16 퀘스트 · 18줄 · 글 32개, 영어 en2/p1292.py).
@@ -1221,6 +1258,13 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 - 강화 정보 창의 "+13% → +17%" 는 모드팩 전체의 스크린샷(81_enhance_ready.png)에서 더하기표가 제대로 보이는 것을 확인.
 
 ## 7. 알아 둘 함정
+
+- **12-07 (3.95.0) 에서 배운 것**:
+  - **`List.of(new String[]{…})` 는 `List<String>` 이다** (가변 인자로 풀림) — `List<String[]>` 가 필요하면 `List.<String[]>of(…)`. 스텁 문법 검사로는 안 잡히고 CI 의 build 에서만 떨어진다.
+  - **QuestView 는 record 라 칸을 더하면 만드는 곳을 모두 고쳐야 한다** (QuestManager.view · QuestOpenPacket.decode · 화면 시험). 패킷에 새 글을 실으면 길이 한도를 넘지 않게 자른다 (`QuestOpenPacket.cut` — 넘으면 패킷이 깨져 끊긴다).
+  - **멀리서 연 대화의 세션은 엔티티 −2** — 거리 검사(sessionOk)는 음수를 통과시키므로, 멀리서 해도 되는 일은 handleAction 에서 따로 막는다 (처음 의뢰 = remote_first).
+  - **"한 번만 하는 상점 파일 고치기"(REPRICED · MIGRATED) 는 옛 기본값일 때만 바꾼다** — EC-2 처럼 저장한 값까지 덮을 때는 resetSavedPrices 처럼 새로 설치할 파일과 견주고, 덮기 전에 백업을 남긴다.
+  - **장비 값을 바꾸면 옛 점검(Test39415 · Test39416 · SelfTest 의 장비 값 올리기)이 숫자를 붙들고 있다** — 셈법 점검은 옛 단계 값(Test395.oldTiers)으로, 실제 상점 값은 비율(scaled)로 본다.
 
 - **12-07 (3.94.25) 에서 배운 것**:
   - **en_us.json 을 직접 고치면 다음 build.py 에서 사라진다** — 영어 표는 source*.json + en*/p*.py 에서 통째로 다시 만든다. 3.94.15 · 3.94.19 · 3.94.20 에서 안내서 글 셋을 그렇게 고쳐 둔 것이
