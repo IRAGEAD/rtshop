@@ -344,7 +344,7 @@ public final class LoanGear {
 
     /** 빌려줄 장비 한 벌을 만든다: 표식 · 닳지 않음 · 「대여 · 이름」. */
     static ItemStack make(ServerPlayer p, QuestDef q, Item item, long sid) {
-        ItemStack s = new ItemStack(item);
+        ItemStack s = com.rtshop.shop.Commissions.stackFor(item);   // 3.99.0: 상점이 파는 모습 그대로 (마법검 · 지팡이의 새겨진 주문)
         Component name = s.getHoverName().copy();
         CompoundTag root = s.getOrCreateTag();
         CompoundTag t = new CompoundTag();

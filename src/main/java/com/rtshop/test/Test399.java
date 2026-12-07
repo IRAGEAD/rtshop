@@ -46,6 +46,7 @@ final class Test399 {
             Test389.step("3.99.0 bundles", Test399::bundles);
             Test389.step("3.99.0 upgrade", Test399::upgrade);
             Test389.step("3.99.0 chapter 1 flow", () -> flow(p));
+            Test389.step("3.99.0 shop stack", Test399::shopStack);
         } finally {
             Test398.reset(p);
             for (String q : List.of("story_1_01", "story_1_20")) {
@@ -170,6 +171,26 @@ final class Test399 {
             else Files.deleteIfExists(f);
             Commissions.reload();
         }
+    }
+
+    // ------------------------------------------------------------------ 상점이 파는 모습 그대로
+
+    private static void shopStack() {
+        ItemStack helm = Commissions.stackFor(net.minecraft.world.item.Items.NETHERITE_HELMET);
+        boolean plain = helm.is(net.minecraft.world.item.Items.NETHERITE_HELMET) && helm.getCount() == 1;
+        String detail = "helmet " + plain;
+        boolean spell = true;
+        Item gale = Test398.item("irons_spellbooks:twilight_gale");
+        if (gale != null && Commissions.shopEntry(gale) != null) {
+            ItemStack g = Commissions.stackFor(gale);
+            long price = Commissions.shopPrice(gale);
+            long fee = Commissions.fee("irons_spellbooks:twilight_gale");
+            spell = g.hasTag() && g.getTag().toString().contains("spell_container") && g.getCount() == 1
+                    && fee == (long) Math.ceil(price * Commissions.config().feePct / 100.0 - 1.0e-9);
+            detail += " · gale " + price + " → fee " + fee + " · " + (g.hasTag() ? g.getTag().toString().substring(0, Math.min(120, g.getTag().toString().length())) : "no tag");
+        }
+        SelfTest.check("3.99.0 EC-4 commission (and loaned) gear is the very stack the shop sells — a spellblade keeps its imbued spell — and its fee is 20% of that shop price",
+                plain && spell, detail);
     }
 
     // ------------------------------------------------------------------ 1장 묶음으로 한 바퀴

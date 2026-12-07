@@ -281,18 +281,40 @@ public final class Commissions {
     }
 
     public static long shopPrice(Item it) {
-        long best = -1;
+        ShopData.Entry e = shopEntry(it);
+        return e == null ? -1 : e.price;
+    }
+
+    /**
+     * 그 장비를 파는 마을 상점의 품목 (이동 상인 빼고, 가장 싼 것). 꾸밈 없는 품목을 먼저 보고, 없으면 꾸밈이 붙은 품목
+     * (3.99.0: 아이언 스펠북의 마법검처럼 주문이 새겨진 채로 파는 장비 — 그 값과 그 모습 그대로).
+     */
+    public static ShopData.Entry shopEntry(Item it) {
+        ShopData.Entry plain = null, tagged = null;
         try {
             for (ShopData d : ShopServer.shops().values()) {
                 if (d == null || TravelMerchant.ID.equals(d.id)) continue;
                 for (ShopData.Entry e : d.entries) {
-                    if (!e.buyable || e.price <= 0 || e.stack.isEmpty() || e.stack.hasTag() || e.stack.getItem() != it) continue;
-                    if (best < 0 || e.price < best) best = e.price;
+                    if (!e.buyable || e.price <= 0 || e.stack.isEmpty() || e.stack.getItem() != it) continue;
+                    if (!e.stack.hasTag()) {
+                        if (plain == null || e.price < plain.price) plain = e;
+                    } else if (tagged == null || e.price < tagged.price) tagged = e;
                 }
             }
         } catch (Throwable ignored) {
         }
-        return best;
+        return plain != null ? plain : tagged;
+    }
+
+    /** 의뢰로 줄 장비 한 개: 상점이 파는 모습 그대로 (없으면 아이템의 기본 모습 — 모드가 기본으로 넣는 주문 · 데이터 포함). */
+    public static ItemStack stackFor(Item it) {
+        ShopData.Entry e = shopEntry(it);
+        if (e != null) return e.stack.copyWithCount(1);
+        try {
+            return it.getDefaultInstance();
+        } catch (Throwable t) {
+            return new ItemStack(it);
+        }
     }
 
     /** 다시 의뢰의 재료 (이 모드팩에 맞는 것만): {아이템 꼴, 수, 가진 수}. */
@@ -358,7 +380,7 @@ public final class Commissions {
             Economy.addWallet(p, -fee);
             com.rtshop.rank.Ranks.spent(p, fee);
         }
-        ItemStack s = new ItemStack(item(itemId));
+        ItemStack s = stackFor(item(itemId));   // 3.99.0: 상점이 파는 모습 그대로 (마법검의 새겨진 주문 등)
         addGot(p, b.id, itemId);
         pickedForTest++;
         Component name = s.getHoverName();
