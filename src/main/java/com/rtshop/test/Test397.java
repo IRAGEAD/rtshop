@@ -113,7 +113,7 @@ final class Test397 {
                 if (got != null && got == want) picked++;
                 else bad.append(qid).append('/').append(job).append(" → ").append(got).append(" (want ").append(want).append("); ");
                 if (want != null && ids.get(0).equals(String.valueOf(ForgeRegistries.ITEMS.getKey(want)))) firsts++;
-                chosen.append(qid.substring(6)).append('/').append(job, 0, 2).append('=').append(ForgeRegistries.ITEMS.getKey(got)).append(' ');
+                chosen.append(qid.substring(6)).append('/').append(job, 0, 2).append('=').append(got == null ? "-" : String.valueOf(ForgeRegistries.ITEMS.getKey(got))).append(' ');
             }
         }
         SelfTest.check("3.97.0 EC-4 the loan table covers the five big boss quests (1장 위더 · 2장 애쉬로드 · 3장 코르넬리아 · 4장 네더라이트 괴수 · 종장 이그니스) × five combat jobs, "
