@@ -211,6 +211,8 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   기본값: archers:ruby_rapid_crossbow · ruby_heavy_crossbow → miningmaster:fire_ruby (사용자가 재료를 짚지 않아 고름 — 이름이 맞고, 캐서 얻고, 장비 상인이 2,000 G 에 사 주는 보석. 사용자에게 그렇게 알림). 원래 재료(네더 루비)의 길은 그대로.
   다른 활 · 무기의 수리 재료도 repair 에 한 줄 더하면 된다.
   이번에 함께 바로잡은 것: 안내서 글 셋(파티 · PvP · 장신구와 펫)과 찾기 낱말 하나의 영어가 en_us.json 에만 있고 원문 목록(source2)에는 없었다 → 목록으로 옮김 (en2/p1325.py, 7절).
+  시험 (run 47760989375, v5-next75): 기본 ALL PASS (1293) · 모드 일부(integration) ALL PASS (1321) · 모드팩 서버 ALL PASS (1411) · 모드팩 게임 화면 ALL PASS (407). 기본 화면 점검은 늘 나오는 5건만.
+  모드팩의 상점 값(export/*.txt)을 앞 판과 견줌: 바뀐 것은 Kaleidoscope Tavern 의 술 · 칵테일뿐 (food.txt · restaurant.txt — 익힌 술 +31 ~ +60 G, 칵테일 +77 ~ +253 G). 모드팩에서 루비 쇠뇌(내구도 4,062) + 화염 루비 1 → 1,015 회복을 확인.
 - **(12-07 낮) 새 세션 준비 (NS-1)**: 3.94.24 는 main · v5 에 올라가 있고 (12-07 13:3x, main 의 run 47749644768: build · integration · fullpack 모두 success, 릴리스 latest = rtshop-forge-1.20.1-3.94.24.jar — 사용자에게 보냄),
   그 뒤의 문서 정리(AP-1 · NS-1)는 **가지 v5-next75 에만** 있습니다 (코드 변화 없음 — 다음 판을 올릴 때 함께 main 으로). 새 세션은 v5-next75 를 받아 이어서 일합니다.
   사용자에게 0절의 지시문을 파일로 보냈고, 채팅 창에 직접 칠 한 줄도 함께 알렸습니다. 열려 있는 물음은 0절의 「아직 내 답을 기다리는 것」 ① ~ ⑧.
