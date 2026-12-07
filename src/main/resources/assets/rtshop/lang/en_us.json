@@ -2283,7 +2283,7 @@
   "rtshop.bgm.status.help": "/bgm off · /bgm on · /bgm 0-100 for the volume · also in the game's Music & Sounds settings",
   "item.rtshop.revival_remedy": "Revival Remedy",
   "item.rtshop.revival_remedy.tip": "Cures Revival Sickness at once",
-  "item.rtshop.revival_remedy.tip2": "Revival Sickness: after falling, max health −%s%% and speed −%s%%",
+  "item.rtshop.revival_remedy.tip2": "Revival Sickness: after falling, max health and speed drop for a while",
   "effect.rtshop.revival_sickness": "Revival Sickness",
   "rtshop.revival.sick": "Revival Sickness: max health −%2$s%% and speed −%3$s%% for %1$s. A Revival Remedy from the general store cures it at once.",
   "rtshop.revival.cured": "Your Revival Sickness is cured.",

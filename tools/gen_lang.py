@@ -2188,7 +2188,7 @@ NEW = {
  # ---- 3.88: 데스 페널티 · 부활 회복약 (사용자 11-29 N-17 "다")
  "item.rtshop.revival_remedy": ("부활 회복약", "Revival Remedy"),
  "item.rtshop.revival_remedy.tip": ("마시면 부활 후유증이 바로 낫습니다", "Cures Revival Sickness at once"),
- "item.rtshop.revival_remedy.tip2": ("부활 후유증: 쓰러졌다 일어난 뒤 최대 체력 −%s%% · 이동 속도 −%s%%", "Revival Sickness: after falling, max health −%s%% and speed −%s%%"),
+ "item.rtshop.revival_remedy.tip2": ("부활 후유증: 쓰러졌다 일어난 뒤 한동안 최대 체력과 이동 속도가 줄어듭니다", "Revival Sickness: after falling, max health and speed drop for a while"),   # 3.94.25 (DP-4): 세기는 서버 설정이라 숫자를 뺌
  "effect.rtshop.revival_sickness": ("부활 후유증", "Revival Sickness"),
  "rtshop.revival.sick": ("부활 후유증: %s 동안 최대 체력 −%s%% · 이동 속도 −%s%%. 잡화점의 「부활 회복약」을 마시면 바로 낫습니다.",
                          "Revival Sickness: max health −%2$s%% and speed −%3$s%% for %1$s. A Revival Remedy from the general store cures it at once."),

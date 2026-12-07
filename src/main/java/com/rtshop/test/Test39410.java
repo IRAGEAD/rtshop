@@ -350,10 +350,10 @@ final class Test39410 {
         com.google.gson.JsonObject mine = json("{\"margins\":{\"brewinandchewin:fermenting\":0.3},\"labor\":{\"brewinandchewin:fermenting\":5.0},\"fluidCosts\":{\"brewinandchewin:honey\":\"minecraft:honey_bottle*2\"}}");
         int added = com.rtshop.shop.PricingConfig.migrateKeg(old), kept = com.rtshop.shop.PricingConfig.migrateKeg(mine);
         com.rtshop.shop.PricingConfig pc = com.rtshop.shop.PricingConfig.get();
-        SelfTest.check("3.94.10 BC-1 a keg brew earns what a barrel-aged drink does (5% and 20 G a batch of four), an older pricing.json gets the keg and the honey added once, numbers the operator set stay",
-                added == 3 && kept == 0 && Math.abs(old.getAsJsonObject("labor").get("brewinandchewin:fermenting").getAsDouble() - 20.0) < 1e-9
+        SelfTest.check("3.94.10 BC-1 a keg brew earns what a barrel-aged drink does (5% and 30 G a batch of four — 20 G until 3.94.25 CK-6), an older pricing.json gets the keg and the honey added once, numbers the operator set stay",
+                added == 3 && kept == 0 && Math.abs(old.getAsJsonObject("labor").get("brewinandchewin:fermenting").getAsDouble() - 30.0) < 1e-9
                         && Math.abs(mine.getAsJsonObject("labor").get("brewinandchewin:fermenting").getAsDouble() - 5.0) < 1e-9
-                        && Math.abs(pc.margins.getOrDefault("brewinandchewin:fermenting", -1.0) - 0.05) < 1e-9 && Math.abs(pc.labor.getOrDefault("brewinandchewin:fermenting", -1.0) - 20.0) < 1e-9
+                        && Math.abs(pc.margins.getOrDefault("brewinandchewin:fermenting", -1.0) - 0.05) < 1e-9 && Math.abs(pc.labor.getOrDefault("brewinandchewin:fermenting", -1.0) - 30.0) < 1e-9
                         && "minecraft:honey_bottle*4".equals(pc.fluidCosts.get("brewinandchewin:honey")),
                 "added " + added + " kept " + kept + " live " + pc.margins.get("brewinandchewin:fermenting") + " / " + pc.labor.get("brewinandchewin:fermenting") + " honey " + pc.fluidCosts.get("brewinandchewin:honey"));
     }

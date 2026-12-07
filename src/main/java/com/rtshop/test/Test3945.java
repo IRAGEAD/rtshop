@@ -56,20 +56,21 @@ final class Test3945 {
         int moved = PricingConfig.migrateBarrel(old), kept = PricingConfig.migrateBarrel(mine);
         PricingConfig pc = PricingConfig.get();
         double m = pc.margins.getOrDefault("kaleidoscope_tavern:barrel", -1.0), l = pc.labor.getOrDefault("kaleidoscope_tavern:barrel", -1.0);
-        boolean conf = PricingConfig.BARREL_MARGIN == 0.05 && PricingConfig.BARREL_LABOR == 20.0 && moved == 2 && kept == 0
-                && old.getAsJsonObject("labor").get("kaleidoscope_tavern:barrel").getAsDouble() == 20.0
+        // 3.94.25 (CK-6): 통 수고비 20 → 30 G — 옛 파일(50)은 곧장 지금 기본값으로 옮겨진다
+        boolean conf = PricingConfig.BARREL_MARGIN == 0.05 && PricingConfig.BARREL_LABOR == 30.0 && moved == 2 && kept == 0
+                && old.getAsJsonObject("labor").get("kaleidoscope_tavern:barrel").getAsDouble() == 30.0
                 && old.getAsJsonObject("margins").get("kaleidoscope_tavern:barrel").getAsDouble() == 0.05
                 && old.getAsJsonObject("labor").get("kaleidoscope_tavern:shaker").getAsDouble() == 40.0
                 && mine.getAsJsonObject("labor").get("kaleidoscope_tavern:barrel").getAsDouble() == 70.0
-                && Math.abs(m - 0.05) < 1e-9 && Math.abs(l - 20.0) < 1e-9
+                && Math.abs(m - 0.05) < 1e-9 && Math.abs(l - 30.0) < 1e-9
                 && Math.abs(pc.labor.getOrDefault("kaleidoscope_tavern:shaker", -1.0) - 40.0) < 1e-9;
-        check("3.94.5 CK-1 a drink aged in a barrel now earns 5% and a 20 G fee (it was 15% and 50 G; the shaker stays at 5% and 40 G) — a pricing.json still holding the old "
+        check("3.94.5 CK-1 a drink aged in a barrel now earns 5% and a 30 G fee (15% and 50 G at first, 20 G until 3.94.25 CK-6; the shaker stays at 5% and 40 G) — a pricing.json still holding the old "
                         + "defaults is moved once, one the operator changed is left alone",
                 conf, "moved " + moved + " kept " + kept + " live barrel " + m + " / " + l);
 
         // 모드팩: 진짜 상점에서 재료를 모두 사서 만들어 팔 때 남는 돈
-        String name = "3.94.5 CK-1 the real shops (only in the pack): buying every ingredient and selling the drink leaves about 20 to 40 G for an aged drink and about 100 to 240 G "
-                + "for a cocktail (it was 53 to 90 and 220 to 400)";
+        String name = "3.94.5 CK-1 the real shops (only in the pack): buying every ingredient and selling the drink leaves about 30 to 50 G for an aged drink and about 130 to 270 G "
+                + "for a cocktail (53 to 90 and 220 to 400 at first; 3.94.25 CK-6 raised the barrel fee from 20 to 30 G)";
         Item rum = ForgeRegistries.ITEMS.getValue(new ResourceLocation("kaleidoscope_tavern:rum"));
         ShopLoader.Loaded loaded = ShopServer.loaded();
         if (rum == null || rum == Items.AIR || loaded == null) {
@@ -108,7 +109,7 @@ final class Test3945 {
             if (e.getKey().equals("bloody_mary")) maryGain = gain;
             rows.add(String.format(Locale.ROOT, "%s %.0f-%.0f=+%.0f", e.getKey(), e.getValue(), br.cost(), gain));
         }
-        check(name, aged >= 10 && cocktails >= 8 && rumGain > 15 && rumGain < 30 && maxAged < 60 && maryGain > 80 && maryGain < 150 && maxCocktail < 250 && minCocktail > 60,
+        check(name, aged >= 10 && cocktails >= 8 && rumGain > 24 && rumGain < 42 && maxAged < 72 && maryGain > 108 && maryGain < 188 && maxCocktail < 290 && minCocktail > 85,
                 "aged " + aged + " (most +" + Math.round(maxAged) + ") cocktails " + cocktails + " (+" + Math.round(minCocktail) + " to +" + Math.round(maxCocktail) + ") | " + rows);
     }
 

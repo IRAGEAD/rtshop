@@ -162,12 +162,15 @@ public final class PricingConfig {
     /** 5 (3.94.7 CK-5 · GA-5): dishBonusCap 50 → 100 (옛 기본값일 때만), instantSellCap · typicalIngredients 를 적음. 6 (3.94.8 EC-1): noBonusItems 를 적음.
      *  8 (3.94.13 CK-7): cookEvenCrafting · priceSameAs · failedDishes · feastServingPricing · feastServings 를 적음.
      *  9 (3.94.15 GP-2): gearPerformancePricing · gearTier* · gearArmorSet · gearSellRatio 를 적음.
-     * 10 (3.94.16 GP-4): gearSlowSpeed · gearPremiumWords 를 적음. */
-    public static final int FILE_VERSION = 10;
+     * 10 (3.94.16 GP-4): gearSlowSpeed · gearPremiumWords 를 적음.
+     * 11 (3.94.25 CK-6): 통 · 술통 발효의 수고비 20 → 30 G (옛 기본값일 때만). */
+    public static final int FILE_VERSION = 11;
     /** 3.94.10 (BC-1): Brewin' And Chewin' 의 술통 발효 조합법 종류. */
     public static final String KEG = "brewinandchewin:fermenting";
-    /** 통에서 익히는 술의 마진 · 수고비 (3.94.5 부터. 그 앞은 0.15 · 50). */
-    public static final double BARREL_MARGIN = 0.05, BARREL_LABOR = 20.0;
+    /** 통에서 익히는 술의 마진 · 수고비 (3.94.5 부터 0.05 · 20, 그 앞은 0.15 · 50. 3.94.25 CK-6 사용자 12-07 "칵테일 수입은 상향": 수고비 20 → 30). */
+    public static final double BARREL_MARGIN = 0.05, BARREL_LABOR = 30.0;
+    /** 3.94.5 ~ 3.94.24 의 통 수고비 (옛 기본값 — 파일에 이 값 그대로면 새 값으로 옮긴다). */
+    public static final double BARREL_LABOR_OLD = 20.0;
     /** 물고기 무게 보정 폭: 가장 무거우면 +25%, 가장 가벼우면 -25% (기본값이면 가격표 가격의 75%~125%). */
     public double fishWeightBonus = 0.25;
     /** 황금 물고기의 배율 (기준 = 가격표 가격의 50%). 기본값 6.0 = 가격표 가격의 3배. */
@@ -212,6 +215,7 @@ public final class PricingConfig {
         labor.put("kaleidoscope_cookery:teapot", 20.0);
         // 3.94.5 (CK-1, 사용자 12-02 11:17 "칵테일의 이윤을 다른 음식들과 비슷한 수준으로" → 물어서 고름 "술과 칵테일 함께"): 통에서 익히는 술 15% · 50 G → 5% · 20 G.
         // 칵테일(셰이커)은 익힌 술 세 병을 섞으므로 술의 수고비가 세 번 겹친다 — 한 잔 +207~351 G 이던 것이 약 +107~179 G (냄비 요리 한 솥 +80~120 G 와 비슷).
+        // 3.94.25 (CK-6, 사용자 12-07 14:29 "칵테일 수입은 상향" — 물었던 값 그대로): 통의 수고비 20 → 30 G (마진 5% · 셰이커 5% · 40 G 는 그대로). 익힌 술 한 병 약 +10 G, 칵테일 한 잔 약 +30 G.
         margins.put("kaleidoscope_tavern:barrel", BARREL_MARGIN);
         labor.put("kaleidoscope_tavern:barrel", BARREL_LABOR);
         margins.put("kaleidoscope_tavern:shaker", 0.05);
@@ -300,6 +304,21 @@ public final class PricingConfig {
         if (o.has("fluidCosts") && o.get("fluidCosts").isJsonObject() && !o.getAsJsonObject("fluidCosts").has("brewinandchewin:honey")) {
             o.getAsJsonObject("fluidCosts").addProperty("brewinandchewin:honey", "minecraft:honey_bottle*4");
             n++;
+        }
+        return n;
+    }
+
+    /** 3.94.25 (CK-6): pricing.json 의 통 · 술통 발효 수고비가 옛 기본값(20)이면 새 기본값(30)으로. 운영자가 고친 값은 그대로. 바꾼 칸의 수. */
+    public static int migrateBarrelFee(JsonObject o) {
+        int n = 0;
+        if (o.has("labor") && o.get("labor").isJsonObject()) {
+            JsonObject l = o.getAsJsonObject("labor");
+            for (String k : new String[]{"kaleidoscope_tavern:barrel", KEG}) {
+                if (l.has(k) && l.get(k).isJsonPrimitive() && Math.abs(l.get(k).getAsDouble() - BARREL_LABOR_OLD) < 1e-9) {
+                    l.addProperty(k, BARREL_LABOR);
+                    n++;
+                }
+            }
         }
         return n;
     }
@@ -492,6 +511,8 @@ public final class PricingConfig {
                     writeGp2(o, c);
                     // 3.94.16 (GP-4): 느린 무기는 초당 피해로 · 고급 재료 하한
                     writeGp4(o, c);
+                    // 3.94.25 (CK-6): 통 · 술통 발효의 수고비 20 → 30 G — 옛 기본값 그대로일 때만
+                    if (fileVer < 11) migrateBarrelFee(o);
                     // 3.88: 새 설정 (경제 A · B · C) 을 파일에 적어 둔다 (이미 있으면 그대로)
                     if (!o.has("trueIntermediateCost")) o.addProperty("trueIntermediateCost", c.trueIntermediateCost);
                     if (!o.has("dishBonusCap")) o.addProperty("dishBonusCap", c.dishBonusCap);

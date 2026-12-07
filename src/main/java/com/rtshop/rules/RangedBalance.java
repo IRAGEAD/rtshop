@@ -70,9 +70,24 @@ public final class RangedBalance {
         DEFAULTS = java.util.Collections.unmodifiableMap(d);
     }
 
+    /**
+     * 3.94.25 (RP-2, 사용자 12-07 14:29 "루비 쇠뇌 2종의 수리 재료를 다른 재료로 바꿔줘."): 모루에서 고칠 때 받는 다른 재료.
+     * Archers 의 루비 쇠뇌는 betternether:nether_ruby 로만 고쳐지는데 Better Nether 의 물건은 이 모드팩에서 얻을 길이 없다 → 캐서 얻는 Mining Master 의 화염 루비로.
+     */
+    public static final Map<String, String> REPAIR_DEFAULTS;
+
+    static {
+        Map<String, String> r = new LinkedHashMap<>();
+        r.put("archers:ruby_rapid_crossbow", "miningmaster:fire_ruby");
+        r.put("archers:ruby_heavy_crossbow", "miningmaster:fire_ruby");
+        REPAIR_DEFAULTS = java.util.Collections.unmodifiableMap(r);
+    }
+
     public static final class Config {
         public boolean enabled = true;
         public final Map<String, Double> damage = new LinkedHashMap<>(DEFAULTS);
+        /** 3.94.25 (RP-2): "아이템 ID": "모루 수리 재료 ID" (RepairRules). */
+        public final Map<String, String> repair = new LinkedHashMap<>(REPAIR_DEFAULTS);
 
         JsonObject toJson() {
             JsonObject o = new JsonObject();
@@ -80,11 +95,15 @@ public final class RangedBalance {
             help.add("3.94.15 (BW-1): 활 · 쇠뇌의 한 발 피해 (활 무기 API 의 '원거리 피해'). 설명과 실제로 맞힐 때가 같이 바뀝니다.");
             help.add("같은 단계끼리 맞춤: 성능 = 한 발 피해 ÷ √당기는 초 — 기본 8 · 다음 9 · 네더라이트 10 · 루비 11 · Arsenal 12. 당기는 시간 · 화살 속도는 그대로");
             help.add("damage: \"아이템 ID\": 피해. 지운 활은 모드의 원래 값. enabled: false = 모두 원래 값. 고친 뒤 /rtshop reload (상점 값도 이 피해로 다시 셉니다)");
+            help.add("repair (3.94.25): \"아이템 ID\": \"재료 ID\" — 모루에서 그 재료로도 고칩니다 (재료 하나에 내구도 1/4, 바닐라와 같은 셈). 루비 쇠뇌는 원래 재료(네더 루비)를 얻을 길이 없어 화염 루비로. enabled 와 상관없이 적용");
             o.add("_help", help);
             o.addProperty("enabled", enabled);
             JsonObject d = new JsonObject();
             damage.forEach(d::addProperty);
             o.add("damage", d);
+            JsonObject r = new JsonObject();
+            repair.forEach(r::addProperty);
+            o.add("repair", r);
             return o;
         }
     }
@@ -130,6 +149,19 @@ public final class RangedBalance {
                         } catch (Exception ignored) {
                         }
                     }
+                }
+                if (o.has("repair") && o.get("repair").isJsonObject()) {
+                    c.repair.clear();
+                    for (Map.Entry<String, JsonElement> e : o.getAsJsonObject("repair").entrySet()) {
+                        try {
+                            String v = e.getValue().getAsString().trim();
+                            if (!v.isEmpty()) c.repair.put(e.getKey().trim(), v);
+                        } catch (Exception ignored) {
+                        }
+                    }
+                } else {
+                    // 3.94.25 (RP-2): 옛 파일에는 repair 칸이 없다 — 기본값을 적어 둔다 (다른 칸은 읽은 그대로)
+                    Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(c.toJson()), StandardCharsets.UTF_8);
                 }
             } else {
                 Files.createDirectories(p.getParent());

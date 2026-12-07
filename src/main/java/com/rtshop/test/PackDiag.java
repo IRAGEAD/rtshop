@@ -466,7 +466,7 @@ final class PackDiag {
         out.add("same-item loops: " + n1);
         // 3.65.0: 재료를 모두 상점에서 사서 '게임에 있는' 조합법으로 만들 때의 값과 견준다 (값 계산의 원가는 게임에서 지운 Create 조합법 같은 길도 읽어서 돈 불리기를 잘못 보였다)
         out.add("== money loops: buy every material in the shops, make it with a recipe that exists in game, sell (item | sell | buy-materials cost | x | food?)");
-        out.add("   (food is meant to leave the 10% hand-cooked margin + up to 15% between recipes + the cooking labour fee: pot 80, stockpot 60, barrel 20, shaker 40, teapot 20, steamer 10 G a batch)");
+        out.add("   (food is meant to leave the 10% hand-cooked margin + up to 15% between recipes + the cooking labour fee: pot 80, stockpot 60, barrel 30, shaker 40, teapot 20, steamer 10 G a batch)");
         int n2 = 0;
         int food = 0;
         java.util.Map<String, ShopLoader.BuyRoute> routes = ShopLoader.buyRoutes(l);
