@@ -225,7 +225,7 @@ final class Test385 {
                         && shield.contains("장비 상인") && !shield.contains("가죽 1개로") && bow.contains("장비 상인") && !bow.contains("뼈 1개")
                         && wand.contains("장비 상인") && !wand.contains("석탄 1개와"));
         check("3.85 M-7: the cook's spatula and pot lid (blocked recipes) are bought from the food merchant instead",
-                spatula.contains("제가 팔아요") && !spatula.contains("철 조각·막대기") && lid.contains("저한테서 사요") && !lid.contains("벽돌 1개와"));
+                spatula.contains("제가 팔아요") && !spatula.contains("철 조각·막대기") && lid.contains("저한테서 사")   /* 3.94.25 (JQ-2): 대사로 다듬어 「저한테서 사면 돼요」 */ && !lid.contains("벽돌 1개와"));
         check("3.85 M-43: the cook's bread quest says the restaurant's cooking tools are free to use", intro("job_cook_2").contains("식당"));
         boolean en = StoryText.hasEnglish(QuestManager.loaded().quests.get("tutorial_2").intro) && StoryText.hasEnglish(QuestManager.loaded().quests.get("job_swordsman_2").intro)
                 && StoryText.hasEnglish(QuestManager.loaded().quests.get("job_cook_2").intro) && StoryText.hasEnglish("상점:마법 상점");

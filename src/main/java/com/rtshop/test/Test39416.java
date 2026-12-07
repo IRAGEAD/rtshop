@@ -31,8 +31,8 @@ final class Test39416 {
 
     private static void slow() {
         PricingConfig pc = PricingConfig.get();
-        SelfTest.check("3.94.16 GP-4 pricing.json (file version 10) has gearSlowSpeed 1.6 (a sword's attack speed) and the premium materials netherite · ruby · aeternium",
-                PricingConfig.FILE_VERSION == 10 && pc.gearSlowSpeed == 1.6 && pc.gearPremiumWords.contains("netherite") && pc.gearPremiumWords.contains("ruby")
+        SelfTest.check("3.94.16 GP-4 pricing.json (file version 10 or later) has gearSlowSpeed 1.6 (a sword's attack speed) and the premium materials netherite · ruby · aeternium",
+                PricingConfig.FILE_VERSION >= 10 && pc.gearSlowSpeed == 1.6 && pc.gearPremiumWords.contains("netherite") && pc.gearPremiumWords.contains("ruby")
                         && pc.gearPremiumWords.contains("aeternium"), pc.gearSlowSpeed + " " + pc.gearPremiumWords);
         // WoM 철 대도끼: 한 방 10 · 초당 1.15 → 3.94.15 129,500 (×5 = 647,500) → 초당 피해로 35,650 (×5 = 178,250)
         int greataxe = price(9, -2.85, false, pc);
