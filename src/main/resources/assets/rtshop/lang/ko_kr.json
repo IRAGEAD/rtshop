@@ -2473,5 +2473,6 @@
   "rtshop.commission.no_mats": "다시 의뢰에 필요한 재료가 모자랍니다.",
   "rtshop.commission.no_chain": "다시 의뢰는 이 묶음의 의뢰를 모두 끝낸 뒤에 할 수 있습니다.",
   "rtshop.commission.cmd_given": "%s 에게 「%s」 고를 권리를 더했습니다 (이제 %s개).",
-  "rtshop.commission.cmd_reset": "%s 의 장비 의뢰 기록을 지웠습니다."
+  "rtshop.commission.cmd_reset": "%s 의 장비 의뢰 기록을 지웠습니다.",
+  "rtshop.commission.stat_ranged": "원거리 무기 — 왼쪽 칸에 마우스를 올리면 자세한 능력치가 보입니다."
 }

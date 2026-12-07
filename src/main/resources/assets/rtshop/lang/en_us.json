@@ -2473,5 +2473,6 @@
   "rtshop.commission.no_mats": "You don't have the materials to order again.",
   "rtshop.commission.no_chain": "You can order again once every order in this bundle is done.",
   "rtshop.commission.cmd_given": "Gave %1$s picks in '%2$s' (now %3$s).",
-  "rtshop.commission.cmd_reset": "Cleared %s's gear commission record."
+  "rtshop.commission.cmd_reset": "Cleared %s's gear commission record.",
+  "rtshop.commission.stat_ranged": "Ranged weapon — hover over its slot on the left for the full stats."
 }

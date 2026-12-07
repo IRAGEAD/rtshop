@@ -336,6 +336,13 @@ public class CommissionScreen extends Screen {
         if (slot.getType() == EquipmentSlot.Type.ARMOR) {
             stat(g, dx + 8, y, "rtshop.commission.stat_armor", sum(s, slot, Attributes.ARMOR), sum(mine, slot, Attributes.ARMOR));
             stat(g, dx + 8, y + 10, "rtshop.commission.stat_tough", sum(s, slot, Attributes.ARMOR_TOUGHNESS), sum(mine, slot, Attributes.ARMOR_TOUGHNESS));
+        } else if (s.getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem && sum(s, slot, Attributes.ATTACK_DAMAGE) == 0) {
+            // 활 · 쇠뇌: 근접 공격력은 뜻이 없다 — 자세한 능력치는 칸의 툴팁으로
+            for (FormattedCharSequence line : font.split(Component.translatable("rtshop.commission.stat_ranged"), dw - 16)) {
+                g.drawString(font, line, dx + 8, y, Ui.C_INK_SOFT, false);
+                y += 10;
+            }
+            y = dy + 48;
         } else {
             stat(g, dx + 8, y, "rtshop.commission.stat_attack", 1 + sum(s, slot, Attributes.ATTACK_DAMAGE), 1 + sum(mine, slot, Attributes.ATTACK_DAMAGE));
             stat(g, dx + 8, y + 10, "rtshop.commission.stat_speed", 4 + sum(s, slot, Attributes.ATTACK_SPEED), 4 + sum(mine, slot, Attributes.ATTACK_SPEED));

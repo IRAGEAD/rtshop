@@ -74,6 +74,7 @@ final class Test398 {
         List<String> all = new ArrayList<>(CH4);
         all.addAll(CH5);
         all.add("story_4_01");
+        all.add("story_4_04");
         all.add("story_5_01");
         for (String q : all) {
             QuestManager.setCompletedForTest(p, q, false);
@@ -132,8 +133,10 @@ final class Test398 {
                 orders++;
                 if (o.optional) optional++;
                 if (!Commissions.NPC.equals(q.giver)) bad.append(o.quest).append(" giver ").append(q.giver).append("; ");
-                List<String> want = prev == null ? b.opens : List.of(prev);
-                if (!q.requires.containsAll(want)) bad.append(o.quest).append(" requires ").append(q.requires).append("; ");
+                // 앞 의뢰 + 이야기에서 그 보스의 결계를 푸는 퀘스트 (스킬라는 숨은 이야기의 끝)
+                boolean story = false;
+                for (String r : q.requires) story |= r.startsWith("story_") || r.startsWith("hidden_");
+                if ((prev != null && !q.requires.contains(prev)) || !story) bad.append(o.quest).append(" requires ").append(q.requires).append("; ");
                 if (q.objectives.isEmpty()) bad.append(o.quest).append(" has no objectives here; ");
                 prev = o.quest;
             }
@@ -143,7 +146,7 @@ final class Test398 {
                 if (!in) bad.append(b.id).append(" lore for ").append(k).append(" not in the bundle; ");
             }
         }
-        SelfTest.check("3.98.0 EC-4 the order chains are quests from Bram (5 in Chapter 4, 1 + Scylla's optional one in the Finale), each needing the one before (the first needs the chapter's opening quest), "
+        SelfTest.check("3.98.0 EC-4 the order chains are quests from Bram (5 in Chapter 4, 1 + Scylla's optional one in the Finale), each needing the one before and the story quest that opens the way to its boss, "
                 + "and every lore line belongs to an item of its bundle", orders == 7 && optional == 1 && bad.length() == 0, orders + " orders · " + optional + " optional · " + bad);
         int total = 0, here = 0;
         for (Commissions.Bundle b : List.of(b4, b5)) {
@@ -191,7 +194,12 @@ final class Test398 {
         Commissions.showShelf(p, null);
         JsonObject b2 = bundleOf(Commissions.lastViewForTest, "ch4");
         String st1 = b2 == null ? "?" : b2.getAsJsonArray("chain").get(0).getAsJsonObject().get("state").getAsString();
-        SelfTest.check("3.98.0 EC-4 after the chapter's first quest the first order is marked as the next one on the shelf", "next".equals(st1), st1);
+        QuestManager.setCompletedForTest(p, "story_4_04", true);
+        Commissions.showShelf(p, null);
+        JsonObject b3 = bundleOf(Commissions.lastViewForTest, "ch4");
+        String st2 = b3 == null ? "?" : b3.getAsJsonArray("chain").get(0).getAsJsonObject().get("state").getAsString();
+        SelfTest.check("3.98.0 EC-4 the first order waits until the story opens the way to its boss (story_4_04 grants the Netherite Monstrosity's seal), then the shelf marks it as the next one",
+                "todo".equals(st1) && "next".equals(st2), st1 + " → " + st2);
     }
 
     // ------------------------------------------------------------------ 고르기

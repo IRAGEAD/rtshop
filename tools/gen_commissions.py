@@ -124,16 +124,20 @@ ORDERS = [
      '(브람이 정수를 모루 위에 올려놓자 쇠가 잠깐 운다.) …들었나. 하나 더 고르게.'),
 ]
 HIDDEN_SCYLLA = 'hidden_scylla_5'
+# 3.98.0: 의뢰는 이야기에서 그 보스의 결계를 푸는 퀘스트(표식 seal_…)를 끝낸 뒤에 받는다 (결계 안의 보스를 먼저 잡으라고 하지 않게 — Test3921 「sealed boss」).
+#   이야기의 그 보스 퀘스트와 함께 받으면 한 번 잡아 둘 다 채운다.
+SEAL_AFTER = {'commission_ch4_1': 'story_4_04', 'commission_ch4_2': 'story_4_08', 'commission_ch4_3': 'story_4_13',
+              'commission_ch4_4': 'story_4_22', 'commission_ch4_5': 'story_4_25', 'commission_ch5_1': 'story_5_03'}
 
 
 def quest(o, index, total):
     qid, bid, title, boss, boss_name, mat, mat_name, alt, ingots, gems, prev, optional, intro, progress, done = o
     b = next(x for x in BUNDLES if x['id'] == bid)
     chain = '장비 의뢰 · %s (%d/%d)' % (b['title']['ko'], index, total)
+    req = [prev] if prev else []
+    req.append(SEAL_AFTER[qid] if qid in SEAL_AFTER else HIDDEN_SCYLLA)
     q = {'id': qid, 'chain': chain, 'order': 9000 + b['chapter'] * 10 + index, 'title': title, 'giver': NPC,
-         'requires': [prev] if prev else list(b['opens']), 'intro': intro, 'progress': progress, 'done': done, 'objectives': []}
-    if qid == 'commission_ch5_2':
-        q['requires'] = [prev, HIDDEN_SCYLLA]
+         'requires': req, 'intro': intro, 'progress': progress, 'done': done, 'objectives': []}
     q['objectives'].append({'type': 'KILL', 'target': boss, 'count': 1, 'text': boss_name, 'mod': 'cataclysm'})
     if alt:
         q['objectives'].append({'type': 'KILL', 'target': alt[0], 'count': alt[1], 'text': {'minecraft:wither_skeleton': '위더 스켈레톤', 'minecraft:husk': '허스크',

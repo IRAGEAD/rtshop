@@ -222,7 +222,7 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   **shop/Commissions**: 묶음 `config/rtshop/commissions.json` (기본 rtshop_defaults/commissions.json — tools/gen_commissions.py, version 1 · feePct 20 · bundles[id · chapter · title{ko,en} · opens(퀘스트) ·
   groups[name · items] · lore{장비 → 브람의 말} · orders[quest · optional] · again[item(「가,나」) · count · mod · name]]). 판이 오르면 같은 id 묶음만 새 판으로 (운영자가 더한 묶음은 그대로).
   기본 묶음: ch4 「이름 없는 아들의 대장간」 (opens story_4_01, 무기 6 · 네더라이트 갑옷 4 · 에메랄드 갑옷 4 — wom · irons_spellbooks) · ch5 「불꽃의 왕좌」 (opens story_5_01, 맨 위의 장비 5).
-  의뢰 사슬 = 퀘스트 `quests/commissions.json` (주는 사람 shop_blacksmith, 앞 의뢰가 끝나야 다음 — 첫 의뢰는 그 장의 첫 퀘스트를 끝내야): commission_ch4_1~5 (네더라이트 괴수 · 고대 잔해 · 하빈저 · 엔더 가디언 · 말레딕투스)
+  의뢰 사슬 = 퀘스트 `quests/commissions.json` (주는 사람 shop_blacksmith, 앞 의뢰 + 이야기에서 그 보스의 결계를 푸는 퀘스트를 끝내야 다음 — 4_04 · 4_08 · 4_13 · 4_22 · 4_25 · 5_03, 스킬라는 hidden_scylla_5. Test3921 「sealed boss」 규칙): commission_ch4_1~5 (네더라이트 괴수 · 고대 잔해 · 하빈저 · 엔더 가디언 · 말레딕투스)
   · commission_ch5_1 (이그니스) · commission_ch5_2 (스킬라, optional — hidden_scylla_5 를 끝낸 사람만). 목표: 보스 처치(cataclysm 이 없으면 대신 잡을 몹) + 보스 재료 + 네더라이트 주괴(2 · 3) + 희귀 보석(1 · 2, miningmaster).
   기록: PlayerPersisted 의 `rtshop_commission` {picks 묶음 → 고를 수 있는 수 · got 묶음 → 받은 장비}. `QuestManager.turnIn` 끝 → `orderDone` (고를 권리 +1, 채팅에 [진열대 보기] = /rtshop commission open <묶음>).
   고르기 `pick` = 고를 권리 −1 + 수수료(`fee` = 마을 상점의 가장 싼 사는 값(꾸밈 없는 품목) × 20% 올림, 파는 곳이 없으면 Pricing.gear) / 다시 의뢰 `again` = 사슬이 끝난 뒤(`chainDone`, optional 빼고) 재료 + 수수료.
@@ -249,7 +249,10 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   돌려받기: 넘기기(turnIn) · 그만두기(abandon) · 그 밖의 길로 끝난 것은 `check` 가 → `questEnded` (알림 returned_done · returned + 「장비 상인에게서 사거나 곧 장비 의뢰로」).
   접속: 진행 중인 대여 퀘스트에 장비가 없으면 빌려줌 (3.97.0 전에 받은 퀘스트). OP 명령 `/rtshop loan give <플레이어> <퀘스트>` · `take <플레이어>` · `list <플레이어>`.
   의뢰서 · 공략 메모 쪽에 「대여 장비: …」 한 줄 (`LoanGear.note`). 안내서 판 32 「대여 장비」(en2/p1341.py). 모드팩에서 표의 첫 후보가 모두 있는지 점검 (Test397 「every loan is the planned gear」).
-  시험: (결과는 아래 줄에)
+  시험 (run 47858378621): 기본 서버 ALL PASS (1346) · 모드 일부 ALL PASS · 모드팩 서버 ALL PASS (1465) · 셰이더(Photon) ALL PASS (20 — 시험 자리가 물속이던 것을 물 위로) · 기본 화면 늘 나오는 5건 + 툴팁 PASS.
+  모드팩 화면: 더한 모드(fwa · punchy_puppies · cinematic-cookery)와 함께 돈 첫 판이 422건을 모두 PASS 하고 결과를 적기 직전에 25분 제한에 걸림 → 모드를 빼고 **같은 세계로** 다시 돈 둘째 판에서
+  첫 판이 남긴 상태(출석 · 요리사 2단계 완료 · 레이드 자리) 때문에 4건 FAIL (퀘스트 HUD 셋 · 레이드 입장). 모두 통과한 판이 아니라서 따로 올리지 않고 3.98.0 과 함께 올림.
+  CI 고침 (3.98.0 가지에서): 모드팩 화면 시험 25 → 35분 · 다시 돌 때 세계를 새로 복사 · job 125분.
 - **(12-07 밤) 3.96.0 — FB-1 2단계 연출 · 3단계 돈(이동 상인 호출권 · 순위 보상 · 인챈트 두 칸) · SH-1 대화 카메라와 셰이더 · SH-2 하늘색 번쩍임** (worklist 「12-07 밤 요청」, 작업 가지 v5-next76, 시험 Test396 · ClientCamTest(기본 화면 「plain」 + 셰이더 화면에서 같은 단계), 계획 docs/review_feedback_1207.md · docs/plan_gear_1207.md).
   **대화 연출 (client/TalkStage)**: 모드 OFF · PORTRAIT(가) · PANELS(나) · CAMERA(다). `setup(말하는 사람들, 답이 있나)` — 설정 off → OFF, 멀리서 연 대화 → PORTRAIT, 말하는 NPC 가 둘 이상 → PANELS,
   설정 auto 이고 `TalkCam.start(엔티티)` 가 되면 CAMERA, 아니면 PORTRAIT. 설정 `ClientConfig.talkStage` = auto · nocam · off (대화 상자의 ◎ 단추가 돌림). 초상은 `NpcLookClient.drawGui`(NPC 모습이 있으면) 아니면 `MobPortrait.renderFront`.

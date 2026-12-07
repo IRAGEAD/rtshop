@@ -4097,9 +4097,10 @@ final class ClientSelfTest2 {
             CommissionScreen cs = mc.screen instanceof CommissionScreen x ? x : null;
             check("3.98.0 EC-4 choosing it opens Bram's shelf with the chapter's gear (sent by the server) and the [This one] button ready for the waiting pick",
                     cs != null && CommissionScreen.rendersForTest > 0 && CommissionScreen.slotsDrawnForTest >= 3 && "pick".equals(cs.actionForTest())
-                            && "minecraft:iron_sword".equals(cs.selectedForTest()),
+                            && !cs.selectedForTest().isEmpty(),
                     mc.screen + " · renders " + CommissionScreen.rendersForTest + " · slots " + CommissionScreen.slotsDrawnForTest
                             + " · " + (cs == null ? "-" : cs.selectedForTest() + "/" + cs.actionForTest()));
+            shot(mc, "398_commission_detail");   // 처음 고른 장비 (모드팩이면 묶음의 첫 무기와 브람의 말)
             if (cs != null) cs.selectForTest("minecraft:bow");
             waitTicks(5);
         });

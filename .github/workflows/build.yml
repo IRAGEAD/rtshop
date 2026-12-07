@@ -1081,7 +1081,7 @@ jobs:
     if: github.event_name != 'workflow_dispatch' || inputs.fullpack
     runs-on: ubuntu-latest
     continue-on-error: true
-    timeout-minutes: 105
+    timeout-minutes: 125   # 3.97.0: 화면 시험 35분 × (다시 돌 때) 2 를 담게
     env:
       # 전용 서버에서는 켜지지 않는 클라이언트 전용 모드
       SKIP_MODS: "cwb-,forgematica,mafglib,oculus"
@@ -1212,8 +1212,9 @@ jobs:
           rm -f client/saves/rtshoptest/session.lock
           printf 'onboardAccessibility:false\ntutorialStep:none\nskipMultiplayerWarning:true\njoinedFirstServer:true\npauseOnLostFocus:false\nguiScale:3\nrenderDistance:2\nsimulationDistance:5\nmaxFps:30\ngraphicsMode:0\nao:false\nnarrator:0\nsoundCategory_master:0.0\nlang:ko_kr\n' > client/options.txt
           echo "mods: $(ls client/mods | wc -l)"
-          (sleep 1700; pkill -9 -f "rtshop.clienttest"; pkill -9 -f Xvfb; pkill -9 -f xvfb-run) > /dev/null 2>&1 &   # 감시: 시간 제한이 듣지 않고 멈춰 버리는 일이 있었다
-          (timeout -k 20 1500 xvfb-run -a -s "-screen 0 1280x720x24" portablemc --main-dir "$PWD/mc" --work-dir "$PWD/client" start forge:$FORGE_VER -u Dev --jvm "$JAVA_HOME/bin/java" --jvm-args "-Xmx9G -Drtshop.clienttest=true" --resolution 1280x720 > client.log 2>&1) || echo "client exit code $?"
+          # 3.97.0: 25분 → 35분 (더한 모드와 함께 돈 판이 422건을 모두 통과하고 결과를 적기 직전에 25분에 걸렸다)
+          (sleep 2300; pkill -9 -f "rtshop.clienttest"; pkill -9 -f Xvfb; pkill -9 -f xvfb-run) > /dev/null 2>&1 &   # 감시: 시간 제한이 듣지 않고 멈춰 버리는 일이 있었다
+          (timeout -k 20 2100 xvfb-run -a -s "-screen 0 1280x720x24" portablemc --main-dir "$PWD/mc" --work-dir "$PWD/client" start forge:$FORGE_VER -u Dev --jvm "$JAVA_HOME/bin/java" --jvm-args "-Xmx9G -Drtshop.clienttest=true" --resolution 1280x720 > client.log 2>&1) || echo "client exit code $?"
           pkill -9 -f "rtshop.clienttest" || true
           # 3.93 MC-1: 더한 모드를 넣은 클라이언트가 결과를 하나도 남기지 못했으면 (켜지다 튕김) 까닭을 적고, 빼고 한 번 더
           if [ ! -s client/rtshop-clienttest.txt ] && ls extra/client/*.jar > /dev/null 2>&1; then
@@ -1221,9 +1222,11 @@ jobs:
             cp client/logs/latest.log extra/client-with-extras.log 2>/dev/null || true
             mkdir -p extra/crash && mv client/crash-reports/*.txt extra/crash/ 2>/dev/null || true
             for f in extra/client/*.jar; do rm -f "client/mods/$(basename "$f")"; done
-            pkill -f "sleep 1700" || true
-            (sleep 1700; pkill -9 -f "rtshop.clienttest"; pkill -9 -f Xvfb; pkill -9 -f xvfb-run) > /dev/null 2>&1 &
-            (timeout -k 20 1500 xvfb-run -a -s "-screen 0 1280x720x24" portablemc --main-dir "$PWD/mc" --work-dir "$PWD/client" start forge:$FORGE_VER -u Dev --jvm "$JAVA_HOME/bin/java" --jvm-args "-Xmx9G -Drtshop.clienttest=true" --resolution 1280x720 > client.log 2>&1) || echo "client exit code $?"
+            pkill -f "sleep 2300" || true
+            # 3.97.0: 첫 판이 바꾼 세계(출석 · 퀘스트 · 레이드 자리)로 다시 돌면 그 점검들이 떨어진다 → 세계를 새로 복사
+            rm -rf client/saves/rtshoptest && cp -r server/world client/saves/rtshoptest && rm -f client/saves/rtshoptest/session.lock
+            (sleep 2300; pkill -9 -f "rtshop.clienttest"; pkill -9 -f Xvfb; pkill -9 -f xvfb-run) > /dev/null 2>&1 &
+            (timeout -k 20 2100 xvfb-run -a -s "-screen 0 1280x720x24" portablemc --main-dir "$PWD/mc" --work-dir "$PWD/client" start forge:$FORGE_VER -u Dev --jvm "$JAVA_HOME/bin/java" --jvm-args "-Xmx9G -Drtshop.clienttest=true" --resolution 1280x720 > client.log 2>&1) || echo "client exit code $?"
             pkill -9 -f "rtshop.clienttest" || true
           elif ls extra/client/*.jar > /dev/null 2>&1; then
             { echo ""; echo "==== CLIENT: ran the screen test with the extra mods ($(ls extra/client | tr '\n' ' ')) — $(head -n 1 client/rtshop-clienttest.txt | cut -c1-200)"; grep -n -i -E "fwa|fancy.?world|punchy|tiny.?takeover|cinematic.?cook" client/logs/latest.log | grep -i -E "error|exception|fail|conflict|crash" | cut -c1-300 | head -n 80; } >> extra/report.txt
@@ -1260,7 +1263,7 @@ jobs:
         # 그래도 셰이더가 켜지지 않으면 Complementary · BSL 순서로 찍는다 (같은 Oculus 경로). 켜진 팩이 나오면 멈춘다.
         if: always()
         run: |
-          pkill -f "sleep 1700" || true   # 앞 단계의 감시(1700초 뒤 클라이언트를 끔)가 이 단계의 클라이언트를 끄지 않게
+          pkill -f "sleep 2300" || true   # 앞 단계의 감시(2300초 뒤 클라이언트를 끔)가 이 단계의 클라이언트를 끄지 않게
           cp client/logs/latest.log client/logs/clienttest.log 2>/dev/null || true
           if ! ls client/mods | grep -qi '^oculus'; then echo "no Oculus in the pack: skipped"; exit 0; fi
           mkdir -p client/shaderpacks client/config

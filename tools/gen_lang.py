@@ -2337,6 +2337,7 @@ NEW = {
  "rtshop.commission.stat_armor": ("방어", "Armor"),
  "rtshop.commission.stat_tough": ("방어 강도", "Tough"),
  "rtshop.commission.stat_now": ("(지금 %s)", "(now %s)"),
+ "rtshop.commission.stat_ranged": ("원거리 무기 — 왼쪽 칸에 마우스를 올리면 자세한 능력치가 보입니다.", "Ranged weapon — hover over its slot on the left for the full stats."),
  "rtshop.commission.fee_line": ("수수료 %s G  (상점 값 %s G 의 %s%%)", "Fee %s G  (%3$s%% of the %2$s G shop price)"),
  "rtshop.commission.fee_only": ("수수료 %s G", "Fee %s G"),
  "rtshop.commission.lore_head": ("브람의 말", "Bram says"),
