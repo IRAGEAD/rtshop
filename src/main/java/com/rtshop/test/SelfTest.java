@@ -1829,6 +1829,11 @@ public final class SelfTest {
             crash("3.94.24", t);
         }
         try {
+            Test39425.run(server, level, a);
+        } catch (Throwable t) {
+            crash("3.94.25", t);
+        }
+        try {
             cleanup(server, level, a, b, gx, y, gz);
         } catch (Throwable t) {
             RtShop.LOGGER.warn("[rtshop-selftest] cleanup failed", t);
@@ -5292,7 +5297,7 @@ public final class SelfTest {
             try (java.io.InputStream in = QuestManager.class.getResourceAsStream("/rtshop_defaults/quests/job_quests.json")) {
                 com.google.gson.JsonObject root = com.google.gson.JsonParser.parseString(
                         new String(in.readAllBytes(), StandardCharsets.UTF_8)).getAsJsonObject();
-                java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\[([a-z0-9_.\\-]+)]|\"mod\":\\s*\"!?([a-z0-9_.\\-]+)\"")
+                java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\[([a-z0-9_.\\-]+)(?::say)?]|\"mod\":\\s*\"!?([a-z0-9_.\\-]+)\"")
                         .matcher(root.toString());
                 while (m.find()) {
                     String id = m.group(1) != null ? m.group(1) : m.group(2);

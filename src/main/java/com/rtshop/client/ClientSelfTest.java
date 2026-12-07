@@ -1975,6 +1975,11 @@ public final class ClientSelfTest {
                     check("mod tips appear only when that mod is installed", ef ? tips > 0 : tips == 0, tips + " " + raw);
                     check("key names in the tips turn into the player's keys", !QuestText.lines(raw).toString().contains("{key:"), raw);
                 }
+                // 3.94.25 (JQ-2): "[모드:say]" 줄은 그 모드가 있을 때만 NPC 가 하는 말 (도움말 머리 없이), 없으면 안 보인다
+                List<QuestText.Line> sayLines = QuestText.lines("말\n[rtshop:say] 그 모드가 있을 때만 하는 말 {key:key.jump}\n[rtshop] 도움말\n[no_such_mod_x:say] 안 보임\n[no_such_mod_x] 안 보임");
+                check("3.94.25 JQ-2 a \"[mod:say]\" line is the NPC's own speech when that mod is installed (no tip header, keys filled in) and hidden when it is not",
+                        sayLines.size() == 3 && !sayLines.get(0).tip() && !sayLines.get(1).tip() && sayLines.get(1).text().startsWith("그 모드가")
+                                && !sayLines.get(1).text().contains("{key:") && sayLines.get(2).tip() && "rtshop".equals(sayLines.get(2).mod()), sayLines);
                 List<String> missing = new ArrayList<>();
                 try (java.io.InputStream in = ClientSelfTest.class.getResourceAsStream("/rtshop_defaults/quests/job_quests.json")) {
                     com.google.gson.JsonObject root = com.google.gson.JsonParser.parseString(

@@ -17,6 +17,8 @@ import java.util.regex.Pattern;
 /**
  * 퀘스트 본문을 화면에 보이기 좋게 바꾼다.
  *  - "[모드ID] 내용" 으로 시작하는 줄은 그 모드가 있을 때만 보이고, 모드 이름이 붙은 도움말로 그린다.
+ *  - "[모드ID:say] 내용" 으로 시작하는 줄도 그 모드가 있을 때만 보이지만, 도움말이 아니라 NPC 가 하는 말로 그린다
+ *    (3.94.25 JQ-2, 사용자 12-07 14:29 "키, 클릭이 없는 나머지 도움말은 자연스러운 대사 형식으로").
  *  - "{key:키 이름}" 은 그 플레이어가 실제로 정해 둔 키로 바뀐다 (예: {key:key.jump} → [Space]).
  */
 public final class QuestText {
@@ -25,7 +27,7 @@ public final class QuestText {
 
     public static final int TIP_COLOR = 0x2E5A73;
     public static final int TIP_HEAD = 0x8A5A12;
-    private static final Pattern MOD_LINE = Pattern.compile("^\\s*\\[([a-z0-9_.\\-]+)]\\s*(.*)$");
+    private static final Pattern MOD_LINE = Pattern.compile("^\\s*\\[([a-z0-9_.\\-]+)(:say)?]\\s*(.*)$");
     private static final Pattern KEY = Pattern.compile("\\{key:([^}]+)}");
 
     /** 한 줄: 일반 줄이면 mod 가 null. */
@@ -47,7 +49,8 @@ public final class QuestText {
                 if (!ModList.get().isLoaded(mod)) {
                     continue;
                 }
-                out.add(new Line(keys(m.group(2)), mod));
+                // ":say" = 그 모드가 있을 때만 하는 말 (도움말 머리 없이 보통 줄로)
+                out.add(new Line(keys(m.group(3)), m.group(2) != null ? null : mod));
             } else {
                 out.add(new Line(keys(line), null));
             }
