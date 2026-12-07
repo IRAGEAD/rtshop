@@ -1,0 +1,5 @@
+START = 1351
+EN = [
+    # 3.99.1: 「귀환권」 쪽 — 이동 상인 값 마을 + 20%
+    "Sold at the general store (default prices: Return Ticket 1,000 G · Greater Return Ticket 3,000 G). Hold one and keep right-click pressed for 3 seconds to go back to the town's home point.\n\n· Return Ticket: works only within 3,000 blocks of town, measured flat (height is not counted). After one use it can be used again in 1 hour.\n· Greater Return Ticket: works anywhere. After one use it can be used again in 30 minutes. Only so many can be bought per day (5 by default).\n· The waiting time runs on real time, and the two tickets count separately. Right-click a ticket that is not ready yet to see the time left.\n· Neither works inside the raid zone or a Memory Gate.\n\nTraveling Merchant Call (general store, 1,500 G by default): right-click it outside town and a traveling merchant comes to you and stays 5 minutes.\n· It sells only food, arrows, potions and supplies, at 20% over town prices. Buying only (it does not buy items).\n· It cannot be used in town, near a boss, in a raid or in a Memory Gate, and you call one merchant at a time. If the merchant cannot come, the ticket is not used.",
+]

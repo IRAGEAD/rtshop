@@ -47,7 +47,7 @@ import java.util.UUID;
  * 3.96.0 (FB-1 메모 11 「어디서든 여는 원격 상점」의 대안, 사용자 12-07 「원격 상점은 네 추천대로」): <b>이동 상인 호출권</b>.
  * <ul>
  * <li>마을 밖에서 쓰면 이동 상인이 곁에 와서 minutes 분(기본 5분) 동안 머문다. 그동안 그 상인에게서 음식 · 화살 · 물약 · 소모품을 산다 (사기만).</li>
- * <li>값은 그 물건을 파는 마을 상점(식당 포함) 가운데 가장 싼 값 + markupPct % (기본 30%). 마을에서 팔지 않는 물건은 목록에서 빠진다.</li>
+ * <li>값은 그 물건을 파는 마을 상점(식당 포함) 가운데 가장 싼 값 + markupPct % (기본 20% — 3.99.1, 그 전 30%). 마을에서 팔지 않는 물건은 목록에서 빠진다.</li>
  * <li>마을 안 · 보스 곁(48칸) · 레이드 · 기억의 문에서는 쓰지 못하고, 한 사람이 한 번에 한 상인만 부른다.</li>
  * </ul>
  * 상점 id "traveling" 은 가격표를 읽을 때 만드는 가상 상점이다 (shops/traveling.json 을 직접 만들면 그 파일을 일반 상점으로 쓴다).
@@ -68,15 +68,19 @@ public final class TravelMerchant {
         public String _help = "이동 상인 호출권 (3.96.0). minutes: 상인이 머무는 시간(분) · markupPct: 마을 값에 붙이는 웃돈(%) — 마을 상점(식당 포함) 가운데 가장 싼 값 기준 · "
                 + "items: 구분(food 음식 · arrows 화살 · potions 물약 · supplies 소모품)마다 파는 아이템 ID (마을에서 팔지 않는 것은 빠짐) · bossRange: 이 거리 안에 보스가 있으면 부를 수 없음. "
                 + "호출권 값은 잡화점(config/rtshop/shops/general.json). 고친 뒤 /rtshop reload.";
-        public int version = 1;
+        public int version = VERSION;
         public boolean enabled = true;
         public int minutes = 5;
-        public int markupPct = 30;
+        public int markupPct = 20;   // 3.99.1: 30 → 20 (12-08 사용자 요청 「마을 값 + 20%」)
         public int bossRange = 48;
         public String title = "이동 상인";
         public String npcName = "이동 상인";
         public Map<String, List<String>> items = defaultItems();
     }
+
+    /** 설정 판. 2 (3.99.1): 웃돈 기본값 30 → 20 — 옛 기본값 30 그대로인 파일만 20 으로 (운영자가 바꾼 값은 그대로). */
+    public static final int VERSION = 2;
+    static final int OLD_DEFAULT_MARKUP = 30;
 
     static Map<String, List<String>> defaultItems() {
         Map<String, List<String>> m = new LinkedHashMap<>();
@@ -109,6 +113,12 @@ public final class TravelMerchant {
             }
             boolean write = c == null;
             if (c == null) c = new Config();
+            if (c.version < VERSION) {
+                if (c.markupPct == OLD_DEFAULT_MARKUP) c.markupPct = new Config().markupPct;
+                c.version = VERSION;
+                write = true;
+                RtShop.LOGGER.info("[rtshop] travel_merchant.json 을 판 {} 로 올렸습니다 (웃돈 {}%).", VERSION, c.markupPct);
+            }
             if (c.items == null || c.items.isEmpty()) c.items = defaultItems();
             c.minutes = Mth.clamp(c.minutes, 1, 60);
             c.markupPct = Mth.clamp(c.markupPct, 0, 1000);
