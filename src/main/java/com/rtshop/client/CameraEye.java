@@ -20,8 +20,9 @@ import java.util.List;
  * 카메라 엔티티가 바뀌는 순간, 바닐라 카메라의 눈높이 따라오기(틱마다 반씩)를 건너뛰고 새 엔티티의 눈높이로 바로 맞춘다.
  * 따라오는 동안 카메라가 정한 자리보다 높이(또는 낮게) 있어 천장 · 벽 속에 들어가면, 블록 사이의 면은 그려지지 않으므로 그 너머의 하늘(빈 곳의 빛깔)만
  * 보이는 프레임이 생긴다. 이 모드의 연출(CamMarker)뿐 아니라 다른 모드가 카메라 엔티티를 바꿀 때도 같게 — 프레임마다 바뀌었는지 본다.
- * Camera 의 눈높이 칸은 비공개라 리플렉션으로: 이름(개발 환경) 또는 「Camera 의 float 칸 가운데 마지막 둘」. 플레이어가 서 있을 때 그 값이 눈높이와
- * 맞는 것을 확인한 뒤에만 고친다 (맞지 않으면 아무것도 하지 않는다).
+ * Camera 의 눈높이 칸은 비공개라 리플렉션으로: 이름(개발 환경) 또는 「바닐라 이름(f_숫자_)을 가진 float 칸 가운데 마지막 둘」 —
+ * 모드가 믹스인으로 더한 float 칸(모드팩에서는 값 6.0 인 칸이 끝에 붙어 있었다)은 이 꼴의 이름이 아니라 빠진다. 그래도 맞지 않으면 서 있을 때
+ * 값이 눈높이와 같은 칸 둘을 다시 고른다. 플레이어가 서 있을 때 그 값이 눈높이와 맞는 것을 확인한 뒤에만 고친다 (맞지 않으면 아무것도 하지 않는다).
  */
 @Mod.EventBusSubscriber(modid = RtShop.MODID, value = Dist.CLIENT)
 public final class CameraEye {
@@ -29,8 +30,10 @@ public final class CameraEye {
     }
 
     private static Field eyeF, eyeOldF;
+    /** 값으로 다시 고를 때 볼 칸들 (실제 게임: 바닐라 이름의 float 칸, 개발 환경: 모든 float 칸). */
+    private static final List<Field> CANDIDATES = new ArrayList<>();
     private static boolean looked, verified, broken;
-    private static int standTicks, mismatch;
+    private static int standTicks, mismatch, okTicks, repicks;
     private static Entity lastCam;
     /** 점검용 (끄면 예전처럼 눈높이를 따라오게 둔다 — 비교 점검) */
     public static boolean disabledForTest;
@@ -41,26 +44,33 @@ public final class CameraEye {
         if (looked) return;
         looked = true;
         try {
-            List<Field> floats = new ArrayList<>();
+            List<Field> floats = new ArrayList<>(), vanilla = new ArrayList<>();
             for (Field f : Camera.class.getDeclaredFields()) {
-                if (f.getType() == float.class && !Modifier.isStatic(f.getModifiers())) floats.add(f);
+                if (f.getType() != float.class || Modifier.isStatic(f.getModifiers())) continue;
+                floats.add(f);
+                String n = f.getName();
+                if (n.equals("eyeHeight")) eyeF = f;
+                if (n.equals("eyeHeightOld")) eyeOldF = f;
+                if (n.matches("f_\\d+_")) vanilla.add(f);   // 실제 게임의 바닐라 칸 (믹스인이 더한 칸은 이 꼴이 아니다)
             }
-            for (Field f : floats) {
-                if (f.getName().equals("eyeHeight")) eyeF = f;
-                if (f.getName().equals("eyeHeightOld")) eyeOldF = f;
+            if ((eyeF == null || eyeOldF == null) && vanilla.size() >= 2) {   // 실제 게임: 바닐라 칸의 선언 차례 (xRot · yRot · eyeHeight · eyeHeightOld) 의 마지막 둘
+                eyeF = vanilla.get(vanilla.size() - 2);
+                eyeOldF = vanilla.get(vanilla.size() - 1);
             }
-            if ((eyeF == null || eyeOldF == null) && floats.size() >= 4) {   // 이름이 바뀐 실제 게임: 선언 차례의 마지막 둘 (xRot · yRot · eyeHeight · eyeHeightOld)
-                eyeF = floats.get(floats.size() - 2);
-                eyeOldF = floats.get(floats.size() - 1);
-            }
+            CANDIDATES.addAll(vanilla.isEmpty() ? floats : vanilla);
+            for (Field f : CANDIDATES) f.setAccessible(true);
             if (eyeF == null || eyeOldF == null) {
-                broken = true;
-                stateForTest = "no fields (" + floats.size() + " floats)";
-                return;
+                if (CANDIDATES.size() < 2) {
+                    broken = true;
+                    stateForTest = "no fields (" + floats.size() + " floats)";
+                    return;
+                }
+                eyeF = CANDIDATES.get(CANDIDATES.size() - 2);
+                eyeOldF = CANDIDATES.get(CANDIDATES.size() - 1);
             }
             eyeF.setAccessible(true);
             eyeOldF.setAccessible(true);
-            stateForTest = "found " + eyeF.getName() + "/" + eyeOldF.getName();
+            stateForTest = "found " + eyeF.getName() + "/" + eyeOldF.getName() + " of " + floats.size() + " floats (" + vanilla.size() + " vanilla)";
         } catch (Throwable t) {
             broken = true;
             stateForTest = "error " + t;
@@ -114,13 +124,25 @@ public final class CameraEye {
         try {
             float want = mc.player.getEyeHeight(), a = eyeF.getFloat(cam), b = eyeOldF.getFloat(cam);
             if (Math.abs(a - want) < 0.01F && Math.abs(b - want) < 0.01F) {
+                if (++okTicks < 3) return;   // 몇 틱 이어서 맞아야
                 verified = true;
-                stateForTest = "verified " + eyeF.getName() + "/" + eyeOldF.getName() + " = " + want;
+                stateForTest = "verified " + eyeF.getName() + "/" + eyeOldF.getName() + " = " + want + (repicks > 0 ? " (picked by value)" : "");
                 RtShop.LOGGER.info("[rtshop] 카메라 눈높이 칸 확인: {} / {}", eyeF.getName(), eyeOldF.getName());
-            } else if (++mismatch > 200) {
-                broken = true;   // 다른 칸을 골랐다 — 손대지 않는다
-                stateForTest = "mismatch " + a + "/" + b + " vs " + want;
-                RtShop.LOGGER.info("[rtshop] 카메라 눈높이 칸을 찾지 못해 눈높이 맞추기를 쓰지 않습니다 ({})", stateForTest);
+            } else {
+                okTicks = 0;
+                // 값이 눈높이와 같은 칸이 꼭 둘이면 그 둘로 다시 고른다 (다음 틱들에도 맞아야 확인됨)
+                List<Field> same = new ArrayList<>();
+                for (Field f : CANDIDATES) if (Math.abs(f.getFloat(cam) - want) < 0.01F) same.add(f);
+                if (same.size() == 2 && (same.get(0) != eyeF || same.get(1) != eyeOldF)) {
+                    eyeF = same.get(0);
+                    eyeOldF = same.get(1);
+                    repicks++;
+                }
+                if (++mismatch > 200) {
+                    broken = true;   // 다른 칸을 골랐다 — 손대지 않는다
+                    stateForTest = "mismatch " + a + "/" + b + " vs " + want + " (" + same.size() + " fields match)";
+                    RtShop.LOGGER.info("[rtshop] 카메라 눈높이 칸을 찾지 못해 눈높이 맞추기를 쓰지 않습니다 ({})", stateForTest);
+                }
             }
         } catch (Throwable t) {
             broken = true;
