@@ -248,7 +248,12 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   **종합 뽑기권 (item/GrandTicketItem · Gacha.useGrand)**: 희귀 70 · 영웅 25 · 전설 4.5 · 야마토 0.5 (GachaConfig.grand). 야마토는 무기에서만, 무기는 1장을 끝낸 뒤에만 (grandCategories).
   **인챈트 두 칸 (magic/Enchant2 + EnchLocks)**: `/rtshop enchant2 add <플레이어> [일수]` · remove · list (권한 2, config/rtshop/enchant2.json). 지정한 사람은 제단에서 인챈트 둘 — 1 · 2 키로 칸마다 잠금, 겹치거나 함께 못 쓰는 것은 다시 뽑음, 둘 다 잠그면 거절(두루마리 안 씀).
   안내서 판 31 (en2/p1332.py), 상점 이름 「이동 상인 · 음식 · 화살 · 물약 · 소모품」 영어 (extract2.py).
-  시험: (결과는 아래 줄에)
+  시험 1차 (run 47828716020): 기본 ALL PASS (1329) · 모드 일부 ALL PASS (1357) · 모드팩 서버 ALL PASS (1448) · 모드팩 화면 1건 · 셰이더 1건 — 같은 것:
+  실제 게임에서는 Camera 의 칸 이름이 f_숫자_ 이고, 모드가 믹스인으로 float 칸(값 6.0)을 끝에 더해 「마지막 float 둘」이 (눈높이, 6.0) → 확인 실패로 눈높이 맞추기가 꺼져 있었다.
+  → 바닐라 이름(f_숫자_)의 float 칸만 보고, 그래도 안 맞으면 서 있을 때 값이 눈높이와 같은 칸 둘로 다시 고름 (모드팩에서 f_90562_ / f_90563_ 으로 확인됨).
+  시험 2차 (run 47837179039, v5-next76): 기본 ALL PASS (1329) · 모드 일부 ALL PASS (1357) · 모드팩 서버 ALL PASS (1448) · 모드팩 화면 ALL PASS (425) · 셰이더(Photon) ALL PASS (20).
+  기본 화면 점검은 늘 나오는 5건만. 하늘색 비율(천장이 낮은 방, 카메라를 눈높이 0 인 표식으로): 예전 61%(기본) · 32%(모드팩) · 4%(Photon) → 고친 뒤 모두 0%.
+  모드팩의 작업대(Cinematic Interactions)는 카메라 엔티티를 바꾸지 않고 카메라 믹스인으로 옮김 — 시험 방에서는 번쩍임 0% (사용자 게임에서 남아 있으면 그 모드의 믹스인 쪽을 볼 것).
 - **(12-07 저녁) 3.95.0 — FB-1 1단계(흐름) · EC-2 시장 경제** (worklist 「12-07 저녁 요청」, 작업 가지 v5-next76, 시험 Test395 · ClientSelfTest2 의 3.95.0 묶음, 계획 docs/review_feedback_1207.md).
   **어디서나 보고**: `QuestManager.REMOTE = −2` (멀리서 연 대화의 엔티티 번호 — sessionOk 는 음수면 거리를 안 봄). `openRemote(p, npc)` → `remoteReason`(그에게 보고할 것 · 그의 대화 목표 · 그가 주는 chainNext) 이 있어야 열림 →
   `onTalkOwn`(그 사람이 주거나 받는 퀘스트의 **그 사람과의** TALK 만, 장면 없는 것) → `Dialogue.pendingSceneOwn` 이 있으면 `openRemoteScene`(장면 다 보면 `sceneDoneRemote` → 다시 openRemote), 없으면 sendDialog(remoteViews).
