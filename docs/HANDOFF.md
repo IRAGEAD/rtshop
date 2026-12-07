@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-12-07 저녁 — 3.95.0 까지 배포: 시험 플레이 메모 47항목 검토(FB-1)의 1단계 — 어디서나 보고 · 이어지는 의뢰도 그 자리에서 · 대화 상자 한 문장씩 · 건너뛰기 · 소리 프리셋 · 보스 공략 메모 · HUD 의 찾는 법 · 귀환권 1,000 · 3,000 G / 시장 경제(EC-2) — 장비 값 절반 · 강화 보석 처음부터 판매 · 저장한 가격도 새 설정대로 / 3.94.25: 직업 퀘스트 도움말을 스승의 대사로 · 통 수고비 30 G · /rtshop death · 루비 쇠뇌를 화염 루비로 수리)
+# 이어받기 안내 (2026-12-07 밤 — 3.96.0 까지 배포: FB-1 2단계 연출 — 멀리서 보고는 3D 초상 · 여럿이 말하는 장면은 만화 칸 · 일상 대화는 대화 카메라 (셰이더 · Photon 과 함께 시험) · 작업대를 쓸 때 하늘색 번쩍임 점검 / 이동 상인 호출권 · 주간 순위 보상(1위 종합 뽑기권) · 인챈트 두 칸(OP 가 지정한 사람) / 장비 의뢰 · 대여 장비 계획(docs/plan_gear_1207.md) / 3.95.0: 어디서나 보고 · 한 문장씩 대화 · 시장 경제)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -17,7 +17,7 @@
 저장소는 GitHub IRAGEAD/rtshop 이야. 쓰기 권한으로 붙여 줘.
 
 [먼저 읽을 것]
-0. 저장소를 받으면 main 에서 새 가지 v5-next77 을 만들어 줘 (git checkout -b v5-next77). 3.95.0 까지의 코드와 문서는 모두 main 에 있어.
+0. 저장소를 받으면 main 에서 새 가지 v5-next77 을 만들어 줘 (git checkout -b v5-next77). 3.96.0 까지의 코드와 문서는 모두 main 에 있어.
 1. docs/HANDOFF.md — 1절 약속, 2절 올리는 법(시험 · 배포 · jar 받기), 3절 글 생성기, 4절 지금 상태, 7절 함정
 1-1. docs/review_feedback_1207.md — 내 시험 플레이 메모 47항목의 판정과 「대격변」 단계 계획 (1단계 = 3.95.0 으로 끝. 2단계 연출은 대화 화면 시안 세 가지를, 3단계 돈과 장비는 표를 보여 주고 내가 고를 차례)
 2. docs/worklist.md — 요청 기록 (맨 아래가 최신: 「12-07 저녁 요청」 = 3.95.0 — FB-1 1단계 · EC-2 시장 경제)
@@ -138,9 +138,12 @@
   3.94.25 (12-07, 다시 묻지 마): 키 · 클릭이 없는 도움말은 스승의 대사로 / 통 수고비 30 G / 루비 쇠뇌 수리 재료는 화염 루비 (내가 다른 재료를 말하면 그때 바꿈).
   3.95.0 (12-07 저녁, 다시 묻지 마): 보고 방식 「보고 · 다음 의뢰만 어디서나」 / 대사 소리 기본 「넘길 때만」 / 이야기 방향 「세계관 살리고 주인공 중심으로」 / 귀환권 1,000 · 3,000 G /
   장비 값 「모두 절반」 / 강화 보석 「처음부터 판매」 / 저장한 가격도 새 설정대로 (백업 남김, 직접 더한 것은 그대로).
-- 새 작업은 가지 v5-next77 에서 해 줘 (없으면 main 에서 만들어). 다음 판은 3.95.1 (2단계 연출을 만들면 3.96.0).
-- 「대격변」 다음 차례 (docs/review_feedback_1207.md 3 · 5절): ⑨ 2단계 연출 — 대화 화면 시안 세 가지(말하는 사람의 정면 모습 · 둘 · 셋일 때 칸 나누기 · 대화 카메라)를 그림으로 보여 주고 내가 고름.
-  ⑩ 3단계 돈과 장비 — 표를 보여 주고 내가 고름: 강화 비용표 · 랭킹 보상(종합 뽑기권) · 농부 땅 · 원격 상점 대안(이동 상인 호출권) · 14번 인챈트 2칸 · 퀘스트 대여 장비 목록 · 효과 화살 그림 · 무한 인챈트는 3장부터.
+  3.96.0 (12-07 밤, 다시 묻지 마): 대화 연출 「가 · 나 · 다를 함께」 (멀리서 보고 = 가 초상, 여럿이 말하는 큰 장면 = 나 만화 칸, 일상 대화 = 다 대화 카메라) / 그림 = 그림 파일 대신 NPC 의 3D 모습 /
+  원격 상점 = 이동 상인 호출권 (1,500 G · 5분 · +30% · 사기만) / 랭킹 보상 = 1위 50,000 G + 종합 뽑기권 · 2위 25,000 · 3위 10,000 / 인챈트 2칸 = OP 가 지정한 사람만 (건축 콘테스트 1위) /
+  장비 의뢰 · 대여 장비 = 추천대로 (묶음 사슬 + 고르는 보상 · 수수료 20% · 재료 초안 · 대여는 보스 구역에서만 제 힘 · 돈 내고 빌리기 없음, docs/plan_gear_1207.md).
+- 새 작업은 가지 v5-next77 에서 해 줘 (없으면 main 에서 만들어). 다음 판은 3.97.0 — **대여 장비부터** (docs/plan_gear_1207.md 3절, 고른 것은 위 3.96.0 줄).
+- 「대격변」 다음 차례 (docs/review_feedback_1207.md 3 · 5절): ⑨ 2단계 연출은 3.96.0 으로 끝. ⑩ 3단계 돈과 장비 — 끝난 것: 랭킹 보상 · 이동 상인 호출권 · 인챈트 2칸 (3.96.0).
+  다음: 대여 장비(3.97.0) → 장비 의뢰 장치 + 4장 · 종장 묶음 (고르는 화면은 그림 시안을 먼저 보여 주고 내가 고름) → 1~3장 묶음. 아직 고를 것: 농부 땅 · 효과 화살 그림 · 무한 인챈트는 3장부터.
   ⑪ 4단계 성장(생활 직업 레벨 · 스킬 트리 · 전직 · 직업 시련) · 5단계 이야기 다시 쓰기(주인공 중심, 장마다 한 판) · 6단계 기습 습격 · 경매는 그 뒤.
 - 기본 시험의 화면 점검에서 늘 나오는 실패 5건(강화 룬 판 1건 · 마법 뽑기 4건)은 모드가 없는 환경이라 생기는 것이니 그대로 둬.
 - 모드팩 전체 시험의 화면 점검은 가끔 한 건이 시간 때문에 떨어져 (12-02 에는 「탈출권을 손에 듦」 · 「진홍의 달」 · 「탈출 뒤에도 세계가 돈다」 가 한 번씩, 12-01 에 「녹인 항해일지」 읽기 창 · 「진홍의 달」 기력 유지가 한 번씩, 12-05 에 「진홍의 달」 · 이사벨 그리기(3.71 · 3.77)가 한 번씩 — 다시 돌리면 통과). 같은 항목이 두 번 연달아 떨어질 때만 원인을 찾아 줘.
@@ -214,6 +217,23 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(12-07 밤) 3.96.0 — FB-1 2단계 연출 · 3단계 돈(이동 상인 호출권 · 순위 보상 · 인챈트 두 칸) · SH-1 대화 카메라와 셰이더 · SH-2 하늘색 번쩍임** (worklist 「12-07 밤 요청」, 작업 가지 v5-next76, 시험 Test396 · ClientCamTest(기본 화면 「plain」 + 셰이더 화면에서 같은 단계), 계획 docs/review_feedback_1207.md · docs/plan_gear_1207.md).
+  **대화 연출 (client/TalkStage)**: 모드 OFF · PORTRAIT(가) · PANELS(나) · CAMERA(다). `setup(말하는 사람들, 답이 있나)` — 설정 off → OFF, 멀리서 연 대화 → PORTRAIT, 말하는 NPC 가 둘 이상 → PANELS,
+  설정 auto 이고 `TalkCam.start(엔티티)` 가 되면 CAMERA, 아니면 PORTRAIT. 설정 `ClientConfig.talkStage` = auto · nocam · off (대화 상자의 ◎ 단추가 돌림). 초상은 `NpcLookClient.drawGui`(NPC 모습이 있으면) 아니면 `MobPortrait.renderFront`.
+  서버 쪽: `NpcLooks.lookForKey · speakerOf · speakerLooks · nameIndex`, `Dialogue.packet(p, out, npcKey)`, QuestManager.send 가 entity · look · looks 를 보냄 (이동 상인은 npcKey 없음). 네트워크 판 28.
+  **대화 카메라 (client/TalkCam + CamMarker + CameraEye)**: 카메라를 NPC 눈높이 앞 2.9칸 · 옆 0.85칸에 두고 650 ms 동안 부드럽게 돌고, 끝나면 450 ms 동안 플레이어 눈으로 돌아옴. 플레이어 몸 안 · 벽 · 물속이면 밀어냄.
+  하늘색 번쩍임의 원인(가설 → 고침): 바닐라 Camera 는 눈높이를 카메라 엔티티의 눈높이로 한 틱에 절반씩 다가가게 해서, 눈높이가 0 인 마커로 바꾸면 몇 틱 동안 카메라가 아래로 미끄러지며
+  셰이더(Photon)의 하늘 · 안개 계산이 튀었다. → `CamMarker`(Marker 를 이어 눈높이를 플레이어 눈높이로) + 바꿀 때 1인칭으로 + `CameraEye.snap`(Camera 의 eyeHeight · eyeHeightOld 를 반사로 바로 맞춤 — 이름이나 끝의 float 둘, 서 있을 때 값이 맞는지 확인한 뒤에만 씀).
+  `CameraEye.onRenderTick` 은 **다른 모드**가 카메라 엔티티를 바꿔도 맞춘다 (작업대를 쓸 때 Cinematic Interactions 같은 장면 카메라). BossCam 도 같은 마커를 씀.
+  시험: `FlashWatch`(화면을 64×36 으로 읽어 하늘색 비율 · 가장 나쁜 틀을 screenshots/flash_<이름>.png 로), `ClientCamTest` — 하늘 40칸 위에 돌방(작업대 · 주민 · 좀비)을 짓고 옛 마커(대조) · 눈높이 맞춤 · 대화 카메라 · 돌아오기 · 만화 칸 · 초상 · 보스 카메라 · 작업대를 차례로.
+  CI 에 「Block scene camera (Cinematic Interactions)」 단계 — 그 모드가 카메라를 어떻게 바꾸는지 javap 로 적음 (continue-on-error).
+  **이동 상인 호출권 (shop/TravelMerchant)**: 잡화점에서 1,500 G (general_traveler.json). 쓰면 5분 동안 움직이지 않는 떠돌이 상인이 옆에 서고, 상점 값 가운데 가장 싼 값 +30% 로 음식 · 화살 · 물약 · 소모품을 **사기만**.
+  마을 안 · 보스 48칸 안 · 습격장 · 기억의 문 안 · 이미 불렀을 때는 거절 (호출권 안 씀). 설정 config/rtshop/travel_merchant.json. 30초 전에 떠난다고 알림, 접속하면 지난 상인을 치움.
+  **순위 보상 (rank/Ranks)**: 1위 50,000 G + 종합 뽑기권 1 · 2위 25,000 · 3위 10,000 (REWARDS_VERSION 2, 옛 설정은 config/rtshop/backup/ranks_before_3.96.0_*.json 으로 남기고 categoryRewards 비움). 받지 않은 뽑기권은 Rec.pendingTickets.
+  **종합 뽑기권 (item/GrandTicketItem · Gacha.useGrand)**: 희귀 70 · 영웅 25 · 전설 4.5 · 야마토 0.5 (GachaConfig.grand). 야마토는 무기에서만, 무기는 1장을 끝낸 뒤에만 (grandCategories).
+  **인챈트 두 칸 (magic/Enchant2 + EnchLocks)**: `/rtshop enchant2 add <플레이어> [일수]` · remove · list (권한 2, config/rtshop/enchant2.json). 지정한 사람은 제단에서 인챈트 둘 — 1 · 2 키로 칸마다 잠금, 겹치거나 함께 못 쓰는 것은 다시 뽑음, 둘 다 잠그면 거절(두루마리 안 씀).
+  안내서 판 31 (en2/p1332.py), 상점 이름 「이동 상인 · 음식 · 화살 · 물약 · 소모품」 영어 (extract2.py).
+  시험: (결과는 아래 줄에)
 - **(12-07 저녁) 3.95.0 — FB-1 1단계(흐름) · EC-2 시장 경제** (worklist 「12-07 저녁 요청」, 작업 가지 v5-next76, 시험 Test395 · ClientSelfTest2 의 3.95.0 묶음, 계획 docs/review_feedback_1207.md).
   **어디서나 보고**: `QuestManager.REMOTE = −2` (멀리서 연 대화의 엔티티 번호 — sessionOk 는 음수면 거리를 안 봄). `openRemote(p, npc)` → `remoteReason`(그에게 보고할 것 · 그의 대화 목표 · 그가 주는 chainNext) 이 있어야 열림 →
   `onTalkOwn`(그 사람이 주거나 받는 퀘스트의 **그 사람과의** TALK 만, 장면 없는 것) → `Dialogue.pendingSceneOwn` 이 있으면 `openRemoteScene`(장면 다 보면 `sceneDoneRemote` → 다시 openRemote), 없으면 sendDialog(remoteViews).
@@ -1464,3 +1484,10 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 - 강화 모루의 빛은 두 겹이다: `RenderType.text`(알파 섞기) + `RenderType.eyes`(더하기 섞기, `enh_glow_*_add.png` 는 빛깔에 투명도를 미리 곱한 그림). 더하기 섞기는 투명도를 보지 않으므로 밝기는 꼭짓점 빛깔로 조절한다.
 - **client.json 의 기본값을 바꿀 때(3.64.1)**: `ClientConfig.save` 는 모든 값을 파일에 적으므로, 한 번이라도 켠 사람의 파일에는 옛 기본값이 "고른 값"처럼 남는다. `configVersion` 을 올리면 HUD 자리까지 전부 처음으로 돌아가니 쓰지 말고, 그 값에만 판 번호를 붙여 옮긴다 (`orbColorFrom` · `altarOrbColorVersion` 처럼).
 
+- **카메라 엔티티를 바꿀 때(3.96)**: 바닐라 Camera 는 눈높이(eyeHeight)를 새 카메라 엔티티의 눈높이로 **한 틱에 절반씩** 다가가게 한다. 눈높이가 0 인 Marker 로 바꾸면 몇 틱 동안 카메라가 아래로 미끄러져
+  셰이더의 하늘 · 안개 · 물 계산이 튄다(하늘색으로 번쩍임). 우리 카메라는 `CamMarker`(눈높이 = 플레이어) + 1인칭 + `CameraEye.snap` 으로 바꾼다. 3인칭(detached)이면 카메라가 4칸 뒤로 물러나므로 1인칭으로 바꾸고 끝나면 되돌린다.
+  `CameraEye` 는 Camera 의 float 칸을 이름(eyeHeight · eyeHeightOld) 또는 「static 아닌 마지막 float 둘」로 찾고, 서서 10틱 넘게 값이 플레이어 눈높이와 맞을 때만 「확인됨」 — 200번 어긋나면 손을 뗀다 (다른 판의 Minecraft 에서 엉뚱한 칸을 건드리지 않게).
+- **화면 번쩍임을 재는 법(3.96)**: `FlashWatch.arm(이름, ms)` → 그 동안 RenderTick END 마다 화면을 64×36 으로 읽어 하늘색 비율의 최댓값과 그 틀을 `screenshots/flash_<이름>.png` 로. 처음 값(base)과 견준다 (하늘이 보이는 장면은 base 가 이미 높다 — 돌방 안에서 잰다).
+- **시험 단계를 덧붙일 때(3.96)**: ClientSelfTest2 처럼 `static {}` 안에서 `add(...)` 하는 파일은 **클래스 맨 끝의 새 `static {}`** 에 덧붙인다. 다른 메서드의 `return` 뒤에 끼우면 「unreachable statement · missing return」 으로 빌드가 깨진다.
+- **떠돌이 상인을 상점 NPC 로(3.96)**: 이동 상인은 NoAI · 무적 WanderingTrader 에 태그(`rtshop_traveling`)와 NBT(expire · owner)를 단다. 상점 열기는 태그로 가리고, 바닐라 거래 창은 막는다. `npcKey` 는 null (대화 연출에 넣지 않음). 서버가 꺼졌다 켜져도 접속할 때 지난 것을 치운다.
+- **기본 서버 시험의 뽑기 풀(3.96)**: 모드가 없는 기본 시험에는 장신구 풀이 비어 있다 — 뽑기 점검은 `Gacha.grandCategories(설정, null)` 로 「지금 있는 종류」만 세고, 그 안에서 고르게 나오는지 본다.
