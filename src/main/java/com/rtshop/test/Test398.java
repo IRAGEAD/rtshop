@@ -61,7 +61,7 @@ final class Test398 {
         }
     }
 
-    private static FakePlayer fresh(ServerLevel level, String name) {
+    static FakePlayer fresh(ServerLevel level, String name) {
         UUID id = UUID.nameUUIDFromBytes(("rtshop:" + name).getBytes(StandardCharsets.UTF_8));
         FakePlayer p = FakePlayerFactory.get(level, new GameProfile(id, name));
         p.getInventory().clearContent();
@@ -69,7 +69,7 @@ final class Test398 {
         return p;
     }
 
-    private static void reset(FakePlayer p) {
+    static void reset(FakePlayer p) {
         Commissions.clearForTest(p);
         List<String> all = new ArrayList<>(CH4);
         all.addAll(CH5);
@@ -90,12 +90,12 @@ final class Test398 {
         return g;
     }
 
-    private static Item item(String id) {
+    static Item item(String id) {
         ResourceLocation rl = ResourceLocation.tryParse(id.split(",")[0].trim());
         return rl == null || !ForgeRegistries.ITEMS.containsKey(rl) ? null : ForgeRegistries.ITEMS.getValue(rl);
     }
 
-    private static void give(FakePlayer p, String target, int count) {
+    static void give(FakePlayer p, String target, int count) {
         Item it = item(target);
         if (it != null) p.getInventory().add(new ItemStack(it, count));
     }
@@ -170,7 +170,7 @@ final class Test398 {
 
     // ------------------------------------------------------------------ 열리는 때
 
-    private static JsonObject bundleOf(JsonObject view, String id) {
+    static JsonObject bundleOf(JsonObject view, String id) {
         if (view == null) return null;
         for (JsonElement e : view.getAsJsonArray("bundles")) if (e.getAsJsonObject().get("id").getAsString().equals(id)) return e.getAsJsonObject();
         return null;

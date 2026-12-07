@@ -23,6 +23,105 @@ def T(ko, en):
 
 BUNDLES = [
     {
+        'id': 'ch1', 'chapter': 1,
+        'title': T('첫 네더라이트', 'The First Netherite'),
+        'opens': ['story_1_01'],
+        'groups': [
+            {'name': T('무기', 'Weapons'), 'items': ['epicfight:netherite_longsword', 'epicfight:netherite_tachi', 'epicfight:netherite_greatsword', 'epicfight:netherite_dagger',
+                                                    'epicfight:netherite_spear', 'minecraft:netherite_axe', 'paladins:netherite_great_hammer', 'rogues:netherite_double_axe']},
+            {'name': T('원거리 · 지팡이', 'Ranged · Staves'), 'items': ['archers:netherite_longbow', 'archers:netherite_heavy_crossbow', 'wizards:staff_netherite_arcane',
+                                                                  'wizards:staff_netherite_fire', 'wizards:staff_netherite_frost']},
+            {'name': T('갑옷 · 방패', 'Armour · Shield'), 'items': ['minecraft:netherite_helmet', 'minecraft:netherite_chestplate', 'minecraft:netherite_leggings',
+                                                                'minecraft:netherite_boots', 'paladins:netherite_kite_shield']},
+        ],
+        'lore': {
+            'epicfight:netherite_longsword': T('긴 칼은 거리를 벌어 주네. 겁 많은 사람에게 맞는 칼이지. 나쁜 뜻은 아닐세.', 'A long blade buys you distance. A sword for the cautious. I mean no insult.'),
+            'epicfight:netherite_tachi': T('먼 나라에서 온 모양일세. 휘는 날은 베는 날이지, 찌르는 날이 아니네.', 'A shape from a far land. A curved edge is for cutting, not for thrusting.'),
+            'epicfight:netherite_greatsword': T('이걸 휘두르려면 허리부터 단련하게. 칼이 사람을 휘두르는 수가 있네.', 'Train your back before you swing this. Sometimes the sword swings the man.'),
+            'epicfight:netherite_dagger': T('짧은 날은 가까이 가야 쓸모가 있네. 가까이 갈 용기가 있는 사람의 칼일세.', 'A short blade is only good up close. It belongs to someone brave enough to get close.'),
+            'epicfight:netherite_spear': T('창은 혼자 싸우는 무기가 아닐세. 옆 사람을 믿어야 쓸 수 있지.', 'A spear is not a weapon for fighting alone. You have to trust whoever stands beside you.'),
+            'minecraft:netherite_axe': T('나무를 베던 도끼와 사람을 지키는 도끼는 날이 같네. 쓰는 마음이 다를 뿐이지.', 'The axe that fells trees and the axe that guards people share an edge. Only the heart differs.'),
+            'paladins:netherite_great_hammer': T('망치는 내 쪽 물건일세. 무겁지만 정직하지. 내리친 만큼 돌아오네.', 'A hammer is my kind of thing. Heavy, but honest. What you strike comes back to you.'),
+            'rogues:netherite_double_axe': T('양날 도끼는 물러설 데가 없다는 뜻일세. 앞으로도 뒤로도 날이니까.', "A double axe means there's no stepping back. Edge in front, edge behind."),
+            'archers:netherite_longbow': T('활대는 내 일이 아니지만 끝의 쇠는 내가 댔네. 시위를 놓을 때 숨을 참게.', "The stave isn't my trade, but the iron at the tips is mine. Hold your breath when you loose."),
+            'archers:netherite_heavy_crossbow': T('쇠뇌는 힘이 모자란 사람도 세게 쏘게 해 주네. 그래서 무섭지.', "A crossbow lets even the weak shoot hard. That's what makes it frightening."),
+            'wizards:staff_netherite_arcane': T('지팡이에 쇠를 두르는 건 나도 처음엔 반대했네. 엘리스가 고집을 부려서 말일세.', 'I was against putting iron on a staff at first. Ellis insisted.'),
+            'wizards:staff_netherite_fire': T('불 지팡이일세. 내 화로보다 뜨겁다니 좀 섭섭하군.', 'A fire staff. Hotter than my forge, they say. I take that a little personally.'),
+            'wizards:staff_netherite_frost': T('서리 지팡이는 손이 시리네. 장갑을 끼고 쥐게.', 'A frost staff chills the hand. Wear gloves when you hold it.'),
+            'minecraft:netherite_helmet': T('머리를 지키면 판단을 지키는 걸세. 투구를 아끼지 말게.', "Guard the head and you guard your judgement. Don't skimp on a helmet."),
+            'minecraft:netherite_chestplate': T('가슴판은 두 번 두드렸네. 한 번은 쇠를 위해, 한 번은 입을 사람을 위해.', 'I hammered the breastplate twice. Once for the iron, once for whoever wears it.'),
+            'minecraft:netherite_leggings': T('다리가 무거우면 도망을 못 가지. 그래서 이건 가볍게 만들었네.', "Heavy legs can't run. So I made these light."),
+            'minecraft:netherite_boots': T('신발이 좋아야 오래 서 있네. 싸움은 결국 오래 서 있는 쪽이 이기지.', 'Good boots keep you standing longer. In the end, whoever stands longest wins.'),
+            'paladins:netherite_kite_shield': T('방패는 뒤에 선 사람을 위해 드는 걸세. 그걸 잊지 말게.', "You raise a shield for the ones standing behind you. Don't forget that."),
+        },
+        'again': [{'item': 'minecraft:nether_star,minecraft:netherite_upgrade_smithing_template,irons_spellbooks:dragonskin,minecraft:sculk_catalyst', 'count': 1,
+                   'name': T('1장 보스 재료 아무거나', 'any Chapter 1 boss material')},
+                  {'item': 'minecraft:diamond', 'count': 8}],
+    },
+    {
+        'id': 'ch2', 'chapter': 2,
+        'title': T('무쇠와 루비', 'Wrought Iron and Ruby'),
+        'opens': ['story_2_01'],
+        'groups': [
+            {'name': T('아스널 유니크', 'Arsenal uniques'), 'items': ['arsenal:unique_longsword_sw', 'arsenal:unique_claymore_1', 'arsenal:unique_double_axe_1',
+                                                                 'arsenal:unique_hammer_1', 'arsenal:unique_glaive_1', 'arsenal:unique_sickle_1', 'arsenal:unique_shield_1']},
+            {'name': T('루비 장비', 'Ruby gear'), 'items': ['rogues:ruby_double_axe', 'paladins:ruby_mace', 'paladins:ruby_claymore', 'archers:ruby_heavy_crossbow',
+                                                        'archers:ruby_rapid_crossbow', 'rogues:ruby_glaive']},
+            {'name': T('마법검 · 지팡이', 'Spellblades · Staff'), 'items': ['irons_spellbooks:misery', 'irons_spellbooks:boreal_blade', 'irons_spellbooks:pyrium_staff',
+                                                                     'irons_spellbooks:keeper_flamberge']},
+        ],
+        'lore': {
+            'arsenal:unique_longsword_sw': T('이름 있는 칼일세. 이름이 있는 물건은 함부로 버리지 않게 되지.', "A named blade. Things with names don't get thrown away lightly."),
+            'arsenal:unique_claymore_1': T('두 손으로 쥐는 큰 칼일세. 한 손은 칼을, 한 손은 마음을 붙잡게.', 'A great sword for two hands. One holds the blade, the other holds your nerve.'),
+            'arsenal:unique_double_axe_1': T('이 도끼는 숲이 아니라 성문을 베려고 만든 걸세.', "This axe wasn't made for forests. It was made for castle gates."),
+            'arsenal:unique_hammer_1': T('망치 머리에 무쇠 거인의 쇠를 조금 섞었네. 그놈만큼 고집이 세지.', "I mixed a little of the Wroughtnaut's iron into the head. It's every bit as stubborn."),
+            'arsenal:unique_glaive_1': T('긴 자루 끝의 날은 멀리서 말을 거는 법일세.', 'A blade at the end of a long pole is a way of speaking from a distance.'),
+            'arsenal:unique_sickle_1': T('낫은 원래 거두는 물건이네. 무엇을 거둘지는 자네가 정하게.', 'A sickle is for reaping. What you reap is your choice.'),
+            'arsenal:unique_shield_1': T('이 방패에는 흠이 셋 있네. 앞 주인이 막아 낸 것들이지. 지우지 않았네.', 'There are three dents in this shield — what the last owner blocked. I left them.'),
+            'rogues:ruby_double_axe': T('루비는 피 색이라 싫다는 사람도 있지. 나는 불 색이라 좋네.', 'Some dislike rubies for being the colour of blood. I like them for being the colour of fire.'),
+            'paladins:ruby_mace': T('철퇴는 갑옷 위로 때리는 무기일세. 갑옷을 소용없게 만들지.', 'A mace strikes over armour — and makes armour pointless.'),
+            'paladins:ruby_claymore': T('루비를 박은 큰 칼일세. 빛을 받으면 칼이 먼저 화를 내지.', 'A great sword set with rubies. Catch the light and the blade gets angry first.'),
+            'archers:ruby_heavy_crossbow': T('루비 쇠뇌일세. 시위를 감는 데 시간이 걸리니 한 발을 아끼게.', "A ruby crossbow. It's slow to wind, so make every bolt count."),
+            'archers:ruby_rapid_crossbow': T('빨리 쏘는 쇠뇌는 빨리 비네. 화살 주머니를 넉넉히 차게.', 'A quick crossbow empties quickly. Carry a full quiver.'),
+            'rogues:ruby_glaive': T('루비 언월도일세. 휘두르는 원이 넓으니 동료와 거리를 두게.', 'A ruby glaive. Its swing is wide — keep your friends at a distance.'),
+            'irons_spellbooks:misery': T('이름이 고약하지? 만든 이가 그리 지었다더군. 칼은 이름보다 잘 드니 걱정 말게.', 'Nasty name, isn\'t it? Its maker chose it. The blade cuts better than it sounds.'),
+            'irons_spellbooks:boreal_blade': T('북쪽 바람을 담은 칼이라네. 엘리스가 날에 주문을 새겼지. 쇠는 내가 했고.', 'A blade holding the north wind. Ellis carved spells into the edge. The iron was mine.'),
+            'irons_spellbooks:pyrium_staff': T('파이리움은 녹는 점이 아주 높네. 내 화로가 사흘을 울었지.', 'Pyrium melts very high. My forge wailed for three days.'),
+            'irons_spellbooks:keeper_flamberge': T('물결 날은 상처를 넓히네. 잔인하지만, 싸움을 빨리 끝내 주기도 하지.', 'A wavy edge widens wounds. Cruel — but it ends fights faster.'),
+        },
+        'again': [{'item': 'block_factorys_bosses:knight_sword,block_factorys_bosses:sandworm_gauntlet,mowziesmobs:ice_crystal,block_factorys_bosses:ice_gauntlet,block_factorys_bosses:dragon_bone',
+                   'count': 1, 'mod': 'block_factorys_bosses', 'name': T('2장 보스 재료 아무거나', 'any Chapter 2 boss material')},
+                  {'item': 'minecraft:diamond', 'count': 4},
+                  {'item': 'minecraft:netherite_ingot', 'count': 1}],
+    },
+    {
+        'id': 'ch3', 'chapter': 3,
+        'title': T('얼어붙은 바다의 쇠', 'Iron of the Frozen Sea'),
+        'opens': ['story_3_01'],
+        'groups': [
+            {'name': T('다이아몬드 장비', 'Diamond gear'), 'items': ['wom:diamond_crown', 'wom:diamond_armbracelet', 'wom:diamond_legtopseal', 'wom:diamond_legbottomseal',
+                                                                'wom:diamond_greataxe']},
+            {'name': T('원거리 유니크', 'Ranged uniques'), 'items': ['miningmaster:air_malachite_bow', 'arsenal:unique_longbow_1', 'arsenal:unique_heavy_crossbow_1']},
+            {'name': T('마법검', 'Spellblades'), 'items': ['irons_spellbooks:spellbreaker', 'irons_spellbooks:legionnaire_flamberge', 'irons_spellbooks:amethyst_rapier']},
+        ],
+        'lore': {
+            'wom:diamond_crown': T('다이아 관일세. 쓰면 고개를 숙이기 어렵지. 그게 좋은 일인지는 모르겠네.', "A diamond crown. Hard to bow your head in it. Whether that's good, I can't say."),
+            'wom:diamond_armbracelet': T('팔찌라고 얕보지 말게. 화살 하나쯤은 튕겨 내네.', "Don't look down on it for being a bracelet. It will turn an arrow."),
+            'wom:diamond_legtopseal': T('다리에 두르는 봉인일세. 무엇을 봉하는지는 입은 사람만 알지.', 'A seal for the legs. What it seals, only the wearer knows.'),
+            'wom:diamond_legbottomseal': T('발목의 봉인은 가벼워야 하네. 다이아로 깎아 무게를 덜었지.', 'An ankle seal has to be light. I cut it from diamond to shed the weight.'),
+            'wom:diamond_greataxe': T('다이아 날은 갈 일이 거의 없네. 대신 한 번 이가 빠지면 나한테 오게.', 'A diamond edge barely needs sharpening. But if it ever chips, bring it to me.'),
+            'miningmaster:air_malachite_bow': T('공기 공작석은 바람을 붙잡아 두는 돌일세. 화살이 그 바람을 타고 가지.', 'Air malachite holds the wind still. The arrow rides it.'),
+            'arsenal:unique_longbow_1': T('이름 있는 장궁일세. 시위가 우는 소리를 들어 보게. 다른 활과 다르네.', "A named longbow. Listen to the string sing. It's not like other bows."),
+            'arsenal:unique_heavy_crossbow_1': T('배 위에서 쓰던 쇠뇌라더군. 소금물에 절어도 녹이 슬지 않게 손봤네.', "They say it was used aboard ship. I fixed it so salt water won't rust it."),
+            'irons_spellbooks:spellbreaker': T('주문을 깨는 칼일세. 엘리스는 이걸 무서워하더군. 그래서 믿을 만하지.', "A blade that breaks spells. Ellis is afraid of it. That's why I trust it."),
+            'irons_spellbooks:legionnaire_flamberge': T('군단병의 물결 칼일세. 줄을 맞춰 싸우던 이들의 칼이지. 혼자여도 줄을 생각하게.', 'A legionnaire\'s flamberge, a blade for those who fought in line. Even alone, think of the line.'),
+            'irons_spellbooks:amethyst_rapier': T('자수정 세검은 찌르는 칼일세. 크게 휘두르지 말고 한 점만 보게.', "An amethyst rapier is for thrusting. Don't swing wide. Look at one point."),
+        },
+        'again': [{'item': 'aquamirae:abyssal_amethyst,fdbosses:lightning_core,block_factorys_bosses:kraken_tooth,fdbosses:fire_and_ice_core,aquamirae:frozen_key,fdbosses:justice_core',
+                   'count': 1, 'mod': 'aquamirae', 'name': T('3장 보스 재료 아무거나', 'any Chapter 3 boss material')},
+                  {'item': 'minecraft:netherite_ingot', 'count': 2}],
+    },
+    {
         'id': 'ch4', 'chapter': 4,
         'title': T('이름 없는 아들의 대장간', "The Nameless Son's Forge"),
         'opens': ['story_4_01'],
@@ -127,46 +226,148 @@ HIDDEN_SCYLLA = 'hidden_scylla_5'
 # 3.98.0: 의뢰는 이야기에서 그 보스의 결계를 푸는 퀘스트(표식 seal_…)를 끝낸 뒤에 받는다 (결계 안의 보스를 먼저 잡으라고 하지 않게 — Test3921 「sealed boss」).
 #   이야기의 그 보스 퀘스트와 함께 받으면 한 번 잡아 둘 다 채운다.
 SEAL_AFTER = {'commission_ch4_1': 'story_4_04', 'commission_ch4_2': 'story_4_08', 'commission_ch4_3': 'story_4_13',
-              'commission_ch4_4': 'story_4_22', 'commission_ch4_5': 'story_4_25', 'commission_ch5_1': 'story_5_03'}
+              'commission_ch4_4': 'story_4_22', 'commission_ch4_5': 'story_4_25', 'commission_ch5_1': 'story_5_03',
+              # 3.99.0: 1장 보스는 결계가 없다 — 이야기에서 그 보스 퀘스트 바로 앞 걸음 뒤에 (그 퀘스트와 함께 받을 수 있게)
+              'commission_ch1_1': 'story_1_20', 'commission_ch1_2': 'story_1_33', 'commission_ch1_3': 'story_1_38',
+              'commission_ch2_1': 'story_2_06a', 'commission_ch2_2': 'story_2_09a', 'commission_ch2_3': 'story_2_11',
+              'commission_ch2_4': 'story_2_12', 'commission_ch2_5': 'story_2_18a',
+              'commission_ch3_1': 'story_3_07', 'commission_ch3_2': 'story_2_24c', 'commission_ch3_3': 'story_3_17',
+              'commission_ch3_4': 'story_2_24j', 'commission_ch3_5': 'story_3_30', 'commission_ch3_6': 'story_3_33a'}
+DIAMOND, NETHERITE = 'minecraft:diamond', 'minecraft:netherite_ingot'
+ALT_NAME = {'minecraft:wither_skeleton': '위더 스켈레톤', 'minecraft:husk': '허스크', 'minecraft:blaze': '블레이즈', 'minecraft:enderman': '엔더맨',
+            'minecraft:stray': '스트레이', 'minecraft:wither': '위더', 'minecraft:polar_bear': '북극곰', 'minecraft:ravager': '파괴수',
+            'minecraft:elder_guardian': '엘더 가디언', 'minecraft:warden': '워든', 'minecraft:shulker': '셜커'}
 
 
-def quest(o, index, total):
+def O(qid, title, boss, boss_name, boss_mod, alt, mats, needs, intro, progress, done, optional=False):
+    """의뢰 하나. alt = (모드가 없을 때 대신 잡을 몹, 수) · mats = [(보스 재료, 수, 이름, 모드)] · needs = [(일반 재료, 수, 이름, 모드)]."""
+    return {'id': qid, 'bid': qid.split('_')[1], 'title': title, 'boss': boss, 'boss_name': boss_name, 'boss_mod': boss_mod, 'alt': alt,
+            'mats': mats, 'needs': needs, 'intro': intro, 'progress': progress, 'done': done, 'optional': optional}
+
+
+D4 = [(DIAMOND, 4, '다이아몬드', ''), (NETHERITE, 1, '네더라이트 주괴', '')]
+N2 = [(NETHERITE, 2, '네더라이트 주괴', '')]
+ORDERS_123 = [
+    O('commission_ch1_1', '검은 별의 심장', 'minecraft:wither', '위더', '', None, [('minecraft:nether_star', 1, '네더의 별', '')], [(DIAMOND, 6, '다이아몬드', '')],
+      '위더를 부르러 간다지? 그놈이 떨어뜨리는 별, 네더의 별을 하나 가져오게. 쇠에 별을 녹이면 날이 쉬이 죽지 않네. 다이아몬드 여섯도. '
+      '가져오면 진열대에서 하나 고르게. 값은 그 장비 값의 오분의 일만 받겠네.',
+      '위더를 쓰러뜨리고 네더의 별과 다이아몬드를 브람에게 가져가게.',
+      '(브람이 별을 불빛에 비춰 본다.) …아직 따뜻하군. 진열대로 오게. 하나 고르게.'),
+    O('commission_ch1_2', '이름을 부르는 것의 형판', 'ydtwo:twisted_warden', '뒤틀린 워든', 'ydtwo', ('minecraft:warden', 1),
+      [('minecraft:netherite_upgrade_smithing_template', 1, '네더라이트 강화 형판', 'ydtwo'), ('minecraft:sculk_catalyst', 1, '스컬크 촉매', '!ydtwo')], [(DIAMOND, 6, '다이아몬드', '')],
+      '깊은 어둠 밑에서 이름을 부르는 놈이 있다더군. 그놈 몸에서 네더라이트 강화 형판이 나온다네. 형판 하나, 다이아몬드 여섯. 형판이 있어야 다이아 날에 네더라이트를 입히지.',
+      '이름을 부르는 것을 쓰러뜨리고 형판과 다이아몬드를 브람에게 가져가게.',
+      '형판이군. 이걸로 쇠 위에 쇠를 입힐 수 있네. 하나 고르게.'),
+    O('commission_ch1_3', '용의 가죽', 'minecraft:ender_dragon', '엔더 드래곤', '', None, [('irons_spellbooks:dragonskin', 1, '용의 가죽', 'irons_spellbooks')], [(DIAMOND, 6, '다이아몬드', '')],
+      '끝의 섬의 용 말일세. 그 가죽은 불도 독도 먹지 않는다네. 한 장만 벗겨 오게. 다이아몬드 여섯도. 이게 이 묶음의 마지막 의뢰일세.',
+      '엔더 드래곤을 쓰러뜨리고 용의 가죽과 다이아몬드를 브람에게 가져가게.',
+      '…용 가죽을 만져 보는 날이 오다니. 이 묶음의 의뢰는 여기까지일세. 남은 것도 원하면 재료와 수수료만 들고 오게. 「다시 의뢰」라고 하면 되네.'),
+    O('commission_ch2_1', '헬바르의 검', 'block_factorys_bosses:underworld_knight', '헬바르', 'block_factorys_bosses', ('minecraft:wither_skeleton', 10),
+      [('block_factorys_bosses:knight_sword', 1, '헬바르의 검', 'block_factorys_bosses')], D4,
+      '저승의 기사 헬바르의 검을 가져오게. 천 년 동안 같은 자리를 지킨 칼일세. 녹여서 새 날로 살려 주고 싶네. 다이아몬드 넷, 네더라이트 주괴 하나도.',
+      '헬바르를 쓰러뜨리고 헬바르의 검과 재료를 브람에게 가져가게.',
+      '(브람이 이 빠진 날을 손끝으로 훑는다.) …주인을 잘 지켰군. 이제 쉬게 해 주지. 하나 고르게.'),
+    O('commission_ch2_2', '모래 속의 건틀릿', 'block_factorys_bosses:sandworm', '시로크', 'block_factorys_bosses', ('minecraft:husk', 10),
+      [('block_factorys_bosses:sandworm_gauntlet', 1, '시로크의 건틀릿', 'block_factorys_bosses')], D4,
+      '사막 밑의 시로크 말일세. 그놈 몸에 박힌 건틀릿을 가져오게. 모래가 천 년을 갈아 낸 쇠라 결이 곱지. 다이아몬드 넷, 주괴 하나.',
+      '시로크를 쓰러뜨리고 시로크의 건틀릿과 재료를 브람에게 가져가게.',
+      '모래 냄새가 나는군. 좋은 쇠일세. 하나 고르게.'),
+    O('commission_ch2_3', '얼음 결정', 'mowziesmobs:frostmaw', '프로스트모', 'mowziesmobs', ('minecraft:stray', 10),
+      [('mowziesmobs:ice_crystal', 1, '얼음 결정', 'mowziesmobs')], D4,
+      '얼음을 품은 거인, 프로스트모. 그놈이 품고 있는 얼음 결정을 가져오게. 담금질 물에 넣으면 날이 휘지 않네. 다이아몬드 넷, 주괴 하나.',
+      '프로스트모를 쓰러뜨리고 얼음 결정과 재료를 브람에게 가져가게.',
+      '(결정을 물통에 넣자 물이 하얗게 언다.) …좋아. 하나 고르게.'),
+    O('commission_ch2_4', '장의사의 손', 'block_factorys_bosses:yeti', '스코르', 'block_factorys_bosses', ('minecraft:polar_bear', 2),
+      [('block_factorys_bosses:ice_gauntlet', 1, '스코르의 건틀릿', 'block_factorys_bosses')], D4,
+      '설원의 장의사 스코르의 건틀릿일세. 죽은 이들을 묻던 손이지. 그 손으로 무기를 쥐면 함부로 휘두르지 않게 되네. 다이아몬드 넷, 주괴 하나.',
+      '스코르를 쓰러뜨리고 스코르의 건틀릿과 재료를 브람에게 가져가게.',
+      '무거운 손이군. 하나 고르게.'),
+    O('commission_ch2_5', '용의 뼈', 'block_factorys_bosses:infernal_dragon', '애쉬로드', 'block_factorys_bosses', ('minecraft:ravager', 1),
+      [('block_factorys_bosses:dragon_bone', 1, '용의 뼈', 'block_factorys_bosses')], D4,
+      '재가 될 때까지 싸운다는 용, 애쉬로드. 그 뼈를 하나 가져오게. 불 속에서 자란 뼈는 쇠보다 질기네. 다이아몬드 넷, 주괴 하나. 이 묶음의 마지막일세.',
+      '애쉬로드를 쓰러뜨리고 용의 뼈와 재료를 브람에게 가져가게.',
+      '…아직 열기가 남았군. 이 묶음의 의뢰는 여기까지일세. 남은 것도 원하면 재료와 수수료만 들고 오게. 「다시 의뢰」라고 하면 되네.'),
+    O('commission_ch3_1', '빛을 먹는 돌', 'aquamirae:maze_mother', '미로의 어머니', 'aquamirae', ('minecraft:elder_guardian', 1),
+      [('aquamirae:abyssal_amethyst', 1, '심연 자수정', 'aquamirae')], N2,
+      '얼음 밑 미로의 어머니 말일세. 그 몸에서 심연 자수정이 나온다네. 빛을 먹는 돌이지. 손잡이에 박으면 손이 미끄러지지 않네. 네더라이트 주괴 둘도.',
+      '미로의 어머니를 쓰러뜨리고 심연 자수정과 네더라이트 주괴를 브람에게 가져가게.',
+      '(브람이 자수정을 등불에 대자 빛이 사라진다.) …정말 먹는군. 하나 고르게.'),
+    O('commission_ch3_2', '번개 핵', 'fdbosses:chesed', '케세드', 'fdbosses', ('minecraft:warden', 1),
+      [('fdbosses:lightning_core', 1, '번개 핵', 'fdbosses')], N2,
+      '이름을 받지 못한 돌, 케세드. 그 속의 번개 핵을 가져오게. 망치에 넣으면 치는 소리가 달라진다네. 주괴 둘도.',
+      '케세드를 쓰러뜨리고 번개 핵과 네더라이트 주괴를 브람에게 가져가게.',
+      '손이 저리는군. 살아 있는 핵일세. 하나 고르게.'),
+    O('commission_ch3_3', '배를 뚫던 이빨', 'block_factorys_bosses:kraken', '크라켄', 'block_factorys_bosses', ('minecraft:elder_guardian', 1),
+      [('block_factorys_bosses:kraken_tooth', 1, '크라켄의 이빨', 'block_factorys_bosses')], N2,
+      '배를 품는 것, 그 크라켄의 이빨일세. 배 밑창을 뚫던 이빨이니 화살촉으로 그만이지. 주괴 둘.',
+      '크라켄을 쓰러뜨리고 크라켄의 이빨과 네더라이트 주괴를 브람에게 가져가게.',
+      '이빨 하나가 내 팔뚝만 하군. 하나 고르게.'),
+    O('commission_ch3_4', '불과 얼음의 핵', 'fdbosses:malkuth', '말쿠트', 'fdbosses', ('minecraft:elder_guardian', 2),
+      [('fdbosses:fire_and_ice_core', 1, '불과 얼음의 핵', 'fdbosses')], N2,
+      '베푸는 왕 말쿠트의 핵. 불과 얼음이 한데 들어 있다네. 그걸 쇠에 담을 수 있는지 보고 싶네. 주괴 둘.',
+      '말쿠트를 쓰러뜨리고 불과 얼음의 핵과 네더라이트 주괴를 브람에게 가져가게.',
+      '한쪽은 뜨겁고 한쪽은 차군. …하나 고르게.'),
+    O('commission_ch3_5', '얼어붙은 열쇠', 'aquamirae:captain_cornelia', '코르넬리아', 'aquamirae', ('minecraft:elder_guardian', 1),
+      [('aquamirae:frozen_key', 1, '얼어붙은 열쇠', 'aquamirae')], N2,
+      '얼어붙은 바다의 선장 코르넬리아. 그 선장이 쥐고 있던 열쇠를 가져오게. 무엇을 잠갔던 열쇠인지는 묻지 않겠네. 주괴 둘.',
+      '코르넬리아를 쓰러뜨리고 얼어붙은 열쇠와 네더라이트 주괴를 브람에게 가져가게.',
+      '(브람이 열쇠를 한참 쥐고 있다가 내려놓는다.) …이건 녹이지 않고 걸어 두겠네. 대신 다른 쇠로 하나 고르게.'),
+    O('commission_ch3_6', '저울의 핵', 'fdbosses:geburah', '게부라', 'fdbosses', ('minecraft:shulker', 8),
+      [('fdbosses:justice_core', 1, '정의의 핵', 'fdbosses')], N2,
+      '기울지 않는 저울, 게부라. 그 저울의 핵을 가져오게. 저울로 무게를 단 쇠는 정직하지. 주괴 둘. 이 묶음의 마지막일세.',
+      '게부라를 쓰러뜨리고 정의의 핵과 네더라이트 주괴를 브람에게 가져가게.',
+      '…다 모았군. 이 묶음의 의뢰는 여기까지일세. 남은 것도 원하면 재료와 수수료만 들고 오게. 「다시 의뢰」라고 하면 되네.'),
+]
+
+
+def from_old(o):
+    """3.98.0 의 4장 · 종장 의뢰(튜플)를 일반 꼴로 — 나오는 퀘스트는 3.98.0 과 같다."""
     qid, bid, title, boss, boss_name, mat, mat_name, alt, ingots, gems, prev, optional, intro, progress, done = o
-    b = next(x for x in BUNDLES if x['id'] == bid)
+    return O(qid, title, boss, boss_name, 'cataclysm', alt, [(mat, 1, mat_name, 'cataclysm')],
+             [(NETHERITE, ingots, '네더라이트 주괴', ''), (RARE, gems, '희귀 보석', 'miningmaster')], intro, progress, done, optional)
+
+
+def quest(o, index, total, prev):
+    b = next(x for x in BUNDLES if x['id'] == o['bid'])
     chain = '장비 의뢰 · %s (%d/%d)' % (b['title']['ko'], index, total)
     req = [prev] if prev else []
-    req.append(SEAL_AFTER[qid] if qid in SEAL_AFTER else HIDDEN_SCYLLA)
-    q = {'id': qid, 'chain': chain, 'order': 9000 + b['chapter'] * 10 + index, 'title': title, 'giver': NPC,
-         'requires': req, 'intro': intro, 'progress': progress, 'done': done, 'objectives': []}
-    q['objectives'].append({'type': 'KILL', 'target': boss, 'count': 1, 'text': boss_name, 'mod': 'cataclysm'})
-    if alt:
-        q['objectives'].append({'type': 'KILL', 'target': alt[0], 'count': alt[1], 'text': {'minecraft:wither_skeleton': '위더 스켈레톤', 'minecraft:husk': '허스크',
-                                                                                          'minecraft:blaze': '블레이즈', 'minecraft:enderman': '엔더맨',
-                                                                                          'minecraft:stray': '스트레이', 'minecraft:wither': '위더'}[alt[0]], 'mod': '!cataclysm'})
-    q['objectives'].append({'type': 'DELIVER', 'target': mat, 'count': 1, 'text': mat_name, 'mod': 'cataclysm'})
-    q['objectives'].append({'type': 'DELIVER', 'target': 'minecraft:netherite_ingot', 'count': ingots, 'text': '네더라이트 주괴'})
-    q['objectives'].append({'type': 'DELIVER', 'target': RARE, 'count': gems, 'text': '희귀 보석', 'mod': 'miningmaster'})
+    req.append(SEAL_AFTER[o['id']] if o['id'] in SEAL_AFTER else HIDDEN_SCYLLA)
+    q = {'id': o['id'], 'chain': chain, 'order': 9000 + b['chapter'] * 10 + index, 'title': o['title'], 'giver': NPC,
+         'requires': req, 'intro': o['intro'], 'progress': o['progress'], 'done': o['done'], 'objectives': []}
+
+    def ob(kind, target, count, text, mod):
+        x = {'type': kind, 'target': target, 'count': count, 'text': text}
+        if mod:
+            x['mod'] = mod
+        q['objectives'].append(x)
+
+    ob('KILL', o['boss'], 1, o['boss_name'], o['boss_mod'])
+    if o['alt']:
+        ob('KILL', o['alt'][0], o['alt'][1], ALT_NAME[o['alt'][0]], '!' + o['boss_mod'])
+    for item, n, name, mod in o['mats'] + o['needs']:
+        ob('DELIVER', item, n, name, mod)
     return q
 
 
 def main():
     orders_by = {}
-    for o in ORDERS:
-        orders_by.setdefault(o[1], []).append(o)
+    for o in ORDERS_123 + [from_old(t) for t in ORDERS]:
+        orders_by.setdefault(o['bid'], []).append(o)
     bundles = []
     for b in BUNDLES:
         x = dict(b)
-        x['orders'] = [{'quest': o[0], 'optional': o[11]} for o in orders_by[b['id']]]
+        x['orders'] = [{'quest': o['id'], 'optional': o['optional']} for o in orders_by[b['id']]]
         bundles.append(x)
     cfg = {'_help': '대장장이 브람의 장비 의뢰 (3.98.0). bundles: 묶음마다 장비(groups) · 내력(lore) · 의뢰 사슬(orders = quests/commissions.json 의 퀘스트, optional 은 사슬이 끝나는 데 필요 없음) · '
                     '다시 의뢰 재료(again — item 은 「가,나」 = 그 가운데 아무거나). opens: 이 퀘스트를 받았거나 끝냈으면 묶음이 보임. feePct: 고른 장비 상점 값의 몫(수수료). 고친 뒤 /rtshop reload.',
-           'version': 1, 'feePct': 20, 'bundles': bundles}
+           'version': 2, 'feePct': 20, 'bundles': bundles}   # 3.99.0: 판 2 — 1~3장 묶음 (운영자가 더한 묶음은 그대로, 같은 id 는 새 판으로)
     with open(os.path.join(RES, 'commissions.json'), 'w', encoding='utf-8') as f:
         json.dump(cfg, f, ensure_ascii=False, indent=1)
     quests = []
-    for bid, os_ in orders_by.items():
+    for b in BUNDLES:
+        os_ = orders_by[b['id']]
         for i, o in enumerate(os_):
-            quests.append(quest(o, i + 1, len(os_)))
+            quests.append(quest(o, i + 1, len(os_), os_[i - 1]['id'] if i > 0 else None))
     qf = {'_help': '대장장이 브람의 장비 의뢰 사슬 (3.98.0, tools/gen_commissions.py 로 만듦). 끝내면 그 묶음에서 장비 하나를 고를 권리를 얻는다 (config/rtshop/commissions.json).',
           'version': 1, 'npcs': [], 'quests': quests}
     with open(os.path.join(RES, 'quests', 'commissions.json'), 'w', encoding='utf-8') as f:

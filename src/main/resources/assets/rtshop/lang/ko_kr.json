@@ -2416,7 +2416,7 @@
   "rtshop.loan.rules": "대여 장비는 보스와 싸우는 곳(기억의 문 보스전 · 그 보스 가까이)에서만 제 힘을 냅니다. 버리거나 넣거나 팔 수 없고, 퀘스트를 끝내면 돌려줍니다.",
   "rtshop.loan.returned_done": "빌린 %s 을(를) 돌려주었습니다. 수고했습니다!",
   "rtshop.loan.returned": "퀘스트를 그만두어 빌린 %s 을(를) 돌려주었습니다.",
-  "rtshop.loan.returned_hint": "이 장비는 장비 상인에게서 살 수 있고, 대장장이 브람의 장비 의뢰로도 얻을 수 있습니다 (4장부터).",
+  "rtshop.loan.returned_hint": "이 장비는 장비 상인에게서 살 수 있고, 대장장이 브람의 장비 의뢰로도 얻을 수 있습니다.",
   "rtshop.loan.stray": "돌려줄 대여 장비를 거두었습니다.",
   "rtshop.loan.zone_in": "보스 구역 — 대여 장비가 제 힘을 냅니다.",
   "rtshop.loan.zone_out": "보스 구역 밖 — 대여 장비의 힘이 철 장비 정도로 줄었습니다.",

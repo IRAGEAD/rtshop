@@ -4,6 +4,625 @@
  "npcs": [],
  "quests": [
   {
+   "id": "commission_ch1_1",
+   "chain": "장비 의뢰 · 첫 네더라이트 (1/3)",
+   "order": 9011,
+   "title": "검은 별의 심장",
+   "giver": "shop_blacksmith",
+   "requires": [
+    "story_1_20"
+   ],
+   "intro": "위더를 부르러 간다지? 그놈이 떨어뜨리는 별, 네더의 별을 하나 가져오게. 쇠에 별을 녹이면 날이 쉬이 죽지 않네. 다이아몬드 여섯도. 가져오면 진열대에서 하나 고르게. 값은 그 장비 값의 오분의 일만 받겠네.",
+   "progress": "위더를 쓰러뜨리고 네더의 별과 다이아몬드를 브람에게 가져가게.",
+   "done": "(브람이 별을 불빛에 비춰 본다.) …아직 따뜻하군. 진열대로 오게. 하나 고르게.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "minecraft:wither",
+     "count": 1,
+     "text": "위더"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:nether_star",
+     "count": 1,
+     "text": "네더의 별"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:diamond",
+     "count": 6,
+     "text": "다이아몬드"
+    }
+   ]
+  },
+  {
+   "id": "commission_ch1_2",
+   "chain": "장비 의뢰 · 첫 네더라이트 (2/3)",
+   "order": 9012,
+   "title": "이름을 부르는 것의 형판",
+   "giver": "shop_blacksmith",
+   "requires": [
+    "commission_ch1_1",
+    "story_1_33"
+   ],
+   "intro": "깊은 어둠 밑에서 이름을 부르는 놈이 있다더군. 그놈 몸에서 네더라이트 강화 형판이 나온다네. 형판 하나, 다이아몬드 여섯. 형판이 있어야 다이아 날에 네더라이트를 입히지.",
+   "progress": "이름을 부르는 것을 쓰러뜨리고 형판과 다이아몬드를 브람에게 가져가게.",
+   "done": "형판이군. 이걸로 쇠 위에 쇠를 입힐 수 있네. 하나 고르게.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "ydtwo:twisted_warden",
+     "count": 1,
+     "text": "뒤틀린 워든",
+     "mod": "ydtwo"
+    },
+    {
+     "type": "KILL",
+     "target": "minecraft:warden",
+     "count": 1,
+     "text": "워든",
+     "mod": "!ydtwo"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:netherite_upgrade_smithing_template",
+     "count": 1,
+     "text": "네더라이트 강화 형판",
+     "mod": "ydtwo"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:sculk_catalyst",
+     "count": 1,
+     "text": "스컬크 촉매",
+     "mod": "!ydtwo"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:diamond",
+     "count": 6,
+     "text": "다이아몬드"
+    }
+   ]
+  },
+  {
+   "id": "commission_ch1_3",
+   "chain": "장비 의뢰 · 첫 네더라이트 (3/3)",
+   "order": 9013,
+   "title": "용의 가죽",
+   "giver": "shop_blacksmith",
+   "requires": [
+    "commission_ch1_2",
+    "story_1_38"
+   ],
+   "intro": "끝의 섬의 용 말일세. 그 가죽은 불도 독도 먹지 않는다네. 한 장만 벗겨 오게. 다이아몬드 여섯도. 이게 이 묶음의 마지막 의뢰일세.",
+   "progress": "엔더 드래곤을 쓰러뜨리고 용의 가죽과 다이아몬드를 브람에게 가져가게.",
+   "done": "…용 가죽을 만져 보는 날이 오다니. 이 묶음의 의뢰는 여기까지일세. 남은 것도 원하면 재료와 수수료만 들고 오게. 「다시 의뢰」라고 하면 되네.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "minecraft:ender_dragon",
+     "count": 1,
+     "text": "엔더 드래곤"
+    },
+    {
+     "type": "DELIVER",
+     "target": "irons_spellbooks:dragonskin",
+     "count": 1,
+     "text": "용의 가죽",
+     "mod": "irons_spellbooks"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:diamond",
+     "count": 6,
+     "text": "다이아몬드"
+    }
+   ]
+  },
+  {
+   "id": "commission_ch2_1",
+   "chain": "장비 의뢰 · 무쇠와 루비 (1/5)",
+   "order": 9021,
+   "title": "헬바르의 검",
+   "giver": "shop_blacksmith",
+   "requires": [
+    "story_2_06a"
+   ],
+   "intro": "저승의 기사 헬바르의 검을 가져오게. 천 년 동안 같은 자리를 지킨 칼일세. 녹여서 새 날로 살려 주고 싶네. 다이아몬드 넷, 네더라이트 주괴 하나도.",
+   "progress": "헬바르를 쓰러뜨리고 헬바르의 검과 재료를 브람에게 가져가게.",
+   "done": "(브람이 이 빠진 날을 손끝으로 훑는다.) …주인을 잘 지켰군. 이제 쉬게 해 주지. 하나 고르게.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "block_factorys_bosses:underworld_knight",
+     "count": 1,
+     "text": "헬바르",
+     "mod": "block_factorys_bosses"
+    },
+    {
+     "type": "KILL",
+     "target": "minecraft:wither_skeleton",
+     "count": 10,
+     "text": "위더 스켈레톤",
+     "mod": "!block_factorys_bosses"
+    },
+    {
+     "type": "DELIVER",
+     "target": "block_factorys_bosses:knight_sword",
+     "count": 1,
+     "text": "헬바르의 검",
+     "mod": "block_factorys_bosses"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:diamond",
+     "count": 4,
+     "text": "다이아몬드"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:netherite_ingot",
+     "count": 1,
+     "text": "네더라이트 주괴"
+    }
+   ]
+  },
+  {
+   "id": "commission_ch2_2",
+   "chain": "장비 의뢰 · 무쇠와 루비 (2/5)",
+   "order": 9022,
+   "title": "모래 속의 건틀릿",
+   "giver": "shop_blacksmith",
+   "requires": [
+    "commission_ch2_1",
+    "story_2_09a"
+   ],
+   "intro": "사막 밑의 시로크 말일세. 그놈 몸에 박힌 건틀릿을 가져오게. 모래가 천 년을 갈아 낸 쇠라 결이 곱지. 다이아몬드 넷, 주괴 하나.",
+   "progress": "시로크를 쓰러뜨리고 시로크의 건틀릿과 재료를 브람에게 가져가게.",
+   "done": "모래 냄새가 나는군. 좋은 쇠일세. 하나 고르게.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "block_factorys_bosses:sandworm",
+     "count": 1,
+     "text": "시로크",
+     "mod": "block_factorys_bosses"
+    },
+    {
+     "type": "KILL",
+     "target": "minecraft:husk",
+     "count": 10,
+     "text": "허스크",
+     "mod": "!block_factorys_bosses"
+    },
+    {
+     "type": "DELIVER",
+     "target": "block_factorys_bosses:sandworm_gauntlet",
+     "count": 1,
+     "text": "시로크의 건틀릿",
+     "mod": "block_factorys_bosses"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:diamond",
+     "count": 4,
+     "text": "다이아몬드"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:netherite_ingot",
+     "count": 1,
+     "text": "네더라이트 주괴"
+    }
+   ]
+  },
+  {
+   "id": "commission_ch2_3",
+   "chain": "장비 의뢰 · 무쇠와 루비 (3/5)",
+   "order": 9023,
+   "title": "얼음 결정",
+   "giver": "shop_blacksmith",
+   "requires": [
+    "commission_ch2_2",
+    "story_2_11"
+   ],
+   "intro": "얼음을 품은 거인, 프로스트모. 그놈이 품고 있는 얼음 결정을 가져오게. 담금질 물에 넣으면 날이 휘지 않네. 다이아몬드 넷, 주괴 하나.",
+   "progress": "프로스트모를 쓰러뜨리고 얼음 결정과 재료를 브람에게 가져가게.",
+   "done": "(결정을 물통에 넣자 물이 하얗게 언다.) …좋아. 하나 고르게.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "mowziesmobs:frostmaw",
+     "count": 1,
+     "text": "프로스트모",
+     "mod": "mowziesmobs"
+    },
+    {
+     "type": "KILL",
+     "target": "minecraft:stray",
+     "count": 10,
+     "text": "스트레이",
+     "mod": "!mowziesmobs"
+    },
+    {
+     "type": "DELIVER",
+     "target": "mowziesmobs:ice_crystal",
+     "count": 1,
+     "text": "얼음 결정",
+     "mod": "mowziesmobs"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:diamond",
+     "count": 4,
+     "text": "다이아몬드"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:netherite_ingot",
+     "count": 1,
+     "text": "네더라이트 주괴"
+    }
+   ]
+  },
+  {
+   "id": "commission_ch2_4",
+   "chain": "장비 의뢰 · 무쇠와 루비 (4/5)",
+   "order": 9024,
+   "title": "장의사의 손",
+   "giver": "shop_blacksmith",
+   "requires": [
+    "commission_ch2_3",
+    "story_2_12"
+   ],
+   "intro": "설원의 장의사 스코르의 건틀릿일세. 죽은 이들을 묻던 손이지. 그 손으로 무기를 쥐면 함부로 휘두르지 않게 되네. 다이아몬드 넷, 주괴 하나.",
+   "progress": "스코르를 쓰러뜨리고 스코르의 건틀릿과 재료를 브람에게 가져가게.",
+   "done": "무거운 손이군. 하나 고르게.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "block_factorys_bosses:yeti",
+     "count": 1,
+     "text": "스코르",
+     "mod": "block_factorys_bosses"
+    },
+    {
+     "type": "KILL",
+     "target": "minecraft:polar_bear",
+     "count": 2,
+     "text": "북극곰",
+     "mod": "!block_factorys_bosses"
+    },
+    {
+     "type": "DELIVER",
+     "target": "block_factorys_bosses:ice_gauntlet",
+     "count": 1,
+     "text": "스코르의 건틀릿",
+     "mod": "block_factorys_bosses"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:diamond",
+     "count": 4,
+     "text": "다이아몬드"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:netherite_ingot",
+     "count": 1,
+     "text": "네더라이트 주괴"
+    }
+   ]
+  },
+  {
+   "id": "commission_ch2_5",
+   "chain": "장비 의뢰 · 무쇠와 루비 (5/5)",
+   "order": 9025,
+   "title": "용의 뼈",
+   "giver": "shop_blacksmith",
+   "requires": [
+    "commission_ch2_4",
+    "story_2_18a"
+   ],
+   "intro": "재가 될 때까지 싸운다는 용, 애쉬로드. 그 뼈를 하나 가져오게. 불 속에서 자란 뼈는 쇠보다 질기네. 다이아몬드 넷, 주괴 하나. 이 묶음의 마지막일세.",
+   "progress": "애쉬로드를 쓰러뜨리고 용의 뼈와 재료를 브람에게 가져가게.",
+   "done": "…아직 열기가 남았군. 이 묶음의 의뢰는 여기까지일세. 남은 것도 원하면 재료와 수수료만 들고 오게. 「다시 의뢰」라고 하면 되네.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "block_factorys_bosses:infernal_dragon",
+     "count": 1,
+     "text": "애쉬로드",
+     "mod": "block_factorys_bosses"
+    },
+    {
+     "type": "KILL",
+     "target": "minecraft:ravager",
+     "count": 1,
+     "text": "파괴수",
+     "mod": "!block_factorys_bosses"
+    },
+    {
+     "type": "DELIVER",
+     "target": "block_factorys_bosses:dragon_bone",
+     "count": 1,
+     "text": "용의 뼈",
+     "mod": "block_factorys_bosses"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:diamond",
+     "count": 4,
+     "text": "다이아몬드"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:netherite_ingot",
+     "count": 1,
+     "text": "네더라이트 주괴"
+    }
+   ]
+  },
+  {
+   "id": "commission_ch3_1",
+   "chain": "장비 의뢰 · 얼어붙은 바다의 쇠 (1/6)",
+   "order": 9031,
+   "title": "빛을 먹는 돌",
+   "giver": "shop_blacksmith",
+   "requires": [
+    "story_3_07"
+   ],
+   "intro": "얼음 밑 미로의 어머니 말일세. 그 몸에서 심연 자수정이 나온다네. 빛을 먹는 돌이지. 손잡이에 박으면 손이 미끄러지지 않네. 네더라이트 주괴 둘도.",
+   "progress": "미로의 어머니를 쓰러뜨리고 심연 자수정과 네더라이트 주괴를 브람에게 가져가게.",
+   "done": "(브람이 자수정을 등불에 대자 빛이 사라진다.) …정말 먹는군. 하나 고르게.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "aquamirae:maze_mother",
+     "count": 1,
+     "text": "미로의 어머니",
+     "mod": "aquamirae"
+    },
+    {
+     "type": "KILL",
+     "target": "minecraft:elder_guardian",
+     "count": 1,
+     "text": "엘더 가디언",
+     "mod": "!aquamirae"
+    },
+    {
+     "type": "DELIVER",
+     "target": "aquamirae:abyssal_amethyst",
+     "count": 1,
+     "text": "심연 자수정",
+     "mod": "aquamirae"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:netherite_ingot",
+     "count": 2,
+     "text": "네더라이트 주괴"
+    }
+   ]
+  },
+  {
+   "id": "commission_ch3_2",
+   "chain": "장비 의뢰 · 얼어붙은 바다의 쇠 (2/6)",
+   "order": 9032,
+   "title": "번개 핵",
+   "giver": "shop_blacksmith",
+   "requires": [
+    "commission_ch3_1",
+    "story_2_24c"
+   ],
+   "intro": "이름을 받지 못한 돌, 케세드. 그 속의 번개 핵을 가져오게. 망치에 넣으면 치는 소리가 달라진다네. 주괴 둘도.",
+   "progress": "케세드를 쓰러뜨리고 번개 핵과 네더라이트 주괴를 브람에게 가져가게.",
+   "done": "손이 저리는군. 살아 있는 핵일세. 하나 고르게.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "fdbosses:chesed",
+     "count": 1,
+     "text": "케세드",
+     "mod": "fdbosses"
+    },
+    {
+     "type": "KILL",
+     "target": "minecraft:warden",
+     "count": 1,
+     "text": "워든",
+     "mod": "!fdbosses"
+    },
+    {
+     "type": "DELIVER",
+     "target": "fdbosses:lightning_core",
+     "count": 1,
+     "text": "번개 핵",
+     "mod": "fdbosses"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:netherite_ingot",
+     "count": 2,
+     "text": "네더라이트 주괴"
+    }
+   ]
+  },
+  {
+   "id": "commission_ch3_3",
+   "chain": "장비 의뢰 · 얼어붙은 바다의 쇠 (3/6)",
+   "order": 9033,
+   "title": "배를 뚫던 이빨",
+   "giver": "shop_blacksmith",
+   "requires": [
+    "commission_ch3_2",
+    "story_3_17"
+   ],
+   "intro": "배를 품는 것, 그 크라켄의 이빨일세. 배 밑창을 뚫던 이빨이니 화살촉으로 그만이지. 주괴 둘.",
+   "progress": "크라켄을 쓰러뜨리고 크라켄의 이빨과 네더라이트 주괴를 브람에게 가져가게.",
+   "done": "이빨 하나가 내 팔뚝만 하군. 하나 고르게.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "block_factorys_bosses:kraken",
+     "count": 1,
+     "text": "크라켄",
+     "mod": "block_factorys_bosses"
+    },
+    {
+     "type": "KILL",
+     "target": "minecraft:elder_guardian",
+     "count": 1,
+     "text": "엘더 가디언",
+     "mod": "!block_factorys_bosses"
+    },
+    {
+     "type": "DELIVER",
+     "target": "block_factorys_bosses:kraken_tooth",
+     "count": 1,
+     "text": "크라켄의 이빨",
+     "mod": "block_factorys_bosses"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:netherite_ingot",
+     "count": 2,
+     "text": "네더라이트 주괴"
+    }
+   ]
+  },
+  {
+   "id": "commission_ch3_4",
+   "chain": "장비 의뢰 · 얼어붙은 바다의 쇠 (4/6)",
+   "order": 9034,
+   "title": "불과 얼음의 핵",
+   "giver": "shop_blacksmith",
+   "requires": [
+    "commission_ch3_3",
+    "story_2_24j"
+   ],
+   "intro": "베푸는 왕 말쿠트의 핵. 불과 얼음이 한데 들어 있다네. 그걸 쇠에 담을 수 있는지 보고 싶네. 주괴 둘.",
+   "progress": "말쿠트를 쓰러뜨리고 불과 얼음의 핵과 네더라이트 주괴를 브람에게 가져가게.",
+   "done": "한쪽은 뜨겁고 한쪽은 차군. …하나 고르게.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "fdbosses:malkuth",
+     "count": 1,
+     "text": "말쿠트",
+     "mod": "fdbosses"
+    },
+    {
+     "type": "KILL",
+     "target": "minecraft:elder_guardian",
+     "count": 2,
+     "text": "엘더 가디언",
+     "mod": "!fdbosses"
+    },
+    {
+     "type": "DELIVER",
+     "target": "fdbosses:fire_and_ice_core",
+     "count": 1,
+     "text": "불과 얼음의 핵",
+     "mod": "fdbosses"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:netherite_ingot",
+     "count": 2,
+     "text": "네더라이트 주괴"
+    }
+   ]
+  },
+  {
+   "id": "commission_ch3_5",
+   "chain": "장비 의뢰 · 얼어붙은 바다의 쇠 (5/6)",
+   "order": 9035,
+   "title": "얼어붙은 열쇠",
+   "giver": "shop_blacksmith",
+   "requires": [
+    "commission_ch3_4",
+    "story_3_30"
+   ],
+   "intro": "얼어붙은 바다의 선장 코르넬리아. 그 선장이 쥐고 있던 열쇠를 가져오게. 무엇을 잠갔던 열쇠인지는 묻지 않겠네. 주괴 둘.",
+   "progress": "코르넬리아를 쓰러뜨리고 얼어붙은 열쇠와 네더라이트 주괴를 브람에게 가져가게.",
+   "done": "(브람이 열쇠를 한참 쥐고 있다가 내려놓는다.) …이건 녹이지 않고 걸어 두겠네. 대신 다른 쇠로 하나 고르게.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "aquamirae:captain_cornelia",
+     "count": 1,
+     "text": "코르넬리아",
+     "mod": "aquamirae"
+    },
+    {
+     "type": "KILL",
+     "target": "minecraft:elder_guardian",
+     "count": 1,
+     "text": "엘더 가디언",
+     "mod": "!aquamirae"
+    },
+    {
+     "type": "DELIVER",
+     "target": "aquamirae:frozen_key",
+     "count": 1,
+     "text": "얼어붙은 열쇠",
+     "mod": "aquamirae"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:netherite_ingot",
+     "count": 2,
+     "text": "네더라이트 주괴"
+    }
+   ]
+  },
+  {
+   "id": "commission_ch3_6",
+   "chain": "장비 의뢰 · 얼어붙은 바다의 쇠 (6/6)",
+   "order": 9036,
+   "title": "저울의 핵",
+   "giver": "shop_blacksmith",
+   "requires": [
+    "commission_ch3_5",
+    "story_3_33a"
+   ],
+   "intro": "기울지 않는 저울, 게부라. 그 저울의 핵을 가져오게. 저울로 무게를 단 쇠는 정직하지. 주괴 둘. 이 묶음의 마지막일세.",
+   "progress": "게부라를 쓰러뜨리고 정의의 핵과 네더라이트 주괴를 브람에게 가져가게.",
+   "done": "…다 모았군. 이 묶음의 의뢰는 여기까지일세. 남은 것도 원하면 재료와 수수료만 들고 오게. 「다시 의뢰」라고 하면 되네.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "fdbosses:geburah",
+     "count": 1,
+     "text": "게부라",
+     "mod": "fdbosses"
+    },
+    {
+     "type": "KILL",
+     "target": "minecraft:shulker",
+     "count": 8,
+     "text": "셜커",
+     "mod": "!fdbosses"
+    },
+    {
+     "type": "DELIVER",
+     "target": "fdbosses:justice_core",
+     "count": 1,
+     "text": "정의의 핵",
+     "mod": "fdbosses"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:netherite_ingot",
+     "count": 2,
+     "text": "네더라이트 주괴"
+    }
+   ]
+  },
+  {
    "id": "commission_ch4_1",
    "chain": "장비 의뢰 · 이름 없는 아들의 대장간 (1/5)",
    "order": 9041,

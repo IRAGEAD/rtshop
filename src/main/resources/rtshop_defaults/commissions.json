@@ -1,8 +1,465 @@
 {
  "_help": "대장장이 브람의 장비 의뢰 (3.98.0). bundles: 묶음마다 장비(groups) · 내력(lore) · 의뢰 사슬(orders = quests/commissions.json 의 퀘스트, optional 은 사슬이 끝나는 데 필요 없음) · 다시 의뢰 재료(again — item 은 「가,나」 = 그 가운데 아무거나). opens: 이 퀘스트를 받았거나 끝냈으면 묶음이 보임. feePct: 고른 장비 상점 값의 몫(수수료). 고친 뒤 /rtshop reload.",
- "version": 1,
+ "version": 2,
  "feePct": 20,
  "bundles": [
+  {
+   "id": "ch1",
+   "chapter": 1,
+   "title": {
+    "ko": "첫 네더라이트",
+    "en": "The First Netherite"
+   },
+   "opens": [
+    "story_1_01"
+   ],
+   "groups": [
+    {
+     "name": {
+      "ko": "무기",
+      "en": "Weapons"
+     },
+     "items": [
+      "epicfight:netherite_longsword",
+      "epicfight:netherite_tachi",
+      "epicfight:netherite_greatsword",
+      "epicfight:netherite_dagger",
+      "epicfight:netherite_spear",
+      "minecraft:netherite_axe",
+      "paladins:netherite_great_hammer",
+      "rogues:netherite_double_axe"
+     ]
+    },
+    {
+     "name": {
+      "ko": "원거리 · 지팡이",
+      "en": "Ranged · Staves"
+     },
+     "items": [
+      "archers:netherite_longbow",
+      "archers:netherite_heavy_crossbow",
+      "wizards:staff_netherite_arcane",
+      "wizards:staff_netherite_fire",
+      "wizards:staff_netherite_frost"
+     ]
+    },
+    {
+     "name": {
+      "ko": "갑옷 · 방패",
+      "en": "Armour · Shield"
+     },
+     "items": [
+      "minecraft:netherite_helmet",
+      "minecraft:netherite_chestplate",
+      "minecraft:netherite_leggings",
+      "minecraft:netherite_boots",
+      "paladins:netherite_kite_shield"
+     ]
+    }
+   ],
+   "lore": {
+    "epicfight:netherite_longsword": {
+     "ko": "긴 칼은 거리를 벌어 주네. 겁 많은 사람에게 맞는 칼이지. 나쁜 뜻은 아닐세.",
+     "en": "A long blade buys you distance. A sword for the cautious. I mean no insult."
+    },
+    "epicfight:netherite_tachi": {
+     "ko": "먼 나라에서 온 모양일세. 휘는 날은 베는 날이지, 찌르는 날이 아니네.",
+     "en": "A shape from a far land. A curved edge is for cutting, not for thrusting."
+    },
+    "epicfight:netherite_greatsword": {
+     "ko": "이걸 휘두르려면 허리부터 단련하게. 칼이 사람을 휘두르는 수가 있네.",
+     "en": "Train your back before you swing this. Sometimes the sword swings the man."
+    },
+    "epicfight:netherite_dagger": {
+     "ko": "짧은 날은 가까이 가야 쓸모가 있네. 가까이 갈 용기가 있는 사람의 칼일세.",
+     "en": "A short blade is only good up close. It belongs to someone brave enough to get close."
+    },
+    "epicfight:netherite_spear": {
+     "ko": "창은 혼자 싸우는 무기가 아닐세. 옆 사람을 믿어야 쓸 수 있지.",
+     "en": "A spear is not a weapon for fighting alone. You have to trust whoever stands beside you."
+    },
+    "minecraft:netherite_axe": {
+     "ko": "나무를 베던 도끼와 사람을 지키는 도끼는 날이 같네. 쓰는 마음이 다를 뿐이지.",
+     "en": "The axe that fells trees and the axe that guards people share an edge. Only the heart differs."
+    },
+    "paladins:netherite_great_hammer": {
+     "ko": "망치는 내 쪽 물건일세. 무겁지만 정직하지. 내리친 만큼 돌아오네.",
+     "en": "A hammer is my kind of thing. Heavy, but honest. What you strike comes back to you."
+    },
+    "rogues:netherite_double_axe": {
+     "ko": "양날 도끼는 물러설 데가 없다는 뜻일세. 앞으로도 뒤로도 날이니까.",
+     "en": "A double axe means there's no stepping back. Edge in front, edge behind."
+    },
+    "archers:netherite_longbow": {
+     "ko": "활대는 내 일이 아니지만 끝의 쇠는 내가 댔네. 시위를 놓을 때 숨을 참게.",
+     "en": "The stave isn't my trade, but the iron at the tips is mine. Hold your breath when you loose."
+    },
+    "archers:netherite_heavy_crossbow": {
+     "ko": "쇠뇌는 힘이 모자란 사람도 세게 쏘게 해 주네. 그래서 무섭지.",
+     "en": "A crossbow lets even the weak shoot hard. That's what makes it frightening."
+    },
+    "wizards:staff_netherite_arcane": {
+     "ko": "지팡이에 쇠를 두르는 건 나도 처음엔 반대했네. 엘리스가 고집을 부려서 말일세.",
+     "en": "I was against putting iron on a staff at first. Ellis insisted."
+    },
+    "wizards:staff_netherite_fire": {
+     "ko": "불 지팡이일세. 내 화로보다 뜨겁다니 좀 섭섭하군.",
+     "en": "A fire staff. Hotter than my forge, they say. I take that a little personally."
+    },
+    "wizards:staff_netherite_frost": {
+     "ko": "서리 지팡이는 손이 시리네. 장갑을 끼고 쥐게.",
+     "en": "A frost staff chills the hand. Wear gloves when you hold it."
+    },
+    "minecraft:netherite_helmet": {
+     "ko": "머리를 지키면 판단을 지키는 걸세. 투구를 아끼지 말게.",
+     "en": "Guard the head and you guard your judgement. Don't skimp on a helmet."
+    },
+    "minecraft:netherite_chestplate": {
+     "ko": "가슴판은 두 번 두드렸네. 한 번은 쇠를 위해, 한 번은 입을 사람을 위해.",
+     "en": "I hammered the breastplate twice. Once for the iron, once for whoever wears it."
+    },
+    "minecraft:netherite_leggings": {
+     "ko": "다리가 무거우면 도망을 못 가지. 그래서 이건 가볍게 만들었네.",
+     "en": "Heavy legs can't run. So I made these light."
+    },
+    "minecraft:netherite_boots": {
+     "ko": "신발이 좋아야 오래 서 있네. 싸움은 결국 오래 서 있는 쪽이 이기지.",
+     "en": "Good boots keep you standing longer. In the end, whoever stands longest wins."
+    },
+    "paladins:netherite_kite_shield": {
+     "ko": "방패는 뒤에 선 사람을 위해 드는 걸세. 그걸 잊지 말게.",
+     "en": "You raise a shield for the ones standing behind you. Don't forget that."
+    }
+   },
+   "again": [
+    {
+     "item": "minecraft:nether_star,minecraft:netherite_upgrade_smithing_template,irons_spellbooks:dragonskin,minecraft:sculk_catalyst",
+     "count": 1,
+     "name": {
+      "ko": "1장 보스 재료 아무거나",
+      "en": "any Chapter 1 boss material"
+     }
+    },
+    {
+     "item": "minecraft:diamond",
+     "count": 8
+    }
+   ],
+   "orders": [
+    {
+     "quest": "commission_ch1_1",
+     "optional": false
+    },
+    {
+     "quest": "commission_ch1_2",
+     "optional": false
+    },
+    {
+     "quest": "commission_ch1_3",
+     "optional": false
+    }
+   ]
+  },
+  {
+   "id": "ch2",
+   "chapter": 2,
+   "title": {
+    "ko": "무쇠와 루비",
+    "en": "Wrought Iron and Ruby"
+   },
+   "opens": [
+    "story_2_01"
+   ],
+   "groups": [
+    {
+     "name": {
+      "ko": "아스널 유니크",
+      "en": "Arsenal uniques"
+     },
+     "items": [
+      "arsenal:unique_longsword_sw",
+      "arsenal:unique_claymore_1",
+      "arsenal:unique_double_axe_1",
+      "arsenal:unique_hammer_1",
+      "arsenal:unique_glaive_1",
+      "arsenal:unique_sickle_1",
+      "arsenal:unique_shield_1"
+     ]
+    },
+    {
+     "name": {
+      "ko": "루비 장비",
+      "en": "Ruby gear"
+     },
+     "items": [
+      "rogues:ruby_double_axe",
+      "paladins:ruby_mace",
+      "paladins:ruby_claymore",
+      "archers:ruby_heavy_crossbow",
+      "archers:ruby_rapid_crossbow",
+      "rogues:ruby_glaive"
+     ]
+    },
+    {
+     "name": {
+      "ko": "마법검 · 지팡이",
+      "en": "Spellblades · Staff"
+     },
+     "items": [
+      "irons_spellbooks:misery",
+      "irons_spellbooks:boreal_blade",
+      "irons_spellbooks:pyrium_staff",
+      "irons_spellbooks:keeper_flamberge"
+     ]
+    }
+   ],
+   "lore": {
+    "arsenal:unique_longsword_sw": {
+     "ko": "이름 있는 칼일세. 이름이 있는 물건은 함부로 버리지 않게 되지.",
+     "en": "A named blade. Things with names don't get thrown away lightly."
+    },
+    "arsenal:unique_claymore_1": {
+     "ko": "두 손으로 쥐는 큰 칼일세. 한 손은 칼을, 한 손은 마음을 붙잡게.",
+     "en": "A great sword for two hands. One holds the blade, the other holds your nerve."
+    },
+    "arsenal:unique_double_axe_1": {
+     "ko": "이 도끼는 숲이 아니라 성문을 베려고 만든 걸세.",
+     "en": "This axe wasn't made for forests. It was made for castle gates."
+    },
+    "arsenal:unique_hammer_1": {
+     "ko": "망치 머리에 무쇠 거인의 쇠를 조금 섞었네. 그놈만큼 고집이 세지.",
+     "en": "I mixed a little of the Wroughtnaut's iron into the head. It's every bit as stubborn."
+    },
+    "arsenal:unique_glaive_1": {
+     "ko": "긴 자루 끝의 날은 멀리서 말을 거는 법일세.",
+     "en": "A blade at the end of a long pole is a way of speaking from a distance."
+    },
+    "arsenal:unique_sickle_1": {
+     "ko": "낫은 원래 거두는 물건이네. 무엇을 거둘지는 자네가 정하게.",
+     "en": "A sickle is for reaping. What you reap is your choice."
+    },
+    "arsenal:unique_shield_1": {
+     "ko": "이 방패에는 흠이 셋 있네. 앞 주인이 막아 낸 것들이지. 지우지 않았네.",
+     "en": "There are three dents in this shield — what the last owner blocked. I left them."
+    },
+    "rogues:ruby_double_axe": {
+     "ko": "루비는 피 색이라 싫다는 사람도 있지. 나는 불 색이라 좋네.",
+     "en": "Some dislike rubies for being the colour of blood. I like them for being the colour of fire."
+    },
+    "paladins:ruby_mace": {
+     "ko": "철퇴는 갑옷 위로 때리는 무기일세. 갑옷을 소용없게 만들지.",
+     "en": "A mace strikes over armour — and makes armour pointless."
+    },
+    "paladins:ruby_claymore": {
+     "ko": "루비를 박은 큰 칼일세. 빛을 받으면 칼이 먼저 화를 내지.",
+     "en": "A great sword set with rubies. Catch the light and the blade gets angry first."
+    },
+    "archers:ruby_heavy_crossbow": {
+     "ko": "루비 쇠뇌일세. 시위를 감는 데 시간이 걸리니 한 발을 아끼게.",
+     "en": "A ruby crossbow. It's slow to wind, so make every bolt count."
+    },
+    "archers:ruby_rapid_crossbow": {
+     "ko": "빨리 쏘는 쇠뇌는 빨리 비네. 화살 주머니를 넉넉히 차게.",
+     "en": "A quick crossbow empties quickly. Carry a full quiver."
+    },
+    "rogues:ruby_glaive": {
+     "ko": "루비 언월도일세. 휘두르는 원이 넓으니 동료와 거리를 두게.",
+     "en": "A ruby glaive. Its swing is wide — keep your friends at a distance."
+    },
+    "irons_spellbooks:misery": {
+     "ko": "이름이 고약하지? 만든 이가 그리 지었다더군. 칼은 이름보다 잘 드니 걱정 말게.",
+     "en": "Nasty name, isn't it? Its maker chose it. The blade cuts better than it sounds."
+    },
+    "irons_spellbooks:boreal_blade": {
+     "ko": "북쪽 바람을 담은 칼이라네. 엘리스가 날에 주문을 새겼지. 쇠는 내가 했고.",
+     "en": "A blade holding the north wind. Ellis carved spells into the edge. The iron was mine."
+    },
+    "irons_spellbooks:pyrium_staff": {
+     "ko": "파이리움은 녹는 점이 아주 높네. 내 화로가 사흘을 울었지.",
+     "en": "Pyrium melts very high. My forge wailed for three days."
+    },
+    "irons_spellbooks:keeper_flamberge": {
+     "ko": "물결 날은 상처를 넓히네. 잔인하지만, 싸움을 빨리 끝내 주기도 하지.",
+     "en": "A wavy edge widens wounds. Cruel — but it ends fights faster."
+    }
+   },
+   "again": [
+    {
+     "item": "block_factorys_bosses:knight_sword,block_factorys_bosses:sandworm_gauntlet,mowziesmobs:ice_crystal,block_factorys_bosses:ice_gauntlet,block_factorys_bosses:dragon_bone",
+     "count": 1,
+     "mod": "block_factorys_bosses",
+     "name": {
+      "ko": "2장 보스 재료 아무거나",
+      "en": "any Chapter 2 boss material"
+     }
+    },
+    {
+     "item": "minecraft:diamond",
+     "count": 4
+    },
+    {
+     "item": "minecraft:netherite_ingot",
+     "count": 1
+    }
+   ],
+   "orders": [
+    {
+     "quest": "commission_ch2_1",
+     "optional": false
+    },
+    {
+     "quest": "commission_ch2_2",
+     "optional": false
+    },
+    {
+     "quest": "commission_ch2_3",
+     "optional": false
+    },
+    {
+     "quest": "commission_ch2_4",
+     "optional": false
+    },
+    {
+     "quest": "commission_ch2_5",
+     "optional": false
+    }
+   ]
+  },
+  {
+   "id": "ch3",
+   "chapter": 3,
+   "title": {
+    "ko": "얼어붙은 바다의 쇠",
+    "en": "Iron of the Frozen Sea"
+   },
+   "opens": [
+    "story_3_01"
+   ],
+   "groups": [
+    {
+     "name": {
+      "ko": "다이아몬드 장비",
+      "en": "Diamond gear"
+     },
+     "items": [
+      "wom:diamond_crown",
+      "wom:diamond_armbracelet",
+      "wom:diamond_legtopseal",
+      "wom:diamond_legbottomseal",
+      "wom:diamond_greataxe"
+     ]
+    },
+    {
+     "name": {
+      "ko": "원거리 유니크",
+      "en": "Ranged uniques"
+     },
+     "items": [
+      "miningmaster:air_malachite_bow",
+      "arsenal:unique_longbow_1",
+      "arsenal:unique_heavy_crossbow_1"
+     ]
+    },
+    {
+     "name": {
+      "ko": "마법검",
+      "en": "Spellblades"
+     },
+     "items": [
+      "irons_spellbooks:spellbreaker",
+      "irons_spellbooks:legionnaire_flamberge",
+      "irons_spellbooks:amethyst_rapier"
+     ]
+    }
+   ],
+   "lore": {
+    "wom:diamond_crown": {
+     "ko": "다이아 관일세. 쓰면 고개를 숙이기 어렵지. 그게 좋은 일인지는 모르겠네.",
+     "en": "A diamond crown. Hard to bow your head in it. Whether that's good, I can't say."
+    },
+    "wom:diamond_armbracelet": {
+     "ko": "팔찌라고 얕보지 말게. 화살 하나쯤은 튕겨 내네.",
+     "en": "Don't look down on it for being a bracelet. It will turn an arrow."
+    },
+    "wom:diamond_legtopseal": {
+     "ko": "다리에 두르는 봉인일세. 무엇을 봉하는지는 입은 사람만 알지.",
+     "en": "A seal for the legs. What it seals, only the wearer knows."
+    },
+    "wom:diamond_legbottomseal": {
+     "ko": "발목의 봉인은 가벼워야 하네. 다이아로 깎아 무게를 덜었지.",
+     "en": "An ankle seal has to be light. I cut it from diamond to shed the weight."
+    },
+    "wom:diamond_greataxe": {
+     "ko": "다이아 날은 갈 일이 거의 없네. 대신 한 번 이가 빠지면 나한테 오게.",
+     "en": "A diamond edge barely needs sharpening. But if it ever chips, bring it to me."
+    },
+    "miningmaster:air_malachite_bow": {
+     "ko": "공기 공작석은 바람을 붙잡아 두는 돌일세. 화살이 그 바람을 타고 가지.",
+     "en": "Air malachite holds the wind still. The arrow rides it."
+    },
+    "arsenal:unique_longbow_1": {
+     "ko": "이름 있는 장궁일세. 시위가 우는 소리를 들어 보게. 다른 활과 다르네.",
+     "en": "A named longbow. Listen to the string sing. It's not like other bows."
+    },
+    "arsenal:unique_heavy_crossbow_1": {
+     "ko": "배 위에서 쓰던 쇠뇌라더군. 소금물에 절어도 녹이 슬지 않게 손봤네.",
+     "en": "They say it was used aboard ship. I fixed it so salt water won't rust it."
+    },
+    "irons_spellbooks:spellbreaker": {
+     "ko": "주문을 깨는 칼일세. 엘리스는 이걸 무서워하더군. 그래서 믿을 만하지.",
+     "en": "A blade that breaks spells. Ellis is afraid of it. That's why I trust it."
+    },
+    "irons_spellbooks:legionnaire_flamberge": {
+     "ko": "군단병의 물결 칼일세. 줄을 맞춰 싸우던 이들의 칼이지. 혼자여도 줄을 생각하게.",
+     "en": "A legionnaire's flamberge, a blade for those who fought in line. Even alone, think of the line."
+    },
+    "irons_spellbooks:amethyst_rapier": {
+     "ko": "자수정 세검은 찌르는 칼일세. 크게 휘두르지 말고 한 점만 보게.",
+     "en": "An amethyst rapier is for thrusting. Don't swing wide. Look at one point."
+    }
+   },
+   "again": [
+    {
+     "item": "aquamirae:abyssal_amethyst,fdbosses:lightning_core,block_factorys_bosses:kraken_tooth,fdbosses:fire_and_ice_core,aquamirae:frozen_key,fdbosses:justice_core",
+     "count": 1,
+     "mod": "aquamirae",
+     "name": {
+      "ko": "3장 보스 재료 아무거나",
+      "en": "any Chapter 3 boss material"
+     }
+    },
+    {
+     "item": "minecraft:netherite_ingot",
+     "count": 2
+    }
+   ],
+   "orders": [
+    {
+     "quest": "commission_ch3_1",
+     "optional": false
+    },
+    {
+     "quest": "commission_ch3_2",
+     "optional": false
+    },
+    {
+     "quest": "commission_ch3_3",
+     "optional": false
+    },
+    {
+     "quest": "commission_ch3_4",
+     "optional": false
+    },
+    {
+     "quest": "commission_ch3_5",
+     "optional": false
+    },
+    {
+     "quest": "commission_ch3_6",
+     "optional": false
+    }
+   ]
+  },
   {
    "id": "ch4",
    "chapter": 4,

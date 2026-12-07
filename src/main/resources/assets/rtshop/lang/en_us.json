@@ -2416,7 +2416,7 @@
   "rtshop.loan.rules": "Loaned gear is at full strength only where you fight the boss (the Memory Gate fight · near that boss). It can't be dropped, stored or sold, and goes back when you finish the quest.",
   "rtshop.loan.returned_done": "You returned the loaned %s. Well done!",
   "rtshop.loan.returned": "You gave up the quest, so the loaned %s went back.",
-  "rtshop.loan.returned_hint": "You can buy this gear from the gear merchant, or earn it through Bram the blacksmith's gear commissions (from Chapter 4).",
+  "rtshop.loan.returned_hint": "You can buy this gear from the gear merchant, or earn it through Bram the blacksmith's gear commissions.",
   "rtshop.loan.stray": "Loaned gear that should go back was collected.",
   "rtshop.loan.zone_in": "Boss zone — your loaned gear is at full strength.",
   "rtshop.loan.zone_out": "Outside the boss zone — your loaned gear is only as strong as iron gear.",

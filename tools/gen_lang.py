@@ -2302,7 +2302,7 @@ NEW = {
                        "Loaned gear is at full strength only where you fight the boss (the Memory Gate fight · near that boss). It can't be dropped, stored or sold, and goes back when you finish the quest."),
  "rtshop.loan.returned_done": ("빌린 %s 을(를) 돌려주었습니다. 수고했습니다!", "You returned the loaned %s. Well done!"),
  "rtshop.loan.returned": ("퀘스트를 그만두어 빌린 %s 을(를) 돌려주었습니다.", "You gave up the quest, so the loaned %s went back."),
- "rtshop.loan.returned_hint": ("이 장비는 장비 상인에게서 살 수 있고, 대장장이 브람의 장비 의뢰로도 얻을 수 있습니다 (4장부터).", "You can buy this gear from the gear merchant, or earn it through Bram the blacksmith's gear commissions (from Chapter 4)."),
+ "rtshop.loan.returned_hint": ("이 장비는 장비 상인에게서 살 수 있고, 대장장이 브람의 장비 의뢰로도 얻을 수 있습니다.", "You can buy this gear from the gear merchant, or earn it through Bram the blacksmith's gear commissions."),
  "rtshop.loan.stray": ("돌려줄 대여 장비를 거두었습니다.", "Loaned gear that should go back was collected."),
  "rtshop.loan.zone_in": ("보스 구역 — 대여 장비가 제 힘을 냅니다.", "Boss zone — your loaned gear is at full strength."),
  "rtshop.loan.zone_out": ("보스 구역 밖 — 대여 장비의 힘이 철 장비 정도로 줄었습니다.", "Outside the boss zone — your loaned gear is only as strong as iron gear."),

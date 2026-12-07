@@ -156,6 +156,7 @@ public final class Commissions {
                 write = true;
             }
             if (c.bundles == null) c.bundles = new ArrayList<>();
+            c.bundles.sort(java.util.Comparator.comparingInt(b -> b.chapter));   // 3.99.0: 판을 올려 붙인 묶음도 장 차례대로 (창의 단추 차례)
             c.feePct = Math.max(0, Math.min(100, c.feePct));
             if (write) {
                 try {
