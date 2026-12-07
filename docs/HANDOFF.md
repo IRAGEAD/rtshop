@@ -217,6 +217,21 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(12-07 밤) 3.97.0 — EC-4 대여 장비** (worklist 「EC-4 답」, 작업 가지 v5-next77, 시험 Test397 · ClientSelfTest2 의 툴팁 한 줄, 계획 docs/plan_gear_1207.md 3절 · 고른 것 D 나 · E 없음).
+  **quest/LoanGear**: 표 `config/rtshop/loans.json` (퀘스트 → 직업 swordsman · warrior · tank · archer · mage · default → 아이템 후보, 앞에서부터 있는 첫 것 — 끝은 바닐라).
+  기본 다섯: story_1_21 검은 별(위더) · story_2_18b 재가 될 때까지(애쉬로드, 기억의 문 없음 — 탑에서) · story_3_32 코르넬리아 · story_4_05 네더라이트 괴수 · story_5_08 이그니스.
+  빌려주기: `QuestManager.accept` 끝 → `questStarted` → `issue` (표식 `rtshop_loan` {q 퀘스트 · o 주인 UUID · s 번호 · w 약함 · t 퀘스트 이름}, Unbreakable, HideFlags 4, 이름 `rtshop.loan.name`(italic false)).
+  기록: PlayerPersisted 의 `rtshop_loans` {cur 퀘스트 → 번호 · keep 맡아 둔 장비(가방이 가득 · 쓰러짐) · seen 돌려준 장비 ID(장비 의뢰 목록의 ★)}.
+  약함: 1초마다 `check` 가 `inZone`(그 퀘스트의 KILL 대상의 기억의 문 보스전 안 · 또는 그 대상이 zoneRange 48칸 안에 살아 있음)으로 표식 w 를 고침 →
+  `onAttributes`(ItemAttributeModifierEvent, LOWEST)가 w 이면 공격력 덧셈 ≤ weakAttack 5 · 방어 ≤ weakArmor(발 2 · 다리 5 · 몸 6 · 머리 2) · 공격 속도와 음수는 그대로 · 나머지 이로운 능력치는 뺌 (화면도 같은 표식으로 툴팁에 줄어든 값).
+  묶임: ItemTossEvent 취소+돌려줌 · EntityJoinLevelEvent 의 ItemEntity 취소 · LivingDropsEvent 에서 빼 keep → PlayerRespawnEvent 에 돌려줌 ·
+  창의 칸 감시 `Guard`(ContainerListener — 같은 틱에, 깔때기가 옮기기 전에) + 창 열 때 · 닫을 때 · 1초마다 훑기 (가방 말고 어느 칸이든 → 가방으로) — 상자 · 작업대 칸(가방의 2×2 포함) · 모루 · 화로 · 강화 모루 · 제단 …
+  · AnvilUpdateEvent · GrindstoneEvent 취소 · 액자 · 갑옷 거치대 · 알레이 상호작용 취소 · `ShopData.findSellEntry` -1 · 플레이어 상점 ADD 거절 · `Enhance.enhanceable` false · `MagicGacha.rerollable` false ·
+  `QuestManager.countItems/takeItems` 에서 뺌(납품 안 됨). 남이 가진 대여 장비는 1초 안에 주인에게 (주인이 없으면 사라짐 — 주인은 접속할 때 새 번호로 다시 받고 옛 것은 보이는 대로 거둠).
+  돌려받기: 넘기기(turnIn) · 그만두기(abandon) · 그 밖의 길로 끝난 것은 `check` 가 → `questEnded` (알림 returned_done · returned + 「장비 상인에게서 사거나 곧 장비 의뢰로」).
+  접속: 진행 중인 대여 퀘스트에 장비가 없으면 빌려줌 (3.97.0 전에 받은 퀘스트). OP 명령 `/rtshop loan give <플레이어> <퀘스트>` · `take <플레이어>` · `list <플레이어>`.
+  의뢰서 · 공략 메모 쪽에 「대여 장비: …」 한 줄 (`LoanGear.note`). 안내서 판 32 「대여 장비」(en2/p1341.py). 모드팩에서 표의 첫 후보가 모두 있는지 점검 (Test397 「every loan is the planned gear」).
+  시험: (결과는 아래 줄에)
 - **(12-07 밤) 3.96.0 — FB-1 2단계 연출 · 3단계 돈(이동 상인 호출권 · 순위 보상 · 인챈트 두 칸) · SH-1 대화 카메라와 셰이더 · SH-2 하늘색 번쩍임** (worklist 「12-07 밤 요청」, 작업 가지 v5-next76, 시험 Test396 · ClientCamTest(기본 화면 「plain」 + 셰이더 화면에서 같은 단계), 계획 docs/review_feedback_1207.md · docs/plan_gear_1207.md).
   **대화 연출 (client/TalkStage)**: 모드 OFF · PORTRAIT(가) · PANELS(나) · CAMERA(다). `setup(말하는 사람들, 답이 있나)` — 설정 off → OFF, 멀리서 연 대화 → PORTRAIT, 말하는 NPC 가 둘 이상 → PANELS,
   설정 auto 이고 `TalkCam.start(엔티티)` 가 되면 CAMERA, 아니면 PORTRAIT. 설정 `ClientConfig.talkStage` = auto · nocam · off (대화 상자의 ◎ 단추가 돌림). 초상은 `NpcLookClient.drawGui`(NPC 모습이 있으면) 아니면 `MobPortrait.renderFront`.
