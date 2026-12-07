@@ -179,6 +179,21 @@ public final class GachaConfig {
     public boolean weaponAfterChapter1 = true;
     /** 펫 뽑기의 일반·고급 등급 보상(펫 대신 조각). */
     public static final int[] PET_SHARDS = {2, 5};
+    /**
+     * 3.96.0 (FB-1 메모 13, 사용자 12-07 「보상 크기는 네 추천대로」): 종합 뽑기권 — 주간 순위 1위 보상. 무기 · 펫 · 장신구 가운데 하나가 고르게 나오고
+     * (무기는 이야기 1장 뒤), 희귀 이상이 확정 (등급 → 비율). 야마토는 무기 뽑기에만 있는 등급이라 펫 · 장신구에서는 빠지고 나머지 비율로.
+     */
+    public static final Map<String, Double> GRAND_DEFAULT = defaultGrand();
+    public final Map<String, Double> grand = new LinkedHashMap<>(GRAND_DEFAULT);
+
+    private static Map<String, Double> defaultGrand() {
+        Map<String, Double> m = new LinkedHashMap<>();
+        m.put("rare", 70.0);
+        m.put("epic", 25.0);
+        m.put("legendary", 4.5);
+        m.put("yamato", 0.5);
+        return java.util.Collections.unmodifiableMap(m);
+    }
     public static final int CONFIG_VERSION = 4;
     /** 자동 분류에서 뺄 모드·아이템 (보스 무기 등). */
     public final List<String> excludeMods = new ArrayList<>();
@@ -657,6 +672,7 @@ public final class GachaConfig {
         help.add("등급: common(일반) uncommon(고급) rare(희귀) epic(영웅) legendary(전설) yamato(야마토: 무기 뽑기 전용, 맨 위 등급).");
         help.add("grades: 등급 목록(낮은 것부터). 직접 만든 등급 {id, name, color(RRGGBB), fx(연출 0 일반~5 야마토)} 을 끼워 넣거나, enabled:false 로 등급을 끌 수 있습니다. 편집 창의 [등급] 에서도 고칩니다.");
         help.add("tiers: 뽑기 단계별 등급 확률(비율). 아이템이 하나도 없는 등급은 빼고 나머지 비율로 뽑습니다.");
+        help.add("grand (3.96.0): 종합 뽑기권(주간 순위 1위 보상)의 등급 비율 — 무기 · 펫 · 장신구 가운데 하나가 고르게 나오고, 그 종류에 없는 등급(펫 · 장신구의 야마토)은 빼고 나머지 비율로.");
         help.add("pools: 뽑기 종류별 목록 {item, count, nbt} 또는 {entity} + grade, weight(같은 등급 안에서의 비율).");
         help.add("10회 뽑기의 등급 보장은 없습니다 (3.92.1 — 한 번 뽑기 열 번과 같습니다). shards.dismantle: 등급별 분해 조각 수, shards.tickets: 티켓 한 장과 바꾸는 데 드는 조각 수.");
         help.add("unbreakableFrom: 이 등급 이상으로 뽑은 장비는 내구도가 닳지 않습니다 (기본 epic = 영웅 이상, 빈 값이면 끔).");
@@ -680,6 +696,9 @@ public final class GachaConfig {
             t.add(tr.id, w);
         }
         o.add("tiers", t);
+        JsonObject gr = new JsonObject();
+        for (Map.Entry<String, Double> e : grand.entrySet()) gr.addProperty(e.getKey(), e.getValue());
+        o.add("grand", gr);
         JsonObject sh = new JsonObject();
         JsonObject dm = new JsonObject();
         for (int i = 0; i < GRADES.length; i++) {
@@ -774,6 +793,16 @@ public final class GachaConfig {
                     c.tiers.put(id, tr);
                 }
             }
+        }
+        if (o.has("grand") && o.get("grand").isJsonObject()) {   // 3.96.0: 종합 뽑기권의 등급 비율 (없으면 기본값)
+            c.grand.clear();
+            for (Map.Entry<String, JsonElement> e : o.getAsJsonObject("grand").entrySet()) {
+                double w = e.getValue().getAsDouble();
+                if (w < 0) throw new IllegalArgumentException("종합 뽑기권의 확률은 0 이상이어야 합니다 (" + e.getKey() + ")");
+                if (gradeIndex(e.getKey()) < 0) throw new IllegalArgumentException("종합 뽑기권: 알 수 없는 등급 " + e.getKey());
+                if (w > 0) c.grand.put(e.getKey(), w);
+            }
+            if (c.grand.isEmpty()) c.grand.putAll(GRAND_DEFAULT);
         }
         if (o.has("shards")) {
             JsonObject sh = o.getAsJsonObject("shards");

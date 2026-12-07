@@ -485,6 +485,102 @@ public final class Gacha {
         return got;
     }
 
+    // ------------------------------------------------------------------ 3.96.0 종합 뽑기권 (주간 순위 1위 보상)
+
+    /** 종합 뽑기권의 등급별 실제 확률 — 이 종류에 아이템이 없는 등급(펫 · 장신구의 야마토 등)은 빼고 나머지 비율. */
+    public static double[] grandChances(GachaConfig c, String cat) {
+        double[] out = new double[GachaConfig.GRADES.length];
+        List<List<GachaConfig.Entry>> g = byGrade(c, cat);
+        double sum = 0;
+        for (int i = 0; i < out.length; i++) {
+            Double w = c.grand.get(GachaConfig.GRADES[i]);
+            out[i] = w == null || g.get(i).isEmpty() ? 0 : w;
+            sum += out[i];
+        }
+        for (int i = 0; i < out.length; i++) out[i] = sum <= 0 ? 0 : out[i] / sum;
+        return out;
+    }
+
+    /** 이 사람에게 종합 뽑기권이 고를 수 있는 종류 (무기는 1장 뒤 · 뽑을 것이 있는 종류만). */
+    public static List<String> grandCategories(GachaConfig c, ServerPlayer p) {
+        List<String> out = new ArrayList<>();
+        for (String cat : GachaConfig.CATEGORIES) {
+            if (p != null && lockedFor(p, cat) != null) continue;
+            double sum = 0;
+            for (double w : grandChances(c, cat)) sum += w;
+            if (sum > 0) out.add(cat);
+        }
+        return out;
+    }
+
+    /** 종합 뽑기 한 번 (순수 계산): {종류, 칸}. 뽑을 것이 없으면 null. */
+    public static Object[] pullGrand(GachaConfig c, List<String> cats, RandomSource rng) {
+        if (cats.isEmpty()) return null;
+        String cat = cats.get(rng.nextInt(cats.size()));
+        int gi = pickGrade(grandChances(c, cat), 0, rng);
+        if (gi < 0) return null;
+        List<GachaConfig.Entry> pool = byGrade(c, cat).get(gi);
+        return pool.isEmpty() ? null : new Object[]{cat, pickIn(pool, rng)};
+    }
+
+    /** 점검용: 뽑기 창을 열지 않고 결과만. */
+    public static boolean quietGrandForTest;
+
+    /**
+     * 종합 뽑기권을 썼다: 무기 · 펫 · 장신구 가운데 하나를 희귀 이상으로 뽑아 주고, 뽑기 창의 결과 연출을 연다 (행운 상인 곁이 아니어도 된다).
+     * 뽑은 칸 (실패 null — 그때는 표를 쓰지 않는다).
+     */
+    public static GachaConfig.Entry useGrand(ServerPlayer p) {
+        GachaConfig c = GachaConfig.get();
+        if (c.loadError != null) {
+            com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.gacha.broken").withStyle(ChatFormatting.RED));
+            return null;
+        }
+        if (p.getInventory().getFreeSlot() < 0) {
+            com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.gacha.inventory_full", 1, 0).withStyle(ChatFormatting.RED));
+            return null;
+        }
+        Object[] got = pullGrand(c, grandCategories(c, p), p.getRandom());
+        if (got == null) {
+            com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.gacha.empty").withStyle(ChatFormatting.RED));
+            return null;
+        }
+        String cat = (String) got[0];
+        GachaConfig.Entry e = (GachaConfig.Entry) got[1];
+        GachaData d = GachaData.get(p.server);
+        GachaData.Entry pe = d.of(p.getUUID());
+        pe.pulls.merge(cat + "/grand", 1, Integer::sum);
+        boolean fresh = !isShardEntry(e) && pe.owned.add(e.key());
+        ItemStack s = stackOf(e, cat);
+        if (isShardEntry(e)) giveShards(p, e.count);
+        else give(p, s);
+        pe.history.add(0, e.grade + "|" + cat + "|" + e.key() + "|" + System.currentTimeMillis());
+        while (pe.history.size() > GachaData.HISTORY) pe.history.remove(pe.history.size() - 1);
+        d.dirty();
+        int gIdx = GachaConfig.gradeIndex(e.grade), legendary = GachaConfig.gradeIndex("legendary");
+        if (legendary >= 0 && gIdx >= legendary) {
+            Component name = s.getItem() == ModItems.PET_SUMMON.get() ? petName(e.entity) : s.getHoverName();
+            boolean yamato = gIdx == GachaConfig.yamato();
+            com.rtshop.notice.Notice.broadcast(p.server, Component.translatable(yamato ? "rtshop.gacha.broadcast_yamato" : "rtshop.gacha.broadcast",
+                    p.getDisplayName(), Component.translatable("rtshop.gacha.tier.grand"), name)
+                    .withStyle(yamato ? ChatFormatting.AQUA : ChatFormatting.GOLD), false);
+        }
+        if (!quietGrandForTest) {
+            JsonObject o = view(p);
+            JsonArray res = new JsonArray();
+            JsonObject r = e.toJson();
+            r.addProperty("new", fresh);
+            res.add(r);
+            o.add("results", res);
+            o.addProperty("resultCat", cat);
+            o.addProperty("resultTier", "grand");
+            send(p, GachaPacket.RESULT, o);
+        }
+        com.rtshop.story.ScyllaClues.roll(p, "gacha", "", 1, null);
+        RtShop.LOGGER.info("[rtshop] 종합 뽑기권: {} → {} {} ({})", p.getGameProfile().getName(), cat, e.key(), e.grade);
+        return e;
+    }
+
     public static Component petName(String entity) {
         EntityType<?> t = ForgeRegistries.ENTITY_TYPES.getValue(ResourceLocation.tryParse(entity));
         return t == null ? Component.literal(entity) : t.getDescription();

@@ -423,6 +423,8 @@ public final class QuestManager {
 
     /** 엔티티의 태그에서 NPC 키를 만든다: bank / shop_<id> / quest_<id>. NPC 가 아니면 null. */
     public static String npcKey(Entity e) {
+        // 3.96.0: 이동 상인(호출권으로 부른 임시 상인)은 이야기 · 퀘스트가 없는 상점 — 대화 상자 없이 바로 상점이 열린다
+        if (e.getTags().contains(com.rtshop.shop.TravelMerchant.TAG)) return null;
         for (String tag : e.getTags()) {
             if (tag.equals(ShopServer.BANK_TAG)) {
                 return "bank";

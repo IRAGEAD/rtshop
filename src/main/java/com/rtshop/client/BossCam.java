@@ -37,7 +37,7 @@ public final class BossCam {
     /** 이보다 먼 보스에게는 카메라를 보내지 않는다. */
     private static final double MAX_DISTANCE = 48.0;
 
-    private static Marker cam;
+    private static CamMarker cam;
     private static int bossId = -1;
     private static long startAt;
     private static float seconds;
@@ -66,7 +66,7 @@ public final class BossCam {
         Entity boss = mc.level.getEntity(entityId);
         if (boss == null || boss == mc.player || boss.distanceTo(mc.player) > MAX_DISTANCE) return;
         stop();
-        cam = new Marker(EntityType.MARKER, mc.level);
+        cam = CamMarker.create(mc.level);   // 3.96.0 (SH-2): 눈높이가 플레이어와 같은 표식 — 바꾸는 순간 시점이 천장 · 벽 속으로 튀지 않게
         bossId = entityId;
         style = STYLES.contains(how) ? how : "orbit";
         seconds = duration;
@@ -74,12 +74,12 @@ public final class BossCam {
         startAngle = Math.atan2(mc.player.getZ() - boss.getZ(), mc.player.getX() - boss.getX());
         startsForTest++;
         place(0F);
-        mc.setCameraEntity(cam);
+        cam.take();
     }
 
     public static void stop() {
         Minecraft mc = Minecraft.getInstance();
-        if (cam != null && mc.player != null && mc.getCameraEntity() == cam) mc.setCameraEntity(mc.player);
+        if (cam != null) cam.giveBack();
         cam = null;
         bossId = -1;
     }
@@ -141,17 +141,7 @@ public final class BossCam {
         double dx = look.x - pos.x, dy = look.y - pos.y, dz = look.z - pos.z;
         float yaw = (float) (Mth.atan2(dz, dx) * (180.0 / Math.PI)) - 90F;
         float pitch = (float) -(Mth.atan2(dy, Math.sqrt(dx * dx + dz * dz)) * (180.0 / Math.PI));
-        cam.setPos(pos.x, pos.y, pos.z);
-        cam.xo = pos.x;
-        cam.yo = pos.y;
-        cam.zo = pos.z;
-        cam.xOld = pos.x;
-        cam.yOld = pos.y;
-        cam.zOld = pos.z;
-        cam.setYRot(yaw);
-        cam.setXRot(pitch);
-        cam.yRotO = yaw;
-        cam.xRotO = pitch;
+        cam.put(pos.x, pos.y, pos.z, yaw, pitch);
         lastForTest = pos;
         return true;
     }

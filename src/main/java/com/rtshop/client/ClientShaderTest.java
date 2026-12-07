@@ -357,5 +357,9 @@ final class ClientShaderTest {
             });
             waitTicks(40);   // 사진이 다 써질 때까지
         });
+        // 3.96.0 (SH-1 · SH-2, 사용자 12-07 「대화 카메라가 셰이더와 충돌하지 않고 … 특히 photon」 · 「화면이 잠깐동안 하늘색」): 셰이더를 켠 채로
+        // 낮은 방에서 대화 카메라 · 보스 등장 카메라 · 작업대 장면이 시작 · 끝날 때의 프레임을 잰다 (사진 158_<팩>_*, flash_<팩>_*)
+        for (java.util.function.Consumer<Minecraft> c : ClientCamTest.steps(LABEL)) add(c::accept);
+        add(mc -> waitTicks(40));
     }
 }

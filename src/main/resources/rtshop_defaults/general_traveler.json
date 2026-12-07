@@ -1,0 +1,11 @@
+{
+ "_설명": "잡화점에 덧붙이는 이동 상인 호출권 (3.96.0, FB-1 메모 11 「원격 상점」의 대안 — 사용자 12-07 「네 추천대로」). 마을 밖에서 쓰면 이동 상인이 5분 동안 곁에 와서 음식 · 화살 · 물약 · 소모품을 마을 값 +30% 로 팝니다 (사기만). 마을 안 · 보스 곁 · 레이드 · 기억의 문에서는 쓸 수 없습니다. 설정은 config/rtshop/travel_merchant.json.",
+ "items": [
+  {
+   "item": "rtshop:merchant_call_ticket",
+   "price": 1500,
+   "category": "misc",
+   "sell": false
+  }
+ ]
+}

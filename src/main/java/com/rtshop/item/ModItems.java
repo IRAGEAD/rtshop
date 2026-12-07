@@ -63,6 +63,12 @@ public final class ModItems {
             () -> new ReturnTicketItem(new Item.Properties().stacksTo(16), false));
     public static final RegistryObject<Item> RETURN_TICKET_PLUS = ITEMS.register("return_ticket_plus",
             () -> new ReturnTicketItem(new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.RARE), true));
+    /** 3.96.0 (FB-1 메모 11): 이동 상인 호출권 — 마을 밖에서 쓰면 이동 상인이 5분 동안 곁에 온다 (shop/TravelMerchant). 잡화점 1,500 G. */
+    public static final RegistryObject<Item> MERCHANT_CALL = ITEMS.register("merchant_call_ticket",
+            () -> new MerchantCallItem(new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
+    /** 3.96.0 (FB-1 메모 13): 종합 뽑기권 — 주간 순위 1위 보상. 우클릭하면 무기 · 펫 · 장신구 가운데 하나를 희귀 이상으로 (gacha/Gacha.useGrand). */
+    public static final RegistryObject<Item> GACHA_TICKET_GRAND = ITEMS.register("gacha_ticket_grand",
+            () -> new GrandTicketItem(new Item.Properties().stacksTo(64).rarity(net.minecraft.world.item.Rarity.EPIC)));
     /** 3.84: 성 이동권 — 마을 안에서 성으로 (성 곁이면 분수 광장으로). */
     public static final RegistryObject<Item> CASTLE_PASS = ITEMS.register("castle_pass",
             () -> new TravelTicketItem(new Item.Properties().stacksTo(64), TravelTicketItem.Kind.CASTLE));

@@ -270,6 +270,7 @@ public final class ShopLoader {
             "general+general_revival@1",   // 3.88 (N-17): 잡화점의 부활 회복약 5,000 G
             "food+food_potions@2",   // 3.88 (N-16): 신속의 물약 둘 (이미 있는 물약은 그대로)
             "general+general_retry@1",   // 3.90 (P-4): 잡화점의 보스 재도전권 15,000 G
+            "general+general_traveler@1",   // 3.96.0 (FB-1 메모 11): 잡화점의 이동 상인 호출권 1,500 G
             "blacksmith+blacksmith_rough@1",   // 3.94.3 (SU-1): 장비 상인의 광물 칸에 Spelunkery 의 거친 진사 240 G · 거친 청금석 48 G (64개 납품 뒤 구매)
             "food+food_bnc@1",   // 3.94.10 (BC-1): Brewin' And Chewin' 의 술통 술을 「음료·주류」로 (술집 술처럼, 값은 재료 값 기준)
             "food+food_bnc@2"};   // 3.94.13 (BC-2, 사용자 12-04 11:36 "brewin' and chewin' 모드의 음식들이 상인들에게서 구매와 판매가 모두 막혀"): 술통에서 익히는 음식 · 퐁뒤 냄비 · 그 밖의 B&C 음식
@@ -957,6 +958,11 @@ public final class ShopLoader {
             Restaurant.install(out, server, versionCounter);
         } catch (Throwable t) {
             RtShop.LOGGER.error("[rtshop] 식당 상점을 준비하지 못했습니다", t);
+        }
+        try {
+            TravelMerchant.install(out, versionCounter);   // 3.96.0: 이동 상인 (마을 상점 값 + 웃돈, 식당 값까지 본 뒤)
+        } catch (Throwable t) {
+            RtShop.LOGGER.error("[rtshop] 이동 상인 상점을 준비하지 못했습니다", t);
         }
         try {
             long t0 = System.nanoTime();

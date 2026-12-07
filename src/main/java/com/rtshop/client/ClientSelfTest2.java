@@ -3977,6 +3977,8 @@ final class ClientSelfTest2 {
             o.add("invite", inv);
         }
         return o.toString();
+        // 3.96.0 (SH-1 · SH-2): 낮은 방에서 카메라가 옮겨 가는 순간의 하늘빛 프레임 (대화 카메라 · 보스 등장 · 작업대 장면) — 셰이더 없이
+        for (java.util.function.Consumer<Minecraft> c : ClientCamTest.steps("plain")) add(c::accept);
     }
 
     /** Epic Fight 가 이 아이템에 쓰는 렌더러 (Avalon mesh_item 이면 메쉬가 실제로 읽혔는지도). */

@@ -1236,6 +1236,23 @@ jobs:
           for f in client/crash-reports/*.txt; do [ -f "$f" ] && grep -E "^Description:|^java\.|^net\.|^Caused by|Suspected Mods|Mod File:|Failure message:|Exception message:|^\tat " "$f" | cut -c1-240 | head -n 30; done
           grep -A10 "Loading errors encountered" client/logs/latest.log 2>/dev/null | grep -v "^\s*at " | cut -c1-260 | head -n 16 || true
           grep -q "RESULT: ALL PASS" client/rtshop-clienttest.txt
+      - name: Block scene camera (Cinematic Interactions) — how it moves the camera
+        # 3.96.0 (SH-2): 사용자가 「작업대 등과 상호작용할 때 화면이 잠깐 하늘색」 — 그 장면을 여는 모드가 카메라를 어떻게 옮기는지 (카메라 엔티티를 바꾸는지,
+        # Camera 를 고치는지) 클래스의 메서드 목록과 카메라에 닿는 호출만 적는다 (고칠 곳을 찾으려는 것, 실패해도 다음 단계로)
+        if: always()
+        continue-on-error: true
+        run: |
+          J=$(ls client/mods 2>/dev/null | grep -i cinematic | head -n 1)
+          if [ -z "$J" ]; then echo "no Cinematic Interactions in the pack"; exit 0; fi
+          echo "jar: $J"
+          mkdir -p /tmp/cinej && cd /tmp/cinej && unzip -qo "$GITHUB_WORKSPACE/client/mods/$J" '*.class' 'META-INF/mods.toml' '*.mixins.json' 2>/dev/null || true
+          cat META-INF/mods.toml 2>/dev/null | grep -E "modId|version" | head -n 6
+          for m in *.mixins.json; do [ -f "$m" ] && { echo "== $m"; head -c 1500 "$m"; echo; }; done
+          for c in $(find . -name '*.class' | grep -iE 'camera|scene|station|mixin' | head -n 40); do
+            echo "===== $c"
+            javap -p "$c" 2>/dev/null | head -n 40 | cut -c1-200
+            javap -c -p "$c" 2>/dev/null | grep -E "setCameraEntity|getCameraEntity|Camera\.|net/minecraft/client/Camera|setPosition|move\(|eyeHeight|f_9056|m_9057" | sort | uniq -c | head -n 20 | cut -c1-220
+          done
       - name: Shader pictures (Photon from the pack, through Oculus)
         # 3.64.2: 사용자는 Photon 셰이더로 플레이한다. 화면 점검을 마친 같은 세계에서, 모드팩에 든 셰이더 팩을 Oculus 로 켜고 클라이언트를 한 번 더 띄워
         # 강화 모루의 빛 · 흔적 표시 · 룬 제단의 구슬을 찍는다 (ClientShaderTest, 결과 rtshop-shadertest*.txt, 사진 150_<팩>_*).
