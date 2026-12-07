@@ -1,0 +1,5 @@
+RT Shop client self-test
+PASS  3.94.6 SG-1 no RT Shop event handler or packet task threw during the whole screen test (the safety net caught nothing)  [[]]
+PASS  3.94.8 DC-7 every RT Shop packet sent during the screen test stays under 75% of the vanilla size limits (1 MiB to the client, 32 KiB to the server)  [S2C StoryPacket=195807, S2C EnhancePacket=1743, S2C ItemStatsPacket=690, S2C JobSyncPacket=386, S2C NoticePacket=111, S2C QuestHudPacket=61, C2S UiCommandPacket=23, S2C PvpPacket=4, S2C PartyPacket=3, S2C BalancePacket=3]
+
+RESULT: ALL PASS (2 checks)

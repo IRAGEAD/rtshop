@@ -1,0 +1,7 @@
+RT Shop performance (client)
+mods 211 · render distance 8 · graphics fancy · GL llvmpipe (LLVM 22.1.2, 256 bits) 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 · diorama FANCY gpuBaking true
+PHASE town 10:03:25.959 10:03:57.543 fps avg 2.1 min 1 p10 2 · frames 69 = 2.18 fps · server mspt avg 40.4 max 62.5 · entities 331 · C: 74/5784 D: 8
+PHASE explore 10:03:58.028 10:05:01.666 fps avg 2.9 min 1 p10 2 · frames 182 = 2.86 fps · server mspt avg 33.5 max 76.3 · entities 94 · C: 5/1080 D: 8
+PHASE mobs 10:05:07.612 10:05:37.719 fps avg 2.5 min 2 p10 2 · frames 75 = 2.49 fps · server mspt avg 43.5 max 64.2 · entities 183 · C: 60/5184 D: 8
+
+RESULT: DONE

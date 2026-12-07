@@ -1,0 +1,12 @@
+RT Shop performance (server)
+started 09:57:25.080 · mods 203 · heap after start 2343 MB of 10240 MB
+PHASE warmup 09:57:25.082 09:57:42.387 ticks 300 mspt avg 31.31 p95 70.83 max 847.7
+town: 24 RT Shop NPCs around the spawn point
+PHASE idle 09:57:42.413 09:58:12.383 ticks 600 mspt avg 1.02 p95 2.06 max 3.8 · entities 141 · loaded chunks 2209
+PHASE worldgen 09:58:12.384 09:58:27.417 ticks 0 mspt avg 0.00 p95 0.00 max 0.0 · 196 chunks in 15.0 s = 13.04 chunks/s
+PHASE after-worldgen 09:58:27.417 09:58:37.333 ticks 200 mspt avg 3.30 p95 47.05 max 52.1
+mobs: 150 spawned around the spawn point
+PHASE mobs 09:58:37.414 09:59:07.333 ticks 600 mspt avg 0.71 p95 0.94 max 2.7 · entities 291 · loaded chunks 2209
+heap after GC 1229 MB of 10240 MB
+
+RESULT: DONE

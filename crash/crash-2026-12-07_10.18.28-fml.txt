@@ -1,0 +1,363 @@
+---- Minecraft Crash Report ----
+// Embeddium instance tainted by mods: [entity_texture_features, sodiumoptionsapi, oculus]
+// Please do not reach out for Embeddium support without removing these mods first.
+// -------
+// Everything's going to plan. No, really, that was supposed to happen.
+
+Time: 2026-12-07 10:18:28
+Description: Mod loading error has occurred
+
+java.lang.Exception: Mod Loading has failed
+	at net.minecraftforge.logging.CrashReportExtender.dumpModLoadingCrashReport(CrashReportExtender.java:60) ~[forge-1.20.1-47.4.29-universal.jar%23451!/:?] {re:mixin,re:classloading,pl:mixin:APP:embeddium.mixins.json:core.CrashReportExtenderMixin,pl:mixin:A}
+	at net.minecraftforge.client.loading.ClientModLoader.completeModLoading(ClientModLoader.java:135) ~[forge-1.20.1-47.4.29-universal.jar%23451!/:?] {re:classloading}
+	at net.minecraft.client.Minecraft.lambda$new$4(Minecraft.java:571) ~[client-1.20.1-20230612.114412-srg.jar%23446!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:A}
+	at net.minecraft.Util.m_137521_(Util.java:421) ~[client-1.20.1-20230612.114412-srg.jar%23446!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.thread_priorities.UtilMixin,pl:mixin:APP:kubejs-common.mixins.json:UtilMixin,pl:mixin:APP:DistantHorizons.forge.mixins.json:server.MixinUtilBackgroundThread,pl:mixin:APP:efn.mixins.json:UtilMixin,pl:mixin:A}
+	at net.minecraft.client.Minecraft.lambda$new$5(Minecraft.java:564) ~[client-1.20.1-20230612.114412-srg.jar%23446!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:A}
+	at net.minecraftforge.client.loading.ForgeLoadingOverlay.mdf50d94$lambda$addEventHook$0$0(ForgeLoadingOverlay.java:526) ~[forge-1.20.1-47.4.29-universal.jar%23451!/:?] {re:classloading,re:mixin,pl:mixin:A}
+	at net.minecraftforge.client.loading.ForgeLoadingOverlay.m_88315_(ForgeLoadingOverlay.java:146) ~[forge-1.20.1-47.4.29-universal.jar%23451!/:?] {re:classloading,re:mixin,pl:mixin:A}
+	at net.minecraft.client.renderer.GameRenderer.m_109093_(GameRenderer.java:954) ~[client-1.20.1-20230612.114412-srg.jar%23446!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:vix.mixins.json:MixinGameRenderer,pl:mixin:APP:fdbosses.mixins.json:GameRendererMixin,pl:mixin:APP:illusioner.client.mixins.json:FramePerfGameRendererMixin,pl:mixin:APP:neobackports.mixins.json:client.GameRendererMixin,pl:mixin:APP:diegesis.mixins.json:client.GameRendererMixin,pl:mixin:APP:horsingaround.client.mixins.json:PickMixin,pl:mixin:APP:block_factorys_bosses.mixins.json:client.GameRendererMixin,pl:mixin:APP:block_factorys_bosses.mixins.json:client.GameRendererNightVisionMixin,pl:mixin:APP:mixins.oculus.json:GameRendererAccessor,pl:mixin:APP:mixins.oculus.json:MixinGameRenderer,pl:mixin:APP:mixins.oculus.json:MixinModelViewBobbing,pl:mixin:APP:illusioner.client.mixins.json:CameraFovMixin,pl:mixin:APP:illusioner.client.mixins.json:FrameVerticesMixin,pl:mixin:APP:illusioner.client.mixins.json:GameRendererHandMixin,pl:mixin:APP:illusioner.client.mixins.json:GameRendererLevelProjectionMixin,pl:mixin:APP:illusioner.client.mixins.json:GameRendererPostProcessMixin,pl:mixin:APP:illusioner.client.mixins.json:GameRendererWorldCollapseMixin,pl:mixin:APP:mixins.epicfight.json:client.MixinGameRenderer,pl:mixin:APP:punchy.mixins.json:client.GameRendererMixin,pl:mixin:APP:punchy.mixins.json:client.accessor.ParticleGameRendererAccessor,pl:mixin:APP:fdlib.mixins.json:GameRendererMixin,pl:mixin:APP:ponder-common.mixins.json:client.accessor.GameRendererAccessor,pl:mixin:APP:zeta_forge.mixins.json:client.GameRenderMixin,pl:mixin:APP:diorama.mixins.json:GameRendererMixin,pl:mixin:APP:immediatelyfast-common.mixins.json:core.compat.MixinGameRenderer,pl:mixin:APP:entity_model_features.mixins.json:MixinGameRenderer,pl:mixin:APP:entity_model_features.mixins.json:accessor.Mixin_GuiEntityTester,pl:mixin:APP:entity_texture_features.mixins.json:MixinGameRenderer,pl:mixin:APP:simplebedrockmodel.mixins.json:client.GameRendererMixin,pl:mixin:APP:tacz.mixins.json:client.GameRendererMixin,pl:mixin:APP:lrtactical.mixins.json:client.GameRendererMixin,pl:mixin:APP:mixins.artifacts.common.json:item.wearable.nightvisiongoggles.client.GameRendererMixin,pl:mixin:APP:supplementaries-common.mixins.json:GameRendererMixin,pl:mixin:APP:create.mixins.json:client.GameRendererMixin,pl:mixin:APP:embeddium.mixins.json:features.gui.hooks.console.GameRendererMixin,pl:mixin:APP:illusioner.client.mixins.json:GameRendererCameraViewMixin,pl:mixin:APP:mixins.oculus.json:MixinGameRenderer_NightVisionCompat,pl:mixin:A}
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1146) ~[client-1.20.1-20230612.114412-srg.jar%23446!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:A}
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23446!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:A}
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.29.jar:?] {re:mixin,re:classloading,pl:mixin:APP:cwb.mixins.json:MainMixin,pl:mixin:A}
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?] {}
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?] {}
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?] {}
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?] {re:mixin}
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.29.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.29.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.29.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?] {}
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Render thread
+Suspected Mod: 
+	Accessories (accessories), Version: 1.0.0-beta48+1.20.1
+		Mixin class: io.wispforest.accessories.neoforge.mixin.NeoForgeLoadingOverlayMixin
+		Target: net.minecraftforge.client.loading.ForgeLoadingOverlay
+		at TRANSFORMER/forge@47.4.29/net.minecraftforge.client.loading.ForgeLoadingOverlay.mdf50d94$lambda$addEventHook$0$0(ForgeLoadingOverlay.java:526)
+Stacktrace:
+	at it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap.rehash(Object2ObjectOpenHashMap.java:1275) ~[fastutil-8.5.9.jar%23119!/:?] {re:mixin}
+-- MOD quark --
+Details:
+	Mod File: /home/runner/work/rtshop/rtshop/client/mods/Quark-4.0-462.jar
+	Failure message: Quark (quark) has failed to load correctly
+		java.lang.ArrayIndexOutOfBoundsException: Index 512 out of bounds for length 257
+	Mod Version: 4.0-462
+	Mod Issue URL: https://github.com/VazkiiMods/Quark
+	Exception message: java.lang.ArrayIndexOutOfBoundsException: Index 512 out of bounds for length 257
+Stacktrace:
+	at it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap.rehash(Object2ObjectOpenHashMap.java:1275) ~[fastutil-8.5.9.jar%23119!/:?] {re:mixin}
+	at it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap.insert(Object2ObjectOpenHashMap.java:245) ~[fastutil-8.5.9.jar%23119!/:?] {re:mixin}
+	at it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap.put(Object2ObjectOpenHashMap.java:253) ~[fastutil-8.5.9.jar%23119!/:?] {re:mixin}
+	at org.violetmoon.zetaimplforge.event.ForgeZetaEventBus.subscribeMethod(ForgeZetaEventBus.java:87) ~[Zeta-1.0-31.jar%23445!/:1.0-31] {re:classloading}
+	at org.violetmoon.zeta.event.bus.ZetaEventBus.lambda$subscribe$0(ZetaEventBus.java:60) ~[Zeta-1.0-31.jar%23445!/:1.0-31] {re:mixin,re:classloading}
+	at java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:183) ~[?:?] {}
+	at java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179) ~[?:?] {}
+	at java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:992) ~[?:?] {}
+	at java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509) ~[?:?] {}
+	at java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499) ~[?:?] {}
+	at java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:150) ~[?:?] {}
+	at java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:173) ~[?:?] {}
+	at java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234) ~[?:?] {}
+	at java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596) ~[?:?] {}
+	at org.violetmoon.zeta.event.bus.ZetaEventBus.subscribe(ZetaEventBus.java:60) ~[Zeta-1.0-31.jar%23445!/:1.0-31] {re:mixin,re:classloading}
+	at org.violetmoon.zeta.module.ZetaModuleManager.constructAndSetup(ZetaModuleManager.java:155) ~[Zeta-1.0-31.jar%23445!/:1.0-31] {re:mixin,re:classloading}
+	at org.violetmoon.zeta.module.ZetaModuleManager.load(ZetaModuleManager.java:121) ~[Zeta-1.0-31.jar%23445!/:1.0-31] {re:mixin,re:classloading}
+	at org.violetmoon.zeta.Zeta.loadModules(Zeta.java:140) ~[Zeta-1.0-31.jar%23445!/:1.0-31] {re:mixin,re:classloading}
+	at org.violetmoon.quark.base.proxy.CommonProxy.start(CommonProxy.java:82) ~[Quark-4.0-462.jar%23402!/:4.0-462] {re:classloading}
+	at org.violetmoon.quark.base.proxy.ClientProxy.start(ClientProxy.java:55) ~[Quark-4.0-462.jar%23402!/:4.0-462] {re:classloading}
+	at org.violetmoon.quark.base.Quark.<init>(Quark.java:53) ~[Quark-4.0-462.jar%23402!/:4.0-462] {re:mixin,re:classloading}
+	at jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method) ~[?:?] {}
+	at jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77) ~[?:?] {}
+	at jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45) ~[?:?] {}
+	at java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500) ~[?:?] {}
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:481) ~[?:?] {}
+	at net.minecraftforge.fml.javafmlmod.FMLModContainer.constructMod(FMLModContainer.java:77) ~[javafmllanguage-1.20.1-47.4.29.jar%23448!/:?] {}
+	at net.minecraftforge.fml.ModContainer.lambda$buildTransitionHandler$5(ModContainer.java:126) ~[fmlcore-1.20.1-47.4.29.jar%23447!/:?] {re:mixin}
+	at java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncRun.exec(CompletableFuture.java:1796) ~[?:?] {}
+	at java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655) ~[?:?] {re:mixin,re:computing_frames}
+	at java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622) ~[?:?] {re:mixin,re:computing_frames}
+	at java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165) ~[?:?] {re:mixin}
+
+
+-- System Details --
+Details:
+	Minecraft Version: 1.20.1
+	Minecraft Version ID: 1.20.1
+	Operating System: Linux (amd64) version 7.0.0-1018-aws
+	Java Version: 17.0.21.1, Eclipse Adoptium
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Eclipse Adoptium
+	Memory: 1548778880 bytes (1477 MiB) / 3686793216 bytes (3516 MiB) up to 6442450944 bytes (6144 MiB)
+	CPUs: 4
+	Processor Vendor: GenuineIntel
+	Processor Name: Intel(R) Xeon(R) 6975P-C
+	Identifier: Intel64 Family 6 Model 173 Stepping 1
+	Microarchitecture: unknown
+	Frequency (GHz): -0.00
+	Number of physical packages: 1
+	Number of physical CPUs: 2
+	Number of logical CPUs: 4
+	Graphics card #0 name: 82371AB/EB/MB PIIX4 ACPI
+	Graphics card #0 vendor: Intel Corporation (0x8086)
+	Graphics card #0 VRAM (MB): 0.00
+	Graphics card #0 deviceId: 0x7113
+	Graphics card #0 versionInfo: unknown
+	Graphics card #1 name: Device
+	Graphics card #1 vendor: Amazon.com, Inc. (0x1d0f)
+	Graphics card #1 VRAM (MB): 4.00
+	Graphics card #1 deviceId: 0x1111
+	Graphics card #1 versionInfo: unknown
+	Virtual memory max (MB): 7850.35
+	Virtual memory used (MB): 9752.32
+	Swap memory total (MB): 0.00
+	Swap memory used (MB): 0.00
+	JVM Flags: 1 total; -Xmx6G
+	ModLauncher: 10.0.9+10.0.9+main.dcd20f30
+	ModLauncher launch target: forgeclient
+	ModLauncher naming: srg
+	ModLauncher services: 
+		mixin-0.8.5.jar mixin PLUGINSERVICE 
+		eventbus-6.2.33.jar eventbus PLUGINSERVICE 
+		fmlloader-1.20.1-47.4.29.jar slf4jfixer PLUGINSERVICE 
+		fmlloader-1.20.1-47.4.29.jar object_holder_definalize PLUGINSERVICE 
+		fmlloader-1.20.1-47.4.29.jar runtime_enum_extender PLUGINSERVICE 
+		fmlloader-1.20.1-47.4.29.jar capability_token_subclass PLUGINSERVICE 
+		accesstransformers-8.0.4.jar accesstransformer PLUGINSERVICE 
+		fmlloader-1.20.1-47.4.29.jar runtimedistcleaner PLUGINSERVICE 
+		modlauncher-10.0.9.jar mixin TRANSFORMATIONSERVICE 
+		modlauncher-10.0.9.jar fml TRANSFORMATIONSERVICE 
+	FML Language Providers: 
+		minecraft@1.0
+		kotlinforforge@4.13.0
+		javafml@null
+		__fabric_loader_bootstrap@2.6.0+0.15.0+1.20.1
+		lowcodefml@null
+	Mod List: 
+		YungsBetterDungeons-1.20-Forge-4.0.4.jar          |YUNG's Better Dungeons        |betterdungeons                |1.20-Forge-4.0.4    |COMMON_SET|Manifest: NOSIGNATURE
+		tiny-multiblock-lib-forge-1.20.1-4.0.0.jar        |Tiny Multiblock Lib           |tinymultiblocklib             |4.0.0               |COMMON_SET|Manifest: NOSIGNATURE
+		player-animation-lib-forge-1.0.2-rc1+1.20.jar     |Player Animator               |playeranimator                |1.0.2-rc1+1.20      |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-rendering-fluids-v1-3.0.28+4ac5e37a77.jar  |Fabric Rendering Fluids (v1)  |fabric_rendering_fluids_v1    |3.0.28+4ac5e37a77   |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-models-v0-0.4.2+7c3892a477.jar             |Fabric Models (v0)            |fabric_models_v0              |0.4.2+7c3892a477    |COMMON_SET|Manifest: NOSIGNATURE
+		BetterNether-20.0.13-forge.jar                    |Better Nether                 |betternether                  |20.0.13             |COMMON_SET|Manifest: NOSIGNATURE
+		selling_bin-1.4.3-FORGE-1.20.1.jar                |wd's Selling Bin              |selling_bin                   |1.4.3-FORGE-1.20.1  |COMMON_SET|Manifest: NOSIGNATURE
+		NeoBackports-1.4.2.jar                            |NeoBackports                  |neobackports                  |1.4.2               |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-convention-tags-v1-1.5.5+fa3d1c0177.jar    |Fabric Convention Tags        |fabric_convention_tags_v1     |1.5.5+fa3d1c0177    |COMMON_SET|Manifest: NOSIGNATURE
+		modernfix-forge-5.28.9-mc1.20.1.jar               |ModernFix                     |modernfix                     |5.28.9+mc1.20.1     |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-command-api-v1-1.2.34+f71b366f77.jar       |Fabric Command API (v1)       |fabric_command_api_v1         |1.2.34+f71b366f77   |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-block-view-api-v2-1.0.1+0767707077.jar     |Fabric BlockView API (v2)     |fabric_block_view_api_v2      |1.0.1+0767707077    |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-command-api-v2-2.2.13+561530ec77.jar       |Fabric Command API (v2)       |fabric_command_api_v2         |2.2.13+561530ec77   |COMMON_SET|Manifest: NOSIGNATURE
+		YungsApi-1.20-Forge-4.0.6.jar                     |YUNG's API                    |yungsapi                      |1.20-Forge-4.0.6    |COMMON_SET|Manifest: NOSIGNATURE
+		VIX-1.20-1.3.6-all.jar                            |VIX                           |vix                           |1.20-1.3.6          |COMMON_SET|Manifest: NOSIGNATURE
+		tiny-config-3.1.0+1.20.1-forge.jar                |Tiny Config                   |tiny_config                   |3.1.0               |COMMON_SET|Manifest: NOSIGNATURE
+		diegesis-forge-1.20.1-1.0.0-beta.19.4.jar         |Diegesis                      |diegesis                      |1.0.0-beta.19.4     |COMMON_SET|Manifest: NOSIGNATURE
+		horsing-around-forge-0.8.0-1.20.1.jar             |Horsing Around                |horsingaround                 |0.8.0+1.20.1        |COMMON_SET|Manifest: NOSIGNATURE
+		fdbosses-3.2-1.20.1.jar                           |Qliphoth Awakening            |fdbosses                      |3.2                 |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-screen-api-v1-2.0.8+45a670a577.jar         |Fabric Screen API (v1)        |fabric_screen_api_v1          |2.0.8+45a670a577    |COMMON_SET|Manifest: NOSIGNATURE
+		spelunkery-1.20.1-0.3.16-forge.jar                |Spelunkery                    |spelunkery                    |1.20.1-0.3.16       |COMMON_SET|Manifest: NOSIGNATURE
+		cloth-config-11.1.136-forge.jar                   |Cloth Config v10 API          |cloth_config                  |11.1.136            |COMMON_SET|Manifest: NOSIGNATURE
+		enderdragonplus-1.20.1-forge-0.3.jar              |Ender Dragon Plus             |enderdragonplus               |0.3                 |COMMON_SET|Manifest: NOSIGNATURE
+		embeddium-0.3.31+mc1.20.1.jar                     |Embeddium                     |embeddium                     |0.3.31+mc1.20.1     |COMMON_SET|Manifest: NOSIGNATURE
+		jauml-forge-1.20.1-3.0.0.jar                      |Jauml                         |jauml                         |3.0.0               |COMMON_SET|Manifest: NOSIGNATURE
+		handcrafted-forge-1.20.1-3.0.6.jar                |Handcrafted                   |handcrafted                   |3.0.6               |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-game-rule-api-v1-1.0.40+683d4da877.jar     |Fabric Game Rule API (v1)     |fabric_game_rule_api_v1       |1.0.40+683d4da877   |COMMON_SET|Manifest: NOSIGNATURE
+		block_factorys_bosses-2.1.2-forge-1.20.1.jar      |Bosses'Rise                   |block_factorys_bosses         |2.1.2               |COMMON_SET|Manifest: NOSIGNATURE
+		MaFgLib-0.1.14-mc1.20.1.jar                       |MaFgLib                       |mafglib                       |0.1.14-mc1.20.1     |COMMON_SET|Manifest: NOSIGNATURE
+		wdUtils-2.1-FORGE-1.20.1.jar                      |wd's Utils                    |wdutils                       |1.9.3-FORGE-1.20.1  |COMMON_SET|Manifest: NOSIGNATURE
+		curios-forge-5.14.1+1.20.1.jar                    |Curios API                    |curios                        |5.14.1+1.20.1       |COMMON_SET|Manifest: NOSIGNATURE
+		oculus-mc1.20.1-1.8.0.jar                         |Oculus                        |oculus                        |1.8.0               |COMMON_SET|Manifest: NOSIGNATURE
+		ExtraLib-3.3.1-1.20.1-Forge.jar                   |ExtraLib                      |extralib                      |3.3.1               |COMMON_SET|Manifest: NOSIGNATURE
+		the-illusioner-1.2.0-1.20.1-forge.jar             |The Illusioner                |illusioner                    |1.2.0+1.20.1-forge  |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-entity-events-v1-1.6.0+6274ab9d77.jar      |Fabric Entity Events (v1)     |fabric_entity_events_v1       |1.6.0+6274ab9d77    |COMMON_SET|Manifest: NOSIGNATURE
+		accessories-neoforge-1.0.0-beta.48+1.20.1.jar     |Accessories                   |accessories                   |1.0.0-beta48+1.20.1 |COMMON_SET|Manifest: NOSIGNATURE
+		e4mc-forge-6.2.3.jar                              |e4mc                          |e4mc                          |6.2.3               |COMMON_SET|Manifest: NOSIGNATURE
+		conditional-mixin-forge-0.6.4.jar                 |conditional mixin             |conditional_mixin             |0.6.4               |COMMON_SET|Manifest: NOSIGNATURE
+		libtooltips-2.3.2-FORGE-1.20.1.jar                |wd's Tooltips Library         |libtooltips                   |2.3.2-FORGE-1.20.1  |COMMON_SET|Manifest: NOSIGNATURE
+		TRansition-1.0.28-1.20.1-forge-SNAPSHOT.jar       |TRansition                    |transition                    |1.0.28              |COMMON_SET|Manifest: NOSIGNATURE
+		cwb-5.0.0+1.20.0.forge.jar                        |Cubes Without Borders         |cwb                           |5.0.0+1.20.0.forge  |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-rendering-data-attachment-v1-0.3.37+a6081af|Fabric Rendering Data Attachme|fabric_rendering_data_attachme|0.3.37+a6081afc77   |COMMON_SET|Manifest: NOSIGNATURE
+		better_farming_plus-forge-1.20.1-1.0.0.jar        |Better Farming++              |better_farming_plus           |1.0.0               |COMMON_SET|Manifest: NOSIGNATURE
+		minevegas-casino-neoforge-1.20.1-1.1.2.jar        |MineVegas Casino              |roulettecasino                |1.1.2               |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-client-tags-api-v1-1.1.2+5d6761b877.jar    |Fabric Client Tags            |fabric_client_tags_api_v1     |1.1.2+5d6761b877    |COMMON_SET|Manifest: NOSIGNATURE
+		BorderlessWindow-1.20-1.6.0.jar                   |Borderless Window             |borderlesswindow              |1.20-1.6.0          |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-dimensions-v1-2.1.54+8005d10d77.jar        |Fabric Dimensions API (v1)    |fabric_dimensions_v1          |2.1.54+8005d10d77   |COMMON_SET|Manifest: NOSIGNATURE
+		spell_engine-forge-1.10.10+1.20.1.jar             |Spell Engine                  |spell_engine                  |1.10.10+1.20.1      |COMMON_SET|Manifest: NOSIGNATURE
+		puffish_skills-0.19.2-1.20-forge.jar              |Pufferfish's Skills           |puffish_skills                |0.19.2              |COMMON_SET|Manifest: NOSIGNATURE
+		mowziesmobs-1.8.2.jar                             |Mowzie's Mobs                 |mowziesmobs                   |1.8.2               |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-model-loading-api-v1-1.0.3+6274ab9d77.jar  |Fabric Model Loading API (v1) |fabric_model_loading_api_v1   |1.0.3+6274ab9d77    |COMMON_SET|Manifest: NOSIGNATURE
+		jei-1.20.1-forge-15.56.0.205.jar                  |Just Enough Items             |jei                           |15.56.0.205         |COMMON_SET|Manifest: NOSIGNATURE
+		irons_lib-1.20.1-2.4.0.jar                        |Iron's Lib                    |irons_lib                     |1.20.1-2.4.0        |COMMON_SET|Manifest: NOSIGNATURE
+		EF_Knuckles_extended_20.1.jar                     |EF_weapon_extanded            |ef_weapon_extended            |1.0.0               |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-screen-handler-api-v1-1.3.30+561530ec77.jar|Fabric Screen Handler API (v1)|fabric_screen_handler_api_v1  |1.3.30+561530ec77   |COMMON_SET|Manifest: NOSIGNATURE
+		caelus-forge-3.2.0+1.20.1.jar                     |Caelus API                    |caelus                        |3.2.0+1.20.1        |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-rendering-v1-3.0.8+66e9a48f77.jar          |Fabric Rendering (v1)         |fabric_rendering_v1           |3.0.8+66e9a48f77    |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-renderer-indigo-1.5.2+b5b2da4177.jar       |Fabric Renderer - Indigo      |fabric_renderer_indigo        |1.5.2+b5b2da4177    |COMMON_SET|Manifest: NOSIGNATURE
+		epic-fight-20.14.17-mc1.20.1-forge.jar            |Epic Fight                    |epicfight                     |20.14.17            |COMMON_SET|Manifest: NOSIGNATURE
+		WeaponsOfMiracles-2.0.171-mc1.20.1-forge.jar      |Weapons of miracle            |wom                           |2.0.171             |COMMON_SET|Manifest: NOSIGNATURE
+		integrated_api-forge-1.20.1-1.10.0.jar            |Integrated API                |integrated_api                |1.10.0              |COMMON_SET|Manifest: NOSIGNATURE
+		skill_tree-forge-1.6.2+1.20.1.jar                 |Skill Tree (RPG Series)       |skill_tree_rpgs               |1.6.2               |COMMON_SET|Manifest: NOSIGNATURE
+		Rain should extinguish campfires-forge-1.20.1-2.0.|Rain should extinguish campfir|rsec                          |2.0.0               |COMMON_SET|Manifest: NOSIGNATURE
+		shield_api-forge-2.2.0+1.20.1.jar                 |ShieldAPI                     |shield_api                    |2.2.0+1.20.1        |COMMON_SET|Manifest: NOSIGNATURE
+		paladins-forge-3.1.3+1.20.1.jar                   |Paladins & Priests (RPG Series|paladins                      |3.1.3               |COMMON_SET|Manifest: NOSIGNATURE
+		witherreincarnated-1.20.1-1.0.5.jar               |Wither Reincarnated           |witherreincarnated            |1.0.5               |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-particles-v1-1.1.2+78e1ecb877.jar          |Fabric Particles (v1)         |fabric_particles_v1           |1.1.2+78e1ecb877    |COMMON_SET|Manifest: NOSIGNATURE
+		forge-1.20.1-47.4.29-universal.jar                |Forge                         |forge                         |47.4.29             |COMMON_SET|Manifest: NOSIGNATURE
+		Cinematic Interaction-Forge-1.20.1-0.18.30.jar    |Cinematic Interactions        |cinematic                     |0.18.30             |COMMON_SET|Manifest: NOSIGNATURE
+		idas_forge-1.13.0+1.20.1.jar                      |Integrated Dungeons and Struct|idas                          |1.13.0+1.20.1       |COMMON_SET|Manifest: NOSIGNATURE
+		client-1.20.1-20230612.114412-srg.jar             |Minecraft                     |minecraft                     |1.20.1              |COMMON_SET|Manifest: a1:d4:5e:04:4f:d3:d6:e0:7b:37:97:cf:77:b0:de:ad:4a:47:ce:8c:96:49:5f:0a:cf:8c:ae:b2:6d:4b:8a:3f
+		rpg_companions_tiny_dragons-0.0.5-forge-1.20.1.jar|RPG Companions: Tiny Dragons  |rpg_companions_tiny_dragons   |0.0.5               |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-api-base-0.4.31+ef105b4977.jar             |Fabric API Base               |fabric_api_base               |0.4.31+ef105b4977   |COMMON_SET|Manifest: NOSIGNATURE
+		bettercombat-forge-1.9.0+1.20.1.jar               |Better Combat                 |bettercombat                  |1.9.0+1.20.1        |COMMON_SET|Manifest: NOSIGNATURE
+		punchy-3.2b-forge-1.20.1.jar                      |Punchy                        |punchy                        |3.2b                |COMMON_SET|Manifest: NOSIGNATURE
+		fdlib-1.0.9-1.20.1.jar                            |FDLib                         |fdlib                         |1.0.9               |COMMON_SET|Manifest: NOSIGNATURE
+		dodge_parry_reward-1.20.1forge-20.14.3.jar        |Dodge Parry Reward            |dodge_parry_reward            |20.14.3             |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-block-api-v1-1.0.11+0e6cb7f777.jar         |Fabric Block API (v1)         |fabric_block_api_v1           |1.0.11+0e6cb7f777   |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-resource-conditions-api-v1-2.3.8+9e342fc177|Fabric Resource Conditions API|fabric_resource_conditions_api|2.3.8+9e342fc177    |COMMON_SET|Manifest: NOSIGNATURE
+		kffmod-4.13.0.jar                                 |Kotlin For Forge              |kotlinforforge                |4.13.0              |COMMON_SET|Manifest: NOSIGNATURE
+		flywheel-forge-1.20.1-1.0.5.jar                   |Flywheel                      |flywheel                      |1.0.5               |COMMON_SET|Manifest: NOSIGNATURE
+		Ponder-Forge-1.20.1-1.0.91.jar                    |Ponder                        |ponder                        |1.0.91              |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-item-group-api-v1-4.0.12+c9161c2d77.jar    |Fabric Item Group API (v1)    |fabric_item_group_api_v1      |4.0.12+c9161c2d77   |COMMON_SET|Manifest: NOSIGNATURE
+		Zeta-1.0-31.jar                                   |Zeta                          |zeta                          |1.0-31              |COMMON_SET|Manifest: NOSIGNATURE
+		diorama-0.12.0-forge-1.20.1.jar                   |Diorama                       |diorama                       |0.12.0+forge-1.20.1 |COMMON_SET|Manifest: NOSIGNATURE
+		entityculling-forge-1.12.2-mc1.20.1.jar           |EntityCulling                 |entityculling                 |1.12.2              |COMMON_SET|Manifest: NOSIGNATURE
+		Fancy-Trail-1.2.7-1.20.1-all.jar                  |Fancy Trail                   |fancy_trail                   |1.2.7               |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-registry-sync-v0-2.3.3+1c0ea72177.jar      |Fabric Registry Sync (v0)     |fabric_registry_sync_v0       |2.3.3+1c0ea72177    |COMMON_SET|Manifest: NOSIGNATURE
+		ImmediatelyFast-Forge-1.5.5+1.20.4.jar            |ImmediatelyFast               |immediatelyfast               |1.5.5+1.20.4        |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-recipe-api-v1-1.0.21+514a076577.jar        |Fabric Recipe API (v1)        |fabric_recipe_api_v1          |1.0.21+514a076577   |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-object-builder-api-v1-11.1.3+2174fc8477.jar|Fabric Object Builder API (v1)|fabric_object_builder_api_v1  |11.1.3+2174fc8477   |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-sound-api-v1-1.0.13+4f23bd8477.jar         |Fabric Sound API (v1)         |fabric_sound_api_v1           |1.0.13+4f23bd8477   |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-message-api-v1-5.1.9+52cc178c77.jar        |Fabric Message API (v1)       |fabric_message_api_v1         |5.1.9+52cc178c77    |COMMON_SET|Manifest: NOSIGNATURE
+		epicfight-extra-1.2.1-mc1.20.1-forge-all.jar      |Epic Fight Extra              |epicfightx                    |1.2.1               |COMMON_SET|Manifest: NOSIGNATURE
+		armor_model_api-forge-1.0.0+1.20.1.jar            |Armor Model API               |armor_model_api               |1.0.0+1.20.1        |COMMON_SET|Manifest: NOSIGNATURE
+		aquamirae-forge-1.20.1-6.4.0.jar                  |Aquamirae                     |aquamirae                     |6.4.0               |COMMON_SET|Manifest: NOSIGNATURE
+		cristellib-1.1.6-forge.jar                        |Cristel Lib                   |cristellib                    |1.1.6               |COMMON_SET|Manifest: NOSIGNATURE
+		fancytabsections-6.3-FORGE-1.20.1.jar             |Fancy Tab Sections            |fancytabsections              |6.3-FORGE-1.20.1    |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-renderer-api-v1-3.2.1+cf68abbe77.jar       |Fabric Renderer API (v1)      |fabric_renderer_api_v1        |3.2.1+cf68abbe77    |COMMON_SET|Manifest: NOSIGNATURE
+		epic-fight-invincible-lib-20.14.8.2-mc1.20.1-forge|Epic Fight - Invincible       |invincible                    |20.14.8.2           |COMMON_SET|Manifest: NOSIGNATURE
+		efdualwield-expansion-1.0.1.jar                   |Epic Fight | Dual Wield Expans|efdualwield_expansion         |1.0.1               |COMMON_SET|Manifest: NOSIGNATURE
+		geckolib-forge-1.20.1-4.8.6.jar                   |GeckoLib 4                    |geckolib                      |4.8.6               |COMMON_SET|Manifest: NOSIGNATURE
+		spmovesets-1.20.1-2.0-SU.jar                      |SPMovesets                    |spmovesets                    |2.0-SU              |COMMON_SET|Manifest: NOSIGNATURE
+		kaleidoscope_immersiveEating-forge1.20.1-1.5.3.jar|Kaleidoscope: ImmersiveEating |food                          |1.5.3               |COMMON_SET|Manifest: NOSIGNATURE
+		rogues-forge-3.1.3+1.20.1.jar                     |Rogues & Warriors (RPG Series)|rogues                        |3.1.3               |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-item-api-v1-2.1.28+4d0bbcfa77.jar          |Fabric Item API (v1)          |fabric_item_api_v1            |2.1.28+4d0bbcfa77   |COMMON_SET|Manifest: NOSIGNATURE
+		rtshop-forge-1.20.1-3.95.0.jar                    |RT Shop                       |rtshop                        |3.95.0              |COMMON_SET|Manifest: NOSIGNATURE
+		kaleidoscopetavern-1.2.0-forge+mc1.20.1.jar       |Kaleidoscope Tavern           |kaleidoscope_tavern           |1.2.0-forge+mc1.20.1|COMMON_SET|Manifest: NOSIGNATURE
+		studious-keybinds-forge-1.20.1-1.0.10-beta.1.jar  |Studious Keybinds             |studiouskeybinds              |1.0.10-beta.1       |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-data-attachment-api-v1-1.0.0+30ef839e77.jar|Fabric Data Attachment API (v1|fabric_data_attachment_api_v1 |1.0.0+30ef839e77    |COMMON_SET|Manifest: NOSIGNATURE
+		WunderLib-20.0.1.jar                              |WunderLib                     |wunderlib                     |20.0.1              |COMMON_SET|Manifest: NOSIGNATURE
+		sodiumoptionsapi-forge-1.0.10-1.20.1.jar          |Sodium Options API            |sodiumoptionsapi              |1.0.10              |COMMON_SET|Manifest: NOSIGNATURE
+		fzzy_config-0.7.7+1.20.1+forge.jar                |Fzzy Config                   |fzzy_config                   |0.7.7+1.20.1+forge  |COMMON_SET|Manifest: NOSIGNATURE
+		BCLib-20.0.16-forge.jar                           |BCLib                         |bclib                         |20.0.16             |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-api-0.92.2+1.11.12+1.20.1.jar              |Forgified Fabric API          |fabric_api                    |0.92.2+1.11.12+1.20.|COMMON_SET|Manifest: NOSIGNATURE
+		fabric-content-registries-v0-4.0.11+a670df1e77.jar|Fabric Content Registries (v0)|fabric_content_registries_v0  |4.0.11+a670df1e77   |COMMON_SET|Manifest: NOSIGNATURE
+		sodiumdynamiclights-forge-1.0.10-1.20.1.jar       |Sodium Dynamic Lights         |sodiumdynamiclights           |1.0.9               |COMMON_SET|Manifest: NOSIGNATURE
+		FarmersDelight-1.20.1-1.3.4.jar                   |Farmer's Delight              |farmersdelight                |1.20.1-1.3.4        |COMMON_SET|Manifest: NOSIGNATURE
+		entity_model_features-3.3.12-1.20.1-forge.jar     |Entity Model Features         |entity_model_features         |3.3.12              |COMMON_SET|Manifest: NOSIGNATURE
+		emf_compat_core_forge_1.20.1_2.4.0.jar            |EMF Compat: Core              |emf_compat_core               |2.4.0               |COMMON_SET|Manifest: NOSIGNATURE
+		touch_n_motion_forge_1.20.1_1.0.5.jar             |Touch'n Motion                |touch_n_motion                |1.0.5               |COMMON_SET|Manifest: NOSIGNATURE
+		starcatcher-3.3.10-FORGE-1.20.1.jar               |starcatcher                   |starcatcher                   |3.3.10-FORGE-1.20.1 |COMMON_SET|Manifest: NOSIGNATURE
+		ExtraQuests-2.0.2-1.20.1-Forge.jar                |ExtraQuests [FTB Quests]      |extraquests                   |2.0.2               |COMMON_SET|Manifest: NOSIGNATURE
+		entity_texture_features-7.2.7-1.20.1-forge.jar    |Entity Texture Features       |entity_texture_features       |7.2.7               |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-api-lookup-api-v1-1.6.36+67f9824077.jar    |Fabric API Lookup API (v1)    |fabric_api_lookup_api_v1      |1.6.36+67f9824077   |COMMON_SET|Manifest: NOSIGNATURE
+		reincarnated_x_epicfight-1.0.0-forge-1.20.1.jar   |Reincarnated X EpicFight      |reincarnated_x_epicfight      |1.0.0               |COMMON_SET|Manifest: NOSIGNATURE
+		Chunky-1.3.146.jar                                |Chunky                        |chunky                        |1.3.146             |COMMON_SET|Manifest: NOSIGNATURE
+		weatherglass-0.6.2-1.20.1-forge.jar               |Weather Glass                 |weatherglass                  |0.6.2+1.20.1-forge  |COMMON_SET|Manifest: NOSIGNATURE
+		lionfishapi-3.0.jar                               |LionfishAPI                   |lionfishapi                   |3.0                 |COMMON_SET|Manifest: NOSIGNATURE
+		spell_power-forge-1.6.1+1.20.1.jar                |Spell Power Attribute         |spell_power                   |1.6.1+1.20.1        |COMMON_SET|Manifest: NOSIGNATURE
+		L_Enders_Cataclysm-3.31.jar                       |cataclysm                     |cataclysm                     |3.31                |COMMON_SET|Manifest: NOSIGNATURE
+		Patchouli-1.20.1-85-FORGE.jar                     |Patchouli                     |patchouli                     |1.20.1-85-FORGE     |COMMON_SET|Manifest: NOSIGNATURE
+		simplebedrockmodel-2.6.3-forge-mc1.20.1.jar       |SimpleBedrockModel            |simplebedrockmodel            |2.6.3-forge-mc1.20.1|COMMON_SET|Manifest: NOSIGNATURE
+		CerbonsAPI-Forge-1.20.1-1.1.0.jar                 |Cerbons API                   |cerbons_api                   |1.1.0               |COMMON_SET|Manifest: NOSIGNATURE
+		simplehats-forge-1.20.1-0.4.0a.jar                |SimpleHats                    |simplehats                    |0.4.0a              |COMMON_SET|Manifest: NOSIGNATURE
+		resourcefullib-forge-1.20.1-2.1.29.jar            |Resourceful Lib               |resourcefullib                |2.1.29              |COMMON_SET|Manifest: NOSIGNATURE
+		fantasy-2.3.3-1.20.1-forge.jar                    |Fantasy Mounts                |fantasymounts                 |2.3.3+1.20.1-forge  |COMMON_SET|Manifest: NOSIGNATURE
+		architectury-9.2.14-forge.jar                     |Architectury                  |architectury                  |9.2.14              |COMMON_SET|Manifest: NOSIGNATURE
+		adorablehamsterpets-3.7.0-1.20.1+forge.jar        |Adorable Hamster Pets         |adorablehamsterpets           |3.7.0-1.20.1+forge  |COMMON_SET|Manifest: NOSIGNATURE
+		SpiralAbyss-forge-1.20.1-1.0.8.jar                |SpiralAbyss                   |spiral_abyss                  |1.0.8               |COMMON_SET|Manifest: NOSIGNATURE
+		ftb-library-forge-2001.2.13.jar                   |FTB Library                   |ftblibrary                    |2001.2.13           |COMMON_SET|Manifest: NOSIGNATURE
+		letsdo-farm_and_charm-forge-1.0.14.jar            |[Let's Do] Farm & Charm       |farm_and_charm                |1.0.14              |COMMON_SET|Manifest: NOSIGNATURE
+		crittersandcompanions-forge-1.20.1-2.7.1.jar      |Critters and Companions       |crittersandcompanions         |2.7.1               |COMMON_SET|Manifest: NOSIGNATURE
+		ftb-teams-forge-2001.3.2.jar                      |FTB Teams                     |ftbteams                      |2001.3.2            |COMMON_SET|Manifest: NOSIGNATURE
+		ftb-quests-forge-2001.4.22.jar                    |FTB Quests                    |ftbquests                     |2001.4.22           |COMMON_SET|Manifest: NOSIGNATURE
+		immersivelanterns-forge-1.0.6-1.20.1.jar          |Immersive Lanterns            |immersivelanterns             |1.0.6               |COMMON_SET|Manifest: NOSIGNATURE
+		handson_delight-forge-1.20.1-1.7.1.jar            |Hands-On Delight              |handson_delight               |1.7.1               |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-loot-api-v2-1.2.1+eb28f93e77.jar           |Fabric Loot API (v2)          |fabric_loot_api_v2            |1.2.1+eb28f93e77    |COMMON_SET|Manifest: NOSIGNATURE
+		cupboard-1.20.1-4.2.jar                           |Cupboard utilities            |cupboard                      |1.20.1-4.2          |COMMON_SET|Manifest: NOSIGNATURE
+		cinematic_respawn-1.20.1-forge-1.5.0.jar          |Cinematic Respawn             |cinematic_respawn             |1.5.0               |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-networking-api-v1-1.3.11+503a202477.jar    |Fabric Networking API (v1)    |fabric_networking_api_v1      |1.3.11+503a202477   |COMMON_SET|Manifest: NOSIGNATURE
+		smallships-2.0.2-forge-1.20.1.jar                 |Small Ships                   |smallships                    |2.0.2               |COMMON_SET|Manifest: NOSIGNATURE
+		Towns-and-Towers-1.12-Fabric+Forge.jar            |Towns and Towers              |t_and_t                       |0.0NONE             |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-lifecycle-events-v1-2.2.22+afab492177.jar  |Fabric Lifecycle Events (v1)  |fabric_lifecycle_events_v1    |2.2.22+afab492177   |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-key-binding-api-v1-1.0.37+561530ec77.jar   |Fabric Key Binding API (v1)   |fabric_key_binding_api_v1     |1.0.37+561530ec77   |COMMON_SET|Manifest: NOSIGNATURE
+		WWOO-FABRIC+FORGE+QUILT-2.0.0.jar                 |William Wythers Overhauled Ove|wwoo_forge                    |2.0.0               |COMMON_SET|Manifest: NOSIGNATURE
+		wizards-forge-3.1.3+1.20.1.jar                    |Wizards (RPG Series)          |wizards                       |3.1.3               |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-transfer-api-v1-3.3.5+631c9cd677.jar       |Fabric Transfer API (v1)      |fabric_transfer_api_v1        |3.3.5+631c9cd677    |COMMON_SET|Manifest: NOSIGNATURE
+		rhino-forge-2001.2.3-build.10.jar                 |Rhino                         |rhino                         |2001.2.3-build.10   |COMMON_SET|Manifest: NOSIGNATURE
+		kubejs-forge-2001.6.5-build.26.jar                |KubeJS                        |kubejs                        |2001.6.5-build.26   |COMMON_SET|Manifest: NOSIGNATURE
+		tacz-forge-1.20.1-1.2.0-hotfix.jar                |Timeless & Classics Guns: Zero|tacz                          |1.2.0-hotfix        |COMMON_SET|Manifest: NOSIGNATURE
+		lrtactical-forge-1.20.1-0.4.4.jar                 |LesRaisins Tactical Equipments|lrtactical                    |0.4.4               |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-resource-loader-v0-0.11.10+bcd08ed377.jar  |Fabric Resource Loader (v0)   |fabric_resource_loader_v0     |0.11.10+bcd08ed377  |COMMON_SET|Manifest: NOSIGNATURE
+		TRender-1.0.17-1.20.1-forge-SNAPSHOT.jar          |TRender                       |trender                       |1.0.17              |COMMON_SET|Manifest: NOSIGNATURE
+		obscure_api-18.jar                                |Obscure API                   |obscure_api                   |18                  |COMMON_SET|Manifest: NOSIGNATURE
+		bundle-api-forge-1.3.0+1.20.1.jar                 |BundleAPI                     |bundleapi                     |1.3.0               |COMMON_SET|Manifest: NOSIGNATURE
+		showthelyrics-2.1.5-1.20.1-forge.jar              |Show the lyrics               |showthelyrics                 |2.1.5+1.20.1-forge  |COMMON_SET|Manifest: NOSIGNATURE
+		create-1.20.1-6.0.8.jar                           |Create                        |create                        |6.0.8               |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-mining-level-api-v1-2.1.50+561530ec77.jar  |Fabric Mining Level API (v1)  |fabric_mining_level_api_v1    |2.1.50+561530ec77   |COMMON_SET|Manifest: NOSIGNATURE
+		artifacts-forge-9.5.20.jar                        |Artifacts                     |artifacts                     |9.5.20              |COMMON_SET|Manifest: NOSIGNATURE
+		cinematiccataclysm-1.0.1-1.20.1.jar               |Cinematic Cataclysm           |cinematiccataclysm            |1.0.1               |COMMON_SET|Manifest: NOSIGNATURE
+		decorative_blocks-forge-1.20.1-4.1.3.jar          |Decorative Blocks             |decorative_blocks             |4.1.3               |COMMON_SET|Manifest: NOSIGNATURE
+		DistantHorizons-3.3.3-1.20.1-fabric-forge.jar     |Distant Horizons              |distanthorizons               |3.3.3               |COMMON_SET|Manifest: NOSIGNATURE
+		BOMD-Forge-1.20.1-1.1.2.jar                       |Bosses of Mass Destruction    |bosses_of_mass_destruction    |1.1.2               |COMMON_SET|Manifest: NOSIGNATURE
+		txnilib-forge-1.0.24-1.20.1.jar                   |TxniLib                       |txnilib                       |1.0.24              |COMMON_SET|Manifest: NOSIGNATURE
+		miningmaster-1.20.1-4.1.3.jar                     |Mining Master                 |miningmaster                  |4.1.3               |COMMON_SET|Manifest: NOSIGNATURE
+		Yazz's Dungeons The Sequel - 1.20.1 - 1.0.1.jar   |Yazz's Dungeons: The Sequel   |ydtwo                         |1.0.1               |COMMON_SET|Manifest: NOSIGNATURE
+		Nightfall Enhance-1.1.6-all.jar                   |Nightfall Enhance             |efn_enhance                   |1.1.6               |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-transitive-access-wideners-v1-4.3.1+1880499|Fabric Transitive Access Widen|fabric_transitive_access_widen|4.3.1+1880499877    |COMMON_SET|Manifest: NOSIGNATURE
+		gazebo-forge-2.2.0+1.20.1.jar                     |Gazebos (RPG Series)          |gazebo                        |2.2.0               |COMMON_SET|Manifest: NOSIGNATURE
+		moonlight-1.20-2.16.39-forge.jar                  |Moonlight Library             |moonlight                     |1.20-2.16.39        |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-blockrenderlayer-v1-1.1.41+1d0da21e77.jar  |Fabric BlockRenderLayer Regist|fabric_blockrenderlayer_v1    |1.1.41+1d0da21e77   |COMMON_SET|Manifest: NOSIGNATURE
+		mixinsquared-forge-0.1.1.jar                      |MixinSquared                  |mixinsquared                  |0.1.1               |COMMON_SET|Manifest: NOSIGNATURE
+		another_furniture-forge-1.20.1-3.0.4.jar          |Another Furniture             |another_furniture             |1.20.1-3.0.4        |COMMON_SET|Manifest: NOSIGNATURE
+		ranged_weapon_api-forge-2.3.4+1.20.1.jar          |RangedWeaponAPI               |ranged_weapon_api             |2.3.4+1.20.1        |COMMON_SET|Manifest: NOSIGNATURE
+		archers-forge-3.1.4+1.20.1.jar                    |Archers (RPG Series)          |archers                       |3.1.4               |COMMON_SET|Manifest: NOSIGNATURE
+		armory-forge-1.5.3+1.20.1.jar                     |Armory (RPG Series)           |armory_rpgs                   |1.5.3               |COMMON_SET|Manifest: NOSIGNATURE
+		relics-forge-1.4.0+1.20.1.jar                     |Relics (RPG Series)           |relics_rpgs                   |1.4.0               |COMMON_SET|Manifest: NOSIGNATURE
+		jewelry-forge-2.4.0+1.20.1.jar                    |Jewelry (RPG Series)          |jewelry                       |2.4.0               |COMMON_SET|Manifest: NOSIGNATURE
+		arsenal-forge-1.5.1+1.20.1.jar                    |Arsenal (RPG Series)          |arsenal                       |1.5.1               |COMMON_SET|Manifest: NOSIGNATURE
+		Quark-4.0-462.jar                                 |Quark                         |quark                         |4.0-462             |ERROR     |Manifest: NOSIGNATURE
+		supplementaries-1.20-3.1.45-forge.jar             |Supplementaries               |supplementaries               |1.20-3.1.45         |COMMON_SET|Manifest: NOSIGNATURE
+		amendments-1.20-2.2.6.jar                         |Amendments                    |amendments                    |1.20-2.2.6          |COMMON_SET|Manifest: NOSIGNATURE
+		efs_iss-1.0.3.jar                                 |Epic Fight Skill - Iron's Spel|efs_iss                       |1.0.3               |COMMON_SET|Manifest: NOSIGNATURE
+		epic_fight_avalon-20.12.6.5.jar                   |Epic fight - Avalon           |epic_fight_avalon             |20.12.6.5           |COMMON_SET|Manifest: NOSIGNATURE
+		irons_spellbooks-1.20.1-3.16.4.jar                |Iron's Spells 'n Spellbooks   |irons_spellbooks              |1.20.1-3.16.4       |COMMON_SET|Manifest: NOSIGNATURE
+		Irons_Voicebound_Spells-English_Only-0.3.4-all.jar|Iron's Voicebound Spells - Eng|voicecmd                      |0.3.4               |COMMON_SET|Manifest: NOSIGNATURE
+		paladin_spells-1.20.1-1.1.4.jar                   |Paladin Spells - Iron's Spells|paladin_spells                |1.20.1-1.1.4        |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-biome-api-v1-13.0.13+dc36698e77.jar        |Fabric Biome API (v1)         |fabric_biome_api_v1           |13.0.13+dc36698e77  |COMMON_SET|Manifest: NOSIGNATURE
+		structure_pool_api-forge-1.2.1+1.20.1.jar         |Structure Pool API            |structure_pool_api            |1.2.1+1.20.1        |COMMON_SET|Manifest: NOSIGNATURE
+		ferritecore-6.0.1-forge.jar                       |Ferrite Core                  |ferritecore                   |6.0.1               |COMMON_SET|Manifest: 41:ce:50:66:d1:a0:05:ce:a1:0e:02:85:9b:46:64:e0:bf:2e:cf:60:30:9a:fe:0c:27:e0:63:66:9a:84:ce:8a
+		EpicFight Nightfall-3.4.2-all.jar                 |EpicFight Nightfall           |efn                           |3.4.2               |COMMON_SET|Manifest: NOSIGNATURE
+		p1nero_ec-20.14.0.9.jar                           |P1nero's Epic Cataclysm       |p1nero_ec                     |20.14.0.9           |COMMON_SET|Manifest: NOSIGNATURE
+		yet_another_config_lib_v3-3.6.6+1.20.1-forge.jar  |YetAnotherConfigLib           |yet_another_config_lib_v3     |3.6.6+1.20.1-forge  |COMMON_SET|Manifest: NOSIGNATURE
+		kaleidoscopecookery-1.7.0-forge-mc1.20.1.jar      |Kaleidoscope Cookery          |kaleidoscope_cookery          |1.7.0-forge+mc1.20.1|COMMON_SET|Manifest: NOSIGNATURE
+		packetfixer-3.3.2-1.18-1.20.4-merged.jar          |PacketFixer                   |packetfixer                   |3.3.2               |COMMON_SET|Manifest: NOSIGNATURE
+		expandability-forge-9.0.4.jar                     |ExpandAbility                 |expandability                 |9.0.4               |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-data-generation-api-v1-12.3.4+369cb3a477.ja|Fabric Data Generation API (v1|fabric_data_generation_api_v1 |12.3.4+369cb3a477   |COMMON_SET|Manifest: NOSIGNATURE
+		ModelLoader-1.0.4.jar                             |Model Loader0                 |modelloader                   |1.0.4               |COMMON_SET|Manifest: NOSIGNATURE
+		fabric-events-interaction-v0-0.6.2+0d0bd5a777.jar |Fabric Events Interaction (v0)|fabric_events_interaction_v0  |0.6.2+0d0bd5a777    |COMMON_SET|Manifest: NOSIGNATURE
+	Crash Report UUID: 79ace0f2-043d-4ebd-8779-e39119b05bdb
+	FML: 47.4
+	Forge: net.minecraftforge:47.4.29
+	Flywheel Backend: flywheel:off

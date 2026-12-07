@@ -1,0 +1,11 @@
+== server perf (new world, Chunky + DH)
+[09:55:49] [Server thread/INFO] [co.rt.RtShop/]: [RT Shop] Distant Horizons -> Chunky link deferred until Chunky is loaded (setup)
+[09:57:16] [Server thread/INFO] [minecraft/DedicatedServer]: Done (95.167s)! For help, type "help"
+== client base (singleplayer, Chunky + DH)
+[10:02:14] [Server thread/INFO]: [RT Shop] Distant Horizons -> Chunky link deferred until Chunky is loaded (setup)
+== DH test (dedicated server + client, Chunky + DH)
+[10:17:35] [Server thread/INFO] [co.rt.RtShop/]: [RT Shop] Distant Horizons -> Chunky link deferred until Chunky is loaded (setup)
+[10:17:36] [Server thread/INFO] [minecraft/DedicatedServer]: Done (4.007s)! For help, type "help"
+[10:35:32] [Render thread/INFO]: [RT Shop] Distant Horizons -> Chunky link deferred until Chunky is loaded (setup)
+client/crash-reports:
+crash-2026-12-07_10.18.28-fml.txt

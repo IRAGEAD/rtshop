@@ -1,0 +1,9 @@
+joined 127.0.0.1:25565 · render distance 12 · effective 6 · server view 6 · DH true · Farsight false
+t0s: DH LOD data: ring (150) 0/8 · far (320) 0/8
+t30s: C: 139/3480 D: 6 · DH LOD data: ring (150) 0/8 · far (320) 0/8
+t60s: C: 139/3480 D: 6 · DH LOD data: ring (150) 0/8 · far (320) 0/8
+t90s: C: 139/3480 D: 6 · DH LOD data: ring (150) 0/8 · far (320) 0/8
+t120s: C: 139/3480 D: 6 · DH LOD data: ring (150) 0/8 · far (320) 0/8
+before: render distance 12 · effective 6 · C: 139/3480 D: 6 · DH LOD data: ring (150) 0/8 · far (320) 0/8
+after: render distance 6 · effective 6 · C: 139/3480 D: 6 · DH LOD data: ring (150) 0/8 · far (320) 0/8
+stall: froze 45 s · this client's read timeout 120s -> 150s · still connected true
