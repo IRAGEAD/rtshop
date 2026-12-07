@@ -38,7 +38,8 @@ for name in SHOPS:
         if k in data: walk('상점:' + data[k])
     for c in data.get('categories', []) or []:
         if c.get('name'): walk('상점:' + c['name'])
-for s in ('식당', '식당 주인'):
+for s in ('식당', '식당 주인',
+          '이동 상인', '음식', '화살', '물약', '소모품'):   # 3.96.0: 이동 상인(TravelMerchant)의 제목 · 이름 · 분류 — 코드의 기본값
     walk('상점:' + s)
 path = os.path.join(here, 'source2.json')
 old = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else []

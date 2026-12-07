@@ -166,7 +166,7 @@ final class Test396 {
                 Math.abs(sum - 1) < 1e-6 && below == 0 && petNoYamato && c.grand.getOrDefault("rare", 0.0) == 70.0 && c.grand.getOrDefault("yamato", 0.0) == 0.5,
                 "pet sum " + sum + " below rare " + below + " yamato " + (yamato < 0 ? "-" : pet[yamato]) + " · " + c.grand);
         RandomSource rng = RandomSource.create(396L);
-        List<String> all = List.of("weapon", "pet", "accessory");
+        List<String> all = Gacha.grandCategories(c, null);   // 뽑을 것이 있는 종류만 (모드가 없는 세계는 장신구가 비어 있다)
         Map<String, Integer> cats = new HashMap<>();
         int low = 0, n = 0;
         for (int i = 0; i < 1500; i++) {
@@ -177,9 +177,9 @@ final class Test396 {
             if (GachaConfig.gradeIndex(((GachaConfig.Entry) got[1]).grade) < rare) low++;
         }
         boolean spread = true;
-        for (String cat : Gacha.grandCategories(c, null)) spread &= cats.getOrDefault(cat, 0) > n / 6;
-        SelfTest.check("3.96.0 FB-1 grand pulls never give below Rare and come from weapons · pets · accessories alike (1,500 pulls)",
-                n > 1000 && low == 0 && spread, "n=" + n + " low=" + low + " " + cats);
+        for (String cat : all) spread &= cats.getOrDefault(cat, 0) > n / (all.size() * 2);
+        SelfTest.check("3.96.0 FB-1 grand pulls never give below Rare and come evenly from the kinds that have prizes (weapons · pets · accessories, 1,500 pulls)",
+                !all.isEmpty() && n == 1500 && low == 0 && spread, "kinds " + all + " n=" + n + " low=" + low + " " + cats);
         FakePlayer p = fresh(level, "t396_grand");
         boolean lockBefore = Gacha.lockFakeForTest;
         Gacha.lockFakeForTest = true;
