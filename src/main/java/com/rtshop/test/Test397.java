@@ -276,8 +276,7 @@ final class Test397 {
         SelfTest.check("3.97.0 EC-4 a loan can't be sold (shops · the player shop), enhanced, rerolled at the rune altar, worked on an anvil or handed in for a delivery",
                 noSell && noEnhance && noEnchant && av.isCanceled() && noDeliver,
                 "sell " + noSell + " · enhance " + noEnhance + " · altar " + noEnchant + " · anvil " + av.isCanceled() + " · deliver " + noDeliver);
-        // 액자에 걸기
-        p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        // 액자에 걸기 (대여 장비를 손에 들고 — 가방 어디에 있든 꺼내 주 손으로)
         for (int i = 0; i < p.getInventory().getContainerSize(); i++) if (LoanGear.is(p.getInventory().getItem(i))) slot = i;
         ItemStack inHand = p.getInventory().getItem(slot).copy();
         p.getInventory().setItem(slot, ItemStack.EMPTY);
