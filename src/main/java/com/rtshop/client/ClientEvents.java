@@ -391,7 +391,8 @@ public final class ClientEvents {
     }
 
     private static void onGuiPre$safe(net.minecraftforge.client.event.RenderGuiEvent.Pre event) {
-        if (!hideHud()) return;
+        // 3.96.0 (FB-1 2단계 「다 · 대화 카메라」): 카메라가 NPC 를 비추는 동안에는 핫바 · 체력 같은 표시도 숨긴다 (영화처럼 — 알림은 대화 창 위에 그대로)
+        if (!hideHud() && !TalkCam.active()) return;
         // 화면 표시 전체를 건너뛰되, 이야기 장면만은 직접 그린다
         int sw = event.getWindow().getGuiScaledWidth(), sh = event.getWindow().getGuiScaledHeight();
         if (Cinematic.active()) Cinematic.render(event.getGuiGraphics(), sw, sh);
@@ -426,7 +427,7 @@ public final class ClientEvents {
     }
 
     private static void onRenderHand$safe(net.minecraftforge.client.event.RenderHandEvent event) {
-        if (Cinematic.active()) event.setCanceled(true);
+        if (Cinematic.active() || TalkCam.active()) event.setCanceled(true);
     }
 
     @SubscribeEvent

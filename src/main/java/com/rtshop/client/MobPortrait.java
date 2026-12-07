@@ -223,6 +223,30 @@ public final class MobPortrait {
         }
     }
 
+    /**
+     * 3.96.0 (FB-1 2단계 「나 · 만화 칸」의 내 칸): 이 엔티티를 기울이지 않은 앞모습으로, 원래 모델로 그린다 (다른 모드가 바꿔 그리지 않게 — 아래 VanillaLook).
+     * (x, y) = 발, scale = 한 칸의 화면 크기. 엔티티의 각은 부르는 쪽이 정하고 되돌린다.
+     */
+    static void renderFront(GuiGraphics g, float x, float y, float scale, LivingEntity e) {
+        g.pose().pushPose();
+        g.pose().translate(x, y, 50.0F);
+        g.pose().mulPoseMatrix(new Matrix4f().scaling(scale, scale, -scale));
+        g.pose().mulPose(new Quaternionf().rotateZ((float) Math.PI));
+        Lighting.setupForEntityInInventory();
+        EntityRenderDispatcher d = Minecraft.getInstance().getEntityRenderDispatcher();
+        d.setRenderShadow(false);
+        drawing = e;
+        try {
+            RenderSystem.runAsFancy(() -> d.render(e, 0.0D, 0.0D, 0.0D, 0.0F, 1.0F, g.pose(), g.bufferSource(), 15728880));
+            g.flush();
+        } finally {
+            drawing = null;
+            d.setRenderShadow(true);
+            g.pose().popPose();
+            Lighting.setupFor3DItems();
+        }
+    }
+
     /** 지금 그림으로 그리는 몹 (그동안만). */
     private static volatile LivingEntity drawing;
     /** 시험용: 그림을 그릴 때 다른 모드가 모델을 바꿔 그리려던 것을 막은 횟수 (RenderLivingEvent.Pre 를 맨 앞에서 막고 맨 끝에서 풂). */

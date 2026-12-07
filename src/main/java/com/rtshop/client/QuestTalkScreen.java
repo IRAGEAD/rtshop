@@ -55,12 +55,15 @@ public class QuestTalkScreen extends Screen {
     private boolean skipped;
     /** 3.95.0 (FB-1): 글자 소리의 박자 · 단추 자리 {x, y, w, h} (그린 뒤에 잰다). */
     private final int[] soundTick = {0};
-    private int[] skipBox = null, soundBox = null;
+    private int[] skipBox = null, soundBox = null, stageBox = null;
+    /** 3.96.0 (FB-1 2단계): 대화 상자 위쪽의 연출 (멀리서 = 초상 · 여럿이 말하면 만화 칸 · 곁의 NPC = 대화 카메라). */
+    private final TalkStage stage;
 
     public QuestTalkScreen(QuestOpenPacket data) {
         super(Component.literal(data.title));
         this.data = data;
         this.npcName = data.title;
+        this.stage = new TalkStage(data.title, data.look, data.entity, data.remote, data.looks);
         if (System.currentTimeMillis() - NpcButtons.returnArmedAt < 6000) backNpc = NpcButtons.returnNpc;
         NpcButtons.returnArmedAt = 0;
         enterList(true);
@@ -111,6 +114,21 @@ public class QuestTalkScreen extends Screen {
         if (lines.isEmpty()) lines.add(new String[]{"", tr(vs.isEmpty() ? "rtshop.qtalk.none" : "rtshop.qtalk.list"), "note"});
         index = lines.size() - 1;
         shown = line()[1].length();
+        restage();
+    }
+
+    /** 3.96.0: 지금 줄들의 말하는 사람으로 연출을 다시 고른다 (도움말 · 알림 줄은 빼고). */
+    private void restage() {
+        if (stage == null) return;
+        List<String> who = new ArrayList<>();
+        for (String[] l : lines) if (l[2].isEmpty() && !l[0].isEmpty()) who.add(l[0]);
+        stage.setup(who, false);
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        stage.resume();
     }
 
     private void select(QuestView v) {
@@ -144,6 +162,7 @@ public class QuestTalkScreen extends Screen {
             mode = LINES;
             log();
         }
+        restage();
     }
 
     /** "이름: 대사" → {이름, 대사}. 이름이 없으면 이 NPC. */
@@ -453,6 +472,7 @@ public class QuestTalkScreen extends Screen {
     @Override
     public void removed() {
         super.removed();
+        stage.close();
         ShopNet.CHANNEL.sendToServer(new ClosePacket());
     }
 
@@ -470,17 +490,31 @@ public class QuestTalkScreen extends Screen {
     public void render(GuiGraphics g, int mx, int my, float partial) {
         renderBackground(g);
         int x = boxX(), y = boxY(), w = boxW(), h = boxH();
-        if (mode == OFFER || mode == CONFIRM) renderCard(g, mx, my, x, y, w);
-        frame(g, x, y, w, h, 0xFC1B140C);
-        g.fill(x + 2, y + 2, x + w - 2, y + 3, 0x40C7A25A);
         String[] c = line();
         boolean note = c[2].equals("note"), tip = c[2].equals("tip");
-        if (!note && !c[0].isEmpty()) {
-            String nameTag = data.remote && c[0].equals(npcName) ? c[0] + " · " + tr("rtshop.qtalk.remote") : c[0];
-            int nw = font.width(nameTag) + 12, ny = y - 11;
-            g.fill(x + 10, ny, x + 10 + nw, ny + 13, 0xFFC7A25A);
-            g.fill(x + 11, ny + 1, x + 9 + nw, ny + 12, tip ? 0xFF9FD0FF : c[0].equals(npcName) ? 0xFFE8C878 : 0xFF9FD0FF);
-            g.drawString(font, nameTag, x + 16, ny + 3, 0xFF1B140C, false);
+        boolean card = mode == OFFER || mode == CONFIRM;
+        // 3.96.0 (FB-1 2단계): 대화 상자 위쪽의 연출 (의뢰서가 떠 있을 때는 카메라의 검은 띠만) — 대화 상자부터는 모습 위(+300)에
+        if (!card || stage.cinematic()) stage.draw(g, font, width, height, x, y, w, note ? "" : c[0], mode == LINES && !lineDone());
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 300);
+        boolean cine = stage.cinematic();
+        if (card) renderCard(g, mx, my, x, y, w);
+        String nameTag = data.remote && c[0].equals(npcName) ? c[0] + " · " + tr("rtshop.qtalk.remote") : c[0];
+        if (cine) {
+            // 「다 · 대화 카메라」: 아래 검은 띠에 자막 (이름은 가운데 금빛)
+            g.fill(0, y - 15, width, height, 0xF2000000);
+            if (!note && !c[0].isEmpty()) {
+                g.drawString(font, nameTag, width / 2 - font.width(nameTag) / 2, y - 10, tip ? 0xFF9FD0FF : c[0].equals(npcName) ? 0xFFE8C878 : 0xFF9FD0FF, false);
+            }
+        } else {
+            frame(g, x, y, w, h, 0xFC1B140C);
+            g.fill(x + 2, y + 2, x + w - 2, y + 3, 0x40C7A25A);
+            if (!note && !c[0].isEmpty()) {
+                int nw = font.width(nameTag) + 12, ny = y - 11;
+                g.fill(x + 10, ny, x + 10 + nw, ny + 13, 0xFFC7A25A);
+                g.fill(x + 11, ny + 1, x + 9 + nw, ny + 12, tip ? 0xFF9FD0FF : c[0].equals(npcName) ? 0xFFE8C878 : 0xFF9FD0FF);
+                g.drawString(font, nameTag, x + 16, ny + 3, 0xFF1B140C, false);
+            }
         }
         // 3.95.0 (FB-1): 소리 단추(♪, 누를 때마다 다음 소리) · 건너뛰기 단추(Tab)
         String snd = "♪ " + TalkUi.label();
@@ -489,11 +523,18 @@ public class QuestTalkScreen extends Screen {
         boolean sHov = mx >= soundBox[0] && mx < soundBox[0] + soundBox[2] && my >= soundBox[1] && my < soundBox[1] + soundBox[3];
         g.fill(soundBox[0], soundBox[1], soundBox[0] + soundBox[2], soundBox[1] + soundBox[3], sHov ? 0xE03A2C18 : 0xC01B140C);
         Ui.scaledText(g, font, snd, soundBox[0] + 3, soundBox[1] + 2, 0.7F, sHov ? 0xFFFFE3A3 : 0xCCE8DCC0, false);
+        // 3.96.0 (FB-1 2단계): 연출 단추 (누를 때마다 자동 → 카메라 없이 → 끔)
+        String stg = "◎ " + tr(TalkStage.labelKey());
+        int gw = (int) (font.width(stg) * 0.7F) + 6;
+        stageBox = new int[]{soundBox[0] - gw - 4, y - 10, gw, 9};
+        boolean gHov = in(stageBox, mx, my);
+        g.fill(stageBox[0], stageBox[1], stageBox[0] + gw, stageBox[1] + 9, gHov ? 0xE03A2C18 : 0xC01B140C);
+        Ui.scaledText(g, font, stg, stageBox[0] + 3, stageBox[1] + 2, 0.7F, gHov ? 0xFFFFE3A3 : 0xCCE8DCC0, false);
         skipBox = null;
         if (mode == LINES && lines.size() > 1) {
             String sk = "⏭ " + tr("rtshop.qtalk.skip") + " (Tab)";
             int kw = (int) (font.width(sk) * 0.7F) + 6;
-            skipBox = new int[]{soundBox[0] - kw - 4, y - 10, kw, 9};
+            skipBox = new int[]{stageBox[0] - kw - 4, y - 10, kw, 9};
             boolean kHov = mx >= skipBox[0] && mx < skipBox[0] + skipBox[2] && my >= skipBox[1] && my < skipBox[1] + skipBox[3];
             g.fill(skipBox[0], skipBox[1], skipBox[0] + skipBox[2], skipBox[1] + skipBox[3], kHov ? 0xE03A2C18 : 0xC01B140C);
             Ui.scaledText(g, font, sk, skipBox[0] + 3, skipBox[1] + 2, 0.7F, kHov ? 0xFFFFE3A3 : 0xCCE8DCC0, false);
@@ -529,13 +570,22 @@ public class QuestTalkScreen extends Screen {
         } else {
             String text = c[1].substring(0, Mth.clamp((int) shown, 0, c[1].length()));
             List<FormattedCharSequence> ls = font.split(Component.literal(text), w - 24);
-            for (int i = 0; i < Math.min(5, ls.size()); i++) g.drawString(font, ls.get(i), x + 12, y + 8 + i * 11, textCol, false);
+            if (cine) {   // 자막은 가운데로 (다 쓴 줄의 폭으로 자리를 정해 써지는 동안 흔들리지 않게)
+                List<FormattedCharSequence> full = font.split(Component.literal(c[1]), w - 24);
+                for (int i = 0; i < Math.min(5, ls.size()); i++) {
+                    int fw = i < full.size() ? font.width(full.get(i)) : font.width(ls.get(i));
+                    g.drawString(font, ls.get(i), width / 2 - fw / 2, y + 8 + i * 11, textCol, false);
+                }
+            } else {
+                for (int i = 0; i < Math.min(5, ls.size()); i++) g.drawString(font, ls.get(i), x + 12, y + 8 + i * 11, textCol, false);
+            }
             if (lineDone() && (System.currentTimeMillis() / 400) % 2 == 0) g.drawString(font, "▼", x + w - 16, y + h - 12, 0xFFC7A25A, false);
             String hint = tr("rtshop.qtalk.hint");
             Ui.scaledText(g, font, hint, x + w - 10 - (int) (font.width(hint) * 0.7F) - 14, y + h - 10, 0.7F, 0x88F6ECD2, false);
             if (mode == LINES) Ui.scaledText(g, font, (index + 1) + " / " + lines.size(), x + 10, y + h - 10, 0.7F, 0x66F6ECD2, false);
         }
         super.render(g, mx, my, partial);
+        g.pose().popPose();
     }
 
     private static ItemStack stackOf(String id) {
@@ -696,6 +746,11 @@ public class QuestTalkScreen extends Screen {
         return lines;
     }
 
+    /** 점검용: 지금 연출 (TalkStage.OFF · PORTRAIT · PANELS · CAMERA). */
+    public int stageModeForTest() {
+        return stage.mode();
+    }
+
     private static boolean in(int[] b, double mx, double my) {
         return b != null && mx >= b[0] && mx < b[0] + b[2] && my >= b[1] && my < b[1] + b[3];
     }
@@ -704,6 +759,11 @@ public class QuestTalkScreen extends Screen {
     public boolean mouseClicked(double mx, double my, int button) {
         if (in(soundBox, mx, my)) {
             TalkUi.cycle();
+            return true;
+        }
+        if (in(stageBox, mx, my)) {
+            TalkStage.cycleSetting();
+            stage.refresh();
             return true;
         }
         if (in(skipBox, mx, my)) {

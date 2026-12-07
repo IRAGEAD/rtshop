@@ -307,7 +307,39 @@ public final class Dialogue {
         out.add("topics", new JsonArray());
         out.addProperty("remote", true);
         REMOTE_SCENES.put(p.getUUID(), npcKey);
-        ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new StoryPacket(StoryPacket.DIALOGUE, StoryText.json(p, out).toString()));
+        ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new StoryPacket(StoryPacket.DIALOGUE, packet(p, out, npcKey)));
+    }
+
+    /**
+     * 3.96.0 (FB-1 2단계): 대화 상자에 보낼 글 — 그 사람의 언어로 바꾼 뒤, 대화하는 NPC 의 모습("look")과 글에 나오는 사람의 모습("looks": [[이름, 모습] …])을 붙인다.
+     * 화면은 멀리서면 초상, 여럿이 말하는 장면이면 만화 칸, 곁의 NPC 면 대화 카메라로 그린다.
+     */
+    public static String packet(ServerPlayer p, JsonObject out, String npcKey) {
+        JsonElement j = StoryText.json(p, out);
+        if (j instanceof JsonObject o) {
+            try {
+                o.addProperty("look", npcKey == null ? "" : com.rtshop.npc.NpcLooks.lookForKey(p, npcKey));
+                List<String> texts = new ArrayList<>();
+                if (o.has("lines") && o.get("lines").isJsonArray()) for (JsonElement e : o.getAsJsonArray("lines")) if (e.isJsonPrimitive()) texts.add(e.getAsString());
+                if (o.has("topics") && o.get("topics").isJsonArray()) {
+                    for (JsonElement t : o.getAsJsonArray("topics")) {
+                        if (!t.isJsonObject() || !t.getAsJsonObject().has("lines") || !t.getAsJsonObject().get("lines").isJsonArray()) continue;
+                        for (JsonElement e : t.getAsJsonObject().getAsJsonArray("lines")) if (e.isJsonPrimitive()) texts.add(e.getAsString());
+                    }
+                }
+                JsonArray looks = new JsonArray();
+                for (String[] l : com.rtshop.npc.NpcLooks.speakerLooks(p, texts)) {
+                    JsonArray pair = new JsonArray();
+                    pair.add(l[0]);
+                    pair.add(l[1]);
+                    looks.add(pair);
+                }
+                o.add("looks", looks);
+            } catch (Throwable t) {
+                RtShop.LOGGER.debug("[rtshop] dialogue looks", t);
+            }
+        }
+        return j.toString();
     }
 
     /** 멀리서 연 장면을 다 봤다: 그 사람과의 대화 목표를 채우고 멀리서의 대화를 잇는다. */
@@ -384,7 +416,7 @@ public final class Dialogue {
 
     public static void open(ServerPlayer p, String npcKey, int entityId) {
         JsonObject out = build(p, npcKey, entityId);
-        ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new StoryPacket(StoryPacket.DIALOGUE, StoryText.json(p, out).toString()));
+        ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new StoryPacket(StoryPacket.DIALOGUE, packet(p, out, npcKey)));
     }
 
     /** 점검용: buildForTest 로 연 대화도 「이야기했다」 로 친다. */

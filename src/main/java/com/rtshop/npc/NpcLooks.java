@@ -155,6 +155,69 @@ public final class NpcLooks {
         return ALL.contains(best) ? best : "";
     }
 
+    /** 3.96.0 (FB-1 2단계): 이 NPC 열쇠의 모습 — 이 사람에게 (이야기에 따라 바뀐 모습 포함). 없으면 "". */
+    public static String lookForKey(ServerPlayer p, String key) {
+        String look = lookOf(key);
+        String[] v = STORY_VARIANTS.get(look);
+        if (v != null && p != null && QuestManager.hasFlag(p, v[0])) return v[1];
+        return look;
+    }
+
+    /** 대화 창이 「말하는 사람」으로 읽는 이름 (화면의 split 과 같은 셈 — ": " 앞 20자 안, 낱말 셋 이하, 문장 부호 없음). 없으면 null. */
+    public static String speakerOf(String s) {
+        if (s == null) return null;
+        String t = s.trim();
+        if (t.startsWith("▷") || t.startsWith("[")) return null;
+        int c = t.indexOf(": ");
+        if (c <= 0 || c > 20) return null;
+        String head = t.substring(0, c);
+        if (head.split(" ").length > 3 || head.matches(".*[.?!,\"'…].*")) return null;
+        return head;
+    }
+
+    /**
+     * 3.96.0 (FB-1 2단계): 대화 글에 나오는 말하는 사람(이 사람의 언어로 된 이름) → 모습 {이름, 모습}. 많아야 12.
+     * 화면이 초상 · 만화 칸에 그 사람의 모습을 그린다 (모습이 없는 사람은 이름만).
+     */
+    public static List<String[]> speakerLooks(ServerPlayer p, java.util.Collection<String> lines) {
+        java.util.LinkedHashSet<String> names = new java.util.LinkedHashSet<>();
+        for (String l : lines) {
+            if (l == null) continue;
+            for (String one : l.split("\n")) {
+                String n = speakerOf(one);
+                if (n != null) names.add(n);
+            }
+        }
+        if (names.isEmpty()) return List.of();
+        Map<String, String> idx = nameIndex(p);
+        List<String[]> out = new java.util.ArrayList<>();
+        for (String n : names) {
+            String look = idx.get(n);
+            if (look != null && !look.isEmpty()) out.add(new String[]{n, look});
+            if (out.size() >= 12) break;
+        }
+        return out;
+    }
+
+    /** 이 사람의 언어로 된 NPC 이름 → 모습 (모습이 있는 NPC 만, 한국어 이름도 함께). */
+    static Map<String, String> nameIndex(ServerPlayer p) {
+        Map<String, String> out = new LinkedHashMap<>();
+        NpcLooks n = get();
+        if (!n.enabled) return out;
+        java.util.LinkedHashSet<String> keys = new java.util.LinkedHashSet<>();
+        for (String k : n.looks.keySet()) if (!k.endsWith("*")) keys.add(k);
+        for (String id : QuestManager.loaded().npcs.keySet()) keys.add("quest_" + id);
+        for (String k : keys) {
+            String look = lookForKey(p, k);
+            if (look.isEmpty()) continue;
+            String name = QuestManager.npcName(k);
+            if (name == null || name.isEmpty() || name.equals(k)) continue;
+            out.putIfAbsent(com.rtshop.story.StoryText.t(p, name), look);
+            out.putIfAbsent(name, look);
+        }
+        return out;
+    }
+
     /** 3.83: 이야기 인물(동행)의 모습을 찾는 열쇠 — 마을에서 상점 NPC 가 맡는 인물(오스카 · 브람)은 그 상점 NPC 의 모습을 따른다. */
     public static String personKey(String npcId) {
         String shop = com.rtshop.quest.QuestManager.STANDS_IN.get(npcId);

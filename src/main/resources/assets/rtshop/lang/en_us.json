@@ -2369,5 +2369,8 @@
   "rtshop.quest.where_turnin_remote": "You can report to %s from anywhere",
   "rtshop.qhud.hint_arena": "Fight with [⚔ Memory Gate · Boss fight] in the quest window",
   "rtshop.qhud.hint_compass": "Use the Survey Compass for the direction and distance",
-  "rtshop.qhud.report_wait": "The report opens when it's quiet · [%s] journal to report now"
+  "rtshop.qhud.report_wait": "The report opens when it's quiet · [%s] journal to report now",
+  "rtshop.talk.stage.auto": "Staging: auto",
+  "rtshop.talk.stage.nocam": "Staging: no camera",
+  "rtshop.talk.stage.off": "Staging: off"
 }

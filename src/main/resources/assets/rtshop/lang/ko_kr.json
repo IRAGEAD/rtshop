@@ -2369,5 +2369,8 @@
   "rtshop.quest.where_turnin_remote": "%s에게 어디서나 보고할 수 있습니다",
   "rtshop.qhud.hint_arena": "퀘스트 창의 [⚔ 기억의 문 · 보스전] 으로 싸웁니다",
   "rtshop.qhud.hint_compass": "조사대 나침반을 쓰면 방향과 거리를 알려 줍니다",
-  "rtshop.qhud.report_wait": "조용해지면 보고 대화가 열립니다 · [%s] 수첩에서 바로"
+  "rtshop.qhud.report_wait": "조용해지면 보고 대화가 열립니다 · [%s] 수첩에서 바로",
+  "rtshop.talk.stage.auto": "연출: 자동",
+  "rtshop.talk.stage.nocam": "연출: 카메라 없이",
+  "rtshop.talk.stage.off": "연출: 끔"
 }

@@ -243,7 +243,7 @@ public final class NpcLookClient {
             float nx = NORMALS[d][0], ny = NORMALS[d][1], nz = NORMALS[d][2];
             for (int v = 0; v < 4; v++) {
                 int k = i + v * 3, t = i + 13 + v * 2;
-                vc.vertex(pose, q[k], q[k + 1], q[k + 2]).color(255, 255, 255, 255).uv(q[t], q[t + 1]).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(normal, nx, ny, nz).endVertex();
+                vc.vertex(pose, q[k], q[k + 1], q[k + 2]).color(tintR, tintG, tintB, 255).uv(q[t], q[t + 1]).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(normal, nx, ny, nz).endVertex();
             }
             sent++;
         }
@@ -301,6 +301,66 @@ public final class NpcLookClient {
         int n = emit(q, ps, vc, light, cull);
         ps.popPose();
         return n;
+    }
+
+    /** 3.96.0: 초상을 그릴 때의 빛깔 (듣는 사람은 어둡게). 세계에 그릴 때는 늘 255. */
+    private static int tintR = 255, tintG = 255, tintB = 255;
+
+    /** 점검용: 화면에 그린 초상 수. */
+    public static long portraitsForTest;
+
+    /** 이 모습의 그림 파일이 있는가. */
+    public static boolean hasLook(String look) {
+        return look != null && !look.isEmpty() && !ABSENT.equals(look) && model(look) != null;
+    }
+
+    /**
+     * 3.96.0 (FB-1 2단계 「가 · 초상」 · 「나 · 만화 칸」): 이 모습을 화면에 앞모습으로 그린다. (x, footY) = 발밑 가운데, height = 화면에서의 키,
+     * yaw = 몸을 돌린 각 (0 = 정면), bright = 밝기 (1 = 그대로 · 듣는 사람은 0.45 쯤), talk = 말하는 중 (고개를 조금 끄덕임). 모습 파일이 없으면 false.
+     */
+    public static boolean drawGui(net.minecraft.client.gui.GuiGraphics g, String look, float x, float footY, float height, float yaw, float bright, boolean talk) {
+        if (!hasLook(look)) return false;
+        Model m = model(look);
+        PoseStack ps = g.pose();
+        ps.pushPose();
+        int c = Mth.clamp((int) (255 * bright), 0, 255);
+        tintR = c;
+        tintG = c;
+        tintB = c;
+        try {
+            float s = height / Math.max(40F, m.top);
+            ps.translate(x, footY, 150F);
+            ps.scale(s, -s, s);
+            ps.mulPose(Axis.YP.rotationDegrees(yaw));
+            com.mojang.blaze3d.platform.Lighting.setupForEntityInInventory();
+            MultiBufferSource.BufferSource buf = g.bufferSource();
+            VertexConsumer vc = buf.getBuffer(RenderType.entityCutoutNoCull(m.texture));
+            int light = 0xF000F0;
+            float age = (System.currentTimeMillis() % 1_000_000L) / 50F;
+            float[] pose = pose(0F, 0F, age, m.legs());
+            emit(m.body, ps, vc, light, false);
+            limb(m.limbs[0], ps, vc, light, false, ARM_X, ARM_Y, pose[0], pose[2]);
+            limb(m.limbs[1], ps, vc, light, false, -ARM_X, ARM_Y, pose[1], -pose[2]);
+            limb(m.limbs[2], ps, vc, light, false, LEG_X, LEG_Y, pose[3], 0F);
+            limb(m.limbs[3], ps, vc, light, false, -LEG_X, LEG_Y, pose[4], 0F);
+            float nod = talk ? (float) Math.sin(age * 0.3) * 3.5F : 0F;
+            ps.translate(0F, NECK, 0F);
+            ps.mulPose(Axis.XP.rotationDegrees(nod));
+            ps.translate(0F, -NECK, 0F);
+            emit(m.head, ps, vc, light, false);
+            buf.endBatch();
+            com.mojang.blaze3d.platform.Lighting.setupFor3DItems();
+            portraitsForTest++;
+            return true;
+        } catch (Throwable t) {
+            RtShop.LOGGER.debug("[rtshop] portrait", t);
+            return false;
+        } finally {
+            tintR = 255;
+            tintG = 255;
+            tintB = 255;
+            ps.popPose();
+        }
     }
 
     /** 동행처럼 스스로 움직이는 인물은 그 엔티티가 보는 쪽으로 머리를 돌린다 (마을 NPC 는 가까운 플레이어를 바라봄). */

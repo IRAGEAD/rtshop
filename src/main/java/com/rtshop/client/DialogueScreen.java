@@ -40,6 +40,9 @@ public class DialogueScreen extends Screen {
     private int[] skipBox, soundBox;
     /** 3.95.0 (FB-1): 건너뛰었다 (점검용). */
     private boolean skipped;
+    /** 3.96.0 (FB-1 2단계): 대화 상자 위쪽의 연출 (초상 · 만화 칸 · 대화 카메라) · 「연출」 단추 자리. */
+    private final TalkStage stage;
+    private int[] stageBox;
 
     public DialogueScreen(JsonObject data) {
         super(Component.literal(data.get("name").getAsString()));
@@ -48,6 +51,8 @@ public class DialogueScreen extends Screen {
         this.entity = data.get("entity").getAsInt();
         this.npcName = data.get("name").getAsString();
         this.scene = "scene".equals(data.get("mode").getAsString());
+        this.stage = new TalkStage(npcName, data.has("look") ? data.get("look").getAsString() : "", entity,
+                data.has("remote") && data.get("remote").getAsBoolean(), looksOf(data));
         for (JsonElement e : data.getAsJsonArray("topics")) topics.add(e.getAsJsonObject());
         this.chats = data.has("chats") ? data.get("chats").getAsInt() : 0;
         if (scene) {
@@ -55,7 +60,46 @@ public class DialogueScreen extends Screen {
         } else {
             lines.add(new String[]{npcName, data.get("greet").getAsString()});
             logCurrent();
+            restage();
         }
+    }
+
+    /** 3.96.0: 서버가 보낸 「글에 나오는 사람의 모습」 [[이름, 모습] …]. */
+    private static List<String[]> looksOf(JsonObject data) {
+        List<String[]> out = new ArrayList<>();
+        try {
+            if (data.has("looks") && data.get("looks").isJsonArray()) {
+                for (JsonElement e : data.getAsJsonArray("looks")) {
+                    if (!e.isJsonArray() || e.getAsJsonArray().size() < 2) continue;
+                    out.add(new String[]{e.getAsJsonArray().get(0).getAsString(), e.getAsJsonArray().get(1).getAsString()});
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return out;
+    }
+
+    /** 3.96.0: 지금 줄들의 말하는 사람으로 연출을 다시 고른다 (처음 · 이야기 주제를 고를 때). */
+    private void restage() {
+        List<String> who = new ArrayList<>();
+        boolean reply = false;
+        for (String[] l : lines) {
+            if (REPLY.equals(l[0])) reply = true;
+            else who.add(l[0]);
+        }
+        stage.setup(who, reply);
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        stage.resume();
+    }
+
+    @Override
+    public void removed() {
+        super.removed();
+        stage.close();
     }
 
     public static void open(JsonObject o) {
@@ -83,6 +127,7 @@ public class DialogueScreen extends Screen {
         choosing = false;
         replyAt = -1;
         logCurrent();
+        if (stage != null) restage();
     }
 
     /** 지금 줄을 대화 내역에 남긴다. */
@@ -470,22 +515,33 @@ public class DialogueScreen extends Screen {
             return;
         }
         int x = boxX(), y = boxY(), w = boxW(), h = boxH();
-        // 대화 상자
-        g.fill(x, y, x + w, y + h, 0xFC1B140C);
-        g.fill(x, y, x + w, y + 1, 0xFFC7A25A);
-        g.fill(x, y + h - 1, x + w, y + h, 0xFFC7A25A);
-        g.fill(x, y, x + 1, y + h, 0xFFC7A25A);
-        g.fill(x + w - 1, y, x + w, y + h, 0xFFC7A25A);
-        g.fill(x + 2, y + 2, x + w - 2, y + 3, 0x40C7A25A);
         String[] c = cur();
-        // 이름표 (3.95.0: 멀리서 듣는 이야기면 「· 멀리서」)
+        // 3.96.0 (FB-1 2단계): 대화 상자 위쪽의 연출 — 모습은 깊이 150 근처에 그리므로 대화 상자부터는 그 위(+300)에
+        stage.draw(g, font, width, height, x, y, w, choosing && replyAt >= 0 ? TalkStage.ME : c[0], !choosing && !lineDone());
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 300);
+        boolean cine = stage.cinematic();
         boolean remote = data.has("remote") && data.get("remote").getAsBoolean();
         String name = remote && c[0].equals(npcName) ? c[0] + " · " + tl("rtshop.qtalk.remote") : c[0];
-        int nw = font.width(name) + 12;
-        int ny = y - 11;
-        g.fill(x + 10, ny, x + 10 + nw, ny + 13, 0xFFC7A25A);
-        g.fill(x + 11, ny + 1, x + 9 + nw, ny + 12, c[0].equals(npcName) ? 0xFFE8C878 : 0xFF9FD0FF);
-        g.drawString(font, name, x + 16, ny + 3, 0xFF1B140C, false);
+        if (cine) {
+            // 「다 · 대화 카메라」: 아래 검은 띠에 자막 (이름은 가운데 금빛)
+            g.fill(0, y - 15, width, height, 0xF2000000);
+            g.drawString(font, name, width / 2 - font.width(name) / 2, y - 10, c[0].equals(npcName) ? 0xFFE8C878 : 0xFF9FD0FF, false);
+        } else {
+            // 대화 상자
+            g.fill(x, y, x + w, y + h, 0xFC1B140C);
+            g.fill(x, y, x + w, y + 1, 0xFFC7A25A);
+            g.fill(x, y + h - 1, x + w, y + h, 0xFFC7A25A);
+            g.fill(x, y, x + 1, y + h, 0xFFC7A25A);
+            g.fill(x + w - 1, y, x + w, y + h, 0xFFC7A25A);
+            g.fill(x + 2, y + 2, x + w - 2, y + 3, 0x40C7A25A);
+            // 이름표 (3.95.0: 멀리서 듣는 이야기면 「· 멀리서」)
+            int nw = font.width(name) + 12;
+            int ny = y - 11;
+            g.fill(x + 10, ny, x + 10 + nw, ny + 13, 0xFFC7A25A);
+            g.fill(x + 11, ny + 1, x + 9 + nw, ny + 12, c[0].equals(npcName) ? 0xFFE8C878 : 0xFF9FD0FF);
+            g.drawString(font, name, x + 16, ny + 3, 0xFF1B140C, false);
+        }
         if (choosing) {
             // 마지막 줄을 흐리게 두고 고를 것
             List<FormattedCharSequence> last = font.split(Component.literal(c[1]), w - 24);
@@ -509,7 +565,15 @@ public class DialogueScreen extends Screen {
         } else {
             String text = c[1].substring(0, Mth.clamp((int) shown, 0, c[1].length()));
             List<FormattedCharSequence> ls = font.split(Component.literal(text), w - 24);
-            for (int i = 0; i < Math.min(5, ls.size()); i++) g.drawString(font, ls.get(i), x + 12, y + 8 + i * 11, 0xFFF6ECD2, false);
+            if (cine) {   // 자막은 가운데로 (다 쓴 줄의 폭으로 자리를 정해 써지는 동안 흔들리지 않게)
+                List<FormattedCharSequence> full = font.split(Component.literal(c[1]), w - 24);
+                for (int i = 0; i < Math.min(5, ls.size()); i++) {
+                    int fw = i < full.size() ? font.width(full.get(i)) : font.width(ls.get(i));
+                    g.drawString(font, ls.get(i), width / 2 - fw / 2, y + 8 + i * 11, 0xFFF6ECD2, false);
+                }
+            } else {
+                for (int i = 0; i < Math.min(5, ls.size()); i++) g.drawString(font, ls.get(i), x + 12, y + 8 + i * 11, 0xFFF6ECD2, false);
+            }
             if (lineDone() && (System.currentTimeMillis() / 400) % 2 == 0) {
                 g.drawString(font, "▼", x + w - 16, y + h - 12, 0xFFC7A25A, false);
             }
@@ -532,17 +596,26 @@ public class DialogueScreen extends Screen {
         g.fill(soundBox[0], soundBox[1], soundBox[0] + sw, soundBox[1] + 9, sh ? 0xFF3A2A14 : 0xE01B140C);
         g.fill(soundBox[0], soundBox[1], soundBox[0] + sw, soundBox[1] + 1, 0xFFC7A25A);
         Ui.scaledText(g, font, snd, soundBox[0] + 3, soundBox[1] + 2, 0.7F, sh ? 0xFFFFE3A3 : 0xCCF6ECD2, false);
+        // 3.96.0 (FB-1 2단계): 연출 단추 (누를 때마다 자동 → 카메라 없이 → 끔)
+        String stg = "◎ " + tl(TalkStage.labelKey());
+        int gw = (int) (font.width(stg) * 0.7F) + 6;
+        stageBox = new int[]{soundBox[0] - gw - 4, ht[1], gw, 9};
+        boolean gh = in(stageBox, mx, my);
+        g.fill(stageBox[0], stageBox[1], stageBox[0] + gw, stageBox[1] + 9, gh ? 0xFF3A2A14 : 0xE01B140C);
+        g.fill(stageBox[0], stageBox[1], stageBox[0] + gw, stageBox[1] + 1, 0xFFC7A25A);
+        Ui.scaledText(g, font, stg, stageBox[0] + 3, stageBox[1] + 2, 0.7F, gh ? 0xFFFFE3A3 : 0xCCF6ECD2, false);
         skipBox = null;
         if (canSkip()) {
             String sk = "⏭ " + tl("rtshop.qtalk.skip") + " (Tab)";
             int kw = (int) (font.width(sk) * 0.7F) + 6;
-            skipBox = new int[]{soundBox[0] - kw - 4, ht[1], kw, 9};
+            skipBox = new int[]{stageBox[0] - kw - 4, ht[1], kw, 9};
             boolean kh = in(skipBox, mx, my);
             g.fill(skipBox[0], skipBox[1], skipBox[0] + kw, skipBox[1] + 9, kh ? 0xFF3A2A14 : 0xE01B140C);
             g.fill(skipBox[0], skipBox[1], skipBox[0] + kw, skipBox[1] + 1, 0xFFC7A25A);
             Ui.scaledText(g, font, sk, skipBox[0] + 3, skipBox[1] + 2, 0.7F, kh ? 0xFFFFE3A3 : 0xCCF6ECD2, false);
         }
         super.render(g, mx, my, partial);
+        g.pose().popPose();
     }
 
     private static boolean in(int[] b, double mx, double my) {
@@ -562,6 +635,11 @@ public class DialogueScreen extends Screen {
         }
         if (in(soundBox, mx, my)) {
             TalkUi.cycle();
+            return true;
+        }
+        if (in(stageBox, mx, my)) {
+            TalkStage.cycleSetting();
+            stage.refresh();
             return true;
         }
         if (in(skipBox, mx, my)) {
@@ -672,6 +750,16 @@ public class DialogueScreen extends Screen {
     public int openHistoryForTest() {
         for (String[] c : choices()) if (c[0].equals("history")) choose(c);
         return history == null ? -1 : history.size();
+    }
+
+    /** 점검용: 지금 연출 (TalkStage.OFF · PORTRAIT · PANELS · CAMERA). */
+    public int stageModeForTest() {
+        return stage.mode();
+    }
+
+    public void cycleStageForTest() {
+        TalkStage.cycleSetting();
+        stage.refresh();
     }
 
     public boolean hasQuestChoiceForTest() {

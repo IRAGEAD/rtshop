@@ -24,12 +24,24 @@ public final class QuestOpenPacket {
     public final boolean remote;
     /** 3.95.0 (FB-1): 멀리서도 이어 들을 수 있는 다른 사람 {NPC 키, 이름} — 보고할 퀘스트나 다음 의뢰가 있는 사람. */
     public final List<String[]> next;
+    /** 3.96.0 (FB-1 2단계): 대화하는 NPC 의 엔티티 번호 (가까이서 = 그 번호 → 대화 카메라, -1 = 없음, -2 = 멀리서), 그 NPC 의 모습, 글에 나오는 사람의 모습 {이름, 모습}. */
+    public final int entity;
+    public final String look;
+    public final List<String[]> looks;
 
     public QuestOpenPacket(String npcKey, String title, String greeting, boolean journal, List<QuestView> views) {
         this(npcKey, title, greeting, journal, views, false, List.of());
     }
 
     public QuestOpenPacket(String npcKey, String title, String greeting, boolean journal, List<QuestView> views, boolean remote, List<String[]> next) {
+        this(npcKey, title, greeting, journal, views, remote, next, -1, "", List.of());
+    }
+
+    public QuestOpenPacket(String npcKey, String title, String greeting, boolean journal, List<QuestView> views, boolean remote, List<String[]> next,
+                           int entity, String look, List<String[]> looks) {
+        this.entity = entity;
+        this.look = look == null ? "" : look;
+        this.looks = looks == null ? List.of() : looks;
         this.npcKey = npcKey;
         this.title = title;
         this.greeting = greeting;
@@ -80,6 +92,13 @@ public final class QuestOpenPacket {
             buf.writeUtf(cut(msg.next.get(i)[0], 128), 128);
             buf.writeUtf(cut(msg.next.get(i)[1], 256), 256);
         }
+        buf.writeInt(msg.entity);
+        buf.writeUtf(cut(msg.look, 64), 64);
+        buf.writeVarInt(Math.min(12, msg.looks.size()));
+        for (int i = 0; i < Math.min(12, msg.looks.size()); i++) {
+            buf.writeUtf(cut(msg.looks.get(i)[0], 128), 128);
+            buf.writeUtf(cut(msg.looks.get(i)[1], 64), 64);
+        }
     }
 
     /** 3.95.0: 새 칸은 길이 한도를 넘기면 패킷이 깨지므로 잘라서 보낸다. */
@@ -126,7 +145,12 @@ public final class QuestOpenPacket {
         int nn = buf.readVarInt();
         List<String[]> next = new ArrayList<>();
         for (int i = 0; i < nn; i++) next.add(new String[]{buf.readUtf(128), buf.readUtf(256)});
-        return new QuestOpenPacket(npcKey, title, greeting, journal, views, remote, next);
+        int entity = buf.readInt();
+        String look = buf.readUtf(64);
+        int ln = buf.readVarInt();
+        List<String[]> looks = new ArrayList<>();
+        for (int i = 0; i < ln; i++) looks.add(new String[]{buf.readUtf(128), buf.readUtf(64)});
+        return new QuestOpenPacket(npcKey, title, greeting, journal, views, remote, next, entity, look, looks);
     }
 
     public static void handle(QuestOpenPacket msg, Supplier<NetworkEvent.Context> ctx) {

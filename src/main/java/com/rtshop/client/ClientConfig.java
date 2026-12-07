@@ -128,6 +128,11 @@ public final class ClientConfig {
     public String talkSound = "page";
     /** 3.95.0 (FB-1): 퀘스트의 목표를 다 채우면 주변이 조용할 때 보고 대화를 저절로 연다. */
     public boolean remoteAutoOpen = true;
+    /**
+     * 3.96.0 (FB-1 2단계 연출): 대화 상자 위쪽의 연출 — auto (멀리서 = 초상 · 여럿이 말하는 장면 = 만화 칸 · 곁의 NPC = 대화 카메라) ·
+     * nocam (카메라 없이 초상 · 만화 칸만) · off (연출 없음). 대화 상자의 「연출」 단추로 바꾼다 (TalkStage).
+     */
+    public String talkStage = "auto";
     /** 미니맵(Diorama)의 몹 아이콘에 RT Shop NPC 를 보일 것인가. /rtshop hud 에서 켜고 끈다. */
     public boolean minimapNpcIcons = true;
     /**
@@ -281,6 +286,7 @@ public final class ClientConfig {
             o.addProperty("dialogueSound", dialogueSound);
             o.addProperty("talkSound", talkSound);
             o.addProperty("remoteAutoOpen", remoteAutoOpen);
+            o.addProperty("talkStage", talkStage);
             o.addProperty("minimapNpcIcons", minimapNpcIcons);
             o.addProperty("dhMatchServer", dhMatchServer);
             o.addProperty("restoreFastBuffer", restoreFastBuffer);
@@ -374,6 +380,7 @@ public final class ClientConfig {
                 if (o.has("dialogueSound")) c.dialogueSound = o.get("dialogueSound").getAsBoolean();
                 if (o.has("talkSound")) c.talkSound = TalkUi.normPreset(o.get("talkSound").getAsString());
                 if (o.has("remoteAutoOpen")) c.remoteAutoOpen = o.get("remoteAutoOpen").getAsBoolean();
+                if (o.has("talkStage")) c.talkStage = o.get("talkStage").getAsString();
                 if (o.has("minimapNpcIcons")) c.minimapNpcIcons = o.get("minimapNpcIcons").getAsBoolean();
                 if (o.has("dhMatchServer")) c.dhMatchServer = o.get("dhMatchServer").getAsBoolean();
                 if (o.has("restoreFastBuffer")) c.restoreFastBuffer = o.get("restoreFastBuffer").getAsBoolean();

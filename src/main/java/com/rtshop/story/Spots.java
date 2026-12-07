@@ -202,7 +202,7 @@ public final class Spots {
         for (JsonElement e : ob.lines) lines.add(Loc.pick(p, e));
         out.add("lines", lines);
         out.add("topics", new JsonArray());
-        ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new StoryPacket(StoryPacket.DIALOGUE, StoryText.json(p, out).toString()));
+        ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new StoryPacket(StoryPacket.DIALOGUE, Dialogue.packet(p, out, null)));
         return true;
     }
 

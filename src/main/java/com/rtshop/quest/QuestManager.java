@@ -1421,9 +1421,18 @@ public final class QuestManager {
         Session s = SESSIONS.get(p.getUUID());
         boolean remote = !journal && s != null && s.entityId() == REMOTE && npcKey != null && npcKey.equals(s.npcKey());
         List<String[]> next = remoteOn() ? nextTalks(p, npcKey) : List.of();
+        // 3.96.0 (FB-1 2단계): 대화 카메라 · 초상 · 만화 칸 — 그 NPC 의 엔티티 · 모습, 글에 나오는 사람의 모습
+        int entity = !journal && s != null && npcKey != null && npcKey.equals(s.npcKey()) ? s.entityId() : -1;
+        String look = journal || npcKey == null ? "" : com.rtshop.npc.NpcLooks.lookForKey(p, npcKey);
+        List<String[]> looks = List.of();
+        if (!journal) {
+            List<String> texts = new ArrayList<>();
+            for (QuestView v : views) if (v.state() != QuestView.DONE) texts.add(v.text());
+            looks = com.rtshop.npc.NpcLooks.speakerLooks(p, texts);
+        }
         ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p),
                 new QuestOpenPacket(npcKey == null ? "" : npcKey, com.rtshop.story.StoryText.t(p, title), com.rtshop.story.StoryText.t(p, greeting), journal, views,
-                        remote, next));
+                        remote, next, entity, look, looks));
     }
 
     private static void refresh(ServerPlayer p) {

@@ -11,12 +11,13 @@ public final class ShopNet {
     }
 
     /**
+     * 3.96.0: 28 — 퀘스트 창(QuestOpenPacket)에 대화하는 NPC 의 엔티티 · 모습과 글에 나오는 사람의 모습 (FB-1 2단계: 대화 카메라 · 초상 · 만화 칸).
      * 3.95.0: 27 — 퀘스트 창(QuestOpenPacket)에 멀리서 연 대화 · 이어 들을 사람 · 요약 · 보스 공략 메모, 퀘스트 HUD(QuestHudPacket)에 어디서나 보고 켜짐 (FB-1).
      * 3.94.7: 26 — 직업 동기화(JobSyncPacket)에 모드 음식 규칙을 실었고(CK-4) 화면의 단추가 보내는 명령을 패킷으로 보낸다(DC-6, UiCommandPacket).
      * 판이 다른 RT Shop 끼리는 접속할 때 바로 알려 준다 (읽는 모양이 어긋나 접속 중에 끊기는 일이 없게).
      * 25 = 3.90: 파티 화면 · 핑 (PartyActionPacket).
      */
-    private static final String PROTOCOL = "27";
+    private static final String PROTOCOL = "28";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(RtShop.MODID, "main"),

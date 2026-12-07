@@ -2238,6 +2238,10 @@ NEW = {
  "rtshop.talk.sound.off": ("소리 끔", "Sound off"),
  "rtshop.hud.remote_auto.on": ("다 하면 보고 대화 열기: 켜짐", "Open report talk when done: ON"),
  "rtshop.hud.remote_auto.off": ("다 하면 보고 대화 열기: 꺼짐", "Open report talk when done: OFF"),
+ # 3.96.0 (FB-1 2단계 연출): 대화 상자의 「연출」 단추
+ "rtshop.talk.stage.auto": ("연출: 자동", "Staging: auto"),
+ "rtshop.talk.stage.nocam": ("연출: 카메라 없이", "Staging: no camera"),
+ "rtshop.talk.stage.off": ("연출: 끔", "Staging: off"),
  "rtshop.qhud.report_any": ("✉ %s에게 보고 (어디서나)", "✉ Report to %s (anywhere)"),
  "rtshop.quest.objectives_done_remote": ("'%s' 의 목표를 모두 달성했습니다. 돌아가지 않아도 %s 에게 보고할 수 있습니다 (채팅의 [지금 보고하기] · 퀘스트 수첩).",
                                          "All objectives of '%s' are done. You can report to %s without going back (the [Report now] button in chat · the quest journal)."),
