@@ -4152,4 +4152,94 @@ final class ClientSelfTest2 {
             waitTicks(10);
         });
     }
+
+    // 3.99.1: 대여 장비 고르기 — 퀘스트를 받으면 서버가 「대여 진열대」를 보내 열리고, 다른 장비를 고르면 서버가 바꿔 주고 창이 닫힌다.
+    // 다른 창이 열려 있을 때 온 진열대는 그 창이 닫힌 뒤에 열린다 (퀘스트를 받는 대화가 끝난 뒤).
+    private static volatile String loanQuest = "story_1_21";
+    private static volatile String loanPick = "", loanFirst = "";
+    private static volatile int loanDeferred0;
+    private static volatile boolean loanWaited;
+
+    private static int loanCount(Minecraft mc, String id) {
+        int n = 0;
+        for (int i = 0; i < mc.player.getInventory().getContainerSize(); i++) {
+            ItemStack s = mc.player.getInventory().getItem(i);
+            if (com.rtshop.quest.LoanGear.is(s) && loanQuest.equals(com.rtshop.quest.LoanGear.questOf(s))
+                    && (id == null || id.equals(String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(s.getItem()))))) n++;
+        }
+        return n;
+    }
+
+    static {
+        add(mc -> {
+            mc.setScreen(null);
+            LoanScreen.rendersForTest = 0;
+            LoanScreen.slotsDrawnForTest = 0;
+            LoanScreen.lastViewForTest = null;
+            onServer(mc, sp -> {
+                com.rtshop.quest.QuestDef q = com.rtshop.quest.QuestManager.loaded().quests.get(loanQuest);
+                if (q == null) return;
+                com.rtshop.quest.LoanGear.clearForTest(sp);
+                com.rtshop.quest.QuestManager.setCompletedForTest(sp, loanQuest, false);
+                com.rtshop.quest.QuestManager.progressOf(sp).active.put(loanQuest, new int[Math.max(1, q.objectives.size())]);
+                com.rtshop.quest.LoanGear.questStarted(sp, q);
+            });
+            waitTicks(25);
+        });
+        add(mc -> {
+            LoanScreen ls = mc.screen instanceof LoanScreen x ? x : null;
+            List<String> ids = ls == null ? List.of() : ls.idsForTest();
+            String now = LoanScreen.lastViewForTest == null ? "" : LoanScreen.lastViewForTest.get("now").getAsString();
+            check("3.99.1 taking a loan quest opens the loaned-gear shelf (design A) with the candidates, the lent piece selected",
+                    ls != null && LoanScreen.rendersForTest > 0 && ids.size() >= 3 && LoanScreen.slotsDrawnForTest >= ids.size() && now.equals(ls.selectedForTest()) && loanCount(mc, now) == 1,
+                    mc.screen + " · " + ids + " · now " + now);
+            waitTicks(3);
+        });
+        add(mc -> {
+            shot(mc, "3991_loan_shelf");
+            LoanScreen ls = mc.screen instanceof LoanScreen x ? x : null;
+            String now = LoanScreen.lastViewForTest == null ? "" : LoanScreen.lastViewForTest.get("now").getAsString();
+            String pick = "";
+            if (ls != null) for (String id : ls.idsForTest()) if (!id.equals(now)) {
+                pick = id;
+                break;
+            }
+            loanPick = pick;
+            loanFirst = now;
+            if (ls != null && !pick.isEmpty()) ls.chooseForTest(pick);
+            waitTicks(25);
+        });
+        add(mc -> {
+            check("3.99.1 choosing another piece asks the server, which swaps the loan (one loan, the new piece) and closes the shelf",
+                    !(mc.screen instanceof LoanScreen) && !loanPick.isEmpty() && loanCount(mc, loanPick) == 1 && loanCount(mc, loanFirst) == 0
+                            && ("rtshop loan choose " + loanQuest + " " + loanPick).equals(LoanScreen.lastCommandForTest),
+                    mc.screen + " · " + loanFirst + " → " + loanPick + " · " + LoanScreen.lastCommandForTest);
+            // 다른 창이 열려 있을 때: 마을에서 [대여 장비 바꾸기] → 창이 닫힌 뒤에 열린다
+            mc.setScreen(new net.minecraft.client.gui.screens.ChatScreen(""));
+            loanDeferred0 = LoanScreen.deferredForTest;
+            onServer(mc, sp -> {
+                com.rtshop.quest.LoanGear.townForTest = true;
+                com.rtshop.quest.LoanGear.change(sp, loanQuest);
+                com.rtshop.quest.LoanGear.townForTest = null;
+            });
+            waitTicks(20);
+        });
+        add(mc -> {
+            loanWaited = LoanScreen.pendingForTest() && mc.screen instanceof net.minecraft.client.gui.screens.ChatScreen;
+            mc.setScreen(null);
+            waitTicks(10);
+        });
+        add(mc -> {
+            check("3.99.1 a shelf that arrives while another window is open waits and opens once that window closes",
+                    loanWaited && LoanScreen.deferredForTest == loanDeferred0 + 1 && mc.screen instanceof LoanScreen, mc.screen + " · waited " + loanWaited);
+            mc.setScreen(null);
+            onServer(mc, sp -> {
+                com.rtshop.quest.LoanGear.questEnded(sp, loanQuest, false);
+                com.rtshop.quest.QuestManager.progressOf(sp).active.remove(loanQuest);
+                com.rtshop.quest.LoanGear.clearForTest(sp);
+            });
+            waitTicks(10);
+        });
+    }
+
 }

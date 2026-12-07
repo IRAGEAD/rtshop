@@ -55,6 +55,12 @@ public final class StoryClient {
                 ItemNoteTips.receive(JsonParser.parseString(json).getAsJsonObject());
             } catch (Exception ignored) {
             }
+        } else if (kind == StoryPacket.LOAN) {
+            try {
+                LoanScreen.open(JsonParser.parseString(json).getAsJsonObject());   // 3.99.1: 대여 장비 고르기
+            } catch (Exception e) {
+                com.rtshop.util.Safe.report("LoanScreen.open", e);
+            }
         } else if (kind == StoryPacket.COMMISSION) {
             try {
                 CommissionScreen.open(JsonParser.parseString(json).getAsJsonObject());   // 3.98.0: 장비 의뢰

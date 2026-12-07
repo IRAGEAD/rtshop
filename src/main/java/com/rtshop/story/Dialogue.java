@@ -549,6 +549,8 @@ public final class Dialogue {
         if (com.rtshop.stock.Stocks.DESK.equals(npcKey) && com.rtshop.stock.StockConfig.get().enabled) out.addProperty("stocks", true);   // 은행원: 증권 창구 (3.72)
         if (com.rtshop.story.Hunts.isBoardKey(npcKey)) out.addProperty("bounty", true);
         if (com.rtshop.shop.Commissions.offers(p, npcKey)) out.addProperty("commission", true);   // 3.98.0: 대장장이 브람의 장비 의뢰
+        String loanQuest = com.rtshop.quest.LoanGear.changeQuestFor(p, npcKey);   // 3.99.1: 이 사람이 준 대여 퀘스트 — [대여 장비 바꾸기]
+        if (loanQuest != null) out.addProperty("loan", loanQuest);
         if (com.rtshop.rank.Ranks.get().enabled) {
             if (com.rtshop.rank.Ranks.NPC_RANKS.equals(npcKey)) out.addProperty("ranks", true);
             if (com.rtshop.rank.Ranks.NPC_TITLES.equals(npcKey)) out.addProperty("titles", true);

@@ -266,6 +266,7 @@ public class DialogueScreen extends Screen {
         if (data.has("petition")) out.add(new String[]{"petition", "", tl("rtshop.talk.petition")});
         if (data.has("stocks")) out.add(new String[]{"stocks", "", tl("rtshop.talk.stocks")});
         if (data.has("commission")) out.add(new String[]{"commission", "", tl("rtshop.talk.commission")});   // 3.98.0: 장비 의뢰
+        if (data.has("loan")) out.add(new String[]{"loan", "", tl("rtshop.talk.loan")});   // 3.99.1: 대여 장비 바꾸기
         if (data.has("ranks")) out.add(new String[]{"ranks", "", tl("rtshop.talk.ranks")});
         if (data.has("titles")) out.add(new String[]{"titles", "", tl("rtshop.talk.titles")});
         if (service && data.has("bounty")) out.add(new String[]{"bounty", "", tl("rtshop.talk.bounty")});
@@ -350,6 +351,10 @@ public class DialogueScreen extends Screen {
             case "commission" -> {
                 onClose();
                 if (minecraft.player != null) com.rtshop.client.ClientCmd.send("rtshop commission open");
+            }
+            case "loan" -> {
+                onClose();
+                if (minecraft.player != null) com.rtshop.client.ClientCmd.send("rtshop loan change " + data.get("loan").getAsString());
             }
             case "titles" -> {
                 onClose();

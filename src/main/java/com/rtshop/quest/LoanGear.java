@@ -63,6 +63,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -96,7 +97,7 @@ public final class LoanGear {
     /** 장비에 붙는 표식 (CompoundTag). */
     public static final String TAG = "rtshop_loan";
     static final String K_QUEST = "q", K_OWNER = "o", K_SID = "s", K_WEAK = "w", K_TITLE = "t";
-    static final String DATA = "rtshop_loans", CUR = "cur", KEEP = "keep", SEEN = "seen";
+    static final String DATA = "rtshop_loans", CUR = "cur", KEEP = "keep", SEEN = "seen", PICK = "pick";
     /** 바닐라 무기의 공격력 · 갑옷의 방어 UUID (약해진 값도 같은 자리에 — 툴팁이 「+6 공격 피해」처럼 바닐라 꼴로 보인다). */
     static final UUID BASE_DAMAGE = UUID.fromString("CB3F55D3-645C-4F38-A497-9C13A33DB5CF");
     static final UUID[] ARMOR_IDS = {UUID.fromString("845DB27C-C624-495F-8C9F-6020A9A58B6B"), UUID.fromString("D8499B04-0E66-4726-AB29-64469D734E0D"),
@@ -113,6 +114,8 @@ public final class LoanGear {
         public int zoneRange = 48;
         public double weakAttack = 5.0;
         public double[] weakArmor = {2, 5, 6, 2};
+        /** 3.99.1: 고르는 창에 직업마다 보이는 후보 수 (표의 앞에서부터, 이 모드팩에 있는 것). */
+        public int choicesPerJob = 2;
         public Map<String, Map<String, List<String>>> quests = defaults();
     }
 
@@ -198,6 +201,7 @@ public final class LoanGear {
             c.zoneRange = Mth.clamp(c.zoneRange, 8, 256);
             c.weakAttack = Mth.clamp(c.weakAttack, 0, 100);
             if (c.weakArmor == null || c.weakArmor.length != 4) c.weakArmor = new double[]{2, 5, 6, 2};
+            c.choicesPerJob = Mth.clamp(c.choicesPerJob <= 0 ? 2 : c.choicesPerJob, 1, 6);
             if (write) {
                 try {
                     Files.createDirectories(f.getParent());
@@ -365,7 +369,210 @@ public final class LoanGear {
     /** 퀘스트를 받았을 때 (QuestManager.accept). 빌려준 장비 (빌려주지 않으면 EMPTY). */
     public static ItemStack questStarted(ServerPlayer p, QuestDef q) {
         if (q == null || !lends(q.id) || p instanceof FakePlayer && !testPlayers) return ItemStack.EMPTY;
-        return issue(p, q);
+        data(p).getCompound(PICK).remove(q.id);   // 다시 받은 퀘스트는 처음부터 고른다
+        ItemStack given = issue(p, q);
+        if (!given.isEmpty() && candidates(q.id, job(p)).size() > 1) {
+            allow(p, q.id);   // 3.99.1: 받을 때 고르기 (그냥 닫으면 지금 것 — 내 직업 추천)
+            showChoice(p, q.id, "start", false);
+            Notice.send(p, Component.translatable("rtshop.loan.choose_hint").withStyle(ChatFormatting.GRAY).append(" ")
+                    .append(Component.translatable("rtshop.loan.choose_link").withStyle(st -> st.withColor(ChatFormatting.GOLD).withUnderlined(true)
+                            .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/rtshop loan change " + q.id)))));
+        }
+        return given;
+    }
+
+    // ------------------------------------------------------------------ 3.99.1 고르기 (12-08 요청 「여러 장비 가운데 하나를 골라 빌리기」)
+    // 고른 것: 시안 가 · 대여 진열대 · 직업마다 두 개씩 (다른 직업 것도) · 받을 때 고르고 퀘스트 중에는 마을에서 퀘스트를 준 사람에게 말을 걸어 바꾸기.
+
+    /** 고를 수 있는 장비 하나. */
+    public static final class Choice {
+        public final Item item;
+        public final String id, job;
+        public final boolean rec;
+
+        Choice(Item item, String job, boolean rec) {
+            this.item = item;
+            this.id = idOf(item);
+            this.job = job;
+            this.rec = rec;
+        }
+    }
+
+    /** 고를 수 있는 때: 플레이어 → {퀘스트, 끝나는 서버 틱}. 퀘스트를 받을 때 · 마을에서 [대여 장비 바꾸기] 를 누를 때 열린다. */
+    static final Map<UUID, Object[]> CHOOSING = new HashMap<>();
+    static final int CHOOSE_TICKS = 20 * 60 * 5;
+    /** 점검용: 마을 안인지를 정해 둔다 (null 이면 실제로 본다). */
+    public static Boolean townForTest;
+    public static com.google.gson.JsonObject lastViewForTest;
+    public static int chosenForTest;
+
+    /**
+     * 이 퀘스트에서 고를 수 있는 장비: 직업마다 표의 앞에서부터 choicesPerJob 개 (이 모드팩에 있는 것). 앞 직업 줄에 이미 있는 장비는 빼고, 내 직업 줄이 맨 앞.
+     * rec = 고르지 않았을 때 빌려주는 것 (내 직업의 첫 후보, 직업이 없으면 default).
+     */
+    public static List<Choice> candidates(String questId, String myJob) {
+        List<Choice> out = new ArrayList<>();
+        Map<String, List<String>> row = config().quests.get(questId);
+        if (row == null) return out;
+        List<String> order = new ArrayList<>();
+        if (myJob != null && Arrays.asList(JOBS).contains(myJob)) order.add(myJob);
+        for (String j : JOBS) if (!order.contains(j)) order.add(j);
+        Item rec = pick(questId, myJob);
+        Set<Item> used = new HashSet<>();
+        int per = config().choicesPerJob;
+        for (String j : order) {
+            int n = 0;
+            for (String id : row.getOrDefault(j, List.of())) {
+                if (n >= per) break;
+                Item it = first(List.of(id));
+                if (it == null) continue;
+                n++;
+                if (used.add(it)) out.add(new Choice(it, j, it == rec));
+            }
+        }
+        return out;
+    }
+
+    /** 이 사람이 이 퀘스트에서 고른 장비 (후보가 아니게 되었으면 null). */
+    static Item chosenItem(ServerPlayer p, String questId) {
+        String id = data(p).getCompound(PICK).getString(questId);
+        if (id.isEmpty()) return null;
+        for (Choice c : candidates(questId, job(p))) if (c.id.equals(id)) return c.item;
+        return null;
+    }
+
+    /** 지금 이 퀘스트로 빌려 가진 장비의 ID (가방 · 손 · 갑옷 · 맡아 둔 것, 없으면 ""). */
+    public static String currentId(ServerPlayer p, String questId) {
+        Inventory inv = p.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack s = inv.getItem(i);
+            if (valid(p, s) && questId.equals(questOf(s))) return idOf(s.getItem());
+        }
+        for (Tag t : keep(p)) {
+            ItemStack s = ItemStack.of((CompoundTag) t);
+            if (valid(p, s) && questId.equals(questOf(s))) return idOf(s.getItem());
+        }
+        return "";
+    }
+
+    static void allow(ServerPlayer p, String questId) {
+        CHOOSING.put(p.getUUID(), new Object[]{questId, p.server.getTickCount() + CHOOSE_TICKS});
+    }
+
+    static boolean canChoose(ServerPlayer p, String questId) {
+        Object[] w = CHOOSING.get(p.getUUID());
+        return w != null && questId.equals(w[0]) && p.server.getTickCount() < (int) w[1];
+    }
+
+    /** 마을에서 바꿀 수 있는 곳인가: 마을 성벽 안이고 기억의 문 보스전이 아님 (보스전 도중에는 못 바꾼다). */
+    static boolean townForChoice(ServerPlayer p) {
+        if (townForTest != null) return townForTest;
+        if (com.rtshop.story.StoryArena.sessionOfMember(p) != null) return false;
+        return com.rtshop.rules.TownSpawn.inTown(p);
+    }
+
+    /** 이 NPC 가 준, 빌려주는 퀘스트 가운데 진행 중인 것 (대화의 [대여 장비 바꾸기]). 없으면 null. */
+    public static String changeQuestFor(ServerPlayer p, String npcKey) {
+        if (npcKey == null || !config().enabled) return null;
+        for (QuestDef q : QuestManager.activeQuests(p)) if (lends(q.id) && npcKey.equals(q.giver) && lent(p, q.id)) return q.id;
+        return null;
+    }
+
+    /** [대여 장비 바꾸기] · 채팅의 [대여 장비 고르기]: 고를 수 있으면 창을 연다. 결과 열쇠 ok · not_active · not_now. */
+    public static String change(ServerPlayer p, String questId) {
+        if (questId == null || !lends(questId) || !QuestManager.isActive(p, questId)) return "not_active";
+        if (!canChoose(p, questId)) {
+            if (!townForChoice(p)) return "not_now";
+            allow(p, questId);
+        }
+        showChoice(p, questId, canChoose(p, questId) && !townForChoice(p) ? "start" : "town", false);
+        return "ok";
+    }
+
+    /** 고른다: 지금 빌린 것을 거두고 고른 것을 같은 자리에. 결과 열쇠 ok · same · not_active · not_candidate · not_now. */
+    public static String choose(ServerPlayer p, String questId, String itemId) {
+        QuestDef q = questId == null ? null : QuestManager.loaded().quests.get(questId);
+        if (q == null || !lends(questId) || !QuestManager.isActive(p, questId)) return "not_active";
+        Choice c = null;
+        for (Choice x : candidates(questId, job(p))) if (x.id.equals(itemId)) c = x;
+        if (c == null) return "not_candidate";
+        if (!canChoose(p, questId)) return "not_now";
+        String now = currentId(p, questId);
+        if (itemId.equals(now)) return "same";
+        int slot = -1;
+        Inventory inv = p.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack s = inv.getItem(i);
+            if (is(s) && p.getUUID().equals(ownerOf(s)) && questId.equals(questOf(s))) {
+                slot = i;
+                break;
+            }
+        }
+        CompoundTag picks = data(p).getCompound(PICK);
+        picks.putString(questId, itemId);
+        data(p).put(PICK, picks);
+        if (!now.isEmpty()) addSeen(p, now);
+        ItemStack given = issue(p, q);
+        if (given.isEmpty()) return "not_candidate";
+        // 같은 자리로 (가방 · 손의 칸이었고 그 칸이 비었으면)
+        if (slot >= 0 && slot < 36 && inv.getItem(slot).isEmpty()) {
+            for (int i = 0; i < inv.getContainerSize(); i++) {
+                ItemStack s = inv.getItem(i);
+                if (i != slot && is(s) && questId.equals(questOf(s)) && valid(p, s)) {
+                    inv.setItem(slot, s);
+                    inv.setItem(i, ItemStack.EMPTY);
+                    break;
+                }
+            }
+        }
+        CHOOSING.remove(p.getUUID());
+        chosenForTest++;
+        check(p);
+        showChoice(p, questId, "town", true);
+        return "ok";
+    }
+
+    /** 고르는 창의 내용을 보낸다 (StoryPacket LOAN). chosen = 방금 고른 뒤의 답 (창이 닫힌다). */
+    static void showChoice(ServerPlayer p, String questId, String mode, boolean chosen) {
+        QuestDef q = QuestManager.loaded().quests.get(questId);
+        if (q == null) return;
+        String myJob = job(p);
+        com.google.gson.JsonObject o = new com.google.gson.JsonObject();
+        o.addProperty("quest", questId);
+        o.addProperty("title", StoryText.t(p, q.title));
+        o.addProperty("job", myJob);
+        o.addProperty("now", currentId(p, questId));
+        o.addProperty("mode", mode);
+        o.addProperty("zone", config().zoneRange);
+        o.addProperty("chosen", chosen);
+        com.google.gson.JsonArray rows = new com.google.gson.JsonArray();
+        Map<String, com.google.gson.JsonObject> byJob = new LinkedHashMap<>();
+        for (Choice c : candidates(questId, myJob)) {
+            com.google.gson.JsonObject r = byJob.get(c.job);
+            if (r == null) {
+                r = new com.google.gson.JsonObject();
+                r.addProperty("job", c.job);
+                String name = c.job;
+                try {
+                    com.rtshop.job.JobConfig.JobDef d = com.rtshop.job.JobConfig.get().job(c.job);
+                    if (d != null) name = StoryText.t(p, d.name);
+                } catch (Throwable ignored) {
+                }
+                r.addProperty("name", name);
+                r.addProperty("mine", c.job.equals(myJob));
+                r.add("items", new com.google.gson.JsonArray());
+                byJob.put(c.job, r);
+                rows.add(r);
+            }
+            com.google.gson.JsonObject it = new com.google.gson.JsonObject();
+            it.addProperty("id", c.id);
+            it.addProperty("rec", c.rec);
+            r.getAsJsonArray("items").add(it);
+        }
+        o.add("rows", rows);
+        lastViewForTest = o;
+        if (p instanceof FakePlayer || p.connection == null) return;
+        com.rtshop.net.ShopNet.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> p), new com.rtshop.net.StoryPacket(com.rtshop.net.StoryPacket.LOAN, o.toString()));
     }
 
     static boolean testPlayers;
@@ -376,7 +583,8 @@ public final class LoanGear {
 
     /** 빌려준다 (전에 빌려준 같은 퀘스트의 장비는 거두고 새 번호로). */
     public static ItemStack issue(ServerPlayer p, QuestDef q) {
-        Item item = pick(q.id, job(p));
+        Item item = chosenItem(p, q.id);
+        if (item == null) item = pick(q.id, job(p));
         if (item == null) return ItemStack.EMPTY;
         take(p, t -> q.id.equals(t.getString(K_QUEST)), false);
         long sid = p.getRandom().nextLong() & Long.MAX_VALUE;
@@ -403,6 +611,9 @@ public final class LoanGear {
         if (questId == null || !cur(p).contains(questId)) return;
         List<ItemStack> back = take(p, t -> questId.equals(t.getString(K_QUEST)), true);
         cur(p).remove(questId);
+        data(p).getCompound(PICK).remove(questId);
+        Object[] w = CHOOSING.get(p.getUUID());
+        if (w != null && questId.equals(w[0])) CHOOSING.remove(p.getUUID());
         if (back.isEmpty()) return;
         Item it = back.get(0).getItem();
         addSeen(p, idOf(it));
@@ -485,6 +696,7 @@ public final class LoanGear {
         CompoundTag per = root.getCompound(Player.PERSISTED_NBT_TAG);
         per.remove(DATA);
         root.put(Player.PERSISTED_NBT_TAG, per);
+        CHOOSING.remove(p.getUUID());
     }
 
     /** 주인의 가방으로 (자리가 없거나 쓰러져 있으면 맡아 두었다가 다시 일어나거나 자리가 나면). */
@@ -1088,10 +1300,10 @@ public final class LoanGear {
     public static String note(ServerPlayer p, QuestDef q, boolean active) {
         if (q == null || !lends(q.id)) return "";
         return active
-                ? StoryText.pick(p, "대여 장비: 이 퀘스트 동안 빌린 장비는 보스 구역에서만 제 힘을 내고, 퀘스트를 끝내면 돌려줍니다.",
-                "Loaned gear: the gear lent for this quest is at full strength only where you fight the boss, and goes back when you finish the quest.")
-                : StoryText.pick(p, "대여 장비: 이 퀘스트를 받으면 전투 직업에 맞는 한 단계 위의 장비를 빌려줍니다 (보스 구역에서만 제 힘).",
-                "Loaned gear: taking this quest lends you a piece of next-chapter gear for your combat job (full strength only where you fight the boss).");
+                ? StoryText.pick(p, "대여 장비: 이 퀘스트 동안 빌린 장비는 보스 구역에서만 제 힘을 내고, 퀘스트를 끝내면 돌려줍니다. 바꾸려면 마을에서 퀘스트를 준 사람에게 말을 거세요.",
+                "Loaned gear: the gear lent for this quest is at full strength only where you fight the boss, and goes back when you finish the quest. To change it, talk to whoever gave you the quest in town.")
+                : StoryText.pick(p, "대여 장비: 이 퀘스트를 받으면 한 단계 위의 장비를 골라 빌립니다 (직업마다 두 가지 · 보스 구역에서만 제 힘).",
+                "Loaned gear: taking this quest lets you choose a piece of next-chapter gear to borrow (two per job · full strength only where you fight the boss).");
     }
 
     // ------------------------------------------------------------------ 명령어
@@ -1106,8 +1318,20 @@ public final class LoanGear {
     }
 
     private static void onCommands$safe(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("rtshop").then(Commands.literal("loan").requires(s -> s.hasPermission(2))
-                .then(Commands.literal("give").then(Commands.argument("player", EntityArgument.player())
+        event.getDispatcher().register(Commands.literal("rtshop").then(Commands.literal("loan")
+                .then(Commands.literal("choose").then(Commands.argument("quest", StringArgumentType.string()).then(Commands.argument("item", StringArgumentType.greedyString()).executes(ctx -> {
+                    ServerPlayer p = ctx.getSource().getPlayerOrException();
+                    String r = choose(p, StringArgumentType.getString(ctx, "quest"), StringArgumentType.getString(ctx, "item").trim());
+                    if (!"ok".equals(r)) Notice.send(p, Component.translatable("rtshop.loan.no_" + r).withStyle(ChatFormatting.RED));
+                    return "ok".equals(r) ? 1 : 0;
+                }))))
+                .then(Commands.literal("change").then(Commands.argument("quest", StringArgumentType.greedyString()).executes(ctx -> {
+                    ServerPlayer p = ctx.getSource().getPlayerOrException();
+                    String r = change(p, StringArgumentType.getString(ctx, "quest").trim());
+                    if (!"ok".equals(r)) Notice.send(p, Component.translatable("rtshop.loan.no_" + r).withStyle(ChatFormatting.RED));
+                    return "ok".equals(r) ? 1 : 0;
+                })))
+                .then(Commands.literal("give").requires(s -> s.hasPermission(2)).then(Commands.argument("player", EntityArgument.player())
                         .then(Commands.argument("quest", StringArgumentType.word()).executes(ctx -> {
                             ServerPlayer t = EntityArgument.getPlayer(ctx, "player");
                             String qid = StringArgumentType.getString(ctx, "quest");
@@ -1120,7 +1344,7 @@ public final class LoanGear {
                             ctx.getSource().sendSuccess(() -> Component.translatable("rtshop.loan.cmd_given", t.getDisplayName(), s.getHoverName()), true);
                             return s.isEmpty() ? 0 : 1;
                         }))))
-                .then(Commands.literal("take").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
+                .then(Commands.literal("take").requires(s -> s.hasPermission(2)).then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
                     ServerPlayer t = EntityArgument.getPlayer(ctx, "player");
                     int n = 0;
                     for (String q : new ArrayList<>(cur(t).getAllKeys())) {
@@ -1131,7 +1355,7 @@ public final class LoanGear {
                     ctx.getSource().sendSuccess(() -> Component.translatable("rtshop.loan.cmd_taken", t.getDisplayName(), fn), true);
                     return n;
                 })))
-                .then(Commands.literal("list").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> list(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))))));
+                .then(Commands.literal("list").requires(s -> s.hasPermission(2)).then(Commands.argument("player", EntityArgument.player()).executes(ctx -> list(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))))));
     }
 
     private static int list(CommandSourceStack src, ServerPlayer t) {
