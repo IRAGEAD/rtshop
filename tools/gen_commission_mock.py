@@ -137,7 +137,7 @@ def img_shelf():
     c.text(dx + 72, dy + 8, '황혼의 돌풍', 10, (159, 208, 255), bold=True)
     c.text(dx + 72, dy + 23, '검 · 아이언 스펠북 · 두 손 · 바람 주문을 품은 칼', 5.8, DIM)
     c.rect(dx + 72, dy + 33, dx + 112, dy + 41, fill=(70, 140, 80, 255), r=1); c.text(dx + 92, dy + 33.6, '검사 추천', 5, CREAM, anchor='ma', shadow=False)
-    c.text(dx + 118, dy + 33.6, '상점 값 26.8만 G — 의뢰로 받으면 0 G', 5.4, GOLD_HI)
+    c.text(dx + 118, dy + 33.6, '상점 값 26.8만 G → 의뢰 수수료 5.36만 G (20%)', 5.4, GOLD_HI)
     stat_row(c, dx + 72, dy + 48, '공격력', 9, 13)
     stat_row(c, dx + 72, dy + 58, '공격 속도', 1.6, 1.4)
     c.text(dx + 8, dy + 74, '내력 (브람)', 6.0, GOLD_HI, bold=True)
@@ -145,7 +145,7 @@ def img_shelf():
                            '  칼이 가벼워 보여도 휘두르면 바람이 먼저 간다. 무게는 그 뒤에 온다.」')):
         c.text(dx + 8, dy + 85 + i * 9, l, 5.8, CREAM)
     c.text(dx + 8, dy + 108, '받을 수 있는 것: 이번 의뢰에서 1개 · 사슬이 끝나면 「다시 의뢰」(재료 + 수수료 20%)로 나머지', 5.4, DIM)
-    button(c, dx + 8, dy + 124, dx + 120, dy + 146, '이것으로 정하기', 'p', 7.4)
+    button(c, dx + 8, dy + 124, dx + 120, dy + 146, '이것으로 · 53,600 G', 'p', 7.0)
     button(c, dx + 126, dy + 124, dx + 210, dy + 146, '견주어 보기', 'n', 6.6)
     button(c, dx + 216, dy + 124, dx + dw - 8, dy + 146, '나중에 고르기', 'n', 6.6)
     caption(c, 16, H - 66, '가 · 진열대 (목록 + 자세히)', [
@@ -174,7 +174,7 @@ def card(c, x, y, w, h, it, big=False, a=1.0):
     c.text(x + w / 2, y + 37 * k + isz, stat, 6.0 * k, GOLD_HI if a >= 1 else DIM, anchor='ma')
     if big:
         c.text(x + w / 2, y + 49 + isz, '지금 내 무기보다  공격 ▲4', 5.8, GREEN, anchor='ma', bold=True)
-        c.text(x + w / 2, y + 59 + isz, '상점 값 26.8만 G', 5.4, DIM, anchor='ma')
+        c.text(x + w / 2, y + 59 + isz, '수수료 5.36만 G (상점 값의 20%)', 5.4, DIM, anchor='ma')
     if mark == 'rec':
         c.rect(x + w / 2 - 18, y + h - 12, x + w / 2 + 18, y + h - 4, fill=(70, 140, 80, 255), r=1)
         c.text(x + w / 2, y + h - 11.4, '검사 추천', 5, CREAM, anchor='ma', shadow=False)
@@ -201,7 +201,7 @@ def img_cards():
     c.text(x + 30, y + 118, '◀', 18, GOLD_HI, anchor='mm'); c.text(x + w - 30, y + 118, '▶', 18, GOLD_HI, anchor='mm')
     for i in range(14):
         c.d.ellipse([S(cx - 52 + i * 8 - 2), S(y + 229), S(cx - 52 + i * 8 + 2), S(y + 233)], fill=(GOLD_HI if i == 0 else (96, 80, 60)) + (255,))
-    button(c, cx - 50, y + 237, cx + 50, y + 249, '이 장비로 정하기', 'p', 6.4)
+    button(c, cx - 56, y + 237, cx + 56, y + 249, '이 장비로 · 53,600 G', 'p', 6.2)
     c.text(x + w - 10, y + 238, '나중에 고르기 (Esc)', 5.6, DIM, anchor='ra')
     caption(c, 16, H - 66, '나 · 카드 넘기기', [
         '· 장비 한 장씩 크게 — 가운데 카드에 능력치와 「지금 내 무기보다 ▲」 한 줄. 양옆 카드는 흐리게 · 갈래 단추로 묶음을 추림',
@@ -236,7 +236,7 @@ def img_book():
     c.text(lx, by + 113, '의뢰 3 · 위더라이트', 7, ink, bold=True, shadow=False)
     for i, l in enumerate(('「하빈저의 가슴에서 나온 쇠는 식지 않는다. 식지 않는 쇠는', ' 두드릴 수 있는 시간이 길다는 뜻이지. 두 덩이면 충분해.」')):
         c.text(lx, by + 125 + i * 9, l, 5.8, (80, 58, 36), shadow=False)
-    for i, (t, done) in enumerate((('하빈저 처치 (파티도 인정)', True), ('위더라이트 2 · 네더라이트 주괴 4 · 희귀 보석 2', True), ('수수료 53,600 G (장비 값의 20%)', True))):
+    for i, (t, done) in enumerate((('하빈저 처치 (파티도 인정)', True), ('위더라이트 2 · 네더라이트 주괴 4 · 희귀 보석 2', True), ('장비를 고르고 수수료 (그 장비 상점 값의 20%)', False))):
         c.text(lx, by + 148 + i * 10, ('✓ ' if done else '○ ') + t, 5.8, (60, 110, 60), shadow=False)
     c.text(lx, by + 184, '사슬이 끝나면: 「다시 의뢰」 — 재료 + 수수료로 남은 장비를 하나씩', 5.4, (110, 84, 56), shadow=False)
     rx = bx + bw / 2 + 12
@@ -252,7 +252,7 @@ def img_book():
         c.text(rx + 14, ry, ('★ ' if mark == 'seen' else '') + name + (' ✓' if mark == 'got' else ''), 6.0, tc, bold=sel, shadow=False)
         c.text(rx + 104, ry + .4, kind_txt.split(' · ')[0], 5.2, (120, 96, 66), shadow=False)
         c.text(rx + 128, ry + .4, stat, 5.2, (90, 66, 40), shadow=False)
-        c.text(bx + bw - 12, ry + .4, '%.1f만' % price, 5.0, (130, 104, 70), anchor='ra', shadow=False)
+        c.text(bx + bw - 12, ry + .4, '수수료 %.1f만' % (price * .2), 5.0, (130, 104, 70), anchor='ra', shadow=False)
     c.text(rx, by + 186, '… 2개 더 (아래로 굴리기)', 5.2, (130, 104, 70), shadow=False)
     c.d.ellipse([S(bx + bw - 64), S(by + bh - 40), S(bx + bw - 14), S(by + bh - 4)], fill=(150, 40, 34, 255))
     c.text(bx + bw - 39, by + bh - 28, '받기', 8, (250, 230, 200), bold=True, anchor='ma', shadow=False)
