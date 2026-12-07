@@ -1,0 +1,244 @@
+{
+ "_help": "대장장이 브람의 장비 의뢰 (3.98.0). bundles: 묶음마다 장비(groups) · 내력(lore) · 의뢰 사슬(orders = quests/commissions.json 의 퀘스트, optional 은 사슬이 끝나는 데 필요 없음) · 다시 의뢰 재료(again — item 은 「가,나」 = 그 가운데 아무거나). opens: 이 퀘스트를 받았거나 끝냈으면 묶음이 보임. feePct: 고른 장비 상점 값의 몫(수수료). 고친 뒤 /rtshop reload.",
+ "version": 1,
+ "feePct": 20,
+ "bundles": [
+  {
+   "id": "ch4",
+   "chapter": 4,
+   "title": {
+    "ko": "이름 없는 아들의 대장간",
+    "en": "The Nameless Son's Forge"
+   },
+   "opens": [
+    "story_4_01"
+   ],
+   "groups": [
+    {
+     "name": {
+      "ko": "무기",
+      "en": "Weapons"
+     },
+     "items": [
+      "irons_spellbooks:twilight_gale",
+      "irons_spellbooks:hellrazor",
+      "wom:blackstar",
+      "wom:moonless",
+      "wom:tormented_mind",
+      "wom:netherite_greataxe"
+     ]
+    },
+    {
+     "name": {
+      "ko": "네더라이트 갑옷",
+      "en": "Netherite armour"
+     },
+     "items": [
+      "wom:netherite_mask",
+      "wom:netherite_manicle",
+      "wom:netherite_belt",
+      "wom:netherite_chains"
+     ]
+    },
+    {
+     "name": {
+      "ko": "에메랄드 갑옷",
+      "en": "Emerald armour"
+     },
+     "items": [
+      "wom:emerald_earrings",
+      "wom:emerald_chakra",
+      "wom:emerald_tasset",
+      "wom:emerald_anklebracelet"
+     ]
+    }
+   ],
+   "lore": {
+    "irons_spellbooks:twilight_gale": {
+     "ko": "코르넬리아의 배가 가라앉던 밤, 바다에서 건진 바람을 식혀 두드렸지. 휘두르면 바람이 먼저 가네.",
+     "en": "I cooled and hammered a wind pulled from the sea the night Cornelia's ship went down. Swing it and the wind goes first."
+    },
+    "irons_spellbooks:hellrazor": {
+     "ko": "불을 품은 칼일세. 날이 붉어지면 쉬게 하게. 칼도 숨은 쉬어야 하네.",
+     "en": "A blade that holds fire. When the edge turns red, let it rest. Even a blade has to breathe."
+    },
+    "wom:blackstar": {
+     "ko": "검은 별이 떨어진 자리에서 캔 쇠라고 들었네. 무겁지만 거짓말은 안 하는 칼이지.",
+     "en": "They say its iron was dug where the black star fell. Heavy, but an honest blade."
+    },
+    "wom:moonless": {
+     "ko": "달이 없는 밤에 벼린 칼일세. 빛을 받지 않으니 적이 날을 못 보지.",
+     "en": "Forged on a moonless night. It catches no light, so the enemy never sees the edge."
+    },
+    "wom:tormented_mind": {
+     "ko": "이걸 만든 이는 잠을 못 잤다더군. 칼이 그 사람 대신 울지.",
+     "en": "Whoever made this could not sleep, they say. The blade cries in their place."
+    },
+    "wom:netherite_greataxe": {
+     "ko": "도끼는 정직하네. 휘두른 만큼만 벤다. 네더라이트라 덜 무디지.",
+     "en": "An axe is honest. It cuts as much as you swing. Netherite keeps it from dulling."
+    },
+    "wom:netherite_mask": {
+     "ko": "얼굴을 가리면 겁도 가려지네. 그게 가면의 일일세.",
+     "en": "Hide the face and you hide the fear too. That is what a mask is for."
+    },
+    "wom:netherite_manicle": {
+     "ko": "팔목을 묶는 쇠지만 묶이는 건 상대 칼일세.",
+     "en": "Iron that binds the wrists — but it is the enemy blade that ends up bound."
+    },
+    "wom:netherite_belt": {
+     "ko": "허리가 버티면 몸이 버티네. 내가 아는 가장 쓸모 있는 갑옷일세.",
+     "en": "If the waist holds, the body holds. The most useful armour I know."
+    },
+    "wom:netherite_chains": {
+     "ko": "사슬은 끊기라고 있는 게 아닐세. 발을 땅에 묶어 두라고 있지.",
+     "en": "Chains are not there to be broken. They keep your feet on the ground."
+    },
+    "wom:emerald_earrings": {
+     "ko": "에메랄드는 소리를 듣네. 귀에 달면 뒤에서 오는 것도 들리지.",
+     "en": "Emeralds listen. Wear them at the ear and you hear what comes from behind."
+    },
+    "wom:emerald_chakra": {
+     "ko": "가슴에 둥근 걸 대면 마음이 둥글어진다고들 하지. 나는 모르겠네. 화살은 막더군.",
+     "en": "They say a round thing on the chest rounds the heart. I would not know. It stops arrows."
+    },
+    "wom:emerald_tasset": {
+     "ko": "다리를 지키는 비늘일세. 무릎을 꿇어도 무너지지 않게.",
+     "en": "Scales for the legs. So you do not fall even when you kneel."
+    },
+    "wom:emerald_anklebracelet": {
+     "ko": "발목의 쇠가 가벼우면 발이 빨라지네. 도망칠 때도, 쫓을 때도.",
+     "en": "Light iron at the ankle makes the feet quick. For running away, and for giving chase."
+    }
+   },
+   "again": [
+    {
+     "item": "cataclysm:monstrous_horn,cataclysm:ancient_metal_block,cataclysm:witherite_block,cataclysm:gauntlet_of_guard,cataclysm:cursium_ingot,cataclysm:tidal_claws",
+     "count": 1,
+     "mod": "cataclysm",
+     "name": {
+      "ko": "4장 보스 재료 아무거나",
+      "en": "any Chapter 4 boss material"
+     }
+    },
+    {
+     "item": "minecraft:netherite_ingot",
+     "count": 2
+    },
+    {
+     "item": "miningmaster:divine_beryl,miningmaster:air_malachite",
+     "count": 1,
+     "mod": "miningmaster",
+     "name": {
+      "ko": "희귀 보석",
+      "en": "rare gem"
+     }
+    }
+   ],
+   "orders": [
+    {
+     "quest": "commission_ch4_1",
+     "optional": false
+    },
+    {
+     "quest": "commission_ch4_2",
+     "optional": false
+    },
+    {
+     "quest": "commission_ch4_3",
+     "optional": false
+    },
+    {
+     "quest": "commission_ch4_4",
+     "optional": false
+    },
+    {
+     "quest": "commission_ch4_5",
+     "optional": false
+    }
+   ]
+  },
+  {
+   "id": "ch5",
+   "chapter": 5,
+   "title": {
+    "ko": "불꽃의 왕좌",
+    "en": "The Throne of Flame"
+   },
+   "opens": [
+    "story_5_01"
+   ],
+   "groups": [
+    {
+     "name": {
+      "ko": "맨 위의 장비",
+      "en": "The finest gear"
+     },
+     "items": [
+      "wom:jabberwocky",
+      "wom:antitheus",
+      "wom:orbit",
+      "wom:satsujin",
+      "wom:demon_bracelet"
+     ]
+    }
+   ],
+   "lore": {
+    "wom:jabberwocky": {
+     "ko": "이름을 부르면 대답하는 칼이라더군. 나는 아직 못 들어 봤네. 자네는 들을지도 모르지.",
+     "en": "A blade that answers when you call its name, they say. I have not heard it yet. You might."
+    },
+    "wom:antitheus": {
+     "ko": "신에게 맞서려고 만든 칼일세. 신이 없는 세상에서는 사람을 지키는 데 쓰게.",
+     "en": "Made to stand against a god. In a world without gods, use it to guard people."
+    },
+    "wom:orbit": {
+     "ko": "지팡이 끝의 구슬이 제 길을 도네. 주문도 그 길을 따라 돌지.",
+     "en": "The orb at the tip runs its own course. Spells follow it round."
+    },
+    "wom:satsujin": {
+     "ko": "먼 나라의 칼일세. 한 번 뽑으면 거두기 전에 끝을 보라는 칼이지.",
+     "en": "A blade from a far land. Draw it once and it asks you to see things through before you sheathe it."
+    },
+    "wom:demon_bracelet": {
+     "ko": "주먹으로 싸우는 이들의 팔찌일세. 악마라는 이름은 적이 붙였지.",
+     "en": "A bracelet for those who fight with their fists. The enemy gave it the name demon."
+    }
+   },
+   "again": [
+    {
+     "item": "cataclysm:ignitium_ingot,cataclysm:essence_of_the_storm,cataclysm:lacrima",
+     "count": 1,
+     "mod": "cataclysm",
+     "name": {
+      "ko": "종장 보스 재료 아무거나",
+      "en": "any Finale boss material"
+     }
+    },
+    {
+     "item": "minecraft:netherite_ingot",
+     "count": 3
+    },
+    {
+     "item": "miningmaster:divine_beryl,miningmaster:air_malachite",
+     "count": 2,
+     "mod": "miningmaster",
+     "name": {
+      "ko": "희귀 보석",
+      "en": "rare gem"
+     }
+    }
+   ],
+   "orders": [
+    {
+     "quest": "commission_ch5_1",
+     "optional": false
+    },
+    {
+     "quest": "commission_ch5_2",
+     "optional": true
+    }
+   ]
+  }
+ ]
+}

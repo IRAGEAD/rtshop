@@ -2178,3 +2178,4 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - 3.97.0 대여 장비 만드는 중 (가지 v5-next77): quest/LoanGear · client/LoanTips · Test397 · 안내서 「대여 장비」 · loans.json.
 - 3.96.0 다시 시험 (run 47837179039): 기본 · 모드 일부 · 모드팩 서버 · 모드팩 화면 · 셰이더(Photon) 모두 ALL PASS (기본 화면은 늘 나오는 5건만). 하늘색 비율 예전 61% · 32% · 4% → 0%.
 - 배포 (12-07 밤): 3.96.0 을 main · v5 에 올림 (jar 와 요약을 보냄).
+- 3.98.0 장비 의뢰 만드는 중 (가지 v5-next78): shop/Commissions · client/CommissionScreen (시안 「가 · 진열대」 — 시안을 보낸 뒤 답이 없어 추천대로) · Test398 · 안내서 「장비 의뢰」 · commissions.json · 의뢰 퀘스트 7개.

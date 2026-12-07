@@ -548,6 +548,7 @@ public final class Dialogue {
         if (com.rtshop.petition.Petitions.CLERK.equals(npcKey)) out.addProperty("petition", true);   // 시청 서기: 민원 창구 (3.61)
         if (com.rtshop.stock.Stocks.DESK.equals(npcKey) && com.rtshop.stock.StockConfig.get().enabled) out.addProperty("stocks", true);   // 은행원: 증권 창구 (3.72)
         if (com.rtshop.story.Hunts.isBoardKey(npcKey)) out.addProperty("bounty", true);
+        if (com.rtshop.shop.Commissions.offers(p, npcKey)) out.addProperty("commission", true);   // 3.98.0: 대장장이 브람의 장비 의뢰
         if (com.rtshop.rank.Ranks.get().enabled) {
             if (com.rtshop.rank.Ranks.NPC_RANKS.equals(npcKey)) out.addProperty("ranks", true);
             if (com.rtshop.rank.Ranks.NPC_TITLES.equals(npcKey)) out.addProperty("titles", true);

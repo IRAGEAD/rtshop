@@ -265,6 +265,7 @@ public class DialogueScreen extends Screen {
         boolean service = data.has("service") && data.get("service").getAsBoolean();
         if (data.has("petition")) out.add(new String[]{"petition", "", tl("rtshop.talk.petition")});
         if (data.has("stocks")) out.add(new String[]{"stocks", "", tl("rtshop.talk.stocks")});
+        if (data.has("commission")) out.add(new String[]{"commission", "", tl("rtshop.talk.commission")});   // 3.98.0: 장비 의뢰
         if (data.has("ranks")) out.add(new String[]{"ranks", "", tl("rtshop.talk.ranks")});
         if (data.has("titles")) out.add(new String[]{"titles", "", tl("rtshop.talk.titles")});
         if (service && data.has("bounty")) out.add(new String[]{"bounty", "", tl("rtshop.talk.bounty")});
@@ -346,6 +347,10 @@ public class DialogueScreen extends Screen {
                 onClose();
                 if (minecraft.player != null) com.rtshop.client.ClientCmd.send("rtshop stocks trade");
             }
+            case "commission" -> {
+                onClose();
+                if (minecraft.player != null) com.rtshop.client.ClientCmd.send("rtshop commission open");
+            }
             case "titles" -> {
                 onClose();
                 if (minecraft.player != null) com.rtshop.client.ClientCmd.send("rtshop title");
@@ -383,6 +388,19 @@ public class DialogueScreen extends Screen {
 
     public boolean hasMainForTest() {
         return data.has("main");
+    }
+
+    /** 3.98.0 점검: 이 선택지(예: "commission")가 보이는가 · 그것을 누른다. */
+    public boolean hasChoiceForTest(String kind) {
+        for (String[] c : choices()) if (c[0].equals(kind)) return true;
+        return false;
+    }
+
+    public void chooseForTest(String kind) {
+        for (String[] c : choices()) if (c[0].equals(kind)) {
+            choose(c);
+            return;
+        }
     }
 
     public void chooseMainForTest() {

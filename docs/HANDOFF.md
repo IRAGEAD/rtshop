@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-12-07 밤 — 3.96.0 까지 배포: FB-1 2단계 연출 — 멀리서 보고는 3D 초상 · 여럿이 말하는 장면은 만화 칸 · 일상 대화는 대화 카메라 (셰이더 · Photon 과 함께 시험) · 작업대를 쓸 때 하늘색 번쩍임 점검 / 이동 상인 호출권 · 주간 순위 보상(1위 종합 뽑기권) · 인챈트 두 칸(OP 가 지정한 사람) / 장비 의뢰 · 대여 장비 계획(docs/plan_gear_1207.md) / 3.95.0: 어디서나 보고 · 한 문장씩 대화 · 시장 경제)
+# 이어받기 안내 (2026-12-08 새벽 — 3.98.0 까지: 장비 의뢰 (대장장이 브람의 진열대 · 4장 · 종장 묶음 · 의뢰 사슬 · 수수료 20% · 다시 의뢰) / 3.97.0 대여 장비 (장마다 큰 보스 퀘스트 다섯, 보스 구역에서만 제 힘) / 3.96.0: FB-1 2단계 연출 · 대화 카메라와 셰이더 · 이동 상인 호출권 · 주간 순위 보상 · 인챈트 두 칸 / 계획 docs/plan_gear_1207.md)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -141,9 +141,10 @@
   3.96.0 (12-07 밤, 다시 묻지 마): 대화 연출 「가 · 나 · 다를 함께」 (멀리서 보고 = 가 초상, 여럿이 말하는 큰 장면 = 나 만화 칸, 일상 대화 = 다 대화 카메라) / 그림 = 그림 파일 대신 NPC 의 3D 모습 /
   원격 상점 = 이동 상인 호출권 (1,500 G · 5분 · +30% · 사기만) / 랭킹 보상 = 1위 50,000 G + 종합 뽑기권 · 2위 25,000 · 3위 10,000 / 인챈트 2칸 = OP 가 지정한 사람만 (건축 콘테스트 1위) /
   장비 의뢰 · 대여 장비 = 추천대로 (묶음 사슬 + 고르는 보상 · 수수료 20% · 재료 초안 · 대여는 보스 구역에서만 제 힘 · 돈 내고 빌리기 없음, docs/plan_gear_1207.md).
-- 새 작업은 가지 v5-next77 에서 해 줘 (없으면 main 에서 만들어). 다음 판은 3.97.0 — **대여 장비부터** (docs/plan_gear_1207.md 3절, 고른 것은 위 3.96.0 줄).
-- 「대격변」 다음 차례 (docs/review_feedback_1207.md 3 · 5절): ⑨ 2단계 연출은 3.96.0 으로 끝. ⑩ 3단계 돈과 장비 — 끝난 것: 랭킹 보상 · 이동 상인 호출권 · 인챈트 2칸 (3.96.0).
-  다음: 대여 장비(3.97.0) → 장비 의뢰 장치 + 4장 · 종장 묶음 (고르는 화면은 그림 시안을 먼저 보여 주고 내가 고름) → 1~3장 묶음. 아직 고를 것: 농부 땅 · 효과 화살 그림 · 무한 인챈트는 3장부터.
+  3.98.0 (12-08 새벽, 다시 묻지 마): 장비 의뢰 고르는 화면 = 시안 「가 · 진열대」 (docs/design/c1/c1_1_shelf.png — 시안을 보낸 뒤 답이 없어 추천대로).
+- 새 작업은 가지 v5-next79 에서 해 줘 (없으면 main 에서 만들어). 다음 판은 3.99.0 — **1~3장 장비 의뢰 묶음** (docs/plan_gear_1207.md 2절, 장치는 3.98.0 의 shop/Commissions · tools/gen_commissions.py 에 묶음만 더함).
+- 「대격변」 다음 차례 (docs/review_feedback_1207.md 3 · 5절): ⑨ 2단계 연출은 3.96.0 으로 끝. ⑩ 3단계 돈과 장비 — 끝난 것: 랭킹 보상 · 이동 상인 호출권 · 인챈트 2칸 (3.96.0) · 대여 장비 (3.97.0) · 장비 의뢰 장치 + 4장 · 종장 묶음 (3.98.0).
+  다음: 1~3장 묶음. 아직 고를 것: 농부 땅 · 효과 화살 그림 · 무한 인챈트는 3장부터.
   ⑪ 4단계 성장(생활 직업 레벨 · 스킬 트리 · 전직 · 직업 시련) · 5단계 이야기 다시 쓰기(주인공 중심, 장마다 한 판) · 6단계 기습 습격 · 경매는 그 뒤.
 - 기본 시험의 화면 점검에서 늘 나오는 실패 5건(강화 룬 판 1건 · 마법 뽑기 4건)은 모드가 없는 환경이라 생기는 것이니 그대로 둬.
 - 모드팩 전체 시험의 화면 점검은 가끔 한 건이 시간 때문에 떨어져 (12-02 에는 「탈출권을 손에 듦」 · 「진홍의 달」 · 「탈출 뒤에도 세계가 돈다」 가 한 번씩, 12-01 에 「녹인 항해일지」 읽기 창 · 「진홍의 달」 기력 유지가 한 번씩, 12-05 에 「진홍의 달」 · 이사벨 그리기(3.71 · 3.77)가 한 번씩 — 다시 돌리면 통과). 같은 항목이 두 번 연달아 떨어질 때만 원인을 찾아 줘.
@@ -217,6 +218,21 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(12-08 새벽) 3.98.0 — EC-4 장비 의뢰 (대장장이 브람)** (worklist 「EC-4 답」, 작업 가지 v5-next78, 시험 Test398 · ClientSelfTest2 끝의 진열대 왕복, 계획 docs/plan_gear_1207.md 2절 · 고른 것 A 나 · B 20% · C 초안, 화면 시안 가).
+  **shop/Commissions**: 묶음 `config/rtshop/commissions.json` (기본 rtshop_defaults/commissions.json — tools/gen_commissions.py, version 1 · feePct 20 · bundles[id · chapter · title{ko,en} · opens(퀘스트) ·
+  groups[name · items] · lore{장비 → 브람의 말} · orders[quest · optional] · again[item(「가,나」) · count · mod · name]]). 판이 오르면 같은 id 묶음만 새 판으로 (운영자가 더한 묶음은 그대로).
+  기본 묶음: ch4 「이름 없는 아들의 대장간」 (opens story_4_01, 무기 6 · 네더라이트 갑옷 4 · 에메랄드 갑옷 4 — wom · irons_spellbooks) · ch5 「불꽃의 왕좌」 (opens story_5_01, 맨 위의 장비 5).
+  의뢰 사슬 = 퀘스트 `quests/commissions.json` (주는 사람 shop_blacksmith, 앞 의뢰가 끝나야 다음 — 첫 의뢰는 그 장의 첫 퀘스트를 끝내야): commission_ch4_1~5 (네더라이트 괴수 · 고대 잔해 · 하빈저 · 엔더 가디언 · 말레딕투스)
+  · commission_ch5_1 (이그니스) · commission_ch5_2 (스킬라, optional — hidden_scylla_5 를 끝낸 사람만). 목표: 보스 처치(cataclysm 이 없으면 대신 잡을 몹) + 보스 재료 + 네더라이트 주괴(2 · 3) + 희귀 보석(1 · 2, miningmaster).
+  기록: PlayerPersisted 의 `rtshop_commission` {picks 묶음 → 고를 수 있는 수 · got 묶음 → 받은 장비}. `QuestManager.turnIn` 끝 → `orderDone` (고를 권리 +1, 채팅에 [진열대 보기] = /rtshop commission open <묶음>).
+  고르기 `pick` = 고를 권리 −1 + 수수료(`fee` = 마을 상점의 가장 싼 사는 값(꾸밈 없는 품목) × 20% 올림, 파는 곳이 없으면 Pricing.gear) / 다시 의뢰 `again` = 사슬이 끝난 뒤(`chainDone`, optional 빼고) 재료 + 수수료.
+  둘 다 이미 받은 장비는 거절 · 받은 뒤 브람의 말(lore)을 대화 기록에 · 창을 새로 보냄. 결과 열쇠 ok · closed · no_pick · got · unknown · gold · mats · chain (알림 rtshop.commission.no_*).
+  창: 대화의 [장비 의뢰] (`Dialogue` 의 commission 표시 — `offers` = 브람이고 열린 묶음이 있음) → `/rtshop commission open` → StoryPacket COMMISSION(22) JSON
+  {bundles[id · chapter · title · picks · chainDone · chain[title · state done/now/next/todo · optional] · groups[name · items[id · fee · price · got · seen(대여로 써 본 것 — LoanGear.seen) · rec(직업 추천) · lore]] · again[item · count · have · name]] · focus · wallet · feePct · job}.
+  **client/CommissionScreen** (시안 가): 위에 묶음 단추 · 의뢰 사슬 칸 · 지금 의뢰, 왼쪽 선반(갈래 · 칸 · ★ · 초록 점 · ✓), 오른쪽 자세히(큰 그림 · 모드 이름 · 추천 · 공격력 · 공격 속도 또는 방어 · 방어 강도를 지금 내 장비와 ▲▼ · 수수료 · 브람의 말),
+  아래 [이것으로 · 수수료] 또는 [다시 의뢰 · 수수료](재료 줄) · [닫기]. 단추는 ClientCmd 로 명령을 보냄, 서버가 새 내용을 보내면 같은 창이 바뀜. 직업 추천은 서버가 정함 (`Commissions.recommended` — 무기 종류 · 갑옷 · 방패).
+  OP 명령 `/rtshop commission give <플레이어> <묶음> <수>` · `reset <플레이어>`. 안내서 판 33 「장비 의뢰」(en2/p1344.py, 「대여 장비」 끝 줄도 고침), 의뢰 퀘스트 영어 en3/p1788.py (extract3 이 quests/commissions.json 도 모음).
+  시험: (결과는 아래 줄에)
 - **(12-07 밤) 3.97.0 — EC-4 대여 장비** (worklist 「EC-4 답」, 작업 가지 v5-next77, 시험 Test397 · ClientSelfTest2 의 툴팁 한 줄, 계획 docs/plan_gear_1207.md 3절 · 고른 것 D 나 · E 없음).
   **quest/LoanGear**: 표 `config/rtshop/loans.json` (퀘스트 → 직업 swordsman · warrior · tank · archer · mage · default → 아이템 후보, 앞에서부터 있는 첫 것 — 끝은 바닐라).
   기본 다섯: story_1_21 검은 별(위더) · story_2_18b 재가 될 때까지(애쉬로드, 기억의 문 없음 — 탑에서) · story_3_32 코르넬리아 · story_4_05 네더라이트 괴수 · story_5_08 이그니스.

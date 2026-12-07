@@ -72,7 +72,7 @@ public final class QuestManager {
      * 모드에 들어 있는 기본 퀘스트 파일. 한 번 설치한 파일은 다시는 덮어쓰지 않는다 (지워도 다시 깔지 않는다).
      * 새 기본 퀘스트는 항상 새 파일 이름으로 추가한다.
      */
-    private static final String[] DEFAULT_FILES = {"npcs.json", "tutorial.json", "job_quests.json", "story.json"};
+    private static final String[] DEFAULT_FILES = {"npcs.json", "tutorial.json", "job_quests.json", "story.json", "commissions.json"};   // 3.98.0: 장비 의뢰 사슬
     /**
      * 예전 버전의 기본 파일 내용(SHA-256). 설치된 파일이 이것과 '완전히 같으면' 아무도 고치지 않은 것이므로 새 기본 파일로 바꾼다.
      * 한 글자라도 고쳤으면 그대로 둔다.
@@ -1731,6 +1731,11 @@ public final class QuestManager {
             LoanGear.questEnded(p, q.id, true);   // 3.97.0: 빌린 장비를 돌려받는다 (「장비 의뢰로 얻을 수 있다」)
         } catch (Throwable t) {
             RtShop.LOGGER.warn("[rtshop] 대여 장비를 거두지 못했습니다: {}", t.toString());
+        }
+        try {
+            com.rtshop.shop.Commissions.orderDone(p, q.id);   // 3.98.0: 장비 의뢰를 끝냄 → 묶음에서 하나를 고를 권리
+        } catch (Throwable t) {
+            RtShop.LOGGER.warn("[rtshop] 장비 의뢰 기록 실패: {}", t.toString());
         }
         scene(p, q.sceneDone);
         if (q.sceneDream != null) queueDream(p, q.sceneDream);

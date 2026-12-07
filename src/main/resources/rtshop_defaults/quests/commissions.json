@@ -1,0 +1,344 @@
+{
+ "_help": "대장장이 브람의 장비 의뢰 사슬 (3.98.0, tools/gen_commissions.py 로 만듦). 끝내면 그 묶음에서 장비 하나를 고를 권리를 얻는다 (config/rtshop/commissions.json).",
+ "version": 1,
+ "npcs": [],
+ "quests": [
+  {
+   "id": "commission_ch4_1",
+   "chain": "장비 의뢰 · 이름 없는 아들의 대장간 (1/5)",
+   "order": 9041,
+   "title": "괴수의 뿔",
+   "giver": "shop_blacksmith",
+   "requires": [
+    "story_4_01"
+   ],
+   "intro": "네더라이트 괴수의 뿔을 가져오게. 그 뿔은 용암을 품고도 식지 않네. 녹여서 쇠에 섞으면 묵직해지지. 네더라이트 주괴 둘, 희귀 보석 하나도. 가져오면 진열대에서 하나 고르게. 값은 그 장비 값의 오분의 일만 받겠네.",
+   "progress": "네더라이트 괴수를 쓰러뜨리고 뿔과 재료를 브람에게 가져가게.",
+   "done": "(브람이 뿔을 손등으로 두드린다.) …속이 찼군. 좋네. 진열대로 오게. 하나 고르게.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "cataclysm:netherite_monstrosity",
+     "count": 1,
+     "text": "네더라이트 괴수",
+     "mod": "cataclysm"
+    },
+    {
+     "type": "KILL",
+     "target": "minecraft:wither_skeleton",
+     "count": 8,
+     "text": "위더 스켈레톤",
+     "mod": "!cataclysm"
+    },
+    {
+     "type": "DELIVER",
+     "target": "cataclysm:monstrous_horn",
+     "count": 1,
+     "text": "괴물의 뿔",
+     "mod": "cataclysm"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:netherite_ingot",
+     "count": 2,
+     "text": "네더라이트 주괴"
+    },
+    {
+     "type": "DELIVER",
+     "target": "miningmaster:divine_beryl,miningmaster:air_malachite",
+     "count": 1,
+     "text": "희귀 보석",
+     "mod": "miningmaster"
+    }
+   ]
+  },
+  {
+   "id": "commission_ch4_2",
+   "chain": "장비 의뢰 · 이름 없는 아들의 대장간 (2/5)",
+   "order": 9042,
+   "title": "고대 금속",
+   "giver": "shop_blacksmith",
+   "requires": [
+    "commission_ch4_1"
+   ],
+   "intro": "사막의 문지기가 지키던 쇠가 있네. 고대 금속이라 부르지. 천 년을 모래 속에 있어도 녹이 안 슬었어. 한 덩이 가져오게. 주괴 둘, 보석 하나도.",
+   "progress": "고대 잔해를 쓰러뜨리고 고대 금속 덩어리와 재료를 브람에게 가져가게.",
+   "done": "천 년 묵은 쇠라. …두드려 보니 소리가 다르군. 진열대에서 하나 고르게.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "cataclysm:ancient_remnant",
+     "count": 1,
+     "text": "고대 잔해",
+     "mod": "cataclysm"
+    },
+    {
+     "type": "KILL",
+     "target": "minecraft:husk",
+     "count": 10,
+     "text": "허스크",
+     "mod": "!cataclysm"
+    },
+    {
+     "type": "DELIVER",
+     "target": "cataclysm:ancient_metal_block",
+     "count": 1,
+     "text": "고대 금속 덩어리",
+     "mod": "cataclysm"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:netherite_ingot",
+     "count": 2,
+     "text": "네더라이트 주괴"
+    },
+    {
+     "type": "DELIVER",
+     "target": "miningmaster:divine_beryl,miningmaster:air_malachite",
+     "count": 1,
+     "text": "희귀 보석",
+     "mod": "miningmaster"
+    }
+   ]
+  },
+  {
+   "id": "commission_ch4_3",
+   "chain": "장비 의뢰 · 이름 없는 아들의 대장간 (3/5)",
+   "order": 9043,
+   "title": "위더라이트",
+   "giver": "shop_blacksmith",
+   "requires": [
+    "commission_ch4_2"
+   ],
+   "intro": "하빈저의 가슴에서 나온 쇠는 식지 않네. 식지 않는 쇠는 두드릴 시간이 길다는 뜻이지. 위더라이트 한 덩이면 되네. 주괴 둘, 보석 하나도.",
+   "progress": "하빈저를 쓰러뜨리고 위더라이트 덩어리와 재료를 브람에게 가져가게.",
+   "done": "…아직도 뜨겁군. 이걸로 날을 세우면 한 철은 가겠어. 하나 고르게.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "cataclysm:the_harbinger",
+     "count": 1,
+     "text": "하빈저",
+     "mod": "cataclysm"
+    },
+    {
+     "type": "KILL",
+     "target": "minecraft:blaze",
+     "count": 8,
+     "text": "블레이즈",
+     "mod": "!cataclysm"
+    },
+    {
+     "type": "DELIVER",
+     "target": "cataclysm:witherite_block",
+     "count": 1,
+     "text": "위더라이트 덩어리",
+     "mod": "cataclysm"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:netherite_ingot",
+     "count": 2,
+     "text": "네더라이트 주괴"
+    },
+    {
+     "type": "DELIVER",
+     "target": "miningmaster:divine_beryl,miningmaster:air_malachite",
+     "count": 1,
+     "text": "희귀 보석",
+     "mod": "miningmaster"
+    }
+   ]
+  },
+  {
+   "id": "commission_ch4_4",
+   "chain": "장비 의뢰 · 이름 없는 아들의 대장간 (4/5)",
+   "order": 9044,
+   "title": "수호의 건틀릿",
+   "giver": "shop_blacksmith",
+   "requires": [
+    "commission_ch4_3"
+   ],
+   "intro": "엔더 가디언이 끼던 건틀릿을 가져오게. 아무것도 들여보내지 않으려고 만든 쇠일세. 녹여서 갑옷 안쪽에 대면 좋지. 주괴 둘, 보석 하나도.",
+   "progress": "엔더 가디언을 쓰러뜨리고 수호의 건틀릿과 재료를 브람에게 가져가게.",
+   "done": "(브람이 건틀릿을 한참 들여다본다.) 이걸 녹이자니 아깝군. …그래도 약속은 약속일세. 하나 고르게.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "cataclysm:ender_guardian",
+     "count": 1,
+     "text": "엔더 가디언",
+     "mod": "cataclysm"
+    },
+    {
+     "type": "KILL",
+     "target": "minecraft:enderman",
+     "count": 8,
+     "text": "엔더맨",
+     "mod": "!cataclysm"
+    },
+    {
+     "type": "DELIVER",
+     "target": "cataclysm:gauntlet_of_guard",
+     "count": 1,
+     "text": "수호의 건틀릿",
+     "mod": "cataclysm"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:netherite_ingot",
+     "count": 2,
+     "text": "네더라이트 주괴"
+    },
+    {
+     "type": "DELIVER",
+     "target": "miningmaster:divine_beryl,miningmaster:air_malachite",
+     "count": 1,
+     "text": "희귀 보석",
+     "mod": "miningmaster"
+    }
+   ]
+  },
+  {
+   "id": "commission_ch4_5",
+   "chain": "장비 의뢰 · 이름 없는 아들의 대장간 (5/5)",
+   "order": 9045,
+   "title": "저주 주괴",
+   "giver": "shop_blacksmith",
+   "requires": [
+    "commission_ch4_4"
+   ],
+   "intro": "마지막일세. 말레딕투스의 저주 주괴. 차가운 쇠라 맨손으로 쥐지 말게. 다루는 법은 내가 아네. 주괴 둘, 보석 하나도.",
+   "progress": "말레딕투스를 쓰러뜨리고 저주 주괴와 재료를 브람에게 가져가게.",
+   "done": "…다 모았군. 이 묶음의 의뢰는 여기까지일세. 남은 것도 원하면 재료와 수수료만 들고 오게. 「다시 의뢰」라고 하면 되네.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "cataclysm:maledictus",
+     "count": 1,
+     "text": "말레딕투스",
+     "mod": "cataclysm"
+    },
+    {
+     "type": "KILL",
+     "target": "minecraft:stray",
+     "count": 10,
+     "text": "스트레이",
+     "mod": "!cataclysm"
+    },
+    {
+     "type": "DELIVER",
+     "target": "cataclysm:cursium_ingot",
+     "count": 1,
+     "text": "저주 주괴",
+     "mod": "cataclysm"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:netherite_ingot",
+     "count": 2,
+     "text": "네더라이트 주괴"
+    },
+    {
+     "type": "DELIVER",
+     "target": "miningmaster:divine_beryl,miningmaster:air_malachite",
+     "count": 1,
+     "text": "희귀 보석",
+     "mod": "miningmaster"
+    }
+   ]
+  },
+  {
+   "id": "commission_ch5_1",
+   "chain": "장비 의뢰 · 불꽃의 왕좌 (1/2)",
+   "order": 9051,
+   "title": "이그니티움",
+   "giver": "shop_blacksmith",
+   "requires": [
+    "story_5_01"
+   ],
+   "intro": "이그니스의 쇠, 이그니티움. 그 불은 꺼지지 않네. 나도 이건 처음 다뤄 보네. 한 덩이에 주괴 셋, 보석 둘. 가져오면 맨 위의 것 하나를 두드려 주겠네.",
+   "progress": "이그니스를 쓰러뜨리고 이그니티움 주괴와 재료를 브람에게 가져가게.",
+   "done": "…손이 떨리는군. 대장장이로 마흔 해를 살았어도. 하나 고르게. 남은 것은 재료와 수수료만 들고 오면 되네.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "cataclysm:ignis",
+     "count": 1,
+     "text": "이그니스",
+     "mod": "cataclysm"
+    },
+    {
+     "type": "KILL",
+     "target": "minecraft:wither",
+     "count": 1,
+     "text": "위더",
+     "mod": "!cataclysm"
+    },
+    {
+     "type": "DELIVER",
+     "target": "cataclysm:ignitium_ingot",
+     "count": 1,
+     "text": "이그니티움 주괴",
+     "mod": "cataclysm"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:netherite_ingot",
+     "count": 3,
+     "text": "네더라이트 주괴"
+    },
+    {
+     "type": "DELIVER",
+     "target": "miningmaster:divine_beryl,miningmaster:air_malachite",
+     "count": 2,
+     "text": "희귀 보석",
+     "mod": "miningmaster"
+    }
+   ]
+  },
+  {
+   "id": "commission_ch5_2",
+   "chain": "장비 의뢰 · 불꽃의 왕좌 (2/2)",
+   "order": 9052,
+   "title": "폭풍의 정수",
+   "giver": "shop_blacksmith",
+   "requires": [
+    "commission_ch5_1",
+    "hidden_scylla_5"
+   ],
+   "intro": "폭풍의 여제를 만났다고? …그렇다면 그 정수를 가져오게. 바다를 뒤집는 힘을 쇠에 가둘 수 있는지 나도 보고 싶네.",
+   "progress": "스킬라를 쓰러뜨리고 폭풍의 정수와 재료를 브람에게 가져가게.",
+   "done": "(브람이 정수를 모루 위에 올려놓자 쇠가 잠깐 운다.) …들었나. 하나 더 고르게.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "cataclysm:scylla",
+     "count": 1,
+     "text": "스킬라",
+     "mod": "cataclysm"
+    },
+    {
+     "type": "DELIVER",
+     "target": "cataclysm:essence_of_the_storm",
+     "count": 1,
+     "text": "폭풍의 정수",
+     "mod": "cataclysm"
+    },
+    {
+     "type": "DELIVER",
+     "target": "minecraft:netherite_ingot",
+     "count": 3,
+     "text": "네더라이트 주괴"
+    },
+    {
+     "type": "DELIVER",
+     "target": "miningmaster:divine_beryl,miningmaster:air_malachite",
+     "count": 2,
+     "text": "희귀 보석",
+     "mod": "miningmaster"
+    }
+   ]
+  }
+ ]
+}

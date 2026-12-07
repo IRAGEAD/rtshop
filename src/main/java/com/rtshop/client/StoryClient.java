@@ -55,6 +55,12 @@ public final class StoryClient {
                 ItemNoteTips.receive(JsonParser.parseString(json).getAsJsonObject());
             } catch (Exception ignored) {
             }
+        } else if (kind == StoryPacket.COMMISSION) {
+            try {
+                CommissionScreen.open(JsonParser.parseString(json).getAsJsonObject());   // 3.98.0: 장비 의뢰
+            } catch (Exception e) {
+                com.rtshop.util.Safe.report("CommissionScreen.open", e);
+            }
         } else if (kind == StoryPacket.GUIDE) {
             try {
                 net.minecraft.client.Minecraft.getInstance().setScreen(new GuideScreen(JsonParser.parseString(json).getAsJsonObject()));

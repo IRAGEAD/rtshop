@@ -4042,4 +4042,113 @@ final class ClientSelfTest2 {
                     all.indexOf("검은 별") >= 0 && LoanTips.linesForTest == 3 && dmg <= 5.0 + 1e-6, dmg + " · " + all);
         });
     }
+
+    // 3.98.0 (EC-4): 장비 의뢰 — 대장장이 브람의 대화 상자에 [장비 의뢰] 가 보이고, 누르면 서버가 보낸 진열대가 열린다.
+    // [이것으로] 를 누르면 서버가 장비를 주고 수수료를 받은 뒤 진열대를 새로 보낸다 (시험 세계에는 묶음의 모드 장비가 없어 바닐라 갈래를 잠깐 더한다).
+    private static com.rtshop.shop.Commissions.Group commissionGroup;
+    private static boolean commissionAuto, commissionPressed;
+    private static long commissionWallet;
+
+    static {
+        add(mc -> {
+            mc.setScreen(null);
+            npc = -1;
+            commissionAuto = DialogueScreen.autoMainForTest;
+            DialogueScreen.autoMainForTest = false;
+            onServer(mc, sp -> {
+                com.rtshop.shop.Commissions.Bundle b = com.rtshop.shop.Commissions.bundle("ch4");
+                if (b == null) return;
+                com.rtshop.shop.Commissions.Group g = new com.rtshop.shop.Commissions.Group();
+                g.name.ko = "시험 장비";
+                g.name.en = "Test gear";
+                g.items = new ArrayList<>(List.of("minecraft:iron_sword", "minecraft:iron_chestplate", "minecraft:bow"));
+                b.groups.add(g);
+                commissionGroup = g;
+                com.rtshop.shop.Commissions.clearForTest(sp);
+                com.rtshop.quest.QuestManager.setCompletedForTest(sp, "story_4_01", true);
+                com.rtshop.shop.Commissions.orderDone(sp, "commission_ch4_1");
+                com.rtshop.economy.Economy.addWallet(sp, 100_000);
+                commissionWallet = com.rtshop.economy.Economy.wallet(sp);
+                net.minecraft.world.phys.Vec3 look = sp.getLookAngle();
+                var v = ShopServer.spawnNpc(sp.serverLevel(), sp.position().add(look.x * 2, 0, look.z * 2), sp.getYRot() + 180, "blacksmith");
+                npc = v == null ? -2 : v.getId();
+            });
+            waitTicks(20);
+        });
+        add(mc -> {
+            net.minecraft.world.entity.Entity e = npc >= 0 ? mc.level.getEntity(npc) : null;
+            if (e != null) mc.gameMode.interact(mc.player, e, net.minecraft.world.InteractionHand.MAIN_HAND);
+            waitTicks(25);
+        });
+        add(mc -> {
+            DialogueScreen ds = mc.screen instanceof DialogueScreen x ? x : null;
+            check("3.98.0 EC-4 once Chapter 4 has begun, Bram the blacksmith's dialogue offers [Gear commissions]", ds != null && ds.hasChoiceForTest("commission"),
+                    mc.screen + " · npc " + npc);
+            CommissionScreen.rendersForTest = 0;
+            CommissionScreen.slotsDrawnForTest = 0;
+            CommissionScreen.lastViewForTest = null;
+            if (ds != null) {
+                ds.skipForTest();
+                ds.chooseForTest("commission");
+            }
+            waitTicks(25);
+        });
+        add(mc -> {
+            CommissionScreen cs = mc.screen instanceof CommissionScreen x ? x : null;
+            check("3.98.0 EC-4 choosing it opens Bram's shelf with the chapter's gear (sent by the server) and the [This one] button ready for the waiting pick",
+                    cs != null && CommissionScreen.rendersForTest > 0 && CommissionScreen.slotsDrawnForTest >= 3 && "pick".equals(cs.actionForTest())
+                            && "minecraft:iron_sword".equals(cs.selectedForTest()),
+                    mc.screen + " · renders " + CommissionScreen.rendersForTest + " · slots " + CommissionScreen.slotsDrawnForTest
+                            + " · " + (cs == null ? "-" : cs.selectedForTest() + "/" + cs.actionForTest()));
+            if (cs != null) cs.selectForTest("minecraft:bow");
+            waitTicks(5);
+        });
+        add(mc -> {
+            shot(mc, "398_commission_shelf");
+            CommissionScreen cs = mc.screen instanceof CommissionScreen x ? x : null;
+            CommissionScreen.lastCommandForTest = "";
+            commissionPressed = cs != null && "minecraft:bow".equals(cs.selectedForTest()) && cs.pressActionForTest();
+            waitTicks(25);
+        });
+        add(mc -> {
+            CommissionScreen cs = mc.screen instanceof CommissionScreen x ? x : null;
+            com.google.gson.JsonObject v = CommissionScreen.lastViewForTest;
+            boolean got = false;
+            long fee = -1, wallet = -1;
+            if (v != null) {
+                wallet = v.get("wallet").getAsLong();
+                for (com.google.gson.JsonElement b : v.getAsJsonArray("bundles")) {
+                    for (com.google.gson.JsonElement g : b.getAsJsonObject().getAsJsonArray("groups")) {
+                        for (com.google.gson.JsonElement e : g.getAsJsonObject().getAsJsonArray("items")) {
+                            com.google.gson.JsonObject it = e.getAsJsonObject();
+                            if (it.get("id").getAsString().equals("minecraft:bow")) {
+                                got = it.get("got").getAsBoolean();
+                                fee = it.get("fee").getAsLong();
+                            }
+                        }
+                    }
+                }
+            }
+            int bows = mc.player.getInventory().countItem(Items.BOW);
+            check("3.98.0 EC-4 [This one] asks the server, which gives the gear and takes the fee, and the shelf refreshes in place (✓ on it, no pick left)",
+                    commissionPressed && "rtshop commission pick ch4 minecraft:bow".equals(CommissionScreen.lastCommandForTest) && cs != null && got && bows == 1
+                            && fee > 0 && wallet == commissionWallet - fee && !"pick".equals(cs.actionForTest()),
+                    "pressed " + commissionPressed + " · " + CommissionScreen.lastCommandForTest + " · got " + got + " · bows " + bows + " · fee " + fee
+                            + " · wallet " + wallet + " (was " + commissionWallet + ")");
+            shot(mc, "398_commission_after");
+            mc.setScreen(null);
+            DialogueScreen.autoMainForTest = commissionAuto;
+            int id = npc;
+            onServer(mc, sp -> {
+                var e = sp.serverLevel().getEntity(id);
+                if (e != null) e.discard();
+                com.rtshop.shop.Commissions.Bundle b = com.rtshop.shop.Commissions.bundle("ch4");
+                if (b != null && commissionGroup != null) b.groups.remove(commissionGroup);
+                com.rtshop.shop.Commissions.clearForTest(sp);
+                com.rtshop.quest.QuestManager.setCompletedForTest(sp, "story_4_01", false);
+                sp.getInventory().clearOrCountMatchingItems(s -> s.is(Items.BOW), -1, sp.inventoryMenu.getCraftSlots());
+            });
+            waitTicks(10);
+        });
+    }
 }
