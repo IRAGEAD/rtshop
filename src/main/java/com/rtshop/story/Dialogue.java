@@ -276,6 +276,50 @@ public final class Dialogue {
     }
 
     /** 아직 보지 않은 대화 장면: 진행 중인 퀘스트의 TALK 목표 중 이 NPC 에게 걸린 것 (lines 가 있는 것). */
+    /** 3.95.0 (FB-1): 멀리서 열어 둔 대화 장면 (사람 → NPC 키). 장면을 다 보면 그 NPC 와의 대화 목표를 채운다. */
+    private static final java.util.Map<java.util.UUID, String> REMOTE_SCENES = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** 3.95.0 (FB-1): 그 사람이 주거나 받는 퀘스트에서 그 사람과의 대화 장면 (멀리서 이어 듣기). */
+    public static JsonArray pendingSceneOwn(ServerPlayer p, String npcKey) {
+        for (QuestDef q : QuestManager.activeQuests(p)) {
+            if (!q.giver.equals(npcKey) && !q.turnInNpc().equals(npcKey)) continue;
+            int[] pg = QuestManager.progressOf(p, q.id);
+            for (int i = 0; i < q.objectives.size(); i++) {
+                QuestDef.Objective ob = q.objectives.get(i);
+                if (ob.type == QuestDef.Type.TALK && ob.target.equals(npcKey) && ob.lines != null && ob.lines.size() > 0
+                        && pg != null && i < pg.length && pg[i] < ob.count) {
+                    return texts(p, ob.lines);
+                }
+            }
+        }
+        return null;
+    }
+
+    /** 3.95.0 (FB-1): 멀리서 대화 장면을 연다 (엔티티 없이 — 장면을 다 보면 rtshop talk done -2). */
+    public static void openRemoteScene(ServerPlayer p, String npcKey, JsonArray lines) {
+        JsonObject out = new JsonObject();
+        out.addProperty("npc", npcKey);
+        out.addProperty("entity", QuestManager.REMOTE);
+        out.addProperty("name", QuestManager.npcName(npcKey));
+        out.addProperty("mode", "scene");
+        out.add("lines", lines);
+        out.addProperty("greet", "");
+        out.add("topics", new JsonArray());
+        out.addProperty("remote", true);
+        REMOTE_SCENES.put(p.getUUID(), npcKey);
+        ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new StoryPacket(StoryPacket.DIALOGUE, StoryText.json(p, out).toString()));
+    }
+
+    /** 멀리서 연 장면을 다 봤다: 그 사람과의 대화 목표를 채우고 멀리서의 대화를 잇는다. */
+    static void sceneDoneRemote(ServerPlayer p) {
+        String key = REMOTE_SCENES.remove(p.getUUID());
+        if (key == null || !QuestManager.remoteSession(p, key)) return;
+        hear(p, pendingSceneOwn(p, key));
+        QuestManager.setFlag(p, metFlag(key), true);
+        QuestManager.onTalkOwn(p, key, true);
+        QuestManager.openRemote(p, key);
+    }
+
     public static JsonArray pendingScene(ServerPlayer p, String npcKey) {
         for (QuestDef q : QuestManager.activeQuests(p)) {
             int[] pg = QuestManager.progressOf(p, q.id);
@@ -544,6 +588,10 @@ public final class Dialogue {
 
     /** 대화 장면을 다 봤다: TALK 목표를 채우고 퀘스트 창을 연다. */
     public static void sceneDone(ServerPlayer p, int entityId) {
+        if (entityId == QuestManager.REMOTE) {   // 3.95.0 (FB-1): 멀리서 연 장면
+            sceneDoneRemote(p);
+            return;
+        }
         Entity e = p.level().getEntity(entityId);
         String key = e == null ? null : QuestManager.npcKey(e);
         if (key == null || !near(p, e)) return;

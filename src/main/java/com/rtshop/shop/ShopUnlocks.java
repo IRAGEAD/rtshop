@@ -69,7 +69,10 @@ public final class ShopUnlocks {
     // ------------------------------------------------------------------ 설정
 
     /** 2 (3.90): craftExclude 에 Iron's 의 「떠도는 마법사」 방어구 — 이름에 wand 가 들어 있어 지팡이 무늬(*wand*)에 걸렸다. craftRecipesOpen. */
-    public static final int FILE_VERSION = 2;
+    public static final int FILE_VERSION = 3;
+    /** 3.95.0 (EC-2, 사용자 12-07 강화 재료 「처음부터 판매」): 납품 없이 사는 강화 재료 — Mining Master 보석과 Spelunkery 강화 광물. */
+    public static final List<String> ENHANCE_FREE = List.of("miningmaster:*", "spelunkery:salt", "spelunkery:raw_magnetite", "spelunkery:cinnabar",
+            "spelunkery:sulfur", "spelunkery:rough_emerald", "spelunkery:rough_diamond");
     public static final String NOT_A_WAND = "irons_spellbooks:wandering_*";
 
     public static final class Config {
@@ -79,7 +82,8 @@ public final class ShopUnlocks {
         /** 한 세트를 납품해야 하는 구분. */
         public final List<String> stackCategories = new ArrayList<>(List.of("mineral", "enhance"));
         /** 그 구분에서 빼는 것 ("모드:이름", * 는 아무 글자). */
-        public final List<String> stackExclude = new ArrayList<>(List.of("*smithing_template*", "rtshop:*"));
+        public final List<String> stackExclude = new ArrayList<>(List.of("*smithing_template*", "rtshop:*", "miningmaster:*", "spelunkery:salt", "spelunkery:raw_magnetite",
+                "spelunkery:cinnabar", "spelunkery:sulfur", "spelunkery:rough_emerald", "spelunkery:rough_diamond"));
         /** 납품해야 하는 수 (0 = 그 아이템의 한 묶음, 보통 64개). */
         public int stackAmount = 0;
         /** 아이템마다 따로 정한 납품 수 (사용자 16:24: 네더라이트는 16개). */
@@ -151,8 +155,14 @@ public final class ShopUnlocks {
                 if (version < 2) {
                     // 3.90: 「떠도는 마법사」(wandering_magician) 방어구는 지팡이가 아니다 — 전처럼 납품 없이 산다
                     if (!c.craftExclude.contains(NOT_A_WAND)) c.craftExclude.add(NOT_A_WAND);
+                }
+                if (version < 3) {
+                    // 3.95.0 (EC-2): 강화 재료는 납품 없이 — 운영자가 적은 목록에도 더한다 ("따로 저장한 값도 새 설정대로")
+                    for (String s : ENHANCE_FREE) if (!c.stackExclude.contains(s)) c.stackExclude.add(s);
+                }
+                if (version < FILE_VERSION) {
                     Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(toJson(c)), StandardCharsets.UTF_8);
-                    RtShop.LOGGER.info("[rtshop] shop_unlocks.json 을 2판으로 올렸습니다 (craftExclude 에 {} · craftRecipesOpen)", NOT_A_WAND);
+                    RtShop.LOGGER.info("[rtshop] shop_unlocks.json 을 {}판으로 올렸습니다 (2: craftExclude 에 {} · 3: 강화 재료는 납품 없이)", FILE_VERSION, NOT_A_WAND);
                 }
             } else {
                 Files.createDirectories(p.getParent());

@@ -77,8 +77,11 @@ public final class ItemPolicy {
          *  12 (3.94.1, 사용자 12-01 22:48 "낚시 등의 방법에서 낚시와 관련이 없는 아이템(인챈트 북, 스킬북 등)이 나오지 않도록"):
          *     낚시 · 물물교환 · 선물 · 고고학 같은 채집 표의 새 칸 (gatherBan · gatherNoModGear · fishingOnlyRelated · fishingKeep).
          *     같은 날 23:07 "야생의 상자에서 인챈트가 발린 장비가 나오지 않도록": chestNoEnchanted · gatherNoEnchanted.
-         *  13 (3.94.4, 사용자 12-02 09:30 "인챈트북의 얻는 길에 대해선 다로 진행"): noEnchantTable · noEnchantTrades · noEnchantAnvil (rules/EnchantRules). */
-        public static final int VERSION = 14;
+         *  13 (3.94.4, 사용자 12-02 09:30 "인챈트북의 얻는 길에 대해선 다로 진행"): noEnchantTable · noEnchantTrades · noEnchantAnvil (rules/EnchantRules).
+         *  14 (3.94.11): bossLootTables.
+         *  15 (3.95.0 EC-2, 사용자 12-07 "시장 경제도 다시 검토, 수정하고 내가 따로 저장한 가격도 네 설정대로" · 고른 「가. 모두 절반」):
+         *     만들 수 있는 장비의 상점 값 올리기 배수 2 · 3 · 5 → 1 · 1.5 · 2.5 (절반) — 파일에 고친 값이 있어도 덮는다. */
+        public static final int VERSION = 15;
         /** 읽어 온 파일이 예전 판이라 고쳐 썼는가 (다시 저장한다). */
         transient boolean migrated;
         public boolean enabled = true;
@@ -170,7 +173,7 @@ public final class ItemPolicy {
          * 상점이 사 주는 값(매입가)은 그대로라 돈이 불어나지 않는다. 곡괭이 · 삽 · 괭이 · 낚싯대 · 블록은 빼고, priceFactor 묶음은 둘 중 큰 배수만.
          */
         public boolean gearRaise = true;
-        public double gearRaiseLow = 2, gearRaiseMid = 3, gearRaiseHigh = 5;
+        public double gearRaiseLow = 1, gearRaiseMid = 1.5, gearRaiseHigh = 2.5;   // 3.95.0 (EC-2): 2 · 3 · 5 의 절반 (1 아래로는 내리지 않는다)
         public int gearRaiseMidFrom = 5000, gearRaiseHighFrom = 40000;
         public double gearRaiseStrongDps = 14;
         public final Set<String> keep = new LinkedHashSet<>();
@@ -253,7 +256,7 @@ public final class ItemPolicy {
             help.add("chestNoEnchanted · gatherNoEnchanted (3.94.1): 야생의 상자 / 낚시 · 채집 표에서 인챈트가 붙은 물건은 바닐라 장비라도 나오지 않는다 (물건째로 빠진다). false 로 바꾸면 예전처럼 나온다.");
             help.add("gatherBan · gatherNoModGear · fishingOnlyRelated · fishingKeep (3.94.1): 낚시 · 물물교환(피글린) · 선물 · 고고학 같은 채집 표에서는 gatherBan 의 물건(기본: 모든 인챈트 북 · Epic Fight 스킬북)과 모드 장비가 나오지 않는다. 낚시로 뽑는 표(낚싯대를 들고 여는 표 — Starcatcher 의 보물 포함)에서는 모드 아이템이 낚시와 관계있는 것만 나온다: 먹을 것 · 물고기 · 기능 없는 블록 · 퀘스트 아이템 · lootAllow · fishingKeep(기본: starcatcher 의 물건). 바닐라 아이템은 gatherBan 에 적은 것만 빠진다.");
             help.add("recipeBanListedGear: 상점·뽑기에 오른 무기·장비는 만들 수 없음. modGearShopOnly: 모드의 무기·방어구·도구·장신구는 상점(뽑기)에서만 — 조합법과 전리품에서 뺌. vanillaGearToo: 바닐라 장비에도 적용. keep: 예외로 둘 아이템.");
-            help.add("gearRaise (3.80): 상점의 무기 · 활 · 지팡이 · 방패 · 방어구 · 장신구의 사는 값을 올린다 — 올리기 전 값이 gearRaiseMidFrom G 미만이면 gearRaiseLow 배, gearRaiseHighFrom G 미만이면 gearRaiseMid 배, 그 이상은 gearRaiseHigh 배. "
+            help.add("gearRaise (3.80, 3.95.0 에 배수를 절반으로): 상점의 무기 · 활 · 지팡이 · 방패 · 방어구 · 장신구의 사는 값을 올린다 — 올리기 전 값이 gearRaiseMidFrom G 미만이면 gearRaiseLow 배, gearRaiseHighFrom G 미만이면 gearRaiseMid 배, 그 이상은 gearRaiseHigh 배. "
                     + "초당 피해(DPS)가 gearRaiseStrongDps 이상인 근접 무기는 값과 상관없이 gearRaiseHigh 배. 상점이 사 주는 값(매입가)은 그대로. 도구 · 낚싯대는 빼고, priceFactor 와 겹치면 큰 쪽. false 면 끔.");
             o.add("_help", help);
             o.addProperty("version", VERSION);
@@ -376,6 +379,12 @@ public final class ItemPolicy {
             c.gearRaiseHighFrom = (int) num(o, "gearRaiseHighFrom", d.gearRaiseHighFrom);
             c.gearRaiseStrongDps = num(o, "gearRaiseStrongDps", d.gearRaiseStrongDps);
             int v = v0(o);
+            if (v < 15) {   // 3.95.0 (EC-2): 장비 값 절반 — "따로 저장한 가격도 네 설정대로" 라서 고친 값도 덮는다
+                c.gearRaiseLow = d.gearRaiseLow;
+                c.gearRaiseMid = d.gearRaiseMid;
+                c.gearRaiseHigh = d.gearRaiseHigh;
+                c.migrated = true;
+            }
             if (v < 14) c.migrated = true;   // 3.94.11: 보스의 보상으로 치는 표(bossLootTables — 조각가의 수도원 상자)를 파일에 적는다
             if (v < 13) c.migrated = true;   // 3.94.4: 인챈트 막기의 새 칸을 파일에 적는다
             if (v < 12) c.migrated = true;   // 3.94.1: 채집 표 규칙의 새 칸(gatherBan · fishingKeep …)을 파일에 적는다

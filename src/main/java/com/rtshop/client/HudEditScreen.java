@@ -88,7 +88,16 @@ public class HudEditScreen extends Screen {
     }
 
     private int[] mapRow() {
-        return new int[]{this.width / 2 - 90, 180};
+        return new int[]{this.width / 2 - 184, 180};
+    }
+
+    /** 3.95.0 (FB-1): 그 옆: 퀘스트 목표를 다 채우면 조용할 때 그 자리에서 보고 대화 열기 (켜고 끄기). */
+    private int[] autoRow() {
+        return new int[]{this.width / 2 + 4, 180};
+    }
+
+    private String autoRowLabel() {
+        return Ui.clip(this.font, Component.translatable(ClientConfig.get().remoteAutoOpen ? "rtshop.hud.remote_auto.on" : "rtshop.hud.remote_auto.off").getString(), 180 - 8);
     }
 
     private String mapRowLabel() {
@@ -272,6 +281,8 @@ public class HudEditScreen extends Screen {
         }
         int[] mr = mapRow();
         Ui.button(g, this.font, mr[0], mapRowY(), mr[1], 18, mapRowLabel(), Ui.inside(mx, my, mr[0], mapRowY(), mr[1], 18), true);
+        int[] ar = autoRow();
+        Ui.button(g, this.font, ar[0], mapRowY(), ar[1], 18, autoRowLabel(), Ui.inside(mx, my, ar[0], mapRowY(), ar[1], 18), true);
         int[][] r3 = row3();
         for (int i = 0; i < r3.length; i++) {
             Ui.button(g, this.font, r3[i][0], row3Y(), r3[i][1], 18, row3Label(i), Ui.inside(mx, my, r3[i][0], row3Y(), r3[i][1], 18), true);
@@ -389,6 +400,12 @@ public class HudEditScreen extends Screen {
         int[] mr = mapRow();
         if (Ui.inside(mx, my, mr[0], mapRowY(), mr[1], 18)) {
             ClientConfig.get().minimapNpcIcons = !ClientConfig.get().minimapNpcIcons;
+            ClientConfig.get().save();
+            return true;
+        }
+        int[] ar = autoRow();
+        if (Ui.inside(mx, my, ar[0], mapRowY(), ar[1], 18)) {
+            ClientConfig.get().remoteAutoOpen = !ClientConfig.get().remoteAutoOpen;
             ClientConfig.get().save();
             return true;
         }

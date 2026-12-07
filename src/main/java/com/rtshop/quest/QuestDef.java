@@ -180,6 +180,8 @@ public final class QuestDef {
     public String progress = "";
     /** 완료할 때 보이는 이야기. */
     public String done = "";
+    /** 3.95.0 (FB-1, 메모 28 "스킵 버튼을 눌러 그 스토리를 요약하여 볼 수 있도록"): 대화를 건너뛸 때 보이는 한두 줄 요약 (비우면 할 일 · 마지막 말). */
+    public String summary = "";
     /** 퀘스트를 주는 NPC 키 (예: quest_guide, bank, shop_farmer). */
     public String giver = "";
     /** 완료를 받는 NPC 키 (비우면 giver 와 같음). */
@@ -266,6 +268,7 @@ public final class QuestDef {
         putText(o, "intro", intro);
         putText(o, "progress", progress);
         putText(o, "done", done);
+        putText(o, "summary", summary);
         putText(o, "mod", mod);
         if (sceneAccept != null) o.add("sceneAccept", sceneAccept);
         if (sceneDone != null) o.add("sceneDone", sceneDone);
@@ -342,6 +345,7 @@ public final class QuestDef {
         q.intro = str(o, "intro", "");
         q.progress = str(o, "progress", "");
         q.done = str(o, "done", "");
+        q.summary = str(o, "summary", "");
         q.giver = str(o, "giver", "").trim();
         q.turnIn = str(o, "turnIn", "").trim();
         q.order = o.has("order") ? o.get("order").getAsInt() : 0;

@@ -1273,9 +1273,12 @@ public final class QuestManager {
                 }
             }
         }
+        // 3.95.0 (FB-1): 건너뛸 때의 요약(메모 28) · 보스 공략 메모(메모 25)
+        String summary = q.summary == null || q.summary.isEmpty() ? "" : com.rtshop.story.StoryText.t(p, q.summary);
+        String note = state == QuestView.DONE ? "" : com.rtshop.story.BossNotes.forQuest(p, q);
         return new QuestView(q.id, com.rtshop.story.StoryText.t(p, q.title), com.rtshop.story.StoryText.t(p, q.chain), state,
                 com.rtshop.story.StoryText.t(p, text), objs, q.rewardGold, items, choices,
-                who == null || who.isEmpty() ? "" : com.rtshop.story.StoryText.t(p, npcName(who)), arena);
+                who == null || who.isEmpty() ? "" : com.rtshop.story.StoryText.t(p, npcName(who)), arena, summary, note);
     }
 
     /** 한 NPC 앞에서 보일 퀘스트 목록. */
@@ -1415,8 +1418,12 @@ public final class QuestManager {
     }
 
     private static void send(ServerPlayer p, String npcKey, String title, String greeting, List<QuestView> views, boolean journal) {
+        Session s = SESSIONS.get(p.getUUID());
+        boolean remote = !journal && s != null && s.entityId() == REMOTE && npcKey != null && npcKey.equals(s.npcKey());
+        List<String[]> next = remoteOn() ? nextTalks(p, npcKey) : List.of();
         ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p),
-                new QuestOpenPacket(npcKey == null ? "" : npcKey, com.rtshop.story.StoryText.t(p, title), com.rtshop.story.StoryText.t(p, greeting), journal, views));
+                new QuestOpenPacket(npcKey == null ? "" : npcKey, com.rtshop.story.StoryText.t(p, title), com.rtshop.story.StoryText.t(p, greeting), journal, views,
+                        remote, next));
     }
 
     private static void refresh(ServerPlayer p) {
@@ -1436,8 +1443,11 @@ public final class QuestManager {
                 greeting = n.greeting;
             }
         }
-        List<QuestView> views = viewsFor(p, npcKey);
-        if (views.isEmpty()) {
+        Session ss = SESSIONS.get(p.getUUID());
+        boolean remote = ss != null && ss.entityId() == REMOTE && npcKey.equals(ss.npcKey());
+        List<QuestView> views = remote ? remoteViews(p, npcKey) : viewsFor(p, npcKey);
+        if (remote) greeting = "";   // 멀리서는 인사 없이 바로 이야기로
+        if (views.isEmpty() && !remote) {
             String hint = lockedHint(p, npcKey);
             if (!hint.isEmpty()) {
                 greeting = greeting.isEmpty() ? hint : greeting + "\n\n" + hint;
@@ -1496,7 +1506,14 @@ public final class QuestManager {
                     com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.quest.too_far"));
                     return;
                 }
-                accept(p, questId, s.npcKey());
+                // 3.95.0 (FB-1): 멀리서는 앞 퀘스트에 이어지는 다음 의뢰만 (처음 의뢰는 찾아가서)
+                if (s.entityId() == REMOTE && !chainNext(p, loaded.quests.get(questId))) {
+                    com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.quest.remote_first"));
+                    return;
+                }
+                if (accept(p, questId, s.npcKey()) && afterAccept(p, questId, s)) {
+                    return;   // 대화 장면이 열렸다 (다 본 뒤에 퀘스트 창이 다시 열린다)
+                }
             }
             case QuestActionPacket.TURN_IN -> {
                 if (!sessionOk(p, s)) {
@@ -1803,13 +1820,216 @@ public final class QuestManager {
 
     // ------------------------------------------------------------------ 진행 추적
 
+    /** 3.95.0: 지금 이야기하는 NPC — 그 사람에게 보고할 퀘스트는 대화 창이 곧 보여 주므로 「어디서나 보고」 단추를 보내지 않는다. */
+    private static String nowTalking = null;
+
     private static void notifyProgress(ServerPlayer p, QuestDef q, int[] pg) {
         if (allDone(p, q, pg)) {
+            if (remoteOn() && (nowTalking == null || !nowTalking.equals(q.turnInNpc()))) {
+                // 3.95.0 (FB-1, 「보고 · 다음 의뢰만 어디서나」): 돌아가지 않아도 된다 — 조용해지면 그 자리에서 대화가 열리고, 채팅의 단추로 바로 열 수도 있다
+                com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.quest.objectives_done_remote", com.rtshop.story.StoryText.t(p, q.title),
+                        com.rtshop.story.StoryText.t(p, npcName(q.turnInNpc()))));
+                p.sendSystemMessage(Component.translatable("rtshop.quest.report_now").withStyle(s -> s.withColor(net.minecraft.ChatFormatting.GREEN)
+                        .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/rtshop quest remote report " + q.id))
+                        .withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT,
+                                Component.literal(com.rtshop.story.StoryText.t(p, q.title))))));
+                return;
+            }
             com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.quest.objectives_done", com.rtshop.story.StoryText.t(p, q.title),
                     npcName(q.turnInNpc())));
         } else {
             com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.quest.progress", com.rtshop.story.StoryText.t(p, q.title)), true);
         }
+    }
+
+    // ------------------------------------------------------------------ 3.95.0 (FB-1) 어디서나 보고 · 다음 의뢰
+
+    /** 멀리서 연 대화의 엔티티 번호 (관리자 명령어로 연 것은 -1). */
+    public static final int REMOTE = -2;
+
+    public static boolean remoteOn() {
+        com.rtshop.story.StorySystems.ensure();
+        return !"off".equals(com.rtshop.story.StorySystems.remoteTalk);
+    }
+
+    /** 이 사람이 지금 멀리서 이 NPC 와 이야기하는 중인가. */
+    public static boolean remoteSession(ServerPlayer p, String npcKey) {
+        Session s = SESSIONS.get(p.getUUID());
+        return s != null && s.entityId() == REMOTE && s.npcKey() != null && s.npcKey().equals(npcKey);
+    }
+
+    /** 멀리서 받을 수 있는 새 의뢰: 앞 퀘스트를 끝내야 열리는 것 (이야기 · 직업의 다음 단계). 처음 의뢰는 찾아가서 받는다. */
+    public static boolean chainNext(ServerPlayer p, QuestDef q) {
+        return q != null && !q.requires.isEmpty() && !prog(p).active.containsKey(q.id) && isAvailable(p, q) && !jobQuestSettled(p, q);
+    }
+
+    /** 이 퀘스트에 준 사람(또는 받는 사람) 본인과의 대화 목표가 남았는가. */
+    private static boolean ownTalkLeft(QuestDef q, int[] pg, String npcKey) {
+        if (!q.giver.equals(npcKey) && !q.turnInNpc().equals(npcKey)) return false;
+        for (int i = 0; i < q.objectives.size() && i < pg.length; i++) {
+            QuestDef.Objective ob = q.objectives.get(i);
+            if (ob.type == QuestDef.Type.TALK && ob.target.equals(npcKey) && pg[i] < ob.count) return true;
+        }
+        return false;
+    }
+
+    /** 멀리서 이야기할 까닭: 그에게 보고할 퀘스트 · 그가 주는 다음 의뢰 · 그와의 대화가 남은 그의 퀘스트. */
+    public static boolean remoteReason(ServerPlayer p, String npcKey) {
+        if (npcKey == null || npcKey.isEmpty()) return false;
+        QuestData.Progress pr = prog(p);
+        for (QuestDef q : loaded.quests.values()) {
+            int[] pg = pr.active.get(q.id);
+            if (pg != null) {
+                if (q.turnInNpc().equals(npcKey) && allDone(p, q, pg)) return true;
+                if (ownTalkLeft(q, pg, npcKey)) return true;
+            } else if (q.giver.equals(npcKey) && chainNext(p, q)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** 멀리서 연 대화의 목록: 보고할 것 · 진행 중 · 앞 퀘스트에 이어지는 새 의뢰 (처음 의뢰는 뺀다). */
+    static List<QuestView> remoteViews(ServerPlayer p, String npcKey) {
+        List<QuestView> out = new ArrayList<>();
+        for (QuestView v : viewsFor(p, npcKey)) {
+            if (v.state() == QuestView.AVAILABLE && !chainNext(p, loaded.quests.get(v.id()))) continue;
+            out.add(v);
+        }
+        return out;
+    }
+
+    /** 멀리서도 이어 들을 수 있는 다른 사람들 {NPC 키, 이름} (이야기가 먼저, 많아야 4명). */
+    public static List<String[]> nextTalks(ServerPlayer p, String exceptNpc) {
+        java.util.LinkedHashMap<String, QuestDef> best = new java.util.LinkedHashMap<>();
+        QuestData.Progress pr = prog(p);
+        List<QuestDef> all = new ArrayList<>(loaded.quests.values());
+        all.sort(PRIORITY);
+        for (QuestDef q : all) {
+            int[] pg = pr.active.get(q.id);
+            String who = null;
+            if (pg != null) {
+                if (allDone(p, q, pg)) who = q.turnInNpc();
+                else if (ownTalkLeft(q, pg, q.giver)) who = q.giver;
+            } else if (chainNext(p, q)) {
+                who = q.giver;
+            }
+            if (who == null || who.isEmpty() || who.equals(exceptNpc) || best.containsKey(who)) continue;
+            best.put(who, q);
+            if (best.size() >= 4) break;
+        }
+        List<String[]> out = new ArrayList<>();
+        for (String k : best.keySet()) out.add(new String[]{k, com.rtshop.story.StoryText.t(p, npcName(k))});
+        return out;
+    }
+
+    /** 멀리서 이 NPC 와 이야기를 연다 (보고 · 다음 의뢰). 대화 장면이 남았으면 그 장면부터. */
+    public static boolean openRemote(ServerPlayer p, String npcKey) {
+        if (!remoteOn()) {
+            com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.quest.too_far"));
+            return false;
+        }
+        if (p.isSpectator() || !p.isAlive() || !loaded.quests.values().stream().anyMatch(q -> q.giver.equals(npcKey) || q.turnInNpc().equals(npcKey))) return false;
+        if (!remoteReason(p, npcKey)) {
+            com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.quest.remote_none", com.rtshop.story.StoryText.t(p, npcName(npcKey))));
+            return false;
+        }
+        SESSIONS.put(p.getUUID(), new Session(npcKey, REMOTE));
+        onTalkOwn(p, npcKey, false);
+        com.google.gson.JsonArray scene = com.rtshop.story.Dialogue.pendingSceneOwn(p, npcKey);
+        if (scene != null) {
+            com.rtshop.story.Dialogue.openRemoteScene(p, npcKey, scene);
+            return true;
+        }
+        sendDialog(p, npcKey);
+        return true;
+    }
+
+    /** 이 퀘스트를 멀리서 보고한다 (받는 사람과의 대화를 연다). */
+    public static boolean reportRemote(ServerPlayer p, String questId) {
+        QuestDef q = loaded.quests.get(questId);
+        if (q == null || !prog(p).active.containsKey(questId)) return false;
+        return openRemote(p, q.turnInNpc());
+    }
+
+    /**
+     * 받은 뒤: 이 퀘스트의 준 사람(지금 이야기하는 사람)과의 대화 목표를 바로 채운다 — 말을 다시 걸 필요 없이.
+     * 그 목표에 대화 장면이 있으면 그 장면을 열고 true (장면을 다 보면 퀘스트 창이 다시 열린다).
+     */
+    static boolean afterAccept(ServerPlayer p, String questId, Session s) {
+        QuestDef q = loaded.quests.get(questId);
+        int[] pg = prog(p).active.get(questId);
+        if (q == null || pg == null || s == null || s.npcKey() == null) return false;
+        String npc = s.npcKey();
+        boolean touched = false, scene = false;
+        for (int i = 0; i < q.objectives.size() && i < pg.length; i++) {
+            QuestDef.Objective ob = q.objectives.get(i);
+            if (ob.type != QuestDef.Type.TALK || !ob.target.equals(npc) || pg[i] >= ob.count) continue;
+            if (ob.lines == null || ob.lines.size() == 0) {
+                pg[i] = ob.count;
+                touched = true;
+            } else {
+                scene = true;
+            }
+        }
+        if (touched) {
+            QuestData.get(p.server).dirty();
+            String before = nowTalking;
+            nowTalking = npc;
+            try {
+                notifyProgress(p, q, pg);
+            } finally {
+                nowTalking = before;
+            }
+        }
+        if (scene) {
+            if (s.entityId() == REMOTE) {
+                com.google.gson.JsonArray lines = com.rtshop.story.Dialogue.pendingSceneOwn(p, npc);
+                if (lines != null) {
+                    com.rtshop.story.Dialogue.openRemoteScene(p, npc, lines);
+                    return true;
+                }
+            } else if (s.entityId() >= 0) {
+                com.rtshop.story.Dialogue.open(p, npc, s.entityId());
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** 멀리서의 대화: 그 사람이 주거나 받는 퀘스트에서, 그 사람과의 대화 목표만 채운다 (다른 사람과의 대화는 찾아가서). */
+    public static void onTalkOwn(ServerPlayer p, String npcKey, boolean sceneDone) {
+        String before = nowTalking;
+        nowTalking = npcKey;
+        try {
+            onTalkOwn0(p, npcKey, sceneDone);
+        } finally {
+            nowTalking = before;
+        }
+    }
+
+    private static void onTalkOwn0(ServerPlayer p, String npcKey, boolean sceneDone) {
+        QuestData.Progress pr = prog(p);
+        boolean changed = false;
+        for (Map.Entry<String, int[]> e : new ArrayList<>(pr.active.entrySet())) {
+            QuestDef q = loaded.quests.get(e.getKey());
+            if (q == null || (!q.giver.equals(npcKey) && !q.turnInNpc().equals(npcKey))) continue;
+            int[] pg = e.getValue();
+            boolean touched = false;
+            for (int i = 0; i < q.objectives.size() && i < pg.length; i++) {
+                QuestDef.Objective ob = q.objectives.get(i);
+                if (ob.type == QuestDef.Type.TALK && ob.target.equals(npcKey) && pg[i] < ob.count
+                        && (sceneDone || ob.lines == null || ob.lines.size() == 0)) {
+                    pg[i] = ob.count;
+                    touched = true;
+                }
+            }
+            if (touched) {
+                changed = true;
+                notifyProgress(p, q, pg);
+            }
+        }
+        if (changed) QuestData.get(p.server).dirty();
     }
 
     /** 대화 목표 진행. */
@@ -1819,6 +2039,16 @@ public final class QuestManager {
 
     /** sceneDone: 대화 장면(lines)이 있는 TALK 목표도 채운다 (장면을 다 본 뒤). */
     public static void onTalk(ServerPlayer p, String npcKey, boolean sceneDone) {
+        String before = nowTalking;
+        nowTalking = npcKey;
+        try {
+            onTalk0(p, npcKey, sceneDone);
+        } finally {
+            nowTalking = before;
+        }
+    }
+
+    private static void onTalk0(ServerPlayer p, String npcKey, boolean sceneDone) {
         QuestData.Progress pr = prog(p);
         boolean changed = false;
         for (Map.Entry<String, int[]> e : new ArrayList<>(pr.active.entrySet())) {
@@ -2632,12 +2862,14 @@ public final class QuestManager {
             }
             sig.append(';');
         }
+        boolean remote = remoteOn();
+        sig.append(remote ? "R" : "-");
         String now = sig.toString();
         if (now.equals(HUD_SENT.get(p.getUUID()))) {
             return;
         }
         HUD_SENT.put(p.getUUID(), now);
-        ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new com.rtshop.net.QuestHudPacket(list));
+        ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new com.rtshop.net.QuestHudPacket(list, remote));
     }
 
     @SubscribeEvent

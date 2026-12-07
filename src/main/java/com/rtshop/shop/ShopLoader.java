@@ -740,6 +740,13 @@ public final class ShopLoader {
             }
         }
 
+        // 3.95.0 (EC-2, 사용자 12-07 "내가 따로 저장한 가격도 네 설정대로 바뀌도록 해줘"): 편집기 · 파일에 저장한 값을 새 기본값으로 (한 번, 또는 /rtshop prices reset)
+        try {
+            resetSavedPrices(raws, outputTypes, out.notes, server);
+        } catch (Throwable t) {
+            RtShop.LOGGER.error("[rtshop] 저장한 가격을 새 설정으로 되돌리는 중 오류 (상점 파일은 그대로)", t);
+        }
+
         // 1단계: 직접 적은 품목 (모든 상점)
         for (Raw r : raws) {
             parseHeader(r);
@@ -3558,6 +3565,194 @@ public final class ShopLoader {
             return;
         }
         parseExplicit(r, r.json.getAsJsonArray("items"), prices, notes, outputTypes, true);
+    }
+
+    // ------------------------------------------------------------------ 3.95.0 (EC-2) 저장한 가격도 새 설정대로
+
+    /** added_shops.txt 에 적는 표식: 이것이 없으면 다음 읽기에서 한 번 되돌린다. */
+    public static final String PRICE_RESET_MARK = "prices-reset@3.95.0";
+    /** /rtshop prices reset: 다음 읽기에서 한 번 더 되돌린다. */
+    public static volatile boolean resetPricesNext = false;
+
+    /** 되돌린 결과 (시험 · 알림용): 상점 → {새 값으로 바꾼 직접 품목, 자동 값으로 돌려보낸 품목, 그대로 둔 직접 더한 품목}. */
+    public static final Map<String, int[]> lastReset = new LinkedHashMap<>();
+    public static volatile Path lastResetBackup;
+
+    /**
+     * 기본 상점(DEFAULTS · ADDED)의 파일을 새로 설치한 것과 견주어, 저장된 값을 새 설정대로 되돌린다:
+     * <ul>
+     * <li>새 기본 파일에도 있는 직접 품목 → 새 기본 항목 그대로 (값 · 매입가 · 사고팔기)</li>
+     * <li>편집기에서 값만 고친 자동 상품("exact") 처럼 새 기본 파일의 자동 규칙이 올리는 물건 → 항목을 지워 자동 값으로</li>
+     * <li>그 밖의 직접 품목(운영자가 더한 것) · 지운 품목(exclude) · 상점 이름 → 그대로</li>
+     * <li>RT Shop 기본에 없는 상점(직접 만든 상점) → 건드리지 않음</li>
+     * </ul>
+     * 바꾸기 전 상점 폴더는 config/rtshop/backup/shops_before_3.95.0_… 에 그대로 남긴다.
+     */
+    static void resetSavedPrices(List<Raw> raws, Map<String, Set<String>> outputTypes, List<String> notes, MinecraftServer server) throws IOException {
+        Path root = FMLPaths.CONFIGDIR.get().resolve("rtshop");
+        Path list = root.resolve("added_shops.txt");
+        List<String> done = Files.exists(list) ? new ArrayList<>(Files.readAllLines(list, StandardCharsets.UTF_8)) : new ArrayList<>();
+        boolean force = resetPricesNext;
+        if (done.contains(PRICE_RESET_MARK) && !force) return;
+        resetPricesNext = false;
+        if (server == null) return;   // 조합법 · 꼬리표가 없으면 자동 규칙을 볼 수 없다 (서버가 켜질 때만)
+        Map<String, JsonObject> fresh = freshDefaults(root);
+        Path dir = dir();
+        Path backup = root.resolve("backup").resolve("shops_before_3.95.0_" + System.currentTimeMillis());
+        Files.createDirectories(backup);
+        try (Stream<Path> st = Files.list(dir)) {
+            for (Path f : (Iterable<Path>) st::iterator) {
+                if (Files.isRegularFile(f)) Files.copy(f, backup.resolve(f.getFileName()), StandardCopyOption.REPLACE_EXISTING);
+            }
+        }
+        lastReset.clear();
+        lastResetBackup = backup;
+        int reset = 0, back = 0, keptUser = 0;
+        for (Raw r : raws) {
+            JsonObject fr = fresh.get(r.id);
+            if (fr == null) continue;   // 직접 만든 상점
+            int[] n = mergeFresh(r, fr, outputTypes);
+            if (n == null) continue;
+            lastReset.put(r.id, n);
+            reset += n[0];
+            back += n[1];
+            keptUser += n[2];
+            Files.writeString(dir.resolve(r.id + ".json"), new com.google.gson.GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(r.json), StandardCharsets.UTF_8);
+        }
+        if (!done.contains(PRICE_RESET_MARK)) {
+            done.add(PRICE_RESET_MARK);
+            Files.write(list, done, StandardCharsets.UTF_8);
+        }
+        String msg = String.format("저장된 가격을 새 설정으로 되돌렸습니다: 새 값으로 바꾼 품목 %d개 · 자동 값으로 돌려보낸 품목 %d개 · 직접 더한 품목 %d개는 그대로 (전 파일: %s)",
+                reset, back, keptUser, backup);
+        notes.add(msg);
+        RtShop.LOGGER.warn("[rtshop] {}", msg);
+    }
+
+    /** 새로 설치한 서버가 받을 상점 파일들 (임시 폴더에 설치해 읽고 지운다). 상점 ID → 내용. */
+    static Map<String, JsonObject> freshDefaults(Path root) throws IOException {
+        Path tmp = root.resolve("tmp_fresh_" + System.nanoTime());
+        Path tdir = tmp.resolve("shops");
+        Map<String, JsonObject> out = new LinkedHashMap<>();
+        try {
+            Files.createDirectories(tdir);
+            for (String name : DEFAULTS) {
+                try (InputStream in = ShopLoader.class.getResourceAsStream("/rtshop_defaults/" + name + ".json")) {
+                    if (in != null) Files.write(tdir.resolve(name + ".json"), in.readAllBytes());
+                }
+            }
+            installAdded(tdir, tmp, true);
+            try (Stream<Path> st = Files.list(tdir)) {
+                for (Path f : (Iterable<Path>) st::iterator) {
+                    String n = f.getFileName().toString();
+                    if (!n.endsWith(".json")) continue;
+                    out.put(n.substring(0, n.length() - 5), JsonParser.parseString(Files.readString(f, StandardCharsets.UTF_8)).getAsJsonObject());
+                }
+            }
+        } finally {
+            try (Stream<Path> walk = Files.walk(tmp)) {
+                walk.sorted(Comparator.reverseOrder()).forEach(q -> {
+                    try {
+                        Files.deleteIfExists(q);
+                    } catch (IOException ignored) {
+                    }
+                });
+            } catch (IOException ignored) {
+            }
+        }
+        return out;
+    }
+
+    /** 직접 품목을 견줄 때 쓰는 열쇠: 아이템 · NBT · 씨앗 표시. */
+    static String entryKey(JsonObject o) {
+        return str(o, "item", "").trim() + "|" + (o.has("nbt") ? o.get("nbt").getAsString() : "") + "|" + bool(o, "seed", false);
+    }
+
+    /** 한 상점 파일을 새 기본과 합친다 (r.json 을 바꾼다). 바뀐 것이 없으면 null, 아니면 {새 값, 자동으로, 그대로 둔 더한 것}. */
+    static int[] mergeFresh(Raw r, JsonObject fresh, Map<String, Set<String>> outputTypes) {
+        JsonObject old = r.json;
+        JsonObject out = fresh.deepCopy();
+        for (String k : new String[]{"title", "npcName", "profession"}) {
+            if (old.has(k)) out.add(k, old.get(k).deepCopy());
+        }
+        // 지운 품목(편집기의 exclude)은 그대로
+        java.util.LinkedHashSet<String> ex = new java.util.LinkedHashSet<>();
+        for (JsonObject src : new JsonObject[]{fresh, old}) {
+            if (src.has("exclude") && src.get("exclude").isJsonArray()) {
+                for (JsonElement e : src.getAsJsonArray("exclude")) ex.add(e.getAsString());
+            }
+        }
+        if (!ex.isEmpty()) {
+            JsonArray ea = new JsonArray();
+            ex.forEach(ea::add);
+            out.add("exclude", ea);
+        }
+        // 자동 규칙을 볼 수 있게: 새 기본 파일 + 합친 exclude 로 만든 임시 Raw
+        Raw probe = new Raw();
+        probe.id = r.id;
+        probe.json = out;
+        for (String s : ex) {
+            if (s.endsWith(":*")) probe.excludeNamespaces.add(s.substring(0, s.length() - 2));
+            else probe.excludeIds.add(s);
+        }
+        Map<String, JsonObject> freshItems = new LinkedHashMap<>();
+        if (fresh.has("items") && fresh.get("items").isJsonArray()) {
+            for (JsonElement e : fresh.getAsJsonArray("items")) {
+                if (e.isJsonObject()) freshItems.putIfAbsent(entryKey(e.getAsJsonObject()), e.getAsJsonObject());
+            }
+        }
+        com.google.gson.JsonArray items = out.has("items") && out.get("items").isJsonArray() ? out.getAsJsonArray("items") : new com.google.gson.JsonArray();
+        int reset = 0, back = 0, kept = 0;
+        Set<String> keptCats = new java.util.HashSet<>();
+        if (old.has("items") && old.get("items").isJsonArray()) {
+            for (JsonElement e : old.getAsJsonArray("items")) {
+                if (!e.isJsonObject()) continue;
+                JsonObject o = e.getAsJsonObject();
+                String k = entryKey(o);
+                JsonObject f = freshItems.get(k);
+                if (f != null) {
+                    if (!f.equals(o)) reset++;
+                    continue;   // 새 기본 항목이 이미 들어 있다
+                }
+                ItemStack st = probeStack(o);
+                if (st != null && autoWouldList(probe, st, outputTypes)) {
+                    back++;   // 자동 규칙이 올리는 물건: 자동 값으로
+                    continue;
+                }
+                items.add(o.deepCopy());   // 운영자가 더한 품목은 그대로
+                kept++;
+                keptCats.add(str(o, "category", ""));
+            }
+        }
+        out.add("items", items);
+        // 그대로 둔 품목의 구분이 새 기본에 없으면 옛 구분을 가져온다
+        if (old.has("categories") && old.get("categories").isJsonArray()) {
+            com.google.gson.JsonArray cats = out.has("categories") && out.get("categories").isJsonArray() ? out.getAsJsonArray("categories") : new com.google.gson.JsonArray();
+            Set<String> have = new java.util.HashSet<>();
+            for (JsonElement c : cats) if (c.isJsonObject()) have.add(str(c.getAsJsonObject(), "id", ""));
+            for (JsonElement c : old.getAsJsonArray("categories")) {
+                if (!c.isJsonObject()) continue;
+                String id = str(c.getAsJsonObject(), "id", "");
+                if (!id.isEmpty() && keptCats.contains(id) && have.add(id)) cats.add(c.deepCopy());
+            }
+            out.add("categories", cats);
+        }
+        if (out.equals(old)) return null;
+        r.json = out;
+        return new int[]{reset, back, kept};
+    }
+
+    /** 직접 항목의 물건 (자동 규칙을 보려고). 없는 아이템이면 null. */
+    private static ItemStack probeStack(JsonObject o) {
+        try {
+            Item it = findItem(str(o, "item", ""));
+            if (it == null || it == Items.AIR) return null;
+            ItemStack stack = new ItemStack(it);
+            if (o.has("nbt")) stack.setTag(TagParser.parseTag(o.get("nbt").getAsString()));
+            return prepare(stack, bool(o, "seed", false));
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     /** 3.90.1 (P-11): 이 상점의 자동 규칙(auto)이 이 물건을 올리는가 — parseAuto 와 같은 조건으로 본다. */

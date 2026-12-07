@@ -1,5 +1,5 @@
 {
- "_설명": "장비 상점에 덧붙이는 강화 품목 (강화 모루, 방지권, Spelunkery 강화 재료) 과 Mining Master 보석 매입가. 이미 있는 품목은 건드리지 않습니다.",
+ "_설명": "장비 상점에 덧붙이는 강화 품목 (방지권, Mining Master 보석, Spelunkery 강화 재료). 이미 있는 품목은 건드리지 않습니다. 3.95.0 (EC-2, 사용자 12-07 「처음부터 판매」): 보석을 처음부터 팝니다 (흔한 1,200 · 고운 2,000 · 네더 3,500 · 희귀 6,000 G, 사 주는 값은 그 절반), 강화 재료는 64개 납품 없이 (shop_unlocks.json 의 stackExclude).",
  "categories": [
   {
    "id": "enhance",
@@ -29,80 +29,67 @@
   {
    "item": "miningmaster:ice_sapphire",
    "price": 1200,
-   "category": "mineral",
-   "buy": false
+   "category": "enhance"
   },
   {
    "item": "miningmaster:spirit_garnet",
    "price": 1200,
-   "category": "mineral",
-   "buy": false
+   "category": "enhance"
   },
   {
    "item": "miningmaster:dive_aquamarine",
    "price": 1200,
-   "category": "mineral",
-   "buy": false
+   "category": "enhance"
   },
   {
    "item": "miningmaster:spider_kunzite",
    "price": 1200,
-   "category": "mineral",
-   "buy": false
+   "category": "enhance"
   },
   {
    "item": "miningmaster:fire_ruby",
    "price": 2000,
-   "category": "mineral",
-   "buy": false
+   "category": "enhance"
   },
   {
    "item": "miningmaster:haste_peridot",
    "price": 2000,
-   "category": "mineral",
-   "buy": false
+   "category": "enhance"
   },
   {
    "item": "miningmaster:lucky_citrine",
    "price": 2000,
-   "category": "mineral",
-   "buy": false
+   "category": "enhance"
   },
   {
    "item": "miningmaster:unbreaking_iolite",
    "price": 2000,
-   "category": "mineral",
-   "buy": false
+   "category": "enhance"
   },
   {
    "item": "miningmaster:heart_rhodonite",
    "price": 3500,
-   "category": "mineral",
-   "buy": false
+   "category": "enhance"
   },
   {
    "item": "miningmaster:power_pyrite",
    "price": 3500,
-   "category": "mineral",
-   "buy": false
+   "category": "enhance"
   },
   {
    "item": "miningmaster:kinetic_opal",
    "price": 3500,
-   "category": "mineral",
-   "buy": false
+   "category": "enhance"
   },
   {
    "item": "miningmaster:divine_beryl",
    "price": 6000,
-   "category": "mineral",
-   "buy": false
+   "category": "enhance"
   },
   {
    "item": "miningmaster:air_malachite",
    "price": 6000,
-   "category": "mineral",
-   "buy": false
+   "category": "enhance"
   },
   {
    "item": "spelunkery:salt",

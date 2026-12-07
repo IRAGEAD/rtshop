@@ -483,6 +483,12 @@ public final class ShopServer {
                         .then(Commands.literal("open").then(Commands.argument("entity", com.mojang.brigadier.arguments.IntegerArgumentType.integer())
                                 .executes(ctx -> QuestManager.openFromLink(ctx.getSource().getPlayerOrException(),
                                         com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "entity")) ? 1 : 0)))
+                        // 3.95.0 (FB-1): 어디서나 보고 (report <퀘스트>) · 다음 의뢰를 주는 사람과 이어 듣기 (talk <NPC>) — 화면의 단추 · 자동 열기가 보낸다
+                        .then(Commands.literal("remote")
+                                .then(Commands.literal("report").then(Commands.argument("quest", StringArgumentType.word())
+                                        .executes(ctx -> QuestManager.reportRemote(ctx.getSource().getPlayerOrException(), StringArgumentType.getString(ctx, "quest")) ? 1 : 0)))
+                                .then(Commands.literal("talk").then(Commands.argument("npc", StringArgumentType.word())
+                                        .executes(ctx -> QuestManager.openRemote(ctx.getSource().getPlayerOrException(), StringArgumentType.getString(ctx, "npc")) ? 1 : 0))))
                         .then(Commands.literal("edit").requires(src -> src.hasPermission(2)).executes(ctx -> {
                             com.rtshop.quest.QuestEditor.open(ctx.getSource().getPlayerOrException());
                             return 1;
@@ -522,6 +528,24 @@ public final class ShopServer {
                 .then(ShopDefaults.command())
                 .then(Commands.literal("reload").requires(src -> src.hasPermission(2))
                         .executes(ShopServer::cmdReload))
+                // 3.95.0 (EC-2): /rtshop prices reset — 상점 편집기 · 파일에 저장한 값을 RT Shop 설정대로 되돌린다 (전 파일은 backup, 직접 더한 품목은 그대로)
+                .then(Commands.literal("prices").requires(src -> src.hasPermission(2))
+                        .then(Commands.literal("reset").executes(ctx -> {
+                            ShopLoader.resetPricesNext = true;
+                            int r = cmdReload(ctx);
+                            java.nio.file.Path b0 = ShopLoader.lastResetBackup;
+                            int a0 = 0, a1 = 0, a2 = 0;
+                            for (int[] n : ShopLoader.lastReset.values()) {
+                                a0 += n[0];
+                                a1 += n[1];
+                                a2 += n[2];
+                            }
+                            String line = com.rtshop.story.StoryText.pick(ctx.getSource(),
+                                    String.format("[RT Shop] 저장한 가격을 설정대로 되돌렸습니다 — 새 값 %d개 · 자동 값으로 %d개 · 직접 더한 품목 %d개는 그대로. 전 파일: %s", a0, a1, a2, b0),
+                                    String.format("[RT Shop] Saved prices were reset to the settings — %d set to the defaults, %d back to automatic prices, %d items you added kept. Old files: %s", a0, a1, a2, b0));
+                            ctx.getSource().sendSuccess(() -> Component.literal(line), true);
+                            return r;
+                        })))
                 .then(Commands.literal("export").requires(src -> src.hasPermission(2))
                         .executes(ShopServer::cmdExport))
                 .then(Commands.literal("npc").requires(src -> src.hasPermission(2))
@@ -606,6 +630,7 @@ public final class ShopServer {
         com.rtshop.story.MapMarks.reload();
         com.rtshop.story.StoryText.reload();
         com.rtshop.story.StorySystems.load();
+        com.rtshop.story.BossNotes.reload();   // 3.95.0 (FB-1): 보스 공략 메모
         com.rtshop.compat.SpellMana.load();
         com.rtshop.stats.ItemStats.load();
         com.rtshop.stats.ItemStats.syncAll(ctx.getSource().getServer());

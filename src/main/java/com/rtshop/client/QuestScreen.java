@@ -640,6 +640,14 @@ public class QuestScreen extends Screen {
                 default -> "rtshop.quest.where_active";
             };
             String who = v.npc().isEmpty() ? "?" : v.npc();
+            if (remoteReport(v)) {
+                // 3.95.0 (FB-1, 「보고 · 다음 의뢰만 어디서나」): 수첩에서 바로 보고 대화를 연다
+                Ui.button(g, this.font, x + w - 96, by, 88, 18, Component.translatable("rtshop.quest.report_remote").getString(),
+                        Ui.inside(mx, my, x + w - 96, by, 88, 18), true);
+                String msg = Ui.clip(this.font, Component.translatable("rtshop.quest.where_turnin_remote", who).getString(), w - 112);
+                g.drawString(this.font, msg, x + 8, by + 5, Ui.C_GREEN, false);
+                return;
+            }
             String msg = Ui.clip(this.font, Component.translatable(key, who).getString(), w - 16);
             g.drawString(this.font, msg, x + 8, by + 5, v.state() == QuestView.READY ? Ui.C_GREEN : Ui.C_INK_SOFT, false);
             return;
@@ -657,6 +665,11 @@ public class QuestScreen extends Screen {
             Ui.button(g, this.font, x + 8, by, 72, 18, Component.translatable("rtshop.quest.abandon").getString(),
                     Ui.inside(mx, my, x + 8, by, 72, 18), true);
         }
+    }
+
+    /** 3.95.0 (FB-1): 수첩에서 바로 보고할 수 있는가 (서버가 어디서나 보고를 켜 두었고, 목표를 다 채웠다). */
+    private boolean remoteReport(QuestView v) {
+        return data.journal && v.state() == QuestView.READY && v.arena().isEmpty() && ClientQuestHud.remote;
     }
 
     // ------------------------------------------------------------------ 입력
@@ -733,6 +746,12 @@ public class QuestScreen extends Screen {
             return true;
         }
         if (data.journal) {
+            if (remoteReport(v) && Ui.inside(mx, my, dx + dw - 96, by, 88, 18)) {
+                click();
+                onClose();
+                if (Minecraft.getInstance().player != null) com.rtshop.client.ClientCmd.send("rtshop quest remote report " + v.id());
+                return true;
+            }
             return super.mouseClicked(mx, my, button);
         }
         if (v.state() == QuestView.AVAILABLE) {

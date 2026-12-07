@@ -624,6 +624,7 @@ public final class ClientEvents {
         if (event.phase != TickEvent.Phase.END) {
             return;
         }
+        ClientQuestHud.tick();   // 3.95.0 (FB-1): 목표를 다 채운 퀘스트 — 조용해지면 그 자리에서 보고 대화
         Minecraft mc = Minecraft.getInstance();
         while (ClientModEvents.HUD_KEY.consumeClick()) {
             if (mc.player != null && mc.screen == null) {

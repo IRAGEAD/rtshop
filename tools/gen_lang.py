@@ -2225,6 +2225,28 @@ NEW = {
  "rtshop.ui.unlock_short_stack": ("%s/%s", "%s/%s"),
  "rtshop.ui.unlock_short_craft": ("제작 필요", "Craft"),
  "rtshop.ui.unlock_short_deliver": ("납품 필요", "Deliver"),
+ # ---- 3.95.0 (FB-1): 어디서나 보고 · 다음 의뢰, 한 문장씩 · 건너뛰기 · 소리, 보스 공략 메모 (사용자 12-07 17:21)
+ "rtshop.qtalk.remote": ("멀리서", "from afar"),
+ "rtshop.qtalk.next": ("%s 와(과) 이야기하기 (멀리서)", "Talk with %s (from afar)"),
+ "rtshop.qtalk.skip": ("건너뛰기", "Skip"),
+ "rtshop.qtalk.summary": ("줄거리", "Summary"),
+ "rtshop.qtalk.boss_note": ("공략 메모", "Boss notes"),
+ "rtshop.talk.sound.page": ("넘길 때만", "Page turn only"),
+ "rtshop.talk.sound.soft": ("잔잔한 글자 소리", "Soft typing"),
+ "rtshop.talk.sound.paper": ("종이 소리", "Paper"),
+ "rtshop.talk.sound.classic": ("예전 글자 소리", "Classic typing"),
+ "rtshop.talk.sound.off": ("소리 끔", "Sound off"),
+ "rtshop.hud.remote_auto.on": ("다 하면 보고 대화 열기: 켜짐", "Open report talk when done: ON"),
+ "rtshop.hud.remote_auto.off": ("다 하면 보고 대화 열기: 꺼짐", "Open report talk when done: OFF"),
+ "rtshop.qhud.report_any": ("✉ %s에게 보고 (어디서나)", "✉ Report to %s (anywhere)"),
+ "rtshop.quest.objectives_done_remote": ("'%s' 의 목표를 모두 달성했습니다. 돌아가지 않아도 %s 에게 보고할 수 있습니다 (채팅의 [지금 보고하기] · 퀘스트 수첩).",
+                                         "All objectives of '%s' are done. You can report to %s without going back (the [Report now] button in chat · the quest journal)."),
+ "rtshop.quest.report_now": ("[✉ 지금 보고하기]", "[✉ Report now]"),
+ "rtshop.quest.remote_first": ("처음 받는 의뢰는 그 사람을 직접 찾아가서 받습니다. 이어지는 의뢰부터 멀리서도 받을 수 있습니다.",
+                               "A first request is taken in person. Follow-up requests can be taken from afar."),
+ "rtshop.quest.remote_none": ("%s 에게는 지금 멀리서 나눌 이야기가 없습니다.", "%s has nothing to discuss from afar right now."),
+ "rtshop.quest.report_remote": ("✉ 보고하기", "✉ Report"),
+ "rtshop.quest.where_turnin_remote": ("%s에게 어디서나 보고할 수 있습니다", "You can report to %s from anywhere"),
 }
 ko = dict(ko_old); en = dict(en_old)
 for k, (a, b) in NEW.items():

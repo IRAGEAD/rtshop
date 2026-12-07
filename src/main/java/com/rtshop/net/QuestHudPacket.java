@@ -21,12 +21,20 @@ public final class QuestHudPacket {
     }
 
     public final List<Entry> entries;
+    /** 3.95.0 (FB-1): 서버가 어디서나 보고를 켜 두었는가 (목표를 채우면 조용할 때 대화를 연다). */
+    public final boolean remote;
 
     public QuestHudPacket(List<Entry> entries) {
+        this(entries, false);
+    }
+
+    public QuestHudPacket(List<Entry> entries, boolean remote) {
         this.entries = entries;
+        this.remote = remote;
     }
 
     public static void encode(QuestHudPacket msg, FriendlyByteBuf buf) {
+        buf.writeBoolean(msg.remote);
         buf.writeVarInt(msg.entries.size());
         for (Entry e : msg.entries) {
             buf.writeUtf(e.id(), 128);
@@ -46,6 +54,7 @@ public final class QuestHudPacket {
     }
 
     public static QuestHudPacket decode(FriendlyByteBuf buf) {
+        boolean remote = buf.readBoolean();
         int n = buf.readVarInt();
         List<Entry> list = new ArrayList<>();
         for (int i = 0; i < n; i++) {
@@ -61,11 +70,11 @@ public final class QuestHudPacket {
             }
             list.add(new Entry(id, title, ready, turnIn, objs, where));
         }
-        return new QuestHudPacket(list);
+        return new QuestHudPacket(list, remote);
     }
 
     public static void handle(QuestHudPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        ctx.get().enqueueWork(com.rtshop.util.Safe.task("QuestHudPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientQuestHud.set(msg.entries))));
+        ctx.get().enqueueWork(com.rtshop.util.Safe.task("QuestHudPacket", () -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientQuestHud.set(msg.entries, msg.remote))));
         ctx.get().setPacketHandled(true);
     }
 }

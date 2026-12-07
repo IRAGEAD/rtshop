@@ -47,11 +47,15 @@ public class QuestTalkScreen extends Screen {
     private final List<String[]> lines = new ArrayList<>();
     private int index;
     private float shown;
-    private int sinceSound;
     private int hover = -1;
     private int listScroll, cardScroll, cardMax;
     private int pendingAction = -1;
     private String pendingId = "", pendingTitle = "";
+    /** 3.95.0 (FB-1): [건너뛰기]로 의뢰서에 왔다 — 의뢰서 위에 요약을 보인다. */
+    private boolean skipped;
+    /** 3.95.0 (FB-1): 글자 소리의 박자 · 단추 자리 {x, y, w, h} (그린 뒤에 잰다). */
+    private final int[] soundTick = {0};
+    private int[] skipBox = null, soundBox = null;
 
     public QuestTalkScreen(QuestOpenPacket data) {
         super(Component.literal(data.title));
@@ -125,6 +129,11 @@ public class QuestTalkScreen extends Screen {
                 for (String page : pages(f, who[1])) lines.add(new String[]{who[0], page, ""});
             }
         }
+        // 3.95.0 (FB-1, 메모 25): 보스를 잡는 퀘스트는 이야기 끝에 공략 메모 (받기 전 · 진행 중에만)
+        if (v.note() != null && !v.note().isEmpty() && (v.state() == QuestView.AVAILABLE || v.state() == QuestView.ACTIVE)) {
+            for (String page : pages(f, v.note())) lines.add(new String[]{tr("rtshop.qtalk.boss_note"), page, "tip"});
+        }
+        skipped = false;
         index = 0;
         shown = 0;
         if (lines.isEmpty()) {
@@ -147,8 +156,13 @@ public class QuestTalkScreen extends Screen {
         return new String[]{npcName, s};
     }
 
-    /** 긴 문단은 대화 상자에 들어가는 만큼(네 줄)씩 문장 단위로 나눈다. */
+    /** 3.95.0 (FB-1, 메모 21): 한 쪽에 한 문장 (아주 짧은 문장만 다음 문장과 붙이고, 긴 문장은 네 줄씩). */
     private List<String> pages(Font f, String text) {
+        return TalkUi.sentencePages(f, text, boxW() - 24, 4);
+    }
+
+    /** 3.95.0 앞의 나누기 (네 줄씩) — 시험에서 견주려고 남긴다. */
+    List<String> pagesOld(Font f, String text) {
         List<String> out = new ArrayList<>();
         int w = Math.max(120, boxW() - 24);
         if (f == null || f.split(Component.literal(text), w).size() <= 4) {
@@ -195,10 +209,7 @@ public class QuestTalkScreen extends Screen {
     public void tick() {
         if (!choosing() && !lineDone()) {
             shown = Math.min(line()[1].length(), shown + 1.6F);
-            if (++sinceSound >= 3 && ClientConfig.get().dialogueSound) {
-                sinceSound = 0;
-                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_HAT.value(), 1.6F + (float) Math.random() * 0.2F, 0.12F));
-            }
+            TalkUi.typing(soundTick);   // 3.95.0 (FB-1): 사용자가 고른 기본 = 글자 소리 없음
         }
     }
 
@@ -212,6 +223,7 @@ public class QuestTalkScreen extends Screen {
             index++;
             shown = 0;
             log();
+            TalkUi.advance();   // 3.95.0 (FB-1, 메모 21): 넘길 때 소리
             return;
         }
         if (mode == LINES) {
@@ -239,6 +251,10 @@ public class QuestTalkScreen extends Screen {
             String key = pendingAction == QuestActionPacket.ACCEPT ? "rtshop.qtalk.accepted"
                     : pendingAction == QuestActionPacket.TURN_IN ? "rtshop.qtalk.turned_in" : "rtshop.qtalk.abandoned";
             pendingAction = -1;
+            if (ok && now != null && now.state() == QuestView.READY && key.equals("rtshop.qtalk.accepted")) {
+                select(now);   // 3.95.0 (FB-1): 받자마자 다 됐다 (그 사람과 이야기하는 퀘스트) — 이어서 끝맺는 말과 [보고]
+                return;
+            }
             if (ok) {
                 mode = RESULT;
                 lines.clear();
@@ -281,8 +297,12 @@ public class QuestTalkScreen extends Screen {
                 };
                 out.add(new String[]{"quest", v.id(), tr(tag) + " " + v.title(), col});
             }
+            // 3.95.0 (FB-1): 보고할 것 · 다음 의뢰가 있는 다른 사람과 멀리서 이어 듣기
+            if (data.next != null) {
+                for (String[] n : data.next) out.add(new String[]{"next", n[0], "✉ " + tr("rtshop.qtalk.next", n[1]), "FF9FD0FF"});
+            }
             if (backNpc >= 0) out.add(new String[]{"back", "", "◀ " + tr("rtshop.quest.back"), "FFE8DCC0"});
-            out.add(new String[]{"talk", "", tr("rtshop.qtalk.to_talk"), "FFE8DCC0"});
+            if (!data.remote) out.add(new String[]{"talk", "", tr("rtshop.qtalk.to_talk"), "FFE8DCC0"});
             out.add(new String[]{"bye", "", tr("rtshop.talk.bye"), "FFE8DCC0"});
             return out;
         }
@@ -347,6 +367,10 @@ public class QuestTalkScreen extends Screen {
                 if (mc.player != null && v != null) com.rtshop.client.ClientCmd.send("rtshop arena " + v.arena());
             }
             case "back" -> goBack();
+            case "next" -> {
+                onClose();
+                if (mc.player != null) com.rtshop.client.ClientCmd.send("rtshop quest remote talk " + c[1]);
+            }
             case "talk" -> {
                 onClose();
                 if (mc.player != null) com.rtshop.client.ClientCmd.send("rtshop talk here");
@@ -452,10 +476,27 @@ public class QuestTalkScreen extends Screen {
         String[] c = line();
         boolean note = c[2].equals("note"), tip = c[2].equals("tip");
         if (!note && !c[0].isEmpty()) {
-            int nw = font.width(c[0]) + 12, ny = y - 11;
+            String nameTag = data.remote && c[0].equals(npcName) ? c[0] + " · " + tr("rtshop.qtalk.remote") : c[0];
+            int nw = font.width(nameTag) + 12, ny = y - 11;
             g.fill(x + 10, ny, x + 10 + nw, ny + 13, 0xFFC7A25A);
             g.fill(x + 11, ny + 1, x + 9 + nw, ny + 12, tip ? 0xFF9FD0FF : c[0].equals(npcName) ? 0xFFE8C878 : 0xFF9FD0FF);
-            g.drawString(font, c[0], x + 16, ny + 3, 0xFF1B140C, false);
+            g.drawString(font, nameTag, x + 16, ny + 3, 0xFF1B140C, false);
+        }
+        // 3.95.0 (FB-1): 소리 단추(♪, 누를 때마다 다음 소리) · 건너뛰기 단추(Tab)
+        String snd = "♪ " + TalkUi.label();
+        int sw = (int) (font.width(snd) * 0.7F) + 6;
+        soundBox = new int[]{x + w - sw - 6, y - 10, sw, 9};
+        boolean sHov = mx >= soundBox[0] && mx < soundBox[0] + soundBox[2] && my >= soundBox[1] && my < soundBox[1] + soundBox[3];
+        g.fill(soundBox[0], soundBox[1], soundBox[0] + soundBox[2], soundBox[1] + soundBox[3], sHov ? 0xE03A2C18 : 0xC01B140C);
+        Ui.scaledText(g, font, snd, soundBox[0] + 3, soundBox[1] + 2, 0.7F, sHov ? 0xFFFFE3A3 : 0xCCE8DCC0, false);
+        skipBox = null;
+        if (mode == LINES && lines.size() > 1) {
+            String sk = "⏭ " + tr("rtshop.qtalk.skip") + " (Tab)";
+            int kw = (int) (font.width(sk) * 0.7F) + 6;
+            skipBox = new int[]{soundBox[0] - kw - 4, y - 10, kw, 9};
+            boolean kHov = mx >= skipBox[0] && mx < skipBox[0] + skipBox[2] && my >= skipBox[1] && my < skipBox[1] + skipBox[3];
+            g.fill(skipBox[0], skipBox[1], skipBox[0] + skipBox[2], skipBox[1] + skipBox[3], kHov ? 0xE03A2C18 : 0xC01B140C);
+            Ui.scaledText(g, font, sk, skipBox[0] + 3, skipBox[1] + 2, 0.7F, kHov ? 0xFFFFE3A3 : 0xCCE8DCC0, false);
         }
         int textCol = note ? 0xFFE8C878 : tip ? 0xFFCFE6F8 : 0xFFF6ECD2;
         if (choosing()) {
@@ -510,6 +551,18 @@ public class QuestTalkScreen extends Screen {
         // 줄을 먼저 모은다: {갈래, 글, 빛깔} — 갈래 h 머리 · t 글 · g 금화 · i 아이템(글 = 아이템 ID \t 표시)
         List<Object[]> rowsOut = new ArrayList<>();
         int inner = w - 28;
+        // 3.95.0 (FB-1, 메모 28): [건너뛰기]로 왔으면 요약 (퀘스트에 적힌 요약, 없으면 마지막으로 한 말) · 보스 공략
+        if (skipped) {
+            String sum = v.summary() != null && !v.summary().isEmpty() ? v.summary() : lastSaid();
+            if (!sum.isEmpty()) {
+                rowsOut.add(new Object[]{"h", tr("rtshop.qtalk.summary"), 0xFFC7A25A});
+                for (FormattedCharSequence p : font.split(Component.literal(sum), inner)) rowsOut.add(new Object[]{"t", p, 0xFFE8DCC0});
+            }
+            if (v.note() != null && !v.note().isEmpty() && (v.state() == QuestView.AVAILABLE || v.state() == QuestView.ACTIVE)) {
+                rowsOut.add(new Object[]{"h", tr("rtshop.qtalk.boss_note"), 0xFF9FD0FF});
+                for (FormattedCharSequence p : font.split(Component.literal(v.note()), inner)) rowsOut.add(new Object[]{"t", p, 0xFFCFE6F8});
+            }
+        }
         if (!v.objectives().isEmpty()) {
             rowsOut.add(new Object[]{"h", tr("rtshop.quest.objectives"), 0xFFC7A25A});
             for (QuestView.ObjView o : v.objectives()) {
@@ -603,8 +656,56 @@ public class QuestTalkScreen extends Screen {
 
     // ------------------------------------------------------------------ 입력
 
+    /** 3.95.0 (FB-1): 이 이야기에서 마지막으로 한 말 (요약이 없을 때). */
+    private String lastSaid() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = lines.size() - 1; i >= 0; i--) {
+            String[] l = lines.get(i);
+            if (!l[2].isEmpty()) continue;   // 도움말 · 알림은 빼고
+            sb.insert(0, l[1]);
+            if (sb.length() > 40 || i == 0) break;
+            sb.insert(0, " ");
+        }
+        return sb.toString().trim();
+    }
+
+    /** 3.95.0 (FB-1, 메모 28 "스킵 버튼을 만들어 원하는 사람은 … 요약하여 볼 수 있도록"): 이야기를 건너뛰고 의뢰서로 (남은 줄은 대화 내역에). */
+    public void skip() {
+        if (mode != LINES) return;
+        for (int i = index + 1; i < lines.size(); i++) {
+            String[] l = lines.get(i);
+            if (!l[2].equals("note") && !l[1].isEmpty()) TalkHistory.add(data.npcKey, l[0], l[1]);
+        }
+        index = lines.size() - 1;
+        shown = line()[1].length();
+        skipped = true;
+        mode = OFFER;
+        hover = -1;
+        TalkUi.advance();
+    }
+
+    public boolean skippedForTest() {
+        return skipped;
+    }
+
+    public List<String[]> linesForTest() {
+        return lines;
+    }
+
+    private static boolean in(int[] b, double mx, double my) {
+        return b != null && mx >= b[0] && mx < b[0] + b[2] && my >= b[1] && my < b[1] + b[3];
+    }
+
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
+        if (in(soundBox, mx, my)) {
+            TalkUi.cycle();
+            return true;
+        }
+        if (in(skipBox, mx, my)) {
+            skip();
+            return true;
+        }
         if (choosing()) {
             List<String[]> cs = choices();
             if (hover >= 0 && hover < cs.size()) choose(cs.get(hover));
@@ -633,6 +734,10 @@ public class QuestTalkScreen extends Screen {
     public boolean keyPressed(int key, int scan, int mods) {
         if (key == 32 || key == 257 || key == 335) { // 스페이스·엔터
             if (!choosing()) advance();
+            return true;
+        }
+        if (key == 258 && mode == LINES) {   // 3.95.0 (FB-1): Tab = 건너뛰기
+            skip();
             return true;
         }
         if (choosing() && key >= 49 && key <= 57) { // 숫자로 고르기 (보이는 차례대로)

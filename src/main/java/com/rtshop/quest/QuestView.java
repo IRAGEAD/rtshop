@@ -5,7 +5,8 @@ import java.util.List;
 /** 서버가 클라이언트 화면에 보내는 퀘스트 한 건의 표시용 정보. */
 public record QuestView(String id, String title, String chain, int state, String text,
                         List<ObjView> objectives, long rewardGold, List<RewardItem> rewardItems,
-                        List<String> choices, String npc, String arena) {
+                        List<String> choices, String npc, String arena,
+                        /* 3.95.0 (FB-1): 건너뛸 때의 요약 · 보스 공략 메모 (없으면 "") */ String summary, String note) {
     /** 받을 수 있음 */
     public static final int AVAILABLE = 0;
     /** 진행 중 */

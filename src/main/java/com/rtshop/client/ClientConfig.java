@@ -119,8 +119,15 @@ public final class ClientConfig {
     public boolean weaponTypeTooltip = true;
     /** Fantasy Mounts 의 퀘스트 대화창이 저절로 뜨는 것 (기본 끔) */
     public boolean fantasyQuestPopups = false;
-    /** 대화 상자 글자가 써질 때 나는 작은 소리. */
+    /** 대화 상자 글자가 써질 때 나는 작은 소리 (false 면 talkSound 와 상관없이 조용히). */
     public boolean dialogueSound = true;
+    /**
+     * 3.95.0 (FB-1, 메모 21 · 33 · 사용자 12-07 「글자 소리 없이, 넘길 때만」): 대화의 소리 — page (글자 소리 없이, 넘길 때 부드러운 「톡」) ·
+     * soft (낮고 작은 글자 소리) · paper (넘길 때 책장, 써질 때 펜) · classic (예전의 높은 「틱틱」) · off. 대화 상자의 ♪ 단추로 바꾼다.
+     */
+    public String talkSound = "page";
+    /** 3.95.0 (FB-1): 퀘스트의 목표를 다 채우면 주변이 조용할 때 보고 대화를 저절로 연다. */
+    public boolean remoteAutoOpen = true;
     /** 미니맵(Diorama)의 몹 아이콘에 RT Shop NPC 를 보일 것인가. /rtshop hud 에서 켜고 끈다. */
     public boolean minimapNpcIcons = true;
     /**
@@ -272,6 +279,8 @@ public final class ClientConfig {
             o.addProperty("weaponTypeTooltip", weaponTypeTooltip);
             o.addProperty("fantasyQuestPopups", fantasyQuestPopups);
             o.addProperty("dialogueSound", dialogueSound);
+            o.addProperty("talkSound", talkSound);
+            o.addProperty("remoteAutoOpen", remoteAutoOpen);
             o.addProperty("minimapNpcIcons", minimapNpcIcons);
             o.addProperty("dhMatchServer", dhMatchServer);
             o.addProperty("restoreFastBuffer", restoreFastBuffer);
@@ -363,6 +372,8 @@ public final class ClientConfig {
                 if (o.has("weaponTypeTooltip")) c.weaponTypeTooltip = o.get("weaponTypeTooltip").getAsBoolean();
                 if (o.has("fantasyQuestPopups")) c.fantasyQuestPopups = o.get("fantasyQuestPopups").getAsBoolean();
                 if (o.has("dialogueSound")) c.dialogueSound = o.get("dialogueSound").getAsBoolean();
+                if (o.has("talkSound")) c.talkSound = TalkUi.normPreset(o.get("talkSound").getAsString());
+                if (o.has("remoteAutoOpen")) c.remoteAutoOpen = o.get("remoteAutoOpen").getAsBoolean();
                 if (o.has("minimapNpcIcons")) c.minimapNpcIcons = o.get("minimapNpcIcons").getAsBoolean();
                 if (o.has("dhMatchServer")) c.dhMatchServer = o.get("dhMatchServer").getAsBoolean();
                 if (o.has("restoreFastBuffer")) c.restoreFastBuffer = o.get("restoreFastBuffer").getAsBoolean();

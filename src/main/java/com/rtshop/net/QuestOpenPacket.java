@@ -20,13 +20,23 @@ public final class QuestOpenPacket {
     public final String greeting;
     public final boolean journal;
     public final List<QuestView> views;
+    /** 3.95.0 (FB-1): 멀리서 연 대화 (보고 · 다음 의뢰만). */
+    public final boolean remote;
+    /** 3.95.0 (FB-1): 멀리서도 이어 들을 수 있는 다른 사람 {NPC 키, 이름} — 보고할 퀘스트나 다음 의뢰가 있는 사람. */
+    public final List<String[]> next;
 
     public QuestOpenPacket(String npcKey, String title, String greeting, boolean journal, List<QuestView> views) {
+        this(npcKey, title, greeting, journal, views, false, List.of());
+    }
+
+    public QuestOpenPacket(String npcKey, String title, String greeting, boolean journal, List<QuestView> views, boolean remote, List<String[]> next) {
         this.npcKey = npcKey;
         this.title = title;
         this.greeting = greeting;
         this.journal = journal;
         this.views = views;
+        this.remote = remote;
+        this.next = next == null ? List.of() : next;
     }
 
     public static void encode(QuestOpenPacket msg, FriendlyByteBuf buf) {
@@ -61,6 +71,14 @@ public final class QuestOpenPacket {
             }
             buf.writeUtf(v.npc() == null ? "" : v.npc(), 256);
             buf.writeUtf(v.arena() == null ? "" : v.arena(), 256);
+            buf.writeUtf(v.summary() == null ? "" : v.summary(), 1024);
+            buf.writeUtf(v.note() == null ? "" : v.note(), S);
+        }
+        buf.writeBoolean(msg.remote);
+        buf.writeVarInt(Math.min(8, msg.next.size()));
+        for (int i = 0; i < Math.min(8, msg.next.size()); i++) {
+            buf.writeUtf(msg.next.get(i)[0], 128);
+            buf.writeUtf(msg.next.get(i)[1], 256);
         }
     }
 
@@ -94,9 +112,15 @@ public final class QuestOpenPacket {
             for (int j = 0; j < cn; j++) {
                 choices.add(buf.readUtf(512));
             }
-            views.add(new QuestView(id, qt, chain, state, text, objs, gold, items, choices, buf.readUtf(256), buf.readUtf(256)));
+            String npc = buf.readUtf(256);
+            String arena = buf.readUtf(256);
+            views.add(new QuestView(id, qt, chain, state, text, objs, gold, items, choices, npc, arena, buf.readUtf(1024), buf.readUtf(S)));
         }
-        return new QuestOpenPacket(npcKey, title, greeting, journal, views);
+        boolean remote = buf.readBoolean();
+        int nn = buf.readVarInt();
+        List<String[]> next = new ArrayList<>();
+        for (int i = 0; i < nn; i++) next.add(new String[]{buf.readUtf(128), buf.readUtf(256)});
+        return new QuestOpenPacket(npcKey, title, greeting, journal, views, remote, next);
     }
 
     public static void handle(QuestOpenPacket msg, Supplier<NetworkEvent.Context> ctx) {

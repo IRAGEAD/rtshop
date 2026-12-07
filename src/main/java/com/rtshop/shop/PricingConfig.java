@@ -123,7 +123,7 @@ public final class PricingConfig {
      */
     public boolean gearPerformancePricing = true;
     /** 단계 2 (철급) · 3 (다이아급) · 4 (네더라이트급) 무기 한 자루 값. 단계 사이는 곱셈으로 잇는다. */
-    public double gearTierIron = 6000, gearTierDiamond = 30000, gearTierNetherite = 100000;
+    public double gearTierIron = 3000, gearTierDiamond = 15000, gearTierNetherite = 50000;   // 3.95.0 (EC-2): 6,000 · 30,000 · 100,000 의 절반
     /** 네더라이트급 위로 한 단계마다 × 이 값 · 철급 아래로 한 단계마다 ÷ gearTierBelow · 단계 상한. */
     public double gearTierStep = 1.55, gearTierBelow = 3, gearTierMax = 9;
     /** 방어구 한 벌 = 같은 단계 무기 값 × 이 값 (조각은 부위 몫: 머리 · 발 15% · 몸 40% · 다리 30%). */
@@ -163,8 +163,12 @@ public final class PricingConfig {
      *  8 (3.94.13 CK-7): cookEvenCrafting · priceSameAs · failedDishes · feastServingPricing · feastServings 를 적음.
      *  9 (3.94.15 GP-2): gearPerformancePricing · gearTier* · gearArmorSet · gearSellRatio 를 적음.
      * 10 (3.94.16 GP-4): gearSlowSpeed · gearPremiumWords 를 적음.
-     * 11 (3.94.25 CK-6): 통 · 술통 발효의 수고비 20 → 30 G (옛 기본값일 때만). */
-    public static final int FILE_VERSION = 11;
+     * 11 (3.94.25 CK-6): 통 · 술통 발효의 수고비 20 → 30 G (옛 기본값일 때만).
+     * 12 (3.95.0 EC-2, 사용자 12-07 "시장 경제도 다시 검토, 수정하고 내가 따로 저장한 가격도 네 설정대로" · 고른 「가. 모두 절반」):
+     *    장비 단계 값 철 6,000 → 3,000 · 다이아 30,000 → 15,000 · 네더라이트 100,000 → 50,000 — 파일에 고친 값이 있어도 덮는다. */
+    public static final int FILE_VERSION = 12;
+    /** 3.95.0 (EC-2) 앞의 장비 단계 값 (철 · 다이아 · 네더라이트). */
+    public static final double[] GEAR_TIERS_OLD = {6000, 30000, 100000};
     /** 3.94.10 (BC-1): Brewin' And Chewin' 의 술통 발효 조합법 종류. */
     public static final String KEG = "brewinandchewin:fermenting";
     /** 통에서 익히는 술의 마진 · 수고비 (3.94.5 부터 0.05 · 20, 그 앞은 0.15 · 50. 3.94.25 CK-6 사용자 12-07 "칵테일 수입은 상향": 수고비 20 → 30). */
@@ -305,6 +309,22 @@ public final class PricingConfig {
             o.getAsJsonObject("fluidCosts").addProperty("brewinandchewin:honey", "minecraft:honey_bottle*4");
             n++;
         }
+        return n;
+    }
+
+    /** 3.95.0 (EC-2): 장비 단계 값(철 · 다이아 · 네더라이트)을 새 기본값으로 덮는다 (파일 · 읽은 값 모두). 바꾼 칸의 수. */
+    public static int migrateGearHalf(JsonObject o, PricingConfig c) {
+        PricingConfig d = new PricingConfig();
+        int n = 0;
+        if (Math.abs(c.gearTierIron - d.gearTierIron) > 1e-9) n++;
+        if (Math.abs(c.gearTierDiamond - d.gearTierDiamond) > 1e-9) n++;
+        if (Math.abs(c.gearTierNetherite - d.gearTierNetherite) > 1e-9) n++;
+        c.gearTierIron = d.gearTierIron;
+        c.gearTierDiamond = d.gearTierDiamond;
+        c.gearTierNetherite = d.gearTierNetherite;
+        o.addProperty("gearTierIron", d.gearTierIron);
+        o.addProperty("gearTierDiamond", d.gearTierDiamond);
+        o.addProperty("gearTierNetherite", d.gearTierNetherite);
         return n;
     }
 
@@ -513,6 +533,8 @@ public final class PricingConfig {
                     writeGp4(o, c);
                     // 3.94.25 (CK-6): 통 · 술통 발효의 수고비 20 → 30 G — 옛 기본값 그대로일 때만
                     if (fileVer < 11) migrateBarrelFee(o);
+                    // 3.95.0 (EC-2): 장비 단계 값을 절반으로 — 사용자가 "따로 저장한 가격도 네 설정대로" 라고 해 고친 값도 덮는다
+                    if (fileVer < 12) migrateGearHalf(o, c);
                     // 3.88: 새 설정 (경제 A · B · C) 을 파일에 적어 둔다 (이미 있으면 그대로)
                     if (!o.has("trueIntermediateCost")) o.addProperty("trueIntermediateCost", c.trueIntermediateCost);
                     if (!o.has("dishBonusCap")) o.addProperty("dishBonusCap", c.dishBonusCap);

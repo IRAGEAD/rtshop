@@ -35,7 +35,11 @@ public class DialogueScreen extends Screen {
     private static final String REPLY = "\u0000reply";
     private int hover = -1;
     private final List<JsonObject> topics = new ArrayList<>();
-    private int sinceSound;
+    /** 3.95.0 (FB-1): 글자 소리 박자 · 단추 자리 {x, y, w, h} (그린 뒤에 잰다). */
+    private final int[] soundTick = {0};
+    private int[] skipBox, soundBox;
+    /** 3.95.0 (FB-1): 건너뛰었다 (점검용). */
+    private boolean skipped;
 
     public DialogueScreen(JsonObject data) {
         super(Component.literal(data.get("name").getAsString()));
@@ -64,7 +68,16 @@ public class DialogueScreen extends Screen {
 
     private void play(JsonArray arr) {
         lines.clear();
-        for (JsonElement e : arr) lines.add(split(e.getAsString()));
+        // 3.95.0 (FB-1, 메모 21): 한 쪽에 한 문장 (대답 줄은 나누지 않는다)
+        net.minecraft.client.gui.Font f = Minecraft.getInstance().font;
+        for (JsonElement e : arr) {
+            String[] sp = split(e.getAsString());
+            if (REPLY.equals(sp[0])) {
+                lines.add(sp);
+                continue;
+            }
+            for (String page : TalkUi.sentencePages(f, sp[1], boxW() - 24, 4)) lines.add(new String[]{sp[0], page});
+        }
         index = 0;
         shown = 0;
         choosing = false;
@@ -106,10 +119,7 @@ public class DialogueScreen extends Screen {
     public void tick() {
         if (!choosing && !lineDone()) {
             shown = Math.min(cur()[1].length(), shown + 1.6F);
-            if (++sinceSound >= 3 && ClientConfig.get().dialogueSound) {
-                sinceSound = 0;
-                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_HAT.value(), 1.6F + (float) Math.random() * 0.2F, 0.12F));
-            }
+            TalkUi.typing(soundTick);   // 3.95.0 (FB-1): 사용자가 고른 기본 = 글자 소리 없음
         }
     }
 
@@ -130,9 +140,47 @@ public class DialogueScreen extends Screen {
             index++;
             shown = 0;
             logCurrent();
+            TalkUi.advance();   // 3.95.0 (FB-1): 넘길 때 소리
             return;
         }
         endLines();
+    }
+
+    /** 3.95.0 (FB-1): 건너뛸 수 있는가 — 장면은 언제든, 이야기 주제는 남은 쪽이 있을 때 (고르는 중에는 대답을 기다릴 때만). */
+    private boolean canSkip() {
+        if (history != null) return false;
+        if (choosing && replyAt < 0) return false;
+        return scene ? lines.size() > 1 : index + 1 < lines.size();
+    }
+
+    /** 3.95.0 (FB-1, 메모 28 "스킵 버튼"): 남은 이야기를 건너뛴다 — 남은 말은 대화 내역에 남기고, 장면이면 끝낸다 (목표는 그대로 채워진다). */
+    public void skipLines() {
+        if (!canSkip()) return;
+        for (int i = index + 1; i < lines.size(); i++) {
+            String[] l = lines.get(i);
+            if (!REPLY.equals(l[0])) TalkHistory.add(npc, l[0], l[1]);
+        }
+        int last = lines.size() - 1;
+        while (last > 0 && REPLY.equals(lines.get(last)[0])) last--;
+        index = Math.max(0, last);
+        replyAt = -1;
+        choosing = false;
+        shown = cur()[1].length();
+        skipped = true;
+        TalkUi.advance();
+        endLines();
+    }
+
+    public boolean skippedForTest() {
+        return skipped;
+    }
+
+    public int pagesForTest() {
+        return lines.size();
+    }
+
+    public List<String[]> linesForTest() {
+        return lines;
     }
 
     /** 줄을 다 읽었을 때: 장면이면 끝내고, 아니면 주제 고르기. */
@@ -318,7 +366,8 @@ public class DialogueScreen extends Screen {
     }
 
     private int boxW() {
-        return Math.min(width - 16, 460);
+        int w = width <= 0 ? Minecraft.getInstance().getWindow().getGuiScaledWidth() : width;   // 3.95.0: 열기 전(쪽 나누기)에도
+        return Math.min(w - 16, 460);
     }
 
     private int boxH() {
@@ -429,12 +478,13 @@ public class DialogueScreen extends Screen {
         g.fill(x + w - 1, y, x + w, y + h, 0xFFC7A25A);
         g.fill(x + 2, y + 2, x + w - 2, y + 3, 0x40C7A25A);
         String[] c = cur();
-        // 이름표
-        String name = c[0];
+        // 이름표 (3.95.0: 멀리서 듣는 이야기면 「· 멀리서」)
+        boolean remote = data.has("remote") && data.get("remote").getAsBoolean();
+        String name = remote && c[0].equals(npcName) ? c[0] + " · " + tl("rtshop.qtalk.remote") : c[0];
         int nw = font.width(name) + 12;
         int ny = y - 11;
         g.fill(x + 10, ny, x + 10 + nw, ny + 13, 0xFFC7A25A);
-        g.fill(x + 11, ny + 1, x + 9 + nw, ny + 12, name.equals(npcName) ? 0xFFE8C878 : 0xFF9FD0FF);
+        g.fill(x + 11, ny + 1, x + 9 + nw, ny + 12, c[0].equals(npcName) ? 0xFFE8C878 : 0xFF9FD0FF);
         g.drawString(font, name, x + 16, ny + 3, 0xFF1B140C, false);
         if (choosing) {
             // 마지막 줄을 흐리게 두고 고를 것
@@ -474,7 +524,29 @@ public class DialogueScreen extends Screen {
         g.fill(ht[0], ht[1], ht[0] + ht[2], ht[1] + ht[3], hh ? 0xFF3A2A14 : 0xE01B140C);
         g.fill(ht[0], ht[1], ht[0] + ht[2], ht[1] + 1, 0xFFC7A25A);
         Ui.scaledText(g, font, tl("rtshop.talk.history_key"), ht[0] + 3, ht[1] + 2, 0.7F, hh ? 0xFFFFE3A3 : 0xCCF6ECD2, false);
+        // 3.95.0 (FB-1): 소리 단추(♪, 누를 때마다 다음 소리) · 건너뛰기 단추(Tab)
+        String snd = "♪ " + tl(TalkUi.labelKey());
+        int sw = (int) (font.width(snd) * 0.7F) + 6;
+        soundBox = new int[]{ht[0] - sw - 4, ht[1], sw, 9};
+        boolean sh = in(soundBox, mx, my);
+        g.fill(soundBox[0], soundBox[1], soundBox[0] + sw, soundBox[1] + 9, sh ? 0xFF3A2A14 : 0xE01B140C);
+        g.fill(soundBox[0], soundBox[1], soundBox[0] + sw, soundBox[1] + 1, 0xFFC7A25A);
+        Ui.scaledText(g, font, snd, soundBox[0] + 3, soundBox[1] + 2, 0.7F, sh ? 0xFFFFE3A3 : 0xCCF6ECD2, false);
+        skipBox = null;
+        if (canSkip()) {
+            String sk = "⏭ " + tl("rtshop.qtalk.skip") + " (Tab)";
+            int kw = (int) (font.width(sk) * 0.7F) + 6;
+            skipBox = new int[]{soundBox[0] - kw - 4, ht[1], kw, 9};
+            boolean kh = in(skipBox, mx, my);
+            g.fill(skipBox[0], skipBox[1], skipBox[0] + kw, skipBox[1] + 9, kh ? 0xFF3A2A14 : 0xE01B140C);
+            g.fill(skipBox[0], skipBox[1], skipBox[0] + kw, skipBox[1] + 1, 0xFFC7A25A);
+            Ui.scaledText(g, font, sk, skipBox[0] + 3, skipBox[1] + 2, 0.7F, kh ? 0xFFFFE3A3 : 0xCCF6ECD2, false);
+        }
         super.render(g, mx, my, partial);
+    }
+
+    private static boolean in(int[] b, double mx, double my) {
+        return b != null && mx >= b[0] && mx < b[0] + b[2] && my >= b[1] && my < b[1] + b[3];
     }
 
     @Override
@@ -486,6 +558,14 @@ public class DialogueScreen extends Screen {
         int[] ht = historyTag();
         if (mx >= ht[0] && mx < ht[0] + ht[2] && my >= ht[1] && my < ht[1] + ht[3]) {
             openHistory();
+            return true;
+        }
+        if (in(soundBox, mx, my)) {
+            TalkUi.cycle();
+            return true;
+        }
+        if (in(skipBox, mx, my)) {
+            skipLines();
             return true;
         }
         if (choosing) {
@@ -510,6 +590,10 @@ public class DialogueScreen extends Screen {
         }
         if (key == 72) { // H: 대화 내역 (말하는 중에도)
             openHistory();
+            return true;
+        }
+        if (key == 258 && canSkip()) {   // 3.95.0 (FB-1): Tab = 건너뛰기
+            skipLines();
             return true;
         }
         if (key == 32 || key == 257 || key == 335) { // 스페이스·엔터

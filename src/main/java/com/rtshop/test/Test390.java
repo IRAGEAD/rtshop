@@ -72,7 +72,7 @@ final class Test390 {
                     com.rtshop.shop.ShopUnlocks.matches(d390.craftExclude, "irons_spellbooks:wandering_magician_helmet", "armor")
                             && !com.rtshop.shop.ShopUnlocks.matches(d390.craftExclude, "irons_spellbooks:hither_thither_wand", "weapon")
                             && !com.rtshop.shop.ShopUnlocks.matches(d390.craftExclude, "wizards:wand_novice", "weapon")
-                            && com.rtshop.shop.ShopUnlocks.matches(d390.craftItems, "irons_spellbooks:graybeard_staff", "weapon") && com.rtshop.shop.ShopUnlocks.FILE_VERSION == 2,
+                            && com.rtshop.shop.ShopUnlocks.matches(d390.craftItems, "irons_spellbooks:graybeard_staff", "weapon") && com.rtshop.shop.ShopUnlocks.FILE_VERSION >= 2,
                     d390.craftExclude.toString());
             // 게임에 실제로 걸린 것: 그 장비들 가운데 만들 수 없는 것이 (원래 조합법이 없는 것 말고는) 없어야 한다
             java.util.Set<net.minecraft.world.item.Item> live = com.rtshop.rules.ItemPolicy.craftGatedForTest();

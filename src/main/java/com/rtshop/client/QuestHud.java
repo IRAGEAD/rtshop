@@ -123,7 +123,8 @@ public final class QuestHud {
             String title = (e.ready() ? "✔ " : "◆ ") + e.title();
             out.add(new Row(HudFonts.clip(font, title, inner, cfg.questHudFont), e.ready() ? DONE : Ui.C_GOLD, 0, true));
             if (e.ready()) {
-                String back = HudLang.tr(cfg.questHudLang, "rtshop.qhud.return", e.turnIn());
+                // 3.95.0 (FB-1): 어디서나 보고할 수 있으면 그렇게 적는다 (찾아가도 된다)
+                String back = HudLang.tr(cfg.questHudLang, ClientQuestHud.remote ? "rtshop.qhud.report_any" : "rtshop.qhud.return", e.turnIn());
                 out.add(new Row(HudFonts.clip(font, back, inner - 8, cfg.questHudFont), DONE, 8, false));
                 where(out, font, e.where(), inner, cfg, DONE);
                 continue;
