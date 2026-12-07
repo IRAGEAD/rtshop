@@ -963,7 +963,42 @@ final class ClientSelfTest2 {
         add(mc -> {
             shot(mc, "395_hud_editor_auto_report");
             mc.setScreen(null);
-            waitTicks(2);
+            // 실제로: 목표를 다 채우면 조용할 때 그 자리에서 멀리서 보고 대화가 열린다 (이 단계에서만 자동 열기를 켬)
+            ClientQuestHud.suppressForTest = false;
+            ClientQuestHud.lastReportForTest = "";
+            onServer(mc, sp -> {
+                com.rtshop.quest.QuestDef q = com.rtshop.quest.QuestDef.parse(com.google.gson.JsonParser.parseString("{\"id\":\"t395_auto\",\"title\":\"시험 보고\","
+                        + "\"giver\":\"quest_order_archivist\",\"objectives\":[{\"type\":\"KILL\",\"target\":\"minecraft:zombie\",\"count\":1}]}").getAsJsonObject());
+                com.rtshop.quest.QuestManager.loaded().quests.put(q.id, q);
+                com.rtshop.quest.QuestManager.progressOf(sp).active.put(q.id, new int[]{0});
+                com.rtshop.quest.QuestManager.syncHud(sp);
+            });
+            waitTicks(25);
+        });
+        add(mc -> {
+            mc.setScreen(null);
+            onServer(mc, sp -> {
+                int[] pg = com.rtshop.quest.QuestManager.progressOf(sp, "t395_auto");
+                if (pg != null) pg[0] = 1;
+                com.rtshop.quest.QuestManager.syncHud(sp);
+            });
+            waitTicks(140);
+        });
+        add(mc -> {
+            QuestTalkScreen qt = mc.screen instanceof QuestTalkScreen x ? x : null;
+            check("3.95.0 FB-1 when a quest's goals are done and it is quiet, its report talk opens right where the player stands (a talk from afar)",
+                    qt != null && qt.remoteForTest() && "t395_auto".equals(ClientQuestHud.lastReportForTest),
+                    mc.screen + " · sent " + ClientQuestHud.lastReportForTest + " · quiet " + ClientQuestHud.quietReason(mc) + " · pending " + ClientQuestHud.pendingForTest());
+            shot(mc, "395_auto_report");
+            ClientQuestHud.suppressForTest = true;
+            mc.setScreen(null);
+            onServer(mc, sp -> {
+                com.rtshop.quest.QuestManager.progressOf(sp).active.remove("t395_auto");
+                com.rtshop.quest.QuestManager.loaded().quests.remove("t395_auto");
+                com.rtshop.quest.QuestManager.closeSession(sp);
+                com.rtshop.quest.QuestManager.syncHud(sp);
+            });
+            waitTicks(5);
         });
         // ------------------------------------------------------------ 퀘스트 수첩 (어디서나 내용 보기)
         add(mc -> {

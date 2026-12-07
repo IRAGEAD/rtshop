@@ -19,6 +19,10 @@ public final class ClientQuestHud {
     public static volatile List<QuestHudPacket.Entry> entries = List.of();
     /** 3.95.0 (FB-1): 서버가 어디서나 보고를 켜 두었는가. */
     public static volatile boolean remote;
+    /** 점검용: 화면 점검 동안에는 저절로 열지 않는다 (다른 점검의 화면을 가로채지 않게 — 3.95.0 의 전용 단계에서만 켬). */
+    public static volatile boolean suppressForTest;
+    /** 점검용: 마지막으로 저절로 보낸 보고 (퀘스트 ID, 없으면 ""). */
+    public static volatile String lastReportForTest = "";
     /** 3.95.0 (FB-1): 목표를 막 다 채운 퀘스트 → 다 채운 때 (틱). 조용해지면 그 자리에서 보고 대화를 연다. */
     private static final Map<String, Long> PENDING = new LinkedHashMap<>();
     /** 첫 목록(접속 직전에 이미 다 한 것)은 저절로 열지 않는다. */
@@ -104,7 +108,7 @@ public final class ClientQuestHud {
         if (mc.player.hurtTime > 0) lastHurt = ticks;
         String id = null;
         synchronized (PENDING) {
-            if (PENDING.isEmpty() || !remote || !ClientConfig.get().remoteAutoOpen) return;
+            if (PENDING.isEmpty() || !remote || !ClientConfig.get().remoteAutoOpen || suppressForTest) return;
             for (Map.Entry<String, Long> e : PENDING.entrySet()) {
                 if (ticks - e.getValue() >= AFTER_DONE) {
                     id = e.getKey();
@@ -115,6 +119,7 @@ public final class ClientQuestHud {
             PENDING.remove(id);
         }
         lastOpen = ticks;
+        lastReportForTest = id;
         if (mc.player.connection != null) ClientCmd.send("rtshop quest remote report " + id);
     }
 }

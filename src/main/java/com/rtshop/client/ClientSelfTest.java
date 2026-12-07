@@ -74,6 +74,8 @@ public final class ClientSelfTest {
     private static int failed = 0;
     private static boolean done = false;
     private static volatile String serverError = null;
+    /** 3.95.0: 퀘스트 HUD 점검 앞의 서버 쪽 상태 (떨어졌을 때 까닭을 보려고). */
+    private static volatile String setupDiag = "";
     private static volatile BlockPos chestPos = null;
     private static volatile int landId = -1;
     private static volatile int serverPerms = -1;
@@ -126,6 +128,7 @@ public final class ClientSelfTest {
             // 예전 시험들은 NPC 를 우클릭하면 상점이 바로 열리기를 기대한다: 대화 상자에서 [상점]을 곧바로 고르게 한다
             autoMainSet = true;
             DialogueScreen.autoMainForTest = true;
+            ClientQuestHud.suppressForTest = true;   // 3.95.0: 목표를 채운 퀘스트의 보고 대화가 다른 점검의 화면을 가로채지 않게 (ClientSelfTest2 의 전용 단계에서만 켬)
             ClientEvents.holdScreens = false; // 점검은 연출이 끝나기를 기다리지 않는다 (따로 시험한다)
         }
         if (mc.player == null || mc.level == null || (mc.getSingleplayerServer() == null && !ClientDhTest.ENABLED)) {
@@ -1294,6 +1297,11 @@ public final class ClientSelfTest {
                     com.rtshop.quest.QuestManager.accept(sp, "job_cook_2", null);
                     // 3.87: 요리사 2단계는 빵을 건네는 대신 직접 만들기 — 다 만든 것으로 (완료 가능)
                     com.rtshop.quest.QuestManager.bump(sp, com.rtshop.quest.QuestDef.Type.CRAFT, o -> o.target.equals("minecraft:bread"), 64);
+                    // 3.95.0: 모드팩에서 이 줄들이 떨어졌을 때의 까닭을 보려고 서버 쪽 상태를 적어 둔다
+                    com.rtshop.job.JobData.Entry je = com.rtshop.job.Jobs.entry(sp);
+                    setupDiag = "cook2 active=" + (com.rtshop.quest.QuestManager.progressOf(sp, "job_cook_2") != null) + " done=" + com.rtshop.quest.QuestManager.isCompleted(sp, "job_cook_2")
+                            + " loaded=" + com.rtshop.quest.QuestManager.loaded().quests.containsKey("job_cook_2") + " attendDue=" + com.rtshop.attendance.Attendance.dueToday(sp)
+                            + " jobs=" + je.combat + "/" + je.life + " active=" + com.rtshop.quest.QuestManager.progressOf(sp).active.keySet();
                 });
                 mc.setScreen(null);
                 wait = 40;
@@ -1304,15 +1312,15 @@ public final class ClientSelfTest {
                 List<com.rtshop.net.QuestHudPacket.Entry> hudAll = ClientQuestHud.entries;
                 List<com.rtshop.net.QuestHudPacket.Entry> hud = hudAll.stream().filter(x -> !x.id().startsWith("_")).toList();
                 check("the quest HUD reminds of today's attendance until it is taken", hudAll.stream().anyMatch(x -> x.id().equals("_attend")),
-                        hudAll.stream().map(com.rtshop.net.QuestHudPacket.Entry::id).toList());
+                        hudAll.stream().map(com.rtshop.net.QuestHudPacket.Entry::id).toList() + " · " + setupDiag + " · auto report " + ClientQuestHud.lastReportForTest);
                 var nextQ = hudAll.stream().filter(x -> x.id().startsWith("_next:")).findFirst().orElse(null);
                 check("the quest HUD also tells which NPC has the next quest to take", nextQ != null && !nextQ.turnIn().isEmpty() && !nextQ.title().isEmpty(),
                         nextQ == null ? "none" : nextQ.turnIn() + " / " + nextQ.title());
                 // 3.85 (사용자 11-29 M-14 · M-40): 받은 순서가 아니라 우선순위대로 — 처음 안내가 직업 선행 퀘스트보다 먼저, 같은 갈래는 이야기 차례대로
                 check("the quest HUD receives the active quests by priority (tutorial before job quests), not in the order they were taken", hud.size() == 3
                         && hud.get(0).id().equals("tutorial_1") && hud.get(1).id().equals("job_swordsman_3") && hud.get(2).id().equals("job_cook_2"),
-                        hud.stream().map(com.rtshop.net.QuestHudPacket.Entry::id).toList());
-                check("the quest HUD shows a finished quest as ready to hand in", hud.size() == 3 && hud.get(2).ready() && !hud.get(0).ready());
+                        hud.stream().map(com.rtshop.net.QuestHudPacket.Entry::id).toList() + " · " + setupDiag);
+                check("the quest HUD shows a finished quest as ready to hand in", hud.size() == 3 && hud.get(2).ready() && !hud.get(0).ready(), setupDiag);
                 shot(mc, "01_hud");
                 HudEditScreen hudEdit = new HudEditScreen();
                 mc.setScreen(hudEdit);

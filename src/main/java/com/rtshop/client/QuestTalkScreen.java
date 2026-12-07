@@ -688,6 +688,10 @@ public class QuestTalkScreen extends Screen {
         return skipped;
     }
 
+    public boolean remoteForTest() {
+        return data.remote;
+    }
+
     public List<String[]> linesForTest() {
         return lines;
     }
