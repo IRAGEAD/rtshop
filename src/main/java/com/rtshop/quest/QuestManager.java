@@ -1825,7 +1825,9 @@ public final class QuestManager {
 
     private static void notifyProgress(ServerPlayer p, QuestDef q, int[] pg) {
         if (allDone(p, q, pg)) {
-            if (remoteOn() && (nowTalking == null || !nowTalking.equals(q.turnInNpc()))) {
+            // 3.95.0: 받는 사람과 이야기하는 중이면 알리지 않는다 — 곧 열리는 대화 창이 [보고]를 보여 준다
+            if (nowTalking != null && nowTalking.equals(q.turnInNpc())) return;
+            if (remoteOn()) {
                 // 3.95.0 (FB-1, 「보고 · 다음 의뢰만 어디서나」): 돌아가지 않아도 된다 — 조용해지면 그 자리에서 대화가 열리고, 채팅의 단추로 바로 열 수도 있다
                 com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.quest.objectives_done_remote", com.rtshop.story.StoryText.t(p, q.title),
                         com.rtshop.story.StoryText.t(p, npcName(q.turnInNpc()))));
@@ -1890,7 +1892,7 @@ public final class QuestManager {
     }
 
     /** 멀리서 연 대화의 목록: 보고할 것 · 진행 중 · 앞 퀘스트에 이어지는 새 의뢰 (처음 의뢰는 뺀다). */
-    static List<QuestView> remoteViews(ServerPlayer p, String npcKey) {
+    public static List<QuestView> remoteViews(ServerPlayer p, String npcKey) {
         List<QuestView> out = new ArrayList<>();
         for (QuestView v : viewsFor(p, npcKey)) {
             if (v.state() == QuestView.AVAILABLE && !chainNext(p, loaded.quests.get(v.id()))) continue;
@@ -2744,6 +2746,8 @@ public final class QuestManager {
                     }
                 }
             }
+            // 3.95.0 (FB-1, 메모 40 "퀘스트 위치 · 목표를 꼭 알려 주기"): 자리를 모르는 다음 걸음은 찾는 법을 알린다
+            if (!ready && goTo.isEmpty() && whereNow.isEmpty()) whereNow = hudHint(q, e.getValue());
             out.add(new com.rtshop.net.QuestHudPacket.Entry(q.id, v.title(), ready, com.rtshop.story.StoryText.t(p, npcName(q.turnInNpc())), v.objectives(),
                     whereNow));
         }
@@ -2783,6 +2787,23 @@ public final class QuestManager {
                     com.rtshop.story.StoryText.t(p, npcName(next.giver)), List.of(), NpcPlaces.where(p.server, next.giver)));
         }
         return out;
+    }
+
+    /** 3.95.0 (FB-1, 메모 40): HUD 의 찾는 법 — 자리 대신 보내는 값 (화면이 글로 바꾼다). */
+    public static final String HINT_ARENA = "hint:arena", HINT_COMPASS = "hint:compass";
+
+    /**
+     * 자리를 모르는 다음 걸음의 찾는 법: 기억의 문으로 싸우는 이야기 보스 → [보스전 입장], 찾아갈 건축물 → 조사대 나침반.
+     * 남은 목표의 차례대로 처음 것 하나. 없으면 "".
+     */
+    static String hudHint(QuestDef q, int[] pg) {
+        for (int i = 0; i < q.objectives.size() && i < pg.length; i++) {
+            QuestDef.Objective ob = q.objectives.get(i);
+            if (pg[i] >= Math.max(1, ob.count) || !QuestDef.modOk(ob.mod)) continue;
+            if (ob.type == QuestDef.Type.KILL && com.rtshop.story.StoryArena.supports(ob.target)) return HINT_ARENA;
+            if (ob.type == QuestDef.Type.STRUCTURE) return HINT_COMPASS;
+        }
+        return "";
     }
 
     /** 그 퀘스트의 HUD 가 가리키는 자리 ("차원;x;y;z", 없으면 ""). 점검용. */

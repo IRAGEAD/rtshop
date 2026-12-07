@@ -97,19 +97,21 @@ final class Test39415 {
     /** GP-2 「지금 수준」: 만들 수 없는 무기 · 방어구 · 활은 성능 단계 값, 팔 때 20%, 만들 수 있는 바닐라 장비는 그대로. */
     private static void perf() {
         PricingConfig pc = PricingConfig.get();
+        // 3.95.0 (EC-2): 지금 값은 절반 (Test395) — 여기서는 셈법을 3.94.15 의 단계 값(6,000 · 30,000 · 100,000)으로 본다
+        PricingConfig old = Test395.oldTiers();
         SelfTest.check("3.94.15 GP-2 a weapon's price by tier: 2 (iron) 6,000 · 3 (diamond) 30,000 · 4 (netherite) 100,000 · then ×1.55 a tier up to tier 9 (894,500), "
-                        + "and the tier lines sit between the sword and the axe of each metal",
-                pc.gearPerformancePricing && PricingConfig.FILE_VERSION >= 9 && GearValue.round(GearValue.weaponPrice(2, pc)) == 6000 && GearValue.round(GearValue.weaponPrice(3, pc)) == 30000
-                        && GearValue.round(GearValue.weaponPrice(4, pc)) == 100000 && GearValue.round(GearValue.weaponPrice(5, pc)) == 155000
-                        && GearValue.round(GearValue.weaponPrice(9, pc)) == 894500 && GearValue.round(GearValue.weaponPrice(12, pc)) == 894500
+                        + "and the tier lines sit between the sword and the axe of each metal (3.94.15 tiers; 3.95.0 halves them)",
+                pc.gearPerformancePricing && PricingConfig.FILE_VERSION >= 9 && GearValue.round(GearValue.weaponPrice(2, old)) == 6000 && GearValue.round(GearValue.weaponPrice(3, old)) == 30000
+                        && GearValue.round(GearValue.weaponPrice(4, old)) == 100000 && GearValue.round(GearValue.weaponPrice(5, old)) == 155000
+                        && GearValue.round(GearValue.weaponPrice(9, old)) == 894500 && GearValue.round(GearValue.weaponPrice(12, old)) == 894500
                         && near(GearValue.tierS(8.07), 2, 1e-9) && near(GearValue.tierS(8.93), 3, 1e-9) && near(GearValue.tierS(10.06), 4, 1e-9)
                         && near(GearValue.tierA(15), 2, 1e-9) && near(GearValue.tierA(24), 3, 1e-9) && near(GearValue.tierA(30), 4, 1e-9),
-                GearValue.weaponPrice(5, pc) + " · " + GearValue.weaponPrice(9, pc));
-        int iron = GearValue.round(GearValue.weaponPrice(GearValue.tierS(GearValue.meleeIndex(5, -2.4)), pc));
-        int dia = GearValue.round(GearValue.weaponPrice(GearValue.tierS(GearValue.meleeIndex(6, -2.4)), pc));
-        int neth = GearValue.round(GearValue.weaponPrice(GearValue.tierS(GearValue.meleeIndex(7, -2.4)), pc));
-        int ironAxe = GearValue.round(GearValue.weaponPrice(GearValue.tierS(GearValue.meleeIndex(8, -3.1)), pc));
-        SelfTest.check("3.94.15 GP-2 the prices told to the player (12-05 08:50): iron sword 3,950 · iron axe 14,400 · diamond sword 26,050 · netherite sword 102,500",
+                GearValue.weaponPrice(5, old) + " · " + GearValue.weaponPrice(9, old));
+        int iron = GearValue.round(GearValue.weaponPrice(GearValue.tierS(GearValue.meleeIndex(5, -2.4)), old));
+        int dia = GearValue.round(GearValue.weaponPrice(GearValue.tierS(GearValue.meleeIndex(6, -2.4)), old));
+        int neth = GearValue.round(GearValue.weaponPrice(GearValue.tierS(GearValue.meleeIndex(7, -2.4)), old));
+        int ironAxe = GearValue.round(GearValue.weaponPrice(GearValue.tierS(GearValue.meleeIndex(8, -3.1)), old));
+        SelfTest.check("3.94.15 GP-2 the prices told to the player (12-05 08:50, 3.94.15 tiers): iron sword 3,950 · iron axe 14,400 · diamond sword 26,050 · netherite sword 102,500",
                 iron == 3950 && ironAxe == 14400 && dia == 26050 && neth == 102500, iron + " " + ironAxe + " " + dia + " " + neth);
         ShopLoader.Loaded l = ShopServer.loaded();
         if (l == null) {
@@ -151,9 +153,9 @@ final class Test39415 {
             Integer ruby = l.perfPrices.get("archers:ruby_heavy_crossbow");
             Integer arsenal = l.perfPrices.get("arsenal:unique_longbow_1");
             boolean staffKept = l.perfSkipped.contains("arsenal:unique_staff_damage_1") && !l.perfPrices.containsKey("arsenal:unique_staff_damage_1");
-            SelfTest.check("3.94.15 GP-2 bows are priced by the chosen damage (composite longbow 5,650 · ruby heavy crossbow 146,000 · Arsenal longbow 212,500), "
+            SelfTest.check("3.94.15 GP-2 bows are priced by the chosen damage (composite longbow 5,650 · ruby heavy crossbow 146,000 · Arsenal longbow 212,500 — 3.95.0: half), "
                             + "and a spell staff whose strength is spell power keeps its price",
-                    Integer.valueOf(5650).equals(longbow) && Integer.valueOf(146000).equals(ruby) && Integer.valueOf(212500).equals(arsenal) && staffKept,
+                    Test395.scaled(longbow, 5650) && Test395.scaled(ruby, 146000) && Test395.scaled(arsenal, 212500) && staffKept,
                     longbow + " · " + ruby + " · " + arsenal + " · staff skipped " + staffKept + " · skipped " + l.perfSkipped.size());
         } else {
             SelfTest.info("3.94.15 GP-2 performance-priced items in this pack: " + l.perfPrices.size() + " (skipped " + l.perfSkipped.size() + ")");

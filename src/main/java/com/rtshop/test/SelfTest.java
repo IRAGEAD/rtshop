@@ -1834,6 +1834,11 @@ public final class SelfTest {
             crash("3.94.25", t);
         }
         try {
+            Test395.run(server, level, a);
+        } catch (Throwable t) {
+            crash("3.95.0", t);
+        }
+        try {
             cleanup(server, level, a, b, gx, y, gz);
         } catch (Throwable t) {
             RtShop.LOGGER.warn("[rtshop-selftest] cleanup failed", t);
@@ -3946,10 +3951,10 @@ public final class SelfTest {
         double sellRatio = com.rtshop.shop.PricingConfig.get().sellRatio;
         // 3.94.7 (CP-1): 제작품의 매입가는 재료 값의 합으로 내려갔다 — 올리기 전 값은 내리기 전의 매입가로 셈한다
         double swordBase = swordBefore == null ? -1 : (swordBefore.sellBeforeCraftCap >= 0 ? swordBefore.sellBeforeCraftCap : swordBefore.sellUnit) / sellRatio;
-        check("3.80 the gear price raise follows the pick: under 5,000 G x2, 5,000 ~ 40,000 G x3, 40,000 G and up x5, and a melee weapon with DPS 14+ x5 whatever its price",
-                com.rtshop.rules.ItemPolicy.gearRaiseForTest(0, 2400) == 2 && com.rtshop.rules.ItemPolicy.gearRaiseForTest(0, 16000) == 3
-                        && com.rtshop.rules.ItemPolicy.gearRaiseForTest(0, 44402) == 5 && com.rtshop.rules.ItemPolicy.gearRaiseForTest(15.2, 9250) == 5
-                        && com.rtshop.rules.ItemPolicy.gearRaiseForTest(12.8, 4002) == 2 && com.rtshop.rules.ItemPolicy.get().gearRaise,
+        check("3.80 the gear price raise follows the pick (3.95.0 EC-2: halved): under 5,000 G x1, 5,000 ~ 40,000 G x1.5, 40,000 G and up x2.5, and a melee weapon with DPS 14+ x2.5 whatever its price",
+                com.rtshop.rules.ItemPolicy.gearRaiseForTest(0, 2400) == 1 && com.rtshop.rules.ItemPolicy.gearRaiseForTest(0, 16000) == 1.5
+                        && com.rtshop.rules.ItemPolicy.gearRaiseForTest(0, 44402) == 2.5 && com.rtshop.rules.ItemPolicy.gearRaiseForTest(15.2, 9250) == 2.5
+                        && com.rtshop.rules.ItemPolicy.gearRaiseForTest(12.8, 4002) == 1 && com.rtshop.rules.ItemPolicy.get().gearRaise,
                 com.rtshop.rules.ItemPolicy.gearRaiseForTest(0, 2400) + " " + com.rtshop.rules.ItemPolicy.gearRaiseForTest(0, 16000) + " "
                         + com.rtshop.rules.ItemPolicy.gearRaiseForTest(0, 44402) + " " + com.rtshop.rules.ItemPolicy.gearRaiseForTest(15.2, 9250));
         check("3.80 weapons, bows, shields and armor are raised; pickaxes, fishing rods, blocks and food are not; DPS is measured like the gear report (netherite sword 12.8)",
@@ -3964,10 +3969,11 @@ public final class SelfTest {
         ShopLoader.Price netherSword = ShopServer.loaded().prices.get("minecraft:netherite_sword");
         double netherBase = netherSword == null ? -1 : (netherSword.sellBeforeCraftCap >= 0 ? netherSword.sellBeforeCraftCap : netherSword.sellUnit) / sellRatio;
         int[] raisedNow = ShopLoader.lastGearRaisedForTest;
-        check("3.80 in the shops a diamond sword costs about twice what it did and a netherite sword five times, while what the shop pays back does not rise with it (no money is made; 3.94.7: it is the sell value of the materials)",
+        double raiseHigh = com.rtshop.rules.ItemPolicy.get().gearRaiseHigh;
+        check("3.80 in the shops a diamond sword costs its raise (3.95.0: ×1.5) and a netherite sword the top raise (3.95.0: ×2.5), while what the shop pays back does not rise with it (no money is made; 3.94.7: it is the sell value of the materials)",
                 swordBefore != null && swordBase > 0 && Math.abs(swordPrice - swordBase * com.rtshop.rules.ItemPolicy.gearRaise(new ItemStack(Items.DIAMOND_SWORD), swordBase)) <= swordBase * 0.03
-                        && (netherSword == null || Math.abs(netherSword.price - netherBase * 5) <= netherBase * 0.03)
-                        && raisedNow[0] + raisedNow[1] + raisedNow[2] > 0,
+                        && (netherSword == null || Math.abs(netherSword.price - netherBase * raiseHigh) <= netherBase * 0.03)
+                        && (raisedNow[0] + raisedNow[1] + raisedNow[2] > 0 || com.rtshop.rules.ItemPolicy.get().gearRaiseLow <= 1),
                 "diamond " + swordBase + " -> " + swordPrice + " (sell " + (swordBefore == null ? "-" : swordBefore.sellUnit) + "), netherite "
                         + netherBase + " -> " + (netherSword == null ? "-" : netherSword.price) + ", raised " + java.util.Arrays.toString(raisedNow));
         com.rtshop.rules.ItemPolicy.Config ip = com.rtshop.rules.ItemPolicy.Config.defaults();
@@ -4496,8 +4502,8 @@ public final class SelfTest {
             ShopData gen = ShopServer.shops().get("general");
             int ti = gen == null ? -1 : findEntry(gen, e -> e.stack.is(com.rtshop.item.ModItems.RETURN_TICKET.get()) && e.buyable);
             int tj = gen == null ? -1 : findEntry(gen, e -> e.stack.is(com.rtshop.item.ModItems.RETURN_TICKET_PLUS.get()) && e.buyable);
-            check("the general store sells both return tickets: 10000 G and 30000 G (3.55; an installed shop still at an old default price is updated)",
-                    ti >= 0 && tj >= 0 && gen.entries.get(ti).price == 10000 && gen.entries.get(tj).price == 30000,
+            check("the general store sells both return tickets: 1,000 G and 3,000 G (3.95.0 FB-1; were 10,000 · 30,000 since 3.55 — installed shops follow through the saved-price reset)",
+                    ti >= 0 && tj >= 0 && gen.entries.get(ti).price == 1000 && gen.entries.get(tj).price == 3000,
                     ti < 0 || tj < 0 ? "missing" : gen.entries.get(ti).price + " " + gen.entries.get(tj).price);
             // 옛 값으로 깔린 상점 파일의 값 고치기: 기본값 그대로인 것만 고치고, 운영자가 바꾼 값은 그대로 둔다
             try {

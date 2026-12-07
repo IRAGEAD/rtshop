@@ -2247,6 +2247,9 @@ NEW = {
  "rtshop.quest.remote_none": ("%s 에게는 지금 멀리서 나눌 이야기가 없습니다.", "%s has nothing to discuss from afar right now."),
  "rtshop.quest.report_remote": ("✉ 보고하기", "✉ Report"),
  "rtshop.quest.where_turnin_remote": ("%s에게 어디서나 보고할 수 있습니다", "You can report to %s from anywhere"),
+ "rtshop.qhud.hint_arena": ("퀘스트 창의 [⚔ 기억의 문 · 보스전] 으로 싸웁니다", "Fight with [⚔ Memory Gate · Boss fight] in the quest window"),
+ "rtshop.qhud.hint_compass": ("조사대 나침반을 쓰면 방향과 거리를 알려 줍니다", "Use the Survey Compass for the direction and distance"),
+ "rtshop.qhud.report_wait": ("조용해지면 보고 대화가 열립니다 · [%s] 수첩에서 바로", "The report opens when it's quiet · [%s] journal to report now"),
 }
 ko = dict(ko_old); en = dict(en_old)
 for k, (a, b) in NEW.items():

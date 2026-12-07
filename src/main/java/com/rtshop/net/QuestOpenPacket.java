@@ -71,15 +71,21 @@ public final class QuestOpenPacket {
             }
             buf.writeUtf(v.npc() == null ? "" : v.npc(), 256);
             buf.writeUtf(v.arena() == null ? "" : v.arena(), 256);
-            buf.writeUtf(v.summary() == null ? "" : v.summary(), 1024);
-            buf.writeUtf(v.note() == null ? "" : v.note(), S);
+            buf.writeUtf(cut(v.summary(), 1024), 1024);
+            buf.writeUtf(cut(v.note(), S), S);
         }
         buf.writeBoolean(msg.remote);
         buf.writeVarInt(Math.min(8, msg.next.size()));
         for (int i = 0; i < Math.min(8, msg.next.size()); i++) {
-            buf.writeUtf(msg.next.get(i)[0], 128);
-            buf.writeUtf(msg.next.get(i)[1], 256);
+            buf.writeUtf(cut(msg.next.get(i)[0], 128), 128);
+            buf.writeUtf(cut(msg.next.get(i)[1], 256), 256);
         }
+    }
+
+    /** 3.95.0: 새 칸은 길이 한도를 넘기면 패킷이 깨지므로 잘라서 보낸다. */
+    private static String cut(String s, int max) {
+        if (s == null) return "";
+        return s.length() <= max ? s : s.substring(0, max);
     }
 
     public static QuestOpenPacket decode(FriendlyByteBuf buf) {

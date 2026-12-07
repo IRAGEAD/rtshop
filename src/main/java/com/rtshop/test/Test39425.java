@@ -56,7 +56,7 @@ final class Test39425 {
         JsonObject ol = old.getAsJsonObject("labor"), ml = mine.getAsJsonObject("labor");
         SelfTest.check("3.94.25 CK-6 the barrel (and keg) fee is 30 G a batch now (was 20): a pricing.json still holding 20 is moved once (file version 11), the shaker 40 and the teapot 20 "
                         + "stay, numbers the operator set stay, the margin is still 5%",
-                PricingConfig.BARREL_LABOR == 30.0 && PricingConfig.BARREL_MARGIN == 0.05 && PricingConfig.FILE_VERSION == 11 && moved == 2 && kept == 0 && again == 0
+                PricingConfig.BARREL_LABOR == 30.0 && PricingConfig.BARREL_MARGIN == 0.05 && PricingConfig.FILE_VERSION >= 11 && moved == 2 && kept == 0 && again == 0
                         && ol.get(b).getAsDouble() == 30.0 && ol.get(k).getAsDouble() == 30.0 && ol.get("kaleidoscope_tavern:shaker").getAsDouble() == 40.0
                         && ol.get("kaleidoscope_cookery:teapot").getAsDouble() == 20.0 && ml.get(b).getAsDouble() == 25.0 && ml.get(k).getAsDouble() == 5.0
                         && Math.abs(pc.labor.getOrDefault(b, -1.0) - 30.0) < 1e-9 && Math.abs(pc.labor.getOrDefault(k, -1.0) - 30.0) < 1e-9

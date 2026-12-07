@@ -24,6 +24,13 @@ public final class StorySystems {
      * (마을의 다른 사람에게 말을 거는 목표는 찾아가서), "off" = 예전처럼 찾아가서.
      */
     public static String remoteTalk = "report";
+    /** 3.95.0 (FB-1): remoteTalk 의 기본값 (사용자가 고른 「보고 · 다음 의뢰만 어디서나」). */
+    public static final String REMOTE_DEFAULT = "report";
+
+    /** remoteTalk 값 다듬기: "off" 만 끔, 그 밖은 모두 기본값. */
+    public static String normRemote(String s) {
+        return s != null && "off".equalsIgnoreCase(s.trim()) ? "off" : REMOTE_DEFAULT;
+    }
     private static boolean loaded;
 
     public static Path path() {
@@ -38,7 +45,7 @@ public final class StorySystems {
                 JsonObject o = JsonParser.parseString(Files.readString(p, StandardCharsets.UTF_8)).getAsJsonObject();
                 if (o.has("dragonRite")) dragonRite = o.get("dragonRite").getAsBoolean();
                 if (o.has("altarLockFlag")) altarLockFlag = o.get("altarLockFlag").getAsString().trim();
-                if (o.has("remoteTalk")) remoteTalk = "off".equalsIgnoreCase(o.get("remoteTalk").getAsString().trim()) ? "off" : "report";
+                if (o.has("remoteTalk")) remoteTalk = normRemote(o.get("remoteTalk").getAsString());
                 if (!o.has("remoteTalk")) {   // 3.95.0: 새 칸을 파일에 적는다
                     o.addProperty("remoteTalk", remoteTalk);
                     o.addProperty("_remoteTalk", "3.95.0: report = 보고와 다음 의뢰를 어디서나 (목표를 채우면 조용할 때 대화가 열림) · off = 찾아가서 보고");

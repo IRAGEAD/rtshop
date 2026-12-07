@@ -3742,6 +3742,21 @@ public final class ShopLoader {
         return new int[]{reset, back, kept};
     }
 
+    /** 시험용: 상점 파일 하나를 새 기본과 합친다. counts = {새 값, 자동으로, 그대로 둔 더한 것} (바뀐 것이 없으면 모두 0). */
+    public static JsonObject mergeForTest(String id, JsonObject old, JsonObject fresh, int[] counts) {
+        Raw r = new Raw();
+        r.id = id;
+        r.json = old.deepCopy();
+        int[] n = mergeFresh(r, fresh, null);
+        if (counts != null && n != null) System.arraycopy(n, 0, counts, 0, Math.min(3, counts.length));
+        return r.json;
+    }
+
+    /** 시험용: 새로 설치한 서버가 받을 상점 파일들. */
+    public static Map<String, JsonObject> freshDefaultsForTest() throws IOException {
+        return freshDefaults(FMLPaths.CONFIGDIR.get().resolve("rtshop"));
+    }
+
     /** 직접 항목의 물건 (자동 규칙을 보려고). 없는 아이템이면 null. */
     private static ItemStack probeStack(JsonObject o) {
         try {

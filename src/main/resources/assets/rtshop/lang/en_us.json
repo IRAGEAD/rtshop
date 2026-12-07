@@ -2366,5 +2366,8 @@
   "rtshop.quest.remote_first": "A first request is taken in person. Follow-up requests can be taken from afar.",
   "rtshop.quest.remote_none": "%s has nothing to discuss from afar right now.",
   "rtshop.quest.report_remote": "✉ Report",
-  "rtshop.quest.where_turnin_remote": "You can report to %s from anywhere"
+  "rtshop.quest.where_turnin_remote": "You can report to %s from anywhere",
+  "rtshop.qhud.hint_arena": "Fight with [⚔ Memory Gate · Boss fight] in the quest window",
+  "rtshop.qhud.hint_compass": "Use the Survey Compass for the direction and distance",
+  "rtshop.qhud.report_wait": "The report opens when it's quiet · [%s] journal to report now"
 }

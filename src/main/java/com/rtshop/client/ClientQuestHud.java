@@ -41,7 +41,8 @@ public final class ClientQuestHud {
         synchronized (PENDING) {
             if (primed && remoteOn) {
                 for (QuestHudPacket.Entry e : entries) {
-                    if (e.ready() && !wasReady.contains(e.id())) PENDING.putIfAbsent(e.id(), ticks);
+                    // 현상금 받기("_bounty") 같은 HUD 의 다른 줄은 빼고, 퀘스트만
+                    if (e.ready() && !e.id().startsWith("_") && !wasReady.contains(e.id())) PENDING.putIfAbsent(e.id(), ticks);
                 }
             }
             // 다른 길로 보고했거나 그만둔 것은 뺀다
@@ -62,6 +63,13 @@ public final class ClientQuestHud {
             primed = false;
         }
         QuestMapMarks.reset();
+    }
+
+    /** 3.95.0 (FB-1): 이 퀘스트의 보고 대화가 조용해지기를 기다리는 중인가 (HUD 의 한 줄). */
+    public static boolean isPending(String id) {
+        synchronized (PENDING) {
+            return remote && ClientConfig.get().remoteAutoOpen && PENDING.containsKey(id);
+        }
     }
 
     /** 3.95.0 (FB-1): 보고를 기다리는 퀘스트 (점검용). */

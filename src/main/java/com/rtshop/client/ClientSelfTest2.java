@@ -862,6 +862,109 @@ final class ClientSelfTest2 {
             mc.setScreen(null);
             waitTicks(2);
         });
+        // ------------------------------------------------------------ 3.95.0 (FB-1): 한 문장씩 · 건너뛰기 · 소리 · 멀리서 · 조용할 때 여는 보고
+        add(mc -> {
+            net.minecraft.client.gui.Font f = mc.font;
+            List<String> three = TalkUi.sentencePages(f, "첫 문장입니다. 둘째 문장도 있습니다. 셋째 문장이에요.", 400, 4);
+            List<String> merged = TalkUi.sentencePages(f, "잠깐. 이걸 봐 주세요.", 400, 4);
+            List<String> longOne = TalkUi.sentencePages(f, "아주 ".repeat(200) + "긴 문장.", 200, 4);
+            boolean fit = true;
+            for (String pg : longOne) fit &= f.split(net.minecraft.network.chat.Component.literal(pg), 200).size() <= 4;
+            check("3.95.0 FB-1 memo 21 the dialogue box shows one sentence a page (a very short one like \"잠깐.\" rides along with the next; an overlong one is split by lines)",
+                    three.size() == 3 && merged.size() == 1 && longOne.size() > 1 && fit, three + " / " + merged + " / " + longOne.size());
+            ClientConfig cc = ClientConfig.get();
+            String soundBefore = cc.talkSound;
+            boolean onBefore = cc.dialogueSound;
+            cc.talkSound = "page";
+            cc.dialogueSound = true;
+            String p0 = TalkUi.preset();
+            TalkUi.cycle();
+            String p1 = TalkUi.preset();
+            for (int i = 0; i < 4; i++) TalkUi.cycle();
+            String p5 = TalkUi.preset();
+            cc.dialogueSound = false;
+            String oldOff = TalkUi.preset();
+            cc.talkSound = soundBefore;
+            cc.dialogueSound = onBefore;
+            cc.save();
+            check("3.95.0 FB-1 memo 21 · 33 the dialogue sound starts at the chosen default 'page turn only' (no typing sound); the ♪ button cycles soft → paper → classic → off → page, "
+                            + "and a player who had turned the old typing sound off stays silent",
+                    "page".equals(new ClientConfig().talkSound) && "page".equals(p0) && "soft".equals(p1) && "page".equals(p5) && "off".equals(oldOff),
+                    p0 + " " + p1 + " " + p5 + " " + oldOff);
+            com.google.gson.JsonObject o = com.google.gson.JsonParser.parseString("{\"npc\":\"quest_order_archivist\",\"entity\":-1,\"name\":\"기록관 이사벨\","
+                    + "\"mode\":\"scene\",\"remote\":true,\"greet\":\"\",\"topics\":[],\"lines\":[\"기록관 이사벨: 첫 문장입니다. 둘째 문장입니다.\","
+                    + "\"탐험대장 로란: 건너뛴 문장입니다.\"]}").getAsJsonObject();
+            DialogueScreen.open(o);
+            waitTicks(8);
+        });
+        add(mc -> {
+            DialogueScreen d = mc.screen instanceof DialogueScreen x ? x : null;
+            int pages = d == null ? -1 : d.pagesForTest();
+            shot(mc, "395_scene_remote");
+            if (d != null) d.skipLines();
+            boolean logged = false;
+            for (String[] h : TalkHistory.of("quest_order_archivist")) logged |= h[1].contains("건너뛴 문장");
+            check("3.95.0 FB-1 memo 21 · 28 a scene line of two sentences becomes two pages, and [Skip] (Tab) ends the scene at once (the skipped words go to the talk history)",
+                    pages == 3 && !(mc.screen instanceof DialogueScreen) && logged && d != null && d.skippedForTest(), pages + " " + mc.screen + " " + logged);
+            List<com.rtshop.quest.QuestView.ObjView> objs = List.of(new com.rtshop.quest.QuestView.ObjView(com.rtshop.quest.QuestDef.Type.KILL.ordinal(), "minecraft:wither", "위더", 0, 1));
+            com.rtshop.quest.QuestView v = new com.rtshop.quest.QuestView("t395_q", "시험 의뢰", "", com.rtshop.quest.QuestView.AVAILABLE,
+                    "탐험대장 로란: 첫 문장입니다. 둘째 문장입니다.\n셋째 문장입니다.", objs, 100, List.of(), List.of(), "탐험대장 로란", "", "요약입니다.", "공략 메모 첫 줄입니다.");
+            com.rtshop.net.QuestOpenPacket pk = new com.rtshop.net.QuestOpenPacket("quest_captain", "탐험대장 로란", "", false, List.of(v), true,
+                    List.of(new String[]{"quest_order_elder", "수도회 장로 에르윈"}));
+            mc.setScreen(new QuestTalkScreen(pk));
+            waitTicks(6);
+        });
+        add(mc -> {
+            QuestTalkScreen qt = mc.screen instanceof QuestTalkScreen x ? x : null;
+            List<String[]> ls = qt == null ? List.of() : new ArrayList<>(qt.linesForTest());
+            boolean tip = !ls.isEmpty() && "tip".equals(ls.get(ls.size() - 1)[2]) && ls.get(ls.size() - 1)[1].contains("공략 메모");
+            check("3.95.0 FB-1 memo 21 · 25 the request is told a sentence a page (3 pages) and a boss quest ends with its boss notes page",
+                    qt != null && ls.size() == 4 && tip, ls.size() + " " + tip);
+            shot(mc, "395_quest_remote_lines");
+            if (qt != null) qt.skip();
+            check("3.95.0 FB-1 memo 28 [Skip] jumps to the request card and shows the summary there", qt != null && qt.modeForTest() == 2 && qt.skippedForTest(),
+                    qt == null ? mc.screen : qt.modeForTest());
+            waitTicks(4);
+        });
+        add(mc -> {
+            QuestTalkScreen qt = mc.screen instanceof QuestTalkScreen x ? x : null;
+            shot(mc, "395_quest_remote_summary");
+            if (qt != null) qt.chooseForTest("list");
+            check("3.95.0 FB-1 a remote talk offers [talk from afar] with the other people who are waiting, and no small talk (that is in person)",
+                    qt != null && qt.choiceCountForTest("next") == 1 && qt.choiceCountForTest("talk") == 0, qt == null ? mc.screen : qt.choiceCountForTest("next"));
+            shot(mc, "395_quest_remote_list");
+            mc.setScreen(null);
+            List<com.rtshop.net.QuestHudPacket.Entry> saved = ClientQuestHud.entries;
+            boolean savedRemote = ClientQuestHud.remote;
+            ClientQuestHud.clear();
+            com.rtshop.net.QuestHudPacket.Entry notReady = new com.rtshop.net.QuestHudPacket.Entry("t395_hud", "시험", false, "로란", List.of());
+            com.rtshop.net.QuestHudPacket.Entry ready = new com.rtshop.net.QuestHudPacket.Entry("t395_hud", "시험", true, "로란", List.of());
+            com.rtshop.net.QuestHudPacket.Entry bounty = new com.rtshop.net.QuestHudPacket.Entry("_bounty", "현상금", true, "게시판지기", List.of());
+            ClientQuestHud.set(List.of(ready), true);
+            boolean loginQuiet = ClientQuestHud.pendingForTest().isEmpty();
+            ClientQuestHud.set(List.of(notReady), true);
+            ClientQuestHud.set(List.of(ready, bounty), true);
+            List<String> queued = ClientQuestHud.pendingForTest();
+            boolean waits = ClientQuestHud.isPending("t395_hud") == ClientConfig.get().remoteAutoOpen;
+            ClientQuestHud.set(List.of(), true);
+            boolean dropped = ClientQuestHud.pendingForTest().isEmpty();
+            ClientQuestHud.set(List.of(notReady), false);
+            ClientQuestHud.set(List.of(ready), false);
+            boolean offQuiet = ClientQuestHud.pendingForTest().isEmpty();
+            ClientQuestHud.clear();
+            ClientQuestHud.set(saved, savedRemote);
+            check("3.95.0 FB-1 a quest whose objectives just got done waits for a quiet moment to open its report talk (not the ones already done at login, "
+                            + "not the bounty line, not when the server turned remote talks off; dropped once reported)",
+                    loginQuiet && queued.equals(List.of("t395_hud")) && waits && dropped && offQuiet, loginQuiet + " " + queued + " " + waits + " " + dropped + " " + offQuiet);
+            mc.setScreen(new HudEditScreen());
+            check("3.95.0 FB-1 the report talk waits while a window is open", "screen".equals(ClientQuestHud.quietReason(mc)), ClientQuestHud.quietReason(mc));
+            waitTicks(4);
+        });
+        add(mc -> {
+            shot(mc, "395_hud_editor_auto_report");
+            mc.setScreen(null);
+            waitTicks(2);
+        });
         // ------------------------------------------------------------ 퀘스트 수첩 (어디서나 내용 보기)
         add(mc -> {
             mc.setScreen(null);

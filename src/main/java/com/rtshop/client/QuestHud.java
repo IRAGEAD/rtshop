@@ -124,8 +124,13 @@ public final class QuestHud {
             out.add(new Row(HudFonts.clip(font, title, inner, cfg.questHudFont), e.ready() ? DONE : Ui.C_GOLD, 0, true));
             if (e.ready()) {
                 // 3.95.0 (FB-1): 어디서나 보고할 수 있으면 그렇게 적는다 (찾아가도 된다)
-                String back = HudLang.tr(cfg.questHudLang, ClientQuestHud.remote ? "rtshop.qhud.report_any" : "rtshop.qhud.return", e.turnIn());
+                String back = HudLang.tr(cfg.questHudLang, ClientQuestHud.remote && !e.id().startsWith("_") ? "rtshop.qhud.report_any" : "rtshop.qhud.return", e.turnIn());
                 out.add(new Row(HudFonts.clip(font, back, inner - 8, cfg.questHudFont), DONE, 8, false));
+                if (ClientQuestHud.isPending(e.id())) {
+                    // 3.95.0 (FB-1): 적이 곁에 있거나 막 맞았으면 조용해질 때까지 기다린다 — 수첩 키로 바로 보고할 수도 있다
+                    String key = ClientModEvents.QUEST_KEY.isUnbound() ? "/rtshop quest" : ClientModEvents.QUEST_KEY.getTranslatedKeyMessage().getString();
+                    out.add(new Row(HudFonts.clip(font, HudLang.tr(cfg.questHudLang, "rtshop.qhud.report_wait", key), inner - 8, cfg.questHudFont), CREAM, 8, false));
+                }
                 where(out, font, e.where(), inner, cfg, DONE);
                 continue;
             }
@@ -175,6 +180,8 @@ public final class QuestHud {
     public static String whereText(String where, String lang) {
         Minecraft mc = Minecraft.getInstance();
         if (where == null || where.isEmpty() || mc.player == null) return "";
+        // 3.95.0 (FB-1, 메모 40): 자리 대신 찾는 법 (기억의 문 · 조사대 나침반)
+        if (where.startsWith("hint:")) return HudLang.tr(lang, "rtshop.qhud." + where.replace(':', '_'));
         String[] p = where.split(";");
         if (p.length != 4) return "";
         try {
