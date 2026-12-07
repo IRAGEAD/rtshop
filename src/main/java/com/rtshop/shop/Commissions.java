@@ -366,7 +366,7 @@ public final class Commissions {
         Notice.send(p, Component.translatable(again ? "rtshop.commission.got_again" : "rtshop.commission.got", name, String.format("%,d", fee)).withStyle(ChatFormatting.GOLD));
         String said = lore(p, b, itemId);
         if (!said.isEmpty()) com.rtshop.story.Dialogue.hear(p, said);
-        open(p, b.id);
+        showShelf(p, b.id);
         return r;
     }
 
@@ -493,7 +493,7 @@ public final class Commissions {
     public static JsonObject lastViewForTest;
 
     /** 고르는 창을 연다 (열린 묶음이 없으면 알림만). */
-    public static void open(ServerPlayer p, String focus) {
+    public static void showShelf(ServerPlayer p, String focus) {
         JsonObject v = view(p, focus);
         lastViewForTest = v;
         if (v.getAsJsonArray("bundles").size() == 0) {
@@ -525,10 +525,10 @@ public final class Commissions {
     private static void onCommands$safe(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("rtshop").then(Commands.literal("commission")
                 .then(Commands.literal("open").executes(ctx -> {
-                    open(ctx.getSource().getPlayerOrException(), null);
+                    showShelf(ctx.getSource().getPlayerOrException(), null);
                     return 1;
                 }).then(Commands.argument("bundle", StringArgumentType.word()).executes(ctx -> {
-                    open(ctx.getSource().getPlayerOrException(), StringArgumentType.getString(ctx, "bundle"));
+                    showShelf(ctx.getSource().getPlayerOrException(), StringArgumentType.getString(ctx, "bundle"));
                     return 1;
                 })))
                 .then(Commands.literal("pick").then(Commands.argument("bundle", StringArgumentType.word())

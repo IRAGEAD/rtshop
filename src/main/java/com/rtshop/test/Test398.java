@@ -174,11 +174,11 @@ final class Test398 {
     }
 
     private static void opening(FakePlayer p) {
-        Commissions.open(p, null);
+        Commissions.showShelf(p, null);
         JsonObject v0 = Commissions.lastViewForTest;
         boolean closed = !Commissions.offers(p, Commissions.NPC) && v0 != null && v0.getAsJsonArray("bundles").size() == 0;
         QuestManager.progressOf(p).active.put("story_4_01", new int[8]);
-        Commissions.open(p, null);
+        Commissions.showShelf(p, null);
         JsonObject v1 = Commissions.lastViewForTest;
         JsonObject b1 = bundleOf(v1, "ch4");
         String st0 = b1 == null || b1.getAsJsonArray("chain").size() == 0 ? "?" : b1.getAsJsonArray("chain").get(0).getAsJsonObject().get("state").getAsString();
@@ -188,7 +188,7 @@ final class Test398 {
                 "closed " + closed + " · bundles " + (v1 == null ? "-" : v1.getAsJsonArray("bundles").size()) + " · first order " + st0);
         QuestManager.progressOf(p).active.remove("story_4_01");
         QuestManager.setCompletedForTest(p, "story_4_01", true);
-        Commissions.open(p, null);
+        Commissions.showShelf(p, null);
         JsonObject b2 = bundleOf(Commissions.lastViewForTest, "ch4");
         String st1 = b2 == null ? "?" : b2.getAsJsonArray("chain").get(0).getAsJsonObject().get("state").getAsString();
         SelfTest.check("3.98.0 EC-4 after the chapter's first quest the first order is marked as the next one on the shelf", "next".equals(st1), st1);
@@ -272,7 +272,7 @@ final class Test398 {
     }
 
     private static void view(FakePlayer p) {
-        Commissions.open(p, null);
+        Commissions.showShelf(p, null);
         JsonObject v = Commissions.lastViewForTest;
         JsonObject b = bundleOf(v, "ch4");
         JsonObject sw = item(b, SWORD), bow = item(b, BOW);
@@ -286,7 +286,7 @@ final class Test398 {
         // 종장 묶음이 열리고 그 의뢰를 넘기면 창이 그 묶음부터 보인다
         QuestManager.setCompletedForTest(p, "story_5_01", true);
         Commissions.orderDone(p, CH5.get(0));
-        Commissions.open(p, null);
+        Commissions.showShelf(p, null);
         JsonObject v2 = Commissions.lastViewForTest;
         SelfTest.check("3.98.0 EC-4 when the Finale opens both bundles are on the shelf, and the window opens at the bundle that has a pick waiting",
                 v2 != null && v2.getAsJsonArray("bundles").size() == 2 && "ch5".equals(v2.has("focus") ? v2.get("focus").getAsString() : "") && Commissions.picks(p, "ch5") == 1,
