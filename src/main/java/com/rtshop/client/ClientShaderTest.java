@@ -99,6 +99,13 @@ final class ClientShaderTest {
                     e.discard();
                 }
                 BlockPos p = sp.blockPosition();
+                // 3.97.0: 앞 시험이 플레이어를 바다 위 좌표(모드팩 시험 세계에서 아모노스 지도의 부두 -24042, -5344 는 바닷속)로 돌려보냈으면
+                // 제단 · 비석이 물에 잠겨 놓이지 않는다 → 그 자리의 하늘(물 위 40칸)에 바닥을 깐다
+                if (!sp.serverLevel().getFluidState(p).isEmpty() || !sp.serverLevel().getFluidState(p.above()).isEmpty()
+                        || !sp.serverLevel().getFluidState(p.below()).isEmpty()) {
+                    p = new BlockPos(p.getX(), Math.max(p.getY(), sp.serverLevel().getSeaLevel()) + 40, p.getZ());
+                    RtShop.LOGGER.info("[rtshop-clienttest] shader pictures: the player stood in water — moved the test floor up to {}", p);
+                }
                 for (BlockPos q : BlockPos.betweenClosed(p.offset(-5, -1, -5), p.offset(5, -1, 5))) {
                     sp.serverLevel().setBlockAndUpdate(q, Blocks.STONE.defaultBlockState());
                 }
