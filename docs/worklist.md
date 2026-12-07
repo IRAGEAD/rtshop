@@ -2067,3 +2067,6 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   AP-1 답: 막힌 것은 세션의 자동 승인 검사(서버 쪽 분류기)의 판단 — [Unauthorized Access] (쓰기 연결) · [Destructive or Unwanted Actions] (main 푸시). 공식 문서의 길: ① 그 일과 대상을 짚어 채팅에서 직접 말하기 (이번 한 번)
   ② 사용자 설정(~/.claude/settings.json)의 autoMode.allow 에 늘 하는 일로 적기 — 내 컴퓨터에서 도는 세션용, 클라우드 세션에 적용되는지는 확인 못 함 ③ 저장소의 CLAUDE.md 에 프로젝트 규칙으로 적기 (분류기도 읽음).
   검사를 느슨하게 하는 설정 · 파일은 Claude 가 스스로 만들지 않음 — 사용자가 직접. HANDOFF 0절에 "채팅 창에 직접 칠 한 줄", 2절에 막혔을 때의 순서를 적음 (v5-next75).
+- NS-1 (12-07 14:21) "새 세션에서 진행하기 위한 절차를 진행해줘." — 이어받기 문서를 지금 상태로 맞추고, 새 세션에 붙여 넣을 지시문(HANDOFF 0절)을 파일로 보냄.
+  한 것: main 의 run 47749644768 끝남 (build · integration · fullpack success). HANDOFF 0절 — 먼저 v5-next75 로 바꿔 읽기 · 이 세션의 질문과 답(크래시 · 활 수리 · 보스 드랍 · 자동 승인 검사) · 기다리는 답 ⑥ ~ ⑧ / 4절 맨 위에 새 세션 준비.
+  main 에는 올리지 않음 (문서뿐이고, 사용자가 main 푸시를 따로 말하지 않았음) — 가지 v5-next75 에만.
