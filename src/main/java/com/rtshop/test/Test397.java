@@ -150,6 +150,36 @@ final class Test397 {
         return ItemStack.EMPTY;
     }
 
+    /** 대여 장비를 주 손(고른 칸)으로. */
+    private static void toHand(FakePlayer p) {
+        int sel = p.getInventory().selected;
+        for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
+            if (i == sel || !LoanGear.is(p.getInventory().getItem(i))) continue;
+            ItemStack l = p.getInventory().getItem(i);
+            p.getInventory().setItem(i, p.getInventory().getItem(sel));
+            p.getInventory().setItem(sel, l);
+            break;
+        }
+    }
+
+    /**
+     * 손에 쥔 장비가 몸에 더하는 공격력 (장비의 마지막 능력치 — 이벤트 뒤에 다른 모드가 정한 것까지 — 와 대여 장비의 보정을 함께 건 값 − 아무것도 안 걸었을 때).
+     * 가짜 플레이어는 틱이 돌지 않아 장비 능력치를 손으로 건다.
+     */
+    private static double effective(FakePlayer p) {
+        ItemStack held = p.getMainHandItem();
+        com.google.common.collect.Multimap<net.minecraft.world.entity.ai.attributes.Attribute, AttributeModifier> mods = held.getAttributeModifiers(EquipmentSlot.MAINHAND);
+        LoanGear.clearCompensationForTest(p);
+        p.getAttributes().removeAttributeModifiers(mods);
+        double base = p.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        p.getAttributes().addTransientAttributeModifiers(mods);
+        LoanGear.compensate(p);
+        double v = p.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        p.getAttributes().removeAttributeModifiers(mods);
+        LoanGear.clearCompensationForTest(p);
+        return v - base;
+    }
+
     private static int loans(FakePlayer p) {
         int n = 0;
         for (int i = 0; i < p.getInventory().getContainerSize(); i++) if (LoanGear.is(p.getInventory().getItem(i))) n++;
@@ -172,11 +202,14 @@ final class Test397 {
                 s + " · " + s.getTag());
         // 보스 구역: 점검에서는 갑옷 거치대를 그 퀘스트의 보스로 본다 (마을 안 점검 자리에는 몬스터가 서지 못할 수 있다)
         LoanGear.TARGET_FOR_TEST.put(Q1, "minecraft:armor_stand");
+        toHand(p);
         LoanGear.check(p);
+        s = loanIn(p);
         boolean weakOut = LoanGear.weak(s);
         double dmgOut = sum(s, EquipmentSlot.MAINHAND, Attributes.ATTACK_DAMAGE);
+        double effOut = effective(p);
         net.minecraft.world.entity.decoration.ArmorStand z = EntityType.ARMOR_STAND.create(level);
-        double dmgIn = -1;
+        double dmgIn = -1, effIn = -1;
         boolean strongIn = false;
         if (z != null) {
             z.moveTo(p.getX() + 3, p.getY(), p.getZ());
@@ -185,15 +218,17 @@ final class Test397 {
             LoanGear.check(p);
             strongIn = !LoanGear.weak(loanIn(p));
             dmgIn = sum(loanIn(p), EquipmentSlot.MAINHAND, Attributes.ATTACK_DAMAGE);
+            effIn = effective(p);
             z.discard();
         }
         LoanGear.check(p);
         boolean weakAgain = LoanGear.weak(loanIn(p));
         double natural = sum(new ItemStack(want), EquipmentSlot.MAINHAND, Attributes.ATTACK_DAMAGE);
         double cap = LoanGear.config().weakAttack;
-        SelfTest.check("3.97.0 EC-4 choice D: the loan is at full strength only in the boss zone (near that quest's boss) — outside, its attack is at most an iron sword's",
-                weakOut && strongIn && weakAgain && Math.abs(dmgIn - natural) < 1e-6 && dmgOut <= cap + 1e-6 && (natural <= cap || dmgOut < natural),
-                "out " + dmgOut + " · in " + dmgIn + " · natural " + natural + " · cap " + cap + " · flags " + weakOut + "/" + strongIn + "/" + weakAgain);
+        SelfTest.check("3.97.0 EC-4 choice D: the loan is at full strength only in the boss zone (near that quest's boss) — outside, the attack it adds to the player is at most an iron sword's",
+                weakOut && strongIn && weakAgain && Math.abs(effIn - natural) < 1e-6 && effOut <= cap + 1e-6 && (natural <= cap || effOut < natural),
+                "player +" + effOut + " out / +" + effIn + " in · item " + dmgOut + " / " + dmgIn + " · natural " + natural + " · cap " + cap + " · flags " + weakOut + "/" + strongIn + "/" + weakAgain);
+        LoanGear.clearCompensationForTest(p);
         // 갑옷 (탱커의 3장 대여는 갑옷): 철 갑옷 정도 · 방어 강도와 밀치기 저항은 빠짐
         ItemStack chest = new ItemStack(Items.NETHERITE_CHESTPLATE);
         chest.getOrCreateTag().put(LoanGear.TAG, new net.minecraft.nbt.CompoundTag());

@@ -224,6 +224,8 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   기록: PlayerPersisted 의 `rtshop_loans` {cur 퀘스트 → 번호 · keep 맡아 둔 장비(가방이 가득 · 쓰러짐) · seen 돌려준 장비 ID(장비 의뢰 목록의 ★)}.
   약함: 1초마다 `check` 가 `inZone`(그 퀘스트의 KILL 대상의 기억의 문 보스전 안 · 또는 그 대상이 zoneRange 48칸 안에 살아 있음)으로 표식 w 를 고침 →
   `onAttributes`(ItemAttributeModifierEvent, LOWEST)가 w 이면 공격력 덧셈 ≤ weakAttack 5 · 방어 ≤ weakArmor(발 2 · 다리 5 · 몸 6 · 머리 2) · 공격 속도와 음수는 그대로 · 나머지 이로운 능력치는 뺌 (화면도 같은 표식으로 툴팁에 줄어든 값).
+  + 몸에 거는 보정 `compensate`: 모드팩의 아스널 장검처럼 이벤트 뒤에 능력치가 다시 정해지는 장비(Fabric 아이템 API)는 이벤트로 줄지 않으므로, 실제로 몸에 걸리는 값
+  (getAttributeModifiers 의 마지막 결과)에서 허용치를 넘는 만큼을 플레이어 능력치에서 뺌 (덧셈 · 곱하기 기준 · 곱하기 전체, 공격 속도 제외). 1초 점검 · LivingEquipmentChangeEvent 에서.
   묶임: ItemTossEvent 취소+돌려줌 · EntityJoinLevelEvent 의 ItemEntity 취소 · LivingDropsEvent 에서 빼 keep → PlayerRespawnEvent 에 돌려줌 ·
   창의 칸 감시 `Guard`(ContainerListener — 같은 틱에, 깔때기가 옮기기 전에) + 창 열 때 · 닫을 때 · 1초마다 훑기 (가방 말고 어느 칸이든 → 가방으로) — 상자 · 작업대 칸(가방의 2×2 포함) · 모루 · 화로 · 강화 모루 · 제단 …
   · AnvilUpdateEvent · GrindstoneEvent 취소 · 액자 · 갑옷 거치대 · 알레이 상호작용 취소 · `ShopData.findSellEntry` -1 · 플레이어 상점 ADD 거절 · `Enhance.enhanceable` false · `MagicGacha.rerollable` false ·
@@ -1511,3 +1513,5 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 - **시험 단계를 덧붙일 때(3.96)**: ClientSelfTest2 처럼 `static {}` 안에서 `add(...)` 하는 파일은 **클래스 맨 끝의 새 `static {}`** 에 덧붙인다. 다른 메서드의 `return` 뒤에 끼우면 「unreachable statement · missing return」 으로 빌드가 깨진다.
 - **떠돌이 상인을 상점 NPC 로(3.96)**: 이동 상인은 NoAI · 무적 WanderingTrader 에 태그(`rtshop_traveling`)와 NBT(expire · owner)를 단다. 상점 열기는 태그로 가리고, 바닐라 거래 창은 막는다. `npcKey` 는 null (대화 연출에 넣지 않음). 서버가 꺼졌다 켜져도 접속할 때 지난 것을 치운다.
 - **기본 서버 시험의 뽑기 풀(3.96)**: 모드가 없는 기본 시험에는 장신구 풀이 비어 있다 — 뽑기 점검은 `Gacha.grandCategories(설정, null)` 로 「지금 있는 종류」만 세고, 그 안에서 고르게 나오는지 본다.
+- **장비 능력치를 바꿀 때(3.97)**: 모드팩에는 ItemAttributeModifierEvent 뒤에 장비의 능력치를 다시 정하는 모드가 있다 (Forgified Fabric API 의 아이템 API — 아스널 · 스펠 엔진 계열 장비).
+  이벤트로 줄인 값이 기본 시험에서는 맞아도 모드팩에서는 그대로 나온다 → 몸에 걸리는 값을 보고 플레이어 능력치에서 빼는 보정을 함께 쓴다 (LoanGear.compensate). 점검은 플레이어 쪽 값으로.

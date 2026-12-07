@@ -25,6 +25,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.allay.Allay;
@@ -48,6 +49,7 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.item.ItemTossEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.minecraftforge.event.entity.player.PlayerContainerEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
@@ -607,6 +609,7 @@ public final class LoanGear {
         restoreKept(p);
         if (p.containerMenu != p.inventoryMenu) sweepMenu(p, p.containerMenu);
         sweepMenu(p, p.inventoryMenu);
+        compensate(p);
         return flips;
     }
 
@@ -628,6 +631,7 @@ public final class LoanGear {
 
     /** 대여 기록이 있거나 대여 장비를 가졌는가 (1초 점검을 할지). */
     static boolean has(ServerPlayer p) {
+        if (APPLIED.containsKey(p.getUUID())) return true;
         CompoundTag per = p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
         CompoundTag d = per.getCompound(DATA);
         if (!d.getCompound(CUR).isEmpty() || !d.getList(KEEP, Tag.TAG_COMPOUND).isEmpty()) return true;
@@ -956,6 +960,126 @@ public final class LoanGear {
             int i = Mth.clamp(slot.getIndex(), 0, 3);
             e.addModifier(Attributes.ARMOR, new AttributeModifier(ARMOR_IDS[i], "rtshop_loan_weak", Math.min(armor, c.weakArmor[i]), AttributeModifier.Operation.ADDITION));
         }
+    }
+
+    // ------------------------------------------------------------------ 몸에 거는 보정 (이벤트를 거치지 않는 장비)
+
+    /**
+     * 모드팩에서는 장비의 능력치를 ItemAttributeModifierEvent 뒤에 다시 정하는 모드가 있다 (3.97.0 첫 모드팩 시험: 아스널 장검의 공격력 8 이 약함 표식에도
+     * 그대로 — Fabric 쪽 아이템 API 가 ItemStack 의 능력치를 이벤트 뒤에 돌려줌). 그래서 실제로 몸에 걸리는 값(getAttributeModifiers 의 마지막 결과)을 보고,
+     * 약한 대여 장비가 허용치보다 더 주는 만큼을 플레이어 쪽 능력치에서 뺀다. 이벤트가 먹는 장비(바닐라 등)는 이미 줄어 있어 뺄 것이 없다.
+     * 덧셈은 넘는 만큼 빼고, 곱하기(기준)는 그 합만큼, 곱하기(전체)는 그 곱의 역수로. 공격 속도는 건드리지 않는다.
+     */
+    private static final Map<UUID, Map<UUID, Attribute>> APPLIED = new HashMap<>();
+
+    static UUID compId(Attribute a, AttributeModifier.Operation op) {
+        ResourceLocation rl = ForgeRegistries.ATTRIBUTES.getKey(a);
+        return UUID.nameUUIDFromBytes(("rtshop:loan_weak:" + rl + ":" + op.name()).getBytes(StandardCharsets.UTF_8));
+    }
+
+    /** 약한 대여 장비 때문에 몸에 걸 보정 (능력치 → {덧셈 초과, 곱하기(기준) 합, 곱하기(전체) 곱}). */
+    public static Map<Attribute, double[]> compensation(ServerPlayer p) {
+        Config c = config();
+        Map<Attribute, double[]> out = new HashMap<>();
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            ItemStack s = p.getItemBySlot(slot);
+            if (!weak(s)) continue;
+            com.google.common.collect.Multimap<Attribute, AttributeModifier> mods = s.getAttributeModifiers(slot);
+            for (Attribute a : mods.keySet()) {
+                if (a == Attributes.ATTACK_SPEED) continue;
+                double add = 0, base = 0, total = 1;
+                for (AttributeModifier m : mods.get(a)) {
+                    switch (m.getOperation()) {
+                        case ADDITION -> add += m.getAmount();
+                        case MULTIPLY_BASE -> base += Math.max(0, m.getAmount());
+                        case MULTIPLY_TOTAL -> total *= 1 + Math.max(0, m.getAmount());
+                    }
+                }
+                double allowed = a == Attributes.ATTACK_DAMAGE && slot == EquipmentSlot.MAINHAND ? c.weakAttack
+                        : a == Attributes.ARMOR && slot.getType() == EquipmentSlot.Type.ARMOR ? c.weakArmor[Mth.clamp(slot.getIndex(), 0, 3)] : 0;
+                double over = Math.max(0, add - allowed);
+                if (over < 1e-9 && base < 1e-9 && total <= 1 + 1e-9) continue;
+                double[] v = out.computeIfAbsent(a, k -> new double[]{0, 0, 1});
+                v[0] += over;
+                v[1] += base;
+                v[2] *= total;
+            }
+        }
+        return out;
+    }
+
+    /** 보정을 몸에 건다 (바뀐 것만), 필요 없어진 것은 뗀다. */
+    public static void compensate(ServerPlayer p) {
+        Map<Attribute, double[]> want = compensation(p);
+        Map<UUID, Attribute> was = APPLIED.getOrDefault(p.getUUID(), Map.of());
+        Map<UUID, Attribute> now = new HashMap<>();
+        for (Map.Entry<Attribute, double[]> en : want.entrySet()) {
+            AttributeInstance inst = p.getAttribute(en.getKey());
+            if (inst == null) continue;
+            double[] v = en.getValue();
+            put(inst, en.getKey(), AttributeModifier.Operation.ADDITION, -v[0], now);
+            put(inst, en.getKey(), AttributeModifier.Operation.MULTIPLY_BASE, -v[1], now);
+            put(inst, en.getKey(), AttributeModifier.Operation.MULTIPLY_TOTAL, v[2] > 1 ? 1 / v[2] - 1 : 0, now);
+        }
+        for (Map.Entry<UUID, Attribute> en : was.entrySet()) {
+            if (now.containsKey(en.getKey())) continue;
+            AttributeInstance inst = p.getAttribute(en.getValue());
+            if (inst != null) inst.removeModifier(en.getKey());
+        }
+        if (now.isEmpty()) APPLIED.remove(p.getUUID());
+        else APPLIED.put(p.getUUID(), now);
+    }
+
+    private static void put(AttributeInstance inst, Attribute a, AttributeModifier.Operation op, double amount, Map<UUID, Attribute> now) {
+        UUID id = compId(a, op);
+        AttributeModifier cur = inst.getModifier(id);
+        if (Math.abs(amount) < 1e-9) {
+            if (cur != null) inst.removeModifier(id);
+            return;
+        }
+        now.put(id, a);
+        if (cur != null && cur.getOperation() == op && Math.abs(cur.getAmount() - amount) < 1e-9) return;
+        if (cur != null) inst.removeModifier(id);
+        inst.addTransientModifier(new AttributeModifier(id, "rtshop_loan_weak", amount, op));
+    }
+
+    /** 점검용: 몸에 건 보정을 모두 뗀다. */
+    public static void clearCompensationForTest(ServerPlayer p) {
+        Map<UUID, Attribute> was = APPLIED.remove(p.getUUID());
+        if (was == null) return;
+        for (Map.Entry<UUID, Attribute> en : was.entrySet()) {
+            AttributeInstance inst = p.getAttribute(en.getValue());
+            if (inst != null) inst.removeModifier(en.getKey());
+        }
+    }
+
+    /** 손에 쥐거나 입은 장비가 바뀌면 곧바로 (1초 점검을 기다리지 않고). */
+    @SubscribeEvent
+    public static void onEquipment(LivingEquipmentChangeEvent e) {
+        try {
+            onEquipment$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LoanGear.onEquipment", rtshop$t);
+        }
+    }
+
+    private static void onEquipment$safe(LivingEquipmentChangeEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer) return;
+        if (!is(e.getFrom()) && !is(e.getTo()) && !APPLIED.containsKey(p.getUUID())) return;
+        compensate(p);
+    }
+
+    @SubscribeEvent
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
+        try {
+            onLogout$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("LoanGear.onLogout", rtshop$t);
+        }
+    }
+
+    private static void onLogout$safe(PlayerEvent.PlayerLoggedOutEvent e) {
+        APPLIED.remove(e.getEntity().getUUID());
     }
 
     // ------------------------------------------------------------------ 퀘스트 창의 한 줄
