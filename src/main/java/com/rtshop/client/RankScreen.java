@@ -130,7 +130,21 @@ public class RankScreen extends Screen {
     }
 
     private int btnX() {
-        return fx + W - 118;
+        return fx + W - 14 - btnW();
+    }
+
+    /** 3.96.0: 받기 단추의 폭 — 종합 뽑기권도 받을 때는 글이 길어진다. */
+    private int btnW() {
+        String l = claimLabel();
+        return l.isEmpty() || font == null ? 104 : Math.max(104, Math.min(W - 40, font.width(l) + 12));
+    }
+
+    private String claimLabel() {
+        if (data == null) return "";
+        long pending = data.get("pending").getAsLong();
+        int t = data.has("pendingTickets") ? data.get("pendingTickets").getAsInt() : 0;
+        return t > 0 ? Component.translatable("rtshop.rank.claim_tickets", Ui.num(pending), t).getString()
+                : Component.translatable("rtshop.rank.claim", Ui.num(pending)).getString();
     }
 
     @Override
@@ -203,8 +217,12 @@ public class RankScreen extends Screen {
         g.drawString(font, Ui.clip(font, mine, dw - 16), dx + 8, by + 5, Ui.C_INK, false);
         StringBuilder rw = new StringBuilder(Component.translatable("rtshop.rank.rewards").getString());
         JsonArray rewards = c.getAsJsonArray("rewards");
-        for (int i = 0; i < rewards.size(); i++) rw.append(i == 0 ? " " : " · ").append(i + 1).append(Component.translatable("rtshop.rank.place").getString())
-                .append(" ").append(Ui.num(rewards.get(i).getAsLong())).append(" G");
+        int firstTickets = data.has("firstTickets") ? data.get("firstTickets").getAsInt() : 0;
+        for (int i = 0; i < rewards.size(); i++) {
+            rw.append(i == 0 ? " " : " · ").append(i + 1).append(Component.translatable("rtshop.rank.place").getString())
+                    .append(" ").append(Ui.num(rewards.get(i).getAsLong())).append(" G");
+            if (i == 0 && firstTickets > 0) rw.append(Component.translatable("rtshop.rank.first_tickets", firstTickets).getString());   // 3.96.0
+        }
         if (editing) {
             // 3.75.0 (W-6): 1 · 2 · 3위 칸과 [이 종목] / [전 종목] [취소]
             g.fill(dx + 6, by + 2, dx + dw - 6, by + 14, Ui.C_PARCH);
@@ -219,9 +237,10 @@ public class RankScreen extends Screen {
         Ui.scaledText(g, font, Ui.clip(font, rw.toString(), (int) ((dw - 16 - (op() ? 16 : 0)) / 0.8F)), dx + 8, by + 17, 0.8F, Ui.C_INK_SOFT, false);
         if (op()) Ui.button(g, font, dx + dw - 22, by + 14, 14, 12, "✎", Ui.inside(mx, my, dx + dw - 22, by + 14, 14, 12), true);
         long pending = data.get("pending").getAsLong();
-        if (pending > 0) {
-            String label = Component.translatable("rtshop.rank.claim", Ui.num(pending)).getString();
-            Ui.button(g, font, btnX(), by + 26, 104, 14, label, Ui.inside(mx, my, btnX(), by + 26, 104, 14), true);
+        int pendingTickets = data.has("pendingTickets") ? data.get("pendingTickets").getAsInt() : 0;
+        if (pending > 0 || pendingTickets > 0) {
+            String label = claimLabel();
+            Ui.button(g, font, btnX(), by + 26, btnW(), 14, label, Ui.inside(mx, my, btnX(), by + 26, btnW(), 14), true);
         } else {
             Ui.scaledText(g, font, Component.translatable("rtshop.rank.claim_hint").getString(), dx + 8, by + 29, 0.8F, Ui.C_INK_SOFT, false);
         }
@@ -274,7 +293,7 @@ public class RankScreen extends Screen {
             rebuildWidgets();
             return true;
         }
-        if (data.get("pending").getAsLong() > 0 && Ui.inside(mx, my, btnX(), by + 26, 104, 14)) {
+        if ((data.get("pending").getAsLong() > 0 || (data.has("pendingTickets") && data.get("pendingTickets").getAsInt() > 0)) && Ui.inside(mx, my, btnX(), by + 26, btnW(), 14)) {
             click();
             claim();
             return true;

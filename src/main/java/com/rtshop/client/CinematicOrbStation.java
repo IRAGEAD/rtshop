@@ -405,6 +405,10 @@ public final class CinematicOrbStation extends AddonMenuStation<MagicMenu> {
             fx.skip();
             return true;
         }
+        if ((key == 49 || key == 50) && ritualTime() < 0.0 && EnchLocks.toggle(key - 49)) {   // 3.96.0: 인챈트 두 칸 — 1 · 2 키로 칸 고정
+            sound(SoundEvents.AMETHYST_BLOCK_CHIME, 0.8f, EnchLocks.locked(key - 49) ? 1.4f : 0.9f);
+            return true;
+        }
         return false;
     }
 
@@ -415,7 +419,7 @@ public final class CinematicOrbStation extends AddonMenuStation<MagicMenu> {
         burstDone = false;
         waiting = null;
         if (t == Target.REROLL) {
-            ShopNet.CHANNEL.sendToServer(new MagicActionPacket(MagicActionPacket.REROLL, ""));
+            ShopNet.CHANNEL.sendToServer(new MagicActionPacket(MagicActionPacket.REROLL, EnchLocks.arg()));
         } else {
             JsonObject a = new JsonObject();
             a.addProperty("mode", mode());
@@ -782,6 +786,10 @@ public final class CinematicOrbStation extends AddonMenuStation<MagicMenu> {
                     lines.add(Component.translatable("rtshop.magic.reroll_hold").withStyle(ChatFormatting.RED));
                 } else if (!held) {
                     lines.add(Component.translatable("rtshop.magic.reroll_bad_item").withStyle(ChatFormatting.RED));
+                } else if (EnchLocks.two()) {   // 3.96.0: 인챈트 두 칸 — 칸마다 고정 (1 · 2 키)
+                    lines.add(Component.literal(EnchLocks.line(Component.translatable("rtshop.magic.enchant2_lock").getString(),
+                            Component.translatable("rtshop.magic.enchant2_empty").getString())).withStyle(ChatFormatting.LIGHT_PURPLE));
+                    lines.add(Component.translatable("rtshop.magic.enchant2_hint").withStyle(ChatFormatting.GRAY));
                 } else {
                     lines.add(Component.translatable("rtshop.magic.reroll_desc").withStyle(ChatFormatting.GRAY));
                 }

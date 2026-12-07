@@ -201,7 +201,7 @@ public final class TravelMerchant {
     public static Component refusal(ServerPlayer p) {
         Config c = config();
         if (!c.enabled || !ShopServer.ready(ID)) return Component.translatable("rtshop.traveler.off");
-        if (com.rtshop.rules.TownSpawn.inTown(p)) return Component.translatable("rtshop.traveler.in_town");
+        if (!ignoreTownForTest && com.rtshop.rules.TownSpawn.inTown(p)) return Component.translatable("rtshop.traveler.in_town");
         try {
             if (com.rtshop.raid.Raid.inArena(p) || p.level().dimension() == com.rtshop.story.StoryArena.DIM) {
                 return Component.translatable("rtshop.traveler.in_arena");
@@ -315,6 +315,13 @@ public final class TravelMerchant {
     }
 
     private static int tick;
+    /** 점검용: 마을 안이어도 부를 수 있게 (점검 세계의 자리가 마을 안일 수 있다). */
+    public static boolean ignoreTownForTest;
+
+    /** 점검용: 시간이 다 된 상인을 바로 치운다 (틱을 기다리지 않고). */
+    public static void sweepForTest(MinecraftServer server) {
+        sweep(server);
+    }
 
     @SubscribeEvent
     public static void onTick(TickEvent.ServerTickEvent event) {
@@ -327,7 +334,10 @@ public final class TravelMerchant {
 
     private static void onTick$safe(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || ++tick % 20 != 0 || ACTIVE.isEmpty()) return;
-        MinecraftServer server = event.getServer();
+        sweep(event.getServer());
+    }
+
+    private static void sweep(MinecraftServer server) {
         for (Iterator<Map.Entry<UUID, Active>> it = ACTIVE.entrySet().iterator(); it.hasNext(); ) {
             Map.Entry<UUID, Active> me = it.next();
             Active a = me.getValue();

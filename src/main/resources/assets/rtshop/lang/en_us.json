@@ -2394,5 +2394,20 @@
   "rtshop.rank.claim_tickets": "Claim %s G + %s Grand Ticket(s)",
   "rtshop.rank.claimed_tickets": "You collected %s G and %s Grand Gacha Ticket(s) of weekly ranking rewards.",
   "rtshop.rank.pending_tickets": "You have %s G and %s Grand Gacha Ticket(s) of weekly ranking rewards waiting. Collect them from the ranking clerk.",
-  "rtshop.rank.first_tickets": " + %s Grand Ticket(s)"
+  "rtshop.rank.first_tickets": " + %s Grand Ticket(s)",
+  "rtshop.magic.enchant2_lock": "Locked",
+  "rtshop.magic.enchant2_empty": "(empty)",
+  "rtshop.magic.enchant2_hint": "Two enchant slots · keys 1 · 2: lock that slot (locked slots stay, the rest is rerolled)",
+  "rtshop.magic.enchant2_all_locked": "Both slots are locked, so there is nothing to reroll. Unlock one.",
+  "rtshop.enchant2.added": "Opened two enchant slots for %s (until removed).",
+  "rtshop.enchant2.added_days": "Opened two enchant slots for %s (%s days).",
+  "rtshop.enchant2.removed": "Removed two enchant slots from %s (enchantments already on items stay).",
+  "rtshop.enchant2.not_listed": "%s is not on the two-slot list.",
+  "rtshop.enchant2.none": "Nobody has two enchant slots.",
+  "rtshop.enchant2.row_forever": "%s — until removed",
+  "rtshop.enchant2.row_until": "%s — until %s",
+  "rtshop.enchant2.row_over": "%s — ended %s",
+  "rtshop.enchant2.granted": "Your rune altar rerolls now have two enchant slots. Lock a slot with keys 1 · 2 and reroll only the other.",
+  "rtshop.enchant2.granted_days": "For %s days your rune altar rerolls have two enchant slots. Lock a slot with keys 1 · 2 and reroll only the other.",
+  "rtshop.enchant2.revoked_you": "Your two enchant slots have ended. Enchantments already on items stay."
 }

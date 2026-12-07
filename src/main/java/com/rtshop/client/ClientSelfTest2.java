@@ -2277,7 +2277,7 @@ final class ClientSelfTest2 {
             shot(mc, "127d_rank_rewards_edit");
             mc.setScreen(null);
             onServer(mc, sp -> {
-                com.rtshop.rank.Ranks.setRewards("all", 20000, 10000, 5000);
+                com.rtshop.rank.Ranks.setRewards("all", com.rtshop.rank.Ranks.REWARDS[0], com.rtshop.rank.Ranks.REWARDS[1], com.rtshop.rank.Ranks.REWARDS[2]);   // 3.96.0 기본값으로 되돌림
                 com.rtshop.rank.Ranks.resetForTest(sp);
             });
             com.rtshop.rank.Ranks.testAnywhere = false;
@@ -3977,8 +3977,6 @@ final class ClientSelfTest2 {
             o.add("invite", inv);
         }
         return o.toString();
-        // 3.96.0 (SH-1 · SH-2): 낮은 방에서 카메라가 옮겨 가는 순간의 하늘빛 프레임 (대화 카메라 · 보스 등장 · 작업대 장면) — 셰이더 없이
-        for (java.util.function.Consumer<Minecraft> c : ClientCamTest.steps("plain")) add(c::accept);
     }
 
     /** Epic Fight 가 이 아이템에 쓰는 렌더러 (Avalon mesh_item 이면 메쉬가 실제로 읽혔는지도). */
@@ -4017,5 +4015,11 @@ final class ClientSelfTest2 {
         } catch (Throwable t) {
             return "ERR " + t;
         }
+    }
+
+    // 3.96.0 (SH-1 · SH-2): 낮은 방에서 카메라가 옮겨 가는 순간의 하늘빛 프레임 (대화 카메라 · 보스 등장 · 작업대 장면) · 초상 · 만화 칸 — 셰이더 없이.
+    // 위의 걸음들 다음에 붙는다 (정적 초기화는 적힌 차례로 돈다).
+    static {
+        for (java.util.function.Consumer<Minecraft> c : ClientCamTest.steps("plain")) add(c::accept);
     }
 }

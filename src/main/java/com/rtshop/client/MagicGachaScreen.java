@@ -61,6 +61,7 @@ public class MagicGachaScreen extends Screen {
         super(Component.translatable("rtshop.magic.title"));
         this.data = data;
         GachaScreen.readGrades(data, "gradeDefs");
+        EnchLocks.view(data);   // 3.96.0: 인챈트 두 칸
     }
 
     // ------------------------------------------------------------------ 데이터
@@ -68,6 +69,7 @@ public class MagicGachaScreen extends Screen {
     public void update(JsonObject o, boolean result) {
         this.data = o;
         GachaScreen.readGrades(o, "gradeDefs");
+        EnchLocks.view(o);
         if (result) {
             List<MagicFx.Card> cards = cardsOf(o);
             if (o.has("reroll")) {
@@ -287,7 +289,7 @@ public class MagicGachaScreen extends Screen {
     }
 
     private void reroll() {
-        ShopNet.CHANNEL.sendToServer(new MagicActionPacket(MagicActionPacket.REROLL, ""));
+        ShopNet.CHANNEL.sendToServer(new MagicActionPacket(MagicActionPacket.REROLL, EnchLocks.arg()));
     }
 
     /** 창 크기 배율(화면 설정)에 맞춰 자리를 잡는다. */
@@ -857,11 +859,14 @@ public class MagicGachaScreen extends Screen {
             var ench = net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantments(s);
             String now = ench.isEmpty() ? tr("rtshop.magic.no_enchant")
                     : String.join(", ", ench.entrySet().stream().map(en -> en.getKey().getFullname(en.getValue()).getString()).toList());
-            if (ok) txt(g, clipF(tr("rtshop.magic.current", now), w), x, y + 11, 0xFFC8B8F0);
+            if (ok && EnchLocks.two()) txt(g, clipF(EnchLocks.line(tr("rtshop.magic.enchant2_lock"), tr("rtshop.magic.enchant2_empty")), w), x, y + 11, 0xFFC8B8F0);   // 3.96.0
+            else if (ok) txt(g, clipF(tr("rtshop.magic.current", now), w), x, y + 11, 0xFFC8B8F0);
             else txt(g, clipF(tr("rtshop.magic.reroll_bad_item"), w), x, y + 11, 0xFFFF9080);
         }
         if (!rerollText.isEmpty()) {
             txt(g, clipF(rerollFailed ? rerollText : tr("rtshop.magic.reroll_got", rerollText), w), x, y + 22, rerollFailed ? C_FAIL : GachaColors.argb(rerollGrade));
+        } else if (EnchLocks.two() && !s.isEmpty() && ok) {
+            txt(g, clipF(tr("rtshop.magic.enchant2_hint"), w), x, y + 22, C_DIM);
         }
         int hy = y + 36;
         txt(g, clipF(tr("rtshop.magic.odds_of", tr("rtshop.magic.tab.reroll")), w), x, hy, C_TEXT);
@@ -944,6 +949,10 @@ public class MagicGachaScreen extends Screen {
     public boolean keyPressed(int key, int scan, int mods) {
         if (fx.active() && key != 256) {
             fx.skip();
+            return true;
+        }
+        if ((key == 49 || key == 50) && EnchLocks.toggle(key - 49)) {   // 3.96.0: 인챈트 두 칸 — 1 · 2 키로 칸 고정
+            if (minecraft != null) minecraft.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.2F));
             return true;
         }
         if (settings != null && key == 256) {

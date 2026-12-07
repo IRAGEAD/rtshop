@@ -102,6 +102,7 @@ public final class Ranks {
 
     public static class Config {
         public String _help = "기록·주간 순위·칭호. categories: 종목을 끄려면 false. rewards: 주간 1·2·3위 보상 Gold (종목마다 같다, categoryRewards 로 종목별로 따로). "
+                + "firstTickets: 종목마다 1위에게 더 주는 종합 뽑기권 장 수 (3.96.0, 0 = 주지 않음 · 확률은 gacha.json 의 grand). "
                 + "rewardNeedsOthers: 그 자리 아래에 이만큼의 사람이 있어야 보상 (기본 1 = 경쟁자가 있는 자리만, 0 = 늘 줌). "
                 + "resetDay 1=월 … 7=일, resetHour 0~23 (서버 컴퓨터 시간). titles: need = 그 종목의 평생 기록, effect = mob_damage·boss_damage(%) · sell_bonus·buy_discount(%) · "
                 + "death_keep(죽을 때 잃는 Gold 감소 %) · quest_gold·bounty_gold(%) · max_health(체력). 직접 고쳤으면 \"edited\": true.";
@@ -115,7 +116,11 @@ public final class Ranks {
         public boolean countSpawnerMobs = false;
         public boolean weekTitles = true;
         public Map<String, Boolean> categories = new LinkedHashMap<>();
-        public long[] rewards = {20000, 10000, 5000};
+        public long[] rewards = REWARDS.clone();
+        /** 3.96.0 (FB-1 메모 13, 사용자 12-07 「보상 크기는 네 추천대로」): 종목마다 1위에게 더 주는 종합 뽑기권. */
+        public int firstTickets = 1;
+        /** 3.96.0: 보상 값을 한 번 새 기본값으로 바꿨는가 (2 = 바꿈). 운영자가 고친 값도 한 번은 새 값으로 (전 파일은 backup). */
+        public int rewardsVersion = 0;
         /**
          * 3.79 (밸런스 검토): 그 자리 아래에 이만큼의 사람이 순위에 있어야 그 자리의 보상이 나간다 (기본 1 = 경쟁자가 있는 자리만).
          * 사람이 적은 서버에서 혼자 오른 1위 · 경쟁 없는 자리에 매주 보상이 그냥 나가던 것(혼자면 8종목 × 2만 = 16만 G)을 막는다. 0 = 예전처럼 늘 줌.
@@ -158,6 +163,9 @@ public final class Ranks {
     }
 
     public static final int VERSION = 1;
+    /** 3.96.0: 주간 1 · 2 · 3위 보상 Gold (전: 20,000 · 10,000 · 5,000). 1위는 종합 뽑기권도 (firstTickets). */
+    public static final long[] REWARDS = {50000, 25000, 10000};
+    public static final int REWARDS_VERSION = 2;
     private static Config config;
     private static boolean needsWrite379;
 
@@ -228,8 +236,28 @@ public final class Ranks {
             c.rewardNeedsOthers = Math.max(0, c.rewardNeedsOthers);
             if (c.categories == null) c.categories = new LinkedHashMap<>();
             for (String cat : CATS) if (!c.categories.containsKey(cat)) { c.categories.put(cat, true); write = true; }
-            if (c.rewards == null) c.rewards = new long[]{20000, 10000, 5000};
+            if (c.rewards == null) c.rewards = REWARDS.clone();
             if (c.categoryRewards == null) c.categoryRewards = new LinkedHashMap<>();
+            if (c.rewardsVersion < REWARDS_VERSION) {
+                // 3.96.0 (FB-1 메모 13): 주간 보상을 한 번 새 값으로 — 따로 고친 값도 (EC-2 와 같게, 전 파일은 backup 으로)
+                if (Files.exists(f)) {
+                    try {
+                        Path bak = f.getParent().resolve("backup").resolve("ranks_before_3.96.0_" + System.currentTimeMillis() + ".json");
+                        Files.createDirectories(bak.getParent());
+                        Files.copy(f, bak);
+                    } catch (Exception e) {
+                        RtShop.LOGGER.warn("[rtshop] ranks.json 을 backup 하지 못했습니다: {}", e.toString());
+                    }
+                    RtShop.LOGGER.info("[rtshop] 주간 순위 보상을 새 값으로 바꿉니다: {} → {} (1위는 종합 뽑기권 {}장도)", java.util.Arrays.toString(c.rewards),
+                            java.util.Arrays.toString(REWARDS), 1);
+                }
+                c.rewards = REWARDS.clone();
+                c.categoryRewards.clear();
+                c.firstTickets = 1;
+                c.rewardsVersion = REWARDS_VERSION;
+                write = true;
+            }
+            c.firstTickets = Math.max(0, Math.min(64, c.firstTickets));
             if (c.boardCategories == null || c.boardCategories.isEmpty()) c.boardCategories = new ArrayList<>(List.of(EARNED, KILLS, BOSSES));
             c.boardSeconds = Math.max(3, Math.min(600, c.boardSeconds));
             if (c.titles == null || c.titles.isEmpty() || (!c.edited && c.version < VERSION)) {
@@ -312,6 +340,8 @@ public final class Ranks {
         public final List<String> effects = new ArrayList<>();
         public String show = "";
         public long pendingGold;
+        /** 3.96.0: 받지 않은 종합 뽑기권 (1위 보상). */
+        public int pendingTickets;
         public final List<String> pendingNotes = new ArrayList<>();
         /** 지난주에 1위를 한 종목들 (이번 주 동안 「이번 주의 …」 칭호를 쓸 수 있다). */
         public final List<String> weekWon = new ArrayList<>();
@@ -353,6 +383,7 @@ public final class Ranks {
                 for (Tag e : c.getList("effects", Tag.TAG_STRING)) r.effects.add(e.getAsString());
                 r.show = c.getString("show");
                 r.pendingGold = c.getLong("pending");
+                r.pendingTickets = c.getInt("tickets");
                 for (Tag e : c.getList("notes", Tag.TAG_STRING)) r.pendingNotes.add(e.getAsString());
                 for (Tag e : c.getList("won", Tag.TAG_STRING)) r.weekWon.add(e.getAsString());
                 d.recs.put(c.getUUID("id"), r);
@@ -392,6 +423,7 @@ public final class Ranks {
                 c.put("effects", ef);
                 c.putString("show", r.show);
                 c.putLong("pending", r.pendingGold);
+                if (r.pendingTickets > 0) c.putInt("tickets", r.pendingTickets);
                 c.put("notes", notes);
                 c.put("won", won);
                 ps.add(c);
@@ -694,6 +726,11 @@ public final class Ranks {
                     r.pendingNotes.add(cat + ":" + (i + 1) + ":" + rw[i]);
                     while (r.pendingNotes.size() > 40) r.pendingNotes.remove(0);
                 }
+                if (i == 0 && contested && c.firstTickets > 0) {   // 3.96.0: 1위는 종합 뽑기권도
+                    r.pendingTickets += c.firstTickets;
+                    r.pendingNotes.add(cat + ":1:ticket" + c.firstTickets);
+                    while (r.pendingNotes.size() > 40) r.pendingNotes.remove(0);
+                }
                 if (i == 0) r.weekWon.add(cat);
             }
             if (!rows.isEmpty()) lines.add(cat + ":" + rows.get(0).name);
@@ -717,22 +754,39 @@ public final class Ranks {
 
     static void remind(ServerPlayer p) {
         Rec r = data(p.server).recs.get(p.getUUID());
-        if (r != null && r.pendingGold > 0) {
+        if (r != null && r.pendingTickets > 0) {
+            com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.rank.pending_tickets", String.format("%,d", r.pendingGold), r.pendingTickets).withStyle(ChatFormatting.GREEN));
+        } else if (r != null && r.pendingGold > 0) {
             com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.rank.pending", String.format("%,d", r.pendingGold)).withStyle(ChatFormatting.GREEN));
         }
     }
 
-    /** 맡겨 둔 주간 보상을 받는다. 받은 Gold. */
+    /** 점검용: 마지막 claim 에서 받은 종합 뽑기권 수. */
+    public static int lastTicketsForTest;
+
+    /** 맡겨 둔 주간 보상을 받는다. 받은 Gold (종합 뽑기권만 받았으면 0 — lastTicketsForTest). */
     public static long claim(ServerPlayer p) {
         Rec r = rec(p);
         long g = r.pendingGold;
-        if (g <= 0) return 0;
+        int tickets = r.pendingTickets;
+        lastTicketsForTest = 0;
+        if (g <= 0 && tickets <= 0) return 0;
         r.pendingGold = 0;
+        r.pendingTickets = 0;
         r.pendingNotes.clear();
         data(p.server).setDirty();
-        Economy.addWallet(p, g);
-        com.rtshop.stats.IncomeStats.add(p, "title", g);
-        com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.rank.claimed", String.format("%,d", g)).withStyle(ChatFormatting.GOLD));
+        if (g > 0) {
+            Economy.addWallet(p, g);
+            com.rtshop.stats.IncomeStats.add(p, "title", g);
+        }
+        if (tickets > 0) {   // 3.96.0: 종합 뽑기권 (가방이 차 있으면 발밑에)
+            net.minecraft.world.item.ItemStack t = new net.minecraft.world.item.ItemStack(com.rtshop.item.ModItems.GACHA_TICKET_GRAND.get(), tickets);
+            if (!p.getInventory().add(t)) p.drop(t, false);
+            lastTicketsForTest = tickets;
+            com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.rank.claimed_tickets", String.format("%,d", g), tickets).withStyle(ChatFormatting.GOLD));
+        } else {
+            com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.rank.claimed", String.format("%,d", g)).withStyle(ChatFormatting.GOLD));
+        }
         p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.7F, 1.0F);
         return g;
     }
@@ -826,6 +880,8 @@ public final class Ranks {
         JsonObject out = new JsonObject();
         out.addProperty("resetIn", Weekly.untilReset(Weekly.now(), c.resetDay, c.resetHour) / 1000L);
         out.addProperty("pending", me.pendingGold);
+        out.addProperty("pendingTickets", me.pendingTickets);   // 3.96.0
+        out.addProperty("firstTickets", c.firstTickets);
         if (com.rtshop.util.Perm.op(p)) out.addProperty("op", true);   // 3.75.0 (W-6): 보상 고치기 단추
         JsonArray cats = new JsonArray();
         for (String cat : CATS) {
@@ -944,7 +1000,7 @@ public final class Ranks {
                         .then(Commands.literal("claim").executes(ctx -> {
                             ServerPlayer p = ctx.getSource().getPlayerOrException();
                             if (!near(p, NPC_RANKS)) return fail(p, "rtshop.rank.need_npc");
-                            if (claim(p) <= 0) fail(p, "rtshop.rank.nothing");
+                            if (claim(p) <= 0 && lastTicketsForTest <= 0) fail(p, "rtshop.rank.nothing");
                             openRanks(p);
                             return 1;
                         }))

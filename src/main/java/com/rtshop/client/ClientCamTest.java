@@ -39,6 +39,7 @@ final class ClientCamTest {
     private static volatile BlockPos room, table, home;
     private static volatile int villager = -1, zombie = -1;
     private static int talkReturns;
+    private static long portraits;
     private static Marker control;
     /** 방 안에서는 하늘이 보이지 않는다: 이보다 많으면 「하늘빛 프레임」. */
     static final double FLASH = 0.30;
@@ -183,6 +184,63 @@ final class ClientCamTest {
             boolean back = mc.getCameraEntity() == mc.player && !TalkCam.active() && TalkCam.returnsForTest > talkReturns;
             check("3.96.0 SH-1 " + tag + ": closing the talk eases the camera back to the player's eyes without a sky frame",
                     back && noFlash(tag + "_talkcam_back"), "back=" + back + " returns=" + (TalkCam.returnsForTest - talkReturns) + " · " + FlashWatch.text(tag + "_talkcam_back"));
+            waitTicks(10);
+        });
+        // 3-1. 「나 · 만화 칸」: 모습이 있는 사람 셋이 말하는 장면 + 내 대답 (카메라 없이 칸으로)
+        out.add(mc -> {
+            JsonObject o = new JsonObject();
+            o.addProperty("npc", "camtest");
+            o.addProperty("entity", villager);
+            o.addProperty("name", "에르윈");
+            o.addProperty("mode", "scene");
+            JsonArray lines = new JsonArray();
+            lines.add("에르윈: 둘 다 들었지? 이번엔 셋이 함께 간다.");
+            lines.add("아델: 기록은 내가 맡을게요.");
+            lines.add("브람: 길은 내가 연다.");
+            lines.add("▷ 알겠어요. 제가 앞장설게요.");
+            o.add("lines", lines);
+            o.add("topics", new JsonArray());
+            o.addProperty("look", "erwin");
+            JsonArray looks = new JsonArray();
+            for (String[] l : new String[][]{{"아델", "adel"}, {"브람", "bram"}}) {
+                JsonArray pair = new JsonArray();
+                pair.add(l[0]);
+                pair.add(l[1]);
+                looks.add(pair);
+            }
+            o.add("looks", looks);
+            portraits = NpcLookClient.portraitsForTest;
+            DialogueScreen.open(o);
+            waitTicks(20);
+        });
+        out.add(mc -> {
+            boolean panels = mc.screen instanceof DialogueScreen ds && ds.stageModeForTest() == TalkStage.PANELS && !TalkCam.active();
+            long drawn = NpcLookClient.portraitsForTest - portraits;
+            check("3.96.0 FB-1 " + tag + ": a scene where several people speak is shown as comic panels (one person a panel, the speaker brighter), not the talk camera",
+                    panels && drawn > 0 && TalkStage.panelsDrawnForTest > 0, "panels=" + panels + " portraits drawn " + drawn + " · cast " + TalkStage.lastCastForTest);
+            shot(mc, "158_" + tag + "_panels");
+            mc.setScreen(null);
+            // 「가 · 초상」: 멀리서 하는 보고
+            JsonObject o = new JsonObject();
+            o.addProperty("npc", "camtest");
+            o.addProperty("entity", -2);
+            o.addProperty("name", "에르윈");
+            o.addProperty("mode", "talk");
+            o.addProperty("greet", "먼 길이었군. 보고를 듣겠네.");
+            o.add("topics", new JsonArray());
+            o.addProperty("look", "erwin");
+            o.addProperty("remote", true);
+            portraits = NpcLookClient.portraitsForTest;
+            DialogueScreen.open(o);
+            waitTicks(20);
+        });
+        out.add(mc -> {
+            boolean portrait = mc.screen instanceof DialogueScreen ds && ds.stageModeForTest() == TalkStage.PORTRAIT && !TalkCam.active();
+            long drawn = NpcLookClient.portraitsForTest - portraits;
+            check("3.96.0 FB-1 " + tag + ": a report from afar shows the speaker's front portrait above the box (no camera)",
+                    portrait && drawn > 0, "portrait=" + portrait + " drawn " + drawn);
+            shot(mc, "158_" + tag + "_portrait");
+            mc.setScreen(null);
             waitTicks(10);
         });
         // 4. 보스 등장 카메라 (동쪽의 좀비)

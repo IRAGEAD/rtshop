@@ -203,6 +203,11 @@ public final class MagicGacha {
         o.add("enchantChances", enchantChances(c, held));
         o.addProperty("held", held.isEmpty() ? "" : String.valueOf(ForgeRegistries.ITEMS.getKey(held.getItem())));
         o.addProperty("heldOk", rerollable(c, held));
+        // 3.96.0 (FB-1 메모 14): OP 가 지정한 사람은 인챈트 두 칸 (칸마다 고정 — 1 · 2 키)
+        o.addProperty("enchSlots", Enchant2.has(p) ? 2 : 1);
+        JsonArray ae = new JsonArray();
+        if (!held.isEmpty()) EnchantmentHelper.getEnchantments(held).forEach((en, lv) -> ae.add(en.getFullname(lv).getString()));
+        o.add("altarEnch", ae);
         o.addProperty("canEdit", canEdit(p));
         o.add("gradeDefs", com.rtshop.gacha.GachaGrades.toJson()); // 화면이 등급의 이름·색·차례를 여기서 읽는다
         if (c.loadError != null) o.addProperty("error", c.loadError);
@@ -426,6 +431,14 @@ public final class MagicGacha {
      * 실패 칸이 나오면 주문서만 쓰이고 장비는 그대로이며 MagicConfig.FAIL_ENCH 를 돌려준다. 할 수 없었으면 null.
      */
     public static MagicConfig.Ench reroll(ServerPlayer p, ItemStack s, boolean needOrb) {
+        return reroll(p, s, needOrb, null);
+    }
+
+    /**
+     * 3.96.0 (FB-1 메모 14): locks = 고정할 칸 (지정한 사람만 두 칸, null 이면 고정 없음). 한 칸인 사람은 지금처럼 모두 지우고 하나.
+     * 두 칸: 고정한 칸은 그대로, 나머지 칸만 새로 — 같은 인챈트 · 함께 붙을 수 없는 인챈트는 고르지 않는다. 실패 칸이 나오면 주문서만 쓰이고 그대로.
+     */
+    public static MagicConfig.Ench reroll(ServerPlayer p, ItemStack s, boolean needOrb, boolean[] locks) {
         MagicConfig c = MagicConfig.get();
         if (needOrb && !near(p)) {
             fail(p, Component.translatable("rtshop.magic.need_orb"));
@@ -444,6 +457,14 @@ public final class MagicGacha {
             fail(p, Component.translatable("rtshop.gacha.no_ticket", new ItemStack(t).getHoverName(), c.rerollCost));
             return null;
         }
+        boolean two = Enchant2.has(p);
+        Map<Enchantment, Integer> before = EnchantmentHelper.getEnchantments(s);
+        List<Map.Entry<Enchantment, Integer>> cur = new ArrayList<>(before.entrySet());
+        boolean[] lk = {two && locks != null && locks.length > 0 && locks[0] && cur.size() > 0, two && locks != null && locks.length > 1 && locks[1] && cur.size() > 1};
+        if (lk[0] && lk[1]) {
+            fail(p, Component.translatable("rtshop.magic.enchant2_all_locked"));
+            return null;
+        }
         MagicConfig.Ench e = rollEnchant(c, s, p.getRandom());
         if (e == null) {
             fail(p, Component.translatable("rtshop.magic.reroll_bad_item"));
@@ -451,10 +472,41 @@ public final class MagicGacha {
         }
         take(p, t, c.rerollCost);
         boolean failed = e == MagicConfig.FAIL_ENCH;
-        Map<Enchantment, Integer> before = EnchantmentHelper.getEnchantments(s);
+        List<MagicConfig.Ench> fresh = new ArrayList<>();
         if (!failed) {
             Map<Enchantment, Integer> now = new LinkedHashMap<>();
-            now.put(e.enchantment(), e.level);
+            if (!two) {
+                now.put(e.enchantment(), e.level);
+                fresh.add(e);
+            } else {
+                // 두 칸: 고정한 칸부터 정하고, 빈 칸은 그것과 겹치지 않고 함께 붙을 수 있는 것으로 (칸의 차례는 그대로)
+                Object[] slot = new Object[2];
+                for (int i = 0; i < 2; i++) if (lk[i]) slot[i] = cur.get(i);
+                MagicConfig.Ench next = e;
+                for (int i = 0; i < 2; i++) {
+                    if (slot[i] != null) continue;
+                    Enchantment other = slot[1 - i] instanceof Map.Entry<?, ?> me ? (Enchantment) me.getKey()
+                            : slot[1 - i] instanceof MagicConfig.Ench oe ? oe.enchantment() : null;
+                    MagicConfig.Ench pick = null;
+                    for (int tries = 0; tries < 40; tries++) {
+                        MagicConfig.Ench cand = tries == 0 && next != null ? next : rollEnchant(c, s, p.getRandom());
+                        if (cand == null || cand == MagicConfig.FAIL_ENCH || cand.enchantment() == null) continue;
+                        if (other != null && (cand.enchantment() == other || !cand.enchantment().isCompatibleWith(other))) continue;
+                        pick = cand;
+                        break;
+                    }
+                    next = null;
+                    if (pick != null) {
+                        slot[i] = pick;
+                        fresh.add(pick);
+                    }
+                }
+                for (Object o : slot) {
+                    if (o instanceof Map.Entry<?, ?> me) now.put((Enchantment) me.getKey(), (Integer) me.getValue());
+                    else if (o instanceof MagicConfig.Ench pe) now.put(pe.enchantment(), pe.level);
+                }
+                if (!fresh.isEmpty()) e = fresh.get(0);
+            }
             EnchantmentHelper.setEnchantments(now, s);
             if (p.containerMenu instanceof MagicMenu m) m.broadcastChanges();
         }
@@ -466,7 +518,18 @@ public final class MagicGacha {
             r.addProperty("name", "");
         } else {
             r = e.toJson();
-            r.addProperty("name", e.enchantment().getFullname(e.level).getString());
+            StringBuilder nm = new StringBuilder();
+            for (MagicConfig.Ench f : fresh.isEmpty() ? List.of(e) : fresh) {
+                if (nm.length() > 0) nm.append(" · ");
+                nm.append(f.enchantment().getFullname(f.level).getString());
+                if (GachaConfig.gradeIndex(f.grade) > GachaConfig.gradeIndex(r.get("grade").getAsString())) r.addProperty("grade", f.grade);
+            }
+            r.addProperty("name", nm.toString());
+            if (two) {
+                JsonArray now = new JsonArray();
+                EnchantmentHelper.getEnchantments(s).forEach((en, lv) -> now.add(en.getFullname(lv).getString()));
+                r.add("slots", now);
+            }
         }
         JsonArray old = new JsonArray();
         before.forEach((en, lv) -> old.add(en.getFullname(lv).getString()));
@@ -475,9 +538,11 @@ public final class MagicGacha {
         o.add("reroll", r);
         o.addProperty("mode", "reroll");
         send(p, MagicPacket.RESULT, o);
-        if (!failed && GachaConfig.gradeIndex("legendary") >= 0 && GachaConfig.gradeIndex(e.grade) >= GachaConfig.gradeIndex("legendary")) {
-            com.rtshop.notice.Notice.broadcast(p.server, Component.translatable("rtshop.magic.broadcast_enchant", p.getDisplayName(),
-                    e.enchantment().getFullname(e.level)).withStyle(ChatFormatting.LIGHT_PURPLE), false);
+        for (MagicConfig.Ench f : failed ? List.<MagicConfig.Ench>of() : fresh.isEmpty() ? List.of(e) : fresh) {
+            if (GachaConfig.gradeIndex("legendary") >= 0 && GachaConfig.gradeIndex(f.grade) >= GachaConfig.gradeIndex("legendary")) {
+                com.rtshop.notice.Notice.broadcast(p.server, Component.translatable("rtshop.magic.broadcast_enchant", p.getDisplayName(),
+                        f.enchantment().getFullname(f.level)).withStyle(ChatFormatting.LIGHT_PURPLE), false);
+            }
         }
         return e;
     }
@@ -532,7 +597,14 @@ public final class MagicGacha {
         switch (action) {
             case com.rtshop.net.MagicActionPacket.PULL -> pull(p, a.has("mode") ? a.get("mode").getAsString() : MagicConfig.MODE_RANDOM,
                     a.has("cat") ? a.get("cat").getAsString() : "", a.has("n") ? a.get("n").getAsInt() : 1, true);
-            case com.rtshop.net.MagicActionPacket.REROLL -> reroll(p, true);
+            case com.rtshop.net.MagicActionPacket.REROLL -> {
+                boolean[] lk = null;   // 3.96.0: 인챈트 두 칸의 고정 [1칸, 2칸]
+                if (a.has("lock") && a.get("lock").isJsonArray()) {
+                    JsonArray la = a.getAsJsonArray("lock");
+                    lk = new boolean[]{la.size() > 0 && la.get(0).getAsBoolean(), la.size() > 1 && la.get(1).getAsBoolean()};
+                }
+                reroll(p, altarItem(p), true, lk);
+            }
             case com.rtshop.net.MagicActionPacket.REFRESH -> send(p, MagicPacket.VIEW, view(p));
             case com.rtshop.net.MagicActionPacket.SHOP -> {
                 // 티켓은 티켓 상인에게서만 산다: 제단에서는 상점을 열지 않는다
