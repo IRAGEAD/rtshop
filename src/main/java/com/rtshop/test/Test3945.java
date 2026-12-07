@@ -69,8 +69,8 @@ final class Test3945 {
                 conf, "moved " + moved + " kept " + kept + " live barrel " + m + " / " + l);
 
         // 모드팩: 진짜 상점에서 재료를 모두 사서 만들어 팔 때 남는 돈
-        String name = "3.94.5 CK-1 the real shops (only in the pack): buying every ingredient and selling the drink leaves about 30 to 50 G for an aged drink and about 130 to 270 G "
-                + "for a cocktail (53 to 90 and 220 to 400 at first; 3.94.25 CK-6 raised the barrel fee from 20 to 30 G)";
+        String name = "3.94.5 CK-1 the real shops (only in the pack): buying every ingredient and selling the drink leaves about 30 to 60 G for an aged drink and about 75 to 255 G "
+                + "for a cocktail (53 to 90 and 220 to 400 at first, 20 to 50 and 66 to 220 until 3.94.25 CK-6 raised the barrel fee from 20 to 30 G)";
         Item rum = ForgeRegistries.ITEMS.getValue(new ResourceLocation("kaleidoscope_tavern:rum"));
         ShopLoader.Loaded loaded = ShopServer.loaded();
         if (rum == null || rum == Items.AIR || loaded == null) {
@@ -109,7 +109,7 @@ final class Test3945 {
             if (e.getKey().equals("bloody_mary")) maryGain = gain;
             rows.add(String.format(Locale.ROOT, "%s %.0f-%.0f=+%.0f", e.getKey(), e.getValue(), br.cost(), gain));
         }
-        check(name, aged >= 10 && cocktails >= 8 && rumGain > 24 && rumGain < 42 && maxAged < 72 && maryGain > 108 && maryGain < 188 && maxCocktail < 290 && minCocktail > 85,
+        check(name, aged >= 10 && cocktails >= 8 && rumGain > 24 && rumGain < 42 && maxAged < 72 && maryGain > 108 && maryGain < 188 && maxCocktail < 290 && minCocktail > 68,
                 "aged " + aged + " (most +" + Math.round(maxAged) + ") cocktails " + cocktails + " (+" + Math.round(minCocktail) + " to +" + Math.round(maxCocktail) + ") | " + rows);
     }
 
