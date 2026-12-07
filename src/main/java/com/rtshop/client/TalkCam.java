@@ -131,10 +131,14 @@ public final class TalkCam {
     @SubscribeEvent
     public static void onNameTag(net.minecraftforge.client.event.RenderNameTagEvent event) {
         try {
-            if (cam != null && event.getEntity() == Minecraft.getInstance().player) event.setResult(net.minecraftforge.eventbus.api.Event.Result.DENY);
+            onNameTag$safe(event);
         } catch (Throwable rtshop$t) {
             com.rtshop.util.Safe.report("TalkCam.onNameTag", rtshop$t);
         }
+    }
+
+    private static void onNameTag$safe(net.minecraftforge.client.event.RenderNameTagEvent event) {
+        if (cam != null && event.getEntity() == Minecraft.getInstance().player) event.setResult(net.minecraftforge.eventbus.api.Event.Result.DENY);
     }
 
     @SubscribeEvent
