@@ -910,7 +910,7 @@ final class ClientSelfTest2 {
             com.rtshop.quest.QuestView v = new com.rtshop.quest.QuestView("t395_q", "시험 의뢰", "", com.rtshop.quest.QuestView.AVAILABLE,
                     "탐험대장 로란: 첫 문장입니다. 둘째 문장입니다.\n셋째 문장입니다.", objs, 100, List.of(), List.of(), "탐험대장 로란", "", "요약입니다.", "공략 메모 첫 줄입니다.");
             com.rtshop.net.QuestOpenPacket pk = new com.rtshop.net.QuestOpenPacket("quest_captain", "탐험대장 로란", "", false, List.of(v), true,
-                    List.of(new String[]{"quest_order_elder", "수도회 장로 에르윈"}));
+                    List.<String[]>of(new String[]{"quest_order_elder", "수도회 장로 에르윈"}));
             mc.setScreen(new QuestTalkScreen(pk));
             waitTicks(6);
         });
