@@ -404,7 +404,7 @@ public final class Enhance {
     }
 
     public static boolean enhanceable(ItemStack s) {
-        return kind(s) != Kind.NONE;
+        return kind(s) != Kind.NONE && !com.rtshop.quest.LoanGear.is(s);   // 3.97.0: 대여 장비는 강화하지 않는다
     }
 
     // ------------------------------------------------------------------ 재료

@@ -631,6 +631,7 @@ public final class ShopServer {
         com.rtshop.story.StoryText.reload();
         com.rtshop.story.StorySystems.load();
         com.rtshop.story.BossNotes.reload();   // 3.95.0 (FB-1): 보스 공략 메모
+        com.rtshop.quest.LoanGear.reload();    // 3.97.0 (EC-4): 대여 장비 표
         com.rtshop.compat.SpellMana.load();
         com.rtshop.stats.ItemStats.load();
         com.rtshop.stats.ItemStats.syncAll(ctx.getSource().getServer());

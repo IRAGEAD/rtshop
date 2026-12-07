@@ -262,6 +262,9 @@ public final class PlayerShops {
                 if (like.getItem() instanceof net.minecraft.world.item.BlockItem bi && bi.getBlock() instanceof PlayerShopBlock) {
                     return Component.translatable("rtshop.pshop.no_shop_in_shop").withStyle(ChatFormatting.RED);
                 }
+                if (com.rtshop.quest.LoanGear.is(like)) {
+                    return Component.translatable("rtshop.loan.no_sell").withStyle(ChatFormatting.RED);   // 3.97.0: 대여 장비
+                }
                 long price = Math.max(1, a.get("price").getAsLong());
                 int want = Math.max(1, Math.min(PlayerShopBlockEntity.MAX_STOCK, a.get("n").getAsInt()));
                 for (PlayerShopBlockEntity.Listing l : be.listings) {

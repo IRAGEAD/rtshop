@@ -340,6 +340,7 @@ public final class MagicGacha {
     /** 이 장비에 인챈트를 다시 붙일 수 있는가. */
     public static boolean rerollable(MagicConfig c, ItemStack s) {
         if (s.isEmpty() || s.getCount() != 1 || s.is(net.minecraft.world.item.Items.ENCHANTED_BOOK) || s.is(net.minecraft.world.item.Items.BOOK)) return false;
+        if (com.rtshop.quest.LoanGear.is(s)) return false;   // 3.97.0: 대여 장비에는 인챈트를 붙이지 않는다
         Item it = s.getItem();
         boolean kind = (c.rerollKinds.contains("weapon") && (it instanceof SwordItem || it instanceof net.minecraft.world.item.AxeItem
                 || s.getAttributeModifiers(net.minecraft.world.entity.EquipmentSlot.MAINHAND).containsKey(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)))

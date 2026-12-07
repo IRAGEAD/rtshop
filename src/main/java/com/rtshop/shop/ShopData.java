@@ -185,6 +185,9 @@ public final class ShopData {
         if (s.isEmpty() || com.rtshop.gacha.Gacha.marked(s)) {
             return -1; // 뽑기로 얻은 물건은 상점에 팔 수 없다 (Gold → 뽑기 → 판매 로 돈이 불어나지 않게)
         }
+        if (com.rtshop.quest.LoanGear.is(s)) {
+            return -1; // 3.97.0: 대여 장비는 팔 수 없다
+        }
         int loose = -1;
         for (int i = 0; i < entries.size(); i++) {
             Entry e = entries.get(i);

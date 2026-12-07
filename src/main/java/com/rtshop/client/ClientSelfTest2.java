@@ -4022,4 +4022,24 @@ final class ClientSelfTest2 {
     static {
         for (java.util.function.Consumer<Minecraft> c : ClientCamTest.steps("plain")) add(c::accept);
     }
+
+    // 3.97.0 (EC-4): 대여 장비의 툴팁 · 보스 구역 밖에서 줄어든 능력치 (화면 쪽도 장비의 「약함」 표식으로 같은 값을 보인다)
+    static {
+        add(mc -> {
+            net.minecraft.world.item.ItemStack s = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.NETHERITE_SWORD);
+            net.minecraft.nbt.CompoundTag t = new net.minecraft.nbt.CompoundTag();
+            t.putString("q", "story_1_21");
+            t.putString("t", "검은 별");
+            t.putBoolean("w", true);
+            s.getOrCreateTag().put(com.rtshop.quest.LoanGear.TAG, t);
+            LoanTips.linesForTest = 0;
+            StringBuilder all = new StringBuilder();
+            for (net.minecraft.network.chat.Component c : s.getTooltipLines(mc.player, net.minecraft.world.item.TooltipFlag.NORMAL)) all.append(c.getString()).append(" | ");
+            double dmg = 0;
+            for (net.minecraft.world.entity.ai.attributes.AttributeModifier m : s.getAttributeModifiers(net.minecraft.world.entity.EquipmentSlot.MAINHAND)
+                    .get(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)) dmg += m.getAmount();
+            check("3.97.0 EC-4 a loaned weapon's tooltip names its quest and its strength now, and outside the boss zone the attack line shows the lowered value",
+                    all.indexOf("검은 별") >= 0 && LoanTips.linesForTest == 3 && dmg <= 5.0 + 1e-6, dmg + " · " + all);
+        });
+    }
 }

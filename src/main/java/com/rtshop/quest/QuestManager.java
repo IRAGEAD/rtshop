@@ -1137,12 +1137,12 @@ public final class QuestManager {
     public static int countItems(ServerPlayer p, String target) {
         long n = 0;
         for (ItemStack s : p.getInventory().items) {
-            if (itemMatches(s, target)) {
+            if (itemMatches(s, target) && !LoanGear.is(s)) {   // 3.97.0: 대여 장비는 납품하지 않는다
                 n += s.getCount();
             }
         }
         for (ItemStack s : p.getInventory().offhand) {
-            if (itemMatches(s, target)) {
+            if (itemMatches(s, target) && !LoanGear.is(s)) {
                 n += s.getCount();
             }
         }
@@ -1155,7 +1155,7 @@ public final class QuestManager {
             if (left <= 0) {
                 return;
             }
-            if (itemMatches(s, target)) {
+            if (itemMatches(s, target) && !LoanGear.is(s)) {
                 int t = Math.min(left, s.getCount());
                 s.shrink(t);
                 left -= t;
@@ -1165,7 +1165,7 @@ public final class QuestManager {
             if (left <= 0) {
                 return;
             }
-            if (itemMatches(s, target)) {
+            if (itemMatches(s, target) && !LoanGear.is(s)) {
                 int t = Math.min(left, s.getCount());
                 s.shrink(t);
                 left -= t;
@@ -1278,6 +1278,10 @@ public final class QuestManager {
         // 3.95.0 (FB-1): 건너뛸 때의 요약(메모 28) · 보스 공략 메모(메모 25)
         String summary = q.summary == null || q.summary.isEmpty() ? "" : com.rtshop.story.StoryText.t(p, q.summary);
         String note = state == QuestView.DONE ? "" : com.rtshop.story.BossNotes.forQuest(p, q);
+        if (state != QuestView.DONE) {
+            String loan = LoanGear.note(p, q, state != QuestView.AVAILABLE);   // 3.97.0: 대여 장비 안내
+            if (!loan.isEmpty()) note = note.isEmpty() ? loan : note + " " + loan;
+        }
         return new QuestView(q.id, com.rtshop.story.StoryText.t(p, q.title), com.rtshop.story.StoryText.t(p, q.chain), state,
                 com.rtshop.story.StoryText.t(p, text), objs, q.rewardGold, items, choices,
                 who == null || who.isEmpty() ? "" : com.rtshop.story.StoryText.t(p, npcName(who)), arena, summary, note);
@@ -1584,6 +1588,11 @@ public final class QuestManager {
         scene(p, q.sceneAccept);
         // 이미 조건을 채운 상태(방문 위치에 서 있음 등)를 바로 반영
         checkVisits(p);
+        try {
+            LoanGear.questStarted(p, q);   // 3.97.0 (EC-4): 장마다 큰 보스 퀘스트는 한 단계 위의 장비를 빌려준다
+        } catch (Throwable t) {
+            RtShop.LOGGER.warn("[rtshop] 대여 장비를 주지 못했습니다: {}", t.toString());
+        }
         return true;
     }
 
@@ -1597,6 +1606,11 @@ public final class QuestManager {
         try {
             com.rtshop.story.Spots.forgetQuest(p, q);
         } catch (Throwable ignored) {
+        }
+        try {
+            LoanGear.questEnded(p, questId, false);   // 3.97.0: 빌린 장비를 돌려받는다
+        } catch (Throwable t) {
+            RtShop.LOGGER.warn("[rtshop] 대여 장비를 거두지 못했습니다: {}", t.toString());
         }
         String jobId = jobOf(questId);
         if (jobId != null) {
@@ -1713,6 +1727,11 @@ public final class QuestManager {
         QuestData.get(p.server).dirty();
         giveRewards(p, q);
         com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.quest.completed", com.rtshop.story.StoryText.t(p, q.title)));
+        try {
+            LoanGear.questEnded(p, q.id, true);   // 3.97.0: 빌린 장비를 돌려받는다 (「장비 의뢰로 얻을 수 있다」)
+        } catch (Throwable t) {
+            RtShop.LOGGER.warn("[rtshop] 대여 장비를 거두지 못했습니다: {}", t.toString());
+        }
         scene(p, q.sceneDone);
         if (q.sceneDream != null) queueDream(p, q.sceneDream);
         try {

@@ -1,0 +1,7 @@
+START = 1341
+EN = [
+    # 1341-1343 3.97.0 (EC-4) 안내서: 「대여 장비」
+    "Loaned Gear",
+    "The biggest boss quest of each chapter lends you gear the moment you take it: Chapter 1 'The Black Star' (the Wither) · Chapter 2 'Until It Turns to Ash' (Ashlord) · Chapter 3 'Captain of the Frozen Sea' (Cornelia) · Chapter 4 'The Son Without a Name' (the Netherite Monstrosity) · the Finale 'Lord of Flame' (Ignis).\n\n· What you get: one piece of gear from the next chapter, for your combat job (a sword for the Swordsman · an axe for the Warrior · a shield or armour for the Tank · a bow for the Archer · a staff for the Mage). Without a combat job you get the Swordsman's.\n· It is at full strength only where you fight that boss: inside the Memory Gate fight, or near that boss (48 blocks). Elsewhere its attack and defence are about those of iron gear, and its other bonuses are switched off. Hover over it to see which it is right now.\n· Its name says 'Loaned' and it never wears out. It can't be dropped, put in a chest or crafting grid, sold, enhanced, enchanted, worked on an anvil or hung in a frame, and it is not lost when you fall.\n· It goes back when you finish or give up the quest. If you liked it, buy it from the Equipment Merchant, or earn it through the blacksmith's 'Gear Commissions' coming soon.",
+    "loan loaned borrowed gear lend boss quest wither ashlord cornelia netherite monstrosity ignis",
+]
