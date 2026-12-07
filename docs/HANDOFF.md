@@ -228,7 +228,9 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   + 장비를 줄 때 상점이 파는 모습 그대로 (`Commissions.stackFor` · `shopEntry` — 꾸밈 없는 품목이 없으면 꾸밈이 붙은 품목: 아이언 스펠북 마법검은 주문이 새겨진 채로 268,000 G 에 팔리는데
   3.98.0 은 꾸밈 없는 품목만 보고 공식 값으로 수수료를 매겨(트와일라잇 게일 4,620 G) 주문 없는 칼을 줄 뻔함 → 그 품목의 값 · 모습으로). 대여 장비(LoanGear.make)도 같은 것을 씀.
   시험: 1차 (run 47881000418, 3.97.0 · 3.98.0 포함) 기본 서버 ALL PASS (1360) · 모드 일부 (1388) · 모드팩 서버 (1482) · 모드팩 화면 (429) · 셰이더 (20) 모두 ALL PASS · 기본 화면 늘 나오는 5건.
-  그 뒤 위의 상점 품목 고침을 더해 다시 시험: (결과는 아래 줄에)
+  그 뒤 위의 상점 품목 고침을 더해 다시 시험 (run 47890519050): 기본 서버 ALL PASS (1361) · 모드 일부 · 모드팩 서버 (1483) · 셰이더 (20) ALL PASS · 기본 화면 늘 나오는 5건 ·
+  모드팩 화면은 첫 판 3건 (「진홍의 달」 · 이사벨 그리기 둘 — 가끔 떨어지는 항목) → 모드팩 job 만 다시 돌려 ALL PASS (429). 마법검: 268,000 G → 수수료 53,600 G, 주문 그대로.
+  **12-08 아침 배포: 3.99.0 (3.97.0 대여 장비 + 3.98.0 장비 의뢰 + 3.99.0 1~3장 묶음을 한 판으로)**.
 - **(12-08 새벽) 3.98.0 — EC-4 장비 의뢰 (대장장이 브람)** (worklist 「EC-4 답」, 작업 가지 v5-next78, 시험 Test398 · ClientSelfTest2 끝의 진열대 왕복, 계획 docs/plan_gear_1207.md 2절 · 고른 것 A 나 · B 20% · C 초안, 화면 시안 가).
   **shop/Commissions**: 묶음 `config/rtshop/commissions.json` (기본 rtshop_defaults/commissions.json — tools/gen_commissions.py, version 1 · feePct 20 · bundles[id · chapter · title{ko,en} · opens(퀘스트) ·
   groups[name · items] · lore{장비 → 브람의 말} · orders[quest · optional] · again[item(「가,나」) · count · mod · name]]). 판이 오르면 같은 id 묶음만 새 판으로 (운영자가 더한 묶음은 그대로).
