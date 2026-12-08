@@ -120,6 +120,8 @@ public class ArrowWheelScreen extends Screen {
             g.fill(x0, y0, x1, y1, sel ? 0xF0402C16 : 0xDC17120D);
             g.fill(x0, y0, x1, y0 + 1, sel ? 0x50FFF0C0 : 0x22FFFFFF);
             ArrowHud.item(g, c.icon(), px, py, sc, 1F);
+            float cd = Minecraft.getInstance().player == null ? 0F : Minecraft.getInstance().player.getCooldowns().getCooldownPercent(c.icon().getItem(), partial);
+            if (cd > 0F) g.fill(x0, y1 - Math.round(cd * (y1 - y0)), x1, y1, 0x70FFFFFF);   // 재사용 대기 (최초의 불꽃): 남은 만큼 흰 막
             String n = Integer.toString(c.count());
             int col = c.count() < 8 ? 0xFFFFA640 : 0xFFFFFFFF;
             g.pose().pushPose();

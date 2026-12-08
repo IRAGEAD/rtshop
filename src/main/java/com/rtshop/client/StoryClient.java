@@ -57,6 +57,11 @@ public final class StoryClient {
             }
         } else if (kind == StoryPacket.ARROW) {
             com.rtshop.arrow.ArrowPick.clientKey = json == null ? "" : json;   // 4.0.0: 서버에 저장된 고른 화살 (접속할 때)
+        } else if (kind == StoryPacket.FLAME) {
+            try {
+                FirstFlameFx.flash(Float.parseFloat(json));   // 4.0.0: 최초의 불꽃이 맞은 자리 둘레 — 화면 가장자리에 금빛
+            } catch (RuntimeException ignored) {
+            }
         } else if (kind == StoryPacket.LOAN) {
             try {
                 LoanScreen.open(JsonParser.parseString(json).getAsJsonObject());   // 3.99.1: 대여 장비 고르기

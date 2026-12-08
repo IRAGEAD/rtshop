@@ -8,7 +8,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraftforge.common.util.FakePlayer;
 
 /**
- * 4.0.0 자체 점검 — 3단계 마무리 (사용자 12-08 14:35 답): 강화 비용표 「가」 · 농부 땅 (구획 2개 · 둘째 2배 · 씨앗은 농경지에만) · 효과 화살.
+ * 4.0.0 자체 점검 — 3단계 마무리 (사용자 12-08 14:35 답): 강화 비용표 「가」 · 농부 땅 (구획 2개 · 둘째 2배 · 씨앗은 농경지에만) · 효과 화살,
+ * 15:07 ~ 15:41: 화살 바꿔 쏘기 (바퀴) · 화살 여섯 가지 더 · 최초의 불꽃을 담은 화살 (숨은 이야기).
  */
 final class Test400 {
     private Test400() {
@@ -19,6 +20,7 @@ final class Test400 {
         Test389.step("4.0.0 enhance costs", Test400::enhance);
         Test389.step("4.0.0 farmland", () -> Test400Land.run(server, level));
         Test389.step("4.0.0 effect arrows", () -> Test400Arrows.run(server, level));
+        Test389.step("4.0.0 First Flame", () -> Test400Flame.run(server, level));
     }
 
     private static void enhance() {

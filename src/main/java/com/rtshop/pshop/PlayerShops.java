@@ -265,6 +265,9 @@ public final class PlayerShops {
                 if (com.rtshop.quest.LoanGear.is(like)) {
                     return Component.translatable("rtshop.loan.no_sell").withStyle(ChatFormatting.RED);   // 3.97.0: 대여 장비
                 }
+                if (com.rtshop.arrow.FirstFlame.is(like)) {
+                    return Component.translatable("rtshop.firstflame.no_sell").withStyle(ChatFormatting.RED);   // 4.0.0: 최초의 불꽃은 한 사람에 한 발
+                }
                 long price = Math.max(1, a.get("price").getAsLong());
                 int want = Math.max(1, Math.min(PlayerShopBlockEntity.MAX_STOCK, a.get("n").getAsInt()));
                 for (PlayerShopBlockEntity.Listing l : be.listings) {

@@ -133,6 +133,7 @@ public final class ArrowPick {
         all.addAll(p.getInventory().items);
         for (ItemStack s : all) {
             if (s.isEmpty() || !ammo.test(s)) continue;
+            if (FirstFlame.is(s) && (!(weapon.getItem() instanceof net.minecraft.world.item.BowItem) || !p.getUUID().equals(FirstFlame.ownerOf(s)))) continue;
             String k = keyOf(s);
             if (k.isEmpty()) continue;
             counts.computeIfAbsent(k, x -> new int[1])[0] += s.getCount();
@@ -155,6 +156,7 @@ public final class ArrowPick {
         for (ArrowKind k : ArrowKind.values()) {
             if (key.equals(RtShop.MODID + ":" + k.itemId())) return 10 + k.ordinal();
         }
+        if (key.equals(FirstFlame.ITEM_ID)) return 70;   // 최초의 불꽃은 화살들 맨 끝
         if (key.equals("minecraft:firework_rocket")) return 90;
         return 80;
     }
@@ -185,9 +187,15 @@ public final class ArrowPick {
         ItemStack weapon = event.getProjectileWeaponItemStack();
         if (!(weapon.getItem() instanceof ProjectileWeaponItem pw)) return;
         String key = keyFor(p);
-        if (key.isEmpty()) return;
-        ItemStack found = find(p, key, pw.getAllSupportedProjectiles());
-        if (!found.isEmpty()) event.setProjectileItemStack(found);
+        ItemStack found = key.isEmpty() ? ItemStack.EMPTY : find(p, key, pw.getAllSupportedProjectiles());
+        // 최초의 불꽃: 내 것 · 활 · 재사용 대기 아님 · 골랐거나 왼손에 들었을 때만 (아니면 다른 화살로)
+        if (FirstFlame.is(found) && !FirstFlame.usable(p, found, weapon)) found = ItemStack.EMPTY;
+        if (!found.isEmpty()) {
+            event.setProjectileItemStack(found);
+            return;
+        }
+        ItemStack now = event.getProjectileItemStack();
+        if (FirstFlame.is(now) && !FirstFlame.usable(p, now, weapon)) event.setProjectileItemStack(FirstFlame.fallback(p, pw));
     }
 
     @SubscribeEvent

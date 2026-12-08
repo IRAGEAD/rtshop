@@ -136,6 +136,61 @@ def tex_entity(k):
     return im
 
 
+# ---------------------------------------------------------------- 4.0.0 최초의 불꽃을 담은 화살 (숨은 이야기, 한 사람에 한 발)
+FF_SHAFT = [(238, 224, 186), (200, 170, 116)]
+FF_GOLD = (250, 206, 96)
+FF_HEAD = [(255, 255, 244), (255, 226, 140), (242, 164, 62)]
+# 머리 둘레에서 날름거리는 불 혀 (칸마다 프레임별 밝기 0 없음 · 1 흰 · 2 금 · 3 주황)
+FF_TONGUES = {
+    (15, 0): [1, 2, 1, 1, 2, 1], (14, 0): [2, 0, 3, 2, 0, 3], (13, 0): [0, 3, 2, 0, 3, 0], (12, 0): [3, 0, 0, 3, 0, 0],
+    (15, 1): [2, 1, 2, 3, 1, 2], (15, 2): [0, 2, 3, 0, 2, 3], (15, 3): [3, 0, 0, 0, 3, 0], (11, 0): [0, 0, 3, 0, 0, 3],
+    (10, 0): [0, 3, 0, 0, 0, 0], (15, 4): [0, 0, 3, 0, 0, 0], (16, 0): [0, 0, 0, 0, 0, 0],
+}
+
+
+def tex_first_flame_frames(n=6):
+    """아이템 그림: 16 x (16 x n) — 위에서 아래로 n 프레임 (tex .mcmeta 로 움직임). 흰 금빛 자루 · 금 띠 · 흰 깃의 금 끝 · 불꽃 머리 · 날름거리는 불 혀."""
+    sheet_im = Image.new('RGBA', (16, 16 * n), (0, 0, 0, 0))
+    for f in range(n):
+        im = M.new()
+        M.put(im, M.SHAFT_L, FF_SHAFT[0]); M.put(im, M.SHAFT_D, FF_SHAFT[1]); M.put(im, M.NOCKS, (214, 150, 60))
+        M.put(im, [(8, 7), (5, 10)], FF_GOLD)
+        M.put(im, M.VANE_U, (255, 250, 236)); M.put(im, M.VANE_D, (232, 216, 172))
+        M.put(im, [(1, 12), (3, 14)], FF_GOLD)
+        M.head(im, FF_HEAD)
+        # 머리 가운데가 숨 쉬듯 밝아짐
+        core = [(13, 2), (14, 2), (13, 1)]
+        M.put(im, core, (255, 255, 255) if f % 3 != 2 else (255, 242, 190))
+        for (x, y), seq in FF_TONGUES.items():
+            t = seq[f % len(seq)]
+            if t:
+                M.put(im, [(x, y)], {1: (255, 252, 230), 2: (255, 214, 110), 3: (240, 140, 50)}[t])
+        sheet_im.paste(im, (0, 16 * f))
+    return sheet_im
+
+
+def tex_first_flame_entity():
+    """날아가는 화살 (32x32, ArrowRenderer 배치): 흰 금빛 자루 · 금 깃 · 흰 심지의 불꽃 머리."""
+    im = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+
+    def put(x, y, c):
+        im.putpixel((x, y), tuple(c) + (255,))
+    for x in range(1, 12):
+        put(x, 2, FF_SHAFT[0] if x % 2 else FF_SHAFT[1])
+    put(6, 2, FF_GOLD); put(0, 2, (214, 150, 60))
+    for x, y in ((1, 0), (2, 0), (2, 1), (3, 1), (4, 1), (1, 4), (2, 4), (2, 3), (3, 3), (4, 3)):
+        put(x, y, (255, 250, 236) if y in (0, 1) else (232, 216, 172))
+    put(1, 0, FF_GOLD); put(1, 4, FF_GOLD)
+    h1, h2, h3 = FF_HEAD
+    for x, y, t in ((12, 0, 3), (12, 1, 2), (13, 1, 2), (12, 2, 2), (13, 2, 1), (14, 2, 1), (15, 2, 1), (12, 3, 2), (13, 3, 2), (12, 4, 3), (11, 1, 3), (11, 3, 3)):
+        put(x, y, (h1, h2, h3)[t - 1])
+    put(15, 2, (255, 255, 255)); put(14, 1, h2); put(14, 3, h2)
+    for x, y in ((2, 5), (2, 6), (2, 8), (2, 9), (0, 7), (1, 7), (3, 7), (4, 7)):
+        put(x, y, (255, 250, 236))
+    put(2, 7, FF_GOLD)
+    return im
+
+
 def img_final():
     W, H = 640, 526
     c = sheet(W, H, '효과 화살 — 열여섯 가지 (4.0.0 에 넣는 값)', '시안 나 (머리 모양) · 장비 상인 「소모품」에서 그 장부터 팔고, 조합대에서는 처음부터 만듦 · 상점에 되팔지 않음 · 무한 인챈트로 줄지 않는 것은 바닐라 화살뿐')
@@ -168,6 +223,10 @@ def main():
         tex_item(k).save(os.path.join(ITEM, k + '_arrow.png'))
         tex_entity(k).save(os.path.join(ENT, k + '.png'))
     img_final().im.save(os.path.join(DOC, 'a1_4_final.png'))
+    tex_first_flame_frames().save(os.path.join(ITEM, 'first_flame_arrow.png'))
+    with open(os.path.join(ITEM, 'first_flame_arrow.png.mcmeta'), 'w') as f:
+        f.write('{\n  "animation": {\n    "frametime": 3,\n    "interpolate": true\n  }\n}\n')
+    tex_first_flame_entity().save(os.path.join(ENT, 'first_flame.png'))
     print('ok', len(KINDS))
 
 

@@ -40,6 +40,12 @@ public final class EffectArrows {
     public static final RegistryObject<EntityType<EffectArrow>> EFFECT_ARROW = ENTITIES.register("effect_arrow",
             () -> EntityType.Builder.<EffectArrow>of(EffectArrow::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20)
                     .build(RtShop.MODID + ":effect_arrow"));
+    /** 4.0.0 최초의 불꽃 (숨은 이야기 「최초의 불꽃」으로 한 사람에 한 발 — FirstFlame). */
+    public static final RegistryObject<EntityType<FirstFlameArrow>> FIRST_FLAME_ARROW = ENTITIES.register("first_flame_arrow",
+            () -> EntityType.Builder.<FirstFlameArrow>of(FirstFlameArrow::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(2)
+                    .build(RtShop.MODID + ":first_flame_arrow"));
+    public static final RegistryObject<Item> FIRST_FLAME = ModItems.ITEMS.register("first_flame_arrow",
+            () -> new FirstFlameArrowItem(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC).fireResistant()));
     private static final Map<ArrowKind, RegistryObject<Item>> ITEMS = new EnumMap<>(ArrowKind.class);
 
     static {

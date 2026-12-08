@@ -125,7 +125,7 @@ public final class ArrowWheel {
         } catch (Throwable ignored) {
         }
         ArrowHud.switched(list, key);
-        if (!key.equals(before)) mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.75F, 0.22F));
+        if (!key.equals(before)) mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.75F, 0.22F));
         chosenForTest++;
     }
 

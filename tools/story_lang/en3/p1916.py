@@ -1,0 +1,45 @@
+# 4.0.0 숨은 이야기 「최초의 불꽃」 (최초의 불꽃을 담은 화살) — source3.json 1916 ~ 1952, 같은 순서
+START = 1916
+EN = [
+# hidden_flame_1 일곱째 날의 불
+"Hidden Story: The First Flame (1/4)",
+"The Fire of the Seventh Day",
+"Surveyor, can you see the scar on my palm? It grows hot every seven days. The day the First Flame burns again in the shape of Sir Arden. Today is that seventh day. But this time it isn't only hot. A word has appeared beside the scar. I didn't write it. 'I will leave one behind.' …It's Sir Arden's hand. When you put him to sleep inside the gate, listen for me. Find out what he means to leave.",
+"Open the Gate of Memory and put Ignis, burning again on the seventh day, to sleep.",
+"(Isabel opens her left hand. A single spark rests on the scar. It isn't hot. It's warm.) This is it. Before he fell asleep, Sir Arden opened his hand and let it drop into mine. 'Fire from before it learned to eat names. The very fire I first took in my hands. For a thousand years this one alone burned nothing.' …But the spark keeps trying to slip out of my hand. As if it wants to go somewhere.",
+"Ignis, burning again on the seventh day",
+"The black star, risen on the seventh day",
+"The First Flame",
+"The fire that never ate a name",
+"So you've come again. Hands that put me to sleep every seven days.\n…I will leave one behind. Fire from before it learned to eat names. I give it into that child's hand.",
+# hidden_flame_2 불티를 담을 그릇
+"Hidden Story: The First Flame (2/4)",
+"A Vessel for the Spark",
+"I can barely keep hold of the spark. It needs a vessel. But they say an ordinary vessel can't hold this fire. Something fireproof won't do — it has to be held by things that have already endured fire. I searched the chronicle, and there are three. The heart of the black star. That star never went out, even inside the flames. The breath the void dragon breathed out. The breath that held the Eighth King's melody for a thousand years. And eight rods from the beacon keepers. Fires that fell guarding the gates. Bring them to me. I'll weave them together.",
+"Bring 1 Nether Star, 3 bottles of Dragon's Breath and 8 Blaze Rods to Isabel the archivist.",
+"(Isabel sets the star in the middle and stands the eight rods in a circle around it. She pours the dragon's breath between them. The spark moves into it, as if stepping inside.) It's settled. The star holds it up, the breath wraps it, the rods keep watch. But Surveyor. A vessel only holds. This spark wants to go. To protect someone. The way Sir Arden did. It wants to become an arrow. …Please go to Bram. You know what fire burns in his family's forge.",
+"Heart of the black star (Nether Star)",
+"Breath of the void dragon (Dragon's Breath)",
+"Rods of the beacon keepers (Blaze Rods)",
+# hidden_flame_3 꺼지지 않는 촉
+"Hidden Story: The First Flame (3/4)",
+"The Head That Never Goes Out",
+"The archivist came by with the vessel. A spark sitting on a star. …White fire. The same colour as my family's forge. The handful the hundredth smith slipped out through the gap in the door. So this is the fire my forefather took in his hands. Come home after a thousand years, you might say. I'll forge you a head. But the metal to hold this fire is no common metal. Two netherite ingots, four ingots born from Ignis's fire. And the forge has to run for seven days without rest. I'll be wanting payment for that. A hundred thousand gold. I don't burn my family's fire for free either.",
+"Hand Bram the Smith 2 Netherite Ingots, 4 Ignitium Ingots and 100,000 G.",
+"(After seven days the smithy door opens. Bram's eyes are red. In his hand, a single arrowhead.) It's done. Every time I struck, the fire hid inside the head. In the end it walked in and sat down of its own accord. I didn't carve a name. Family rule. Like the hundredth. This head won't go out. Not when it's loosed, not when it's drowned. Once it strikes, it'll come back to whoever shot it as a spark. The fire wanted that. To guard, and to come back. Like Arden. …Go and see the archivist. She says she's preparing the shaft.",
+"Blaze Powder",
+# hidden_flame_4 빈 줄
+"Hidden Story: The First Flame (4/4)",
+"The Empty Line",
+"The head has come. Bram says the shaft is up to me. So I thought about it. My mother's pen. My mother read to the end with that pen, and I wrote to the end with it. Now it's that pen's turn to fly. I used the pen's own feather for the fletching. Help me tie the last knot. And there's one thing we have to decide. Whether to carve a name on the arrow.",
+"Finish the Arrow of the First Flame together with Isabel the archivist.",
+"(The arrow is in your hand. It's light. A spark breathes in the head.) I left the name empty. In the chronicle, too, this arrow's line is an empty line. A line the one who shoots it fills in. Once it strikes, it'll come back. It always comes back. Sir Arden couldn't come back for a thousand years, so the first thing this fire learned was how to return. …It's all right if you lose it. This fire knows its owner. It will find your hand the way it found my palm.",
+"Archivist Isabel: I whittled the pen down. I only left the spot with my mother's name carved on it. That spot sits just below the fletching.",
+"Archivist Isabel: They say once the head goes on, the spark will move from the vessel into the head. And once it moves, it never comes out again.",
+"(The spark crosses from the vessel into the head. The star loses its light, and all eight rods turn to ash at once. Only the dragon's breath remains, seeping in between the feathers.)",
+"Archivist Isabel: There. …Shall we carve a name? Bram didn't. I don't want to either. This fire spent a thousand years hurting because of names.",
+"▷ Let's leave it an empty line. A line the one who shoots it fills in.",
+"Archivist Isabel: Yes. An empty line. An empty line is a line that waits. This arrow knows how to wait. And how to come back.",
+"Chronicle of Vestalia · The Empty Line",
+"The Arrow of the First Flame\nThe spark Arden left · Bram's head · Elena's pen\nNo name carved — a line for the one who shoots it",
+]

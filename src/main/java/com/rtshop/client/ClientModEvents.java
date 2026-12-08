@@ -51,6 +51,7 @@ public final class ClientModEvents {
         event.registerBlockEntityRenderer(com.rtshop.enhance.ModEnhance.LEADERBOARD_BE.get(), LeaderboardRenderer::new);
         event.registerEntityRenderer(com.rtshop.story.Companions.TYPE.get(), CompanionRenderer::new);
         event.registerEntityRenderer(com.rtshop.arrow.EffectArrows.EFFECT_ARROW.get(), EffectArrowRenderer::new);   // 4.0.0
+        event.registerEntityRenderer(com.rtshop.arrow.EffectArrows.FIRST_FLAME_ARROW.get(), FirstFlameRenderer::new);   // 4.0.0 최초의 불꽃
     }
 
     @SubscribeEvent
@@ -72,6 +73,8 @@ public final class ClientModEvents {
         // 4.0.0: 지금 쏠 화살 (활 · 쇠뇌를 들 때만, 핫바 왼쪽)
         event.registerAbove(net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.HOTBAR.id(), "arrow", (gui, graphics, partialTick, screenWidth, screenHeight) ->
                 ArrowHud.render(graphics, screenWidth, screenHeight));
+        event.registerAboveAll("first_flame", (gui, graphics, partialTick, screenWidth, screenHeight) ->
+                FirstFlameFx.render(graphics, screenWidth, screenHeight));
     }
 
     /** 별 등급과 '심기 전용' 표시를 모든 아이템 아이콘 위에 그릴 수 있게 등록한다 (표시할 것이 없으면 아무것도 그리지 않음). */

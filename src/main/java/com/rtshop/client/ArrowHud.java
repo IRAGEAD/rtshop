@@ -178,7 +178,7 @@ public final class ArrowHud {
                 count = countOf(p, key);
             }
         }
-        boolean showCount = !(creative && count == 0);
+        boolean showCount = !(creative && count == 0) && !com.rtshop.arrow.FirstFlame.is(icon);   // 최초의 불꽃은 한 발뿐 — 수 대신 금빛 테
         long now = Util.getMillis();
         float since = (now - changedAt) / 1000F;
         float power = drawPower(p);
