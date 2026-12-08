@@ -33,7 +33,7 @@ import java.util.UUID;
  * 4.2.0 검사 줄의 전직 능력 (고른 세기 「보통」 · 12-09 견주기 「가」로 소드마스터 연쇄 치명 2초 → 1.5초):
  * 블레이드 「튕겨내기」 — 근접 공격을 맞기 0.25초 안에 검을 휘둘렀으면 그 피해 −60%, 그 몹은 1초 비틀거리고 다음 한 번은 +40% (휘두름 하나가 여는 틈은 1초에 한 번 —
  * 계속 누르기만 해서는 늘 막지 못함) · 소드마스터 「일섬」 — 치명 피해 +25% (Promotion.bonus) · 치명타 뒤 1.5초 안의 다음 공격도 치명 (그것은 다시 잇지 않음) ·
- * 듀얼리스트 「연격」 — 같은 몹을 3초 안에 다시 맞힐 때마다 공격 속도 +5% (최대 5겹, 3초 쉬면 사라짐).
+ * 듀얼리스트 「연격」 — 검으로 같은 몹을 3초 안에 다시 맞힐 때마다 공격 속도 +5% (최대 5겹, 3초 쉬면 사라짐).
  * 의뢰를 위한 셈: 치명타로 잡기 (QuestActs.withOk "crit") · 이어 때리기 (2b 의뢰의 목표 rtshop:combo_hit 를 여기서 올림).
  */
 @Mod.EventBusSubscriber(modid = RtShop.MODID)
@@ -71,9 +71,10 @@ public final class PromoAbilities {
         return p.level().getGameTime();
     }
 
+    /** 검을 들었는가 — 무기의 종류만 본다 (바닐라 · 뽑기 고급 검도 검: 능력은 칼의 쓰임새, 수치 보정은 직업 무기만인 것과 따로 — 시련 장비도 바닐라 검). */
     private static boolean holdsSword(ServerPlayer p) {
         try {
-            return "sword".equals(JobConfig.get().weaponType(p.getMainHandItem()));
+            return "sword".equals(JobConfig.get().baseWeaponType(p.getMainHandItem()));
         } catch (Throwable t) {
             return false;
         }
@@ -160,10 +161,10 @@ public final class PromoAbilities {
             victim.getPersistentData().remove(NBT_COUNTER);
             victim.getPersistentData().remove(NBT_COUNTER_UNTIL);
         }
-        // 이어 때리기: 같은 몹을 3초 안에 다시 (듀얼리스트 연격 · 2b 의뢰의 셈)
+        // 이어 때리기: 검으로 같은 몹을 3초 안에 다시 (듀얼리스트 연격 · 2b 의뢰의 셈)
         boolean duelist = Promotion.is(p, "swordsman", 2, "b");
         boolean counting = QuestManager.isActive(p, Promotion.questId("swordsman", "2b"));
-        if (!duelist && !counting) return;
+        if (!duelist && !counting || !holdsSword(p)) return;
         State s = st(p);
         long t = time(p);
         boolean combo = victim.getUUID().equals(s.comboTarget) && t - s.comboAt <= COMBO_TICKS;

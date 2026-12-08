@@ -2522,7 +2522,7 @@ NEW = {
  "rtshop.promo.swordsman.2b": ('듀얼리스트', 'Duelist'),
  "rtshop.promo.swordsman.2b.tag": ('빠르기 · 연속', 'Speed · Combos'),
  "rtshop.promo.swordsman.2b.ability": ('연격', 'Flurry'),
- "rtshop.promo.swordsman.2b.desc": ('같은 몹을 3초 안에 다시 맞힐 때마다 공격 속도 +5% (최대 5겹, 3초 쉬면 사라짐)', 'Each hit on the same mob within 3 s adds +5% attack speed (up to 5 stacks; gone after 3 s)'),
+ "rtshop.promo.swordsman.2b.desc": ('검으로 같은 몹을 3초 안에 다시 맞힐 때마다 공격 속도 +5% (최대 5겹, 3초 쉬면 사라짐)', 'Each sword hit on the same mob within 3 s adds +5% attack speed (up to 5 stacks; gone after 3 s)'),
  "rtshop.promo.warrior.1": ('파이터', 'Fighter'),
  "rtshop.promo.warrior.1.tag": ('1차 전직', 'First promotion'),
  "rtshop.promo.warrior.1.ability": ('투지', 'Grit'),

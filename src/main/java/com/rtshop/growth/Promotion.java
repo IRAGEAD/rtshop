@@ -294,6 +294,7 @@ public final class Promotion {
     public static Result finish(ServerPlayer p, String job) {
         if (!combat(job) || !job.equals(Jobs.entry(p).combat)) return new Result(false, "rtshop.promo.err.not_job");
         if (!Jobs.nearNpc(p) && !trialAnywhereForTest) return new Result(false, "rtshop.promo.err.need_npc");
+        QuestManager.checkVisits(p);   // 표식 목표 (시련) 를 지금 채운다 — 늘 도는 확인을 기다리지 않게
         for (String st : new String[]{"1", "2a", "2b"}) {
             String id = questId(job, st);
             if (QuestManager.isActive(p, id) && QuestManager.objectivesDone(p, id)) {

@@ -86,8 +86,16 @@ public final class TrialRoom {
         public String job;
         public int stage, slot, parries, phase = IDLE;
         public UUID master;
+        /** 세운 시련관 그 자체 — 방의 청크가 막 실려 아직 「보이는」 상태가 아니면 level.getEntity 가 못 찾는다 (같은 틱 · 시험). */
+        public LivingEntity masterRef;
         public long started, phaseEnd;
         public boolean over;
+    }
+
+    /** 이 시련의 시련관 (찾지 못하면 세운 것 그대로). */
+    static Entity master(MinecraftServer server, Session s) {
+        Entity e = level(server).getEntity(s.master);
+        return e != null ? e : s.masterRef;
     }
 
     private static final Map<UUID, Session> SESSIONS = new HashMap<>();
@@ -168,6 +176,7 @@ public final class TrialRoom {
             return false;
         }
         s.master = m.getUUID();
+        s.masterRef = m;
         SESSIONS.put(p.getUUID(), s);
         double x = c.getX() + 0.5, y = c.getY() + 1, z = c.getZ() - R + 2.5;
         if (p instanceof FakePlayer) p.setPos(x, y, z);
@@ -234,14 +243,14 @@ public final class TrialRoom {
         if (s.over) return;
         s.over = true;
         SESSIONS.remove(s.player);
-        ServerLevel level = level(server);
-        Entity m = level.getEntity(s.master);
+        Entity m = master(server, s);
         if (m != null) m.discard();
         ServerPlayer p = server.getPlayerList().getPlayer(s.player);
         if (p == null) p = testPlayers.get(s.player);
         if (p == null) return;   // 접속을 끊었다: 다음 접속 때 돌려준다
         if (won) QuestManager.setFlag(p, Promotion.trialFlag(s.job, s.stage), true);
         restore(p);
+        if (won) QuestManager.checkVisits(p);   // 의뢰의 「시련」 목표 (표식)를 바로 채운다 — 돌아오자마자 [전직하기]
         sendOff(p);
         com.rtshop.notice.Notice.send(p, Component.translatable(won ? "rtshop.trial.won" : why == null ? "rtshop.trial.lost" : why,
                 Component.translatable("rtshop.trial.master." + s.job)).withStyle(won ? ChatFormatting.GOLD : ChatFormatting.RED), false);
@@ -374,13 +383,14 @@ public final class TrialRoom {
         ServerLevel level = level(server);
         ServerPlayer p = server.getPlayerList().getPlayer(s.player);
         if (p == null) p = testPlayers.get(s.player);
-        Entity me = level.getEntity(s.master);
+        Entity me = master(server, s);
         if (p == null) {
             finish(server, s, false, null);
             return;
         }
         if (!(me instanceof WitherSkeleton m) || !m.isAlive()) {
-            finish(server, s, s.parries >= NEED_PARRIES, null);
+            // 쓰러뜨린 것은 onDeath 가 먼저 끝낸다 — 여기는 사라진 것 (쓰러진 채면 튕겨내기 3번일 때만 이김)
+            finish(server, s, s.parries >= NEED_PARRIES && me instanceof LivingEntity l && l.isDeadOrDying(), null);
             return;
         }
         if (now - s.started > LIMIT) {
@@ -443,7 +453,7 @@ public final class TrialRoom {
         s.phase = DAZED;
         s.phaseEnd = now + STAGGER;
         ServerLevel level = level(server);
-        Entity me = level.getEntity(s.master);
+        Entity me = master(server, s);
         if (me instanceof LivingEntity m) {
             m.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
             m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, STAGGER, 4, false, false));
@@ -473,7 +483,7 @@ public final class TrialRoom {
         o.addProperty("on", s != null && !s.over);
         if (s != null) {
             int k = s.stage >= 2 ? 1 : 0;
-            Entity me = level.getEntity(s.master);
+            Entity me = master(level.getServer(), s);
             o.addProperty("job", s.job);
             o.addProperty("stage", s.stage);
             o.addProperty("hp", me instanceof LivingEntity m ? m.getHealth() : 0);
@@ -676,8 +686,23 @@ public final class TrialRoom {
         // 나가는 중인 사람은 옮기지 않는다: 시련은 진 것으로 끝내고, 맡긴 가방 · 자리는 그대로 두어 다음 접속 때 돌려준다 (onLogin)
         s.over = true;
         SESSIONS.remove(s.player);
-        Entity m = level(p.server).getEntity(s.master);
+        Entity m = master(p.server, s);
         if (m != null) m.discard();
+    }
+
+    /** 서버가 시련 중에 꺼져 저장된 옛 시련관은 불러올 때 지운다 (지금 시련의 것이 아니면 — 새로 세우는 것은 디스크에서 오지 않음). */
+    @SubscribeEvent
+    public static void onJoin(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
+        try {
+            onJoin$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("TrialRoom.onJoin", rtshop$t);
+        }
+    }
+
+    private static void onJoin$safe(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
+        if (event.getLevel().isClientSide() || !event.loadedFromDisk() || !event.getEntity().getTags().contains(MASTER_TAG)) return;
+        if (ofMaster(event.getEntity()) == null) event.setCanceled(true);
     }
 
     /** 시련 중에 나갔다 들어왔거나 서버가 꺼졌던 사람: 가방 · 자리를 돌려준다. */
@@ -713,7 +738,7 @@ public final class TrialRoom {
     }
 
     public static LivingEntity masterForTest(MinecraftServer server, Session s) {
-        Entity e = level(server).getEntity(s.master);
+        Entity e = master(server, s);
         return e instanceof LivingEntity l ? l : null;
     }
 

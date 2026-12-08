@@ -2718,7 +2718,7 @@
   "rtshop.promo.swordsman.2b": "Duelist",
   "rtshop.promo.swordsman.2b.tag": "Speed · Combos",
   "rtshop.promo.swordsman.2b.ability": "Flurry",
-  "rtshop.promo.swordsman.2b.desc": "Each hit on the same mob within 3 s adds +5% attack speed (up to 5 stacks; gone after 3 s)",
+  "rtshop.promo.swordsman.2b.desc": "Each sword hit on the same mob within 3 s adds +5% attack speed (up to 5 stacks; gone after 3 s)",
   "rtshop.promo.warrior.1": "Fighter",
   "rtshop.promo.warrior.1.tag": "First promotion",
   "rtshop.promo.warrior.1.ability": "Grit",

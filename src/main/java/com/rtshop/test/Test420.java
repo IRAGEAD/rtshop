@@ -240,9 +240,9 @@ final class Test420 {
         // 들어가기
         Item mat = material(1);
         p.getInventory().clearContent();
+        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD));   // 먼저 (손의 칸에 재료를 덮어쓰지 않게 — 첫 판은 재료가 사라졌다)
         p.getInventory().add(new ItemStack(mat, 2));
         p.getInventory().add(new ItemStack(Items.APPLE, 7));
-        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD));
         p.setPos(X + 0.5, Y, Z + 0.5);
         float hpBefore = p.getHealth();
         Promotion.Result in = Promotion.trial(p, SW);
@@ -292,18 +292,20 @@ final class Test420 {
                 lost, "canceled " + lethal.isCanceled() + " · apples " + count(p, Items.APPLE) + " · material " + count(p, mat) + " · gear " + trialGear(p)
                         + " · at " + (int) p.getX() + "," + (int) p.getZ() + " · hp " + p.getHealth() + "/" + hpBefore);
 
-        // 이기기: 튕겨내기 3번 + 쓰러뜨리기 (서버가 시련 중에 꺼져 남은 옛 시련관은 들어갈 때 치움)
+        // 이기기: 튕겨내기 3번 + 쓰러뜨리기 (서버가 시련 중에 꺼져 저장된 옛 시련관은 불러올 때 지워짐 — 새로 세운 것은 그대로)
         ServerLevel rl = TrialRoom.level(server);
         net.minecraft.world.entity.monster.WitherSkeleton stray = EntityType.WITHER_SKELETON.create(rl);
         stray.moveTo(c.getX() + 2.5, c.getY() + 1, c.getZ() + 2.5, 0, 0);
         stray.addTag(TrialRoom.MASTER_TAG);
-        rl.addFreshEntity(stray);
+        net.minecraftforge.event.entity.EntityJoinLevelEvent fromDisk = new net.minecraftforge.event.entity.EntityJoinLevelEvent(stray, rl, true);
+        TrialRoom.onJoin(fromDisk);
+        net.minecraftforge.event.entity.EntityJoinLevelEvent fresh = new net.minecraftforge.event.entity.EntityJoinLevelEvent(stray, rl, false);
+        TrialRoom.onJoin(fresh);
         Promotion.Result in2 = Promotion.trial(p, SW);
         s = TrialRoom.of(p);
         m = s == null ? null : TrialRoom.masterForTest(server, s);
-        int masters = rl.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(c).inflate(12, 8, 12), e -> e.isAlive() && e.getTags().contains(TrialRoom.MASTER_TAG)).size();
-        SelfTest.check("4.2.0 a second try enters the trial again with one fresh master (a master left over from a server stop is cleared first)",
-                in2.ok() && s != null && m != null && !stray.isAlive() && masters == 1, in2.code() + " · stray alive " + stray.isAlive() + " · masters " + masters);
+        SelfTest.check("4.2.0 a second try enters the trial again; a master saved from a server stop is dropped when its chunk loads (a freshly placed one is not)",
+                in2.ok() && s != null && m != null && fromDisk.isCanceled() && !fresh.isCanceled(), in2.code() + " · stray dropped " + fromDisk.isCanceled() + " · fresh kept " + !fresh.isCanceled());
         if (s == null || m == null) return;
         TrialRoom.windForTest(s, false);
         swing(p, m, 1F);
@@ -433,7 +435,10 @@ final class Test420 {
                 second && promoted, "second " + second + " (" + in.code() + ") · finish " + fin.code() + " · stage " + Promotion.stage(q, SW) + Promotion.branch(q, SW)
                         + " · points +" + (GrowthData.get(server).of(q.getUUID()).points - points) + " · health " + maxBefore + " → " + q.getMaxHealth());
 
-        // 일섬: 치명타 뒤 1.5초 안의 다음 한 번도 치명 (이어지는 것은 한 번)
+        // 일섬: 치명타 뒤 1.5초 안의 다음 한 번도 치명 (이어지는 것은 한 번). 치명 피해 +25% 는 직업 무기 보정이라 바닐라 검으로 볼 때는 그 규칙을 잠깐 끔
+        JobConfig jc = JobConfig.get();
+        boolean vanWas = jc.vanillaNoWeaponPassives;
+        jc.vanillaNoWeaponPassives = false;
         int chains = PromoAbilities.chainsForTest;
         CriticalHitEvent natural = ForgeHooks.getCriticalHit(q, z, true, 1.5F);
         CriticalHitEvent follow = ForgeHooks.getCriticalHit(q, z, false, 1.0F);
@@ -445,6 +450,7 @@ final class Test420 {
         ForgeHooks.getCriticalHit(q, z, true, 1.5F);
         CriticalHitEvent blade = ForgeHooks.getCriticalHit(q, z, false, 1.0F);
         QuestManager.setFlag(q, Promotion.flag(SW, "2a"), true);
+        jc.vanillaNoWeaponPassives = vanWas;
         SelfTest.check("4.2.0 Sword Master: after a critical hit the next blow within 1.5 s is critical too (once — it does not chain on), crits deal +25% more; a Blade does not get this",
                 chain && blade == null, "natural " + (natural == null ? "-" : natural.getDamageModifier()) + " · follow " + (follow == null ? "-" : follow.getDamageModifier())
                         + " · third " + (third != null) + " · blade " + (blade != null));
@@ -466,9 +472,16 @@ final class Test420 {
         strike(q, b, 2F);
         strike(q, a, 2F);
         int switched = pg == null ? -1 : pg[0];
+        q.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_AXE));
+        strike(q, a, 2F);
+        strike(q, a, 2F);
+        int byAxe = pg == null ? -1 : pg[0];
+        q.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD));
         boolean noSpeedYet = PromoAbilities.stacksForTest(q) == 0;
-        SelfTest.check("4.2.0 the Duelist commission counts follow-up hits on the same mob within 3 s (the first hit only starts a chain, switching mobs starts over); no speed before the promotion",
-                tb.ok() && "b".equals(Promotion.branch(q, SW)) && counted == 3 && switched == 3 && noSpeedYet, "took " + tb.code() + " · counted " + counted + " · after switching " + switched);
+        SelfTest.check("4.2.0 the Duelist commission counts follow-up sword hits on the same mob within 3 s (the first hit only starts a chain, switching mobs starts over, an axe does not count); "
+                        + "no speed before the promotion",
+                tb.ok() && "b".equals(Promotion.branch(q, SW)) && counted == 3 && switched == 3 && byAxe == 3 && noSpeedYet,
+                "took " + tb.code() + " · counted " + counted + " · after switching " + switched + " · with an axe " + byAxe);
 
         // 시련 중에 게임을 나갔다 → 진 것으로 끝나고 (나가는 사람은 옮기지 않음) 다음 접속에 가방 · 자리를 돌려받음
         if (pg != null) pg[0] = 300;

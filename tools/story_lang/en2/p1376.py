@@ -17,8 +17,8 @@ EN = [
     "The second trial in the Old Dojo — defeat the Shadow of the Blade",
     "Promotion — Duelist",
     "The Way of the Duelist",
-    "The way of the blade that never stops: the Duelist. Land three hundred follow-up hits on the same mob within 3 seconds, keep one material from a Chapter 4 boss, and take the second trial.",
-    "Keep hitting the same mob without pause, keep one Chapter 4 boss material, and open [Trial Gate] in the [Promote] window in front of the job guide. This time the shadow is faster.",
+    "The way of the blade that never stops: the Duelist. Land three hundred follow-up sword hits on the same mob within 3 seconds, keep one material from a Chapter 4 boss, and take the second trial.",
+    "Keep hitting the same mob with your sword without pause, keep one Chapter 4 boss material, and open [Trial Gate] in the [Promote] window in front of the job guide. This time the shadow is faster.",
     "Your blade never stops. You are a Duelist.",
-    "Hit the same mob again within 3 seconds",
+    "Hit the same mob again with a sword within 3 seconds",
 ]
