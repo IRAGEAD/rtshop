@@ -4565,6 +4565,24 @@ final class ClientSelfTest2 {
         });
         add(mc -> {
             shot(mc, "410_skill_tree");
+            // 4.1.1: 매끈한 모양이 실제로 찍혔나 (12-08 첫 화면 시험: 삼각형이 뒷면으로 버려져 찍은 칸의 속과 선이 비었다) — 화면 픽셀을 읽어 본다
+            SkillTreeScreen s = SkillTreeScreen.current();
+            boolean filled = false, lined = false;
+            String px = "no screen";
+            if (s != null) {
+                try (com.mojang.blaze3d.platform.NativeImage img = net.minecraft.client.Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
+                    double k = mc.getWindow().getGuiScale();
+                    int[] a1 = s.nodePosForTest("a1"), a2 = s.nodePosForTest("a2");
+                    int c1 = img.getPixelRGBA((int) Math.round(a1[0] * k), (int) Math.round(a1[1] * k));
+                    int cm = img.getPixelRGBA((int) Math.round(a1[0] * k), (int) Math.round((a1[1] + a2[1]) / 2.0 * k));
+                    filled = (c1 & 255) > 200 && ((c1 >> 8) & 255) < 170;   // 날 갈래 색 0xEC7860 (빨강 크고 초록 작음)
+                    lined = (cm & 255) > 180 && ((cm >> 8) & 255) < 170;
+                    px = String.format("node %08X line %08X", c1, cm);
+                } catch (Exception e) {
+                    px = String.valueOf(e);
+                }
+            }
+            check("4.1.1 the smooth shapes really show: a learned node is filled with its branch colour and the line between two learned nodes is drawn", filled && lined, px);
             waitTicks(2);
         });
         add(mc -> {

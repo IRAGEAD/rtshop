@@ -14,7 +14,9 @@ from fontTools.ttLib import TTFont
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'rtshop', 'font')
-SIZES = {'big': (9.5, 0.0), 'body': (8.0, 0.2), 'small': (6.5, 0.0)}   # em, 아래로 민 칸 (body = 게임 글꼴처럼 바탕선이 줄 위에서 7.8 칸 — ui_sans 와 같게)
+# em, 아래로 민 칸. 마인크래프트는 글자를 (줄 위 + 올림선 − 3) 에 찍는다 (BakedGlyph 의 up − 3) → 3 을 더해 바탕선을 줄 위에서 올림선 높이에
+# (12-08 화면 시험 410_skill_tree 에서 잰 것: 글이 약 2.9 칸 위에 찍혔다). body 는 0.2 더 (게임 글꼴처럼 바탕선이 줄 위에서 7.8 칸).
+SIZES = {'big': (9.5, 3.0), 'body': (8.0, 3.2), 'small': (6.5, 3.0)}
 SCALES = range(1, 7)
 FAMILY = 'RTShop Clean'
 

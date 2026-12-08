@@ -34,6 +34,7 @@ public final class Smooth {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableDepthTest();   // 그린 차례대로 (깊이를 쓰지 않아 뒤에 그리는 글자도 가리지 않음)
+        RenderSystem.disableCull();        // 12-08 화면 시험: 화면 좌표(아래로 +y)라 시계 방향 삼각형이 뒷면으로 버려져 원 속 · 선이 비었다
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
         BufferBuilder b = Tesselator.getInstance().getBuilder();
         b.begin(VertexFormat.Mode.TRIANGLES, DefaultVertexFormat.POSITION_COLOR);
@@ -42,6 +43,7 @@ public final class Smooth {
 
     private static void end(BufferBuilder b) {
         BufferUploader.drawWithShader(b.end());
+        RenderSystem.enableCull();
         RenderSystem.enableDepthTest();
     }
 
