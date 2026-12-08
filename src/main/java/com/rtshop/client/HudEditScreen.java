@@ -48,8 +48,8 @@ public class HudEditScreen extends Screen {
 
     /** 두 번째 줄 버튼들 {x, w} : 보임/숨김, (퀘스트) 보일 개수, 좁게, 넓게. */
     private int[][] row2() {
-        if (selected == ARROW) {
-            return new int[][]{{this.width / 2 - 117, 120}, {this.width / 2 + 7, 110}};
+        if (selected == ARROW) {   // 보임 · 평소 진하기 · 화살 조작 키 (키 설정 화면)
+            return new int[][]{{this.width / 2 - 166, 104}, {this.width / 2 - 58, 116}, {this.width / 2 + 62, 104}};
         }
         if (selected != QUEST) {
             return new int[][]{{this.width / 2 - 60, 120}};
@@ -315,6 +315,7 @@ public class HudEditScreen extends Screen {
     private String row2Label(int i) {
         ClientConfig cfg = ClientConfig.get();
         if (selected == ARROW) {
+            if (i == 2) return Component.translatable("rtshop.hud.arrow_keys").getString();
             return i == 0 ? Component.translatable(cfg.arrowHudEnabled ? "rtshop.hud.shown" : "rtshop.hud.hidden").getString()
                     : Component.translatable("rtshop.hud.arrow_alpha", cfg.arrowHudAlpha).getString();
         }
@@ -493,7 +494,11 @@ public class HudEditScreen extends Screen {
         ClientConfig cfg = ClientConfig.get();
         if (selected == ARROW) {
             if (i == 0) cfg.arrowHudEnabled = !cfg.arrowHudEnabled;
-            else cfg.arrowHudAlpha = cfg.arrowHudAlpha == 40 ? 70 : cfg.arrowHudAlpha == 70 ? 100 : 40;
+            else if (i == 1) cfg.arrowHudAlpha = cfg.arrowHudAlpha == 40 ? 70 : cfg.arrowHudAlpha == 70 ? 100 : 40;
+            else if (this.minecraft != null) {   // 16:22 「조작키도 변경할 수 있게」: 게임의 키 설정 화면 (닫으면 여기로 돌아옴)
+                cfg.save();
+                this.minecraft.setScreen(new net.minecraft.client.gui.screens.controls.KeyBindsScreen(this, this.minecraft.options));
+            }
             return;
         }
         switch (i) {

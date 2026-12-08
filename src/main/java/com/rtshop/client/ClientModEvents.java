@@ -33,6 +33,13 @@ public final class ClientModEvents {
     /** 4.0.0 (사용자 12-08 15:16 「화살 변경은 화살 바퀴로」): 짧게 = 다음 화살 (Shift = 앞) · 꾹 = 바퀴 (기본 Z — 바닐라가 쓰지 않는 키, 조작 설정에서 바꿈). */
     public static final KeyMapping ARROW_KEY = new KeyMapping("key.rtshop.arrow_wheel", net.minecraftforge.client.settings.KeyConflictContext.IN_GAME,
             InputConstants.Type.KEYSYM, InputConstants.KEY_Z, "key.categories.rtshop");
+    /** 4.0.0 (사용자 12-08 16:22 「분열 화살의 가로 세로와 화살 바퀴의 조작키도 변경할 수 있게」): 바퀴 없이 바로 다음 · 앞 화살, 분열 화살 가로/세로 — 처음엔 비워 둠 (조작 설정에서 정함). */
+    public static final KeyMapping NEXT_ARROW_KEY = new KeyMapping("key.rtshop.arrow_next", net.minecraftforge.client.settings.KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), "key.categories.rtshop");
+    public static final KeyMapping PREV_ARROW_KEY = new KeyMapping("key.rtshop.arrow_prev", net.minecraftforge.client.settings.KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), "key.categories.rtshop");
+    public static final KeyMapping SPLIT_KEY = new KeyMapping("key.rtshop.split_dir", net.minecraftforge.client.settings.KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), "key.categories.rtshop");
 
     @SubscribeEvent
     public static void onClientSetup(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent event) {
@@ -96,5 +103,8 @@ public final class ClientModEvents {
         event.register(PARTY_KEY);
         event.register(PING_KEY);
         event.register(ARROW_KEY);
+        event.register(NEXT_ARROW_KEY);
+        event.register(PREV_ARROW_KEY);
+        event.register(SPLIT_KEY);
     }
 }

@@ -181,7 +181,7 @@ public class ArrowWheelScreen extends Screen {
             g.pose().popPose();
         }
         // 아래: 쓰는 법
-        String hint = Component.translatable("rtshop.arrow.wheel_hint").getString();
+        String hint = Component.translatable("rtshop.arrow.wheel_hint", ClientModEvents.ARROW_KEY.getTranslatedKeyMessage()).getString();
         g.pose().pushPose();
         g.pose().translate(0, 0, 210);
         ArrowHud.outlined(g, font, hint, Math.round(cx - font.width(hint) / 2F), Math.round(Math.min(height - 12, cy + outer() + 20)), 0xFFD9CDB0, 220);

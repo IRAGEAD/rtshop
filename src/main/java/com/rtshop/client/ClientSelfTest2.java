@@ -4410,6 +4410,19 @@ final class ClientSelfTest2 {
                     mc.screen instanceof HudEditScreen hs && hs.selectedForTest() == HudEditScreen.ARROW && cfg.arrowHudAlpha == 100
                             && b[0] + b[2] <= hotbarLeft - 4 && b[1] + b[3] <= mc.getWindow().getGuiScaledHeight(),
                     cfg.arrowHudAlpha + " · " + java.util.Arrays.toString(b) + " · hotbar left " + hotbarLeft);
+            // 16:22 「분열 화살의 가로 세로와 화살 바퀴의 조작키도 변경할 수 있게」
+            java.util.List<net.minecraft.client.KeyMapping> all = java.util.Arrays.asList(mc.options.keyMappings);
+            boolean registered = all.contains(ClientModEvents.ARROW_KEY) && all.contains(ClientModEvents.NEXT_ARROW_KEY) && all.contains(ClientModEvents.PREV_ARROW_KEY)
+                    && all.contains(ClientModEvents.SPLIT_KEY) && "key.categories.rtshop".equals(ClientModEvents.SPLIT_KEY.getCategory());
+            ArrowWheel.toggleSplitForTest();   // 분열 · 가로 → 세로
+            String toV = com.rtshop.arrow.ArrowPick.clientKey;
+            ArrowWheel.toggleSplitForTest();   // → 가로
+            String toH = com.rtshop.arrow.ArrowPick.clientKey;
+            if (mc.screen instanceof HudEditScreen hs2) hs2.clickRow2ForTest(2);
+            boolean keysScreen = mc.screen instanceof net.minecraft.client.gui.screens.controls.KeyBindsScreen;
+            check("4.0.0 (16:22) the arrow keys can be changed: wheel · next · previous · split wide/tall are in Controls (RT Shop), the split key flips sideways ↔ up/down, "
+                            + "and the HUD editor's [Arrow keys…] opens the key settings",
+                    registered && "rtshop:split_arrow|v".equals(toV) && "rtshop:split_arrow".equals(toH) && keysScreen, registered + " · " + toV + " → " + toH + " · " + mc.screen);
             cfg.resetArrowHud();
             cfg.save();
             mc.setScreen(null);

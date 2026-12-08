@@ -2539,7 +2539,7 @@
   "item.rtshop.volley_arrow.tip": "After 0.5 s six arrows rain down from above (half damage each, can't be picked up)",
   "key.rtshop.arrow_wheel": "Arrow wheel (tap: next arrow · Shift: previous · hold: wheel)",
   "rtshop.arrow.wheel_title": "Choose your arrow",
-  "rtshop.arrow.wheel_hint": "Point and release to choose · click works too · ESC closes",
+  "rtshop.arrow.wheel_hint": "Point and release %s to choose · click works too · ESC closes",
   "rtshop.arrow.wheel_empty": "No arrows for this weapon in your inventory",
   "rtshop.arrow.no_weapon": "Hold a bow or crossbow to choose arrows",
   "rtshop.arrow.split_h": "Spreads sideways",
@@ -2568,5 +2568,10 @@
   "rtshop.firstflame.no_sell": "The First Flame cannot be sold.",
   "death.attack.rtshop.first_flame": "%1$s was consumed by %2$s's First Flame",
   "death.attack.rtshop.first_flame.item": "%1$s was consumed by the First Flame %2$s loosed from %3$s",
-  "death.attack.rtshop.first_flame.player": "%1$s burned in the brand of the First Flame (%2$s)"
+  "death.attack.rtshop.first_flame.player": "%1$s burned in the brand of the First Flame (%2$s)",
+  "key.rtshop.arrow_next": "Next arrow",
+  "key.rtshop.arrow_prev": "Previous arrow",
+  "key.rtshop.split_dir": "Split arrow: wide / tall",
+  "rtshop.arrow.no_split": "No split arrows in your bag",
+  "rtshop.hud.arrow_keys": "Arrow keys…"
 }

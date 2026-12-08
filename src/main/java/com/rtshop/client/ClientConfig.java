@@ -209,6 +209,8 @@ public final class ClientConfig {
     public double arrowHudX = -1, arrowHudY = -1;
     public double arrowHudScale = 1.0;
     public int arrowHudAlpha = 70;
+    /** 분열 화살의 마지막 방향 (가로/세로 키가 분열 화살로 바꿀 때 씀). */
+    public boolean arrowSplitVertical = false;
 
     public void resetArrowHud() {
         arrowHudEnabled = true;
@@ -362,6 +364,7 @@ public final class ClientConfig {
             o.addProperty("arrowHudY", arrowHudY);
             o.addProperty("arrowHudScale", arrowHudScale);
             o.addProperty("arrowHudAlpha", arrowHudAlpha);
+            o.addProperty("arrowSplitVertical", arrowSplitVertical);
             Path p = path();
             Files.createDirectories(p.getParent());
             Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(o), StandardCharsets.UTF_8);
@@ -462,6 +465,7 @@ public final class ClientConfig {
                 if (o.has("arrowHudY")) c.arrowHudY = o.get("arrowHudY").getAsDouble();
                 if (o.has("arrowHudScale")) c.arrowHudScale = o.get("arrowHudScale").getAsDouble();
                 if (o.has("arrowHudAlpha")) c.arrowHudAlpha = o.get("arrowHudAlpha").getAsInt();
+                if (o.has("arrowSplitVertical")) c.arrowSplitVertical = o.get("arrowSplitVertical").getAsBoolean();
                 c.clampArrow();
                 c.clamp();
                 c.clampQuest();
