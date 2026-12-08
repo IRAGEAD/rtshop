@@ -4717,4 +4717,158 @@ final class ClientSelfTest2 {
             waitTicks(5);
         });
     }
+
+    // 4.2.0: 직업 화면의 [전직] → 전직 카드 (사용자 12-09 답 J 「두 장의 카드」) → 의뢰 → 옛 수련장 시련 (시련 화면 · 00:46 「블레이드 시련의 방은 옛 수련장」) →
+    // 이기고 돌아와 [전직하기] → 축하 → 4장 뒤 2차 갈래 두 장
+    private static volatile String[] promoJobsBefore = {"", ""};
+    private static volatile boolean promoCh2Before, promoCh4Before;
+    private static volatile String promoDimBefore = "";
+    private static volatile String promoServer = "";
+
+    private static void clearPromo420(net.minecraft.server.level.ServerPlayer sp) {
+        com.rtshop.quest.QuestData.Progress pr = com.rtshop.quest.QuestManager.progressOf(sp);
+        pr.flags.removeIf(f -> f.startsWith("promo"));
+        for (String st : new String[]{"1", "2a", "2b"}) {
+            pr.active.remove(com.rtshop.growth.Promotion.questId("swordsman", st));
+            pr.completed.remove(com.rtshop.growth.Promotion.questId("swordsman", st));
+        }
+        com.rtshop.quest.QuestData.get(sp.server).setDirty();
+    }
+
+    static {
+        add(mc -> {
+            mc.setScreen(null);
+            promoDimBefore = mc.level.dimension().location().toString();
+            onServer(mc, sp -> {
+                com.rtshop.job.JobData.Entry e = com.rtshop.job.Jobs.entry(sp);
+                promoJobsBefore = new String[]{e.combat, e.life};
+                promoCh2Before = com.rtshop.quest.QuestManager.hasFlag(sp, "story_ch2_done");
+                promoCh4Before = com.rtshop.quest.QuestManager.hasFlag(sp, "story_ch4_done");
+                job410(sp, "combat", "swordsman");
+                clearPromo420(sp);
+                com.rtshop.growth.GrowthData.get(sp.server).remove(sp.getUUID());
+                com.rtshop.quest.QuestManager.setFlag(sp, "story_ch2_done", true);
+                com.rtshop.quest.QuestManager.setFlag(sp, "story_ch4_done", false);
+                com.rtshop.growth.Promotion.trialAnywhereForTest = true;   // 직업 안내인 앞이 아니어도
+                com.rtshop.job.Jobs.applyAttributes(sp);
+                com.rtshop.growth.Growth.sync(sp);
+                com.rtshop.job.Jobs.open(sp, -1);
+            });
+            waitTicks(15);
+        });
+        add(mc -> {
+            JobScreen js = mc.screen instanceof JobScreen x ? x : null;
+            boolean pressed = js != null && js.promoForTest();
+            check("4.2.0 the job window has [Promotion] for a combat job and it opens the promotion cards", pressed, String.valueOf(mc.screen));
+            waitTicks(15);
+        });
+        add(mc -> {
+            PromotionScreen ps = PromotionScreen.current();
+            boolean offer = ps != null && ps.cardsForTest() == 1 && "1".equals(ps.idForTest(0)) && "offer".equals(ps.stateForTest(0));
+            check("4.2.0 after Chapter 2 a swordsman sees one card, Blade, offering its commission", offer, ps == null ? String.valueOf(mc.screen) : ps.stateForTest(0));
+            shot(mc, "420_promo_offer");
+            if (ps != null) ps.clickForTest(0);
+            waitTicks(15);
+        });
+        add(mc -> {
+            PromotionScreen ps = PromotionScreen.current();
+            check("4.2.0 [Accept] takes the commission and the card shows its goals", ps != null && "active".equals(ps.stateForTest(0)), ps == null ? String.valueOf(mc.screen) : ps.stateForTest(0));
+            onServer(mc, sp -> {
+                int[] pg = com.rtshop.quest.QuestManager.progressOf(sp, com.rtshop.growth.Promotion.questId("swordsman", "1"));
+                if (pg != null) pg[0] = 50;
+                net.minecraft.world.item.Item mat = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(
+                        new net.minecraft.resources.ResourceLocation(com.rtshop.growth.Promotion.materials(1).get(0)));
+                sp.getInventory().add(new ItemStack(mat, 1));
+                com.rtshop.growth.Promotion.open(sp, "");
+            });
+            waitTicks(15);
+        });
+        add(mc -> {
+            PromotionScreen ps = PromotionScreen.current();
+            boolean trial = ps != null && "trial".equals(ps.stateForTest(0));
+            boolean clicked = ps != null && ps.clickForTest(0);
+            check("4.2.0 after 50 sword kills, with a Chapter 2 boss material in the bag, the card opens the [Trial Gate]", trial && clicked,
+                    ps == null ? String.valueOf(mc.screen) : ps.stateForTest(0) + " clicked " + clicked);
+            waitTicks(60);
+        });
+        add(mc -> {
+            String dim = mc.level.dimension().location().toString();
+            boolean inDojo = dim.equals("rtshop:memory") && TrialHud.on();
+            check("4.2.0 the Trial Gate takes the swordsman into the Old Dojo inside the memory world, with the trial display (master health, parries)", inDojo,
+                    dim + " · hud " + TrialHud.on());
+            onServer(mc, sp -> {
+                com.rtshop.growth.TrialRoom.Session s = com.rtshop.growth.TrialRoom.of(sp);
+                net.minecraft.world.entity.LivingEntity m = s == null ? null : com.rtshop.growth.TrialRoom.masterForTest(sp.server, s);
+                if (m instanceof net.minecraft.world.entity.Mob mob) mob.setNoAi(true);   // 사진을 찍는 동안 서 있게
+                promoServer = s == null ? "no session" : "stage " + s.stage + " · master " + (m == null ? "-" : m.getMaxHealth() + " " + m.getMainHandItem().getItem())
+                        + " · sword " + sp.getMainHandItem().getItem();
+            });
+            TrialHud.showForTest(1, 4, 1);   // 큰 공격 예고 중 · 튕겨내기 틈 (「지금!」)
+            waitTicks(4);
+        });
+        add(mc -> {
+            shot(mc, "420_trial_dojo");
+            check("4.2.0 the trial gives iron trial gear and a 200-health master (server side)", promoServer.contains("stage 1") && promoServer.contains("200.0")
+                    && promoServer.contains("iron_sword"), promoServer);
+            TrialHud.hideForTest();
+            onServer(mc, sp -> {
+                com.rtshop.growth.TrialRoom.Session s = com.rtshop.growth.TrialRoom.of(sp);
+                net.minecraft.world.entity.LivingEntity m = s == null ? null : com.rtshop.growth.TrialRoom.masterForTest(sp.server, s);
+                if (s != null && m != null) {
+                    s.parries = com.rtshop.growth.TrialRoom.NEED_PARRIES;
+                    m.kill();
+                }
+            });
+            waitTicks(60);
+        });
+        add(mc -> {
+            PromotionScreen ps = PromotionScreen.current();
+            String dim = mc.level.dimension().location().toString();
+            boolean back = dim.equals(promoDimBefore) && !TrialHud.on() && ps != null && "ready".equals(ps.stateForTest(0));
+            check("4.2.0 winning the trial brings the swordsman back (bag returned) and the card offers [Promote]", back,
+                    dim + " (was " + promoDimBefore + ") · hud " + TrialHud.on() + " · " + (ps == null ? String.valueOf(mc.screen) : ps.stateForTest(0)));
+            if (ps != null) ps.clickForTest(0);
+            waitTicks(15);
+        });
+        add(mc -> {
+            PromotionScreen ps = PromotionScreen.current();
+            boolean ceremony = ps != null && ps.ceremonyForTest() && "done".equals(ps.stateForTest(0));
+            check("4.2.0 [Promote] finishes the commission and shows the ceremony (Blade)", ceremony, ps == null ? String.valueOf(mc.screen) : ps.stateForTest(0));
+            shot(mc, "420_promo_ceremony");
+            onServer(mc, sp -> {
+                promoServer = "stage " + com.rtshop.growth.Promotion.stage(sp, "swordsman") + " points " + com.rtshop.growth.GrowthData.get(sp.server).of(sp.getUUID()).points;
+                com.rtshop.quest.QuestManager.setFlag(sp, "story_ch4_done", true);
+            });
+            waitTicks(5);
+        });
+        add(mc -> {
+            check("4.2.0 the promotion is kept on the server: Blade (stage 1) with 3 skill points", promoServer.equals("stage 1 points 3"), promoServer);
+            mc.setScreen(null);
+            onServer(mc, sp -> com.rtshop.growth.Promotion.open(sp, ""));
+            waitTicks(15);
+        });
+        add(mc -> {
+            PromotionScreen ps = PromotionScreen.current();
+            boolean two = ps != null && ps.cardsForTest() == 2 && "2a".equals(ps.idForTest(0)) && "2b".equals(ps.idForTest(1))
+                    && "offer".equals(ps.stateForTest(0)) && "offer".equals(ps.stateForTest(1));
+            check("4.2.0 after Chapter 4 a Blade chooses between two cards: Sword Master and Duelist", two,
+                    ps == null ? String.valueOf(mc.screen) : ps.cardsForTest() + " " + ps.idForTest(0) + ps.stateForTest(0) + " " + ps.idForTest(1) + ps.stateForTest(1));
+            shot(mc, "420_promo_cards");
+            waitTicks(3);
+        });
+        add(mc -> {
+            mc.setScreen(null);
+            onServer(mc, sp -> {
+                clearPromo420(sp);
+                com.rtshop.quest.QuestManager.setFlag(sp, "story_ch2_done", promoCh2Before);
+                com.rtshop.quest.QuestManager.setFlag(sp, "story_ch4_done", promoCh4Before);
+                com.rtshop.growth.Promotion.trialAnywhereForTest = false;
+                com.rtshop.growth.GrowthData.get(sp.server).remove(sp.getUUID());
+                job410(sp, "combat", promoJobsBefore[0]);
+                job410(sp, "life", promoJobsBefore[1]);
+                com.rtshop.growth.Growth.sync(sp);
+            });
+            waitTicks(5);
+        });
+    }
 }

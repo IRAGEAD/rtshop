@@ -291,14 +291,19 @@ final class Test420 {
                 lost, "canceled " + lethal.isCanceled() + " · apples " + count(p, Items.APPLE) + " · material " + count(p, mat) + " · gear " + trialGear(p)
                         + " · at " + (int) p.getX() + "," + (int) p.getZ() + " · hp " + p.getHealth() + "/" + hpBefore);
 
-        // 이기기: 튕겨내기 3번 + 쓰러뜨리기
+        // 이기기: 튕겨내기 3번 + 쓰러뜨리기 (서버가 시련 중에 꺼져 남은 옛 시련관은 들어갈 때 치움)
+        ServerLevel rl = TrialRoom.level(server);
+        net.minecraft.world.entity.monster.WitherSkeleton stray = EntityType.WITHER_SKELETON.create(rl);
+        stray.moveTo(c.getX() + 2.5, c.getY() + 1, c.getZ() + 2.5, 0, 0);
+        stray.addTag(TrialRoom.MASTER_TAG);
+        rl.addFreshEntity(stray);
         Promotion.Result in2 = Promotion.trial(p, SW);
         s = TrialRoom.of(p);
         m = s == null ? null : TrialRoom.masterForTest(server, s);
-        if (s == null || m == null) {
-            SelfTest.check("4.2.0 a second try enters the trial again", false, in2.code());
-            return;
-        }
+        int masters = rl.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(c).inflate(12, 8, 12), e -> e.isAlive() && e.getTags().contains(TrialRoom.MASTER_TAG)).size();
+        SelfTest.check("4.2.0 a second try enters the trial again with one fresh master (a master left over from a server stop is cleared first)",
+                in2.ok() && s != null && m != null && !stray.isAlive() && masters == 1, in2.code() + " · stray alive " + stray.isAlive() + " · masters " + masters);
+        if (s == null || m == null) return;
         TrialRoom.windForTest(s, false);
         swing(p, m, 1F);
         boolean tooEarly = s.parries == 0 && s.phase == TrialRoom.WIND;
@@ -462,7 +467,7 @@ final class Test420 {
         SelfTest.check("4.2.0 the Duelist commission counts follow-up hits on the same mob within 3 s (the first hit only starts a chain, switching mobs starts over); no speed before the promotion",
                 tb.ok() && "b".equals(Promotion.branch(q, SW)) && counted == 3 && switched == 3 && noSpeedYet, "took " + tb.code() + " · counted " + counted + " · after switching " + switched);
 
-        // 시련 중에 서버가 꺼졌다 (세션이 사라짐) → 다음 접속에 가방 · 자리를 돌려받음
+        // 시련 중에 게임을 나갔다 → 진 것으로 끝나고 (나가는 사람은 옮기지 않음) 다음 접속에 가방 · 자리를 돌려받음
         if (pg != null) pg[0] = 300;
         Item mat = material(2);
         q.getInventory().add(new ItemStack(mat, 2));
@@ -470,13 +475,14 @@ final class Test420 {
         Promotion.Result in = Promotion.trial(q, SW);
         TrialRoom.Session s = TrialRoom.of(q);
         LivingEntity m = s == null ? null : TrialRoom.masterForTest(server, s);
-        if (m != null) m.discard();
-        TrialRoom.sessionsForTest().remove(q.getUUID());
+        TrialRoom.onLogout(new PlayerEvent.PlayerLoggedOutEvent(q));
+        boolean kept = s != null && TrialRoom.of(q) == null && TrialRoom.stashedForTest(q) && trialGear(q) && (m == null || !m.isAlive());
         TrialRoom.onLogin(new PlayerEvent.PlayerLoggedInEvent(q));
-        boolean back = in.ok() && !TrialRoom.stashedForTest(q) && count(q, Items.BREAD) == 5 && count(q, mat) == 1 && !trialGear(q)
+        boolean back = in.ok() && kept && !TrialRoom.stashedForTest(q) && count(q, Items.BREAD) == 5 && count(q, mat) == 1 && !trialGear(q)
                 && Math.abs(q.getX() - (X + 0.5)) < 0.01 && Math.abs(q.getZ() - (Z + 0.5)) < 0.01;
-        SelfTest.check("4.2.0 someone who was in a trial when the server stopped gets the bag and place back on the next login (the trial counts as lost)",
-                back && !QuestManager.hasFlag(q, Promotion.trialFlag(SW, 2)), "in " + in.code() + " · bread " + count(q, Items.BREAD) + " · material " + count(q, mat) + " · gear " + trialGear(q));
+        SelfTest.check("4.2.0 leaving the game during a trial loses it (the master is cleared, the bag stays kept), and the next login gives the bag and place back",
+                back && !QuestManager.hasFlag(q, Promotion.trialFlag(SW, 2)), "in " + in.code() + " · kept " + kept + " · bread " + count(q, Items.BREAD) + " · material " + count(q, mat)
+                        + " · gear " + trialGear(q));
 
         // 이겨서 듀얼리스트
         QuestManager.setFlag(q, Promotion.trialFlag(SW, 2), true);

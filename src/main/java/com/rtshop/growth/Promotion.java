@@ -200,7 +200,7 @@ public final class Promotion {
         o.addProperty("ready", READY.contains(job));
         o.addProperty("ch2", com.rtshop.story.StoryGates.chapterDone(p, 2));
         o.addProperty("ch4", com.rtshop.story.StoryGates.chapterDone(p, 4));
-        o.addProperty("atNpc", Jobs.nearNpc(p));
+        o.addProperty("atNpc", Jobs.nearNpc(p) || trialAnywhereForTest);
         o.addProperty("current", job.equals(Jobs.entry(p).combat));
         int due = trialDue(p, job);
         o.addProperty("trialDue", due);

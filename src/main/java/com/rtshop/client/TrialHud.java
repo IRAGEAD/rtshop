@@ -23,6 +23,7 @@ public final class TrialHud {
     private static final int SHADOW = 0xAA000000;
 
     public static void receive(String json) {
+        if (frozenForTest) return;   // 화면 시험이 세운 모습을 찍는 동안은 서버 표시를 받지 않음
         JsonObject o = JsonParser.parseString(json).getAsJsonObject();
         on = o.has("on") && o.get("on").getAsBoolean();
         if (!on) return;

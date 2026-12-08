@@ -153,9 +153,11 @@ public class JobScreen extends Screen implements NpcButtons.Host {
         return data != null && !data.combat.isEmpty();
     }
 
-    /** 점검용: [전직] 을 누른 것처럼. */
-    public void promoForTest() {
+    /** 점검용: [전직] 을 누른 것처럼 (단추가 보일 때만 — 보였는가를 돌려줌). */
+    public boolean promoForTest() {
+        if (!promoShown()) return false;
         ClientCmd.send("rtshop promo");
+        return true;
     }
 
     /** 점검용: [스킬 트리] 를 누른 것처럼. */

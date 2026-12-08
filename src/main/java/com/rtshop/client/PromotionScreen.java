@@ -252,6 +252,10 @@ public class PromotionScreen extends Screen {
 
     // ------------------------------------------------------------------ 점검용
 
+    public boolean ceremonyForTest() {
+        return ceremony();
+    }
+
     public int cardsForTest() {
         return cards.size();
     }

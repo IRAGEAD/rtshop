@@ -160,6 +160,8 @@ public final class TrialRoom {
         s.slot = slot;
         s.started = now;
         s.phaseEnd = now + 60;   // 들어가서 3초 뒤부터
+        // 서버가 시련 중에 꺼졌으면 그때의 시련관이 방에 남아 있다 — 새로 세우기 전에 치운다
+        for (Entity old : level.getEntitiesOfClass(Entity.class, new net.minecraft.world.phys.AABB(c).inflate(R + 2, 8, R + 2), e -> e.getTags().contains(MASTER_TAG))) old.discard();
         WitherSkeleton m = spawnMaster(level, c, stage);
         if (m == null) {
             restore(p);
@@ -670,7 +672,12 @@ public final class TrialRoom {
     private static void onLogout$safe(PlayerEvent.PlayerLoggedOutEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p)) return;
         Session s = of(p);
-        if (s != null) finish(p.server, s, false, null);
+        if (s == null) return;
+        // 나가는 중인 사람은 옮기지 않는다: 시련은 진 것으로 끝내고, 맡긴 가방 · 자리는 그대로 두어 다음 접속 때 돌려준다 (onLogin)
+        s.over = true;
+        SESSIONS.remove(s.player);
+        Entity m = level(p.server).getEntity(s.master);
+        if (m != null) m.discard();
     }
 
     /** 시련 중에 나갔다 들어왔거나 서버가 꺼졌던 사람: 가방 · 자리를 돌려준다. */
