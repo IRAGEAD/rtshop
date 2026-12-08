@@ -412,6 +412,8 @@ NPC 를 없애려면 크리에이티브 모드에서 `/kill @e[type=villager,dis
 - **4.1.0 스킬 트리**: 직업마다 나무 하나 (전투 다섯 · 생활 넷) — 세 갈래 × 다섯 칸 + 끝 칸 (32점), 생활 직업 칸은 Lv 5 · 10 · 15 · 20 · 25 에 열림. 다 찍으면 그 직업의 힘이 약 2배.
   직업 화면의 **[스킬 트리]** · `/rtshop skills` · 조작 설정 「스킬 트리」 (처음엔 비어 있음). 스킬 포인트는 레벨 말고 **마크 경험치로도 삼** (300, 살 때마다 +30).
   직업 안내인 앞에서 **10,000 G** 로 나무 하나를 되돌림 (점수는 돌려받음). 설정 `jobs.json` 의 `growthPointBase` · `growthPointStep` · `growthResetCost` · `growthXpRate`, OP 명령 `/rtshop growth level|points|xp`.
+- **4.1.1 스킬 트리 화면**: 배치는 그대로, 글자 · 칸(원) · 칸 사이 선 · 직업 아이콘을 픽셀 모양이 아닌 매끈한 선으로 그립니다 (탱커 = 오른쪽 반을 칠한 방패).
+  글꼴 「RTShop Clean」 은 프리텐다드(Pretendard, SIL Open Font License 1.1)를 줄여 이름을 바꾼 것입니다 (라이선스: assets/rtshop/font/rtshop_clean_OFL.txt).
 - 진행 중인 퀘스트는 `/rtshop quest` 또는 조작 설정의 "퀘스트 수첩 열기" 단축키로 볼 수 있습니다 (기본 키 없음).
 - 목표 종류: 아이템 납품, 몬스터 처치, 장소 방문, NPC 와 대화, Gold 지불. 납품 아이템과 Gold 는 완료할 때 가져갑니다.
 - 동시에 10개까지 진행할 수 있고, 포기한 퀘스트는 다시 받을 수 있습니다.
