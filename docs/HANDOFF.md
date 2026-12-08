@@ -257,7 +257,9 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   출석 인정 (사용자 13:40 「출석 일수를 명령어로 인정할 수 있게 해줘. 보상도 같이 지급되어야 해.」): `Attendance.credit(p, 일수)` — refresh 뒤 빠진 날로 끊긴 연속 출석(savedStreak)이 있으면 되살리고,
   인정한 날마다 streak · total +1 과 그날의 보상(rewardIndex), 이번 주의 오늘 앞 빈 요일을 인정한 수만큼 채워 새로 채운 주간 보상, lastDay = 오늘 − 1 (오늘 출석은 그대로). 명령 `/rtshop attendance credit <플레이어들> [일수 1~365]` (OP, @a 가능).
   무한 (의견 46): `MagicConfig.afterChapter2` (기본 minecraft:infinity) — `MagicGacha.enchantOpen` 이 `StoryGates.chapter2Done`(story_ch2_done, story_2_26 이 없으면 열림)을 보고, 재설정 · 두 칸 · 창의 확률이 사람마다 거름. 안내서 판 36 (룬 제단 쪽 한 줄, en2/p1354.py).
-  시험: (결과는 아래 줄에)
+  시험: run 47988818998 — 빌드 서버 ALL PASS (1370) · 모드 일부 ALL PASS (1398) · 기본 화면 늘 나오는 5건 (강화 룬 판 1 · 마법 뽑기 4),
+  모드팩 job 세 번째에 모드팩 서버 ALL PASS (1492) · 모드팩 화면 ALL PASS (432) · 셰이더 ALL PASS (20) (앞 두 번은 시간에 기대는 화면 점검이 한 번씩 떨어짐 — 매번 다른 것, 같은 것 두 번은 없음).
+  **12-08 오후 배포: 3.99.2** (출석 인정 명령 · 무한은 3장부터).
 - **(12-08 아침) 3.99.1 — 이동 상인 값 마을 + 20% · 대여 장비 고르기** (사용자 12-08 07:24 「이동 상인의 판매가를 마을 값 + 20% 로 줄여줘」, 작업 가지 v5-next80, 시험 Test3991).
   `TravelMerchant.Config.markupPct` 기본 30 → 20, 설정 판 `VERSION` 2: 옛 판 파일의 markupPct 가 옛 기본값 30 그대로면 20 으로 바꿔 다시 씀 (운영자가 바꾼 값은 그대로). 안내서 판 35 (「귀환권」 쪽 한 줄, en2/p1351.py).
   + **대여 장비 고르기** (사용자 12-08 07:30 「대여 장비를 하나를 정해서 주는 것이 아닌 여러 장비들 중 하나를 선택해서 대여할 수 있게」, 07:55 「추천대로」: 시안 가 · 직업마다 둘 · 마을에서 바꾸기 — 다시 묻지 마).
