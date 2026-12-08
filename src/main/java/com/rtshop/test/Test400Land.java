@@ -61,7 +61,9 @@ final class Test400Land {
             cfg.plotMaxPerPlayer = 2;
             cfg.plotPriceGrowth = 2.0;
             FarmConfig.get().seedsOnlyOnFarmland = true;
-            for (LandData.Land l : new ArrayList<>(data.lands())) if (l.owner.equals(p.getUUID())) data.removeLand(l);
+            List<LandData.Land> mine = new ArrayList<>();
+            for (LandData.Land l : data.lands()) if (l.owner.equals(p.getUUID())) mine.add(l);
+            mine.forEach(data::removeLand);
             int X = 3300, Z = 3300, Y = 120;
             LandData.Land[] lots = new LandData.Land[3];
             for (int i = 0; i < 3; i++) {
