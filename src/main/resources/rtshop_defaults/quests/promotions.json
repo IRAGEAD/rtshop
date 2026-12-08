@@ -1,0 +1,115 @@
+{
+ "_help": "4.2.0 전직 의뢰 (docs/plan_promotion_1208.md). 1차는 직업 안내인이 주고, 2차 두 갈래(giver promo)는 전직 화면의 카드 [이 길로] 로만 받는다. 'job:<직업>' 표식은 지금 직업. 다른 네 직업은 4.3.0.",
+ "npcs": [],
+ "quests": [
+  {
+   "id": "promo_swordsman_1",
+   "chain": "전직 — 블레이드",
+   "order": 900,
+   "title": "블레이드의 길",
+   "giver": "job",
+   "turnIn": "job",
+   "requiresFlags": [
+    "story_ch2_done",
+    "job:swordsman"
+   ],
+   "intro": "2장을 지나온 검사여, 이제 검이 손의 일부가 되었군요. 칼끝을 더 벼리고 싶다면 「블레이드」의 길이 있습니다. 검으로 몹 쉰을 쓰러뜨리고, 2장 보스에게서 얻은 재료 하나를 시련의 값으로 챙기세요. 옛 수련장에서 「검의 그림자」가 기다립니다.",
+   "progress": "검으로 몹을 쓰러뜨리고, 2장 보스 재료를 하나 챙겨 직업 안내인 앞에서 [전직] 화면의 [시련의 문]을 여세요. 그림자의 큰 칼이 오기 직전, 고리가 좁혀져 닿을 때 맞받아치면 튕겨냅니다.",
+   "done": "그림자의 칼을 세 번 튕겨내고 쓰러뜨렸군요. 오늘부터 당신은 블레이드입니다. 맞기 직전에 휘두른 칼은 바깥의 몹에게도 통할 겁니다.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "*",
+     "count": 50,
+     "with": "sword",
+     "text": "검으로 몹 쓰러뜨리기"
+    },
+    {
+     "type": "FLAG",
+     "target": "promo_trial_swordsman_1",
+     "text": "옛 수련장의 시련 — 「검의 그림자」를 이기기 (튕겨내기 3번 + 쓰러뜨리기)"
+    }
+   ],
+   "reward": {
+    "flags": [
+     "promo:swordsman:1"
+    ]
+   }
+  },
+  {
+   "id": "promo_swordsman_2a",
+   "chain": "전직 — 소드마스터",
+   "order": 901,
+   "title": "소드마스터의 길",
+   "giver": "promo",
+   "turnIn": "job",
+   "requiresFlags": [
+    "story_ch4_done",
+    "promo:swordsman:1",
+    "job:swordsman"
+   ],
+   "blockedByFlags": [
+    "promo_branch:swordsman:b"
+   ],
+   "intro": "한 번의 칼에 모든 것을 거는 길, 「소드마스터」. 치명타로 몹 백을 쓰러뜨리고, 4장 보스의 재료 하나를 챙겨 두 번째 시련에 오르세요.",
+   "progress": "치명타로 몹을 쓰러뜨리고, 4장 보스 재료를 하나 챙겨 직업 안내인 앞에서 [전직] 화면의 [시련의 문]을 여세요. 이번 그림자는 더 빠릅니다.",
+   "done": "그림자보다 먼저 닿는 칼이 되었군요. 이제 당신은 소드마스터입니다.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "*",
+     "count": 100,
+     "with": "crit",
+     "text": "치명타로 몹 쓰러뜨리기"
+    },
+    {
+     "type": "FLAG",
+     "target": "promo_trial_swordsman_2",
+     "text": "옛 수련장의 두 번째 시련 — 「검의 그림자」를 이기기"
+    }
+   ],
+   "reward": {
+    "flags": [
+     "promo:swordsman:2a"
+    ]
+   }
+  },
+  {
+   "id": "promo_swordsman_2b",
+   "chain": "전직 — 듀얼리스트",
+   "order": 902,
+   "title": "듀얼리스트의 길",
+   "giver": "promo",
+   "turnIn": "job",
+   "requiresFlags": [
+    "story_ch4_done",
+    "promo:swordsman:1",
+    "job:swordsman"
+   ],
+   "blockedByFlags": [
+    "promo_branch:swordsman:a"
+   ],
+   "intro": "멈추지 않는 칼의 길, 「듀얼리스트」. 같은 몹을 3초 안에 이어 때리기를 삼백 번 해내고, 4장 보스의 재료 하나를 챙겨 두 번째 시련에 오르세요.",
+   "progress": "같은 몹을 쉬지 않고 이어 때리고, 4장 보스 재료를 하나 챙겨 직업 안내인 앞에서 [전직] 화면의 [시련의 문]을 여세요. 이번 그림자는 더 빠릅니다.",
+   "done": "칼이 멈추지 않는군요. 이제 당신은 듀얼리스트입니다.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "rtshop:combo_hit",
+     "count": 300,
+     "text": "같은 몹을 3초 안에 이어 때리기"
+    },
+    {
+     "type": "FLAG",
+     "target": "promo_trial_swordsman_2",
+     "text": "옛 수련장의 두 번째 시련 — 「검의 그림자」를 이기기"
+    }
+   ],
+   "reward": {
+    "flags": [
+     "promo:swordsman:2b"
+    ]
+   }
+  }
+ ]
+}

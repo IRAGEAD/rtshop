@@ -72,7 +72,8 @@ public final class QuestManager {
      * 모드에 들어 있는 기본 퀘스트 파일. 한 번 설치한 파일은 다시는 덮어쓰지 않는다 (지워도 다시 깔지 않는다).
      * 새 기본 퀘스트는 항상 새 파일 이름으로 추가한다.
      */
-    private static final String[] DEFAULT_FILES = {"npcs.json", "tutorial.json", "job_quests.json", "story.json", "commissions.json"};   // 3.98.0: 장비 의뢰 사슬
+    private static final String[] DEFAULT_FILES = {"npcs.json", "tutorial.json", "job_quests.json", "story.json", "commissions.json",   // 3.98.0: 장비 의뢰 사슬
+            "promotions.json"};   // 4.2.0: 전직 의뢰
     /**
      * 예전 버전의 기본 파일 내용(SHA-256). 설치된 파일이 이것과 '완전히 같으면' 아무도 고치지 않은 것이므로 새 기본 파일로 바꾼다.
      * 한 글자라도 고쳤으면 그대로 둔다.
@@ -1088,16 +1089,23 @@ public final class QuestManager {
             }
         }
         for (String f : q.requiresFlags) {
-            if (!pr.flags.contains(f)) {
+            // 4.2.0: "job:<직업>" 은 저장된 표식이 아니라 지금 전투 · 생활 직업 (전직 의뢰는 그 직업일 때만)
+            if (f.startsWith("job:") ? !jobNow(p, f.substring(4)) : !pr.flags.contains(f)) {
                 return false;
             }
         }
         for (String f : q.blockedByFlags) {
-            if (pr.flags.contains(f)) {
+            if (f.startsWith("job:") ? jobNow(p, f.substring(4)) : pr.flags.contains(f)) {
                 return false;
             }
         }
         return true;
+    }
+
+    /** 4.2.0: 지금 그 직업인가 (전투 · 생활 어느 칸이든). */
+    public static boolean jobNow(ServerPlayer p, String job) {
+        com.rtshop.job.JobData.Entry e = com.rtshop.job.Jobs.entry(p);
+        return job.equals(e.combat) || job.equals(e.life);
     }
 
     // ------------------------------------------------------------------ 목표 계산
@@ -1737,6 +1745,11 @@ public final class QuestManager {
         } catch (Throwable t) {
             RtShop.LOGGER.warn("[rtshop] 장비 의뢰 기록 실패: {}", t.toString());
         }
+        try {
+            com.rtshop.growth.Promotion.questDone(p, q);   // 4.2.0: 전직 의뢰를 끝냄 → 스킬 포인트 · 능력치 · 축하 화면
+        } catch (Throwable t) {
+            RtShop.LOGGER.warn("[rtshop] 전직 처리 실패: {}", t.toString());
+        }
         scene(p, q.sceneDone);
         if (q.sceneDream != null) queueDream(p, q.sceneDream);
         try {
@@ -1857,6 +1870,12 @@ public final class QuestManager {
 
     /** 3.95.0: 지금 이야기하는 NPC — 그 사람에게 보고할 퀘스트는 대화 창이 곧 보여 주므로 「어디서나 보고」 단추를 보내지 않는다. */
     private static String nowTalking = null;
+
+    /** 4.2.0: 다른 곳(전직 능력)에서 목표 진행을 올렸다 — 저장하고 알림 · 화면 줄을 새로 보낸다. */
+    public static void touched(ServerPlayer p, QuestDef q, int[] pg) {
+        QuestData.get(p.server).dirty();
+        notifyProgress(p, q, pg);
+    }
 
     private static void notifyProgress(ServerPlayer p, QuestDef q, int[] pg) {
         if (allDone(p, q, pg)) {

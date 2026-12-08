@@ -89,6 +89,7 @@ public final class Jobs {
         }
         // 4.1.0: 생활 직업 레벨 (Lv 30 에 좋은 수치 1.5배) + 두 직업의 스킬 트리에서 찍은 칸
         v += com.rtshop.growth.Growth.bonus(p, key, e.combat, e.life);
+        v += com.rtshop.growth.Promotion.bonus(p, key, e.combat);   // 4.2.0: 전직 보상 (체력 · 2차 무기 피해) · 소드마스터 치명 피해
         return v;
     }
 

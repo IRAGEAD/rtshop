@@ -142,6 +142,22 @@ public class JobScreen extends Screen implements NpcButtons.Host {
         return fx + W - 10 - SKILLS_W;
     }
 
+    private static final int PROMO_W = 40;
+
+    /** 4.2.0 [전직] 단추의 x ([스킬 트리] 왼쪽 — 전투 직업이 있을 때만). */
+    private int promoX() {
+        return skillsX() - 4 - PROMO_W;
+    }
+
+    private boolean promoShown() {
+        return data != null && !data.combat.isEmpty();
+    }
+
+    /** 점검용: [전직] 을 누른 것처럼. */
+    public void promoForTest() {
+        ClientCmd.send("rtshop promo");
+    }
+
     /** 점검용: [스킬 트리] 를 누른 것처럼. */
     public void skillsForTest() {
         ClientCmd.send("rtshop skills view " + (LIFE.equals(tab) ? (data.life.isEmpty() ? "farmer" : data.life) : (data.combat.isEmpty() ? "swordsman" : data.combat)));
@@ -252,9 +268,15 @@ public class JobScreen extends Screen implements NpcButtons.Host {
             g.fill(px - this.font.width(pts) / 2 - 2, fy + 3, px + this.font.width(pts) / 2 + 3, fy + 12, 0xFFB8402C);
             g.drawString(this.font, pts, px - this.font.width(pts) / 2 + 1, fy + 4, 0xFFFFF2D0, false);
         }
+        // 4.2.0: [전직] ([스킬 트리] 왼쪽) — 전직 화면 (두 장의 카드)
+        if (promoShown()) {
+            Ui.button(g, this.font, promoX(), fy + 6, PROMO_W, 14, Component.translatable("rtshop.job.btn_promo").getString(),
+                    Ui.inside(mx, my, promoX(), fy + 6, PROMO_W, 14), true);
+        }
+        int right = promoShown() ? promoX() : skillsX();
         String now = Component.translatable("rtshop.job.now", nameOf(data.combat), nameOf(data.life)).getString();
-        now = Ui.clip(this.font, now, W - 36 - SKILLS_W - this.font.width(this.title) - NpcButtons.width(this));
-        g.drawString(this.font, now, skillsX() - 6 - this.font.width(now), fy + 9, Ui.C_CREAM, false);
+        now = Ui.clip(this.font, now, W - 36 - SKILLS_W - (promoShown() ? PROMO_W + 4 : 0) - this.font.width(this.title) - NpcButtons.width(this));
+        g.drawString(this.font, now, right - 6 - this.font.width(now), fy + 9, Ui.C_CREAM, false);
 
         // 탭
         int tw = (W - 12 - 4) / 2;
@@ -465,6 +487,11 @@ public class JobScreen extends Screen implements NpcButtons.Host {
         }
         if (button != 0) {
             return super.mouseClicked(mx, my, button);
+        }
+        if (promoShown() && Ui.inside(mx, my, promoX(), fy + 6, PROMO_W, 14)) {
+            click();
+            ClientCmd.send("rtshop promo");
+            return true;
         }
         if (Ui.inside(mx, my, skillsX(), fy + 6, SKILLS_W, 14)) {
             click();

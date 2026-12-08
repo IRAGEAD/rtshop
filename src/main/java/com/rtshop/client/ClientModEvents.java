@@ -84,6 +84,9 @@ public final class ClientModEvents {
                 ArrowHud.render(graphics, screenWidth, screenHeight));
         event.registerAboveAll("first_flame", (gui, graphics, partialTick, screenWidth, screenHeight) ->
                 FirstFlameFx.render(graphics, screenWidth, screenHeight));
+        // 4.2.0: 직업 시련 (시련관 체력 · 튕겨내기 · 좁혀지는 고리)
+        event.registerAboveAll("trial", (gui, graphics, partialTick, screenWidth, screenHeight) ->
+                TrialHud.render(graphics, screenWidth, screenHeight));
     }
 
     /** 별 등급과 '심기 전용' 표시를 모든 아이템 아이콘 위에 그릴 수 있게 등록한다 (표시할 것이 없으면 아무것도 그리지 않음). */

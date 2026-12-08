@@ -19,10 +19,10 @@ def walk(x, key=None):
         for k, v in x.items():
             if k in SKIP_KEYS or k.startswith('_'): continue
             walk(v, k)
-for name in ('dialogue.json', 'readables.json', 'guide.json', 'quests/npcs.json', 'quests/tutorial.json', 'quests/job_quests.json'):
+for name in ('dialogue.json', 'readables.json', 'guide.json', 'quests/npcs.json', 'quests/tutorial.json', 'quests/job_quests.json', 'quests/promotions.json'):   # 4.2.0: 전직 의뢰
     data = json.load(open(os.path.join(R, name), encoding='utf-8'))
     walk(data['items'] if name == 'readables.json' else data)   # 읽을 물건은 'items' 아래에 글이 있다
-    if name in ('quests/tutorial.json', 'quests/job_quests.json'):
+    if name in ('quests/tutorial.json', 'quests/job_quests.json', 'quests/promotions.json'):
         # 'quests' 는 조건 목록의 열쇠라 위에서 건너뛴다: 퀘스트 파일의 본문은 여기서 따로 모은다
         for qd in data.get('quests', []): walk(qd)
 # 3.69.0: 상점 창의 제목 · 상인 이름 · 분류 이름 (상점 파일의 품목 목록은 빼고). 다른 곳의 같은 낱말과 뜻이 갈리지 않게 "상점:" 을 붙여 따로 번역한다

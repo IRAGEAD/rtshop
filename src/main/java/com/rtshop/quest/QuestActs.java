@@ -279,6 +279,10 @@ public final class QuestActs {
                 case "magic", "spell" -> {
                     if (com.rtshop.job.WeaponTypes.isMagic(src)) return true;
                 }
+                case "crit" -> {
+                    // 4.2.0: 치명타로 잡았다 (이번 틱에 치명타를 냄 — 소드마스터 전직 의뢰)
+                    if (direct == p && com.rtshop.growth.PromoAbilities.critNow(p)) return true;
+                }
                 case "ranged" -> {
                     if (direct instanceof Projectile pr && pr.getOwner() == p) return true;
                 }

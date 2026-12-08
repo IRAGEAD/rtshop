@@ -663,6 +663,36 @@ public final class Growth {
                     answer(p, r, job);
                     return r.ok() ? 1 : 0;
                 })))));
+        // 4.2.0 전직: /rtshop promo [view <직업> | take <1|2a|2b> | trial | leave] — 전직 화면의 단추. OP: set <플레이어> <직업> <0|1|2a|2b>
+        event.getDispatcher().register(Commands.literal("rtshop").then(Commands.literal("promo")
+                .executes(ctx -> {
+                    Promotion.open(ctx.getSource().getPlayerOrException(), "");
+                    return 1;
+                })
+                .then(Commands.literal("view").then(Commands.argument("job", StringArgumentType.word()).executes(ctx -> {
+                    Promotion.open(ctx.getSource().getPlayerOrException(), StringArgumentType.getString(ctx, "job"));
+                    return 1;
+                })))
+                .then(Commands.literal("take").then(Commands.argument("stage", StringArgumentType.word()).executes(ctx ->
+                        Promotion.command(ctx.getSource().getPlayerOrException(), "take", StringArgumentType.getString(ctx, "stage")))))
+                .then(Commands.literal("trial").executes(ctx -> Promotion.command(ctx.getSource().getPlayerOrException(), "trial", null)))
+                .then(Commands.literal("leave").executes(ctx -> Promotion.command(ctx.getSource().getPlayerOrException(), "leave", null)))
+                .then(Commands.literal("set").requires(src -> src.hasPermission(2)).then(Commands.argument("player", EntityArgument.player())
+                        .then(Commands.argument("job", StringArgumentType.word()).then(Commands.argument("stage", StringArgumentType.word()).executes(ctx -> {
+                            ServerPlayer p = EntityArgument.getPlayer(ctx, "player");
+                            String job = StringArgumentType.getString(ctx, "job"), st = StringArgumentType.getString(ctx, "stage");
+                            for (String f : new String[]{"1", "2a", "2b"}) com.rtshop.quest.QuestManager.setFlag(p, Promotion.flag(job, f), false);
+                            com.rtshop.quest.QuestManager.setFlag(p, "promo_branch:" + job + ":a", false);
+                            com.rtshop.quest.QuestManager.setFlag(p, "promo_branch:" + job + ":b", false);
+                            if (!st.equals("0")) com.rtshop.quest.QuestManager.setFlag(p, Promotion.flag(job, "1"), true);
+                            if (st.startsWith("2")) {
+                                com.rtshop.quest.QuestManager.setFlag(p, Promotion.flag(job, st), true);
+                                com.rtshop.quest.QuestManager.setFlag(p, "promo_branch:" + job + ":" + st.substring(1), true);
+                            }
+                            com.rtshop.job.Jobs.applyAttributes(p);
+                            ctx.getSource().sendSuccess(() -> Component.literal("OK"), true);
+                            return 1;
+                        })))))));
         // OP: 레벨 · 포인트 · 경험치 정하기 (시험 · 운영)
         event.getDispatcher().register(Commands.literal("rtshop").then(Commands.literal("growth").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("level").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("job", StringArgumentType.word())

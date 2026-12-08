@@ -57,6 +57,18 @@ public final class StoryClient {
             }
         } else if (kind == StoryPacket.ARROW) {
             com.rtshop.arrow.ArrowPick.clientKey = json == null ? "" : json;   // 4.0.0: 서버에 저장된 고른 화살 (접속할 때)
+        } else if (kind == StoryPacket.PROMO) {
+            try {
+                PromotionScreen.receive(json);   // 4.2.0: 전직 화면 (두 장의 카드)
+            } catch (Exception e) {
+                com.rtshop.util.Safe.report("PromotionScreen.receive", e);
+            }
+        } else if (kind == StoryPacket.TRIAL) {
+            try {
+                TrialHud.receive(json);   // 4.2.0: 직업 시련 화면 표시
+            } catch (Exception e) {
+                com.rtshop.util.Safe.report("TrialHud.receive", e);
+            }
         } else if (kind == StoryPacket.SKILLS) {
             try {
                 SkillTreeScreen.receive(json);   // 4.1.0: 스킬 트리 · 생활 직업 레벨
