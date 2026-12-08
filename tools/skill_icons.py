@@ -81,16 +81,34 @@ def axe(p):
     p.line(_rot([(25, 15), (18, 17), (18, 24), (25, 25)], t), w=3.2)   # 뒤쪽 머리
 
 
+# 히터 방패: 윗변은 곧고, 옆은 조금 곧게 내려오다 바깥으로 부푼 호(중심이 반대쪽 바깥에 있는 큰 원)로 아래 끝에서 뾰족하게 만난다.
+SHIELD = (12.5, 51.5, 9.5, 57.5, 7.0)   # 왼쪽 · 오른쪽 · 위 · 아래 끝 · 옆이 곧게 내려오는 길이
+
+
+def heater(d=0.0, steps=28):
+    """방패 테두리 점들 (d > 0 이면 d 만큼 안쪽으로 나란히 — 호는 중심이 같고 반지름만 d 작아 정확히 나란하다).
+    순서: 왼쪽 위 → 왼쪽 옆 → 아래 끝 → 오른쪽 옆 → 오른쪽 위."""
+    x0, x1, top, bottom, straight = SHIELD
+    mid = (x0 + x1) / 2
+    y0 = top + straight
+    H = bottom - y0
+    c = (x0 * x0 - mid * mid - H * H) / (2 * (x0 - mid))     # 왼쪽 호의 중심 x
+    R = c - x0 - d
+    yb = y0 + math.sqrt(max(R * R - (c - mid) ** 2, 0))       # 안쪽 호 둘이 만나는 아래 끝
+    tb = math.atan2(yb - y0, mid - c)
+    left = [(c + R * math.cos(math.pi - (math.pi - tb) * i / steps), y0 + R * math.sin(math.pi - (math.pi - tb) * i / steps)) for i in range(steps + 1)]
+    right = [(2 * mid - x, y) for x, y in reversed(left)]
+    return [(x0 + d, top + d)] + left + right[1:] + [(x1 - d, top + d)]
+
+
 def shield(p):
-    pts = [(16, 13), (48, 13), (48, 30)]
-    for i in range(1, 13):
-        t = i / 12
-        pts.append((48 - 16 * t, 30 + 24 * math.sin(t * math.pi / 2)))
-    for i in range(1, 13):
-        t = i / 12
-        pts.append((32 - 16 * math.sin(t * math.pi / 2), 54 - 24 * t))
-    p.line(pts, closed=True)
-    p.line([(32, 21), (32, 45)], w=3.0)
+    # 12-08 20:39 사용자 「탱커의 방패 모양도 제대로」 → 시안 g4 「다 · 히터 방패 + 반쪽 채움」
+    # (전에는 위가 좁고 옆이 곧은 줄이라 주머니 · 표지판처럼 보였다)
+    p.line(heater(), closed=True)
+    inner = heater(5.8)
+    half = [(32.0, inner[0][1])] + [(x, y) for x, y in inner if x >= 32.0 - 1e-6]   # 안쪽 테두리의 오른쪽 반
+    u = p.u
+    p.d.polygon([(x * u, y * u) for x, y in half], fill=p.c)
 
 
 def bow(p):

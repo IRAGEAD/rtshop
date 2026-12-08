@@ -167,6 +167,58 @@ final class ClientSelfTest2 {
     private static double[] bareFrom;
     private static final java.util.Map<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState> bareWall = new java.util.LinkedHashMap<>();
     private static java.util.function.Consumer<net.minecraftforge.client.event.InputEvent.InteractionKeyMappingTriggered> bareListener;
+    private static volatile float bareYaw;
+    private static volatile net.minecraft.core.BlockPos bareTarget;
+
+    /** 시험 자리의 블록 하나를 바꾼다 (처음 것을 bareWall 에 적어 두었다가 끝에 돌려놓음). */
+    private static void bareSet(net.minecraft.server.level.ServerLevel lv, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
+        bareWall.putIfAbsent(pos.immutable(), lv.getBlockState(pos));
+        lv.setBlockAndUpdate(pos, state);
+    }
+
+    /**
+     * 4.1.1: 누르기 직전 화면 쪽 시점 — 열린 화면 · 카메라 · 시점 · 방향이 벽을 보게 바로잡고 표적을 다시 고른다.
+     * 무엇을 바로잡았는지와 다시 고른 표적을 적는다 (모드팩 화면 시험에서 두 번 잇달아 hit MISS · event none 이었다 — 다음에 까닭을 알 수 있게).
+     */
+    private static String bareAim(Minecraft mc) {
+        StringBuilder b = new StringBuilder();
+        net.minecraft.client.player.LocalPlayer pl = mc.player;
+        float yaw = net.minecraft.util.Mth.wrapDegrees(pl.getYRot()), want = net.minecraft.util.Mth.wrapDegrees(bareYaw);
+        b.append("at ").append(String.format(java.util.Locale.ROOT, "%.1f %.1f %.1f", pl.getX(), pl.getY(), pl.getZ())).append(" ground ").append(pl.onGround())
+                .append(" yaw ").append(Math.round(yaw)).append("/").append(Math.round(want)).append(" pitch ").append(Math.round(pl.getXRot()));
+        java.util.List<String> fixed = new java.util.ArrayList<>();
+        if (mc.screen != null) {
+            fixed.add("screen " + mc.screen.getClass().getSimpleName());
+            mc.setScreen(null);
+        }
+        if (mc.getCameraEntity() != pl) {
+            fixed.add("camera " + (mc.getCameraEntity() == null ? "null" : mc.getCameraEntity().getClass().getSimpleName()));
+            mc.setCameraEntity(pl);
+        }
+        if (mc.options.getCameraType() != net.minecraft.client.CameraType.FIRST_PERSON) {
+            fixed.add("view " + mc.options.getCameraType());
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+        }
+        if (Math.abs(net.minecraft.util.Mth.wrapDegrees(yaw - want)) > 1F || Math.abs(pl.getXRot()) > 1F) {
+            fixed.add("turn");
+            pl.setYRot(want);
+            pl.yRotO = want;
+            pl.setYHeadRot(want);
+            pl.yBodyRot = want;
+            pl.setXRot(0F);
+            pl.xRotO = 0F;
+        }
+        net.minecraft.core.BlockPos t = bareTarget;
+        if (t != null && mc.level != null) {
+            net.minecraft.world.level.block.state.BlockState st = mc.level.getBlockState(t);
+            b.append(" wall ").append(st.is(net.minecraft.world.level.block.Blocks.STONE) ? "stone" : st.getBlock().getDescriptionId());
+        }
+        mc.gameRenderer.pick(1.0F);
+        net.minecraft.world.phys.HitResult h = mc.hitResult;
+        b.append(" fixed ").append(fixed.isEmpty() ? "-" : String.join("+", fixed)).append(" hit ").append(h == null ? "null" : h.getType());
+        if (h instanceof net.minecraft.world.phys.BlockHitResult bh && t != null) b.append(bh.getBlockPos().equals(t) ? " (the wall)" : " (" + bh.getBlockPos().toShortString() + ")");
+        return b.toString();
+    }
 
     private static void waitTicks(int n) {
         ClientSelfTest.wait = n;
@@ -3667,16 +3719,26 @@ final class ClientSelfTest2 {
                 sp.getInventory().items.set(sp.getInventory().selected, net.minecraft.world.item.ItemStack.EMPTY);
                 sp.inventoryMenu.broadcastChanges();
                 net.minecraft.core.Direction d = sp.getDirection();
+                net.minecraft.server.level.ServerLevel lv = sp.serverLevel();
                 net.minecraft.core.BlockPos feet = sp.blockPosition();
+                // 4.1.1: 모드팩 화면 시험에서 두 번 잇달아 「hit MISS」 — 누르기 전에 플레이어가 벽을 보고 있지 않았다 (땅 · 둘레 · 떨어짐 · 다른 모드에 흔들림).
+                // 하늘 높이(발 위 24칸)에 바닥 · 벽만 있는 작은 자리를 만들어 그곳에서 시험한다 (끝나면 블록 · 자리를 그대로 돌려놓음).
+                net.minecraft.core.BlockPos at = new net.minecraft.core.BlockPos(feet.getX(), Math.min(feet.getY() + 24, lv.getMaxBuildHeight() - 8), feet.getZ());
+                net.minecraft.world.level.block.state.BlockState stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(),
+                        air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
                 bareWall.clear();
-                for (int up = 0; up <= 2; up++) {
+                for (int f = -1; f <= 2; f++) {
                     for (int side = -1; side <= 1; side++) {
-                        net.minecraft.core.BlockPos b = feet.relative(d, 2).relative(d.getClockWise(), side).above(up);
-                        bareWall.put(b, sp.serverLevel().getBlockState(b));
-                        sp.serverLevel().setBlockAndUpdate(b, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+                        net.minecraft.core.BlockPos col = at.relative(d, f).relative(d.getClockWise(), side);
+                        bareSet(lv, col.below(), stone);                                     // 바닥
+                        for (int up = 0; up <= 2; up++) bareSet(lv, col.above(up), f == 2 ? stone : air);   // 두 칸 앞의 벽 · 그 사이는 비움
                     }
                 }
-                sp.teleportTo(sp.serverLevel(), feet.getX() + 0.5, sp.getY(), feet.getZ() + 0.5, d.toYRot(), 0F);
+                bareYaw = d.toYRot();
+                bareTarget = at.relative(d, 2).above(1);
+                sp.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+                sp.fallDistance = 0F;
+                sp.teleportTo(lv, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, d.toYRot(), 0F);
             });
             mc.setScreen(null);
             waitTicks(80);
@@ -3697,7 +3759,7 @@ final class ClientSelfTest2 {
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, true,
                     net.minecraftforge.event.entity.player.PlayerInteractEvent.LeftClickBlock.class, bareLeftListener);
             barePhase = 0;
-            bareLog.append("hit ").append(mc.hitResult == null ? "null" : mc.hitResult.getType()).append(" hand ").append(mc.player.getMainHandItem().isEmpty() ? "empty" : mc.player.getMainHandItem().getItem())
+            bareLog.append(bareAim(mc)).append(" hand ").append(mc.player.getMainHandItem().isEmpty() ? "empty" : mc.player.getMainHandItem().getItem())
                     .append(" gm ").append(mc.gameMode.getPlayerMode()).append(" guard ").append(ClientEvents.attackGuard());
             net.minecraft.client.KeyMapping.click(mc.options.keyAttack.getKey());
             waitTicks(2);
@@ -3717,7 +3779,7 @@ final class ClientSelfTest2 {
         });
         add(mc -> {
             barePhase = 1;
-            bareLog.append(" | hand ").append(mc.player.getMainHandItem().getItem()).append(" hit ").append(mc.hitResult == null ? "null" : mc.hitResult.getType());
+            bareLog.append(" | hand ").append(mc.player.getMainHandItem().getItem()).append(" ").append(bareAim(mc));
             net.minecraft.client.KeyMapping.click(mc.options.keyAttack.getKey());
             waitTicks(2);
         });
