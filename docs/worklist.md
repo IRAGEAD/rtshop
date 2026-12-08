@@ -2212,3 +2212,4 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - 3.99.2 시험 (run 47988818998): 기본 서버 ALL PASS (1370) · 모드 일부 ALL PASS · 기본 화면 늘 나오는 5건, 모드팩 job 진행 중.
 - 3.99.2 모드팩 job (run 47988818998): 모드팩 서버 ALL PASS (1492) · 셰이더 ALL PASS (20) · 모드팩 화면 1건 FAIL 「the world is still ticking after the escape」 (시간에 기대는 점검, 예전에 한 번 떨어지고 다음부터 통과하던 것) → 모드팩 job 만 다시 돌림.
 - 3.99.2 모드팩 job 다시 (run 47988818998 2번째): 모드팩 서버 ALL PASS (1492) · 셰이더 ALL PASS (20) · 모드팩 화면 3건 FAIL (칭호 관리인 창 2 · 보스 등장 카메라 1 — 1번째와 다른 항목, 3.99.2 와 상관없는 화면 점검) → 한 번 더 돌림.
+- 3.99.2 모드팩 job 세 번째 (run 47988818998): 모드팩 서버 ALL PASS (1492) · 모드팩 화면 ALL PASS (432) · 셰이더 ALL PASS (20) → 모두 통과, main · v5 에 올려 배포.
