@@ -398,6 +398,7 @@ public final class Codex {
         all.addAll(p.getInventory().offhand);
         for (ItemStack s : all) {
             if (s.isEmpty()) continue;
+            if (s.hasTag() && s.getTag().getBoolean("rtshop_trial_gear")) continue;   // 4.2.0: 직업 시련 동안만 빌려 쓰는 장비는 적지 않는다
             ResourceLocation rl = ForgeRegistries.ITEMS.getKey(s.getItem());
             if (rl == null || c.excludeMods.contains(rl.getNamespace()) || r.gear.contains(rl.toString()) || !ItemPolicy.gear(s.getItem())) continue;
             r.gear.add(rl.toString());
