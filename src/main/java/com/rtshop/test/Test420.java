@@ -324,19 +324,18 @@ final class Test420 {
         SelfTest.check("4.2.0 hitting the master in the last 0.45 s of its wind-up parries it (not earlier), the dazed master takes double damage, and before 3 parries it cannot drop below 1 health",
                 tooEarly && parried && Math.abs(ratio - TrialRoom.STAGGER_MUL) < 0.15 && held,
                 "early " + tooEarly + " · parried " + parried + " · dazed x" + ratio + " · held " + held + " hp " + m.getHealth());
-        for (int i = 0; i < 2; i++) {
-            TrialRoom.windForTest(s, true);
-            swing(p, m, 1F);
-        }
-        boolean three = s.parries == TrialRoom.NEED_PARRIES && m.isAlive();
+        TrialRoom.windForTest(s, true);
+        swing(p, m, 1F);
+        boolean two = s.parries == 2 && m.isAlive() && m.getHealth() <= 1.01F;
         int killsBefore = QuestManager.progressOf(p, q1id) == null ? -1 : QuestManager.progressOf(p, q1id)[0];
-        swing(p, m, 1000F);
-        boolean won = three && !m.isAlive() && TrialRoom.of(p) == null && QuestManager.hasFlag(p, Promotion.trialFlag(SW, 1)) && !TrialRoom.stashedForTest(p)
-                && count(p, Items.APPLE) == 7 && count(p, mat) == 0 && !trialGear(p) && Promotion.trialDue(p, SW) == 0;
+        TrialRoom.windForTest(s, true);
+        swing(p, m, 1F);   // 셋째 튕겨내기 — 체력 1 에 묶여 있던 그림자는 그 칼에 쓰러진다
+        boolean won = two && s.parries == TrialRoom.NEED_PARRIES && !m.isAlive() && TrialRoom.of(p) == null && QuestManager.hasFlag(p, Promotion.trialFlag(SW, 1))
+                && !TrialRoom.stashedForTest(p) && count(p, Items.APPLE) == 7 && count(p, mat) == 0 && !trialGear(p) && Promotion.trialDue(p, SW) == 0;
         String ready = card(Promotion.view(p, "", false), 0, "state");
-        SelfTest.check("4.2.0 after three parries the master falls: the trial is won (its mark set, bag back, the master gives no kill credit) and the card offers [Promote]",
+        SelfTest.check("4.2.0 the third parry's blow fells the master held at 1 health: the trial is won (its mark set, bag back, the master gives no kill credit) and the card offers [Promote]",
                 won && "ready".equals(ready) && QuestManager.progressOf(p, q1id)[0] == killsBefore,
-                "three " + three + " · won " + won + " · card " + ready + " · apples " + count(p, Items.APPLE) + " material " + count(p, mat));
+                "two " + two + " · won " + won + " · card " + ready + " · apples " + count(p, Items.APPLE) + " material " + count(p, mat));
 
         // 전직하기: 포인트 3 · 최대 체력 +2
         int points = GrowthData.get(server).of(p.getUUID()).points;
