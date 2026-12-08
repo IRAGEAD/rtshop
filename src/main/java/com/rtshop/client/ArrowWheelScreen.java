@@ -155,21 +155,28 @@ public class ArrowWheelScreen extends Screen {
             int maxW = Math.round(2 * (58 - SLOT / 2F - 6));
             name = Ui.clip(font, name, maxW);
             sub = Ui.clip(font, sub, maxW);
-            int w = Math.max(RaidText.w(font, name, RaidText.SANS), font.width(sub)) + 12;
-            int bx = Math.round(cx - w / 2F), by = Math.round(cy - 13);
+            // 쓰는 법은 상자 안 셋째 줄에 작게 (바퀴 아래에 두면 체력 줄 · 채팅과 겹침 — 화면 시험 400_arrow_wheel)
+            String hint = Ui.clip(font, Component.translatable("rtshop.arrow.wheel_hint", ClientModEvents.ARROW_KEY.getTranslatedKeyMessage()).getString(), Math.round(maxW / 0.7F));
+            int w = Math.max(Math.max(RaidText.w(font, name, RaidText.SANS), font.width(sub)), Math.round(font.width(hint) * 0.7F)) + 12;
+            int bx = Math.round(cx - w / 2F), by = Math.round(cy - 17);
             g.pose().pushPose();
             g.pose().translate(0, 0, 210);
-            g.fill(bx, by, bx + w, by + 26, hover >= 0 ? 0xE01C150E : 0xB01C150E);
+            g.fill(bx, by, bx + w, by + 34, hover >= 0 ? 0xE01C150E : 0xB01C150E);
             g.fill(bx, by, bx + w, by + 1, 0x60E8C77A);
-            g.fill(bx, by + 25, bx + w, by + 26, 0x60E8C77A);
+            g.fill(bx, by + 33, bx + w, by + 34, 0x60E8C77A);
             RaidText.center(g, font, name, RaidText.SANS, Math.round(cx), by + 4, hover >= 0 ? 0xFFFFE6A8 : 0xFFF2E6C8);
             g.drawCenteredString(font, sub, Math.round(cx), by + 15, 0xFFCFC3A6);
+            g.pose().pushPose();
+            g.pose().translate(cx, by + 26, 0);
+            g.pose().scale(0.7F, 0.7F, 1F);
+            g.drawCenteredString(font, hint, 0, 0, 0xFFA89A7E);
+            g.pose().popPose();
             // 가리킨 칸 쪽으로 점선 (상자 가장자리에서 칸 앞까지)
             if (hover >= 0) {
                 float dx = pos[hover][0] - cx, dy = pos[hover][1] - cy, len = (float) Math.hypot(dx, dy);
                 if (len > 1F) {
                     float ux = dx / len, uy = dy / len;
-                    float edge = Math.min(Math.abs(ux) < 1e-3F ? 999F : (w / 2F) / Math.abs(ux), Math.abs(uy) < 1e-3F ? 999F : 13F / Math.abs(uy));
+                    float edge = Math.min(Math.abs(ux) < 1e-3F ? 999F : (w / 2F) / Math.abs(ux), Math.abs(uy) < 1e-3F ? 999F : 17F / Math.abs(uy));
                     for (int k = 0; k < 5; k++) {
                         float t = edge + 3 + k * 5;
                         if (t > len - SLOT / 2F - 3) break;
@@ -180,12 +187,6 @@ public class ArrowWheelScreen extends Screen {
             }
             g.pose().popPose();
         }
-        // 아래: 쓰는 법
-        String hint = Component.translatable("rtshop.arrow.wheel_hint", ClientModEvents.ARROW_KEY.getTranslatedKeyMessage()).getString();
-        g.pose().pushPose();
-        g.pose().translate(0, 0, 210);
-        ArrowHud.outlined(g, font, hint, Math.round(cx - font.width(hint) / 2F), Math.round(Math.min(height - 12, cy + outer() + 20)), 0xFFD9CDB0, 220);
-        g.pose().popPose();
     }
 
     private int indexOf(String key) {

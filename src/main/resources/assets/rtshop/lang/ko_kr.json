@@ -2539,7 +2539,7 @@
   "item.rtshop.volley_arrow.tip": "0.5초 뒤 위에서 화살 여섯 발이 쏟아짐 (한 발 피해 절반 · 줍지 못함)",
   "key.rtshop.arrow_wheel": "화살 바퀴 (짧게: 다음 화살 · Shift: 앞 화살 · 꾹: 바퀴)",
   "rtshop.arrow.wheel_title": "쏠 화살 고르기",
-  "rtshop.arrow.wheel_hint": "가리키고 %s 를 떼면 고름 · 클릭해도 됨 · ESC 닫기",
+  "rtshop.arrow.wheel_hint": "%s 떼기 · 클릭 = 고름 · ESC 닫기",
   "rtshop.arrow.wheel_empty": "이 무기로 쏠 수 있는 화살이 가방에 없습니다",
   "rtshop.arrow.no_weapon": "활이나 쇠뇌를 손에 들어야 화살을 고를 수 있습니다",
   "rtshop.arrow.split_h": "가로로 퍼짐",

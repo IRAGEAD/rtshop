@@ -2445,7 +2445,7 @@ NEW = {
  "death.attack.rtshop.first_flame.player": ("%1$s은(는) 최초의 불꽃의 낙인에 타올랐습니다 (%2$s)", "%1$s burned in the brand of the First Flame (%2$s)"),
  "key.rtshop.arrow_wheel": ("화살 바퀴 (짧게: 다음 화살 · Shift: 앞 화살 · 꾹: 바퀴)", "Arrow wheel (tap: next arrow · Shift: previous · hold: wheel)"),
  "rtshop.arrow.wheel_title": ("쏠 화살 고르기", "Choose your arrow"),
- "rtshop.arrow.wheel_hint": ("가리키고 %s 를 떼면 고름 · 클릭해도 됨 · ESC 닫기", "Point and release %s to choose · click works too · ESC closes"),
+ "rtshop.arrow.wheel_hint": ("%s 떼기 · 클릭 = 고름 · ESC 닫기", "Release %s or click to pick · ESC closes"),
  "key.rtshop.arrow_next": ("다음 화살", "Next arrow"),
  "key.rtshop.arrow_prev": ("앞 화살", "Previous arrow"),
  "key.rtshop.split_dir": ("분열 화살 가로/세로 바꾸기", "Split arrow: wide / tall"),
