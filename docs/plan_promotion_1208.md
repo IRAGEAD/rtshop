@@ -100,3 +100,21 @@
 - **12-09 00:52 사용자 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」** → 4.2.0 을 만들기 전에 4.1.0 나무 · 4.1.2 화살 · 4.2.0 전직을 모두 더한
   플레이어 힘을 장마다 보스 · 몹과 견주어 보고 (docs/balance_growth_1209.md), 어긋나는 곳은 고칠 안을 여쭌 뒤에 고침.
 
+
+## 9. 만드는 방법 (4.2.0 구현 메모 — 이어받을 때 이것부터)
+
+- 범위: 전직 틀 · 이름 열다섯 (다섯 직업 × 1차 · 2차 갈래 둘) · **검사 줄만** 의뢰 · 시련 · 능력 (블레이드 튕겨내기 · 소드마스터 일섬 · 듀얼리스트 연격).
+  다른 넷은 K 「기다림」 — 전직 화면에 「시련 방을 짓는 중 (4.3.0)」, 능력은 4.3.0 에 그 시련과 함께.
+- 전직 단계 = 퀘스트 표식 (QuestData flags): `promo:<직업>:1` · `promo:<직업>:2a|2b`. 따로 저장하지 않음.
+- 퀘스트 파일 quests/promotions.json (QuestManager.DEFAULT_FILES 에 더함 — 새 기본 퀘스트는 늘 새 파일): `promo_swordsman_1` (giver job · turnIn job,
+  requiresFlags story_ch2_done · job:swordsman, 목표 KILL * 50 with sword · FLAG promo_trial_swordsman_1, 보상 표식 promo:swordsman:1) /
+  `promo_swordsman_2a` · `_2b` (giver promo = 대화에는 안 보이고 전직 화면의 카드 [이 길로] 로만 받음, requiresFlags story_ch4_done · promo:swordsman:1 · job:swordsman,
+  2a 목표 KILL * 100 (치명타 — with crit) · 2b 연속 공격 300 · FLAG promo_trial_swordsman_2, 보상 promo:swordsman:2a|2b, 서로 blockedByFlags).
+  QuestManager.isAvailable: `job:<id>` 표식은 저장된 것이 아니라 지금 전투 직업으로 셈. turnIn 끝에 Promotion.questDone (축하 화면).
+- 시련 입장: 직업 안내인 앞 + 그 단계의 의뢰를 받았고 앞 목표를 채움 + 보스 재료 하나 (1차 = 2장 재료 「기사의 검 · 모래벌레 건틀릿 · 얼음 결정 · 얼음 건틀릿 · 용의 뼈」
+  없으면 다이아몬드 블록, 2차 = 4장 재료 「괴수의 뿔 · 고대 금속 블록 · 위더라이트 블록 · 수호의 건틀릿 · 저주 주괴」 없으면 네더라이트 주괴) — 들어갈 때 가져감.
+- 시련 방 (growth/TrialRoom): 기억의 차원 (StoryArena.level) 의 z = 4096 줄에 칸마다 옛 수련장을 지음. 내 가방은 persistent data 에 맡기고 시련 장비를 줌,
+  이기면 표식 promo_trial_<직업>_<단계> · 지면 (치명 피해를 막고) 실패, 어느 쪽이든 가방을 돌려주고 처음 자리로. 접속을 끊으면 다음 접속 때 돌려줌.
+- 시련관 「검의 그림자」 = 위더 스켈레톤 (시듦 없음, 철 검), 체력 200 / 400, 2.5~4초마다 큰 공격 예고 (1초 · 2차 0.8초, 틈 = 끝의 0.45 / 0.35초) —
+  틈에 맞히면 튕겨내기 (3초 비틀 · 받는 피해 2배), 못 하면 큰 피해 (8 / 12). 튕겨내기 3번 전에는 체력이 1 아래로 안 내려감. StoryPacket TRIAL 로 화면 표시.
+- 화면: client/PromotionScreen (두 장의 카드 · 한 장 카드 · 축하), client/TrialHud (시련관 체력 · 튕겨내기 · 좁혀지는 고리), JobScreen 의 [전직] 단추.
