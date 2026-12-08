@@ -227,7 +227,7 @@ public final class Promotion {
         String state;
         int stage = st.startsWith("2") ? 2 : 1;
         if (QuestManager.hasFlag(p, flag(job, st))) state = "done";
-        else if (QuestManager.isActive(p, qid)) state = trialDue(p, job) == stage ? "trial" : "active";
+        else if (QuestManager.isActive(p, qid)) state = trialDue(p, job) == stage ? "trial" : QuestManager.objectivesDone(p, qid) ? "ready" : "active";
         else if (!READY.contains(job)) state = "building";
         else if (q == null) state = "missing";
         else if (!(stage == 1 ? com.rtshop.story.StoryGates.chapterDone(p, 2) : com.rtshop.story.StoryGates.chapterDone(p, 4))) state = "locked";
@@ -290,19 +290,34 @@ public final class Promotion {
     /** 점검용: 직업 안내인 앞이 아니어도 시련에 들어간다. */
     public static boolean trialAnywhereForTest;
 
+    /** [전직하기]: 시련까지 모든 목표를 채운 의뢰를 직업 안내인 앞에서 끝낸다 (대화의 완료와 같음 — 축하 화면은 questDone). */
+    public static Result finish(ServerPlayer p, String job) {
+        if (!combat(job) || !job.equals(Jobs.entry(p).combat)) return new Result(false, "rtshop.promo.err.not_job");
+        if (!Jobs.nearNpc(p) && !trialAnywhereForTest) return new Result(false, "rtshop.promo.err.need_npc");
+        for (String st : new String[]{"1", "2a", "2b"}) {
+            String id = questId(job, st);
+            if (QuestManager.isActive(p, id) && QuestManager.objectivesDone(p, id)) {
+                boolean ok = QuestManager.turnIn(p, id, null, -1);
+                return new Result(ok, ok ? "rtshop.promo.finished" : "rtshop.promo.err.cannot");
+            }
+        }
+        return new Result(false, "rtshop.promo.err.not_ready");
+    }
+
     /** 명령 /rtshop promo [view|take <1|2a|2b>|trial|leave] — 전직 화면의 단추가 부른다. */
     public static int command(ServerPlayer p, String action, String arg) {
         String job = Jobs.entry(p).combat;
         Result r = switch (action) {
             case "take" -> take(p, job, arg == null ? "" : arg);
             case "trial" -> trial(p, job);
+            case "finish" -> finish(p, job);
             case "leave" -> new Result(TrialRoom.leave(p), "rtshop.trial.left");
             default -> null;
         };
         if (r != null) {
             com.rtshop.notice.Notice.send(p, Component.translatable(r.code()).withStyle(r.ok() ? net.minecraft.ChatFormatting.GREEN : net.minecraft.ChatFormatting.RED), false);
         }
-        if (!"leave".equals(action) && !(r != null && r.ok() && "trial".equals(action))) open(p, job);
+        if (!"leave".equals(action) && !(r != null && r.ok() && ("trial".equals(action) || "finish".equals(action)))) open(p, job);
         return r == null || r.ok() ? 1 : 0;
     }
 }

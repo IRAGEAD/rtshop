@@ -2811,5 +2811,9 @@
   "rtshop.trial.hud.name": "Trial master · %s",
   "rtshop.trial.hud.parries": "Parries %s / %s",
   "rtshop.trial.hud.now": "Now!",
-  "rtshop.trial.hud.dazed": "Staggered — takes double damage"
+  "rtshop.trial.hud.dazed": "Staggered — takes double damage",
+  "rtshop.promo.btn_finish": "Promote",
+  "rtshop.promo.ready": "All goals complete",
+  "rtshop.promo.finished": "Promoted",
+  "rtshop.promo.err.not_ready": "The goals are not complete yet"
 }

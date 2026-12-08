@@ -190,6 +190,7 @@ public class PromotionScreen extends Screen {
         return switch (c.state) {
             case "offer" -> Component.translatable(c.id.equals("1") ? "rtshop.promo.btn_take" : "rtshop.promo.btn_branch").getString();
             case "trial" -> Component.translatable("rtshop.promo.btn_trial").getString();
+            case "ready" -> Component.translatable("rtshop.promo.btn_finish").getString();
             default -> null;
         };
     }
@@ -197,6 +198,7 @@ public class PromotionScreen extends Screen {
     private boolean buttonEnabled(Card c) {
         if (ceremony()) return true;
         if (c.state.equals("trial")) return flag("atNpc") && flag("hasMaterial") && flag("current");
+        if (c.state.equals("ready")) return flag("atNpc") && flag("current");
         return c.state.equals("offer") && flag("current");
     }
 
@@ -211,6 +213,7 @@ public class PromotionScreen extends Screen {
             case "missing" -> Component.translatable("rtshop.promo.missing").getString();
             case "trial" -> !flag("atNpc") ? Component.translatable("rtshop.promo.err.need_npc").getString()
                     : !flag("hasMaterial") ? Component.translatable("rtshop.promo.err.material").getString() : null;
+            case "ready" -> !flag("atNpc") ? Component.translatable("rtshop.promo.err.need_npc").getString() : Component.translatable("rtshop.promo.ready").getString();
             default -> !flag("current") ? Component.translatable("rtshop.promo.err.not_job").getString() : null;
         };
     }
@@ -239,7 +242,7 @@ public class PromotionScreen extends Screen {
         else if (c.state.equals("trial")) {
             ClientCmd.send("rtshop promo trial");
             onClose();
-        }
+        } else if (c.state.equals("ready")) ClientCmd.send("rtshop promo finish");   // 축하 화면이 이 화면을 바꾼다
     }
 
     @Override

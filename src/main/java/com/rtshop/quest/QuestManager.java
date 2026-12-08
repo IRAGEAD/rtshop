@@ -2692,6 +2692,7 @@ public final class QuestManager {
             return;
         }
         LivingEntity victim = event.getEntity();
+        if (victim.getTags().contains(com.rtshop.growth.TrialRoom.MASTER_TAG)) return;   // 4.2.0: 시련관은 처치로 치지 않는다 (의뢰 · 토벌 · 기록 · 도감)
         net.minecraft.server.MinecraftServer server = victim.getServer();
         if (server == null || victim instanceof ServerPlayer) {
             if (event.getSource().getEntity() instanceof ServerPlayer sp && victim != sp) onKill(sp, victim, event.getSource());

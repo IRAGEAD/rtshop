@@ -2811,5 +2811,9 @@
   "rtshop.trial.hud.name": "시련관 · %s",
   "rtshop.trial.hud.parries": "튕겨내기 %s / %s",
   "rtshop.trial.hud.now": "지금!",
-  "rtshop.trial.hud.dazed": "비틀거림 — 두 배로 맞습니다"
+  "rtshop.trial.hud.dazed": "비틀거림 — 두 배로 맞습니다",
+  "rtshop.promo.btn_finish": "전직하기",
+  "rtshop.promo.ready": "목표를 모두 채웠습니다",
+  "rtshop.promo.finished": "전직했습니다",
+  "rtshop.promo.err.not_ready": "아직 목표를 다 채우지 않았습니다"
 }

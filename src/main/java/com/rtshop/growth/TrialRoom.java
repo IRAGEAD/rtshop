@@ -309,6 +309,13 @@ public final class TrialRoom {
         return at.getX() == c.getX() && at.getZ() == c.getZ() - R - 1 && at.getY() >= c.getY() + 1 && at.getY() <= c.getY() + 2;
     }
 
+    /** 시련관의 칼: 보이기만 하고 공격력은 더하지 않는다 (빈 AttributeModifiers — 보통 공격은 SWING 그대로, 철 검이면 +5 가 붙어 큰 공격만큼 아팠다). */
+    public static ItemStack blade(int k) {
+        ItemStack b = new ItemStack(k == 1 ? Items.DIAMOND_SWORD : Items.IRON_SWORD);
+        b.getOrCreateTag().put("AttributeModifiers", new ListTag());
+        return b;
+    }
+
     private static WitherSkeleton spawnMaster(ServerLevel level, BlockPos c, int stage) {
         WitherSkeleton m = EntityType.WITHER_SKELETON.create(level);
         if (m == null) return null;
@@ -319,7 +326,7 @@ public final class TrialRoom {
         m.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(SWING[k]);
         m.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1.0);
         if (m.getAttribute(Attributes.FOLLOW_RANGE) != null) m.getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(32);
-        m.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(k == 1 ? Items.DIAMOND_SWORD : Items.IRON_SWORD));
+        m.setItemSlot(EquipmentSlot.MAINHAND, blade(k));
         m.setDropChance(EquipmentSlot.MAINHAND, 0F);
         m.setPersistenceRequired();
         m.addTag(MASTER_TAG);
@@ -400,6 +407,7 @@ public final class TrialRoom {
             level.playSound(null, m.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 1.0F, 0.6F);
             level.sendParticles(ParticleTypes.SWEEP_ATTACK, m.getX(), m.getY() + 1.0, m.getZ(), 3, 1.0, 0.2, 1.0, 0.0);
             if (p.distanceTo(m) <= BIG_REACH) {
+                bigHitsForTest++;
                 bigHit = true;
                 try {
                     p.hurt(level.damageSources().mobAttack(m), BIG_HIT[k]);
@@ -423,6 +431,7 @@ public final class TrialRoom {
     }
 
     private static boolean bigHit;
+    public static int bigHitsForTest;
 
     /** 튕겨내기: 예고의 끝 틈 안에 시련관을 맞혔다. */
     static boolean parry(MinecraftServer server, Session s) {

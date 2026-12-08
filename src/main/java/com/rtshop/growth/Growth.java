@@ -676,6 +676,7 @@ public final class Growth {
                 .then(Commands.literal("take").then(Commands.argument("stage", StringArgumentType.word()).executes(ctx ->
                         Promotion.command(ctx.getSource().getPlayerOrException(), "take", StringArgumentType.getString(ctx, "stage")))))
                 .then(Commands.literal("trial").executes(ctx -> Promotion.command(ctx.getSource().getPlayerOrException(), "trial", null)))
+                .then(Commands.literal("finish").executes(ctx -> Promotion.command(ctx.getSource().getPlayerOrException(), "finish", null)))
                 .then(Commands.literal("leave").executes(ctx -> Promotion.command(ctx.getSource().getPlayerOrException(), "leave", null)))
                 .then(Commands.literal("set").requires(src -> src.hasPermission(2)).then(Commands.argument("player", EntityArgument.player())
                         .then(Commands.argument("job", StringArgumentType.word()).then(Commands.argument("stage", StringArgumentType.word()).executes(ctx -> {
