@@ -77,6 +77,25 @@ public final class Promotion {
         return "rtshop.promo." + job + "." + (stage == 1 ? "1" : "2" + (branch.isEmpty() ? "a" : branch));
     }
 
+    /** 전직 이름 (한국어 원문 — StoryText 로 그 사람의 언어로, 영어는 story_lang build.py 의 EXTRA). 언어 파일 rtshop.promo.<직업>.<단계> 와 같은 이름. */
+    public static final java.util.Map<String, String> NAMES = java.util.Map.ofEntries(
+            java.util.Map.entry("swordsman.1", "블레이드"), java.util.Map.entry("swordsman.2a", "소드마스터"), java.util.Map.entry("swordsman.2b", "듀얼리스트"),
+            java.util.Map.entry("warrior.1", "파이터"), java.util.Map.entry("warrior.2a", "버서커"), java.util.Map.entry("warrior.2b", "디스트로이어"),
+            java.util.Map.entry("tank.1", "가디언"), java.util.Map.entry("tank.2a", "팔라딘"), java.util.Map.entry("tank.2b", "센티넬"),
+            java.util.Map.entry("archer.1", "헌터"), java.util.Map.entry("archer.2a", "스나이퍼"), java.util.Map.entry("archer.2b", "레인저"),
+            java.util.Map.entry("mage.1", "소서러"), java.util.Map.entry("mage.2a", "아크메이지"), java.util.Map.entry("mage.2b", "세이지"));
+
+    /** 4.2.1: 화면에 쓰는 직업 이름 — 전직했으면 「블레이드 (검사)」, 아니면 원래 이름 그대로 (직업 화면 · 가방의 직업 딱지 · 스킬 트리). */
+    public static String displayName(ServerPlayer p, String job, String base) {
+        if (p == null || job == null || !combat(job)) return base;
+        int s = stage(p, job);
+        if (s <= 0) return base;
+        String br = branch(p, job);
+        String ko = NAMES.get(job + "." + (s == 1 ? "1" : "2" + (br.isEmpty() ? "a" : br)));
+        if (ko == null) return base;
+        return com.rtshop.story.StoryText.t(p, ko) + " (" + base + ")";
+    }
+
     /** 이 사람의 그 직업 이름 (전직했으면 전직 이름). */
     public static Component title(ServerPlayer p, String job) {
         String key = titleKey(job, stage(p, job), branch(p, job));

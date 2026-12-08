@@ -22,6 +22,10 @@ EXTRA = dict(ROLES)
 for r, re_ in ROLES.items():
     for k, v in NAMES.items():
         EXTRA[r + " " + k] = re_ + " " + v
+# 4.2.1: 전직 이름 (Promotion.NAMES — 직업 화면 · 가방의 직업 딱지 · 스킬 트리에 「블레이드 (검사)」 꼴로)
+EXTRA.update({"블레이드": "Blade", "소드마스터": "Sword Master", "듀얼리스트": "Duelist", "파이터": "Fighter", "버서커": "Berserker", "디스트로이어": "Destroyer",
+              "가디언": "Guardian", "팔라딘": "Paladin", "센티넬": "Sentinel", "헌터": "Hunter", "스나이퍼": "Sniper", "레인저": "Ranger",
+              "소서러": "Sorcerer", "아크메이지": "Archmage", "세이지": "Sage"})
 EXTRA.update({"행운 상인 럭키": "Lucky the Luck Merchant", "시청 서기 하루": "Haru the Town Clerk", "1장": "Chapter 1", "1장 중반": "mid Chapter 1",
               "2장": "Chapter 2", "3장": "Chapter 3", "4장": "Chapter 4"})
 # 플레이어의 대답 (대화 상자의 선택지, "▷ " 로 시작)

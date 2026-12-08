@@ -519,7 +519,7 @@ public final class Growth {
             if (d == null) continue;
             JsonObject j = new JsonObject();
             j.addProperty("job", t.job());
-            j.addProperty("name", com.rtshop.story.StoryText.t(p, d.name));
+            j.addProperty("name", Promotion.displayName(p, t.job(), com.rtshop.story.StoryText.t(p, d.name)));   // 4.2.1: 전직 이름
             j.addProperty("icon", d.icon);
             j.addProperty("life", t.life());
             JsonArray col = new JsonArray();

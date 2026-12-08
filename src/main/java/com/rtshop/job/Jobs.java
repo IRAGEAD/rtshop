@@ -296,7 +296,7 @@ public final class Jobs {
                 QuestDef q = questGiving(d.unlockFlag);
                 lock = q == null ? "" : com.rtshop.story.StoryText.t(p, chainName(q));
             }
-            list.add(new JobOpenPacket.JobView(d.id, d.slot, com.rtshop.story.StoryText.t(p, d.name), d.icon, cfg.describe(d, com.rtshop.shop.PricingConfig.get().handCookedMargin, p), state, lock));
+            list.add(new JobOpenPacket.JobView(d.id, d.slot, com.rtshop.growth.Promotion.displayName(p, d.id, com.rtshop.story.StoryText.t(p, d.name)), d.icon, cfg.describe(d, com.rtshop.shop.PricingConfig.get().handCookedMargin, p), state, lock));
         }
         return new JobOpenPacket(atNpc, e.combat, e.life, cooldownLeft(p, JobConfig.COMBAT), cooldownLeft(p, JobConfig.LIFE),
                 cfg.changeCostCombat, cfg.changeCostLife, cfg.cooldownHoursCombat, cfg.cooldownHoursLife, list, e.combatLast, e.lifeLast);
@@ -472,7 +472,8 @@ public final class Jobs {
         double foodBonus = stat(p, "foodBonus");
         com.rtshop.rules.FoodRules.Config fr = com.rtshop.rules.FoodRules.get();
         List<String> foodItems = List.copyOf(fr.items);
-        String key = mine + "|" + (cd == null ? "" : cd.name) + cDesc + "|" + (ld == null ? "" : ld.name) + lDesc + "|" + spellLocked
+        String combatName = cd == null ? "" : com.rtshop.growth.Promotion.displayName(p, je.combat, com.rtshop.story.StoryText.t(p, cd.name));   // 4.2.1: 전직 이름
+        String key = mine + "|" + combatName + cDesc + "|" + (ld == null ? "" : ld.name) + lDesc + "|" + spellLocked
                 + "|" + foodBonus + "|" + fr.enabled + "|" + fr.factor + "|" + fr.saturationFactor + "|" + foodItems
                 + "|" + mage + "|" + cfg.nonMagePower + "|" + cfg.nonMageCastTime + "|" + cfg.noStaffPower
                 + "|" + fr.chefMark + "|" + fr.chefBonus + "|" + fr.chefEffectTime + "|" + fr.modFactor + "|" + fr.modSaturationFactor + "|" + fr.modFoods;
@@ -480,7 +481,7 @@ public final class Jobs {
             SENT_MINE.put(p.getUUID(), key);
             if (p.connection != null) {
                 ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p),
-                        new com.rtshop.net.JobSyncPacket(mine, cd == null ? "" : com.rtshop.story.StoryText.t(p, cd.name), cDesc, ld == null ? "" : com.rtshop.story.StoryText.t(p, ld.name), lDesc, spellLocked,
+                        new com.rtshop.net.JobSyncPacket(mine, combatName, cDesc, ld == null ? "" : com.rtshop.story.StoryText.t(p, ld.name), lDesc, spellLocked,
                                 foodBonus, fr.enabled, fr.factor, foodItems, mage, cfg.nonMagePower, cfg.nonMageCastTime, cfg.noStaffPower)
                                 .chef(fr.chefMark, fr.chefBonus, fr.chefEffectTime).saturation(fr.saturationFactor)
                                 .modFood(fr.modFactor, fr.modSaturationFactor, fr.modFoods));

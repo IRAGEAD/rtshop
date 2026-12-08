@@ -4834,6 +4834,8 @@ final class ClientSelfTest2 {
             PromotionScreen ps = PromotionScreen.current();
             boolean ceremony = ps != null && ps.ceremonyForTest() && "done".equals(ps.stateForTest(0));
             check("4.2.0 [Promote] finishes the commission and shows the ceremony (Blade)", ceremony, ps == null ? String.valueOf(mc.screen) : ps.stateForTest(0));
+            check("4.2.1 the bag's job badge now names the combat job with its promotion (Blade (Swordsman))", com.rtshop.job.ClientJobCache.combat.contains(" ("),
+                    com.rtshop.job.ClientJobCache.combat);
             shot(mc, "420_promo_ceremony");
             onServer(mc, sp -> {
                 promoServer = "stage " + com.rtshop.growth.Promotion.stage(sp, "swordsman") + " points " + com.rtshop.growth.GrowthData.get(sp.server).of(sp.getUUID()).points;
