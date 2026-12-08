@@ -9,14 +9,9 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -250,12 +245,6 @@ public class SkillTreeScreen extends Screen {
         return sb.toString();
     }
 
-    private static ItemStack icon(String id) {
-        ResourceLocation rl = ResourceLocation.tryParse(id);
-        Item item = rl == null ? null : ForgeRegistries.ITEMS.getValue(rl);
-        return item == null || item == Items.AIR ? new ItemStack(Items.BOOK) : new ItemStack(item);
-    }
-
     private static int argb(int rgb, int alpha) {
         return (alpha << 24) | (rgb & 0xFFFFFF);
     }
@@ -265,50 +254,50 @@ public class SkillTreeScreen extends Screen {
         return (r << 16) | (gg << 8) | b;
     }
 
-    // ------------------------------------------------------------------ 그리기 도우미
+    // ------------------------------------------------------------------ 그리기 도우미 (4.1.1: 매끈하게 — 사용자 12-08 19:12)
 
-    /** 꽉 찬 원 (가로줄로). */
-    private static void disc(GuiGraphics g, int cx, int cy, int r, int color) {
-        for (int dy = -r; dy <= r; dy++) {
-            int dx = (int) Math.floor(Math.sqrt(r * r - dy * dy + 0.3));
-            g.fill(cx - dx, cy + dy, cx + dx + 1, cy + dy + 1, color);
-        }
+    private static final CleanFont.Size BIG = CleanFont.Size.BIG, BODY = CleanFont.Size.BODY, SMALL = CleanFont.Size.SMALL;
+    private static final int SHADOW = 0xAA000000;
+
+    private static void disc(GuiGraphics g, float cx, float cy, float r, int color) {
+        Smooth.disc(g, cx, cy, r, color);
     }
 
-    /** 고리 (두께 th). */
-    private static void ring(GuiGraphics g, int cx, int cy, int r, int th, int color) {
-        for (int dy = -r; dy <= r; dy++) {
-            int outer = (int) Math.floor(Math.sqrt(r * r - dy * dy + 0.3));
-            int ri = r - th;
-            int inner = Math.abs(dy) > ri ? -1 : (int) Math.floor(Math.sqrt(ri * ri - dy * dy + 0.3));
-            if (inner < 0) {
-                g.fill(cx - outer, cy + dy, cx + outer + 1, cy + dy + 1, color);
-            } else {
-                g.fill(cx - outer, cy + dy, cx - inner, cy + dy + 1, color);
-                g.fill(cx + inner + 1, cy + dy, cx + outer + 1, cy + dy + 1, color);
-            }
-        }
+    /** 고리: 바깥 반지름 r, 굵기 th (4.1.0 과 같은 자리). */
+    private static void ring(GuiGraphics g, float cx, float cy, float r, float th, int color) {
+        Smooth.ring(g, cx, cy, r - th / 2F, th, color);
     }
 
-    /** 선 (두께 w, 작은 네모를 이어서). */
-    private static void line(GuiGraphics g, int x0, int y0, int x1, int y1, int w, int color) {
-        int steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
-        if (x0 == x1) {
-            g.fill(x0 - w / 2, Math.min(y0, y1), x0 - w / 2 + w, Math.max(y0, y1), color);
-            return;
-        }
-        for (int i = 0; i <= steps; i++) {
-            int x = x0 + (x1 - x0) * i / Math.max(1, steps), y = y0 + (y1 - y0) * i / Math.max(1, steps);
-            g.fill(x - w / 2, y - w / 2, x - w / 2 + w, y - w / 2 + w, color);
-        }
+    private static void line(GuiGraphics g, float x0, float y0, float x1, float y1, float w, int color) {
+        Smooth.line(g, x0, y0, x1, y1, w, color);
     }
 
-    /** 끝 칸: 마름모. */
-    private static void diamond(GuiGraphics g, int cx, int cy, int r, int color) {
-        for (int dy = -r; dy <= r; dy++) {
-            int dx = r - Math.abs(dy);
-            g.fill(cx - dx, cy + dy, cx + dx + 1, cy + dy + 1, color);
-        }
+    private static void diamond(GuiGraphics g, float cx, float cy, float r, int color) {
+        Smooth.diamond(g, cx, cy, r, color);
+    }
+
+    private void text(GuiGraphics g, String str, float x, float y, int color, CleanFont.Size size, boolean bold) {
+        CleanFont.draw(g, this.font, str, x, y, color, size, bold, 0);
+    }
+
+    private String clip(String str, float room, CleanFont.Size size, boolean bold) {
+        return CleanFont.clip(this.font, str, room, size, bold);
+    }
+
+    /** 가죽 단추 그림은 그대로, 글자만 매끈하게. */
+    private void button(GuiGraphics g, int x, int y, int w, int h, String label, boolean hover, boolean enabled) {
+        Ui.button(g, this.font, x, y, w, h, "", hover, enabled);
+        String l = clip(label, w - 8, BODY, false);
+        int col = !enabled ? 0xFFB8A888 : hover ? 0xFFF2E4C4 : 0xFFE2D3B2;
+        CleanFont.drawCentered(g, this.font, l, x + w / 2F, y + (h - 8) / 2F - 0.8F, col, BODY, false, 0);
+    }
+
+    /** 여러 줄 (폭 width) — 그린 줄 수. */
+    private int lines(GuiGraphics g, String str, float x, float y, int width, int color, CleanFont.Size size, boolean bold, int max) {
+        List<FormattedCharSequence> ls = CleanFont.split(this.font, str, width, size, bold);
+        int n = Math.min(max, ls.size());
+        for (int i = 0; i < n; i++) CleanFont.drawSeq(g, this.font, ls.get(i), x, y + i * 10, color, 0);
+        return n;
     }
 
     // ------------------------------------------------------------------ 그리기
@@ -321,18 +310,18 @@ public class SkillTreeScreen extends Screen {
         g.fill(fx + 5, fy + 22, fx + W - 5, fy + 23, Ui.C_GOLD_DARK);
         Tree t = tree(job);
         String title = t == null ? this.title.getString() : Component.translatable("rtshop.growth.title_job", t.name()).getString();
-        g.drawString(this.font, title, fx + 10, fy + 9, Ui.C_GOLD, true);
+        CleanFont.draw(g, this.font, title, fx + 10, fy + 7, Ui.C_GOLD, BIG, true, SHADOW);
         // 오른쪽 위: 남은 스킬 포인트 · 마크 경험치 · 사기
         int bw = 54;
         int bx = fx + W - 10 - bw;
         int cost = data.get("cost").getAsInt(), xp = data.get("xp").getAsInt();
         boolean canBuy = xp >= cost || (Minecraft.getInstance().player != null && Minecraft.getInstance().player.getAbilities().instabuild);
-        Ui.button(g, this.font, bx, fy + 6, bw, 14, Component.translatable("rtshop.growth.buy").getString(), Ui.inside(mx, my, bx, fy + 6, bw, 14), canBuy);
+        button(g, bx, fy + 6, bw, 14, Component.translatable("rtshop.growth.buy").getString(), Ui.inside(mx, my, bx, fy + 6, bw, 14), canBuy);
         String pts = Component.translatable("rtshop.growth.points", points()).getString();
         String xpl = Component.translatable("rtshop.growth.xp_line", Ui.num(xp), Ui.num(cost)).getString();
         int right = bx - 6;
-        g.drawString(this.font, pts, right - this.font.width(pts), fy + 6, Ui.C_GOLD, true);
-        Ui.scaledText(g, this.font, xpl, right - this.font.width(xpl) * 0.7F, fy + 15.5F, 0.7F, Ui.C_CREAM, false);
+        CleanFont.drawRight(g, this.font, pts, right, fy + 5, Ui.C_GOLD, BODY, true, SHADOW);
+        CleanFont.drawRight(g, this.font, xpl, right, fy + 14.2F, Ui.C_CREAM, SMALL, false, 0);
 
         renderTabs(g, mx, my);
         renderTree(g, mx, my, t);
@@ -355,7 +344,7 @@ public class SkillTreeScreen extends Screen {
             int x = tabX(i);
             boolean sel = t.job().equals(job), hover = Ui.inside(mx, my, x, y, TAB, 20);
             Ui.bevel(g, x, y, TAB, 20, sel ? Ui.C_PARCH : hover ? Ui.C_PARCH_DARK : Ui.C_PARCH_SHADE, Ui.C_PARCH_HI, Ui.C_SHADOW);
-            g.renderItem(icon(t.icon()), x + 3, y + 2);
+            Smooth.icon(g, Smooth.jobIcon(t.job()), x + 3, y + 2, 16, sel ? 0xFF3A2814 : 0xFF5A4630);   // 4.1.1: 아이템 그림 대신 선 아이콘
             if (current(t.job())) g.fill(x + 3, y + 17, x + TAB - 3, y + 19, 0xFF3FA34D);   // 지금 직업: 초록 밑줄
         }
         // 나무 그림 칸 오른쪽: 이 나무의 레벨 (생활) · 찍은 칸
@@ -373,12 +362,8 @@ public class SkillTreeScreen extends Screen {
         String a = t.life() ? levelText(t) : Component.translatable(current(t.job()) ? "rtshop.growth.current_job" : "rtshop.growth.not_current").getString();
         String b = Component.translatable("rtshop.growth.count", count, t.nodes().size(), spent, full).getString();
         int room = fx + W - 10 - x;
-        Ui.scaledText(g, this.font, clipScaled(a, room, 0.75F), x, y + 2, 0.75F, Ui.C_CREAM, false);
-        Ui.scaledText(g, this.font, clipScaled(b, room, 0.75F), x, y + 11, 0.75F, Ui.C_PARCH_SHADE, false);
-    }
-
-    private String clipScaled(String s, int room, float scale) {
-        return Ui.clip(this.font, s, (int) (room / scale));
+        text(g, clip(a, room, SMALL, false), x, y + 1, Ui.C_CREAM, SMALL, false);
+        text(g, clip(b, room, SMALL, false), x, y + 10, Ui.C_PARCH_SHADE, SMALL, false);
     }
 
     private String levelText(Tree t) {
@@ -402,7 +387,7 @@ public class SkillTreeScreen extends Screen {
             for (int tier = 0; tier <= 5; tier++) {
                 int need = tier == 5 ? 25 : new int[]{1, 5, 10, 15, 20}[tier];
                 String s = Component.translatable("rtshop.growth.tier_lv", need).getString();
-                Ui.scaledText(g, this.font, s, x0 + 5, rowY(tier) - 3, 0.7F, lv >= need ? 0xFFD8C08A : 0xFF6A5A48, false);
+                text(g, s, x0 + 5, rowY(tier) - 4.3F, lv >= need ? 0xFFD8C08A : 0xFF6A5A48, SMALL, false);
             }
         }
         // 선: 뿌리 → 갈래의 첫 칸, 갈래 안, 갈래 끝 → 끝 칸
@@ -413,24 +398,25 @@ public class SkillTreeScreen extends Screen {
                 for (int b = 0; b < 3; b++) {
                     Node top = t.node((char) ('a' + b) + "5");
                     int lc = top != null && top.taken() ? argb(dim(t.colors()[b], 0.8F), 255) : 0xFF4A3C2E;
-                    line(g, colX(b), rowY(4) - R, nodeX(n), nodeY(n) + R, 1, lc);
+                    line(g, colX(b), rowY(4) - R, nodeX(n), nodeY(n) + R, 1.1F, lc);
                 }
             } else if (n.tier() == 0) {
-                line(g, rootX, rootY - 10, nodeX(n), nodeY(n) + R, 2, col);
+                line(g, rootX, rootY - 10, nodeX(n), nodeY(n) + R, 1.8F, col);
             } else {
-                line(g, nodeX(n), nodeY(n) + R, nodeX(n), rowY(n.tier() - 1) - R, 2, col);
+                line(g, nodeX(n), nodeY(n) + R, nodeX(n), rowY(n.tier() - 1) - R, 1.8F, col);
             }
         }
         // 뿌리 (직업)
         disc(g, rootX, rootY, 11, 0xFF3A2A18);
         ring(g, rootX, rootY, 11, 1, Ui.C_GOLD);
-        g.renderItem(icon(t.icon()), rootX - 8, rootY - 8);
+        Smooth.icon(g, Smooth.jobIcon(t.job()), rootX - 7.5F, rootY - 7.5F, 15, Ui.C_GOLD);
         // 갈래 이름 (첫 칸 아래)
         for (int b = 0; b < 3; b++) {
             String s = Component.translatable("rtshop.growth." + t.job() + ".b" + b).getString();
-            int sw = this.font.width(s), ly = rowY(0) + R + 3;
-            g.fill(colX(b) - sw / 2 - 3, ly - 2, colX(b) + (sw + 1) / 2 + 3, ly + 9, 0xFF1E1610);   // 선이 글자를 가리지 않게 (12-08 화면 시험: 가운데 갈래 이름이 뿌리 선에 묻힘)
-            g.drawCenteredString(this.font, s, colX(b), ly, argb(t.colors()[b], 255));
+            float sw = CleanFont.width(this.font, s, BODY, true);
+            int ly = rowY(0) + R + 3;
+            g.fill((int) Math.floor(colX(b) - sw / 2 - 3), ly - 2, (int) Math.ceil(colX(b) + sw / 2 + 3), ly + 9, 0xFF1E1610);   // 선이 글자를 가리지 않게 (12-08 화면 시험: 가운데 갈래 이름이 뿌리 선에 묻힘)
+            CleanFont.drawCentered(g, this.font, s, colX(b), ly - 0.8F, argb(t.colors()[b], 255), BODY, true, 0);
         }
         // 칸
         for (Node n : t.nodes()) {
@@ -461,16 +447,15 @@ public class SkillTreeScreen extends Screen {
             int tc = st == 0 ? 0xFFEFE2C2 : st == 1 ? 0xFFD8C8A4 : 0xFF8A7A62;
             if (n.capstone()) {
                 int room = treeW() - 20;
-                String cs = clipScaled(s, room, 0.8F);
-                Ui.scaledText(g, this.font, cs, cx - this.font.width(cs) * 0.4F, cy - R - 13, 0.8F, st == 0 ? 0xFFE8B84A : 0xFFB8A070, false);
+                CleanFont.drawCentered(g, this.font, clip(s, room, BODY, true), cx, cy - R - 15, st == 0 ? 0xFFE8B84A : 0xFFB8A070, BODY, true, 0);
             } else {
                 int room = (n.branch() < 2 ? colX(n.branch() + 1) - 12 : treeX() + treeW() - 4) - (cx + R + 3);
-                Ui.scaledText(g, this.font, clipScaled(s, room, 0.7F), cx + R + 3, cy - 3, 0.7F, tc, false);
+                text(g, clip(s, room, SMALL, false), cx + R + 3, cy - 4.3F, tc, SMALL, false);
             }
         }
         // 설명 줄 (맨 아래 왼쪽)
         String legend = Component.translatable("rtshop.growth.legend").getString();
-        Ui.scaledText(g, this.font, clipScaled(legend, colX(1) - 16 - x0 - 6, 0.6F), x0 + 5, y0 + h - 9, 0.6F, 0xFF8A7A62, false);
+        text(g, clip(legend, colX(1) - 16 - x0 - 6, SMALL, false), x0 + 5, y0 + h - 11, 0xFF8A7A62, SMALL, false);
     }
 
     private int pulse(int rgb) {
@@ -489,21 +474,15 @@ public class SkillTreeScreen extends Screen {
         int y = y0 + 6;
         Node n = selected == null ? null : t.node(selected);
         if (n == null) {
-            for (FormattedCharSequence l : this.font.split(Component.translatable("rtshop.growth.pick_node"), w - 14)) {
-                g.drawString(this.font, l, x + 7, y, Ui.C_INK_SOFT, false);
-                y += 10;
-            }
+            y += 10 * lines(g, Component.translatable("rtshop.growth.pick_node").getString(), x + 7, y - 0.8F, w - 14, Ui.C_INK_SOFT, BODY, false, 6);
         } else {
             int c = n.capstone() ? 0x8A5E14 : dim(t.colors()[n.branch()], 0.55F);
             String head = n.capstone() ? Component.translatable("rtshop.growth." + t.job() + ".cap").getString()
                     : Component.translatable("rtshop.growth." + t.job() + ".b" + n.branch()).getString() + " " + (n.tier() + 1);
-            g.drawString(this.font, Ui.clip(this.font, head, w - 14), x + 7, y, argb(c, 255), false);
+            text(g, clip(head, w - 14, BODY, true), x + 7, y - 0.8F, argb(c, 255), BODY, true);
             y += 12;
             for (Map.Entry<String, Double> e : n.fx().entrySet()) {
-                for (FormattedCharSequence l : this.font.split(Component.literal("▲ " + longText(e.getKey(), e.getValue())), w - 14)) {
-                    g.drawString(this.font, l, x + 7, y, Ui.C_GREEN, false);
-                    y += 10;
-                }
+                y += 10 * lines(g, "▲ " + longText(e.getKey(), e.getValue()), x + 7, y - 0.8F, w - 14, Ui.C_GREEN, BODY, false, 4);
             }
             y += 3;
             int st = state(t, n);
@@ -513,20 +492,14 @@ public class SkillTreeScreen extends Screen {
             else if (n.tier() > 0) req.add(Component.translatable("rtshop.growth.req_prev").getString());
             if (t.life()) req.add(Component.translatable("rtshop.growth.req_level", t.name(), n.level()).getString());
             for (String r : req) {
-                for (FormattedCharSequence l : this.font.split(Component.literal("• " + r), w - 14)) {
-                    g.drawString(this.font, l, x + 7, y, Ui.C_INK_SOFT, false);
-                    y += 10;
-                }
+                y += 10 * lines(g, "• " + r, x + 7, y - 0.8F, w - 14, Ui.C_INK_SOFT, BODY, false, 3);
             }
             if (st == 4) {
-                for (FormattedCharSequence l : this.font.split(Component.translatable("rtshop.growth.not_current"), w - 14)) {
-                    g.drawString(this.font, l, x + 7, y, Ui.C_RED, false);
-                    y += 10;
-                }
+                y += 10 * lines(g, Component.translatable("rtshop.growth.not_current").getString(), x + 7, y - 0.8F, w - 14, Ui.C_RED, BODY, false, 3);
             }
             int by = y + 4;   // 12-08 화면 시험: 고정 자리(위에서 118)면 생활 직업의 알림 · 레벨 보너스 줄과 겹쳤다 → 설명 바로 아래
             String lab = st == 0 ? Component.translatable("rtshop.growth.taken_mark").getString() : Component.translatable("rtshop.growth.take").getString();
-            Ui.button(g, this.font, x + w - 66, by, 60, 16, lab, Ui.inside(mx, my, x + w - 66, by, 60, 16), st == 1);
+            button(g, x + w - 66, by, 60, 16, lab, Ui.inside(mx, my, x + w - 66, by, 60, 16), st == 1);
             takeY = by;
         }
         // 생활 직업: 레벨 보너스
@@ -535,17 +508,14 @@ public class SkillTreeScreen extends Screen {
             int[] lv = level(t.job());
             double mul = 1.0 + 0.5 * (Math.max(1, Math.min(30, lv[0])) - 1) / 29.0;
             String s = Component.translatable("rtshop.growth.level_mul", String.format(Locale.ROOT, "%.2f", mul)).getString();
-            List<FormattedCharSequence> ls = this.font.split(Component.literal(s), w - 14);
-            for (int i = 0; i < Math.min(2, ls.size()); i++) {
-                g.drawString(this.font, ls.get(i), x + 7, ly + i * 10, Ui.C_INK_SOFT, false);
-            }
+            lines(g, s, x + 7, ly - 0.8F, w - 14, Ui.C_INK_SOFT, BODY, false, 2);
         }
         // 결과 알림
         if (status != null) {
-            List<FormattedCharSequence> ls = this.font.split(status, w - 14);
+            List<FormattedCharSequence> ls = CleanFont.split(this.font, status.getString(), w - 14, BODY, false);
             int sy = ly - 10 * Math.min(2, ls.size()) - 2;
             for (int i = 0; i < Math.min(2, ls.size()); i++) {
-                g.drawString(this.font, ls.get(i), x + 7, sy + i * 10, statusOk ? Ui.C_GREEN : Ui.C_RED, false);
+                CleanFont.drawSeq(g, this.font, ls.get(i), x + 7, sy + i * 10 - 0.8F, statusOk ? Ui.C_GREEN : Ui.C_RED, 0);
             }
         }
         // 되돌리기
@@ -557,17 +527,19 @@ public class SkillTreeScreen extends Screen {
             String lab = resetArmed ? Component.translatable("rtshop.growth.reset_again").getString()
                     : Component.translatable("rtshop.growth.reset", Ui.num(resetCost)).getString();
             boolean en = any && ClientEconomy.wallet >= resetCost;
-            Ui.button(g, this.font, x + 6, resetBtnY(), w - 12, 15, lab, Ui.inside(mx, my, x + 6, resetBtnY(), w - 12, 15), en);
+            button(g, x + 6, resetBtnY(), w - 12, 15, lab, Ui.inside(mx, my, x + 6, resetBtnY(), w - 12, 15), en);
         } else {
             String s = Component.translatable("rtshop.growth.reset_where", Ui.num(resetCost)).getString();
-            List<FormattedCharSequence> ls = this.font.split(Component.literal(s), w - 14);
-            for (int i = 0; i < Math.min(2, ls.size()); i++) {
-                g.drawString(this.font, ls.get(i), x + 7, resetBtnY() - 4 + i * 10, Ui.C_INK_SOFT, false);
-            }
+            lines(g, s, x + 7, resetBtnY() - 4.8F, w - 14, Ui.C_INK_SOFT, BODY, false, 2);
         }
     }
 
     private int takeY = -1000;
+
+    /** 말풍선도 매끈한 글꼴로. */
+    private Component tip(String str, int color) {
+        return CleanFont.of(str, BODY, false).withStyle(st -> st.withColor(color & 0xFFFFFF));
+    }
 
     private void renderHover(GuiGraphics g, int mx, int my, Tree t) {
         for (int i = 0; i < trees.size(); i++) {
@@ -575,9 +547,9 @@ public class SkillTreeScreen extends Screen {
             if (Ui.inside(mx, my, x, y, TAB, 20)) {
                 Tree k = trees.get(i);
                 List<Component> tip = new ArrayList<>();
-                tip.add(Component.literal(k.name()));
-                if (current(k.job())) tip.add(Component.translatable("rtshop.growth.current_job").withStyle(net.minecraft.ChatFormatting.GREEN));
-                if (k.life()) tip.add(Component.literal(levelText(k)).withStyle(net.minecraft.ChatFormatting.GRAY));
+                tip.add(tip(k.name(), 0xFFFFFF));
+                if (current(k.job())) tip.add(tip(Component.translatable("rtshop.growth.current_job").getString(), 0x55FF55));
+                if (k.life()) tip.add(tip(levelText(k), 0xAAAAAA));
                 g.renderComponentTooltip(this.font, tip, mx, my);
                 return;
             }
@@ -586,10 +558,10 @@ public class SkillTreeScreen extends Screen {
         Node n = hit(t, mx, my);
         if (n != null && !n.id().equals(selected)) {
             List<Component> tip = new ArrayList<>();
-            tip.add(Component.literal(n.capstone() ? Component.translatable("rtshop.growth." + t.job() + ".cap").getString()
-                    : Component.translatable("rtshop.growth." + t.job() + ".b" + n.branch()).getString() + " " + (n.tier() + 1)));
-            for (Map.Entry<String, Double> e : n.fx().entrySet()) tip.add(Component.literal(longText(e.getKey(), e.getValue())).withStyle(net.minecraft.ChatFormatting.GREEN));
-            tip.add(Component.translatable("rtshop.growth.cost", n.cost()).withStyle(net.minecraft.ChatFormatting.GRAY));
+            tip.add(tip(n.capstone() ? Component.translatable("rtshop.growth." + t.job() + ".cap").getString()
+                    : Component.translatable("rtshop.growth." + t.job() + ".b" + n.branch()).getString() + " " + (n.tier() + 1), 0xFFFFFF));
+            for (Map.Entry<String, Double> e : n.fx().entrySet()) tip.add(tip(longText(e.getKey(), e.getValue()), 0x55FF55));
+            tip.add(tip(Component.translatable("rtshop.growth.cost", n.cost()).getString(), 0xAAAAAA));
             g.renderComponentTooltip(this.font, tip, mx, my);
         }
     }

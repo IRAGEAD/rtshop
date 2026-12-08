@@ -4553,6 +4553,13 @@ final class ClientSelfTest2 {
                     && !s.takenForTest("swordsman", "a3") && s.stateForTest("a3") == 1 && s.stateForTest("a4") == 2 && s.stateForTest("cap") == 2;
             check("4.1.0 /rtshop skills opens the skill tree (tree picture) on the current combat job: learned nodes filled, the next one ready, the rest locked",
                     ok, s == null ? String.valueOf(mc.screen) : s.jobForTest() + " pts " + s.pointsForTest() + " a3 " + s.stateForTest("a3") + " a4 " + s.stateForTest("a4"));
+            // 4.1.1 (12-08 19:12 「글자나 아이콘을 픽셀 모양이 아닌 깔끔한 선으로」): 매끈한 글꼴이 실제로 읽혔고 (게임 글꼴과 폭이 다름) 이 GUI 크기의 정의 · 선 아이콘이 있다
+            boolean fontOk = CleanFont.loadedForTest(mc.font);
+            boolean defs = mc.getResourceManager().getResource(new net.minecraft.resources.ResourceLocation("rtshop", "font/clean/body_r_" + CleanFont.scale() + ".json")).isPresent()
+                    && mc.getResourceManager().getResource(Smooth.jobIcon("archer")).isPresent();
+            check("4.1.1 the skill tree draws its letters with the smooth font made for this GUI scale and its job icons as line icons (not the pixel font or item pictures)",
+                    fontOk && defs, "font " + fontOk + " defs " + defs + " scale " + CleanFont.scale()
+                            + " widths " + CleanFont.width(mc.font, "스킬 트리 · 치명 피해 +6%", CleanFont.Size.BODY, false) + " / " + mc.font.width("스킬 트리 · 치명 피해 +6%"));
             if (s != null) s.selectForTest("swordsman", "a3");
             waitTicks(4);
         });
