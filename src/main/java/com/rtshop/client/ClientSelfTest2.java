@@ -4420,4 +4420,80 @@ final class ClientSelfTest2 {
             waitTicks(5);
         });
     }
+
+    // 4.0.0: 최초의 불꽃 — 맞은 자리의 불기둥 · 고리 · 화면 가장자리 금빛, 표시의 금빛 테 (재사용 대기)
+    private static volatile int flamePig = -1;
+    private static volatile int flameFlashBefore;
+    private static volatile boolean flameGiven;
+
+    static {
+        add(mc -> {
+            mc.setScreen(null);
+            flameFlashBefore = FirstFlameFx.flashesForTest;
+            onServer(mc, sp -> {
+                sp.getInventory().clearContent();
+                sp.getInventory().setItem(0, new ItemStack(Items.BOW));
+                sp.getInventory().setItem(9, new ItemStack(Items.ARROW, 32));
+                sp.getInventory().selected = 0;
+                com.rtshop.quest.QuestManager.setFlag(sp, com.rtshop.arrow.FirstFlame.FLAG, true);
+                flameGiven = com.rtshop.arrow.FirstFlame.check(sp);
+                com.rtshop.arrow.ArrowPick.set(sp, com.rtshop.arrow.FirstFlame.ITEM_ID);
+                net.minecraft.world.phys.Vec3 look = sp.getLookAngle();
+                net.minecraft.world.phys.Vec3 flat = new net.minecraft.world.phys.Vec3(look.x, 0, look.z).normalize();
+                net.minecraft.world.phys.Vec3 at = sp.position().add(flat.scale(6));
+                net.minecraft.world.entity.animal.Pig pig = net.minecraft.world.entity.EntityType.PIG.create(sp.serverLevel());
+                if (pig != null) {
+                    pig.moveTo(at.x, sp.getY(), at.z, 0, 0);
+                    pig.setNoAi(true);
+                    pig.setSilent(true);
+                    pig.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(200);
+                    pig.setHealth(200);
+                    pig.getPersistentData().putBoolean("rtshop_test_arrow", true);
+                    sp.serverLevel().addFreshEntity(pig);
+                    flamePig = pig.getId();
+                    com.rtshop.arrow.FirstFlameArrow a = new com.rtshop.arrow.FirstFlameArrow(sp.serverLevel(), sp, com.rtshop.arrow.FirstFlame.currentId(sp));
+                    net.minecraft.world.phys.Vec3 from = sp.getEyePosition().add(flat.scale(1.5)).add(0, -0.6, 0);
+                    net.minecraft.world.phys.Vec3 to = pig.position().add(0, 0.5, 0);
+                    a.setPos(from.x, from.y, from.z);
+                    a.setDeltaMovement(to.subtract(from).normalize().scale(1.6));
+                    for (int i = 0; i < sp.getInventory().getContainerSize(); i++) {
+                        if (com.rtshop.arrow.FirstFlame.is(sp.getInventory().getItem(i))) sp.getInventory().setItem(i, ItemStack.EMPTY);   // 쏘아서 빠진 것처럼
+                    }
+                    sp.serverLevel().addFreshEntity(a);
+                }
+            });
+            waitTicks(7);
+        });
+        add(mc -> {
+            shot(mc, "400_first_flame_impact");
+            waitTicks(2);
+        });
+        add(mc -> {
+            boolean flashed = FirstFlameFx.flashesForTest > flameFlashBefore;
+            net.minecraft.world.entity.Entity pig = mc.level.getEntity(flamePig);
+            boolean hurt = pig instanceof net.minecraft.world.entity.LivingEntity le && le.getHealth() < le.getMaxHealth();
+            int back = 0;
+            for (int i = 0; i < mc.player.getInventory().getContainerSize(); i++) if (com.rtshop.arrow.FirstFlame.is(mc.player.getInventory().getItem(i))) back++;
+            check("4.0.0 First Flame: given with the story's last mark, it strikes (the target is hurt), the screen edge flashes gold nearby, and it comes back to the bag",
+                    flameGiven && flashed && hurt && back == 1, flameGiven + " · flash " + flashed + " · hurt " + hurt + " · back " + back);
+            onServer(mc, sp -> sp.getCooldowns().addCooldown(com.rtshop.arrow.EffectArrows.FIRST_FLAME.get(), 200));
+            waitTicks(30);
+        });
+        add(mc -> {
+            shot(mc, "400_first_flame_hud");
+            check("4.0.0 First Flame chosen and returning: the arrow display shows it with a filling golden rim (cooldown) and the bow meanwhile draws plain arrows",
+                    ArrowHud.lastDrawnForTest.startsWith("rtshop:first_flame_arrow") && ArrowHud.lastDrawnForTest.contains("cool")
+                            && mc.player.getProjectile(mc.player.getMainHandItem()).is(Items.ARROW), ArrowHud.lastDrawnForTest);
+            onServer(mc, sp -> {
+                for (net.minecraft.world.entity.Entity e : sp.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Entity.class, sp.getBoundingBox().inflate(16),
+                        x -> x.getPersistentData().getBoolean("rtshop_test_arrow"))) e.discard();
+                sp.getCooldowns().removeCooldown(com.rtshop.arrow.EffectArrows.FIRST_FLAME.get());
+                com.rtshop.quest.QuestManager.setFlag(sp, com.rtshop.arrow.FirstFlame.FLAG, false);
+                com.rtshop.arrow.FirstFlame.resetForTest(sp);
+                com.rtshop.arrow.ArrowPick.set(sp, "");
+                sp.getInventory().clearContent();
+            });
+            waitTicks(5);
+        });
+    }
 }
