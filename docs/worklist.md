@@ -2258,3 +2258,4 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   설정 jobs.json `growthPointBase` 300 · `growthPointStep` 30 · `growthResetCost` 10,000 · `growthXpRate` 1. 안내서 판 38 (「생활 직업 레벨」 · 「스킬 트리」 쪽, 명령어 쪽 한 줄, en2/p1368.py).
   시험 Test410 (곡선 · 나무 · 경험치 · 찍기 규칙 · 효과 · 사기 · 되돌리기 · 저장 · 일마다 경험치 · 화면 자료 · 글) · 화면 시험 「410_skill_tree」 · 「410_skill_tree_farmer」 · 「410_job_skills」.
   4.1.0 첫 시험 run 48030621054 (2ba5055).
+- (19:07) 「스킬 트리의 ui를 더 깔끔하게 해줘.」 → 더 깔끔한 스킬 트리 화면 시안 여럿 (docs/design/g2) 을 보여 드리고 고르게. 4.1.0 은 시험을 마치는 대로 그대로 배포하고, 고르신 화면은 4.1.1 로.
