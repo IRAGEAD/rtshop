@@ -208,6 +208,17 @@ final class ClientSelfTest2 {
             pl.setXRot(0F);
             pl.xRotO = 0F;
         }
+        try {   // 공격 키를 막는 대기 (Minecraft.missTime — 마우스를 다시 잡을 때 10000 이 됨) · 손이 바쁨
+            Integer miss = net.minecraftforge.fml.util.ObfuscationReflectionHelper.getPrivateValue(Minecraft.class, mc, "f_91078_");
+            if (miss != null && miss > 0) {
+                fixed.add("miss " + miss);
+                net.minecraftforge.fml.util.ObfuscationReflectionHelper.setPrivateValue(Minecraft.class, mc, 0, "f_91078_");
+            }
+        } catch (Throwable e) {
+            b.append(" miss ?");
+        }
+        if (pl.isHandsBusy()) b.append(" busy");
+        if (pl.isUsingItem()) b.append(" using");
         net.minecraft.core.BlockPos t = bareTarget;
         if (t != null && mc.level != null) {
             net.minecraft.world.level.block.state.BlockState st = mc.level.getBlockState(t);
