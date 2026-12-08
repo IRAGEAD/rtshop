@@ -243,7 +243,11 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   가방 어디에 있든 그것부터 (왼손보다도 먼저). 바뀌면 `/rtshop arrow pick <열쇠>` (UiCommandPacket) · 접속 때 StoryPacket.ARROW 로 화면 쪽 clientKey. 화면: 키 Z(key.rtshop.arrow_wheel, IN_GAME) —
   톡 = 다음 (Shift = 앞) · 5틱 꾹 = ArrowWheelScreen (겹마다 10 · 16 · 22칸, 가리키고 떼면 · 클릭 · 가운데/ESC 는 그대로, 놓친 떼기는 tick 에서 실제 키를 봄).
   **화살 표시** (15:23 · 15:41 「나를 바탕으로 · 핫바 오른쪽은 피하기」, 시안 q3): ArrowHud — 활 · 쇠뇌를 들 때만, 처음 자리 = 핫바 왼쪽(왼손 칸보다 10 바깥), 둥근 뒤판 · 테두리 숫자 (8 아래 주황 · 0 빨강) ·
-  평소 진하기 ClientConfig.arrowHudAlpha 40/70/100 (처음 70) · 바꾼 뒤 이름 1.5초 + 앞/다음 흐리게 1초 · 당기는 동안 금빛 고리(당긴 만큼) · 분열 ↔/↕ · 재사용 대기 금빛 테. /rtshop hud 에 네 번째 HUD (HudEditScreen.ARROW).
+  평소 진하기 ClientConfig.arrowHudAlpha 40/70/100 (처음 70) · 바꾼 뒤 이름 1.5초 + 앞/다음 흐리게 1초 · 당기는 동안 금빛 고리(당긴 만큼) · 분열 ↔/↕ · 재사용 대기 금빛 테. /rtshop hud 에 네 번째 HUD (HudEditScreen.ARROW —
+  맨 아래 단추 줄이 표시를 덮으면 옆으로 비킴 `btnShift`).
+  **조작 키** (16:22 「분열 화살의 가로 세로와 화살 바퀴의 조작키도 변경할 수 있게」): 바퀴 키(Z) 말고 「다음 화살」 · 「앞 화살」 · 「분열 화살 가로/세로 바꾸기」 (ClientModEvents NEXT_ARROW_KEY · PREV_ARROW_KEY · SPLIT_KEY,
+  처음엔 비어 있음 — 조작 설정 RT Shop 칸). 가로/세로 키 = 분열 화살이면 방향을 뒤집고, 아니면 마지막 방향(ClientConfig.arrowSplitVertical)으로 분열 화살을 고름. HUD 편집의 화살 표시에 [화살 조작 키…] → KeyBindsScreen.
+  바퀴 아래 안내에 지금 바퀴 키 이름.
   **최초의 불꽃** (15:30 · 15:31 · 15:41 답 「가 · ×3 · 낙인 초당 3 · 파문 8 · 대기 10초」 · 「종장 뒤 숨은 이야기 네 걸음」 · 「한 발 · 쏘면 돌아옴」): arrow/FirstFlame · FirstFlameArrow · FirstFlameArrowItem.
   숨은 이야기 hidden_flame_1~4 (tools/story_first_flame.py, 영어 first_flame_en.py · en3/p1916.py): ① 이사벨 — 일곱째 날의 이그니스 (없으면 위더) ② 이사벨 — 네더의 별 1 · 드래곤의 숨결 3 · 블레이즈 막대 8 ③ 브람 —
   네더라이트 주괴 2 · 이그니티움 주괴 4 (없으면 블레이즈 가루 16) · 100,000 G ④ 이사벨 — 빈 줄 (표식 first_flame_arrow). 표식이 있으면 1초마다 FirstFlame.check 가 한 발을 들려 줌 (아이템에 주인 · 번호,
