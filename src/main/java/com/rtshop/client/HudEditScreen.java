@@ -35,7 +35,20 @@ public class HudEditScreen extends Screen {
     }
 
     private int btnX(int i) {
-        return this.width / 2 - 153 + i * 78;
+        return this.width / 2 - 153 + i * 78 + btnShift();
+    }
+
+    /**
+     * 4.0.0: 맨 아래 단추 줄(작게 · 크게 · 기본값 · 완료)이 화살 표시(처음 자리 = 핫바 왼쪽 아래)를 덮으면 옆으로 비킨다 —
+     * 덮인 채로는 화살 표시를 잡아 끌기 어렵다 (화면 시험 400_arrow_hud_edit 에서 「작게」 가 표시를 가림).
+     */
+    private int btnShift() {
+        int[] ab = arrowBounds();
+        int x0 = this.width / 2 - 153, x1 = x0 + 3 * 78 + 72, y0 = btnY(), y1 = y0 + 18;
+        boolean overlapY = ab[1] < y1 + 2 && ab[1] + ab[3] > y0 - 2;
+        if (!overlapY || ab[0] > x1 + 2 || ab[0] + ab[2] < x0 - 2) return 0;
+        if (ab[0] + ab[2] / 2 < this.width / 2) return Math.max(0, ab[0] + ab[2] + 6 - x0);   // 표시가 왼쪽이면 단추를 오른쪽으로
+        return -Math.max(0, x1 + 6 - ab[0]);
     }
 
     private int btnY() {
@@ -646,6 +659,11 @@ public class HudEditScreen extends Screen {
 
     public int selectedForTest() {
         return selected;
+    }
+
+    /** 점검용: 맨 아래 줄 단추의 왼쪽 x. */
+    public int btnXForTest(int i) {
+        return btnX(i);
     }
 
     public void clickRow2ForTest(int i) {

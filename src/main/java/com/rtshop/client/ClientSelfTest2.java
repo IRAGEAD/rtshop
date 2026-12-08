@@ -4407,11 +4407,12 @@ final class ClientSelfTest2 {
             ClientConfig cfg = ClientConfig.get();
             int[] b = ArrowHud.bounds(mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight());
             int hotbarLeft = mc.getWindow().getGuiScaledWidth() / 2 - 91 - 29;
+            int firstBtn = mc.screen instanceof HudEditScreen hs0 ? hs0.btnXForTest(0) : -1;
             check("4.0.0 the HUD editor has the arrow indicator (Tab order Gold → Quests → PvP → Arrows): its idle opacity cycles 40 / 70 / 100 %, "
-                            + "and its first place is left of the hotbar, outside the off-hand slot",
+                            + "its first place is left of the hotbar, outside the off-hand slot, and the editor's bottom buttons step aside so they don't cover it",
                     mc.screen instanceof HudEditScreen hs && hs.selectedForTest() == HudEditScreen.ARROW && cfg.arrowHudAlpha == 100
-                            && b[0] + b[2] <= hotbarLeft - 4 && b[1] + b[3] <= mc.getWindow().getGuiScaledHeight(),
-                    cfg.arrowHudAlpha + " · " + java.util.Arrays.toString(b) + " · hotbar left " + hotbarLeft);
+                            && b[0] + b[2] <= hotbarLeft - 4 && b[1] + b[3] <= mc.getWindow().getGuiScaledHeight() && firstBtn >= b[0] + b[2] + 4,
+                    cfg.arrowHudAlpha + " · " + java.util.Arrays.toString(b) + " · hotbar left " + hotbarLeft + " · first button x " + firstBtn);
             // 16:22 「분열 화살의 가로 세로와 화살 바퀴의 조작키도 변경할 수 있게」
             java.util.List<net.minecraft.client.KeyMapping> all = java.util.Arrays.asList(mc.options.keyMappings);
             boolean registered = all.contains(ClientModEvents.ARROW_KEY) && all.contains(ClientModEvents.NEXT_ARROW_KEY) && all.contains(ClientModEvents.PREV_ARROW_KEY)
