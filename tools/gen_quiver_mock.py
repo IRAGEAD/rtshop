@@ -327,3 +327,93 @@ def main2():
     img_hud_icon().im.save(os.path.join(out, 'q2_2_icon.png'))
     img_hud_draw().im.save(os.path.join(out, 'q2_3_draw.png'))
     print('ok', out)
+
+
+# ================================================================ q3: 나를 바탕으로 다듬은 표시 (12-08 15:41 「단점을 보완하고 더 발전 · 핫바 우측은 피하기」)
+
+def halo_icon(c, kind, x, y, size=16, alpha=1.0, count='32', count_col=(255, 255, 255), mark=None, ring=None, faint=False):
+    """뒤판(은은한 둥근 그림자) + 그림 + 테두리 글씨 숫자 + 작은 표시."""
+    from PIL import ImageDraw, ImageFilter
+    layer = Image.new('RGBA', c.im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    cx, cy, r = x + size / 2, y + size / 2, size * 0.78
+    d.ellipse([S(cx - r), S(cy - r), S(cx + r), S(cy + r)], fill=(0, 0, 0, int(120 * alpha)))
+    layer = layer.filter(ImageFilter.GaussianBlur(S(2.2)))
+    c.over(layer)
+    im = tex(kind).copy()
+    if alpha < 1.0 or faint:
+        px = im.load()
+        for i in range(16):
+            for j in range(16):
+                rr, gg, bb, al = px[i, j]
+                px[i, j] = (rr, gg, bb, int(al * (alpha if not faint else 0.45)))
+    M.paste_px(c, im, x, y, size)
+    if ring is not None:
+        # 불꽃 화살 대기: 시계 방향으로 차는 금빛 테
+        from PIL import ImageDraw as D2
+        lay = Image.new('RGBA', c.im.size, (0, 0, 0, 0)); dd = D2.Draw(lay)
+        box = [S(cx - r + 1), S(cy - r + 1), S(cx + r - 1), S(cy + r - 1)]
+        dd.arc(box, -90, -90 + 360 * ring, fill=(255, 214, 110, 255), width=S(1.1))
+        dd.arc(box, -90 + 360 * ring, 270, fill=(255, 255, 255, 60), width=S(1.1))
+        c.over(lay)
+    if count:
+        for ox, oy in ((-.5, 0), (.5, 0), (0, -.5), (0, .5)):
+            c.text(x + size + 1 + ox, y + size - 7 + oy, count, 5.4, (0, 0, 0), shadow=False)
+        c.text(x + size + 1, y + size - 7, count, 5.4, count_col, shadow=False)
+    if mark:
+        for ox, oy in ((-.4, 0), (.4, 0), (0, -.4), (0, .4)):
+            c.text(x - 1 + ox, y - 3 + oy, mark, 5.0, (0, 0, 0), shadow=False)
+        c.text(x - 1, y - 3, mark, 5.0, (255, 230, 160), shadow=False)
+
+
+def img_icon_plus():
+    c = sheet('지금 쏠 화살 표시 · 시안 나 다듬음 — 뒤판 · 테두리 글씨 · 상태 표시 · 핫바 왼쪽 바깥',
+              '나(테 없는 작은 아이콘)를 바탕으로: 밝은 하늘 · 눈 위에서도 보이게 은은한 둥근 뒤판과 테두리 글씨, 처음 자리는 왼손 칸보다 더 왼쪽 (핫바 오른쪽은 비움)')
+    x, y, w, h = 14, 46, 360, 250
+    bg = world(w, h, seed=41)
+    # 밝은 눈밭 느낌: 아래쪽을 밝게
+    layer = Image.new('RGBA', c.im.size, (0, 0, 0, 0))
+    layer.paste(bg.resize((S(w), S(h))).convert('RGBA'), (S(x), S(y)))
+    c.over(layer)
+    glass(c, x, y + h * .62, x + w, y + h, (236, 240, 244, 200))
+    cx, cy = x + w / 2, y + h / 2
+    c.rect(cx - 5, cy - .6, cx + 5, cy + .6, fill=(255, 255, 255, 255)); c.rect(cx - .6, cy - 5, cx + .6, cy + 5, fill=(255, 255, 255, 255))
+    hx, hy = x + w / 2 - 90, y + h - 24
+    hotbar(c, hx, hy)
+    # 왼손 칸 (빈 칸)
+    M.mc_slot(c, hx - 26, hy, 19)
+    # 표시: 왼손 칸보다 왼쪽
+    ix, iy = hx - 26 - 30, hy + 1
+    halo_icon(c, 'fire', ix, iy, 17, 1.0, '32')
+    label(c, ix + 8, iy - 13, '불꽃 화살', 5.4, (255, 214, 150))
+    c.text(ix - 6, iy + 21, '처음 자리', 4.6, (60, 50, 40), shadow=False)
+    # 오른쪽: 상태 여섯
+    px0, py0 = x + w + 14, y + 2
+    c.text(px0, py0, '상태', 8.4, GOLD_HI, bold=True)
+    cells = [('평소 (70%)', dict(kind='fire', alpha=.7, count='32')),
+             ('바꾸는 순간 (앞 · 다음이 흐리게 1초)', dict(kind='frost', alpha=1.0, count='24')),
+             ('당기는 동안 (또렷 + 촉이 빛남)', dict(kind='fire', alpha=1.0, count='32', mark='●')),
+             ('적을 때 (8발 아래 주황 · 0 이면 빨강)', dict(kind='pierce', alpha=1.0, count='5', count_col=(255, 170, 70))),
+             ('분열 · 세로 (↕) / 가로 (↔)', dict(kind='split', alpha=1.0, count='12', mark='↕')),
+             ('최초의 불꽃: 대기 중 금빛 테가 참', dict(kind='holy', alpha=1.0, count='', ring=.62))]
+    for i, (t, kw) in enumerate(cells):
+        cy2 = py0 + 18 + i * 34
+        c.rect(px0 - 2, cy2 - 3, px0 + 228, cy2 + 27, fill=(70, 96, 120, 255), r=2)
+        k = kw.pop('kind')
+        if i == 1:
+            halo_icon(c, 'fire', px0 + 2, cy2 + 5, 12, 1.0, '', faint=True)
+            halo_icon(c, 'pierce', px0 + 34, cy2 + 5, 12, 1.0, '', faint=True)
+            halo_icon(c, k, px0 + 15, cy2 + 2, 17, **kw)
+        else:
+            halo_icon(c, k, px0 + 8, cy2 + 2, 17, **kw)
+        c.text(px0 + 58, cy2 + 8, t, 5.8, CREAM)
+    notes(c, ['/rtshop hud 에서: 끌어 옮기기 · 크기 · 평소 진하기(40 / 70 / 100%) · 숨기기 · 처음 자리로. 활 · 쇠뇌를 들 때만 보임',
+              '조준점 둘레에는 Z 를 누르고 있을 때의 바퀴만'])
+    return c
+
+
+def main3():
+    out = 'docs/design/q3'
+    os.makedirs(out, exist_ok=True)
+    img_icon_plus().im.save(os.path.join(out, 'q3_1_icon_plus.png'))
+    print('ok', out)
