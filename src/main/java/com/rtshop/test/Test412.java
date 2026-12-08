@@ -35,14 +35,14 @@ final class Test412 {
 
     static void run(MinecraftServer server, ServerLevel level, FakePlayer a) {
         SelfTest.section("4.1.2 (12-09: split arrow aims itself · side arrows and volley ignore a mob's hit cooldown, half on bosses)");
-        level.getChunkAt(new BlockPos(X, Y, Z));
-        level.getChunkAt(new BlockPos(X + 32, Y, Z));
+        for (int dx = 0; dx <= 48; dx += 16) level.getChunkAt(new BlockPos(X + dx, Y, Z));   // 화살이 날아가는 길의 청크 모두 (첫 판은 X + 16 이 없어 곁 화살이 안 보였다)
         FakePlayer p = Test398.fresh(level, "t412_archer");
         List<Entity> spawned = new ArrayList<>();
         try {
             Test389.step("4.1.2 split aim", () -> aim(level, p));
             Test389.step("4.1.2 hit cooldown", () -> cooldown(level, p, spawned));
             Test389.step("4.1.2 prices", Test412::prices);
+            Test389.step("4.1.2 later bosses", Test412::bosses);
         } finally {
             for (Entity e : spawned) if (e.isAlive()) e.discard();
             ArrowClouds.clearForTest();
@@ -168,5 +168,29 @@ final class Test412 {
         SelfTest.check("4.1.2 the split arrow costs 35 G (30 before) and the volley arrow 60 G (50 before); shops still at the old default are repriced once",
                 split != null && split.price == 35 && volley != null && volley.price == 60 && marks,
                 "split " + (split == null ? "?" : split.price) + " · volley " + (volley == null ? "?" : volley.price) + " · marks " + marks);
+    }
+
+    /** 견주기 안 「가」 (사용자 12-09): 4장 ×1.5 · 이그니스 ×1.9 · 월드 보스 ×1.2 — 옛 기본값 그대로인 파일만 옮기고, 운영자가 적은 값은 그대로. */
+    private static void bosses() {
+        com.rtshop.party.PartyConfig fresh = com.rtshop.party.PartyConfig.fresh();
+        boolean defaults = Double.valueOf(1.9).equals(fresh.bossHealthMul.get(com.rtshop.party.PartyConfig.IGNIS));
+        for (String id : com.rtshop.party.PartyConfig.CHAPTER4_BOSSES) defaults &= Double.valueOf(1.5).equals(fresh.bossHealthMul.get(id));
+        for (String id : com.rtshop.party.PartyConfig.WORLD_BOSSES) defaults &= Double.valueOf(1.2).equals(fresh.bossHealthMul.get(id));
+        java.util.Map<String, Double> old = new java.util.LinkedHashMap<>(), op = new java.util.LinkedHashMap<>();
+        for (String id : com.rtshop.party.PartyConfig.CHAPTER4_BOSSES) old.put(id, 1.3);
+        old.put(com.rtshop.party.PartyConfig.IGNIS, 1.6);
+        old.put(com.rtshop.party.PartyConfig.WORLD_BOSSES.get(0), 2.0);   // 운영자가 적어 둔 값
+        String first4 = com.rtshop.party.PartyConfig.CHAPTER4_BOSSES.get(0);
+        op.put(first4, 1.0);
+        op.put(com.rtshop.party.PartyConfig.IGNIS, 2.5);
+        com.rtshop.party.PartyConfig.upgradeTune(old, new java.util.LinkedHashMap<>(), 3);
+        com.rtshop.party.PartyConfig.upgradeTune(op, new java.util.LinkedHashMap<>(), 3);
+        boolean moved = old.get(com.rtshop.party.PartyConfig.IGNIS) == 1.9 && old.get(com.rtshop.party.PartyConfig.WORLD_BOSSES.get(0)) == 2.0
+                && old.get(com.rtshop.party.PartyConfig.WORLD_BOSSES.get(1)) == 1.2 && old.get(com.rtshop.party.PartyConfig.WORLD_BOSSES.get(2)) == 1.2;
+        for (String id : com.rtshop.party.PartyConfig.CHAPTER4_BOSSES) moved &= old.get(id) == 1.5;
+        boolean kept = op.get(first4) == 1.0 && op.get(com.rtshop.party.PartyConfig.IGNIS) == 2.5;
+        SelfTest.check("4.1.2 later bosses last a little longer to keep up with skill trees and promotions (user's pick 「가」): chapter 4 ×1.3 → ×1.5, Ignis ×1.6 → ×1.9, "
+                        + "the three world bosses ×1.2; an older party.json at the old defaults is moved once, the operator's own values stay",
+                defaults && moved && kept && com.rtshop.party.PartyConfig.BOSS_TUNE_VERSION == 4, "defaults " + defaults + " · " + old + " | " + op);
     }
 }

@@ -51,7 +51,15 @@ public final class PartyConfig {
      */
     public static final List<String> TUNED_3_94_22 = List.of("minecraft:ender_dragon", "ydtwo:twisted_warden");
     public static final double TUNED_HEALTH_MUL = 0.75, TUNED_DAMAGE_MUL = 0.65;
-    public static final int BOSS_TUNE_VERSION = 3;
+    public static final int BOSS_TUNE_VERSION = 4;
+    /**
+     * 4.1.2 (사용자 12-09 00:52 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」 → 견주기 docs/balance_growth_1209.md 안 「가」):
+     * 스킬 트리 · 전직이 쌓이는 뒤쪽 보스를 조금 올림 — 4장 ×1.3 → ×1.5 · 이그니스 ×1.6 → ×1.9 · 월드 보스 셋 ×1.2 (전에는 그대로). 옛 기본값 그대로인 파일만 옮김 (판 4).
+     */
+    public static final double OLD_CHAPTER4_HEALTH_MUL = 1.3, CHAPTER4_HEALTH_MUL = 1.5, OLD_IGNIS_HEALTH_MUL = 1.6, IGNIS_HEALTH_MUL = 1.9, WORLD_BOSS_HEALTH_MUL = 1.2;
+    public static final String IGNIS = "cataclysm:ignis";
+    public static final List<String> WORLD_BOSSES = List.of("bosses_of_mass_destruction:obsidilith", "bosses_of_mass_destruction:gauntlet",
+            "bosses_of_mass_destruction:void_blossom");
     /**
      * 3.94.23 (BN-2, 사용자 12-06 22:45 "모두 네 추천대로 진행해줘." — docs/review_bosses_ch2plus_39422.md 6절의 추천안):
      * ① 방어가 높은데 체력까지 2배였던 두 보스: 애쉬로드(방어 25) ×2 → ×1.2 (250 → 300), 시로크(방어 20 · 실제 체력 200) ×2 → ×1.5 (→ 300). 옛 기본값(2.0) 그대로일 때만 옮긴다.
@@ -76,7 +84,8 @@ public final class PartyConfig {
         return m;
     }
 
-    /** 옛 파일을 지금 판으로: 1 = 위더 체력 0.75 → 0.5 (옛 기본값일 때만), 2 = 엔더 드래곤 · 뒤틀린 워든의 두 배율 (그 칸이 없을 때만). */
+    /** 옛 파일을 지금 판으로: 1 = 위더 체력 0.75 → 0.5 (옛 기본값일 때만), 2 = 엔더 드래곤 · 뒤틀린 워든의 두 배율 (그 칸이 없을 때만),
+     *  3 = 애쉬로드 · 시로크 · 강철의 기사, 4 = 4.1.2 4장 ×1.5 · 이그니스 ×1.9 (옛 기본값일 때만) · 월드 보스 ×1.2 (그 칸이 없을 때만). */
     public static void upgradeTune(java.util.Map<String, Double> health, java.util.Map<String, Double> damage, int from) {
         if (from < 1) {
             Double w = health.get("minecraft:wither");
@@ -93,6 +102,15 @@ public final class PartyConfig {
             if (ash != null && ash == OLD_CHAPTER2_HEALTH_MUL) health.put(ASHLORD, ASHLORD_HEALTH_MUL);
             if (sirok != null && sirok == OLD_CHAPTER2_HEALTH_MUL) health.put(SIROK, SIROK_HEALTH_MUL);
             damage.putIfAbsent(WROUGHTNAUT, TUNED_DAMAGE_MUL);
+        }
+        if (from < 4) {   // 4.1.2: 4장 · 이그니스는 옛 기본값 그대로일 때만, 월드 보스는 그 칸이 없을 때만
+            for (String id : CHAPTER4_BOSSES) {
+                Double v = health.get(id);
+                if (v != null && v == OLD_CHAPTER4_HEALTH_MUL) health.put(id, CHAPTER4_HEALTH_MUL);
+            }
+            Double ig = health.get(IGNIS);
+            if (ig != null && ig == OLD_IGNIS_HEALTH_MUL) health.put(IGNIS, IGNIS_HEALTH_MUL);
+            for (String id : WORLD_BOSSES) health.putIfAbsent(id, WORLD_BOSS_HEALTH_MUL);
         }
     }
     /**
@@ -124,8 +142,9 @@ public final class PartyConfig {
         m.put(ASHLORD, ASHLORD_HEALTH_MUL);   // 3.94.23 (BN-2): 방어 25
         m.put(SIROK, SIROK_HEALTH_MUL);       // 3.94.23 (BN-2): 방어 20 · 실제 체력 200
         for (String id : CHAPTER3_BOSSES) m.put(id, 2.5);
-        for (String id : CHAPTER4_BOSSES) m.put(id, 1.3);
-        m.put("cataclysm:ignis", 1.6);
+        for (String id : CHAPTER4_BOSSES) m.put(id, CHAPTER4_HEALTH_MUL);   // 4.1.2: 1.3 → 1.5
+        m.put(IGNIS, IGNIS_HEALTH_MUL);                                      // 4.1.2: 1.6 → 1.9
+        for (String id : WORLD_BOSSES) m.put(id, WORLD_BOSS_HEALTH_MUL);     // 4.1.2: 월드 보스 셋 ×1.2
         return m;
     }
 

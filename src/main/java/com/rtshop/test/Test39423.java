@@ -40,7 +40,7 @@ final class Test39423 {
                 Double.valueOf(1.2).equals(fresh.bossHealthMul.get(PartyConfig.ASHLORD)) && Double.valueOf(1.5).equals(fresh.bossHealthMul.get(PartyConfig.SIROK)) && eight
                         && fresh.witherProjectileShare == 0.5 && Double.valueOf(0.65).equals(fresh.bossDamageMul.get(PartyConfig.WROUGHTNAUT))
                         && Double.valueOf(2.0).equals(fresh.bossHealthMul.get(PartyConfig.WROUGHTNAUT)) && json.has("bossMemberScale") && json.has("witherProjectileShare")
-                        && json.get("bossTuneVersion").getAsInt() == 3,
+                        && json.get("bossTuneVersion").getAsInt() == PartyConfig.BOSS_TUNE_VERSION,
                 fresh.bossHealthMul.get(PartyConfig.ASHLORD) + " " + fresh.bossHealthMul.get(PartyConfig.SIROK) + " " + fresh.bossMemberScale + " " + fresh.bossDamageMul);
 
         Map<String, Double> h = new LinkedHashMap<>(Map.of(PartyConfig.ASHLORD, 2.0, PartyConfig.SIROK, 2.0, "mowziesmobs:frostmaw", 2.0)), d = new LinkedHashMap<>();

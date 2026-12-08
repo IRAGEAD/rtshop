@@ -52,7 +52,7 @@ final class Test39422 {
                 h0.get("minecraft:wither") == 0.5 && h0.get("minecraft:ender_dragon") == 0.75 && h0.get("ydtwo:twisted_warden") == 0.75 && d0.get("ydtwo:twisted_warden") == 0.65
                         && h1.get("minecraft:wither") == 0.5 && h1.get("minecraft:ender_dragon") == 0.75 && d1.get("minecraft:ender_dragon") == 0.65 && d1.get("ydtwo:twisted_warden") == 0.65
                         && hOp.get("minecraft:wither") == 0.9 && hOp.get("minecraft:ender_dragon") == 1.5 && dOp.get("minecraft:ender_dragon") == 1.0 && hOp.get("ydtwo:twisted_warden") == 0.75
-                        && h2.size() == 1 && d2.size() == 1 && d2.get(PartyConfig.WROUGHTNAUT) == 0.65,
+                        && h2.size() == 1 + PartyConfig.WORLD_BOSSES.size() && d2.size() == 1 && d2.get(PartyConfig.WROUGHTNAUT) == 0.65,
                 h0 + " " + d0 + " | " + h1 + " " + d1 + " | " + hOp + " " + dOp + " | " + h2 + " " + d2);
 
         PartyConfig c = PartyConfig.get();

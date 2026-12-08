@@ -127,6 +127,7 @@ final class Test3904 {
                 }
             }
             boolean chapters = def.size() == 2 + PartyConfig.TUNED_3_94_22.size() + PartyConfig.CHAPTER2_BOSSES.size() + PartyConfig.CHAPTER3_BOSSES.size() + PartyConfig.CHAPTER4_BOSSES.size() + 1
+                    + PartyConfig.WORLD_BOSSES.size()
                     && PartyConfig.CHAPTER2_BOSSES.size() == 8 && PartyConfig.CHAPTER3_BOSSES.size() == 2 && PartyConfig.CHAPTER4_BOSSES.size() == 6;
             // 3.94.23 (BN-2): 방어가 높은 두 보스는 낮춤 — 애쉬로드 ×1.2 · 시로크 ×1.5
             for (String id : PartyConfig.CHAPTER2_BOSSES) {
@@ -134,18 +135,19 @@ final class Test3904 {
                 chapters &= Double.valueOf(want).equals(def.get(id));
             }
             for (String id : PartyConfig.CHAPTER3_BOSSES) chapters &= Double.valueOf(2.5).equals(def.get(id));
-            for (String id : PartyConfig.CHAPTER4_BOSSES) chapters &= Double.valueOf(1.3).equals(def.get(id));
+            for (String id : PartyConfig.CHAPTER4_BOSSES) chapters &= Double.valueOf(1.5).equals(def.get(id));   // 4.1.2: 1.3 → 1.5
+            for (String id : PartyConfig.WORLD_BOSSES) chapters &= Double.valueOf(1.2).equals(def.get(id));      // 4.1.2: 월드 보스 ×1.2
             boolean untouched = true;
-            for (String id : List.of("minecraft:warden", "minecraft:elder_guardian", "illusioner:illusioner", "cataclysm:scylla",
-                    "block_factorys_bosses:kraken", "bosses_of_mass_destruction:obsidilith", "bosses_of_mass_destruction:gauntlet", "bosses_of_mass_destruction:void_blossom")) {
+            for (String id : List.of("minecraft:warden", "minecraft:elder_guardian", "illusioner:illusioner", "cataclysm:scylla", "block_factorys_bosses:kraken")) {
                 untouched &= !def.containsKey(id);
             }
             check("3.90.4 Q-1 the values the user chose from the boss health table: Captain Kas (the Night Lich) ×0.8 = 300 → 240, the Wither ×0.5 = 600 → 300 (3.94.21 WN-1, was ×0.75 — a 9-damage hit lands as 18)",
                     Double.valueOf(0.8).equals(def.get(BomdRules.LICH)) && Double.valueOf(0.5).equals(def.get("minecraft:wither")) && c.bossHealthMul.equals(def)
                             && witherMul == 0.5 && Math.abs(witherHit - 18F) < 1e-3, c.bossHealthMul + " " + witherMul + " " + witherHit);
-            check("3.90.4 Q-6 later chapters' bosses last longer: chapter 2 ×2 (since 3.94.23 the Infernal Dragon ×1.2 and the Sandworm ×1.5), chapter 3 ×2.5 (not the Kraken — armour 20), chapter 4 ×1.3, Ignis ×1.6; "
-                            + "the Warden, the Elder Guardian, the Illusioner, Scylla and the world bosses are unchanged (the Ender Dragon and the Twisted Warden: ×0.75 since 3.94.22 BN-1)",
-                    chapters && untouched && Double.valueOf(1.6).equals(def.get("cataclysm:ignis")), def);
+            check("3.90.4 Q-6 later chapters' bosses last longer: chapter 2 ×2 (since 3.94.23 the Infernal Dragon ×1.2 and the Sandworm ×1.5), chapter 3 ×2.5 (not the Kraken — armour 20), "
+                            + "chapter 4 ×1.5 and Ignis ×1.9 and the three world bosses ×1.2 (4.1.2, were ×1.3 · ×1.6 · ×1); "
+                            + "the Warden, the Elder Guardian, the Illusioner and Scylla are unchanged (the Ender Dragon and the Twisted Warden: ×0.75 since 3.94.22 BN-1)",
+                    chapters && untouched && Double.valueOf(1.9).equals(def.get("cataclysm:ignis")), def);
         } finally {
             if (before == null) c.bossHealthMul.remove("minecraft:zombie");
             else c.bossHealthMul.put("minecraft:zombie", before);

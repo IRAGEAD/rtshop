@@ -47,7 +47,7 @@ final class Test400Arrows {
     }
 
     /** ArrowKind 차례 (장 → 값): 조명 바람 불꽃 서리 · 물 축복 관통 연막 속박 독구름 · 분열 표식 흡혈 폭발 · 화살비 번개. */
-    private static final int[] PRICE = {10, 12, 12, 12, 18, 18, 20, 20, 25, 25, 30, 30, 35, 40, 50, 60};
+    private static final int[] PRICE = {10, 12, 12, 12, 18, 18, 20, 20, 25, 25, 35, 30, 35, 40, 60, 60};   // 4.1.2: 분열 30 → 35 · 화살비 50 → 60
     private static final int[] MADE = {4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 1, 4, 4, 2, 2, 2};
 
     static void run(MinecraftServer server, ServerLevel level) {
@@ -146,7 +146,7 @@ final class Test400Arrows {
             got.append(k.id).append(' ').append(pr == null ? "?" : pr.price + (pr.sellableSomewhere ? "s" : "")).append(" · ");
             ok &= pr != null && pr.price == PRICE[k.ordinal()] && pr.buyableSomewhere && !pr.sellableSomewhere;
         }
-        SelfTest.check("4.0.0 the Blacksmith sells the effect arrows at 10 / 12 / 12 / 12 / 18 / 18 / 20 / 20 / 25 / 25 / 30 / 30 / 35 / 40 / 50 / 60 G and doesn't buy them back", ok, got.toString());
+        SelfTest.check("4.0.0 the Blacksmith sells the effect arrows at 10 / 12 / 12 / 12 / 18 / 18 / 20 / 20 / 25 / 25 / 35 / 30 / 35 / 40 / 60 / 60 G (split 35 · volley 60 since 4.1.2) and doesn't buy them back", ok, got.toString());
         String[][] tipped = {{"poison", "12"}, {"slowness", "10"}, {"weakness", "12"}, {"healing", "18"}, {"harming", "30"}};
         StringBuilder tg = new StringBuilder();
         boolean tok = true;
