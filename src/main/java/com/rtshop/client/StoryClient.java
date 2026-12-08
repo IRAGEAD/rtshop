@@ -141,6 +141,10 @@ public final class StoryClient {
                 GATE_RARE = o.has("rare") ? o.get("rare").getAsString() : "";
                 GATE_EPIC = o.has("epic") ? o.get("epic").getAsString() : "";
                 GATE_WEAPON_GACHA = o.has("weaponGacha") ? o.get("weaponGacha").getAsString() : "";
+                GATE_ITEMS.clear();
+                if (o.has("items")) {
+                    for (Map.Entry<String, JsonElement> e : o.getAsJsonObject("items").entrySet()) GATE_ITEMS.put(e.getKey(), e.getValue().getAsString());
+                }
             } catch (Exception ignored) {
             }
         } else if (kind == StoryPacket.LORE) {
@@ -163,6 +167,8 @@ public final class StoryClient {
     public static String GATE_RARE = "", GATE_EPIC = "";
     /** 3.84: 무기 뽑기(티켓)가 닫혀 있으면 "1장". */
     public static String GATE_WEAPON_GACHA = "";
+    /** 4.0.0: 장으로 잠근 화살 (EffectArrows.gateKey → "1장" 같은 잠금 이름, "" = 열림). */
+    public static final Map<String, String> GATE_ITEMS = new java.util.concurrent.ConcurrentHashMap<>();
 
     /** 상점에서 이 장비가 잠겨 있으면 "1장" 같은 장 이름, 아니면 null (서버 StoryGates 와 같은 규칙). */
     public static String lockedChapter(net.minecraft.world.item.ItemStack s) {
@@ -171,6 +177,11 @@ public final class StoryClient {
         if (p != null && p.isCreative()) return null;
         // 3.84: 무기 뽑기 티켓은 1장을 마친 뒤에 (서버가 보낸 epic 잠금 = 1장)
         if (com.rtshop.gacha.Gacha.weaponTicket(s)) return GATE_WEAPON_GACHA.isEmpty() ? null : GATE_WEAPON_GACHA;
+        String arrowKey = com.rtshop.arrow.EffectArrows.gateKey(s);
+        if (arrowKey != null) {
+            String lock = GATE_ITEMS.get(arrowKey);
+            return lock == null || lock.isEmpty() ? null : lock;
+        }
         if (!(s.isDamageableItem() || s.getItem() instanceof net.minecraft.world.item.ArmorItem)) return null;
         net.minecraft.world.item.Rarity r = s.getRarity();
         if (r == net.minecraft.world.item.Rarity.EPIC && !GATE_EPIC.isEmpty()) return GATE_EPIC;

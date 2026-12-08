@@ -57,6 +57,11 @@ public final class FarmConfig {
             "kaleidoscope_cookery:rice_crop"));
     /** 다른 모드(낫, 자동 수확 상자, 주민 등)가 씨앗 없이 다시 심어 놓은 싹을 치운다. */
     public boolean removeUnlicensedSprouts = true;
+    /**
+     * 4.0.0 (사용자 12-08 14:35 농부 땅 「씨앗은 농경지에만」): 작물은 농경지(초보 농지 · 구획, 상점 토지는 빼고)에만 심는다 —
+     * 들판 · 토지 문서 땅 · 마을에는 심을 수 없고, 거두어도 다시 심지 않는다. 이미 심겨 있던 작물은 그대로 자란다. 창작 모드는 상관없음.
+     */
+    public boolean seedsOnlyOnFarmland = true;
 
     public boolean starsEnabled = true;
     /** 1별/2별/3별이 나올 확률(%). 합이 100. */
@@ -98,6 +103,8 @@ public final class FarmConfig {
         }
     }
 
+    static final String FARMLAND_HELP = "seedsOnlyOnFarmland: 작물은 농경지(초보 농지 · 구획, 상점 토지는 빼고)에만 심음 — 들판 · 토지 문서 땅에는 못 심고 거둔 뒤 다시 심지 않음 (이미 심긴 작물은 그대로 자람)";
+
     private static JsonArray arr(Iterable<String> it) {
         JsonArray a = new JsonArray();
         for (String s : it) {
@@ -127,6 +134,14 @@ public final class FarmConfig {
                 if (o.has("rightClickHarvest")) c.rightClickHarvest = o.get("rightClickHarvest").getAsBoolean();
                 if (o.has("harvestToolDamage")) c.harvestToolDamage = Math.max(0, o.get("harvestToolDamage").getAsInt());
                 if (o.has("removeUnlicensedSprouts")) c.removeUnlicensedSprouts = o.get("removeUnlicensedSprouts").getAsBoolean();
+                if (o.has("seedsOnlyOnFarmland")) {
+                    c.seedsOnlyOnFarmland = o.get("seedsOnlyOnFarmland").getAsBoolean();
+                } else {
+                    // 4.0.0 이전 파일: 값은 그대로 두고 농경지 규칙만 덧붙인다 (기본 켬)
+                    o.addProperty("seedsOnlyOnFarmland", c.seedsOnlyOnFarmland);
+                    o.addProperty("_농경지_설명", FARMLAND_HELP);
+                    Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(o), StandardCharsets.UTF_8);
+                }
                 if (o.has("harvestSweep") && o.get("harvestSweep").isJsonObject()) {
                     c.harvestSweep.clear();
                     for (Map.Entry<String, JsonElement> e : o.getAsJsonObject("harvestSweep").entrySet()) {
@@ -167,6 +182,8 @@ public final class FarmConfig {
                 o.addProperty("harvestToolDamage", c.harvestToolDamage);
                 o.add("noRightClickHarvest", arr(c.noRightClickHarvest));
                 o.addProperty("removeUnlicensedSprouts", c.removeUnlicensedSprouts);
+                o.addProperty("seedsOnlyOnFarmland", c.seedsOnlyOnFarmland);
+                o.addProperty("_농경지_설명", FARMLAND_HELP);
                 o.addProperty("starsEnabled", c.starsEnabled);
                 JsonArray ch = new JsonArray();
                 JsonArray mu = new JsonArray();

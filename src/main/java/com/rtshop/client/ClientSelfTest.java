@@ -1238,6 +1238,11 @@ public final class ClientSelfTest {
     }
 
     private static void next(Minecraft mc) {
+        if (step == 0) {
+            // 4.0.0 (농부 땅): 화면 점검은 들판에 작물을 심고 거둔다 · 구획 규칙(2개 · 값 늘기)은 서버 점검 Test400Land 가 본다
+            com.rtshop.farm.Farmland.exemptForTest = true;
+            com.rtshop.land.PlotManager.oldRulesForTest = true;
+        }
         if (SHADER_ONLY) {
             ClientShaderTest.run(mc, step);
             return;

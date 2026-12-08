@@ -4242,4 +4242,59 @@ final class ClientSelfTest2 {
         });
     }
 
+
+    // 4.0.0: 효과 화살 — 핫바의 아이템 그림 아홉과 날아가는 화살 셋 (머리가 앞으로 가는지, 종류가 클라이언트로 오는지) 사진
+    private static volatile int arrowsSeen;
+    private static volatile String arrowKindsSeen = "";
+
+    static {
+        add(mc -> {
+            mc.setScreen(null);
+            onServer(mc, sp -> {
+                sp.getInventory().clearContent();
+                com.rtshop.arrow.ArrowKind[] ks = com.rtshop.arrow.ArrowKind.values();
+                for (int i = 0; i < 9; i++) sp.getInventory().setItem(i, new ItemStack(com.rtshop.arrow.EffectArrows.item(ks[i + 1]), 16));
+                sp.getInventory().selected = 0;
+                net.minecraft.world.phys.Vec3 look = sp.getLookAngle();
+                net.minecraft.world.phys.Vec3 flat = new net.minecraft.world.phys.Vec3(look.x, 0, look.z).normalize();
+                net.minecraft.world.phys.Vec3 right = new net.minecraft.world.phys.Vec3(-flat.z, 0, flat.x);
+                net.minecraft.world.phys.Vec3 base = sp.getEyePosition().add(flat.scale(2.6));
+                com.rtshop.arrow.ArrowKind[] show = {com.rtshop.arrow.ArrowKind.FIRE, com.rtshop.arrow.ArrowKind.FROST, com.rtshop.arrow.ArrowKind.STORM};
+                for (int i = 0; i < show.length; i++) {
+                    com.rtshop.arrow.EffectArrow a = new com.rtshop.arrow.EffectArrow(sp.serverLevel(), sp, show[i]);
+                    net.minecraft.world.phys.Vec3 at = base.add(right.scale(-0.4)).add(0, 0.35 - i * 0.35, 0);
+                    a.setPos(at.x, at.y, at.z);
+                    a.setNoGravity(true);
+                    a.setDeltaMovement(right.scale(0.004));   // 오른쪽으로 아주 천천히: 옆모습 (머리가 오른쪽)
+                    a.getPersistentData().putBoolean("rtshop_test_arrow", true);
+                    sp.serverLevel().addFreshEntity(a);
+                }
+            });
+            waitTicks(12);
+        });
+        add(mc -> {
+            int n = 0;
+            StringBuilder kinds = new StringBuilder();
+            for (com.rtshop.arrow.EffectArrow a : mc.level.getEntitiesOfClass(com.rtshop.arrow.EffectArrow.class, mc.player.getBoundingBox().inflate(6))) {
+                n++;
+                kinds.append(a.kind().id).append(' ');
+            }
+            arrowsSeen = n;
+            arrowKindsSeen = kinds.toString();
+            shot(mc, "400_effect_arrows");
+            waitTicks(2);
+        });
+        add(mc -> {
+            check("4.0.0 effect arrows reach the client with their kind (fire · frost · storm flying beside the player) and the nine arrow items show in the hotbar",
+                    arrowsSeen >= 3 && arrowKindsSeen.contains("fire") && arrowKindsSeen.contains("frost") && arrowKindsSeen.contains("storm")
+                            && mc.player.getInventory().getItem(8).is(com.rtshop.arrow.EffectArrows.item(com.rtshop.arrow.ArrowKind.STORM)),
+                    arrowsSeen + " · " + arrowKindsSeen);
+            onServer(mc, sp -> {
+                for (net.minecraft.world.entity.Entity e : sp.serverLevel().getEntitiesOfClass(com.rtshop.arrow.EffectArrow.class, sp.getBoundingBox().inflate(16),
+                        x -> x.getPersistentData().getBoolean("rtshop_test_arrow"))) e.discard();
+                sp.getInventory().clearContent();
+            });
+            waitTicks(5);
+        });
+    }
 }

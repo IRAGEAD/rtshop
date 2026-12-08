@@ -83,7 +83,7 @@ public final class LandEvents {
                     : land != null && land.forSale() && !land.group.isEmpty()
                     ? Component.translatable("rtshop.plot.denied_starter", land.name)
                     : land != null && land.forSale()
-                    ? Component.translatable("rtshop.plot.denied_sale", land.name, String.format("%,d", land.price))
+                    ? Component.translatable("rtshop.plot.denied_sale", land.name, String.format("%,d", PlotManager.priceFor(p, land)))
                     : Component.translatable("rtshop.land.denied", land == null ? "?" : land.ownerName);
             com.rtshop.notice.Notice.send(p, msg.copy().withStyle(ChatFormatting.RED), true);
         }

@@ -273,7 +273,9 @@ public final class ShopLoader {
             "general+general_traveler@1",   // 3.96.0 (FB-1 메모 11): 잡화점의 이동 상인 호출권 1,500 G
             "blacksmith+blacksmith_rough@1",   // 3.94.3 (SU-1): 장비 상인의 광물 칸에 Spelunkery 의 거친 진사 240 G · 거친 청금석 48 G (64개 납품 뒤 구매)
             "food+food_bnc@1",   // 3.94.10 (BC-1): Brewin' And Chewin' 의 술통 술을 「음료·주류」로 (술집 술처럼, 값은 재료 값 기준)
-            "food+food_bnc@2"};   // 3.94.13 (BC-2, 사용자 12-04 11:36 "brewin' and chewin' 모드의 음식들이 상인들에게서 구매와 판매가 모두 막혀"): 술통에서 익히는 음식 · 퐁뒤 냄비 · 그 밖의 B&C 음식
+            "food+food_bnc@2",   // 3.94.13 (아래 줄 설명)
+            "blacksmith+blacksmith_arrows@1"};   // 4.0.0 (사용자 12-08 메모 46): 장비 상인의 효과 화살 열 가지 · 물약 화살 다섯 가지 (사 주지 않음, 장으로 잠금은 StoryGates)
+    // 3.94.13 (BC-2, 사용자 12-04 11:36 "brewin' and chewin' 모드의 음식들이 상인들에게서 구매와 판매가 모두 막혀"): 술통에서 익히는 음식 · 퐁뒤 냄비 · 그 밖의 B&C 음식
 
     /** 한 번만 하는 상점 파일 고치기 (3.74.0 부터): 이름 → 할 일. 기록(added_shops.txt)에 이름이 없을 때 한 번. */
     public static final String[] MIGRATED = {"food-skip-farmer@1", "food-skip-fisher@1",
@@ -290,7 +292,11 @@ public final class ShopLoader {
             // 3.87 (사용자 11-29 09:51 "성 이동권의 가격을 귀가권과 비슷한 정도로 인상해줘"): 300 → 5,000 G
             "general:rtshop:castle_pass=300>5000@1",
             // 3.90.1 (P-15, 사용자 11-30 01:58 "rough emerald는 600gold, rough diamond는 800gold로"): 강화 재료 원석 에메랄드 2,500 → 600 G · 원석 다이아몬드 3,000 → 800 G
-            "blacksmith:spelunkery:rough_emerald=2500>600@1", "blacksmith:spelunkery:rough_diamond=3000>800@1"};
+            "blacksmith:spelunkery:rough_emerald=2500>600@1", "blacksmith:spelunkery:rough_diamond=3000>800@1",
+            // 4.0.0 (사용자 12-08 14:35 강화 비용표 「가」): 강화 보호권 35,000 → 25,000 G (+7 부터 쓰는 보호권 — 강화 Gold 와 함께 약 30% 내림)
+            "blacksmith:rtshop:enhance_guard_full=35000>25000@1",
+            // 4.0.0 (사용자 12-08 14:35 「화살의 능력과 밸런스에 따라 값을 잘 조정해줘」): 분광 화살 50 → 15 G (빛나게만 하는 화살 — 효과 화살 값에 맞춤)
+            "blacksmith:minecraft:spectral_arrow=50>15@1"};
 
     /**
      * 설치된 상점 파일의 매입가(sellPrice) 고치기: "상점:품목=옛 값>새 값@판". 옛 기본값 그대로일 때만 (주인이 고친 값은 그대로).
@@ -621,6 +627,12 @@ public final class ShopLoader {
         return applySplitPieces(prices, scan, 0.5);
     }
 
+    /** 덧붙일 때 「이미 있다」를 가리는 열쇠: 품목은 아이템 ID (+ nbt — 4.0.0 물약 화살처럼 같은 아이템에 다른 nbt), 구분은 id. */
+    private static String appendKey(com.google.gson.JsonObject o, String idKey) {
+        String id = o.get(idKey).getAsString();
+        return o.has("nbt") && !o.get("nbt").isJsonNull() ? id + "|" + o.get("nbt").getAsString() : id;
+    }
+
     public static int appendItems(Path file, String frag) throws IOException {
         if (!Files.exists(file)) {
             return 0;
@@ -658,11 +670,11 @@ public final class ShopLoader {
             Set<String> have = new HashSet<>();
             for (com.google.gson.JsonElement e : arr) {
                 if (e.isJsonObject() && e.getAsJsonObject().has(idKey)) {
-                    have.add(e.getAsJsonObject().get(idKey).getAsString());
+                    have.add(appendKey(e.getAsJsonObject(), idKey));
                 }
             }
             for (com.google.gson.JsonElement e : add.getAsJsonArray(key)) {
-                String id = e.getAsJsonObject().get(idKey).getAsString();
+                String id = appendKey(e.getAsJsonObject(), idKey);
                 if (have.add(id)) {
                     arr.add(e.deepCopy());
                     n++;

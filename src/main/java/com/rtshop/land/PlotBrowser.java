@@ -187,6 +187,12 @@ public final class PlotBrowser {
         st.addProperty("hasJob", StarterPlots.eligible(p));   // 3.88 (N-21): 농부이거나 농부 선행 퀘스트를 시작함 (받을 수 있는가)
         st.addProperty("given", data.starterGiven(p.getUUID()));
         o.add("starter", st);
+        // 4.0.0 (농부 땅): 산 구획 수 / 한도 · 둘째부터 값 배수 — 창의 정보 줄에 보인다
+        JsonObject cap = new JsonObject();
+        cap.addProperty("bought", PlotManager.plotsBought(data, p.getUUID()));
+        cap.addProperty("max", PlotManager.oldRulesForTest ? 0 : cfg.plotMaxPerPlayer);
+        cap.addProperty("growth", PlotManager.oldRulesForTest ? 1.0 : cfg.plotPriceGrowth);
+        o.add("plotCap", cap);
         JsonArray arr = new JsonArray();
         for (Land l : data.lands()) {
             if (!l.plot) continue;
@@ -200,7 +206,7 @@ public final class PlotBrowser {
             e.addProperty("name", l.name);
             e.addProperty("kind", kind);
             e.addProperty("area", c.area());
-            e.addProperty("price", l.price);
+            e.addProperty("price", PlotManager.priceFor(p, l));   // 4.0.0: 이 사람이 낼 값 (둘째 구획부터 늘어남)
             e.addProperty("status", mine ? "mine" : l.forSale() ? "sale" : "sold");
             e.addProperty("owner", l.ownerName);
             e.addProperty("x0", c.x0);

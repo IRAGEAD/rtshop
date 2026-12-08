@@ -28,6 +28,9 @@ public final class StoryGates {
         if (p instanceof net.minecraftforge.common.util.FakePlayer && !applyToFakeForTest) return null;
         // 3.84: 무기 뽑기 티켓은 1장을 마친 뒤에 산다 (무기 뽑기가 1장 뒤에 열리므로)
         if (com.rtshop.gacha.Gacha.weaponTicket(s) && com.rtshop.gacha.GachaConfig.get().weaponAfterChapter1 && !passed(p, "story_ch1_done", "story_1_41")) return "1장";
+        // 4.0.0: 효과 화살 · 치유/고통 물약 화살은 그 장부터 (EffectArrows.gates)
+        String arrow = com.rtshop.arrow.EffectArrows.lockFor(p, s);
+        if (arrow != null) return arrow;
         if (!gear(s)) return null;
         Rarity r = s.getRarity();
         // 3판: 1장이 위더·워든·엔더 드래곤까지 이어지므로 희귀는 '세 끝'을 떠날 때, 영웅은 1장을 마치면
@@ -40,6 +43,8 @@ public final class StoryGates {
     public static net.minecraft.network.chat.Component chapterName(String lock) {
         if ("1장".equals(lock)) return net.minecraft.network.chat.Component.translatable("rtshop.gate.ch1");
         if ("1장 중반".equals(lock)) return net.minecraft.network.chat.Component.translatable("rtshop.gate.ch1_mid");
+        if ("2장".equals(lock)) return net.minecraft.network.chat.Component.translatable("rtshop.gate.ch2");
+        if ("3장".equals(lock)) return net.minecraft.network.chat.Component.translatable("rtshop.gate.ch3");
         return net.minecraft.network.chat.Component.literal(lock == null ? "" : lock);
     }
 
@@ -52,6 +57,13 @@ public final class StoryGates {
         o.addProperty("rare", rare);
         o.addProperty("epic", epic);
         o.addProperty("weaponGacha", com.rtshop.gacha.GachaConfig.get().weaponAfterChapter1 && !p.isCreative() && !chapter1Done(p) ? "1장" : "");
+        // 4.0.0: 장으로 잠근 화살 (열쇠 → "1장" 같은 잠금 이름, 열렸으면 "")
+        com.google.gson.JsonObject items = new com.google.gson.JsonObject();
+        for (java.util.Map.Entry<String, Integer> g : com.rtshop.arrow.EffectArrows.gates().entrySet()) {
+            boolean open = !enabled || p.isCreative() || chapterDone(p, g.getValue() - 1);
+            items.addProperty(g.getKey(), open ? "" : (g.getValue() - 1) + "장");
+        }
+        o.add("items", items);
         com.rtshop.net.ShopNet.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> p),
                 new com.rtshop.net.StoryPacket(com.rtshop.net.StoryPacket.GATE, o.toString()));
     }
@@ -59,6 +71,17 @@ public final class StoryGates {
     /** 3.99.2: 2장을 마쳤는가 (= 3장부터, 2장 마지막 퀘스트 story_2_26 이 없는 서버는 마친 것으로 본다). 무한 인챈트가 열리는 때. */
     public static boolean chapter2Done(ServerPlayer p) {
         return passed(p, "story_ch2_done", "story_2_26");
+    }
+
+    /** 4.0.0: n 장을 마쳤는가 (1 ~ 4, 그 장의 마지막 퀘스트가 없는 서버는 마친 것으로 본다). 0 이하는 언제나 참. */
+    public static boolean chapterDone(ServerPlayer p, int n) {
+        return switch (n) {
+            case 1 -> passed(p, "story_ch1_done", "story_1_41");
+            case 2 -> passed(p, "story_ch2_done", "story_2_26");
+            case 3 -> passed(p, "story_ch3_done", "story_3_39");
+            case 4 -> passed(p, "story_ch4_done", "story_4_29");
+            default -> n <= 0;
+        };
     }
 
     /** 1장을 마쳤는가 (1장 마지막 퀘스트가 없는 서버는 마친 것으로 본다). */

@@ -861,6 +861,30 @@ public final class PlotManager {
         return l != null && l.plot ? l : null;
     }
 
+    /** 점검용: 4.0.0 앞의 규칙 (구획 수 제한 · 값 늘기 없이) — 앞선 점검들이 한 가짜 플레이어로 여러 구획을 산다. Test400Land 는 끄고 본다. */
+    public static volatile boolean oldRulesForTest;
+
+    /** 4.0.0: 이 사람이 돈을 내고 산 구획 수 (초보 농지처럼 묶음으로 받은 것 · 상점 토지는 빼고). 구획 수 제한과 값 늘기가 이 수를 센다. */
+    public static int plotsBought(LandData data, UUID id) {
+        int n = 0;
+        for (Land l : data.lands()) {
+            if (l.plot && !l.shopLot && l.group.isEmpty() && l.owner.equals(id)) n++;
+        }
+        return n;
+    }
+
+    /** 4.0.0 (사용자 12-08 14:35 「둘째 구획부터 값 2배씩」): 이 사람이 이 구획을 살 때 내는 값 = 구획 값 × 배수^(이미 산 구획 수).
+     *  상점 토지 · 초보 농지(묶음)는 그대로. */
+    public static long priceFor(ServerPlayer p, Land land) {
+        if (land == null) return 0;
+        if (p == null || land.shopLot || !land.group.isEmpty() || oldRulesForTest) return land.price;
+        double g = LandConfig.get().plotPriceGrowth;
+        if (g <= 1.0) return land.price;
+        if (!land.forSale()) return land.owner.equals(p.getUUID()) && land.paid > 0 ? land.paid : land.price;   // 이미 팔린 구획: 그때의 값
+        int n = plotsBought(LandData.get(p.server), p.getUUID());
+        return Math.round(land.price * Math.pow(g, n));
+    }
+
     public static int plotsOwned(LandData data, UUID id) {
         int n = 0;
         for (Land l : data.lands()) {
@@ -898,11 +922,12 @@ public final class PlotManager {
             if (cfg.shopLotMaxPerPlayer > 0 && ShopLots.owned(data, p.getUUID()) >= cfg.shopLotMaxPerPlayer) {
                 return Component.translatable("rtshop.shoplot.limit", cfg.shopLotMaxPerPlayer);
             }
-        } else if (cfg.plotMaxPerPlayer > 0 && plotsOwned(data, p.getUUID()) >= cfg.plotMaxPerPlayer) {
+        } else if (cfg.plotMaxPerPlayer > 0 && !oldRulesForTest && plotsBought(data, p.getUUID()) >= cfg.plotMaxPerPlayer) {
             return Component.translatable("rtshop.plot.limit", cfg.plotMaxPerPlayer);
         }
-        if (Economy.wallet(p) < land.price) {
-            return Component.translatable("rtshop.plot.no_money", money(land.price), money(Economy.wallet(p)));
+        long price = priceFor(p, land);
+        if (Economy.wallet(p) < price) {
+            return Component.translatable("rtshop.plot.no_money", money(price), money(Economy.wallet(p)));
         }
         return null;
     }
@@ -915,18 +940,22 @@ public final class PlotManager {
             com.rtshop.notice.Notice.send(p, why.copy().withStyle(ChatFormatting.RED));
             return false;
         }
-        Economy.addWallet(p, -land.price);
-        com.rtshop.rank.Ranks.spent(p, land.price);
-        com.rtshop.stock.Stocks.activity(p, "land", land.price);   // 조합 실적 (3.72)
+        long price = priceFor(p, land);   // 4.0.0: 둘째 구획부터 값이 늘어난다
+        Economy.addWallet(p, -price);
+        com.rtshop.rank.Ranks.spent(p, price);
+        com.rtshop.stock.Stocks.activity(p, "land", price);   // 조합 실적 (3.72)
         land.owner = p.getUUID();
         land.ownerName = p.getGameProfile().getName();
-        land.paid = land.price;
+        land.paid = price;
         land.defaultPerms = 0;
         land.members.clear();
         ShopLots.onBought(land);   // 상점 토지: 산 주의 자릿세는 없음
         data.touch();
         LAST_PLOT.remove(p.getUUID());
-        com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.plot.bought", land.name, money(land.price)).withStyle(ChatFormatting.GREEN));
+        com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.plot.bought", land.name, money(price)).withStyle(ChatFormatting.GREEN));
+        if (price != land.price) {
+            com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.plot.bought_growth", money(land.price), money(price)).withStyle(ChatFormatting.GRAY));
+        }
         com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.land.border_hint").withStyle(ChatFormatting.GRAY));
         if (land.castle() && !land.cleared) {
             int objs = CastlePlots.objectColumns(land);
@@ -1474,7 +1503,7 @@ public final class PlotManager {
             Claim c = plotClaim(here);
             // 안내만 한다. 경계는 스스로 켰을 때만 보인다 (/rtshop border)
             com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.plot.for_sale_merchant", here.name, c == null ? 0 : c.area(),
-                    money(here.price)).withStyle(ChatFormatting.GOLD));
+                    money(priceFor(p, here))).withStyle(ChatFormatting.GOLD));
         }
         return false;
     }

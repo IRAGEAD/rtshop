@@ -204,6 +204,42 @@ public final class FarmEvents {
         return !SeedRules.isPlantable(main) && !SeedRules.isPlantable(off);
     }
 
+    /**
+     * 4.0.0 (사용자 12-08 14:35 「씨앗은 농경지에만」): 농경지(초보 농지 · 구획) 밖에 작물을 놓으면 막는다 (가장 먼저 — 놓인 블록은 되돌리고 씨앗은 그대로).
+     * 덩굴처럼 스스로 뻗는 식물 · 묘목은 작물로 치지 않는다 (isSeedCrop).
+     */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onPlaceFarmland(BlockEvent.EntityPlaceEvent event) {
+        try {
+            onPlaceFarmland$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("FarmEvents.onPlaceFarmland", rtshop$t);
+        }
+    }
+
+    private static void onPlaceFarmland$safe(BlockEvent.EntityPlaceEvent event) {
+        if (event.isCanceled() || !(event.getLevel() instanceof ServerLevel level) || !(event.getEntity() instanceof ServerPlayer sp)) {
+            return;
+        }
+        if (!Farmland.applies(sp)) return;
+        boolean outside = false;
+        if (event instanceof BlockEvent.EntityMultiPlaceEvent multi) {
+            for (BlockSnapshot snap : multi.getReplacedBlockSnapshots()) {
+                if (isSeedCrop(level.getBlockState(snap.getPos())) && !Farmland.isFarmland(level, snap.getPos())) {
+                    outside = true;
+                    break;
+                }
+            }
+        } else {
+            outside = isSeedCrop(event.getPlacedBlock()) && !Farmland.isFarmland(level, event.getPos());
+        }
+        if (outside) {
+            event.setCanceled(true);
+            Farmland.tell(sp, "rtshop.farm.only_farmland");
+            sp.inventoryMenu.sendAllDataToRemote();
+        }
+    }
+
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onPlace(BlockEvent.EntityPlaceEvent event) {
         try {
@@ -462,7 +498,10 @@ public final class FarmEvents {
         Item seed = seedItemOf(state, level, pos);
         // 전리품 수정자가 씨앗을 빼고, 별 등급을 매기고, 이 자리의 "심은 기록"을 지운다
         List<ItemStack> drops = new ArrayList<>(Block.getDrops(state, level, pos, level.getBlockEntity(pos), sp, tool));
-        boolean replant = sp.isCreative() || !FarmConfig.get().requireShopSeeds || takeLicensedSeed(sp, seed);
+        // 4.0.0 (「씨앗은 농경지에만」): 농경지 밖에서 거둔 작물은 다시 심지 않는다 (씨앗도 쓰지 않음)
+        boolean onFarm = Farmland.canPlant(sp, level, pos);
+        boolean replant = onFarm && (sp.isCreative() || !FarmConfig.get().requireShopSeeds || takeLicensedSeed(sp, seed));
+        if (!onFarm) Farmland.tell(sp, "rtshop.farm.no_replant_outside");
         level.levelEvent(2001, pos, Block.getId(state));
         IntegerProperty age = ageProperty(state);
         if (replant && age != null) {

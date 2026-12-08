@@ -156,6 +156,7 @@ public class PlotBrowserScreen extends Screen {
 
     private final List<Entry> all = new ArrayList<>();
     private JsonObject starter = new JsonObject();
+    private JsonObject plotCap = new JsonObject();
     private long wallet;
     /** 3.79: 상점 토지의 판매 자릿세 % (서버 설정). */
     private double salesFeePct;
@@ -296,6 +297,7 @@ public class PlotBrowserScreen extends Screen {
         }
         all.sort((a, b) -> a.castleNo != b.castleNo ? Integer.compare(a.castleNo, b.castleNo) : Integer.compare(a.id, b.id));
         starter = o.has("starter") ? o.getAsJsonObject("starter") : new JsonObject();
+        plotCap = o.has("plotCap") ? o.getAsJsonObject("plotCap") : new JsonObject();
         wallet = o.get("wallet").getAsLong();
         salesFeePct = o.has("shopLotFeePct") ? o.get("shopLotFeePct").getAsDouble() : 0;
         if (o.has("result")) {
@@ -802,6 +804,11 @@ public class PlotBrowserScreen extends Screen {
             if (e.kind.equals("castle") && e.sale() && !e.cleared) {
                 l2 += "  " + Component.translatable(e.clearWith > 0 ? "rtshop.plotui.clear_group" : "rtshop.plotui.clear_one", e.clearWith).getString();
             }
+            if ((e.kind.equals("castle") || e.kind.equals("plot")) && e.sale()) {
+                // 4.0.0 (농부 땅): 내 구획 수 / 한도 · 둘째부터 값 배수
+                String capNote = capNote();
+                if (!capNote.isEmpty()) l2 += "  " + capNote;
+            }
             if (e.kind.equals("shop")) {
                 // 3.79: 상점 토지 — 주마다 자릿세, 밀린 자릿세
                 l2 += "  " + Component.translatable("rtshop.shoplot.rent_info", Ui.num(e.rent),
@@ -825,6 +832,21 @@ public class PlotBrowserScreen extends Screen {
         int bx2 = bx - 4 - bw;
         boolean hovB = Ui.inside(mx, my, bx2, byy, bw, 16);
         Ui.button(g, font, bx2, byy, bw, 16, Component.translatable("rtshop.plotui.border_btn").getString(), hovB, e != null);
+    }
+
+    /** 4.0.0: 구획 한도 안내 ("내 구획 1/2 · 둘째 구획부터 값 ×2"), 한도도 늘기도 없으면 "". */
+    private String capNote() {
+        int max = plotCap.has("max") ? plotCap.get("max").getAsInt() : 0;
+        double g = plotCap.has("growth") ? plotCap.get("growth").getAsDouble() : 1.0;
+        if (max <= 0 && g <= 1.0) return "";
+        int bought = plotCap.has("bought") ? plotCap.get("bought").getAsInt() : 0;
+        String gs = g == Math.floor(g) ? String.valueOf((long) g) : String.valueOf(g);
+        return Component.translatable("rtshop.plotui.cap", bought, max <= 0 ? "∞" : String.valueOf(max), gs).getString();
+    }
+
+    /** 시험용: 구획 한도 안내 줄. */
+    public String capNoteForTest() {
+        return capNote();
     }
 
     /** 3.79: 내 상점 토지의 밀린 자릿세를 낼 수 있는 때 (버튼이 [자릿세 내기] 가 된다). */

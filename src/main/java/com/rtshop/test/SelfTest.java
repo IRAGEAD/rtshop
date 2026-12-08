@@ -1481,6 +1481,10 @@ public final class SelfTest {
         level.getChunkAt(new BlockPos(gx + 31, y, gz + 31));
 
         LINES.add("RT Shop self-test");
+        // 4.0.0 (농부 땅): 앞선 점검들은 구획 수 · 값 늘기 · 농경지 규칙 없이 (가짜 플레이어가 여러 구획을 사고, 들판에 작물을 심음).
+        // 그 규칙은 Test400Land 가 켜고 따로 본다.
+        com.rtshop.land.PlotManager.oldRulesForTest = true;
+        com.rtshop.farm.Farmland.exemptForTest = true;
         try {
             economy(server, a);
         } catch (Throwable t) {
@@ -1868,6 +1872,13 @@ public final class SelfTest {
         } catch (Throwable t) {
             crash("3.99.2", t);
         }
+        try {
+            Test400.run(server, level, a);
+        } catch (Throwable t) {
+            crash("4.0.0", t);
+        }
+        com.rtshop.farm.Farmland.exemptForTest = false;
+        com.rtshop.land.PlotManager.oldRulesForTest = false;
         try {
             cleanup(server, level, a, b, gx, y, gz);
         } catch (Throwable t) {
@@ -3462,13 +3473,13 @@ public final class SelfTest {
         ShopLoader.Price dp = ShopServer.loaded().prices.get("rtshop:enhance_guard_damage");
         ShopLoader.Price xp = ShopServer.loaded().prices.get("rtshop:enhance_guard_destroy");
         ShopLoader.Price fp = ShopServer.loaded().prices.get("rtshop:enhance_guard_full");
-        check("3.69.0 guard ticket prices fit their levels: damage 15,000 (gear that cannot break) · destruction 4,000 (+5 ~ +6) · full 35,000 G (+7 and up)",
-                dp != null && dp.price == 15000 && xp != null && xp.price == 4000 && fp != null && fp.price == 35000
+        check("3.69.0 guard ticket prices fit their levels: damage 15,000 (gear that cannot break) · destruction 4,000 (+5 ~ +6) · full 25,000 G (+7 and up, 4.0.0: was 35,000)",
+                dp != null && dp.price == 15000 && xp != null && xp.price == 4000 && fp != null && fp.price == 25000
                         && java.util.Arrays.asList(ShopLoader.REPRICED).contains("blacksmith:rtshop:enhance_guard_destroy=20000>4000@1"),
                 (dp == null ? "?" : dp.price) + " / " + (xp == null ? "?" : xp.price) + " / " + (fp == null ? "?" : fp.price));
-        check("3.66.0 high levels give much more: +8 ~ +11 attack bonus 40 / 55 / 75 / 100%, armour 40 / 50 / 60 / 75%; +11 costs 40,000 G at 5%",
+        check("3.66.0 high levels give much more: +8 ~ +11 attack bonus 40 / 55 / 75 / 100%, armour 40 / 50 / 60 / 75%; +11 costs 26,000 G at 5% (4.0.0: was 40,000)",
                 cfg.weaponBonus[8] == 40 && cfg.weaponBonus[11] == 100 && cfg.armorBonus[9] == 50 && cfg.armorBonus[11] == 75
-                        && cfg.level(11).gold == 40000 && cfg.level(11).success == 5 && cfg.level(9).success == 10,
+                        && cfg.level(11).gold == 26000 && cfg.level(11).success == 5 && cfg.level(9).success == 10,
                 java.util.Arrays.toString(cfg.weaponBonus) + " " + cfg.level(11).gold);
         // +8 이상 방어구: 받는 피해가 조각마다 줄어든다 (방어력은 30 에서 막히므로)
         net.minecraft.world.item.Item[] set = {Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS};

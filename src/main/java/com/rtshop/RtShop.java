@@ -31,6 +31,7 @@ public class RtShop {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         com.rtshop.enhance.ModEnhance.register(bus);
         ModItems.ITEMS.register(bus);
+        com.rtshop.arrow.EffectArrows.register(bus);   // 4.0.0: 효과 화살 (아이템은 ModItems.ITEMS 에, 엔티티 rtshop:effect_arrow)
         com.rtshop.magic.MagicRegistry.register(bus);
         com.rtshop.job.CookPotions.register(bus);   // 3.87: 요리사의 물약 · 효과 · 직업 조합법
         com.rtshop.rules.DeathPenalty.register(bus);   // 3.88: 부활 후유증 · 부활 회복약
@@ -50,6 +51,7 @@ public class RtShop {
             if (net.minecraftforge.fml.ModList.get().isLoaded("spell_engine") && net.minecraftforge.fml.ModList.get().isLoaded("irons_spellbooks")) com.rtshop.compat.SpellMana.hook();
             com.rtshop.job.MagicLock.hook();
             com.rtshop.land.HarvestGuard.hook();   // 3.84: Quark 의 오른쪽 클릭 수확도 땅 권한으로
+            com.rtshop.arrow.EffectArrows.registerDispensers();   // 4.0.0: 디스펜서가 효과 화살을 쏨
         });
     }
 

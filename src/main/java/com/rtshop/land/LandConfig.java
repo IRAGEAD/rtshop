@@ -50,8 +50,12 @@ public final class LandConfig {
     public boolean plotFillWater = true;
     /** 토지를 비운 뒤, 잘린 채 남는 나무와 공중에 뜬 조각을 토지 둘레 이만큼 안에서 치운다 (0 = 하지 않음). */
     public int sweepRadius = 10;
-    /** 한 사람이 살 수 있는 구획 수 (0 = 제한 없음). */
-    public int plotMaxPerPlayer = 0;
+    /** 한 사람이 살 수 있는 구획 수 (0 = 제한 없음). 초보 농지 · 상점 토지는 세지 않는다.
+     *  4.0.0 (사용자 12-08 14:35 농부 땅 「구획 2개까지」): 기본 0 → 2 (옛 파일이 0 그대로면 2 로, 운영자가 정한 수는 그대로). */
+    public int plotMaxPerPlayer = 2;
+    /** 4.0.0 (사용자 12-08 14:35 「둘째 구획부터 값 2배씩」): 이미 산 구획 하나마다 다음 구획 값이 이 배수만큼 (1 = 늘지 않음).
+     *  값 = 구획 값 × 배수^(산 구획 수). 초보 농지 · 상점 토지는 세지 않고, 그 값에도 붙지 않는다. */
+    public double plotPriceGrowth = 2.0;
     /** 자동 채우기로 한 번에 고를 수 있는 최대 칸 수. 넘으면 경계가 끊긴 것으로 보고 멈춘다. */
     public int plotFillMaxArea = 20000;
     /** 자동 채우기 후 밭 둘레의 풀 테두리 한 줄을 함께 고른다 (길·물·다른 토지로는 넘어가지 않음). */
@@ -250,6 +254,7 @@ public final class LandConfig {
                 if (o.has("sweepRadius")) c.sweepRadius = Math.max(0, Math.min(24, o.get("sweepRadius").getAsInt()));
                 if (o.has("plotRefundPercent")) c.plotRefundPercent = Math.max(0, Math.min(100, o.get("plotRefundPercent").getAsInt()));
                 if (o.has("plotMaxPerPlayer")) c.plotMaxPerPlayer = Math.max(0, o.get("plotMaxPerPlayer").getAsInt());
+                if (o.has("plotPriceGrowth")) c.plotPriceGrowth = Math.max(1.0, Math.min(10.0, o.get("plotPriceGrowth").getAsDouble()));
                 if (o.has("plotFillMaxArea")) c.plotFillMaxArea = Math.max(16, Math.min(200000, o.get("plotFillMaxArea").getAsInt()));
                 if (o.has("plotFillGrowRim")) c.plotFillGrowRim = o.get("plotFillGrowRim").getAsBoolean();
                 if (o.has("plotFillBlocks")) {
@@ -299,6 +304,17 @@ public final class LandConfig {
                 if (o.has("shopLotRentHour")) c.shopLotRentHour = Math.max(0, Math.min(23, o.get("shopLotRentHour").getAsInt()));
                 if (o.has("shopLotRentMaxWeeks")) c.shopLotRentMaxWeeks = Math.max(1, o.get("shopLotRentMaxWeeks").getAsInt());
                 if (o.has("shopStandsOnlyOnShopLots")) c.shopStandsOnlyOnShopLots = o.get("shopStandsOnlyOnShopLots").getAsBoolean();
+                if (o.has("plotPricePerBlock") && !o.has("plotPriceGrowth")) {
+                    // 4.0.0 이전 파일 (사용자 12-08 14:35 농부 땅): 구획 수 제한이 옛 기본값 0(제한 없음) 그대로면 2 로, 둘째 구획부터 값 2배를 덧붙인다
+                    if (!o.has("plotMaxPerPlayer") || o.get("plotMaxPerPlayer").getAsInt() == 0) {
+                        c.plotMaxPerPlayer = 2;
+                        o.addProperty("plotMaxPerPlayer", c.plotMaxPerPlayer);
+                    }
+                    o.addProperty("plotPriceGrowth", c.plotPriceGrowth);
+                    o.addProperty("_구획값늘기_설명", GROWTH_HELP);
+                    Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(o), StandardCharsets.UTF_8);
+                    RtShop.LOGGER.info("[rtshop] land.json: 4.0.0 농부 땅 규칙 — 한 사람 구획 {}개까지, 둘째부터 값 ×{}", c.plotMaxPerPlayer, c.plotPriceGrowth);
+                }
                 if (!o.has("shopLotPriceFactor")) {
                     // 3.79 이전 파일: 값은 그대로 두고 상점 토지 설정만 덧붙인다
                     addShopLotKeys(o, c);
@@ -431,6 +447,7 @@ public final class LandConfig {
         c.castleCreatureKeep.forEach(k::add);
         o.add("castleCreatureKeep", k);
     }
+    static final String GROWTH_HELP = "plotPriceGrowth: 이미 산 구획 하나마다 다음 구획 값에 곱하는 배수 (2 = 둘째 구획은 2배, 1 = 늘지 않음). 초보 농지 · 상점 토지는 세지 않음";
 
     static final String WATER_HELP = "castleZoneWater (3.94.7): true 면 성 영역(산 토지 밖)의 물을 누구나 빈 양동이로 길을 수 있습니다. 물은 줄지 않고, 물을 붓는 것은 그대로 막힙니다";
 
@@ -499,7 +516,7 @@ public final class LandConfig {
         help.add("plotClearOnBuy: 구획(농경지)을 사면 토지 칸 안의 작물·구조물·나무를 치웁니다 (경작지·흙은 그대로, 치운 블록은 world/rtshop/plot_backup 에 저장)");
         help.add("plotFillWater: 그때 땅 높이의 물(물길 · 웅덩이, 16칸 깊이까지)도 흙으로 메웁니다 (기본 true, false 면 물은 그대로)");
         help.add("sweepRadius: 토지를 비운 뒤 둘레 이만큼 안에서, 토지에 걸쳐 잘린 나무(줄기·잎 통째)와 공중에 뜬 조각을 치웁니다 (0 = 끔). 땅과 이어진 건물·길·남의 토지는 건드리지 않습니다");
-        help.add("plotRefundPercent: 반환 시 구매가의 몇 %를 돌려줄지 · plotMaxPerPlayer: 1인당 구획 수 (0 = 무제한)");
+        help.add("plotRefundPercent: 반환 시 구매가의 몇 %를 돌려줄지 · plotMaxPerPlayer: 1인당 구획 수 (0 = 무제한, 초보 농지 · 상점 토지는 세지 않음)");
         help.add("plotFillBlocks: 자동 채우기가 밭으로 보는 지면 블록(ID 또는 #태그) · plotRimStopBlocks: 테두리를 넓힐 때 넘지 않는 블록");
         o.add("_구획_설명", help);
         o.addProperty("plotDepthBelow", c.plotDepthBelow);
@@ -509,6 +526,8 @@ public final class LandConfig {
         o.addProperty("plotFillWater", c.plotFillWater);
         o.addProperty("sweepRadius", c.sweepRadius);
         o.addProperty("plotMaxPerPlayer", c.plotMaxPerPlayer);
+        o.addProperty("plotPriceGrowth", c.plotPriceGrowth);
+        o.addProperty("_구획값늘기_설명", GROWTH_HELP);
         o.addProperty("plotFillMaxArea", c.plotFillMaxArea);
         o.addProperty("plotFillGrowRim", c.plotFillGrowRim);
         o.add("plotFillBlocks", array(c.plotFillBlocks));

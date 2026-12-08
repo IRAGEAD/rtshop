@@ -47,6 +47,7 @@ public final class ClientModEvents {
         event.registerBlockEntityRenderer(com.rtshop.magic.MagicRegistry.ORB_BE.get(), ArcaneOrbRenderer::new);
         event.registerBlockEntityRenderer(com.rtshop.enhance.ModEnhance.LEADERBOARD_BE.get(), LeaderboardRenderer::new);
         event.registerEntityRenderer(com.rtshop.story.Companions.TYPE.get(), CompanionRenderer::new);
+        event.registerEntityRenderer(com.rtshop.arrow.EffectArrows.EFFECT_ARROW.get(), EffectArrowRenderer::new);   // 4.0.0
     }
 
     @SubscribeEvent

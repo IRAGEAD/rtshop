@@ -29,8 +29,12 @@ import java.util.Map;
  */
 public final class EnhanceConfig {
     public static final int MAX_LEVEL = 11;
-    /** 3 (3.66.0): 성공률 조금 ↑ · +8~+11 Gold ↓ · 높은 단계 보너스 ↑ · 실패 누적. 기본값 그대로인 곳만 새 값으로. */
-    public static final int CONFIG_VERSION = 3;
+    /** 3 (3.66.0): 성공률 조금 ↑ · +8~+11 Gold ↓ · 높은 단계 보너스 ↑ · 실패 누적. 기본값 그대로인 곳만 새 값으로.
+     *  4 (4.0.0, 사용자 12-08 14:35 강화 비용표 「가 · 약 30% 내림」): +5~+11 Gold 3,500/6,000/10,000/15,000/21,000/29,000/40,000 →
+     *  2,800/4,500/7,000/10,000/14,000/19,000/26,000 (확률 · 재료는 그대로). 3판 기본 Gold 그대로인 단계만. */
+    public static final int CONFIG_VERSION = 4;
+    /** 3판 기본 Gold (단계 1~11): 4판으로 올릴 때 이 값 그대로인 단계만 새 기본 Gold 로. */
+    private static final long[] V3_GOLD = {0, 300, 600, 1200, 2000, 3500, 6000, 10000, 15000, 21000, 29000, 40000};
     /** 1판 기본 확률 (그대로면 2판 확률로 바꾼다). */
     private static final double[][] OLD_ODDS = {{}, {90, 9, 1, 0}, {83, 9, 8, 0}, {75, 8.5, 16.5, 0}, {66, 8, 23, 3}, {56, 7.5, 28.5, 8},
             {46, 7, 34, 13}, {37, 6.5, 39, 17.5}, {29, 6, 43, 22}, {22, 5, 46, 27}, {15, 4, 49, 32}, {9, 3, 51, 37}};
@@ -128,13 +132,14 @@ public final class EnhanceConfig {
         levels[2] = lv(2, 83, 14, 3, 0, 600, "#gem_common", 2, "spelunkery:salt", 3);
         levels[3] = lv(3, 73, 19, 8, 0, 1200, "#gem_common", 3, "spelunkery:raw_magnetite", 2);
         levels[4] = lv(4, 49, 35, 12, 4, 2000, "#gem_fine", 1, "#gem_common", 2, "spelunkery:raw_magnetite", 3);
-        levels[5] = lv(5, 37, 37, 17, 9, 3500, "#gem_fine", 2, "spelunkery:cinnabar", 2);
-        levels[6] = lv(6, 27, 37, 22, 14, 6000, "#gem_fine", 3, "spelunkery:cinnabar", 3);
-        levels[7] = lv(7, 19, 36, 27, 18, 10000, "#gem_nether", 1, "#gem_fine", 2, "spelunkery:sulfur", 4);
-        levels[8] = lv(8, 13, 35, 30, 22, 15000, "#gem_nether", 2, "spelunkery:rough_diamond", 1);
-        levels[9] = lv(9, 10, 33, 31, 26, 21000, "#gem_nether", 3, "spelunkery:rough_diamond", 2);
-        levels[10] = lv(10, 7, 31, 32, 30, 29000, "#gem_rare", 1, "#gem_nether", 2, "spelunkery:rough_emerald", 2);
-        levels[11] = lv(11, 5, 29, 32, 34, 40000, "#gem_rare", 2, "#gem_nether", 3, "spelunkery:rough_diamond", 2,
+        // 4판(4.0.0, 사용자 12-08 14:35 「가」): +5~+11 Gold 를 약 30% 내림 — +0 → +8 평균 25 → 20시간, +11 117 → 89시간 (시간당 3만 G, 보호권 25,000 G 기준)
+        levels[5] = lv(5, 37, 37, 17, 9, 2800, "#gem_fine", 2, "spelunkery:cinnabar", 2);
+        levels[6] = lv(6, 27, 37, 22, 14, 4500, "#gem_fine", 3, "spelunkery:cinnabar", 3);
+        levels[7] = lv(7, 19, 36, 27, 18, 7000, "#gem_nether", 1, "#gem_fine", 2, "spelunkery:sulfur", 4);
+        levels[8] = lv(8, 13, 35, 30, 22, 10000, "#gem_nether", 2, "spelunkery:rough_diamond", 1);
+        levels[9] = lv(9, 10, 33, 31, 26, 14000, "#gem_nether", 3, "spelunkery:rough_diamond", 2);
+        levels[10] = lv(10, 7, 31, 32, 30, 19000, "#gem_rare", 1, "#gem_nether", 2, "spelunkery:rough_emerald", 2);
+        levels[11] = lv(11, 5, 29, 32, 34, 26000, "#gem_rare", 2, "#gem_nether", 3, "spelunkery:rough_diamond", 2,
                 "spelunkery:rough_emerald", 2);
     }
 
@@ -357,6 +362,38 @@ public final class EnhanceConfig {
     }
 
     /** OP 편집기에서 보낸 설정을 검사하고 저장한 뒤 적용한다. 문제가 있으면 예외. */
+    /** 4판 옮김: 3판 기본 Gold 그대로인 단계만 4판 기본 Gold 로 (확률 · 재료는 건드리지 않음). 바꾼 단계 수. */
+    static int migrateGoldV4(EnhanceConfig c) {
+        EnhanceConfig d = new EnhanceConfig();
+        d.defaults();
+        int n = 0;
+        for (int i = 1; i <= MAX_LEVEL; i++) {
+            Level l = c.levels[i];
+            if (l != null && l.gold == V3_GOLD[i] && d.levels[i].gold != V3_GOLD[i]) {
+                l.gold = d.levels[i].gold;
+                n++;
+            }
+        }
+        return n;
+    }
+
+    /** 시험용: 3판 기본 Gold 표. */
+    public static long[] v3GoldForTest() {
+        return V3_GOLD.clone();
+    }
+
+    /** 시험용: 3판 기본 Gold 를 가진 설정을 4판으로 옮긴 결과 (+5 는 운영자가 바꾼 값 3,333 으로 두고). */
+    public static long[] migrateV4ForTest() {
+        EnhanceConfig c = new EnhanceConfig();
+        c.defaults();
+        for (int i = 1; i <= MAX_LEVEL; i++) c.levels[i].gold = V3_GOLD[i];
+        c.levels[5].gold = 3333;
+        migrateGoldV4(c);
+        long[] out = new long[MAX_LEVEL + 1];
+        for (int i = 1; i <= MAX_LEVEL; i++) out[i] = c.levels[i].gold;
+        return out;
+    }
+
     public static synchronized void saveFromEditor(String json) throws Exception {
         EnhanceConfig c = fromJson(JsonParser.parseString(json).getAsJsonObject());
         for (int i = 1; i <= MAX_LEVEL; i++) {
@@ -399,12 +436,16 @@ public final class EnhanceConfig {
                                 l.maintain = d.levels[i].maintain;
                                 l.damage = d.levels[i].damage;
                                 l.destroy = d.levels[i].destroy;
-                                l.gold = d.levels[i].gold;
+                                l.gold = V3_GOLD[i];   // 3판의 Gold (아래 4판 옮김이 이어서 새 값으로)
                                 changed++;
                             }
                         }
                         if (java.util.Arrays.equals(c.weaponBonus, V2_WEAPON)) c.weaponBonus = d.weaponBonus.clone();
                         if (java.util.Arrays.equals(c.armorBonus, V2_ARMOR)) c.armorBonus = d.armorBonus.clone();
+                    }
+                    if (ver < 4) {   // 3판 기본 Gold 그대로인 단계 → 4판 Gold (+5~+11 약 30% ↓). 운영자가 고친 Gold 는 그대로
+                        int n = migrateGoldV4(c);
+                        changed += n;
                     }
                     save(c);
                     RtShop.LOGGER.info("[rtshop] enhance.json 을 {}판으로 올렸습니다 (기본값이던 단계 {}곳을 새 값으로)", CONFIG_VERSION, changed);
