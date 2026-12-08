@@ -428,7 +428,9 @@ public class SkillTreeScreen extends Screen {
         // 갈래 이름 (첫 칸 아래)
         for (int b = 0; b < 3; b++) {
             String s = Component.translatable("rtshop.growth." + t.job() + ".b" + b).getString();
-            g.drawCenteredString(this.font, s, colX(b), rowY(0) + R + 3, argb(t.colors()[b], 255));
+            int sw = this.font.width(s), ly = rowY(0) + R + 3;
+            g.fill(colX(b) - sw / 2 - 3, ly - 2, colX(b) + (sw + 1) / 2 + 3, ly + 9, 0xFF1E1610);   // 선이 글자를 가리지 않게 (12-08 화면 시험: 가운데 갈래 이름이 뿌리 선에 묻힘)
+            g.drawCenteredString(this.font, s, colX(b), ly, argb(t.colors()[b], 255));
         }
         // 칸
         for (Node n : t.nodes()) {
@@ -476,10 +478,6 @@ public class SkillTreeScreen extends Screen {
         return argb(dim(rgb, Mth.clamp(f, 0.5F, 1F)), 255);
     }
 
-    private int takeBtnY() {
-        return treeY() + 118;
-    }
-
     private int resetBtnY() {
         return treeY() + treeH() - 18;
     }
@@ -496,7 +494,7 @@ public class SkillTreeScreen extends Screen {
                 y += 10;
             }
         } else {
-            int c = n.capstone() ? 0xA87A22 : dim(t.colors()[n.branch()], 0.75F);
+            int c = n.capstone() ? 0x8A5E14 : dim(t.colors()[n.branch()], 0.55F);
             String head = n.capstone() ? Component.translatable("rtshop.growth." + t.job() + ".cap").getString()
                     : Component.translatable("rtshop.growth." + t.job() + ".b" + n.branch()).getString() + " " + (n.tier() + 1);
             g.drawString(this.font, Ui.clip(this.font, head, w - 14), x + 7, y, argb(c, 255), false);
@@ -526,7 +524,7 @@ public class SkillTreeScreen extends Screen {
                     y += 10;
                 }
             }
-            int by = Math.max(y + 4, takeBtnY());
+            int by = y + 4;   // 12-08 화면 시험: 고정 자리(위에서 118)면 생활 직업의 알림 · 레벨 보너스 줄과 겹쳤다 → 설명 바로 아래
             String lab = st == 0 ? Component.translatable("rtshop.growth.taken_mark").getString() : Component.translatable("rtshop.growth.take").getString();
             Ui.button(g, this.font, x + w - 66, by, 60, 16, lab, Ui.inside(mx, my, x + w - 66, by, 60, 16), st == 1);
             takeY = by;
