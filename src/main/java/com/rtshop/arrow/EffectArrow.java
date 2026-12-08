@@ -49,6 +49,10 @@ public class EffectArrow extends AbstractArrow {
     private static final EntityDataAccessor<Byte> KIND = SynchedEntityData.defineId(EffectArrow.class, EntityDataSerializers.BYTE);
     /** 분열을 했는가 · 폭발/번개가 터졌는가 (한 번만). */
     private boolean split, burst;
+    /** 분열 화살이 위아래로 퍼지는가 (바퀴에서 「분열 · 세로」를 고르고 쏜 것). */
+    private boolean vertical;
+    /** 날아간 틱 수 (세계가 올리는 tickCount 대신 — 분열이 갈라지는 때). */
+    private int flight;
 
     public EffectArrow(EntityType<? extends EffectArrow> type, Level level) {
         super(type, level);
@@ -57,6 +61,15 @@ public class EffectArrow extends AbstractArrow {
     public EffectArrow(Level level, LivingEntity shooter, ArrowKind kind) {
         super(EffectArrows.EFFECT_ARROW.get(), shooter, level);
         setKind(kind);
+    }
+
+    /** 분열 화살: 위아래로 퍼질지 (쏠 때 쏜 사람이 바퀴에서 고른 쪽). */
+    public void setVertical(boolean v) {
+        vertical = v;
+    }
+
+    public boolean vertical() {
+        return vertical;
     }
 
     public EffectArrow(Level level, double x, double y, double z, ArrowKind kind) {
@@ -94,20 +107,21 @@ public class EffectArrow extends AbstractArrow {
             if (!inGround && tickCount % 2 == 0) trail();
             return;
         }
-        if (kind() == ArrowKind.SPLIT && !split && !inGround && tickCount >= ArrowKind.SPLIT_AT_TICK && isAlive()) {
+        if (!inGround) flight++;
+        if (kind() == ArrowKind.SPLIT && !split && !inGround && flight >= ArrowKind.SPLIT_AT_TICK && isAlive()) {
             split = true;
             doSplit();
         }
     }
 
-    /** 분열: 곁으로 두 발 (좌우 8도, 피해 절반, 줍지 못함). */
+    /** 분열: 곁으로 두 발 (가로 = 좌우 8도, 세로 = 위아래 8도, 피해 절반, 줍지 못함). */
     private void doSplit() {
         Vec3 v = getDeltaMovement();
         if (v.lengthSqr() < 0.01) return;
         for (int s : new int[]{-1, 1}) {
             Arrow a = new Arrow(level(), getX(), getY(), getZ());
             a.setOwner(getOwner());
-            a.setDeltaMovement(v.yRot((float) Math.toRadians(ArrowKind.SPLIT_ANGLE * s)));
+            a.setDeltaMovement(vertical ? pitched(v, ArrowKind.SPLIT_ANGLE * s) : v.yRot((float) Math.toRadians(ArrowKind.SPLIT_ANGLE * s)));
             a.setBaseDamage(getBaseDamage() * ArrowKind.SPLIT_SIDE_DAMAGE);
             a.setCritArrow(isCritArrow());
             a.pickup = Pickup.CREATIVE_ONLY;
@@ -117,9 +131,26 @@ public class EffectArrow extends AbstractArrow {
         level().playSound(null, getX(), getY(), getZ(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 0.5F, 1.6F);
     }
 
+    /** v 를 날아가는 방향의 옆 축(수평)으로 deg 도 돌린다 = 위아래로 꺾음 (거의 수직이면 x 축으로). */
+    static Vec3 pitched(Vec3 v, float deg) {
+        Vec3 axis = new Vec3(-v.z, 0, v.x);
+        if (axis.lengthSqr() < 1e-6) axis = new Vec3(1, 0, 0);
+        axis = axis.normalize();
+        double a = Math.toRadians(deg), cos = Math.cos(a), sin = Math.sin(a);
+        // 로드리게스 회전: v cos + (k × v) sin + k (k · v)(1 − cos)
+        Vec3 cross = axis.cross(v);
+        return v.scale(cos).add(cross.scale(sin)).add(axis.scale(axis.dot(v) * (1 - cos)));
+    }
+
     private void trail() {
         ParticleOptions p = switch (kind()) {
             case TORCH -> ParticleTypes.SMALL_FLAME;
+            case GUST -> ParticleTypes.CLOUD;
+            case DOUSE -> ParticleTypes.FALLING_WATER;
+            case SMOKE -> ParticleTypes.SMOKE;
+            case VENOM -> new DustParticleOptions(new Vector3f(0.55F, 0.3F, 0.8F), 1.0F);
+            case LEECH -> new DustParticleOptions(new Vector3f(0.7F, 0.08F, 0.15F), 1.0F);
+            case VOLLEY -> ParticleTypes.CRIT;
             case FIRE -> ParticleTypes.FLAME;
             case FROST -> ParticleTypes.SNOWFLAKE;
             case HOLY -> ParticleTypes.END_ROD;
@@ -142,10 +173,56 @@ public class EffectArrow extends AbstractArrow {
         if (k == ArrowKind.HOLY && target instanceof LivingEntity le && le.getMobType() == MobType.UNDEAD) {
             setBaseDamage(keep * ArrowKind.HOLY_MUL);
         }
+        if (k == ArrowKind.DOUSE && target instanceof LivingEntity le && fireMob(le)) {
+            setBaseDamage(keep * ArrowKind.DOUSE_MUL);
+        }
+        float before = target instanceof LivingEntity le ? le.getHealth() + le.getAbsorptionAmount() : 0;
         super.onHitEntity(r);
         setBaseDamage(keep);
-        if (!level().isClientSide && (k == ArrowKind.BLAST || k == ArrowKind.STORM)) {
-            impact(target.position().add(0, target.getBbHeight() * 0.5, 0), target);
+        if (level().isClientSide) return;
+        if (k == ArrowKind.LEECH && target instanceof LivingEntity le && getOwner() instanceof LivingEntity shooter && shooter.isAlive()) {
+            float dealt = Math.max(0, before - (le.isAlive() ? le.getHealth() + le.getAbsorptionAmount() : 0));
+            float heal = Math.min(ArrowKind.LEECH_MAX, dealt * (float) ArrowKind.LEECH_SHARE * (le instanceof Player ? 0.5F : 1.0F));
+            if (heal > 0) {
+                shooter.heal(heal);
+                burstFx(new DustParticleOptions(new Vector3f(0.7F, 0.08F, 0.15F), 1.2F), shooter, 6);
+            }
+        }
+        Vec3 mid = target.position().add(0, target.getBbHeight() * 0.5, 0);
+        if (k == ArrowKind.BLAST || k == ArrowKind.STORM) {
+            impact(mid, target);
+        } else if (k == ArrowKind.VENOM || k == ArrowKind.SMOKE || k == ArrowKind.VOLLEY) {
+            linger(target.position().add(0, 0.1, 0));
+        } else if (k == ArrowKind.DOUSE) {
+            douse(mid);
+        }
+    }
+
+    /** 불에 강한 몹 (물 화살이 더 셈): 불 면역 · 물에 약한 것(블레이즈 · 엔더맨 · 스트라이더 …). */
+    static boolean fireMob(LivingEntity e) {
+        return e.fireImmune() || e.isSensitiveToWater();
+    }
+
+    /** 독구름 · 연막 · 화살비: 꽂힌 자리에 남는 효과를 맡기고 화살은 사라진다 (한 번만). */
+    private void linger(Vec3 at) {
+        if (burst || !(level() instanceof ServerLevel sl)) return;
+        burst = true;
+        ArrowClouds.add(sl, at, kind(), getOwner(), getBaseDamage());
+        if (kind() == ArrowKind.SMOKE) sl.playSound(null, at.x, at.y, at.z, SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.8F, 0.7F);
+        if (kind() == ArrowKind.VENOM) sl.playSound(null, at.x, at.y, at.z, SoundEvents.SLIME_SQUISH, SoundSource.PLAYERS, 0.8F, 0.6F);
+        lastImpactForTest = at;
+        discard();
+    }
+
+    /** 물: 둘레의 불(블록 · 불붙은 것)을 끔. 블록은 불 블록만 지운다 (땅 권한과 상관없이 — 불을 끄는 일뿐). */
+    private void douse(Vec3 at) {
+        if (!(level() instanceof ServerLevel sl)) return;
+        sl.sendParticles(ParticleTypes.SPLASH, at.x, at.y, at.z, 24, 0.6, 0.4, 0.6, 0.1);
+        sl.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 0.6F, 1.3F);
+        for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(ArrowKind.DOUSE_RADIUS))) e.clearFire();
+        BlockPos c = BlockPos.containing(at);
+        for (BlockPos q : BlockPos.betweenClosed(c.offset(-1, -1, -1), c.offset(1, 1, 1))) {
+            if (sl.getBlockState(q).is(net.minecraft.tags.BlockTags.FIRE)) sl.removeBlock(q, false);
         }
     }
 
@@ -175,6 +252,17 @@ public class EffectArrow extends AbstractArrow {
             case HOLY -> {
                 if (target.getMobType() == MobType.UNDEAD) burstFx(ParticleTypes.END_ROD, target, 8);
             }
+            case GUST -> {
+                Vec3 d = getDeltaMovement().multiply(1, 0, 1);
+                if (d.lengthSqr() > 1e-6) {
+                    d = d.normalize().scale(tough ? ArrowKind.GUST_PUSH_TOUGH : ArrowKind.GUST_PUSH);
+                    double resist = Math.max(0, 1 - target.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE));
+                    target.push(d.x * resist, (tough ? 0.1 : ArrowKind.GUST_LIFT) * resist, d.z * resist);
+                    target.hurtMarked = true;
+                }
+                burstFx(ParticleTypes.CLOUD, target, 10);
+            }
+            case DOUSE -> target.clearFire();
             default -> {
             }
         }
@@ -187,6 +275,10 @@ public class EffectArrow extends AbstractArrow {
         ArrowKind k = kind();
         if (k == ArrowKind.BLAST || k == ArrowKind.STORM) {
             impact(r.getLocation(), null);
+        } else if (k == ArrowKind.VENOM || k == ArrowKind.SMOKE || k == ArrowKind.VOLLEY) {
+            linger(r.getLocation());
+        } else if (k == ArrowKind.DOUSE) {
+            douse(r.getLocation());
         } else if (k == ArrowKind.TORCH) {
             placeTorch(r);
         }
@@ -288,6 +380,7 @@ public class EffectArrow extends AbstractArrow {
         super.addAdditionalSaveData(tag);
         tag.putByte("rtshop_kind", entityData.get(KIND));
         tag.putBoolean("rtshop_split", split);
+        tag.putBoolean("rtshop_vertical", vertical);
     }
 
     @Override
@@ -295,5 +388,6 @@ public class EffectArrow extends AbstractArrow {
         super.readAdditionalSaveData(tag);
         entityData.set(KIND, tag.getByte("rtshop_kind"));
         split = tag.getBoolean("rtshop_split");
+        vertical = tag.getBoolean("rtshop_vertical");
     }
 }

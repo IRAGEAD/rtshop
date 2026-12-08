@@ -24,7 +24,10 @@ public class EffectArrowItem extends ArrowItem {
 
     @Override
     public AbstractArrow createArrow(Level level, ItemStack stack, LivingEntity shooter) {
-        return new EffectArrow(level, shooter, kind);
+        EffectArrow a = new EffectArrow(level, shooter, kind);
+        // 분열 화살: 바퀴에서 「분열 · 세로」를 골라 두었으면 위아래로 퍼짐 (아니면 가로)
+        if (kind == ArrowKind.SPLIT && shooter instanceof Player p && ArrowPick.verticalSplit(p)) a.setVertical(true);
+        return a;
     }
 
     /** 무한 인챈트로 줄지 않는 것은 바닐라 화살뿐 — 효과 화살은 쏠 때마다 든다. */

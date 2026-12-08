@@ -9,13 +9,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * HUD 를 끌어서 옮기고 크기를 바꾸는 화면 (Gold 표시, 퀘스트 HUD, PvP 표시). 닫을 때 자동 저장된다.
+ * HUD 를 끌어서 옮기고 크기를 바꾸는 화면 (Gold 표시, 퀘스트 HUD, PvP 표시, 4.0.0 화살 표시). 닫을 때 자동 저장된다.
  * 원하는 HUD 를 눌러 고른 뒤 끌거나 아래 버튼·마우스 휠·방향키로 조절한다.
  */
 public class HudEditScreen extends Screen {
     public static final int GOLD = 0;
     public static final int QUEST = 1;
     public static final int PVP = 2;
+    /** 4.0.0: 지금 쏠 화살 표시 (크기 · 평소 진하기 · 숨기기, 글꼴 · 언어 줄은 없음). */
+    public static final int ARROW = 3;
 
     private int selected = GOLD;
     private boolean dragging = false;
@@ -46,6 +48,9 @@ public class HudEditScreen extends Screen {
 
     /** 두 번째 줄 버튼들 {x, w} : 보임/숨김, (퀘스트) 보일 개수, 좁게, 넓게. */
     private int[][] row2() {
+        if (selected == ARROW) {
+            return new int[][]{{this.width / 2 - 117, 120}, {this.width / 2 + 7, 110}};
+        }
         if (selected != QUEST) {
             return new int[][]{{this.width / 2 - 60, 120}};
         }
@@ -60,6 +65,9 @@ public class HudEditScreen extends Screen {
 
     /** 세 번째 줄 버튼들 {x, w} : 글꼴, 글자 크기, (퀘스트·PvP HUD) 언어. */
     private int[][] row3() {
+        if (selected == ARROW) {
+            return new int[0][];
+        }
         if (selected == GOLD) {
             int total = 160 + 4 + 120;
             int x = this.width / 2 - total / 2;
@@ -228,7 +236,12 @@ public class HudEditScreen extends Screen {
         return PvpHud.bounds(this.width, this.height);
     }
 
+    private int[] arrowBounds() {
+        return ArrowHud.bounds(this.width, this.height);
+    }
+
     private static String nameKey(int which) {
+        if (which == ARROW) return "rtshop.hud.name_arrow";
         return which == GOLD ? "rtshop.hud.name_gold" : which == PVP ? "rtshop.hud.name_pvp" : "rtshop.hud.name_quest";
     }
 
@@ -248,6 +261,12 @@ public class HudEditScreen extends Screen {
         PvpHud.draw(g, pb[0], pb[1], pb[2], pb[3], PvpHud.on, PvpHud.systemOn ? PvpHud.area : com.rtshop.pvp.Pvp.AREA_SAFE, 0, -1);
         if (!cfg.pvpHudEnabled) {
             hiddenMark(g, pb);
+        }
+        int[] ab = arrowBounds();
+        frame(g, ab, selected == ARROW, Ui.inside(mx, my, ab[0], ab[1], ab[2], ab[3]), cfg.arrowHudEnabled);
+        ArrowHud.drawPreview(g, ab);
+        if (!cfg.arrowHudEnabled) {
+            g.fill(ab[0], ab[1], ab[0] + ab[2], ab[1] + ab[3], 0x99000000);
         }
         if (!cfg.hudEnabled) {
             hiddenMark(g, gb);
@@ -295,6 +314,10 @@ public class HudEditScreen extends Screen {
 
     private String row2Label(int i) {
         ClientConfig cfg = ClientConfig.get();
+        if (selected == ARROW) {
+            return i == 0 ? Component.translatable(cfg.arrowHudEnabled ? "rtshop.hud.shown" : "rtshop.hud.hidden").getString()
+                    : Component.translatable("rtshop.hud.arrow_alpha", cfg.arrowHudAlpha).getString();
+        }
         return switch (i) {
             case 0 -> Component.translatable((selected == GOLD ? cfg.hudEnabled : selected == PVP ? cfg.pvpHudEnabled : cfg.questHudEnabled)
                     ? "rtshop.hud.shown" : "rtshop.hud.hidden").getString();
@@ -321,6 +344,18 @@ public class HudEditScreen extends Screen {
     /** 고른 HUD 의 크기를 바꾼다 (퀘스트 HUD 는 글자와 너비를 함께). */
     private void scale(double factor) {
         ClientConfig cfg = ClientConfig.get();
+        if (selected == ARROW) {
+            int[] b = arrowBounds();
+            double mx = b[0] + b[2] / 2.0, my = b[1] + b[3] / 2.0;
+            cfg.arrowHudScale = Math.max(0.6, Math.min(2.0, cfg.arrowHudScale * factor));
+            if (cfg.arrowHudX >= 0 && cfg.arrowHudY >= 0) {   // 옮겨 둔 자리면 가운데를 지킨다 (처음 자리는 핫바에 맞춰 저절로)
+                int s = ArrowHud.size();
+                cfg.arrowHudX = (mx - s / 2.0) / Math.max(1, this.width);
+                cfg.arrowHudY = (my - s / 2.0) / Math.max(1, this.height);
+            }
+            cfg.clampArrow();
+            return;
+        }
         if (selected == QUEST) {
             double before = cfg.questHudScale;
             cfg.questHudScale = Math.max(0.5, Math.min(2.5, cfg.questHudScale * factor));
@@ -372,6 +407,8 @@ public class HudEditScreen extends Screen {
         if (Ui.inside(mx, my, btnX(2), btnY(), 72, 18)) {
             if (selected == GOLD) {
                 cfg.resetHud();
+            } else if (selected == ARROW) {
+                cfg.resetArrowHud();
             } else if (selected == PVP) {
                 cfg.resetPvpHud();
             } else {
@@ -434,6 +471,14 @@ public class HudEditScreen extends Screen {
             grabY = my - pb[1];
             return true;
         }
+        int[] ab = arrowBounds();
+        if (Ui.inside(mx, my, ab[0], ab[1], ab[2], ab[3])) {
+            select(ARROW);
+            dragging = true;
+            grabX = mx - ab[0];
+            grabY = my - ab[1];
+            return true;
+        }
         if (Ui.inside(mx, my, gb[0], gb[1], gb[2], gb[3])) {
             select(GOLD);
             dragging = true;
@@ -446,6 +491,11 @@ public class HudEditScreen extends Screen {
 
     private void row2Click(int i) {
         ClientConfig cfg = ClientConfig.get();
+        if (selected == ARROW) {
+            if (i == 0) cfg.arrowHudEnabled = !cfg.arrowHudEnabled;
+            else cfg.arrowHudAlpha = cfg.arrowHudAlpha == 40 ? 70 : cfg.arrowHudAlpha == 70 ? 100 : 40;
+            return;
+        }
         switch (i) {
             case 0 -> {
                 if (selected == GOLD) {
@@ -504,6 +554,10 @@ public class HudEditScreen extends Screen {
                 cfg.pvpHudX = nx;
                 cfg.pvpHudY = ny;
                 cfg.clampPvp();
+            } else if (selected == ARROW) {
+                cfg.arrowHudX = Math.max(0, nx);
+                cfg.arrowHudY = Math.max(0, ny);
+                cfg.clampArrow();
             } else {
                 cfg.hudX = nx;
                 cfg.hudY = ny;
@@ -537,6 +591,19 @@ public class HudEditScreen extends Screen {
         double sy = 1.0 / Math.max(1, this.height);
         boolean q = selected == QUEST;
         boolean pv = selected == PVP;
+        if (selected == ARROW && key >= 262 && key <= 265) {
+            if (cfg.arrowHudX < 0 || cfg.arrowHudY < 0) {   // 처음 자리에서 처음 움직이면 지금 자리를 비율로 적어 둔다
+                int[] ab = arrowBounds();
+                cfg.arrowHudX = ab[0] / (double) Math.max(1, this.width);
+                cfg.arrowHudY = ab[1] / (double) Math.max(1, this.height);
+            }
+            if (key == 263) cfg.arrowHudX -= sx;
+            else if (key == 262) cfg.arrowHudX += sx;
+            else if (key == 265) cfg.arrowHudY -= sy;
+            else cfg.arrowHudY += sy;
+            cfg.clampArrow();
+            return true;
+        }
         switch (key) {
             case 263 -> { // 왼쪽
                 if (q) cfg.questHudX -= sx; else if (pv) cfg.pvpHudX -= sx; else cfg.hudX -= sx;
@@ -550,8 +617,8 @@ public class HudEditScreen extends Screen {
             case 264 -> { // 아래
                 if (q) cfg.questHudY += sy; else if (pv) cfg.pvpHudY += sy; else cfg.hudY += sy;
             }
-            case 258 -> { // Tab: 다음 HUD 고르기 (Gold → 퀘스트 → PvP)
-                select(selected == GOLD ? QUEST : selected == QUEST ? PVP : GOLD);
+            case 258 -> { // Tab: 다음 HUD 고르기 (Gold → 퀘스트 → PvP → 화살)
+                select(selected == GOLD ? QUEST : selected == QUEST ? PVP : selected == PVP ? ARROW : GOLD);
                 return true;
             }
             default -> {

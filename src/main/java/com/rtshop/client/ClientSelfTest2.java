@@ -4252,8 +4252,10 @@ final class ClientSelfTest2 {
             mc.setScreen(null);
             onServer(mc, sp -> {
                 sp.getInventory().clearContent();
-                com.rtshop.arrow.ArrowKind[] ks = com.rtshop.arrow.ArrowKind.values();
-                for (int i = 0; i < 9; i++) sp.getInventory().setItem(i, new ItemStack(com.rtshop.arrow.EffectArrows.item(ks[i + 1]), 16));
+                com.rtshop.arrow.ArrowKind[] ks = {com.rtshop.arrow.ArrowKind.GUST, com.rtshop.arrow.ArrowKind.DOUSE, com.rtshop.arrow.ArrowKind.SMOKE,
+                        com.rtshop.arrow.ArrowKind.VENOM, com.rtshop.arrow.ArrowKind.LEECH, com.rtshop.arrow.ArrowKind.VOLLEY, com.rtshop.arrow.ArrowKind.SPLIT,
+                        com.rtshop.arrow.ArrowKind.BLAST, com.rtshop.arrow.ArrowKind.STORM};   // 15:25 에 더한 여섯 가지 먼저
+                for (int i = 0; i < 9; i++) sp.getInventory().setItem(i, new ItemStack(com.rtshop.arrow.EffectArrows.item(ks[i]), 16));
                 sp.getInventory().selected = 0;
                 net.minecraft.world.phys.Vec3 look = sp.getLookAngle();
                 net.minecraft.world.phys.Vec3 flat = new net.minecraft.world.phys.Vec3(look.x, 0, look.z).normalize();
@@ -4292,6 +4294,127 @@ final class ClientSelfTest2 {
             onServer(mc, sp -> {
                 for (net.minecraft.world.entity.Entity e : sp.serverLevel().getEntitiesOfClass(com.rtshop.arrow.EffectArrow.class, sp.getBoundingBox().inflate(16),
                         x -> x.getPersistentData().getBoolean("rtshop_test_arrow"))) e.discard();
+                sp.getInventory().clearContent();
+            });
+            waitTicks(5);
+        });
+    }
+
+    // 4.0.0: 화살 바퀴 (15:07 · 15:16) · 지금 쏠 화살 표시 (15:23 · 15:41, 시안 q3)
+    private static volatile String arrowServerKey = "";
+    private static volatile boolean arrowServerVertical;
+    private static volatile int arrowWheelSize = -1;
+    private static volatile String arrowWheelOrder = "";
+
+    private static String arrowKeys(java.util.List<com.rtshop.arrow.ArrowPick.Choice> list) {
+        StringBuilder b = new StringBuilder();
+        for (com.rtshop.arrow.ArrowPick.Choice c : list) b.append(c.key()).append(' ');
+        return b.toString().trim();
+    }
+
+    static {
+        add(mc -> {
+            mc.setScreen(null);
+            onServer(mc, sp -> {
+                sp.getInventory().clearContent();
+                sp.getInventory().setItem(0, new ItemStack(Items.BOW));
+                sp.getInventory().setItem(1, new ItemStack(com.rtshop.arrow.EffectArrows.item(com.rtshop.arrow.ArrowKind.FIRE), 32));
+                sp.getInventory().setItem(2, new ItemStack(com.rtshop.arrow.EffectArrows.item(com.rtshop.arrow.ArrowKind.FROST), 24));
+                sp.getInventory().setItem(3, new ItemStack(com.rtshop.arrow.EffectArrows.item(com.rtshop.arrow.ArrowKind.SPLIT), 12));
+                sp.getInventory().setItem(9, new ItemStack(Items.ARROW, 64));
+                sp.getInventory().setItem(10, new ItemStack(com.rtshop.arrow.EffectArrows.item(com.rtshop.arrow.ArrowKind.VENOM), 6));
+                sp.getInventory().setItem(11, new ItemStack(com.rtshop.arrow.EffectArrows.item(com.rtshop.arrow.ArrowKind.VOLLEY), 3));
+                sp.getInventory().setItem(12, new ItemStack(com.rtshop.arrow.EffectArrows.item(com.rtshop.arrow.ArrowKind.GUST), 16));
+                sp.getInventory().setItem(13, net.minecraft.world.item.alchemy.PotionUtils.setPotion(new ItemStack(Items.TIPPED_ARROW, 8),
+                        net.minecraft.world.item.alchemy.Potions.POISON));
+                sp.getInventory().selected = 0;
+                com.rtshop.arrow.ArrowPick.set(sp, "rtshop:fire_arrow");
+            });
+            waitTicks(10);
+        });
+        add(mc -> {
+            String synced = com.rtshop.arrow.ArrowPick.clientKey;
+            ArrowWheelScreen w = ArrowWheel.openForTest();
+            arrowWheelSize = w == null ? -1 : w.sizeForTest();
+            arrowWheelOrder = arrowKeys(com.rtshop.arrow.ArrowPick.choices(mc.player, mc.player.getMainHandItem()));
+            check("4.0.0 the chosen arrow comes back from the server (kept with the player) and holding the arrow-wheel key opens the wheel with one slot per kind "
+                            + "(plain · tipped · effect arrows in order, the split arrow twice)",
+                    "rtshop:fire_arrow".equals(synced) && arrowWheelSize == 9
+                            && arrowWheelOrder.equals("minecraft:arrow minecraft:tipped_arrow#poison rtshop:gust_arrow rtshop:fire_arrow rtshop:frost_arrow "
+                            + "rtshop:venom_arrow rtshop:split_arrow rtshop:split_arrow|v rtshop:volley_arrow"),
+                    synced + " · " + arrowWheelSize + " · " + arrowWheelOrder);
+            if (w != null) w.hoverForTest(w.hoverOf("rtshop:frost_arrow"));
+            waitTicks(4);
+        });
+        add(mc -> {
+            shot(mc, "400_arrow_wheel");
+            waitTicks(2);
+        });
+        add(mc -> {
+            if (mc.screen instanceof ArrowWheelScreen w) w.commitForTest();
+            waitTicks(8);
+        });
+        add(mc -> {
+            shot(mc, "400_arrow_hud_switch");
+            onServer(mc, sp -> arrowServerKey = com.rtshop.arrow.ArrowPick.keyFor(sp));
+            waitTicks(3);
+        });
+        add(mc -> {
+            ItemStack next = mc.player.getProjectile(mc.player.getMainHandItem());
+            check("4.0.0 choosing in the wheel (point and release) switches the arrow: the server shoots frost arrows next, the bow on screen draws them, and the indicator shows the name",
+                    mc.screen == null && "rtshop:frost_arrow".equals(arrowServerKey) && "rtshop:frost_arrow".equals(com.rtshop.arrow.ArrowPick.clientKey)
+                            && next.is(com.rtshop.arrow.EffectArrows.item(com.rtshop.arrow.ArrowKind.FROST)) && ArrowHud.lastDrawnForTest.startsWith("rtshop:frost_arrow×24"),
+                    mc.screen + " · " + arrowServerKey + " · " + next + " · " + ArrowHud.lastDrawnForTest);
+            ArrowWheel.tapForTest(1);   // 서리 → 독구름
+            ArrowWheel.tapForTest(1);   // → 분열 · 가로
+            ArrowWheel.tapForTest(1);   // → 분열 · 세로
+            waitTicks(8);
+        });
+        add(mc -> {
+            onServer(mc, sp -> {
+                arrowServerKey = com.rtshop.arrow.ArrowPick.keyFor(sp);
+                arrowServerVertical = com.rtshop.arrow.ArrowPick.verticalSplit(sp);
+            });
+            waitTicks(3);
+        });
+        add(mc -> {
+            check("4.0.0 a short tap of the key goes to the next arrow (three taps: venom → split sideways → split up/down) and the server spreads split arrows vertically",
+                    "rtshop:split_arrow|v".equals(arrowServerKey) && arrowServerVertical && ArrowHud.lastDrawnForTest.contains("|v"),
+                    arrowServerKey + " · " + arrowServerVertical + " · " + ArrowHud.lastDrawnForTest);
+            ArrowWheel.tapForTest(-1);   // Shift + 톡: 앞 화살 (분열 · 가로)
+            waitTicks(44);
+        });
+        add(mc -> {
+            shot(mc, "400_arrow_hud_idle");
+            String d = ArrowHud.lastDrawnForTest;
+            int a = -1;
+            try {
+                a = Integer.parseInt(d.substring(d.lastIndexOf(" a") + 2));
+            } catch (RuntimeException ignored) {
+            }
+            check("4.0.0 Shift+tap goes back (split sideways) and two seconds later the indicator settles to its idle opacity (70%) with the sideways mark",
+                    "rtshop:split_arrow".equals(com.rtshop.arrow.ArrowPick.clientKey) && d.contains("|h") && a >= 66 && a <= 76, d);
+            HudEditScreen ed = new HudEditScreen();
+            mc.setScreen(ed);
+            ed.select(HudEditScreen.ARROW);
+            ed.clickRow2ForTest(1);   // 평소 진하기 70 → 100
+            waitTicks(4);
+        });
+        add(mc -> {
+            shot(mc, "400_arrow_hud_edit");
+            ClientConfig cfg = ClientConfig.get();
+            int[] b = ArrowHud.bounds(mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight());
+            int hotbarLeft = mc.getWindow().getGuiScaledWidth() / 2 - 91 - 29;
+            check("4.0.0 the HUD editor has the arrow indicator (Tab order Gold → Quests → PvP → Arrows): its idle opacity cycles 40 / 70 / 100 %, "
+                            + "and its first place is left of the hotbar, outside the off-hand slot",
+                    mc.screen instanceof HudEditScreen hs && hs.selectedForTest() == HudEditScreen.ARROW && cfg.arrowHudAlpha == 100
+                            && b[0] + b[2] <= hotbarLeft - 4 && b[1] + b[3] <= mc.getWindow().getGuiScaledHeight(),
+                    cfg.arrowHudAlpha + " · " + java.util.Arrays.toString(b) + " · hotbar left " + hotbarLeft);
+            cfg.resetArrowHud();
+            cfg.save();
+            mc.setScreen(null);
+            onServer(mc, sp -> {
+                com.rtshop.arrow.ArrowPick.set(sp, "");
                 sp.getInventory().clearContent();
             });
             waitTicks(5);

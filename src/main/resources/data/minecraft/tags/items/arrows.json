@@ -2,14 +2,20 @@
   "replace": false,
   "values": [
     "rtshop:torch_arrow",
+    "rtshop:gust_arrow",
     "rtshop:fire_arrow",
     "rtshop:frost_arrow",
+    "rtshop:douse_arrow",
     "rtshop:holy_arrow",
     "rtshop:pierce_arrow",
+    "rtshop:smoke_arrow",
     "rtshop:snare_arrow",
+    "rtshop:venom_arrow",
     "rtshop:split_arrow",
     "rtshop:mark_arrow",
+    "rtshop:leech_arrow",
     "rtshop:blast_arrow",
+    "rtshop:volley_arrow",
     "rtshop:storm_arrow"
   ]
 }

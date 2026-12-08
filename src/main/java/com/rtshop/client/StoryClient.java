@@ -55,6 +55,8 @@ public final class StoryClient {
                 ItemNoteTips.receive(JsonParser.parseString(json).getAsJsonObject());
             } catch (Exception ignored) {
             }
+        } else if (kind == StoryPacket.ARROW) {
+            com.rtshop.arrow.ArrowPick.clientKey = json == null ? "" : json;   // 4.0.0: 서버에 저장된 고른 화살 (접속할 때)
         } else if (kind == StoryPacket.LOAN) {
             try {
                 LoanScreen.open(JsonParser.parseString(json).getAsJsonObject());   // 3.99.1: 대여 장비 고르기

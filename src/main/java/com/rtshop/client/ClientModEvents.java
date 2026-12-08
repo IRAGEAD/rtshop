@@ -30,6 +30,9 @@ public final class ClientModEvents {
     /** 3.90 (M-36): 파티 화면 (기본 P) · 핑 (기본 마우스 휠 누르기 — 짧게 = 「여기로」, 꾹 = 네 가지에서 고름). 조작 설정에서 바꿀 수 있다. */
     public static final KeyMapping PARTY_KEY = new KeyMapping("key.rtshop.party", InputConstants.KEY_P, "key.categories.rtshop");
     public static final KeyMapping PING_KEY = new KeyMapping("key.rtshop.ping", InputConstants.Type.MOUSE, 2, "key.categories.rtshop");
+    /** 4.0.0 (사용자 12-08 15:16 「화살 변경은 화살 바퀴로」): 짧게 = 다음 화살 (Shift = 앞) · 꾹 = 바퀴 (기본 Z — 바닐라가 쓰지 않는 키, 조작 설정에서 바꿈). */
+    public static final KeyMapping ARROW_KEY = new KeyMapping("key.rtshop.arrow_wheel", net.minecraftforge.client.settings.KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM, InputConstants.KEY_Z, "key.categories.rtshop");
 
     @SubscribeEvent
     public static void onClientSetup(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent event) {
@@ -66,6 +69,9 @@ public final class ClientModEvents {
                 Cinematic.render(graphics, screenWidth, screenHeight));
         event.registerAboveAll("notice", (gui, graphics, partialTick, screenWidth, screenHeight) ->
                 NoticeHud.renderHud(graphics, screenWidth, screenHeight));
+        // 4.0.0: 지금 쏠 화살 (활 · 쇠뇌를 들 때만, 핫바 왼쪽)
+        event.registerAbove(net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.HOTBAR.id(), "arrow", (gui, graphics, partialTick, screenWidth, screenHeight) ->
+                ArrowHud.render(graphics, screenWidth, screenHeight));
     }
 
     /** 별 등급과 '심기 전용' 표시를 모든 아이템 아이콘 위에 그릴 수 있게 등록한다 (표시할 것이 없으면 아무것도 그리지 않음). */
@@ -86,5 +92,6 @@ public final class ClientModEvents {
         event.register(SKIP_KEY);
         event.register(PARTY_KEY);
         event.register(PING_KEY);
+        event.register(ARROW_KEY);
     }
 }

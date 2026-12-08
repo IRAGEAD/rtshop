@@ -201,6 +201,32 @@ public final class ClientConfig {
         pvpHudY = Math.max(0, Math.min(1 - pvpHudHeight, pvpHudY));
     }
 
+    /**
+     * 4.0.0 (사용자 12-08 15:23 「조준점 아래 표시를 거슬리지 않는 다른 디자인 · 위치 설정」 · 15:41 「나를 바탕으로 · 핫바 오른쪽은 피하기」):
+     * 지금 쏠 화살 표시. 자리는 화면 비율(왼쪽 위 모서리), -1 = 처음 자리(핫바 왼쪽, 왼손 칸보다 더 바깥). 크기 배율 · 평소 진하기(40 / 70 / 100 %).
+     */
+    public boolean arrowHudEnabled = true;
+    public double arrowHudX = -1, arrowHudY = -1;
+    public double arrowHudScale = 1.0;
+    public int arrowHudAlpha = 70;
+
+    public void resetArrowHud() {
+        arrowHudEnabled = true;
+        arrowHudX = -1;
+        arrowHudY = -1;
+        arrowHudScale = 1.0;
+        arrowHudAlpha = 70;
+    }
+
+    public void clampArrow() {
+        arrowHudScale = Math.max(0.6, Math.min(2.0, arrowHudScale));
+        if (arrowHudAlpha != 40 && arrowHudAlpha != 70 && arrowHudAlpha != 100) arrowHudAlpha = arrowHudAlpha < 55 ? 40 : arrowHudAlpha < 85 ? 70 : 100;
+        if (arrowHudX >= 0 || arrowHudY >= 0) {
+            arrowHudX = Math.max(0, Math.min(0.98, arrowHudX));
+            arrowHudY = Math.max(0, Math.min(0.98, arrowHudY));
+        }
+    }
+
     public void resetEnhPanel() {
         enhPanelEnabled = true;
         enhPanelX = -1;
@@ -331,6 +357,11 @@ public final class ClientConfig {
             o.addProperty("magicShadow", magicShadow);
             o.addProperty("magicFx", magicFx);
             o.addProperty("magicPanelLeft", magicPanelLeft);
+            o.addProperty("arrowHudEnabled", arrowHudEnabled);
+            o.addProperty("arrowHudX", arrowHudX);
+            o.addProperty("arrowHudY", arrowHudY);
+            o.addProperty("arrowHudScale", arrowHudScale);
+            o.addProperty("arrowHudAlpha", arrowHudAlpha);
             Path p = path();
             Files.createDirectories(p.getParent());
             Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(o), StandardCharsets.UTF_8);
@@ -426,9 +457,15 @@ public final class ClientConfig {
                 if (o.has("magicShadow")) c.magicShadow = o.get("magicShadow").getAsBoolean();
                 if (o.has("magicFx")) c.magicFx = Math.max(0, Math.min(2, o.get("magicFx").getAsInt()));
                 if (o.has("magicPanelLeft")) c.magicPanelLeft = o.get("magicPanelLeft").getAsBoolean();
+                if (o.has("arrowHudEnabled")) c.arrowHudEnabled = o.get("arrowHudEnabled").getAsBoolean();
+                if (o.has("arrowHudX")) c.arrowHudX = o.get("arrowHudX").getAsDouble();
+                if (o.has("arrowHudY")) c.arrowHudY = o.get("arrowHudY").getAsDouble();
+                if (o.has("arrowHudScale")) c.arrowHudScale = o.get("arrowHudScale").getAsDouble();
+                if (o.has("arrowHudAlpha")) c.arrowHudAlpha = o.get("arrowHudAlpha").getAsInt();
+                c.clampArrow();
                 c.clamp();
                 c.clampQuest();
-                if (!o.has("questHudEnabled") || orbMoved || !o.has("measuredMobPortraits") || !o.has("bgmVolume")) {   // 3.79: 새 설정을 파일에 적어 둔다 (3.88: 배경 음악)
+                if (!o.has("questHudEnabled") || orbMoved || !o.has("measuredMobPortraits") || !o.has("bgmVolume") || !o.has("arrowHudEnabled")) {   // 4.0.0: 화살 표시   // 3.79: 새 설정을 파일에 적어 둔다 (3.88: 배경 음악)
                     c.save();
                 }
             } else {

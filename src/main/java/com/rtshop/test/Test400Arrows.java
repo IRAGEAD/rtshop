@@ -40,18 +40,20 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 4.0.0 효과 화살 (사용자 12-08 메모 46 · 14:35 답): 등록 · 조합법 · 상점 값 · 장 잠금 · 실제로 쏘아 본 효과 열 가지.
+ * 4.0.0 효과 화살 (사용자 12-08 메모 46 · 14:35 답 · 15:25 「종류 더」): 등록 · 조합법 · 상점 값 · 장 잠금 · 실제로 쏘아 본 효과 열여섯 가지.
  */
 final class Test400Arrows {
     private Test400Arrows() {
     }
 
-    private static final int[] PRICE = {10, 12, 12, 18, 20, 25, 30, 30, 40, 60};
-    private static final int[] MADE = {4, 4, 4, 4, 4, 4, 1, 4, 2, 2};
+    /** ArrowKind 차례 (장 → 값): 조명 바람 불꽃 서리 · 물 축복 관통 연막 속박 독구름 · 분열 표식 흡혈 폭발 · 화살비 번개. */
+    private static final int[] PRICE = {10, 12, 12, 12, 18, 18, 20, 20, 25, 25, 30, 30, 35, 40, 50, 60};
+    private static final int[] MADE = {4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 1, 4, 4, 2, 2, 2};
 
     static void run(MinecraftServer server, ServerLevel level) {
         FakePlayer p = Test398.fresh(level, "t400_archer");
         registry(server, p);
+        pick(level, p);
         shop();
         gates(level);
         List<Entity> spawned = new ArrayList<>();
@@ -59,7 +61,8 @@ final class Test400Arrows {
             behaviour(level, p, spawned);
         } finally {
             for (Entity e : spawned) if (e.isAlive()) e.discard();
-            for (Entity e : level.getEntitiesOfClass(Entity.class, new AABB(3390, 240, 3390, 3460, 270, 3460),
+            com.rtshop.arrow.ArrowClouds.clearForTest();
+            for (Entity e : level.getEntitiesOfClass(Entity.class, new AABB(3390, 240, 3390, 3460, 275, 3500),
                     e -> e instanceof AbstractArrow || e instanceof net.minecraft.world.entity.LightningBolt)) e.discard();
             p.getInventory().clearContent();
         }
@@ -74,8 +77,8 @@ final class Test400Arrows {
             ItemStack out = r == null ? ItemStack.EMPTY : r.getResultItem(server.registryAccess());
             if (!out.is(s.getItem()) || out.getCount() != MADE[k.ordinal()]) bad.append(k.id).append(":recipe ");
         }
-        SelfTest.check("4.0.0 ten effect arrows are registered as arrows (in #minecraft:arrows, so bows and crossbows load them) and each has its crafting recipe",
-                bad.length() == 0 && ArrowKind.values().length == 10 && EffectArrows.EFFECT_ARROW.get() != null, bad.toString());
+        SelfTest.check("4.0.0 sixteen effect arrows are registered as arrows (in #minecraft:arrows, so bows and crossbows load them) and each has its crafting recipe",
+                bad.length() == 0 && ArrowKind.values().length == 16 && EffectArrows.EFFECT_ARROW.get() != null, bad.toString());
         ItemStack bow = new ItemStack(Items.BOW);
         bow.enchant(Enchantments.INFINITY_ARROWS, 1);
         boolean plainFree = ((ArrowItem) Items.ARROW).isInfinite(new ItemStack(Items.ARROW), bow, p);
@@ -88,6 +91,53 @@ final class Test400Arrows {
         p.getInventory().clearContent();
     }
 
+    /** 15:07 「화살을 바꿔가면서 쏠 수 있는 시스템」 · 15:16 「화살 바퀴 · 분열 가로/세로」: 고른 화살부터 쏘기 (서버 쪽). */
+    private static void pick(ServerLevel level, FakePlayer p) {
+        p.getInventory().clearContent();
+        com.rtshop.arrow.ArrowPick.set(p, "");
+        try {
+            p.getInventory().setItem(0, new ItemStack(Items.ARROW, 16));
+            p.getInventory().setItem(5, new ItemStack(EffectArrows.item(ArrowKind.FIRE), 5));
+            p.getInventory().setItem(9, new ItemStack(EffectArrows.item(ArrowKind.SPLIT), 3));
+            p.getInventory().setItem(12, new ItemStack(EffectArrows.item(ArrowKind.FIRE), 2));
+            p.getInventory().setItem(20, PotionUtils.setPotion(new ItemStack(Items.TIPPED_ARROW, 2), Potions.POISON));
+            ItemStack bow = new ItemStack(Items.BOW);
+            List<com.rtshop.arrow.ArrowPick.Choice> list = com.rtshop.arrow.ArrowPick.choices(p, bow);
+            StringBuilder keys = new StringBuilder();
+            for (com.rtshop.arrow.ArrowPick.Choice c : list) keys.append(c.key()).append('×').append(c.count()).append(' ');
+            String want = "minecraft:arrow×16 minecraft:tipped_arrow#poison×2 rtshop:fire_arrow×7 rtshop:split_arrow×3 rtshop:split_arrow|v×3 ";
+            SelfTest.check("4.0.0 arrow wheel: every kind of ammo in the bag gets one entry (counts added up, plain · tipped · effect arrows in chapter order) and the split arrow gets two (sideways · up/down)",
+                    keys.toString().equals(want) && com.rtshop.arrow.ArrowPick.choices(p, new ItemStack(Items.STICK)).isEmpty(), keys.toString());
+            String next = com.rtshop.arrow.ArrowPick.cycle(list, "rtshop:fire_arrow", 1), prev = com.rtshop.arrow.ArrowPick.cycle(list, "minecraft:arrow", -1),
+                    first = com.rtshop.arrow.ArrowPick.cycle(list, "rtshop:storm_arrow", 1);
+            SelfTest.check("4.0.0 arrow switching: a tap goes to the next arrow, Shift+tap to the previous (wrapping around), and an arrow no longer in the bag starts from the first",
+                    "rtshop:split_arrow".equals(next) && "rtshop:split_arrow|v".equals(prev) && "minecraft:arrow".equals(first), next + " · " + prev + " · " + first);
+            ItemStack vanilla = p.getProjectile(bow);
+            com.rtshop.arrow.ArrowPick.set(p, "rtshop:fire_arrow");
+            ItemStack fire = p.getProjectile(bow);
+            com.rtshop.arrow.ArrowPick.set(p, "minecraft:tipped_arrow#poison");
+            ItemStack tipped = p.getProjectile(bow);
+            com.rtshop.arrow.ArrowPick.set(p, "rtshop:storm_arrow");
+            ItemStack missing = p.getProjectile(bow);
+            SelfTest.check("4.0.0 the chosen arrow is shot first wherever it is in the bag (tipped arrows by potion); with nothing chosen, or the chosen one used up, the bow takes arrows as before",
+                    vanilla.is(Items.ARROW) && fire == p.getInventory().getItem(5) && tipped.is(Items.TIPPED_ARROW) && PotionUtils.getPotion(tipped) == Potions.POISON
+                            && missing.is(Items.ARROW),
+                    vanilla + " · " + fire + " · " + tipped + " · " + missing);
+            com.rtshop.arrow.ArrowPick.set(p, "rtshop:split_arrow|v");
+            ItemStack split = p.getProjectile(bow);
+            AbstractArrow vert = ((ArrowItem) split.getItem()).createArrow(level, split, p);
+            boolean saved = "rtshop:split_arrow|v".equals(p.getPersistentData().getCompound(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG).getString("rtshop_arrow_pick"));
+            com.rtshop.arrow.ArrowPick.set(p, "rtshop:split_arrow");
+            AbstractArrow flat = ((ArrowItem) split.getItem()).createArrow(level, split, p);
+            SelfTest.check("4.0.0 choosing 「split · up/down」 in the wheel makes the split arrows you shoot spread vertically (「split · sideways」 as before), and the choice is kept with the player",
+                    split.getItem() == EffectArrows.item(ArrowKind.SPLIT) && vert instanceof EffectArrow ve && ve.vertical() && flat instanceof EffectArrow fe && !fe.vertical() && saved,
+                    split + " · " + (vert instanceof EffectArrow v1 && v1.vertical()) + " · " + (flat instanceof EffectArrow v2 && v2.vertical()) + " · saved " + saved);
+        } finally {
+            com.rtshop.arrow.ArrowPick.set(p, "");
+            p.getInventory().clearContent();
+        }
+    }
+
     private static void shop() {
         StringBuilder got = new StringBuilder();
         boolean ok = true;
@@ -96,7 +146,7 @@ final class Test400Arrows {
             got.append(k.id).append(' ').append(pr == null ? "?" : pr.price + (pr.sellableSomewhere ? "s" : "")).append(" · ");
             ok &= pr != null && pr.price == PRICE[k.ordinal()] && pr.buyableSomewhere && !pr.sellableSomewhere;
         }
-        SelfTest.check("4.0.0 the Blacksmith sells the effect arrows at 10 / 12 / 12 / 18 / 20 / 25 / 30 / 30 / 40 / 60 G and doesn't buy them back", ok, got.toString());
+        SelfTest.check("4.0.0 the Blacksmith sells the effect arrows at 10 / 12 / 12 / 12 / 18 / 18 / 20 / 20 / 25 / 25 / 30 / 30 / 35 / 40 / 50 / 60 G and doesn't buy them back", ok, got.toString());
         String[][] tipped = {{"poison", "12"}, {"slowness", "10"}, {"weakness", "12"}, {"healing", "18"}, {"harming", "30"}};
         StringBuilder tg = new StringBuilder();
         boolean tok = true;
@@ -123,16 +173,21 @@ final class Test400Arrows {
             String holy = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.HOLY)));
             String blast = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.BLAST)));
             String storm = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.STORM)));
+            String gust = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.GUST)));
+            String venom = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.VENOM)));
+            String leech = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.LEECH)));
+            String volley = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.VOLLEY)));
             String harm = StoryGates.lockedChapter(g, PotionUtils.setPotion(new ItemStack(Items.TIPPED_ARROW), Potions.HARMING));
             String poison = StoryGates.lockedChapter(g, PotionUtils.setPotion(new ItemStack(Items.TIPPED_ARROW), Potions.POISON));
             QuestManager.setFlag(g, "story_ch1_done", true);
             String holy2 = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.HOLY)));
             String blast2 = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.BLAST)));
-            SelfTest.check("4.0.0 the shop opens arrows by chapter: torch · fire · frost (and poison arrows) at once, blessed · piercing · snare (and healing · harming) after Chapter 1, "
-                            + "split · marking · blast after Chapter 2, storm after Chapter 3",
-                    fire == null && poison == null && "1장".equals(holy) && "1장".equals(harm) && "2장".equals(blast) && "3장".equals(storm)
-                            && holy2 == null && "2장".equals(blast2),
-                    fire + " " + holy + " " + blast + " " + storm + " " + harm + " " + poison + " → after ch1: " + holy2 + " " + blast2);
+            SelfTest.check("4.0.0 the shop opens arrows by chapter: torch · gust · fire · frost (and poison arrows) at once, water · blessed · piercing · smoke · snare · venom "
+                            + "(and healing · harming) after Chapter 1, split · marking · leech · blast after Chapter 2, volley · storm after Chapter 3",
+                    fire == null && gust == null && poison == null && "1장".equals(holy) && "1장".equals(venom) && "1장".equals(harm) && "2장".equals(blast)
+                            && "2장".equals(leech) && "3장".equals(storm) && "3장".equals(volley) && holy2 == null && "2장".equals(blast2),
+                    fire + " " + gust + " " + holy + " " + venom + " " + blast + " " + leech + " " + storm + " " + volley + " " + harm + " " + poison
+                            + " → after ch1: " + holy2 + " " + blast2);
         } finally {
             StoryGates.applyToFakeForTest = keep;
             for (String f : flags) QuestManager.setFlag(g, f, false);
@@ -176,9 +231,10 @@ final class Test400Arrows {
     private static void behaviour(ServerLevel level, FakePlayer p, List<Entity> spawned) {
         level.getChunkAt(new BlockPos(X, Y, Z));
         level.getChunkAt(new BlockPos(X + 40, Y, Z + 40));
+        level.getChunkAt(new BlockPos(X, Y, Z + 80));
         for (int x = X - 4; x <= X + 8; x++) {
-            for (int z = Z - 1; z <= Z + 47; z++) {
-                for (int y = Y - 1; y <= Y + 3; y++) {
+            for (int z = Z - 1; z <= Z + 84; z++) {
+                for (int y = Y - 1; y <= Y + 12; y++) {
                     BlockPos bp = new BlockPos(x, y, z);
                     if (!level.getBlockState(bp).isAir()) level.setBlock(bp, Blocks.AIR.defaultBlockState(), 2);
                 }
@@ -254,7 +310,7 @@ final class Test400Arrows {
         SelfTest.check("4.0.0 storm arrow: under an open sky a (harmless-looking) bolt falls, the target and one beside it take 8 and burn, one 6 blocks away doesn't",
                 bolt && 500 - d.getHealth() > 8 && 500 - e2.getHealth() > 6.5F && 500 - e2.getHealth() < 9.5F && e2.isOnFire() && f.getHealth() == 500,
                 bolt + " · " + (500 - d.getHealth()) + " / " + (500 - e2.getHealth()) + " / " + (500 - f.getHealth()));
-        // 분열: 쏜 뒤 3틱에 곁으로 두 발 (피해 절반, 줍지 못함)
+        // 분열: 쏜 뒤 1틱(약 3칸)에 곁으로 두 발 (피해 절반, 줍지 못함) — 가로
         EffectArrow sa = new EffectArrow(level, p, ArrowKind.SPLIT);
         sa.setPos(X, Y + 3, Z + 40);
         sa.setDeltaMovement(new Vec3(2.0, 0, 0));
@@ -263,9 +319,33 @@ final class Test400Arrows {
         List<Arrow> kids = level.getEntitiesOfClass(Arrow.class, new AABB(X - 2, Y, Z + 36, X + 20, Y + 6, Z + 44),
                 ar -> ar.getPersistentData().getBoolean(EffectArrows.SPLIT_CHILD));
         boolean halves = !kids.isEmpty();
-        for (Arrow k : kids) halves &= Math.abs(k.getBaseDamage() - sa.getBaseDamage() * 0.5) < 1e-6 && k.pickup == AbstractArrow.Pickup.CREATIVE_ONLY;
-        SelfTest.check("4.0.0 split arrow: three ticks after the shot two more arrows fly beside it (half damage, can't be picked up)",
-                kids.size() == 2 && halves, kids.size() + " · " + halves);
+        double zs = 0, yHi = -9, yLo = 9;
+        for (Arrow k : kids) {
+            halves &= Math.abs(k.getBaseDamage() - sa.getBaseDamage() * 0.5) < 1e-6 && k.pickup == AbstractArrow.Pickup.CREATIVE_ONLY;
+            zs += Math.abs(k.getDeltaMovement().z);
+            yHi = Math.max(yHi, k.getDeltaMovement().y);
+            yLo = Math.min(yLo, k.getDeltaMovement().y);
+        }
+        double ys = yHi - yLo;
+        SelfTest.check("4.0.0 split arrow: one tick after the shot two more arrows fly beside it (sideways, half damage, can't be picked up)",
+                kids.size() == 2 && halves && zs > 0.4 && ys < 0.05, kids.size() + " · " + halves + " · side " + zs + " · up/down " + ys);
+        // 분열 · 세로: 바퀴에서 「세로」를 고르고 쏘면 위아래로 갈라짐
+        EffectArrow va = new EffectArrow(level, p, ArrowKind.SPLIT);
+        va.setVertical(true);
+        va.setPos(X, Y + 3, Z + 80);
+        va.setDeltaMovement(new Vec3(2.0, 0, 0));
+        level.addFreshEntity(va);
+        for (int i = 0; i < 4 && va.isAlive(); i++) va.tick();
+        List<Arrow> vk = level.getEntitiesOfClass(Arrow.class, new AABB(X - 2, Y - 2, Z + 77, X + 20, Y + 9, Z + 83),
+                ar -> ar.getPersistentData().getBoolean(EffectArrows.SPLIT_CHILD));
+        double up = -9, down = 9, side = 0;
+        for (Arrow k : vk) {
+            up = Math.max(up, k.getDeltaMovement().y);
+            down = Math.min(down, k.getDeltaMovement().y);
+            side += Math.abs(k.getDeltaMovement().z);
+        }
+        SelfTest.check("4.0.0 split arrow (vertical, chosen in the arrow wheel): the two side arrows spread up and down instead of left and right",
+                vk.size() == 2 && up - down > 0.4 && side < 0.05, vk.size() + " · up " + up + " · down " + down + " · side " + side);
         // 조명: 벽에 꽂히면 그 면에 횃불, 화살은 사라짐
         BlockPos wall = new BlockPos(X + 2, Y, Z + 46);
         level.setBlock(wall, Blocks.STONE.defaultBlockState(), 3);
@@ -273,5 +353,77 @@ final class Test400Arrows {
         net.minecraft.world.level.block.state.BlockState torch = level.getBlockState(wall.west());
         SelfTest.check("4.0.0 torch arrow: sticking in a wall in the wild puts a torch on that face and the arrow is used up",
                 torch.is(Blocks.WALL_TORCH) && torch.getValue(WallTorchBlock.FACING) == net.minecraft.core.Direction.WEST && !ta.isAlive(), torch + " · alive " + ta.isAlive());
+        added(level, p, spawned);
+    }
+
+    /** 15:25 「화살 종류도 더」로 넣은 여섯 가지: 바람 · 물 · 흡혈 · 독구름 · 연막 · 화살비. */
+    private static void added(ServerLevel level, FakePlayer p, List<Entity> spawned) {
+        MinecraftServer server = level.getServer();
+        // 바람: 같은 화살(효과 없는 조명 화살)에 맞은 것보다 +X 로 훨씬 세게 밀림
+        LivingEntity g1 = target(level, EntityType.PIG, X, Y, Z + 50, spawned);
+        LivingEntity g2 = target(level, EntityType.PIG, X, Y, Z + 53, spawned);
+        shoot(level, p, ArrowKind.TORCH, mid(g1));
+        shoot(level, p, ArrowKind.GUST, mid(g2));
+        double push1 = g1.getDeltaMovement().x, push2 = g2.getDeltaMovement().x;
+        SelfTest.check("4.0.0 gust arrow: the target is knocked back much harder (about 1.5 more) and lifted a little",
+                g1.getHealth() < 500 && g2.getHealth() < 500 && push2 - push1 > 1.0 && g2.getDeltaMovement().y > 0.1,
+                push1 + " → " + push2 + " · lift " + g2.getDeltaMovement().y);
+        // 물: 불에 강한 몹(블레이즈)에게 × 1.5, 둘레의 불이 꺼짐
+        LivingEntity b1 = target(level, EntityType.BLAZE, X, Y, Z + 56, spawned);
+        LivingEntity b2 = target(level, EntityType.BLAZE, X, Y, Z + 59, spawned);
+        LivingEntity burning = target(level, EntityType.PIG, X + 1.0, Y, Z + 59, spawned);
+        burning.setSecondsOnFire(10);
+        shoot(level, p, ArrowKind.TORCH, mid(b1));
+        shoot(level, p, ArrowKind.DOUSE, mid(b2));
+        float dry = 500 - b1.getHealth(), wet = 500 - b2.getHealth();
+        SelfTest.check("4.0.0 water arrow: 1.5 × damage to a fire-proof mob (a blaze, against an arrow without a damage effect) and the fire around the hit goes out",
+                dry > 0 && wet / dry > 1.4 && wet / dry < 1.6 && !burning.isOnFire(), dry + " → " + wet + " · neighbour fire " + burning.getRemainingFireTicks());
+        // 흡혈: 준 피해의 20% 를 쏜 사람이 회복 (최대 3)
+        LivingEntity l1 = target(level, EntityType.PIG, X, Y, Z + 62, spawned);
+        p.setHealth(10);
+        shoot(level, p, ArrowKind.LEECH, mid(l1));
+        float dealt = 500 - l1.getHealth(), healed = p.getHealth() - 10;
+        float want = Math.min(ArrowKind.LEECH_MAX, dealt * (float) ArrowKind.LEECH_SHARE);
+        SelfTest.check("4.0.0 leech arrow: the shooter heals 20% of the damage dealt (at most 3 per arrow)",
+                dealt > 0 && healed > 0 && Math.abs(healed - want) < Math.max(0.05F, want * 0.25F), dealt + " dealt · healed " + healed + " (want " + want + ")");
+        p.setHealth(p.getMaxHealth());
+        // 독구름: 맞은 자리 둘레 2.5 에 독, 멀리 있는 것은 그대로
+        LivingEntity v1 = target(level, EntityType.PIG, X, Y, Z + 66, spawned);
+        LivingEntity v2 = target(level, EntityType.PIG, X + 1.5, Y, Z + 66.5, spawned);
+        LivingEntity v3 = target(level, EntityType.PIG, X + 5, Y, Z + 66, spawned);
+        int clouds = com.rtshop.arrow.ArrowClouds.activeForTest();
+        shoot(level, p, ArrowKind.VENOM, mid(v1));
+        boolean cloud = com.rtshop.arrow.ArrowClouds.activeForTest() == clouds + 1;
+        com.rtshop.arrow.ArrowClouds.tickForTest(server, 1);
+        SelfTest.check("4.0.0 venom arrow: a poison cloud stays where it hit (radius 2.5): the target and one beside it are poisoned, one 5 blocks away isn't",
+                cloud && v1.hasEffect(MobEffects.POISON) && v2.hasEffect(MobEffects.POISON) && !v3.hasEffect(MobEffects.POISON),
+                cloud + " · " + v1.hasEffect(MobEffects.POISON) + " / " + v2.hasEffect(MobEffects.POISON) + " / " + v3.hasEffect(MobEffects.POISON));
+        // 연막: 실명 + 쫓던 대상을 놓침
+        net.minecraft.world.entity.monster.Zombie zombie = target(level, EntityType.ZOMBIE, X, Y, Z + 70, spawned);
+        zombie.getAttribute(Attributes.SPAWN_REINFORCEMENTS_CHANCE).setBaseValue(0);   // 어려움에서 맞으면 부르는 지원군이 시험 밖에 남지 않게
+        LivingEntity bait = target(level, EntityType.PIG, X + 5, Y, Z + 70, spawned);
+        zombie.setTarget(bait);
+        shoot(level, p, ArrowKind.SMOKE, mid(zombie));
+        com.rtshop.arrow.ArrowClouds.tickForTest(server, 1);
+        SelfTest.check("4.0.0 smoke arrow: a smoke cloud blinds those inside and mobs lose their target (one outside stays clear)",
+                zombie.hasEffect(MobEffects.BLINDNESS) && zombie.getTarget() == null && !bait.hasEffect(MobEffects.BLINDNESS),
+                zombie.hasEffect(MobEffects.BLINDNESS) + " · target " + zombie.getTarget() + " · outside " + bait.hasEffect(MobEffects.BLINDNESS));
+        // 화살비: 0.5초 뒤 위에서 여섯 발 (피해 절반, 줍지 못함)
+        LivingEntity r1 = target(level, EntityType.PIG, X, Y, Z + 75, spawned);
+        shoot(level, p, ArrowKind.VOLLEY, mid(r1));
+        com.rtshop.arrow.ArrowClouds.tickForTest(server, ArrowKind.VOLLEY_DELAY - 1);
+        int early = level.getEntitiesOfClass(Arrow.class, new AABB(X - 4, Y - 2, Z + 71, X + 4, Y + 13, Z + 79),
+                ar -> ar.getPersistentData().getBoolean(com.rtshop.arrow.ArrowClouds.VOLLEY_CHILD)).size();
+        com.rtshop.arrow.ArrowClouds.tickForTest(server, 1);
+        List<Arrow> rain = level.getEntitiesOfClass(Arrow.class, new AABB(X - 4, Y - 2, Z + 71, X + 4, Y + 13, Z + 79),
+                ar -> ar.getPersistentData().getBoolean(com.rtshop.arrow.ArrowClouds.VOLLEY_CHILD));
+        boolean rainOk = true;
+        for (Arrow ar : rain) {
+            rainOk &= Math.abs(ar.getBaseDamage() - 2.0 * ArrowKind.VOLLEY_DAMAGE) < 1e-6 && ar.pickup == AbstractArrow.Pickup.CREATIVE_ONLY
+                    && ar.getY() > r1.getY() + 3 && ar.getDeltaMovement().y < -1.0;
+        }
+        SelfTest.check("4.0.0 volley arrow: half a second after it hits, six arrows fall from above around the spot (half damage, can't be picked up)",
+                early == 0 && rain.size() == ArrowKind.VOLLEY_COUNT && rainOk, early + " early · " + rain.size() + " · " + rainOk);
+        for (Arrow ar : rain) ar.discard();
     }
 }
