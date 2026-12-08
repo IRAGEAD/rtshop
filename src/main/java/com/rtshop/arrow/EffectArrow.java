@@ -53,6 +53,9 @@ public class EffectArrow extends AbstractArrow {
     private boolean vertical;
     /** 날아간 틱 수 (세계가 올리는 tickCount 대신 — 분열이 갈라지는 때). */
     private int flight;
+    /** 4.1.2 분열: 쏠 때 잰 조준점까지의 거리 (없으면 −1 — 예전처럼 1틱에 갈라짐) · 갈라질 거리 · 쏜 자리. */
+    private double aimDist = -1, splitAt = -1;
+    private Vec3 from;
 
     public EffectArrow(EntityType<? extends EffectArrow> type, Level level) {
         super(type, level);
@@ -70,6 +73,38 @@ public class EffectArrow extends AbstractArrow {
 
     public boolean vertical() {
         return vertical;
+    }
+
+    /**
+     * 4.1.2 (사용자 12-09 「조준한 곳에 맞춰 자동」): 쏜 사람의 눈에서 바라보는 쪽으로 SPLIT_AIM_RANGE 칸까지 블록 · 몹을 재어 조준점까지의 거리를 정한다.
+     * 그 자리에서 곁 두 발이 SPLIT_WIDTH 칸씩 벌어지도록 갈라질 거리 = max(SPLIT_MIN, 거리 − SPLIT_WIDTH / tan(SPLIT_ANGLE)). 조준점이 없으면 예전처럼 (1틱).
+     */
+    public void aim(LivingEntity shooter) {
+        Vec3 eye = shooter.getEyePosition(), look = shooter.getViewVector(1.0F);
+        Vec3 end = eye.add(look.scale(ArrowKind.SPLIT_AIM_RANGE));
+        double best = -1;
+        BlockHitResult bh = level().clip(new net.minecraft.world.level.ClipContext(eye, end, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE, shooter));
+        if (bh.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK) {
+            best = bh.getLocation().distanceTo(eye);
+            end = bh.getLocation();
+        }
+        EntityHitResult eh = net.minecraft.world.entity.projectile.ProjectileUtil.getEntityHitResult(level(), shooter, eye, end,
+                shooter.getBoundingBox().expandTowards(look.scale(ArrowKind.SPLIT_AIM_RANGE)).inflate(1.0),
+                e -> e instanceof LivingEntity && e.isAlive() && !e.isSpectator() && e.isPickable() && e != shooter);
+        if (eh != null) best = eh.getLocation().distanceTo(eye);
+        aimAt(best);
+    }
+
+    /** 조준점까지의 거리로 갈라질 거리를 정한다 (시험에서도 씀). 거리 ≤ 0 이면 조준점 없음. */
+    public void aimAt(double dist) {
+        from = position();
+        aimDist = dist > 0 ? dist : -1;
+        splitAt = aimDist < 0 ? -1 : Math.max(ArrowKind.SPLIT_MIN, aimDist - ArrowKind.SPLIT_WIDTH / Math.tan(Math.toRadians(ArrowKind.SPLIT_ANGLE)));
+    }
+
+    public double splitAtForTest() {
+        return splitAt;
     }
 
     public EffectArrow(Level level, double x, double y, double z, ArrowKind kind) {
@@ -108,20 +143,25 @@ public class EffectArrow extends AbstractArrow {
             return;
         }
         if (!inGround) flight++;
-        if (kind() == ArrowKind.SPLIT && !split && !inGround && flight >= ArrowKind.SPLIT_AT_TICK && isAlive()) {
+        if (kind() == ArrowKind.SPLIT && !split && !inGround && isAlive()
+                && (splitAt < 0 || from == null ? flight >= ArrowKind.SPLIT_AT_TICK : position().distanceTo(from) >= splitAt)) {
             split = true;
             doSplit();
         }
     }
 
-    /** 분열: 곁으로 두 발 (가로 = 좌우 8도, 세로 = 위아래 8도, 피해 절반, 줍지 못함). */
+    /**
+     * 분열: 곁으로 두 발 (가로 = 좌우, 세로 = 위아래, 피해 SPLIT_SIDE_DAMAGE, 줍지 못함). 조준점이 있으면 남은 거리로 각도를 재어 그 자리에서 SPLIT_WIDTH 칸씩 벌어지게
+     * (멀면 약 8도, 가까우면 넓게 — 최대 SPLIT_MAX_ANGLE), 없으면 8도.
+     */
     private void doSplit() {
         Vec3 v = getDeltaMovement();
         if (v.lengthSqr() < 0.01) return;
+        float ang = splitAngle(aimDist < 0 || from == null ? -1 : aimDist - position().distanceTo(from));
         for (int s : new int[]{-1, 1}) {
             Arrow a = new Arrow(level(), getX(), getY(), getZ());
             a.setOwner(getOwner());
-            a.setDeltaMovement(vertical ? pitched(v, ArrowKind.SPLIT_ANGLE * s) : v.yRot((float) Math.toRadians(ArrowKind.SPLIT_ANGLE * s)));
+            a.setDeltaMovement(vertical ? pitched(v, ang * s) : v.yRot((float) Math.toRadians(ang * s)));
             a.setBaseDamage(getBaseDamage() * ArrowKind.SPLIT_SIDE_DAMAGE);
             a.setCritArrow(isCritArrow());
             a.pickup = Pickup.CREATIVE_ONLY;
@@ -129,6 +169,13 @@ public class EffectArrow extends AbstractArrow {
             level().addFreshEntity(a);
         }
         level().playSound(null, getX(), getY(), getZ(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 0.5F, 1.6F);
+    }
+
+    /** 남은 거리(조준점까지)에서 곁 화살이 SPLIT_WIDTH 칸 벌어지는 각도 (남은 거리가 없으면 −1 → 8도). */
+    public static float splitAngle(double left) {
+        if (left < 0) return ArrowKind.SPLIT_ANGLE;
+        if (left < 0.5) return ArrowKind.SPLIT_MAX_ANGLE;
+        return (float) Math.min(ArrowKind.SPLIT_MAX_ANGLE, Math.toDegrees(Math.atan(ArrowKind.SPLIT_WIDTH / left)));
     }
 
     /** v 를 날아가는 방향의 옆 축(수평)으로 deg 도 돌린다 = 위아래로 꺾음 (거의 수직이면 x 축으로). */
@@ -381,6 +428,13 @@ public class EffectArrow extends AbstractArrow {
         tag.putByte("rtshop_kind", entityData.get(KIND));
         tag.putBoolean("rtshop_split", split);
         tag.putBoolean("rtshop_vertical", vertical);
+        if (splitAt >= 0 && from != null) {
+            tag.putDouble("rtshop_aim", aimDist);
+            tag.putDouble("rtshop_split_at", splitAt);
+            tag.putDouble("rtshop_from_x", from.x);
+            tag.putDouble("rtshop_from_y", from.y);
+            tag.putDouble("rtshop_from_z", from.z);
+        }
     }
 
     @Override
@@ -389,5 +443,10 @@ public class EffectArrow extends AbstractArrow {
         entityData.set(KIND, tag.getByte("rtshop_kind"));
         split = tag.getBoolean("rtshop_split");
         vertical = tag.getBoolean("rtshop_vertical");
+        if (tag.contains("rtshop_split_at")) {
+            aimDist = tag.getDouble("rtshop_aim");
+            splitAt = tag.getDouble("rtshop_split_at");
+            from = new Vec3(tag.getDouble("rtshop_from_x"), tag.getDouble("rtshop_from_y"), tag.getDouble("rtshop_from_z"));
+        }
     }
 }

@@ -5,7 +5,7 @@ package com.rtshop.arrow;
  * 차례는 상점 · 안내서 · 그림(tools/gen_arrow_tex.py)과 같다. chapter = 장비 상인이 팔기 시작하는 장 (만들기는 처음부터).
  * 15:25 「화살 종류도 더 추가할 수 있으면」: 바람 · 물 · 연막 · 독구름 · 흡혈 · 화살비 여섯을 더해 열여섯 (차례 = 장, 같은 장에서는 값).
  * 값은 상점 파일(blacksmith_arrows.json)에 있다: 조명 10 · 바람 12 · 불꽃 12 · 서리 12 · 물 18 · 축복 18 · 관통 20 · 연막 20 · 속박 25 · 독구름 25 ·
- * 분열 30 · 표식 30 · 흡혈 35 · 폭발 40 · 화살비 50 · 번개 60 G.
+ * 분열 35 · 표식 30 · 흡혈 35 · 폭발 40 · 화살비 60 · 번개 60 G (4.1.2: 분열 30 → 35 · 화살비 50 → 60 — 차례는 그대로 둔다, ordinal 이 저장 · 동기화에 쓰임).
  */
 public enum ArrowKind {
     TORCH("torch", 1, 0xFFE08A),
@@ -60,7 +60,16 @@ public enum ArrowKind {
      *  퍼지는 방향은 바퀴에서 고른 「가로」(좌우) · 「세로」(위아래). */
     public static final int SPLIT_AT_TICK = 1;
     public static final float SPLIT_ANGLE = 8.0F;
-    public static final double SPLIT_SIDE_DAMAGE = 0.5;
+    /** 4.1.2 (사용자 12-09 「폭 ±1.5칸 · 곁 35% · 35 G」): 곁 화살 피해 50% → 35% (몹의 무적을 무시하므로 큰 몹 한 마리에 셋 다 맞으면 170%). */
+    public static final double SPLIT_SIDE_DAMAGE = 0.35;
+    /** 4.1.2 (사용자 12-09 「조준한 곳에 맞춰 자동」): 쏠 때 조준점까지의 거리(SPLIT_AIM_RANGE 칸 안)를 재서, 그 자리에서 곁 두 발이 SPLIT_WIDTH 칸씩
+     *  벌어지도록 갈라지는 자리를 정한다 = 조준점 − SPLIT_WIDTH / tan(SPLIT_ANGLE) (약 10.7칸 앞), 가장 가까이 SPLIT_MIN 칸. 갈라질 때 남은 거리로 각도를 다시 재어
+     *  폭을 맞춘다 (가까운 조준점이면 각도를 넓힘, 최대 SPLIT_MAX_ANGLE). 조준점이 없으면 예전처럼 쏘고 1틱. */
+    public static final double SPLIT_WIDTH = 1.5, SPLIT_MIN = 3.0, SPLIT_AIM_RANGE = 64.0;
+    public static final float SPLIT_MAX_ANGLE = 25.0F;
+    /** 4.1.2 (사용자 12-09 「몇몇 공격만 무시」 → 「분열 곁 화살 + 화살비 여섯 발」 · 「보스는 무시하되 피해 절반」): 이 두 가지는 몹이 맞은 뒤의 무적(0.5초)을
+     *  무시하고, 보스(파티 설정의 보스 · 투기장 보스 · 보스 태그)에게는 피해 × MULTI_BOSS_MUL. 플레이어는 그대로 무적. */
+    public static final double MULTI_BOSS_MUL = 0.5;
     /** 폭발: 반경 2.5 · 피해 6 (나 · 파티원 · 우리 펫은 무사, 블록은 그대로). */
     public static final double BLAST_RADIUS = 2.5;
     public static final float BLAST_DAMAGE = 6.0F;
@@ -81,7 +90,8 @@ public enum ArrowKind {
     /** 흡혈: 이 화살이 준 피해의 20% 를 쏜 사람이 회복 (한 발에 최대 3, 플레이어를 맞히면 절반). */
     public static final double LEECH_SHARE = 0.20;
     public static final float LEECH_MAX = 3.0F;
-    /** 화살비: 꽂히고 0.5초 뒤 위(10칸)에서 화살 여섯 발이 반경 2.2 안에 떨어짐 (한 발 피해 절반, 줍지 못함). */
+    /** 화살비: 꽂히고 0.5초 뒤 위(10칸)에서 화살 여섯 발이 반경 2.2 안에 떨어짐 (줍지 못함). */
     public static final int VOLLEY_DELAY = 10, VOLLEY_COUNT = 6;
-    public static final double VOLLEY_RADIUS = 2.2, VOLLEY_HEIGHT = 10.0, VOLLEY_DAMAGE = 0.5;
+    /** 4.1.2 (사용자 12-09 「화살비 한 발의 피해가 너무 약해지지 않도록」): 한 발 50% → 40% (몹의 무적을 무시 — 보스에게는 20%), 값 50 → 60 G. */
+    public static final double VOLLEY_RADIUS = 2.2, VOLLEY_HEIGHT = 10.0, VOLLEY_DAMAGE = 0.4;
 }

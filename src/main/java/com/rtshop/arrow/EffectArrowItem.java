@@ -27,6 +27,8 @@ public class EffectArrowItem extends ArrowItem {
         EffectArrow a = new EffectArrow(level, shooter, kind);
         // 분열 화살: 바퀴에서 「분열 · 세로」를 골라 두었으면 위아래로 퍼짐 (아니면 가로)
         if (kind == ArrowKind.SPLIT && shooter instanceof Player p && ArrowPick.verticalSplit(p)) a.setVertical(true);
+        // 4.1.2 (사용자 12-09 「조준한 곳에 맞춰 자동」): 조준점까지의 거리를 재어 그 자리에서 곁 화살이 ±1.5칸 벌어지도록 갈라질 거리를 정함
+        if (kind == ArrowKind.SPLIT && !level.isClientSide) a.aim(shooter);
         return a;
     }
 

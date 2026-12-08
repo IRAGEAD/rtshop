@@ -321,13 +321,13 @@ final class Test400Arrows {
         boolean halves = !kids.isEmpty();
         double zs = 0, yHi = -9, yLo = 9;
         for (Arrow k : kids) {
-            halves &= Math.abs(k.getBaseDamage() - sa.getBaseDamage() * 0.5) < 1e-6 && k.pickup == AbstractArrow.Pickup.CREATIVE_ONLY;
+            halves &= Math.abs(k.getBaseDamage() - sa.getBaseDamage() * ArrowKind.SPLIT_SIDE_DAMAGE) < 1e-6 && k.pickup == AbstractArrow.Pickup.CREATIVE_ONLY;
             zs += Math.abs(k.getDeltaMovement().z);
             yHi = Math.max(yHi, k.getDeltaMovement().y);
             yLo = Math.min(yLo, k.getDeltaMovement().y);
         }
         double ys = yHi - yLo;
-        SelfTest.check("4.0.0 split arrow: one tick after the shot two more arrows fly beside it (sideways, half damage, can't be picked up)",
+        SelfTest.check("4.0.0 split arrow: with nothing aimed at, one tick after the shot two more arrows fly beside it (sideways, 35% damage since 4.1.2, can't be picked up)",
                 kids.size() == 2 && halves && zs > 0.4 && ys < 0.05, kids.size() + " · " + halves + " · side " + zs + " · up/down " + ys);
         // 분열 · 세로: 바퀴에서 「세로」를 고르고 쏘면 위아래로 갈라짐
         EffectArrow va = new EffectArrow(level, p, ArrowKind.SPLIT);
@@ -422,7 +422,7 @@ final class Test400Arrows {
             rainOk &= Math.abs(ar.getBaseDamage() - 2.0 * ArrowKind.VOLLEY_DAMAGE) < 1e-6 && ar.pickup == AbstractArrow.Pickup.CREATIVE_ONLY
                     && ar.getY() > r1.getY() + 3 && ar.getDeltaMovement().y < -1.0;
         }
-        SelfTest.check("4.0.0 volley arrow: half a second after it hits, six arrows fall from above around the spot (half damage, can't be picked up)",
+        SelfTest.check("4.0.0 volley arrow: half a second after it hits, six arrows fall from above around the spot (40% damage each since 4.1.2, can't be picked up)",
                 early == 0 && rain.size() == ArrowKind.VOLLEY_COUNT && rainOk, early + " early · " + rain.size() + " · " + rainOk);
         for (Arrow ar : rain) ar.discard();
     }

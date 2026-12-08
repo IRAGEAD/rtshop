@@ -296,7 +296,9 @@ public final class ShopLoader {
             // 4.0.0 (사용자 12-08 14:35 강화 비용표 「가」): 강화 보호권 35,000 → 25,000 G (+7 부터 쓰는 보호권 — 강화 Gold 와 함께 약 30% 내림)
             "blacksmith:rtshop:enhance_guard_full=35000>25000@1",
             // 4.0.0 (사용자 12-08 14:35 「화살의 능력과 밸런스에 따라 값을 잘 조정해줘」): 분광 화살 50 → 15 G (빛나게만 하는 화살 — 효과 화살 값에 맞춤)
-            "blacksmith:minecraft:spectral_arrow=50>15@1"};
+            "blacksmith:minecraft:spectral_arrow=50>15@1",
+            // 4.1.2 (사용자 12-09 「폭 ±1.5칸 · 곁 35% · 35 G」 · 「보스는 무시하되 피해 절반」 — 화살비 60 G): 조준 자동 분열 · 무적을 무시하는 곁 화살 · 화살비
+            "blacksmith:rtshop:split_arrow=30>35@1", "blacksmith:rtshop:volley_arrow=50>60@1"};
 
     /**
      * 설치된 상점 파일의 매입가(sellPrice) 고치기: "상점:품목=옛 값>새 값@판". 옛 기본값 그대로일 때만 (주인이 고친 값은 그대로).
