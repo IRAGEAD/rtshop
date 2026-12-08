@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-12-08 오후 — 4.0.0 까지: 강화 비용 −30% · 농부 땅(구획 2개 · 둘째 2배 · 씨앗은 농경지에만) · 효과 화살 열여섯 · 화살 바퀴 · 최초의 불꽃 (숨은 이야기) / 3.99.2 출석 인정 · 무한은 3장부터 / 3.99.1 이동 상인 값 마을 + 20% · 대여 장비 고르기 / 3.99.0 1~3장 장비 의뢰 묶음 / 3.98.0 장비 의뢰 (대장장이 브람의 진열대 · 4장 · 종장 묶음 · 의뢰 사슬 · 수수료 20% · 다시 의뢰) / 3.97.0 대여 장비 (장마다 큰 보스 퀘스트 다섯, 보스 구역에서만 제 힘) / 3.96.0: FB-1 2단계 연출 · 대화 카메라와 셰이더 · 이동 상인 호출권 · 주간 순위 보상 · 인챈트 두 칸 / 계획 docs/plan_gear_1207.md)
+# 이어받기 안내 (2026-12-08 저녁 — 4.1.0 까지: 생활 직업 레벨 · 스킬 트리 아홉 · 스킬 포인트 (마크 경험치 300 + 30) / 4.0.0: 강화 비용 −30% · 농부 땅(구획 2개 · 둘째 2배 · 씨앗은 농경지에만) · 효과 화살 열여섯 · 화살 바퀴 · 최초의 불꽃 (숨은 이야기) / 3.99.2 출석 인정 · 무한은 3장부터 / 3.99.1 이동 상인 값 마을 + 20% · 대여 장비 고르기 / 3.99.0 1~3장 장비 의뢰 묶음 / 3.98.0 장비 의뢰 (대장장이 브람의 진열대 · 4장 · 종장 묶음 · 의뢰 사슬 · 수수료 20% · 다시 의뢰) / 3.97.0 대여 장비 (장마다 큰 보스 퀘스트 다섯, 보스 구역에서만 제 힘) / 3.96.0: FB-1 2단계 연출 · 대화 카메라와 셰이더 · 이동 상인 호출권 · 주간 순위 보상 · 인챈트 두 칸 / 계획 docs/plan_gear_1207.md)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -145,7 +145,10 @@
 - 새 작업은 가지 v5-next83 에서 해 줘 (없으면 main 에서 만들어). 12-08 13:38 「네가 생각했을 때 최적의 순서로 계속해서 진행해줘」 → 차례: 3단계 마무리(4.0.0 으로 끝) → **4단계 성장** (생활 직업 레벨 · 스킬 트리 · 전직 · 직업 시련 — 계획서와 고를 것을 먼저) → 5단계 이야기(서장 · 1장부터) → 6단계 세계 사건. 장비 의뢰 · 대여 장비 계획(docs/plan_gear_1207.md)은 3.99.0 으로 끝.
 - 「대격변」 다음 차례 (docs/review_feedback_1207.md 3 · 5절): ⑨ 2단계 연출은 3.96.0 으로 끝. ⑩ 3단계 돈과 장비 — 끝난 것: 랭킹 보상 · 이동 상인 호출권 · 인챈트 2칸 (3.96.0) · 대여 장비 (3.97.0) · 장비 의뢰 장치 + 4장 · 종장 묶음 (3.98.0).
   · 1~3장 묶음 (3.99.0) · 무한은 3장부터 (3.99.2) · 강화 비용표 · 농부 땅 · 효과 화살 (4.0.0) — 3단계 끝.
-  ⑪ 4단계 성장(생활 직업 레벨 · 스킬 트리 · 전직 · 직업 시련) · 5단계 이야기 다시 쓰기(주인공 중심, 장마다 한 판) · 6단계 기습 습격 · 경매는 그 뒤.
+  ⑪ 4단계 성장(생활 직업 레벨 · 스킬 트리 · 전직 · 직업 시련) — 4.1.0 = 생활 직업 레벨 · 스킬 트리 · 포인트 (끝), 4.2.0 = 전직 두 번 (2장 · 4장 뒤, 2차에서 갈래 고름) · 첫 직업 시련 방 (검사),
+  4.3.0 = 나머지 시련 · RPG 시리즈 주문책 · 생활 직업 끝 솜씨. 그 뒤 5단계 이야기 다시 쓰기(주인공 중심, 장마다 한 판) · 6단계 기습 습격 · 경매.
+  4단계 답 (12-08 저녁, 다시 묻지 마): A 레벨 빠르기 「보통 · 약 40시간」 · B 포인트 「마크 경험치 + 생활 직업 레벨」 · C 트리 화면 「나무 그림」 · D 전직 「두 번 + 2차 갈래」 · E 시련 보상 「영구 능력치 조금 + 포인트 몇 점」 ·
+  트리 세기 「보통 (다 찍으면 약 2배)」 · 1점 값 「300 부터 +30」.
 - 기본 시험의 화면 점검에서 늘 나오는 실패 5건(강화 룬 판 1건 · 마법 뽑기 4건)은 모드가 없는 환경이라 생기는 것이니 그대로 둬.
 - 모드팩 전체 시험의 화면 점검은 가끔 한 건이 시간 때문에 떨어져 (12-02 에는 「탈출권을 손에 듦」 · 「진홍의 달」 · 「탈출 뒤에도 세계가 돈다」 가 한 번씩, 12-01 에 「녹인 항해일지」 읽기 창 · 「진홍의 달」 기력 유지가 한 번씩, 12-05 에 「진홍의 달」 · 이사벨 그리기(3.71 · 3.77)가 한 번씩 — 다시 돌리면 통과). 같은 항목이 두 번 연달아 떨어질 때만 원인을 찾아 줘.
 
@@ -218,6 +221,28 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 ## 4. 지금 상태
 
+- **(12-08 저녁) 4.1.0 — 4단계 성장 ①: 생활 직업 레벨 · 스킬 트리 아홉 · 스킬 포인트** (작업 가지 v5-next83, 시험 Test410 · 화면 「410_skill_tree」 · 「410_skill_tree_farmer」 · 「410_job_skills」,
+  계획서 docs/plan_growth_1208.md · 시안 docs/design/g1 — C 「가 · 나무 그림」 = g1_1_tree.png).
+  **저장** growth/GrowthData (world/data/rtshop_growth.dat — 사람마다 points · bought · 직업마다 {레벨, 경험치} · 직업마다 찍은 칸, 그리고 사람이 놓은 광석 자리 "차원|x|y|z" 20,000개까지 · PlayerWipe RT_FILES 에 넣음).
+  **레벨** growth/Growth: need(Lv) = round(14.3 × Lv^1.4) (Lv 1→2 14, 합 약 20,000), MAX 30, `levelMul` = 1 + 0.5 × (Lv−1)/29. `gain(p, 직업, 양)` = 지금 생활 직업일 때만 (가짜 플레이어 거름 — 점검은 `fakeForTest`),
+  × growthXpRate × (1 + jobXp), 소수는 FRACTION 에 남김 → `addXp` (레벨마다 points+1, 채팅 · 소리 · applyAttributes · sync, 화면 아래 줄은 0.25초마다 모아서).
+  경험치 고리: 농부 FarmLootModifier (상점 씨앗 · 다 자란 작물 1 + 가장 높은 별) · 광부 Growth.onBreak (BreakEvent LOWEST — `oreXp` 석탄 · 구리 1 / 다이아 · 에메랄드 6 / 고대 잔해 10 / 그 밖 2,
+  실크 터치 · canHarvestBlock 아님 · onPlace 로 표시한 자리는 0) · 어부 JobPassives.onFished (`fishXp`) · 요리사 QuestActs.onSmelted · CookMade.gained · CookMade 결과 칸 (조합대 onCrafted 는 뺌 —
+  `cookXp` = ShopLoader.handCooked 인 것만 √매입가 ÷ 2 (1~15), 요리사 판매 보너스와 같은 기준, CookMade.watching 은 표시를 끈 서버에서도 요리사를 봄) · 위조자 Forgery.forge 150 · 조사관 appraise 30 (찾으면 150).
+  **효과** `Jobs.stat` 끝에 `Growth.bonus` (생활 직업의 양수 % 수치 × (levelMul − 1) + 두 직업의 찍은 칸 합 — FLAT_PARAMS 는 레벨 배율 없음), `Jobs.weapon` 피해 상성이 양수면 + stat(jobWeaponDamage),
+  applyAttributes 에 공격 속도 (MULTIPLY_TOTAL) · 방어력 (ADDITION) 수정치 (UUID …0c · …0d), 가방 직업 딱지는 `Growth.effective` (레벨 · 나무를 더한 JobDef). 위조 완성도 · 조사 확률도 levelMul (Forgery).
+  JobConfig.paramLine 에 attackSpeed · armor (FLAT) · jobWeaponDamage · jobXp, pct 는 1e-6 안이면 정수 (0.10 + 0.04 가 "14.0%" 로 보이던 것).
+  **나무** growth/SkillTrees: 직업마다 a · b · c 갈래 1~5 + cap, 값 1 · 1 · 2 · 2 · 3 + 5 = 32, 생활 Lv 1 · 5 · 10 · 15 · 20 · 25. 수치는 「보통」(다 찍으면 약 2배) — 검사 날(치명 피해 +4 · 4 · 6 · 6 · 8%) · 흐름(공속 · 이속) · 막기 /
+  전사 힘(직업 무기 피해 2% × 5) · 피 · 돌진 / 탱커 벽(받는 피해 2% × 5) · 방패 · 뿌리(체력 · 넉백 · 방어력 2) / 궁수 눈(거리 피해) · 화살통(아끼기 2% × 5) · 발 / 마법사 힘(주문 위력) · 샘(마나) · 몸 /
+  농부 땅 · 손(별 등급) · 배움(jobXp) / 어부 그물 · 값 · 배움 / 광부 곡괭이 · 광맥 · 값 / 요리사 맛 · 값 · 배움 — 끝 칸은 두 가지 수치 (이름은 언어 파일 rtshop.growth.<직업>.b0~2 · cap).
+  `take` 규칙: 지금 직업(전투 · 생활)의 나무만 · 아래 칸 먼저 · 생활 레벨 · 끝 칸은 15칸 모두 · 점수. `buy` = 마크 경험치 (레벨 + 막대로 셈 `xpPoints`, `setXpPoints` 로 맞춤 — totalExperience 는 마법 부여로 안 줄어 믿지 않음),
+  값 growthPointBase 300 + growthPointStep 30 × bought, 모자라면 살 수 있는 만큼. `reset` = Jobs.nearNpc (직업 안내인에게서 연 화면의 SESSIONS — nearNpc 를 public 으로) + growthResetCost 10,000 G.
+  **화면** client/SkillTreeScreen (StoryPacket.SKILLS = 26 의 JSON — view: points · cost · xp · atNpc · resetCost · focus · levels · trees[nodes{id,b,t,cost,lv,fx,taken}], refresh 면 열린 화면만 새로 고침,
+  levelsOnly 면 ClientGrowth 에만): 위에 직업 아홉 그림 칸(지금 직업 초록 밑줄) · 왼쪽 나무 (뿌리 = 직업 아이콘, 갈래 이름은 첫 칸 아래, 칸 이름은 칸 오른쪽 0.7배, 생활은 왼쪽 레벨 자, 빛나는 테 = 찍을 수 있음) ·
+  오른쪽 설명 · [찍기] · 레벨 보너스 · [나무 되돌리기] (두 번 눌러) / 안내 글. 명령은 ClientCmd `/rtshop skills take|buy|reset|view` (UiCommandPacket). JobScreen 제목 띠 오른쪽 [스킬 트리] (남은 점수 딱지),
+  생활 탭 목록 「· Lv n」 · 자세히에 레벨 줄 · 막대 · 설명. 키 key.rtshop.skills (비어 있음). OP `/rtshop growth level|points|xp <플레이어> …`.
+  안내서 판 38 (「생활 직업 레벨」 · 「스킬 트리」 쪽 + 명령어 쪽 `/rtshop skills`, en2/p1368.py). 설정 jobs.json growthPointBase · growthPointStep · growthResetCost · growthXpRate.
+  시험: 첫 run 48030621054 (2ba5055) — 결과는 아래에 적음.
 - **(12-08 오후) 4.0.0 — 3단계 마무리: 강화 비용표 · 농부 땅 · 효과 화살 열여섯 · 화살 바꿔 쏘기 · 최초의 불꽃** (작업 가지 v5-next82, 시험 Test400 · Test400Land · Test400Arrows · Test400Flame ·
   화면 「400_effect_arrows」 · 「400_arrow_wheel」 · 「400_arrow_hud_switch / _idle / _edit」 · 「400_first_flame_impact / _hud」).
   사용자 12-08 14:35 답 (다시 묻지 마): ② 강화 비용표 「가 · 약 30% 내림」 / ③ 농부 땅 「구획 2개까지 + 씨앗은 농경지에만」 + 「둘째 구획부터 값 2배씩」 (다른 세 직업 +10% 는 고르지 않음) /
