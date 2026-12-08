@@ -1367,6 +1367,9 @@ public final class QuestManager {
             if (!q.giver.equals(npcKey) || pr.completed.contains(q.id) || pr.active.containsKey(q.id)) {
                 continue;
             }
+            boolean otherJob = false;   // 4.2.0: 다른 직업의 전직 의뢰 ("job:<직업>")는 귀띔하지 않는다 (그 사람은 받을 일이 없음)
+            for (String f : q.requiresFlags) if (f.startsWith("job:") && !jobNow(p, f.substring(4))) otherJob = true;
+            if (otherJob) continue;
             for (String r : q.requires) {
                 if (pr.completed.contains(r)) {
                     continue;
@@ -1416,7 +1419,8 @@ public final class QuestManager {
         }
         for (QuestDef q : sorted) {
             // 3.85 (M-41 · M-6): 받을 수 없는 다른 직업의 선행 퀘스트는 수첩의 '받을 수 있음'에도 보이지 않는다
-            if (!pr.active.containsKey(q.id) && !q.giver.isEmpty() && isAvailable(p, q) && !jobQuestSettled(p, q)) {
+            // 4.2.0: 2차 전직 의뢰 (giver promo) 는 전직 카드에서만 받으므로 수첩의 '받을 수 있음'에 넣지 않는다
+            if (!pr.active.containsKey(q.id) && !q.giver.isEmpty() && !"promo".equals(q.giver) && isAvailable(p, q) && !jobQuestSettled(p, q)) {
                 out.add(view(p, q, QuestView.AVAILABLE, null));
             }
         }

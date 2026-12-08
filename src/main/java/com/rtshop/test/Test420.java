@@ -207,15 +207,16 @@ final class Test420 {
         boolean open = QuestManager.isAvailable(p, q1);
         setJob(server, p, "warrior");
         Promotion.Result other = Promotion.take(p, "warrior", "1");
+        String hint = QuestManager.lockedHint(p, "job");
         boolean otherWaits = !QuestManager.isAvailable(p, q1) && !other.ok() && "rtshop.promo.err.building".equals(other.code())
-                && "building".equals(card(Promotion.view(p, "", false), 0, "state"));
+                && "building".equals(card(Promotion.view(p, "", false), 0, "state")) && !hint.contains("블레이드") && !hint.contains("Blade");
         setJob(server, p, SW);
         String offer = card(Promotion.view(p, "", false), 0, "state");
         Promotion.Result took = Promotion.take(p, SW, "1");
         boolean active = took.ok() && QuestManager.isActive(p, q1id) && "active".equals(card(Promotion.view(p, "", false), 0, "state"));
         SelfTest.check("4.2.0 the Blade commission opens after Chapter 2 for a swordsman only (a warrior's card says its trial room is still being built — 4.3.0), and the card's button takes it",
                 lockedBefore && open && otherWaits && "offer".equals(offer) && active,
-                "locked " + lockedBefore + " · open " + open + " · warrior " + other.code() + " " + otherWaits + " · card " + offer + " · took " + took.code() + " " + active);
+                "locked " + lockedBefore + " · open " + open + " · warrior " + other.code() + " " + otherWaits + " (hint '" + hint + "') · card " + offer + " · took " + took.code() + " " + active);
 
         // 검으로 잡은 몹만 센다
         int[] pg = QuestManager.progressOf(p, q1id);
@@ -391,6 +392,7 @@ final class Test420 {
         JsonObject two = Promotion.view(q, "", false);
         boolean twoCards = cards(two) == 2 && "2a".equals(card(two, 0, "id")) && "2b".equals(card(two, 1, "id"))
                 && "offer".equals(card(two, 0, "state")) && "offer".equals(card(two, 1, "state"));
+        boolean cardsOnly = QuestManager.journalViews(q).stream().noneMatch(v -> v.id().startsWith("promo_swordsman_2"));   // 수첩의 '받을 수 있음'에는 없음
         Promotion.Result ta = Promotion.take(q, SW, "2a");
         Promotion.Result tb = Promotion.take(q, SW, "2b");
         JsonObject one = Promotion.view(q, "", false);
@@ -403,8 +405,9 @@ final class Test420 {
         QuestManager.onKill(q, z, q.damageSources().playerAttack(q));
         int crit = pg == null ? -1 : pg[0];
         SelfTest.check("4.2.0 after Chapter 4 a Blade sees two cards (Sword Master · Duelist); taking one path locks the other, and the Sword Master commission counts only critical kills",
-                lockedTill4 && twoCards && chosen && plain == 0 && crit == 1,
-                "before ch4 " + lockedTill4 + " · cards " + twoCards + " · chose a " + ta.code() + " / b " + tb.code() + " " + chosen + " · kills " + plain + " → " + crit);
+                lockedTill4 && twoCards && cardsOnly && chosen && plain == 0 && crit == 1,
+                "before ch4 " + lockedTill4 + " · cards " + twoCards + " (not in the journal " + cardsOnly + ") · chose a " + ta.code() + " / b " + tb.code() + " " + chosen
+                        + " · kills " + plain + " → " + crit);
 
         // 2차 시련 (400 · 다이아 장비) → 전직하기: 포인트 5 · 체력 +2 · 직업 무기 피해 +5% · 치명 피해 +25%
         if (pg != null) pg[0] = 100;
