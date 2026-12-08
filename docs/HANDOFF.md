@@ -256,7 +256,9 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   24칸 안 사람 화면 가장자리 금빛 (StoryPacket.FLAME → FirstFlameFx). 떨어지지 않고 곧게 날며, 맞히거나 꽂히거나 3초면 불티 줄을 그리며 가방으로 (같은 번호), 쏘면 재사용 대기 10초.
   당기는 동안 활 끝에 불티가 모이고 다 당기면 종소리 (FirstFlameFx). 아이템 그림은 움직이는 그림 (first_flame_arrow.png 6프레임 + .mcmeta) · 반짝임 · 이름 금색.
   안내서 판 37 (「효과 화살」 쪽 · 「화살 바꿔 쏘기」 쪽 새로 · 「최초의 불꽃을 담은 화살」 쪽 (ff_spark 이후) · 농사 · 구획 쪽 한 줄씩, en2/p1355.py · p1362.py).
-  시험: (결과는 아래 줄에)
+  시험: run 48014630693 (fad2ead) — 빌드 서버 ALL PASS (1417) · 모드 일부 ALL PASS (1445) · 기본 화면 늘 나오는 5건 (411 가운데) ·
+  모드팩 서버 ALL PASS (1539) · 모드팩 화면 ALL PASS (441) · 셰이더 ALL PASS (20). (앞 run 48008788215 의 모드팩 화면 「3.84 [Resign]」 1건은 다음 두 판에서 통과 — 한 번뿐.)
+  **12-08 오후 배포: 4.0.0** (3.99.2 를 합친 판). 다음 차례: 4단계 성장 — 계획서 docs/plan_growth_1208.md · 시안 docs/design/g1 을 보내고 고를 것 A~E 를 여쭘.
 - **(12-08 낮) 3.99.2 — 출석 인정 명령 · 무한은 3장부터** (작업 가지 v5-next81, 시험 Test3992).
   출석 인정 (사용자 13:40 「출석 일수를 명령어로 인정할 수 있게 해줘. 보상도 같이 지급되어야 해.」): `Attendance.credit(p, 일수)` — refresh 뒤 빠진 날로 끊긴 연속 출석(savedStreak)이 있으면 되살리고,
   인정한 날마다 streak · total +1 과 그날의 보상(rewardIndex), 이번 주의 오늘 앞 빈 요일을 인정한 수만큼 채워 새로 채운 주간 보상, lastDay = 오늘 − 1 (오늘 출석은 그대로). 명령 `/rtshop attendance credit <플레이어들> [일수 1~365]` (OP, @a 가능).
