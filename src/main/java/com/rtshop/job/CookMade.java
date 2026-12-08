@@ -165,7 +165,7 @@ public final class CookMade {
 
     /** 이 사람의 만든 음식을 살펴볼 까닭이 있는가 (요리사이거나, 만들기 목표가 남았거나). */
     static boolean watching(ServerPlayer p) {
-        return (enabled() && isCook(p)) || QuestManager.wants(p, QuestDef.Type.CRAFT);
+        return isCook(p) || QuestManager.wants(p, QuestDef.Type.CRAFT);   // 4.1.0: 요리사는 표시를 끈 서버에서도 (직업 경험치)
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -217,6 +217,7 @@ public final class CookMade {
             if (d <= 0) continue;
             if (cook) markInInventory(sp, n.getKey(), d, name);
             com.rtshop.quest.QuestActs.made(sp, new ItemStack(n.getKey()), d);
+            com.rtshop.growth.Growth.made(sp, new ItemStack(n.getKey()), d);   // 4.1.0: 요리사 직업 경험치 (요리 모드의 기구)
         }
     }
 
@@ -270,6 +271,7 @@ public final class CookMade {
                 if (taken <= 0) continue;
                 if (enabled() && isCook(sp)) markInInventory(sp, was.getItem(), taken, sp.getGameProfile().getName());
                 com.rtshop.quest.QuestActs.made(sp, was, taken);
+                com.rtshop.growth.Growth.made(sp, was, taken);   // 4.1.0: 요리사 직업 경험치 (요리 모드의 결과 칸)
             }
         }
         OUTS.put(sp.getUUID(), new Out(m.containerId, now));

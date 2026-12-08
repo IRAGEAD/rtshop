@@ -40,6 +40,8 @@ public final class ClientModEvents {
             InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), "key.categories.rtshop");
     public static final KeyMapping SPLIT_KEY = new KeyMapping("key.rtshop.split_dir", net.minecraftforge.client.settings.KeyConflictContext.IN_GAME,
             InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), "key.categories.rtshop");
+    /** 4.1.0: 스킬 트리 화면 (처음엔 비워 둠 — 직업 화면의 [스킬 트리] · /rtshop skills 로도 연다). */
+    public static final KeyMapping SKILLS_KEY = new KeyMapping("key.rtshop.skills", InputConstants.UNKNOWN.getValue(), "key.categories.rtshop");
 
     @SubscribeEvent
     public static void onClientSetup(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent event) {
@@ -106,5 +108,6 @@ public final class ClientModEvents {
         event.register(NEXT_ARROW_KEY);
         event.register(PREV_ARROW_KEY);
         event.register(SPLIT_KEY);
+        event.register(SKILLS_KEY);
     }
 }

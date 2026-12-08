@@ -268,6 +268,7 @@ public final class JobPassives {
         if (!(event.getEntity() instanceof ServerPlayer sp)) {
             return;
         }
+        com.rtshop.growth.Growth.fished(sp, event.getDrops());   // 4.1.0: 어부 직업 경험치
         double chance = Jobs.stat(sp, "extraFish");
         if (chance <= 0 || sp.getRandom().nextDouble() >= chance) {
             return;

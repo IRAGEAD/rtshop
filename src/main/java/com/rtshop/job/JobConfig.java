@@ -44,7 +44,7 @@ public final class JobConfig {
     /** 3.87 (사용자 11-29 09:51 "마법사가 아닌 직업의 주문 위력은 마법과 관련한 예전 벌칙을 없애서 모두 60%로 고정해줘"): 옛 기본 주문 벌칙 (이 값 그대로면 지운다). */
     private static final Object[][] MAGIC_V3 = {{"swordsman", -0.15}, {"warrior", -0.20}, {"tank", -0.15}, {"archer", -0.10}};
     /** 수치가 %가 아니라 그대로의 값인 패시브 (체력 칸 수 등). */
-    public static final Set<String> FLAT_PARAMS = Set.of("maxHealth", "distanceFull", "forgeDaily");
+    public static final Set<String> FLAT_PARAMS = Set.of("maxHealth", "distanceFull", "forgeDaily", "armor");
 
     public static final class JobDef {
         public String id;
@@ -87,6 +87,14 @@ public final class JobConfig {
     public int hiddenJobCap = 2;
     public double hiddenNightChance = 0.15, hiddenRainChance = 0.30;
     public int hiddenRetryDays = 7;
+    /**
+     * 4.1.0 성장 (사용자 12-08 답 B 「마크 경험치 + 생활 직업 레벨」 · 1점 값 「300 부터 1점마다 +30」): 스킬 포인트 1점 = growthPointBase + growthPointStep × 지금까지 산 수 (마크 경험치),
+     * 나무 하나 되돌리기 = growthResetCost Gold (직업 안내인 앞에서), 직업 경험치 배율 growthXpRate (1 = Lv 30 까지 그 일만 약 40시간, 답 A 「보통」).
+     */
+    public int growthPointBase = 300;
+    public int growthPointStep = 30;
+    public long growthResetCost = 10000;
+    public double growthXpRate = 1.0;
     public final Map<String, JobDef> jobs = new LinkedHashMap<>();
     public final List<WeaponTypes.Type> weaponTypes = new ArrayList<>();
     /** 아이템 ID -> 무기 종류 (자동 분류가 틀린 모드 무기를 바로잡을 때). "none" = 무기 아님. */
@@ -260,7 +268,8 @@ public final class JobConfig {
 
     private static String pct(double v) {
         double x = Math.abs(v) * 100;
-        return (x == Math.rint(x) ? Long.toString(Math.round(x)) : String.format(Locale.ROOT, "%.1f", x)) + "%";
+        // 4.1.0: 0.10 + 0.04 처럼 더한 수치는 14.000000000000002 가 되어 "14.0%" 로 보였다 → 아주 작은 차이는 정수로
+        return (Math.abs(x - Math.rint(x)) < 1e-6 ? Long.toString(Math.round(x)) : String.format(Locale.ROOT, "%.1f", x)) + "%";
     }
 
     /** 3.88 (경제 B 나): 요리사 판매 보너스의 한 개당 상한 (pricing.json 의 dishBonusCap). */
@@ -319,6 +328,10 @@ public final class JobConfig {
             case "forgeSkill" -> "Forged certificates look more genuine " + signed(v) + " (hold the forger's kit, the certificate to copy in the other hand)";
             case "forgeDaily" -> "Up to " + Math.round(v) + " forged certificates a day (paper, ink sac, honeycomb)";
             case "inspectSkill" -> "Chance to find a forged certificate's flaw " + signed(v) + " (hold the appraiser's loupe, the certificate in the other hand)";
+            case "attackSpeed" -> "Attack speed " + signed(v);   // 4.1.0 스킬 트리
+            case "armor" -> "Armor " + flat(v);
+            case "jobWeaponDamage" -> "Damage with the job's good weapons " + signed(v);
+            case "jobXp" -> "Job XP " + signed(v);
             default -> key + " " + signed(v);
         };
         return new String[]{v > 0 ? "+" : "-", text};
@@ -351,6 +364,10 @@ public final class JobConfig {
             case "forgeSkill" -> "위조 증서의 완성도 " + signed(v) + " (위조 도구를 들고, 다른 손에 본으로 삼을 증서)";
             case "forgeDaily" -> "하루에 위조 증서 " + Math.round(v) + "장까지 (종이 · 먹물 주머니 · 벌집 조각)";
             case "inspectSkill" -> "위조 증서의 흠을 찾을 확률 " + signed(v) + " (감정 돋보기를 들고, 다른 손에 증서)";
+            case "attackSpeed" -> "공격 속도 " + signed(v);   // 4.1.0 스킬 트리
+            case "armor" -> "방어력 " + flat(v);
+            case "jobWeaponDamage" -> "직업에 맞는 무기의 피해 " + signed(v);
+            case "jobXp" -> "직업 경험치 " + signed(v);
             default -> key + " " + signed(v);
         };
         return new String[]{good ? "+" : "-", text};
@@ -541,6 +558,10 @@ public final class JobConfig {
         if (o.has("hiddenNightChance")) c.hiddenNightChance = Math.max(0, Math.min(1, o.get("hiddenNightChance").getAsDouble()));
         if (o.has("hiddenRainChance")) c.hiddenRainChance = Math.max(0, Math.min(1, o.get("hiddenRainChance").getAsDouble()));
         if (o.has("hiddenRetryDays")) c.hiddenRetryDays = Math.max(0, Math.min(365, o.get("hiddenRetryDays").getAsInt()));
+        if (o.has("growthPointBase")) c.growthPointBase = Math.max(0, Math.min(1_000_000, o.get("growthPointBase").getAsInt()));
+        if (o.has("growthPointStep")) c.growthPointStep = Math.max(0, Math.min(100_000, o.get("growthPointStep").getAsInt()));
+        if (o.has("growthResetCost")) c.growthResetCost = Math.max(0, o.get("growthResetCost").getAsLong());
+        if (o.has("growthXpRate")) c.growthXpRate = Math.max(0, Math.min(100, o.get("growthXpRate").getAsDouble()));
         if (o.has("weaponTypes") && o.get("weaponTypes").isJsonArray()) {
             for (JsonElement e : o.getAsJsonArray("weaponTypes")) {
                 c.weaponTypes.add(WeaponTypes.read(e.getAsJsonObject()));
@@ -630,6 +651,8 @@ public final class JobConfig {
         help.add("jobs[].hidden: 표식을 얻기 전에는 직업 창에 보이지도 않는 히든 직업. hiddenJobCap = 히든 직업마다 서버에 둘 수 있는 사람 수 (0 = 한도 없음), "
                 + "hiddenNightChance = 위조자의 길이 열릴 확률 (밤에 룬 제단 곁, 한 밤에 한 번), hiddenRainChance = 조사관의 길이 열릴 확률 (비 오는 날 기록관과 이야기할 때, 하루에 한 번), "
                 + "hiddenRetryDays = 숨은 시험에서 틀리면 다시 볼 수 있을 때까지의 날 수.");
+        help.add("4.1.0 성장: growthPointBase · growthPointStep = 스킬 포인트 1점의 마크 경험치 값 (기본 300 + 30 × 지금까지 산 수), growthResetCost = 나무 하나를 되돌리는 Gold (직업 안내인 앞), "
+                + "growthXpRate = 생활 직업 경험치 배율 (1 = 기본, 2 = 두 배 빠르게).");
         o.add("_help", help);
         o.addProperty("configVersion", CONFIG_VERSION);
         o.addProperty("paramsVersion", PARAMS_VERSION);
@@ -642,6 +665,10 @@ public final class JobConfig {
         o.addProperty("hiddenNightChance", hiddenNightChance);
         o.addProperty("hiddenRainChance", hiddenRainChance);
         o.addProperty("hiddenRetryDays", hiddenRetryDays);
+        o.addProperty("growthPointBase", growthPointBase);
+        o.addProperty("growthPointStep", growthPointStep);
+        o.addProperty("growthResetCost", growthResetCost);
+        o.addProperty("growthXpRate", growthXpRate);
         JsonArray arr = new JsonArray();
         for (JobDef d : jobs.values()) {
             JsonObject j = new JsonObject();

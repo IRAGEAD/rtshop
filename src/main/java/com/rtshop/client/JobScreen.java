@@ -135,6 +135,18 @@ public class JobScreen extends Screen implements NpcButtons.Host {
         return fx + 6;
     }
 
+    private static final int SKILLS_W = 62;
+
+    /** 4.1.0 [스킬 트리] 단추의 x (제목 띠 오른쪽 끝). */
+    private int skillsX() {
+        return fx + W - 10 - SKILLS_W;
+    }
+
+    /** 점검용: [스킬 트리] 를 누른 것처럼. */
+    public void skillsForTest() {
+        ClientCmd.send("rtshop skills view " + (LIFE.equals(tab) ? (data.life.isEmpty() ? "farmer" : data.life) : (data.combat.isEmpty() ? "swordsman" : data.combat)));
+    }
+
     private int listY() {
         return fy + 46;
     }
@@ -231,9 +243,18 @@ public class JobScreen extends Screen implements NpcButtons.Host {
         Ui.titleBand(g, fx + 5, fy + 4, fx + W - 5, fy + 23);
         g.fill(fx + 5, fy + 22, fx + W - 5, fy + 23, Ui.C_GOLD_DARK);
         g.drawString(this.font, this.title, fx + 10, fy + 9, Ui.C_GOLD, true);
+        // 4.1.0: [스킬 트리] (제목 띠 오른쪽 끝) — 지금 직업의 나무 · 생활 직업 레벨 · 스킬 포인트
+        Ui.button(g, this.font, skillsX(), fy + 6, SKILLS_W, 14, Component.translatable("rtshop.job.btn_skills").getString(),
+                Ui.inside(mx, my, skillsX(), fy + 6, SKILLS_W, 14), true);
+        if (ClientGrowth.points > 0) {
+            String pts = Integer.toString(ClientGrowth.points);
+            int px = skillsX() + SKILLS_W - 3 - this.font.width(pts) / 2;
+            g.fill(px - this.font.width(pts) / 2 - 2, fy + 3, px + this.font.width(pts) / 2 + 3, fy + 12, 0xFFB8402C);
+            g.drawString(this.font, pts, px - this.font.width(pts) / 2 + 1, fy + 4, 0xFFFFF2D0, false);
+        }
         String now = Component.translatable("rtshop.job.now", nameOf(data.combat), nameOf(data.life)).getString();
-        now = Ui.clip(this.font, now, W - 30 - this.font.width(this.title) - NpcButtons.width(this));
-        g.drawString(this.font, now, fx + W - 10 - this.font.width(now), fy + 9, Ui.C_CREAM, false);
+        now = Ui.clip(this.font, now, W - 36 - SKILLS_W - this.font.width(this.title) - NpcButtons.width(this));
+        g.drawString(this.font, now, skillsX() - 6 - this.font.width(now), fy + 9, Ui.C_CREAM, false);
 
         // 탭
         int tw = (W - 12 - 4) / 2;
@@ -274,6 +295,9 @@ public class JobScreen extends Screen implements NpcButtons.Host {
                 st = Component.translatable("rtshop.job.state_open").getString();
                 col = Ui.C_INK_SOFT;
             }
+            if (LIFE.equals(tab) && ClientGrowth.known(j.id())) {
+                st = st + " · " + Component.translatable("rtshop.growth.level", ClientGrowth.level(j.id())[0]).getString();   // 4.1.0
+            }
             g.drawString(this.font, Ui.clip(this.font, st, LIST_W - 28), listX() + 24, y + 13, col, false);
         }
 
@@ -311,6 +335,26 @@ public class JobScreen extends Screen implements NpcButtons.Host {
                 y += 1;
             }
             y += 6;
+            // 4.1.0: 생활 직업 레벨 (그 일을 하면 오름 · Lv 30 에 수치 1.5배 · 레벨마다 스킬 포인트 1점)
+            if (LIFE.equals(tab) && y < btnY() - 34) {
+                int[] lv = ClientGrowth.level(j.id());
+                Component line = lv[0] >= 30 ? Component.translatable("rtshop.job.level_max")
+                        : Component.translatable("rtshop.job.level_line", lv[0], Ui.num(lv[1]), Ui.num(lv[2]));
+                g.drawString(this.font, Ui.clip(this.font, line.getString(), w - 16), x + 8, y, Ui.C_GOLD_DARK, false);
+                y += 10;
+                if (lv[0] < 30) {
+                    int bw = w - 16;
+                    g.fill(x + 8, y, x + 8 + bw, y + 3, 0xFFBFA472);
+                    g.fill(x + 8, y, x + 8 + (int) (bw * Math.min(1.0, lv[1] / (double) Math.max(1, lv[2]))), y + 3, 0xFF5E9A3A);
+                    y += 6;
+                }
+                for (FormattedCharSequence l : this.font.split(Component.translatable("rtshop.job.level_hint"), w - 16)) {
+                    if (y > btnY() - 24) break;
+                    g.drawString(this.font, l, x + 8, y, Ui.C_INK_SOFT, false);
+                    y += 10;
+                }
+                y += 4;
+            }
             List<Component> info = new ArrayList<>();
             int infoColor = Ui.C_INK_SOFT;
             if (j.state() == JobOpenPacket.CURRENT) {
@@ -421,6 +465,11 @@ public class JobScreen extends Screen implements NpcButtons.Host {
         }
         if (button != 0) {
             return super.mouseClicked(mx, my, button);
+        }
+        if (Ui.inside(mx, my, skillsX(), fy + 6, SKILLS_W, 14)) {
+            click();
+            ClientCmd.send("rtshop skills view " + (LIFE.equals(tab) ? (data.life.isEmpty() ? "farmer" : data.life) : (data.combat.isEmpty() ? "swordsman" : data.combat)));
+            return true;
         }
         int tw = (W - 12 - 4) / 2;
         for (int i = 0; i < 2; i++) {

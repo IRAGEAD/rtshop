@@ -4514,4 +4514,109 @@ final class ClientSelfTest2 {
             waitTicks(5);
         });
     }
+
+    // 4.1.0: 스킬 트리 화면 (사용자 12-08 답 C 「가 · 나무 그림」, 시안 g1_1) · 직업 화면의 [스킬 트리] · 생활 직업 레벨
+    private static volatile String[] growthJobsBefore = {"", ""};
+    private static volatile boolean took410;
+
+    private static void job410(net.minecraft.server.level.ServerPlayer sp, String slot, String job) {
+        com.rtshop.job.JobData d = com.rtshop.job.JobData.get(sp.server);
+        d.of(sp.getUUID()).set(slot, job, 0);
+        d.setDirty();
+        com.rtshop.job.Jobs.applyAttributes(sp);
+    }
+
+    static {
+        add(mc -> {
+            mc.setScreen(null);
+            onServer(mc, sp -> {
+                com.rtshop.job.JobData.Entry e = com.rtshop.job.Jobs.entry(sp);
+                growthJobsBefore = new String[]{e.combat, e.life};
+                job410(sp, "combat", "swordsman");
+                job410(sp, "life", "farmer");
+                com.rtshop.growth.GrowthData d = com.rtshop.growth.GrowthData.get(sp.server);
+                d.remove(sp.getUUID());
+                com.rtshop.growth.Growth.setLevel(sp, "farmer", 12);
+                d.of(sp.getUUID()).points = 9;
+                d.setDirty();
+                for (String n : new String[]{"a1", "a2", "b1", "c1"}) com.rtshop.growth.Growth.take(sp, "swordsman", n);   // 1 + 1 + 1 + 1
+                for (String n : new String[]{"a1", "b1", "b2"}) com.rtshop.growth.Growth.take(sp, "farmer", n);              // 1 + 1 + 1 → 남은 2
+                com.rtshop.growth.Growth.addXp(sp, "farmer", 300, false);
+                com.rtshop.growth.Growth.setXpPoints(sp, 2000);
+                com.rtshop.growth.Growth.open(sp, "swordsman");
+            });
+            waitTicks(15);
+        });
+        add(mc -> {
+            SkillTreeScreen s = SkillTreeScreen.current();
+            boolean ok = s != null && "swordsman".equals(s.jobForTest()) && s.pointsForTest() == 2 && s.takenForTest("swordsman", "a2")
+                    && !s.takenForTest("swordsman", "a3") && s.stateForTest("a3") == 1 && s.stateForTest("a4") == 2 && s.stateForTest("cap") == 2;
+            check("4.1.0 /rtshop skills opens the skill tree (tree picture) on the current combat job: learned nodes filled, the next one ready, the rest locked",
+                    ok, s == null ? String.valueOf(mc.screen) : s.jobForTest() + " pts " + s.pointsForTest() + " a3 " + s.stateForTest("a3") + " a4 " + s.stateForTest("a4"));
+            if (s != null) s.selectForTest("swordsman", "a3");
+            waitTicks(4);
+        });
+        add(mc -> {
+            shot(mc, "410_skill_tree");
+            waitTicks(2);
+        });
+        add(mc -> {
+            SkillTreeScreen s = SkillTreeScreen.current();
+            took410 = s != null && s.takeForTest();
+            waitTicks(15);
+        });
+        add(mc -> {
+            SkillTreeScreen s = SkillTreeScreen.current();
+            check("4.1.0 pressing [Learn] learns the node on the server and the open screen refreshes (points 2 → 0)",
+                    took410 && s != null && s.takenForTest("swordsman", "a3") && s.pointsForTest() == 0,
+                    took410 + " · " + (s == null ? String.valueOf(mc.screen) : s.takenForTest("swordsman", "a3") + " pts " + s.pointsForTest()));
+            if (s != null) s.selectForTest("farmer", "b3");
+            waitTicks(4);
+        });
+        add(mc -> {
+            SkillTreeScreen s = SkillTreeScreen.current();
+            check("4.1.0 the farmer tree marks what is missing: Hands 3 and Soil 2 wait only for points (Lv 12 is past Lv 10 · Lv 5), Soil 3 waits for Soil 2, the capstone for all branches",
+                    s != null && s.stateForTest("b3") == 3 && s.stateForTest("a2") == 3 && s.stateForTest("a3") == 2 && s.stateForTest("cap") == 2,
+                    s == null ? String.valueOf(mc.screen) : "b3 " + s.stateForTest("b3") + " a2 " + s.stateForTest("a2") + " a3 " + s.stateForTest("a3"));
+            shot(mc, "410_skill_tree_farmer");
+            waitTicks(2);
+        });
+        add(mc -> {
+            mc.setScreen(null);
+            onServer(mc, sp -> com.rtshop.job.Jobs.open(sp, -1));
+            waitTicks(15);
+        });
+        add(mc -> {
+            JobScreen js = mc.screen instanceof JobScreen x ? x : null;
+            if (js != null) js.selectForTest("life", "farmer");
+            check("4.1.0 the job window has [Skill Tree] and shows the life job level (farmer Lv 12 with its XP bar)",
+                    js != null && ClientGrowth.known("farmer") && ClientGrowth.level("farmer")[0] == 12 && ClientGrowth.level("farmer")[1] == 300,
+                    js == null ? String.valueOf(mc.screen) : java.util.Arrays.toString(ClientGrowth.level("farmer")));
+            waitTicks(3);
+        });
+        add(mc -> {
+            shot(mc, "410_job_skills");
+            waitTicks(2);
+        });
+        add(mc -> {
+            JobScreen js = mc.screen instanceof JobScreen x ? x : null;
+            if (js != null) js.skillsForTest();
+            waitTicks(15);
+        });
+        add(mc -> {
+            SkillTreeScreen s = SkillTreeScreen.current();
+            check("4.1.0 [Skill Tree] in the job window opens the tree of the tab's job (life tab → farmer)", s != null && "farmer".equals(s.jobForTest()),
+                    s == null ? String.valueOf(mc.screen) : s.jobForTest());
+            mc.setScreen(null);
+            onServer(mc, sp -> {
+                com.rtshop.growth.GrowthData.get(sp.server).remove(sp.getUUID());
+                job410(sp, "combat", growthJobsBefore[0]);
+                job410(sp, "life", growthJobsBefore[1]);
+                sp.setExperienceLevels(0);
+                sp.setExperiencePoints(0);
+                com.rtshop.growth.Growth.sync(sp);
+            });
+            waitTicks(5);
+        });
+    }
 }

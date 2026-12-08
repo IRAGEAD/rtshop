@@ -75,8 +75,14 @@ public final class Forgery {
 
     /** 조사관이 이 가짜의 흠을 찾을 확률. */
     public static double inspectChance(double quality) {
+        return inspectChance(null, quality);
+    }
+
+    /** 4.1.0: 조사관의 직업 레벨 배율 (Lv 30 에 1.5배)을 곱한 확률. p 가 null 이면 Lv 1. */
+    public static double inspectChance(@Nullable ServerPlayer p, double quality) {
         StockConfig.Forgery f = StockConfig.get().forgery;
-        return clamp(f.inspectBase + jobParam(INSPECTOR, "inspectSkill", 0.25) + (1 - quality) * f.inspectFlawWeight, 0.05, 0.97);
+        double skill = jobParam(INSPECTOR, "inspectSkill", 0.25) * (p == null ? 1.0 : com.rtshop.growth.Growth.levelMul(p, INSPECTOR));
+        return clamp(f.inspectBase + skill + (1 - quality) * f.inspectFlawWeight, 0.05, 0.97);
     }
 
     /** 위조자에게 보이는 완성도의 말 (언어 파일 열쇠의 끝). */
@@ -151,7 +157,8 @@ public final class Forgery {
             p.getInventory().getItem(wax).shrink(1);
         }
         StockConfig.Forgery g = c.forgery;
-        double q = g.baseQuality + jobParam(FORGER, "forgeSkill", 0.15) + (glow >= 0 ? g.glowInkBonus : 0) + g.qualitySpread * (2 * roll() - 1);
+        double skill = jobParam(FORGER, "forgeSkill", 0.15) * com.rtshop.growth.Growth.levelMul(p, FORGER);   // 4.1.0: 위조자 레벨 (Lv 30 에 1.5배)
+        double q = g.baseQuality + skill + (glow >= 0 ? g.glowInkBonus : 0) + g.qualitySpread * (2 * roll() - 1);
         if (!fromReal) q = Math.min(q, fake.quality) - g.copyPenalty;
         q = clamp(q, 0.05, 0.95);
         StockData.Forged f = new StockData.Forged();
@@ -178,6 +185,7 @@ public final class Forgery {
         if (!p.getInventory().add(out)) p.drop(out, false);
         p.getInventory().setChanged();
         lastQualityForTest = q;
+        com.rtshop.growth.Growth.gain(p, FORGER, 150);   // 4.1.0: 위조자 직업 경험치 (하루 몇 장뿐이라 한 장에 많이)
         return OK;
     }
 
@@ -330,11 +338,13 @@ public final class Forgery {
         d.appraised.put(key, d.day);
         d.setDirty();
         StockData.Forged f = d.forged.get(id);
-        if (matches(f, target) && roll() < inspectChance(f.quality)) {
+        if (matches(f, target) && roll() < inspectChance(p, f.quality)) {
             lastFlawForTest = (int) (roll() * 3) % 3;
             expose(p.server, d, id, f, target, p);
+            com.rtshop.growth.Growth.gain(p, INSPECTOR, 150);   // 4.1.0: 조사관 직업 경험치 (흠을 찾으면 더)
             return FOUND;
         }
+        com.rtshop.growth.Growth.gain(p, INSPECTOR, 30);
         return CLEAN;
     }
 

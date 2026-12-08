@@ -87,6 +87,8 @@ public final class Jobs {
         if (l != null) {
             v += l.param(key, 0);
         }
+        // 4.1.0: 생활 직업 레벨 (Lv 30 에 좋은 수치 1.5배) + 두 직업의 스킬 트리에서 찍은 칸
+        v += com.rtshop.growth.Growth.bonus(p, key, e.combat, e.life);
         return v;
     }
 
@@ -97,7 +99,9 @@ public final class Jobs {
         if (c == null || WeaponTypes.PREMIUM.equals(type) || WeaponTypes.VANILLA.equals(type)) { // 뽑기의 고급 무기 · 바닐라 무기(3.84)는 직업의 보정도 불이익도 받지 않는다
             return new double[]{0, 0};
         }
-        return new double[]{c.weaponDamage(type), c.weaponSpeed(type)};
+        double dmg = c.weaponDamage(type);
+        if (dmg > 0) dmg += stat(p, "jobWeaponDamage");   // 4.1.0 스킬 트리: 직업에 맞는 무기(상성이 좋은 것)의 피해
+        return new double[]{dmg, c.weaponSpeed(type)};
     }
 
     /** 이 직업의 패시브 수치. 그 직업이 아니면 0. */
@@ -304,10 +308,12 @@ public final class Jobs {
             SESSIONS.remove(p.getUUID());
         }
         Economy.sync(p);
+        com.rtshop.growth.Growth.sync(p);   // 4.1.0: 직업 화면의 레벨 · 스킬 포인트
         ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), view(p, npcEntityId >= 0));
     }
 
-    private static boolean nearNpc(ServerPlayer p) {
+    /** 직업 안내인 앞인가 (안내인에게서 연 직업 화면 · 4.1.0 스킬 트리 되돌리기). */
+    public static boolean nearNpc(ServerPlayer p) {
         Integer id = SESSIONS.get(p.getUUID());
         if (id == null) {
             return false;
@@ -369,6 +375,9 @@ public final class Jobs {
     private static final UUID NONMAGE_HASTE = UUID.fromString("6f1d2a40-5b1e-4c7e-9d3a-1a2b3c4d5e0a");
     /** 3.84 (M-64): 지팡이를 들지 않고 쓰는 주문의 위력 (모든 직업). */
     private static final UUID NOSTAFF_POWER = UUID.fromString("6f1d2a40-5b1e-4c7e-9d3a-1a2b3c4d5e0b");
+    /** 4.1.0 스킬 트리: 공격 속도 · 방어력. */
+    private static final UUID GROWTH_ATTACK_SPEED = UUID.fromString("6f1d2a40-5b1e-4c7e-9d3a-1a2b3c4d5e0c");
+    private static final UUID GROWTH_ARMOR = UUID.fromString("6f1d2a40-5b1e-4c7e-9d3a-1a2b3c4d5e0d");
     private static final Set<String> SPELL_SCHOOLS = Set.of("arcane", "fire", "frost", "healing", "lightning", "soul", "air");
 
     /** 지팡이를 들었는가 (주 손 · 다른 손). 3.84 (M-64): 들지 않고 쓰는 주문은 위력이 낮다 (SpellItems). */
@@ -424,6 +433,8 @@ public final class Jobs {
         }
         modifier(p, Attributes.MOVEMENT_SPEED, MOVE_SPEED, "move speed", stat(p, "moveSpeed"), AttributeModifier.Operation.MULTIPLY_TOTAL);
         modifier(p, Attributes.KNOCKBACK_RESISTANCE, TANK_KB, "knockback", stat(p, "knockbackResist"), AttributeModifier.Operation.ADDITION);
+        modifier(p, Attributes.ATTACK_SPEED, GROWTH_ATTACK_SPEED, "skill attack speed", stat(p, "attackSpeed"), AttributeModifier.Operation.MULTIPLY_TOTAL);
+        modifier(p, Attributes.ARMOR, GROWTH_ARMOR, "skill armor", stat(p, "armor"), AttributeModifier.Operation.ADDITION);
         modifier(p, attribute("irons_spellbooks:max_mana"), MAGE_MANA, "mage", stat(p, "maxMana"), AttributeModifier.Operation.MULTIPLY_TOTAL);
         double power = stat(p, "spellPower");
         modifier(p, attribute("irons_spellbooks:spell_power"), MAGE_POWER, "mage", power, AttributeModifier.Operation.MULTIPLY_TOTAL);
@@ -451,7 +462,8 @@ public final class Jobs {
         // 지금 직업의 이름과 패시브 설명도 함께 보낸다 (가방 창의 직업 딱지)
         double mine = stat(p, "mineSpeed");
         JobData.Entry je = entry(p);
-        JobConfig.JobDef cd = cfg.jobs.get(je.combat), ld = cfg.jobs.get(je.life);
+        // 4.1.0: 가방의 직업 딱지에는 레벨 · 스킬 트리를 더한 지금 그대로의 수치
+        JobConfig.JobDef cd = com.rtshop.growth.Growth.effective(p, cfg.jobs.get(je.combat)), ld = com.rtshop.growth.Growth.effective(p, cfg.jobs.get(je.life));
         double margin = com.rtshop.shop.PricingConfig.get().handCookedMargin;
         List<String> cDesc = cd == null ? List.of() : cfg.describe(cd, margin, p), lDesc = ld == null ? List.of() : cfg.describe(ld, margin, p);
         boolean spellLocked = !MagicLock.canCast(p);

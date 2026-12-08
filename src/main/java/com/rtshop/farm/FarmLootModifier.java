@@ -112,6 +112,12 @@ public class FarmLootModifier extends LootModifier {
                     loot.add(more);
                 }
             }
+            // 4.1.0: 농부 직업 경험치 — 상점 씨앗으로 기른 다 자란 작물 하나에 1 + 가장 높은 별
+            if (licensed && breaker instanceof ServerPlayer farmer && !farmer.isCreative() && SeedRules.isMatureCrop(state)) {
+                int best = 0;
+                for (ItemStack s : loot) best = Math.max(best, SeedRules.star(s));
+                com.rtshop.growth.Growth.farmed(farmer, best);
+            }
         } catch (Throwable t) {
             RtShop.LOGGER.debug("[rtshop] loot modifier error", t);
         }

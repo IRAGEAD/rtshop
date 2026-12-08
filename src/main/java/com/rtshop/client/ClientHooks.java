@@ -55,6 +55,8 @@ public final class ClientHooks {
             screen.showResult(message, success);
         } else if (mc.screen instanceof JobScreen screen) {
             screen.showResult(message, success);
+        } else if (mc.screen instanceof SkillTreeScreen screen) {
+            screen.showResult(message, success);   // 4.1.0
         } else if (mc.screen instanceof JobEditScreen screen) {
             screen.showResult(message, success);
         } else if (mc.screen instanceof PickerScreen p && p.parent instanceof JobEditScreen screen) {

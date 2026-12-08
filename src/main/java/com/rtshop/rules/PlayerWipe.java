@@ -71,7 +71,7 @@ public final class PlayerWipe {
     public static final List<String> RT_FILES = List.of(
             "rtshop_attendance", "rtshop_economy", "rtshop_gacha", "rtshop_jobs", "rtshop_party", "rtshop_petitions", "rtshop_quests",
             "rtshop_raid", "rtshop_ranks", "rtshop_restaurant", "rtshop_income", "rtshop_stocks", "rtshop_codex", "rtshop_abyss_weekly",
-            "rtshop_shop_unlocks", "rtshop_staged", "rtshop_pshop_staff");
+            "rtshop_shop_unlocks", "rtshop_staged", "rtshop_pshop_staff", "rtshop_growth");
     /** 바닐라 · 모드가 플레이어에 붙여 둔 모든 것 (가방 · 엔더 상자 · 위치 · 경험치 · 효과 · Curios · 마법 · 기술 …) 과 발전과제 · 통계. */
     public static final List<String> PLAYER_DIRS = List.of("playerdata", "advancements", "stats");
     /** Diorama: 싱글 · LAN 주인의 지도 번호 (옮기면 새 지도), 서버에 공유한 그림. 운영자 웨이포인트(diorama-web-markers.json)는 남긴다. */

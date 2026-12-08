@@ -642,6 +642,11 @@ public final class ClientEvents {
                 com.rtshop.client.ClientCmd.send("rtshop job");
             }
         }
+        while (ClientModEvents.SKILLS_KEY.consumeClick()) {
+            if (mc.player != null && mc.screen == null && mc.player.connection != null) {
+                com.rtshop.client.ClientCmd.send("rtshop skills");
+            }
+        }
         while (ClientModEvents.PVP_KEY.consumeClick()) {
             if (mc.player != null && mc.screen == null && mc.player.connection != null) {
                 com.rtshop.client.ClientCmd.send("pvp");

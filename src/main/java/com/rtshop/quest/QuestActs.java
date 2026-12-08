@@ -70,6 +70,7 @@ public final class QuestActs {
         if (!(event.getEntity() instanceof ServerPlayer sp) || event.getSmelting().isEmpty()) return;
         com.rtshop.job.CookMade.onMade(sp, event.getSmelting(), event.getEntity().containerMenu.getCarried() == event.getSmelting());
         made(sp, event.getSmelting(), event.getSmelting().getCount());
+        com.rtshop.growth.Growth.made(sp, event.getSmelting(), event.getSmelting().getCount());   // 4.1.0: 요리사 직업 경험치 (조합대는 빼고 — 손요리가 아님)
     }
 
     /** 만들기 목표를 채운다 (요리 모드 기구에서 받은 음식도 CookMade 가 여기로 보낸다). */
