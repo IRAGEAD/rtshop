@@ -98,6 +98,8 @@ public final class MagicConfig {
     public final double[] randomOdds = new double[GachaConfig.GRADES.length];
     public final double[] enchantOdds = new double[GachaConfig.GRADES.length];
     public final List<Ench> enchants = new ArrayList<>();
+    /** 3.99.2 (사용자 의견 46 「무한 인챈트는 3장쯤」): 이 인챈트들은 2장을 마친 사람(3장부터)의 재설정에서만 나온다. */
+    public final List<String> afterChapter2 = new ArrayList<>(List.of("minecraft:infinity"));
     /** 한 번 뽑을 때 쓰는 티켓 수. */
     public int selectCost = 1, randomCost = 1, rerollCost = 1;
     public String tenGuarantee = "rare";
@@ -326,6 +328,9 @@ public final class MagicConfig {
         JsonArray en = new JsonArray();
         for (Ench e : enchants) en.add(e.toJson());
         o.add("enchants", en);
+        JsonArray a2 = new JsonArray();
+        afterChapter2.forEach(a2::add);
+        o.add("afterChapter2", a2);   // 3.99.2: 3장부터 나오는 인챈트 (무한)
         return o;
     }
 
@@ -420,6 +425,10 @@ public final class MagicConfig {
         }
         if (o.has("enchants")) {
             for (JsonElement e : o.getAsJsonArray("enchants")) c.enchants.add(Ench.fromJson(e.getAsJsonObject()));
+        }
+        if (o.has("afterChapter2") && o.get("afterChapter2").isJsonArray()) {   // 없으면 기본값 (무한)
+            c.afterChapter2.clear();
+            for (JsonElement e : o.getAsJsonArray("afterChapter2")) c.afterChapter2.add(e.getAsString().trim());
         }
         c.normalize(c.version >= CONFIG_VERSION); // 옛 설정은 migrate() 가 등급을 옮긴 뒤에 올린다
         return c;

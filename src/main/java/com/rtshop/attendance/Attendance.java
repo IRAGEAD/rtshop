@@ -656,4 +656,68 @@ public final class Attendance {
     public static void reset(ServerPlayer p) {
         AttendanceData.get(p.server).clear(p.getUUID());
     }
+
+    /** 3.99.2 출석 인정 결과: 연속 출석 (전 → 뒤), 되살린 끊긴 연속 출석, 준 날 보상 · 주간 보상 수. */
+    public record Credit(int before, int after, int restored, int rewards, int weekly) {
+    }
+
+    /**
+     * 3.99.2 (12-08 요청 「출석 일수를 명령어로 인정할 수 있게 · 보상도 같이」): 운영자가 출석 days 일을 인정한다.
+     * 빠진 날 때문에 끊긴 연속 출석이 있으면 먼저 되살리고, 인정한 날마다 연속 출석이 하루씩 늘며 그날의 보상을 준다.
+     * 이번 주의 오늘 앞 빈 날을 인정한 수만큼 채워 새로 채워진 주간 보상도 준다. 오늘 출석은 그대로 남는다 (오늘 하면 이어짐).
+     */
+    public static Credit credit(ServerPlayer p, int days) {
+        refresh(p);
+        AttendanceConfig c = AttendanceConfig.get();
+        AttendanceData d = AttendanceData.get(p.server);
+        AttendanceData.Entry e = d.of(p.getUUID());
+        long now = clock.getAsLong(), today = dayOf(now, c);
+        int before = e.streak, restored = 0;
+        if (e.streak <= 0 && e.savedStreak > 0) {   // 서버가 멈춘 날 등으로 끊겼다 — 되살린다
+            restored = e.savedStreak;
+            e.streak = e.savedStreak;
+        }
+        e.savedStreak = 0;
+        e.resetAt = 0;
+        int n = Math.max(1, days), rewards = 0;
+        for (int i = 0; i < n; i++) {
+            e.streak++;
+            e.total++;
+            int idx = rewardIndex(e.streak, c);
+            if (idx >= 0) {
+                give(p, c.days.get(idx));
+                rewards++;
+            }
+        }
+        if (e.lastDay != today) e.lastDay = today - 1;   // 오늘 출석하면 이어진다
+        long w = weekOf(today, c);
+        if (e.week != w) {
+            e.week = w;
+            e.weekMask = 0;
+            e.weekClaimed = 0;
+        }
+        int left = n;
+        for (long day = today - 1; day >= w && left > 0; day--) {
+            int bit = 1 << (int) Math.max(0, Math.min(6, day - w));
+            if ((e.weekMask & bit) == 0) {
+                e.weekMask |= bit;
+                left--;
+            }
+        }
+        int weekly = 0;
+        for (AttendanceConfig.Weekly t : c.weekly) {
+            int bit = 1 << (t.days - 1);
+            if (t.days <= e.weekCount() && (e.weekClaimed & bit) == 0) {
+                e.weekClaimed |= bit;
+                give(p, t.reward);
+                com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.att.weekly_got", t.days).withStyle(ChatFormatting.AQUA));
+                weekly++;
+            }
+        }
+        d.dirty();
+        if (restored > 0) com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.att.credited_restored", restored).withStyle(ChatFormatting.GREEN));
+        com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.att.credited", n, e.streak).withStyle(ChatFormatting.GREEN));
+        if (real(p)) send(p, SESSIONS.getOrDefault(p.getUUID(), -1));
+        return new Credit(before, e.streak, restored, rewards, weekly);
+    }
 }

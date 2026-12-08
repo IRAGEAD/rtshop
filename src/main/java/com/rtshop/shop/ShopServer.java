@@ -403,6 +403,12 @@ public final class ShopServer {
                                                     feedback(ctx.getSource(), Component.translatable("rtshop.att.cmd_set", t.getDisplayName(), days));
                                                     return 1;
                                                 }))))
+                        .then(Commands.literal("credit").requires(src -> src.hasPermission(2))   // 3.99.2: 출석 인정 (보상 함께)
+                                .then(Commands.argument("players", EntityArgument.players())
+                                        .executes(ctx -> creditAttendance(ctx.getSource(), EntityArgument.getPlayers(ctx, "players"), 1))
+                                        .then(Commands.argument("days", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 365))
+                                                .executes(ctx -> creditAttendance(ctx.getSource(), EntityArgument.getPlayers(ctx, "players"),
+                                                        com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "days"))))))
                         .then(Commands.literal("reset").requires(src -> src.hasPermission(2))
                                 .then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
                                     ServerPlayer t = EntityArgument.getPlayer(ctx, "player");
@@ -604,6 +610,15 @@ public final class ShopServer {
 
     private static String num(long v) {
         return String.format("%,d", v);
+    }
+
+    /** 3.99.2: /rtshop attendance credit <플레이어들> [일수] — 사람마다 출석을 인정하고 보상을 준다. */
+    private static int creditAttendance(CommandSourceStack src, java.util.Collection<ServerPlayer> targets, int days) {
+        for (ServerPlayer t : targets) {
+            com.rtshop.attendance.Attendance.Credit r = com.rtshop.attendance.Attendance.credit(t, days);
+            feedback(src, Component.translatable("rtshop.att.cmd_credit", t.getDisplayName(), days, r.before(), r.after(), r.rewards(), r.weekly()));
+        }
+        return targets.size();
     }
 
     private static void feedback(CommandSourceStack src, Component msg) {

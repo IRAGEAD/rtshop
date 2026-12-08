@@ -56,6 +56,11 @@ public final class StoryGates {
                 new com.rtshop.net.StoryPacket(com.rtshop.net.StoryPacket.GATE, o.toString()));
     }
 
+    /** 3.99.2: 2장을 마쳤는가 (= 3장부터, 2장 마지막 퀘스트 story_2_26 이 없는 서버는 마친 것으로 본다). 무한 인챈트가 열리는 때. */
+    public static boolean chapter2Done(ServerPlayer p) {
+        return passed(p, "story_ch2_done", "story_2_26");
+    }
+
     /** 1장을 마쳤는가 (1장 마지막 퀘스트가 없는 서버는 마친 것으로 본다). */
     public static boolean chapter1Done(ServerPlayer p) {
         return !enabled || passed(p, "story_ch1_done", "story_1_41");

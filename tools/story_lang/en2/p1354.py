@@ -1,0 +1,5 @@
+START = 1354
+EN = [
+    # 3.99.2: 「룬 제단」 쪽 — 무한은 3장부터
+    "There is only one rune altar, in town. With magic tickets you draw skill books there, and you reroll the enchantments of your gear.\n\n· The tickets (random, or chosen field) are sold by the Ticket Seller.\n· Touch a rune stone to choose a field (attack, defense, dodge, passive, movement); touch it again to go back to random. Touch the summoning sigil to draw.\n· Place gear on the altar and touch the blue sigil: all its enchantments are cleared and one new enchantment is put on.\n· The odds by grade are shown in the panel beside the altar. On a failure nothing comes out.\n· Two enchant slots: a player the operators name (a server prize, for example) rerolls two slots. Lock a slot with keys 1 · 2 and the locked slot stays while only the other is rerolled. The two slots never get the same enchantment or two that cannot go together. When the time ends, enchantments already on items stay.\n· The bow's Infinity appears from Chapter 3 (rerolls don't give it before Chapter 2 is finished).",
+]

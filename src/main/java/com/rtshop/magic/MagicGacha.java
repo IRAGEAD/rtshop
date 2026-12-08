@@ -200,7 +200,7 @@ public final class MagicGacha {
         o.add("random", rnd);
         // 천장(확정) 은 3.49 에서 없앴다: 창 내용에도 싣지 않는다
         ItemStack held = altarItem(p);
-        o.add("enchantChances", enchantChances(c, held));
+        o.add("enchantChances", enchantChances(c, held, p));
         o.addProperty("held", held.isEmpty() ? "" : String.valueOf(ForgeRegistries.ITEMS.getKey(held.getItem())));
         o.addProperty("heldOk", rerollable(c, held));
         // 3.96.0 (FB-1 메모 14): OP 가 지정한 사람은 인챈트 두 칸 (칸마다 고정 — 1 · 2 키)
@@ -357,8 +357,18 @@ public final class MagicGacha {
         return false;
     }
 
-    /** 이 장비에 붙을 수 있는 인챈트만 모은 등급별 목록. */
+    /** 3.99.2: 이 사람에게 이 인챈트가 나올 수 있는가 (afterChapter2 = 2장을 마쳐야, 사람을 모르면 막지 않음). */
+    public static boolean enchantOpen(MagicConfig c, MagicConfig.Ench e, ServerPlayer who) {
+        if (who == null || who.isCreative() || !c.afterChapter2.contains(e.id)) return true;
+        return com.rtshop.story.StoryGates.chapter2Done(who);
+    }
+
     private static List<List<MagicConfig.Ench>> enchByGrade(MagicConfig c, ItemStack s) {
+        return enchByGrade(c, s, null);
+    }
+
+    /** 이 장비에 붙을 수 있는 인챈트만 모은 등급별 목록 (who 가 있으면 그 사람에게 아직 안 열린 인챈트는 뺀다). */
+    private static List<List<MagicConfig.Ench>> enchByGrade(MagicConfig c, ItemStack s, ServerPlayer who) {
         List<List<MagicConfig.Ench>> g = new ArrayList<>();
         for (int i = 0; i < GachaConfig.GRADES.length; i++) g.add(new ArrayList<>());
         for (MagicConfig.Ench e : c.enchants) {
@@ -366,6 +376,7 @@ public final class MagicGacha {
             int gi = GachaConfig.gradeIndex(e.grade);
             if (en == null || gi < 0 || gi >= g.size() || e.weight <= 0 || (!s.isEmpty() && !en.canEnchant(s))) continue;
             if (!com.rtshop.gacha.GachaGrades.enabled(e.grade)) continue; // 꺼 둔 등급
+            if (!enchantOpen(c, e, who)) continue; // 3.99.2: 무한은 3장부터
             g.get(gi).add(e);
         }
         return g;
@@ -386,7 +397,11 @@ public final class MagicGacha {
     }
 
     public static JsonArray enchantChances(MagicConfig c, ItemStack s) {
-        double[] w = enchantWeights(c, enchByGrade(c, s));
+        return enchantChances(c, s, null);
+    }
+
+    public static JsonArray enchantChances(MagicConfig c, ItemStack s, ServerPlayer who) {
+        double[] w = enchantWeights(c, enchByGrade(c, s, who));
         double sum = 0;
         for (double v : w) sum += v;
         JsonArray a = new JsonArray();
@@ -396,7 +411,11 @@ public final class MagicGacha {
 
     /** 한 번 굴린다 (계산만). 이 장비에 붙을 것이 없으면 null, 실패 칸이 나오면 MagicConfig.FAIL_ENCH. */
     public static MagicConfig.Ench rollEnchant(MagicConfig c, ItemStack s, RandomSource rng) {
-        List<List<MagicConfig.Ench>> g = enchByGrade(c, s);
+        return rollEnchant(c, s, rng, null);
+    }
+
+    public static MagicConfig.Ench rollEnchant(MagicConfig c, ItemStack s, RandomSource rng, ServerPlayer who) {
+        List<List<MagicConfig.Ench>> g = enchByGrade(c, s, who);
         double[] w = enchantWeights(c, g);
         double sum = 0;
         for (double v : w) sum += v;
@@ -466,7 +485,7 @@ public final class MagicGacha {
             fail(p, Component.translatable("rtshop.magic.enchant2_all_locked"));
             return null;
         }
-        MagicConfig.Ench e = rollEnchant(c, s, p.getRandom());
+        MagicConfig.Ench e = rollEnchant(c, s, p.getRandom(), p);
         if (e == null) {
             fail(p, Component.translatable("rtshop.magic.reroll_bad_item"));
             return null;
@@ -490,7 +509,7 @@ public final class MagicGacha {
                             : slot[1 - i] instanceof MagicConfig.Ench oe ? oe.enchantment() : null;
                     MagicConfig.Ench pick = null;
                     for (int tries = 0; tries < 40; tries++) {
-                        MagicConfig.Ench cand = tries == 0 && next != null ? next : rollEnchant(c, s, p.getRandom());
+                        MagicConfig.Ench cand = tries == 0 && next != null ? next : rollEnchant(c, s, p.getRandom(), p);
                         if (cand == null || cand == MagicConfig.FAIL_ENCH || cand.enchantment() == null) continue;
                         if (other != null && (cand.enchantment() == other || !cand.enchantment().isCompatibleWith(other))) continue;
                         pick = cand;

@@ -2493,5 +2493,8 @@
   "rtshop.loan.no_not_active": "진행 중인 대여 퀘스트가 아닙니다.",
   "rtshop.loan.no_not_candidate": "그 장비는 이 퀘스트에서 빌릴 수 없습니다.",
   "rtshop.loan.no_not_now": "대여 장비는 마을로 돌아와 퀘스트를 준 사람에게 말을 걸어 바꿀 수 있습니다.",
-  "rtshop.loan.no_same": "이미 빌린 장비입니다."
+  "rtshop.loan.no_same": "이미 빌린 장비입니다.",
+  "rtshop.att.cmd_credit": "%s 의 출석 %s일을 인정했습니다 — 연속 출석 %s → %s일, 날 보상 %s번 · 주간 보상 %s번.",
+  "rtshop.att.credited": "운영자가 출석 %s일을 인정했습니다. 연속 출석 %s일째입니다 (오늘 출석도 그대로 할 수 있습니다).",
+  "rtshop.att.credited_restored": "끊겼던 연속 출석 %s일을 되살렸습니다."
 }

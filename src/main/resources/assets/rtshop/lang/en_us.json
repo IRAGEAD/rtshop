@@ -2493,5 +2493,8 @@
   "rtshop.loan.no_not_active": "That isn't an active quest with loaned gear.",
   "rtshop.loan.no_not_candidate": "That gear can't be borrowed for this quest.",
   "rtshop.loan.no_not_now": "To change loaned gear, come back to town and talk to whoever gave you the quest.",
-  "rtshop.loan.no_same": "You're already borrowing that."
+  "rtshop.loan.no_same": "You're already borrowing that.",
+  "rtshop.att.cmd_credit": "Credited %s with %s day(s) of attendance — streak %s → %s, %s daily reward(s) · %s weekly reward(s).",
+  "rtshop.att.credited": "An operator credited you with %s day(s) of attendance. Your streak is now %s days (you can still check in today).",
+  "rtshop.att.credited_restored": "Your broken streak of %s days was restored."
 }
