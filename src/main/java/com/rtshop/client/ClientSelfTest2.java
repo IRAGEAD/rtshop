@@ -4328,8 +4328,10 @@ final class ClientSelfTest2 {
                 sp.getInventory().setItem(13, net.minecraft.world.item.alchemy.PotionUtils.setPotion(new ItemStack(Items.TIPPED_ARROW, 8),
                         net.minecraft.world.item.alchemy.Potions.POISON));
                 sp.getInventory().selected = 0;
+                sp.connection.send(new net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket(0));   // 손에 든 칸은 화면 쪽이 정하므로 알려 준다
                 com.rtshop.arrow.ArrowPick.set(sp, "rtshop:fire_arrow");
             });
+            mc.player.getInventory().selected = 0;
             waitTicks(10);
         });
         add(mc -> {
@@ -4442,12 +4444,14 @@ final class ClientSelfTest2 {
     static {
         add(mc -> {
             mc.setScreen(null);
+            mc.player.getInventory().selected = 0;
             flameFlashBefore = FirstFlameFx.flashesForTest;
             onServer(mc, sp -> {
                 sp.getInventory().clearContent();
                 sp.getInventory().setItem(0, new ItemStack(Items.BOW));
                 sp.getInventory().setItem(9, new ItemStack(Items.ARROW, 32));
                 sp.getInventory().selected = 0;
+                sp.connection.send(new net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket(0));
                 com.rtshop.quest.QuestManager.setFlag(sp, com.rtshop.arrow.FirstFlame.FLAG, true);
                 flameGiven = com.rtshop.arrow.FirstFlame.check(sp);
                 com.rtshop.arrow.ArrowPick.set(sp, com.rtshop.arrow.FirstFlame.ITEM_ID);
