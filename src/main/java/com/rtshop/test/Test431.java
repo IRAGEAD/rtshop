@@ -116,19 +116,19 @@ final class Test431 {
     // ------------------------------------------------------------------ 전직 주문서
 
     private static void books(MinecraftServer server, ServerLevel level) {
-        // 모드가 있는 판 (모드팩): 직업마다 그 모드의 주문서를 찾는다
+        // 모드가 있는 판 (모드팩): 직업마다 그 모드의 주문 묶음으로 Spell Engine 주문서를 만든다
         StringBuilder found = new StringBuilder();
         boolean modsOk = true;
         for (Map.Entry<String, String[]> e : PromoBooks.BOOKS.entrySet()) {
-            String ns = e.getValue()[0];
-            String id = PromoBooks.bookId(e.getKey());
-            found.append(e.getKey()).append('=').append(id.isEmpty() ? "-" : id).append(' ');
-            if (ModList.get().isLoaded(ns)) {
-                modsOk &= id.startsWith(ns + ":");
-                if (id.isEmpty()) found.append("(").append(ns).append(" books: ").append(PromoBooks.candidates(ns)).append(") ");
-            } else modsOk &= id.isEmpty();
+            String ns = e.getValue()[0], pool = e.getValue()[1];
+            ItemStack book = PromoBooks.make(e.getKey());
+            net.minecraft.resources.ResourceLocation id = book.isEmpty() ? null : net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(book.getItem());
+            String nbt = book.hasTag() ? book.getTag().toString() : "";
+            found.append(e.getKey()).append('=').append(id == null ? "-" : id + (nbt.contains(pool) ? " (" + pool + ")" : " " + nbt)).append(' ');
+            if (ModList.get().isLoaded(ns) && ModList.get().isLoaded("spell_engine")) modsOk &= PromoBooks.BOOK_ITEM.equals(id) && nbt.contains(pool);
+            else modsOk &= book.isEmpty();
         }
-        SelfTest.check("4.3.1 each combat job's RPG Series spell book is found when its mod is here (Rogues & Warriors · Paladins · Archers · Wizards), and none without the mod",
+        SelfTest.check("4.3.1 each combat job's RPG Series spell book is made when its mod is here (Spell Engine spell book bound to Rogue · Warrior · Paladin · Archer · Arcane), none without the mod",
                 modsOk, found.toString().trim());
 
         // 그 판에 모드가 없어도 규칙을 보도록 바닐라 책을 주문서로

@@ -223,10 +223,12 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 - **늘 지킬 규칙 (12-09 00:52 사용자)**: 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」 — 새 능력 · 화살 · 성장은 장마다의 보스 · 몹과 견주어 보고 넣는다
   (견주기: docs/balance_growth_1209.md). 수치를 바꾸는 것은 여전히 사용자가 고른 뒤에만.
-- **(12-09 낮) 4.3.1 — 전직 주문서 · 생활 직업의 끝 솜씨 (장인)** (작업 가지 v5-next89, 시험 Test431 · 화면 「431_master_farmer」).
-  답 P 「1차 전직 때 — 이미 전직한 사람은 다음 접속 때」 · Q 넷 모두 추천안 (다시 묻지 마). **주문서** growth/PromoBooks: 직업 → {모드, 낱말} (검사 rogues·rogue · 전사 rogues·warrior ·
-  탱커 paladins·paladin · 궁수 archers·archer · 마법사 wizards·arcane) — 그 모드의 아이템 가운데 경로에 spell_book 이 든 것에서 낱말로 고름 (위자드 3.1.3 의 모델은 item/spell_book/arcane …
-  이라 이름 꼴을 못 박지 않음, 모드팩 서버 시험이 찾은 ID 를 적음). Promotion.questDone (1차) · 접속 (onLogin) 에서 give — 표식 promo_book:<직업>, 모드가 없으면 표식 없이 넘어감.
+- **(12-09 낮) 4.3.1 — 전직 주문서 · 생활 직업의 끝 솜씨 (장인)** (작업 가지 v5-next90 — 89 는 되감기 전의 것, 시험 Test431 · 화면 「431_master_farmer」).
+  답 P 「1차 전직 때 — 이미 전직한 사람은 다음 접속 때」 · Q 넷 모두 추천안 (다시 묻지 마). **주문서** growth/PromoBooks: RPG 시리즈 3.x (Spell Engine 1.10.10) 의 주문서는 아이템 하나
+  spell_engine:spell_book 에 주문 묶음을 NBT 로 매긴 것 (CI 조사 ci-inspect 가지 spellbook431/ — 그 모드들에는 book 이 든 아이템이 없음). 직업 → 주문 묶음 태그 (검사 rogues:spell_book/rogue ·
+  전사 rogues:spell_book/warrior · 탱커 paladins:spell_book/paladin · 궁수 archers:spell_book/archer · 마법사 wizards:spell_book/arcane) 로 UniversalSpellBookItem.applyFromTag (반사,
+  spell 레지스트리 minecraft:spell). 이름은 item.<모드>.spell_book/<묶음> (궁술 교본 · 팔라딘 기도서 · 로그 안내서 · 워리어 법전). Promotion.questDone (1차) · 접속 (onLogin) 에서 give —
+  표식 promo_book:<직업>, 모드가 없으면 표식 없이 넘어감.
   **장인** growth/LifeMastery: master(p, job) = 지금 생활 직업 · Lv 30 (가짜 플레이어는 fakeForTest 일 때만). 이름 Promotion.displayName → 생활 직업이면 「장인 농부」 (story_lang EXTRA 장인 = Master),
   직업 설명 끝 줄 (JobConfig.describe), Lv 30 이 되는 순간 알림 rtshop.growth.master. 농부 = FarmEvents.harvestArea 반지름 ≥ 1 (웅크리면 0) · 어부 = 서버 틱마다 낚싯찌의
   timeUntilLured / timeUntilHooked 를 0.43 틱씩 더 줄임 (반사: 개발 환경은 이름, 실제 게임은 인스턴스 int 다섯의 넷째 · 다섯째 — 다섯이 아니면 끔) ·
