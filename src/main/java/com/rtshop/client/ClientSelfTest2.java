@@ -5086,6 +5086,7 @@ final class ClientSelfTest2 {
         });
         // ② 활을 끝까지 당기면 그 화살 (로켓) 이 활에 그려짐
         add(mc -> {
+            mc.options.keyUse.setDown(true);   // 쓰기 단추를 누른 채로 (놓으면 바닐라가 곧바로 쏨)
             mc.gameMode.useItem(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND);
             waitTicks(22);
         });
@@ -5096,6 +5097,7 @@ final class ClientSelfTest2 {
             check("4.4.0 drawing a bow with a rocket arrow shows the rocket arrow on the bow (first person)", drawn,
                     mc.player.isUsingItem() + " · " + bow + " · " + m.getClass().getSimpleName());
             shot(mc, "440_bow_rocket_draw");
+            mc.options.keyUse.setDown(false);
             mc.player.stopUsingItem();
             onServer(mc, sp -> {
                 sp.stopUsingItem();
@@ -5109,6 +5111,7 @@ final class ClientSelfTest2 {
         // ③ 최초의 불꽃을 1인칭으로 당기면 불티가 활 쪽 화면 아래 가장자리에 (조준점 앞은 비움 — 사용자 12-09 18:05)
         add(mc -> {
             ffFp440 = FirstFlameFx.firstPersonFxForTest;
+            mc.options.keyUse.setDown(true);   // 쓰기 단추를 누른 채로 (놓으면 바닐라가 곧바로 쏨)
             mc.gameMode.useItem(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND);
             waitTicks(24);
         });
@@ -5124,6 +5127,7 @@ final class ClientSelfTest2 {
                     FirstFlameFx.firstPersonFxForTest > ffFp440 && ang > 25 && corner,
                     (FirstFlameFx.firstPersonFxForTest - ffFp440) + String.format(" · %.1f° off the crosshair", ang) + " · corner " + corner);
             shot(mc, "440_first_flame_draw_fp");
+            mc.options.keyUse.setDown(false);
             mc.player.stopUsingItem();
             onServer(mc, sp -> {
                 sp.stopUsingItem();
