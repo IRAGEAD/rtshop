@@ -234,6 +234,11 @@ public final class Growth {
             p.sendSystemMessage(Component.translatable(lv[0] >= MAX_LEVEL ? "rtshop.growth.level_top" : "rtshop.growth.level_up", name, lv[0], up, g.points)
                     .withStyle(ChatFormatting.GOLD));
             p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6F, 1.2F);
+            if (lv[0] >= MAX_LEVEL && LifeMastery.has(job)) {   // 4.3.1: 장인 · 끝 솜씨
+                p.sendSystemMessage(Component.translatable("rtshop.growth.master", LifeMastery.displayName(p, job, name),
+                        LifeMastery.skill(job, com.rtshop.story.StoryText.en(p))).withStyle(ChatFormatting.LIGHT_PURPLE));
+                p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.7F, 1.0F);
+            }
             Jobs.applyAttributes(p);
             sync(p);
         }

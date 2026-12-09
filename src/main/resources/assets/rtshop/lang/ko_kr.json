@@ -2850,5 +2850,8 @@
   "item.rtshop.trial_wand_fire": "시련의 지팡이 — 불꽃 화살",
   "item.rtshop.trial_wand_ice": "시련의 지팡이 — 얼음 창",
   "item.rtshop.trial_wand.tip": "피해 %s · 시련 마나 %s",
-  "item.rtshop.trial_wand.tip2": "「별의 현자」의 시련 안에서만 (끝나면 사라짐)"
+  "item.rtshop.trial_wand.tip2": "「별의 현자」의 시련 안에서만 (끝나면 사라짐)",
+  "rtshop.promo.book": "✦ 전직 주문서를 받았습니다: %s (%s) — 갖추면 그 계열의 주문을 쓸 수 있습니다",
+  "rtshop.growth.master": "✦ %s — 끝 솜씨가 열렸습니다! %s",
+  "rtshop.chef.feast": "✦ 장인의 잔칫상 — 음식 효과 시간 두 배"
 }

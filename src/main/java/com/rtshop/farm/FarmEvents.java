@@ -430,6 +430,8 @@ public final class FarmEvents {
             Integer r = id == null ? null : cfg.harvestSweep.get(id.toString());
             radius = r == null ? 0 : r;
         }
+        // 4.3.1 농부 장인 「풍년의 낫」: 둘레 3×3 의 다 자란 작물도 함께 (괭이가 없어도 · 웅크리면 하나만)
+        if (!sp.isShiftKeyDown() && com.rtshop.growth.LifeMastery.master(sp, "farmer")) radius = Math.max(radius, com.rtshop.growth.LifeMastery.HARVEST_RADIUS);
         int harvested = 0;
         int notReplanted = 0;
         boolean denied = false;

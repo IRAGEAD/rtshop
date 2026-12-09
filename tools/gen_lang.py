@@ -2598,6 +2598,10 @@ NEW = {
  "rtshop.promo.taken": ('전직 의뢰를 받았습니다', 'Promotion commission accepted'),
  "rtshop.promo.trial_in": ('옛 수련장으로 들어갑니다', 'Entering the Old Dojo'),
  "rtshop.promo.done": ('✦ 전직: %s — 스킬 포인트 +%s', '✦ Promoted: %s — +%s skill points'),
+ # 4.3.1: 1차 전직 = RPG 시리즈 주문서 (PromoBooks) · 생활 직업 Lv 30 장인 (LifeMastery)
+ "rtshop.promo.book": ('✦ 전직 주문서를 받았습니다: %s (%s) — 갖추면 그 계열의 주문을 쓸 수 있습니다', '✦ Promotion spell book: %s (%s) — equip it to cast that school\'s spells'),
+ "rtshop.growth.master": ('✦ %s — 끝 솜씨가 열렸습니다! %s', '✦ %s — your capstone is unlocked! %s'),
+ "rtshop.chef.feast": ('✦ 장인의 잔칫상 — 음식 효과 시간 두 배', "✦ A master's feast — food effects last twice as long"),
  "rtshop.promo.err.unknown": ('알 수 없는 전직입니다', 'Unknown promotion'),
  "rtshop.promo.err.not_job": ('지금 그 전투 직업이 아닙니다', "That isn't your combat job now"),
  "rtshop.promo.err.building": ('그 직업의 시련 방은 4.3.0 에 열립니다', "That job's trial room opens in 4.3.0"),

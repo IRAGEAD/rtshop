@@ -477,7 +477,8 @@ public final class Jobs {
         com.rtshop.rules.FoodRules.Config fr = com.rtshop.rules.FoodRules.get();
         List<String> foodItems = List.copyOf(fr.items);
         String combatName = cd == null ? "" : com.rtshop.growth.Promotion.displayName(p, je.combat, com.rtshop.story.StoryText.t(p, cd.name));   // 4.2.1: 전직 이름
-        String key = mine + "|" + combatName + cDesc + "|" + (ld == null ? "" : ld.name) + lDesc + "|" + spellLocked
+        String lifeName = ld == null ? "" : com.rtshop.growth.Promotion.displayName(p, je.life, com.rtshop.story.StoryText.t(p, ld.name));   // 4.3.1: 「장인 농부」
+        String key = mine + "|" + combatName + cDesc + "|" + lifeName + lDesc + "|" + spellLocked
                 + "|" + foodBonus + "|" + fr.enabled + "|" + fr.factor + "|" + fr.saturationFactor + "|" + foodItems
                 + "|" + mage + "|" + cfg.nonMagePower + "|" + cfg.nonMageCastTime + "|" + cfg.noStaffPower
                 + "|" + fr.chefMark + "|" + fr.chefBonus + "|" + fr.chefEffectTime + "|" + fr.modFactor + "|" + fr.modSaturationFactor + "|" + fr.modFoods;
@@ -485,7 +486,7 @@ public final class Jobs {
             SENT_MINE.put(p.getUUID(), key);
             if (p.connection != null) {
                 ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p),
-                        new com.rtshop.net.JobSyncPacket(mine, combatName, cDesc, ld == null ? "" : com.rtshop.story.StoryText.t(p, ld.name), lDesc, spellLocked,
+                        new com.rtshop.net.JobSyncPacket(mine, combatName, cDesc, lifeName, lDesc, spellLocked,
                                 foodBonus, fr.enabled, fr.factor, foodItems, mage, cfg.nonMagePower, cfg.nonMageCastTime, cfg.noStaffPower)
                                 .chef(fr.chefMark, fr.chefBonus, fr.chefEffectTime).saturation(fr.saturationFactor)
                                 .modFood(fr.modFactor, fr.modSaturationFactor, fr.modFoods));

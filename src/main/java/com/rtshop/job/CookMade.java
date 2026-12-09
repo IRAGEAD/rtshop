@@ -48,6 +48,8 @@ public final class CookMade {
 
     /** 음식에 붙는 표시: 만든 요리사의 이름. */
     public static final String TAG = "rtshop_chef";
+    /** 4.3.1 요리사 장인 「잔칫상」: Lv 30 요리사가 만든 음식 — 효과 시간 두 배 (rules/FoodScale). */
+    public static final String FEAST = "rtshop_feast";
     /** 요리 기구를 내는 모드 (그 블록을 오른쪽 클릭하면 앞뒤를 비교한다). */
     public static final Set<String> COOK_MODS = Set.of("kaleidoscope_cookery", "kaleidoscope_tavern", "farmersdelight", "farm_and_charm",
             "handson_delight", "candlelight", "brewinandchewin");
@@ -81,6 +83,18 @@ public final class CookMade {
         s.getOrCreateTag().putString(TAG, chef == null ? "" : chef);
     }
 
+    /** 4.3.1: 만든 사람이 요리사 장인 (Lv 30) 이면 「잔칫상」 표시도. */
+    private static void mark(ServerPlayer p, ItemStack s, String chef) {
+        boolean fresh = food(s) && !is(s);
+        mark(s, chef);
+        if (fresh && is(s) && com.rtshop.growth.LifeMastery.master(p, "cook")) s.getOrCreateTag().putBoolean(FEAST, true);
+    }
+
+    /** 잔칫상 음식인가 (Lv 30 요리사가 만든 것). */
+    public static boolean feast(ItemStack s) {
+        return is(s) && s.getTag().getBoolean(FEAST);
+    }
+
     // ------------------------------------------------------------------ 조합대 · 화로
 
     /**
@@ -90,7 +104,7 @@ public final class CookMade {
     public static void onMade(ServerPlayer p, ItemStack stack, boolean inHand) {
         if (!enabled() || !food(stack) || !isCook(p)) return;
         String name = p.getGameProfile().getName();
-        mark(stack, name);
+        mark(p, stack, name);
         if (!inHand) markInInventory(p, stack.getItem(), stack.getCount(), name);
     }
 
@@ -124,11 +138,11 @@ public final class CookMade {
         int take = Math.min(k, s.getCount());
         if (take <= 0) return 0;
         if (take == s.getCount()) {
-            mark(s, chef);
+            mark(p, s, chef);
             return take;
         }
         ItemStack part = s.copyWithCount(take);
-        mark(part, chef);
+        mark(p, part, chef);
         if (carried) {
             // 커서의 더미는 나누지 않고 가방에 넣을 수 있을 때만
             if (!p.getInventory().add(part.copy())) return 0;
@@ -285,8 +299,11 @@ public final class CookMade {
         String who = chef(s);
         double bonus = com.rtshop.rules.FoodScale.clientChefBonus, time = com.rtshop.rules.FoodScale.clientChefTime;
         if (!com.rtshop.rules.FoodScale.clientChefMark) return;
+        boolean feast = feast(s);
+        if (feast) time = Math.max(time, com.rtshop.growth.LifeMastery.FEAST_TIME);   // 4.3.1 「잔칫상」
         tip.add(Component.translatable("rtshop.chef.made_by", who.isEmpty() ? "?" : who).withStyle(ChatFormatting.GOLD));
         tip.add(Component.translatable("rtshop.chef.bonus", Math.round(bonus * 100), trim(time)).withStyle(ChatFormatting.YELLOW));
+        if (feast) tip.add(Component.translatable("rtshop.chef.feast").withStyle(ChatFormatting.LIGHT_PURPLE));
     }
 
     private static String trim(double v) {
