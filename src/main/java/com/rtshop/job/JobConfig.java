@@ -426,6 +426,8 @@ public final class JobConfig {
         pros.forEach(s -> out.add("+" + s));
         cons.forEach(s -> out.add("-" + s));
         d.notes.forEach(s -> out.add(" " + com.rtshop.story.StoryText.t(p, s)));
+        String master = com.rtshop.growth.LifeMastery.describe(d.id, en);   // 4.3.1: 생활 직업 Lv 30 의 끝 솜씨
+        if (!master.isEmpty()) out.add(" " + master);
         return out;
     }
 

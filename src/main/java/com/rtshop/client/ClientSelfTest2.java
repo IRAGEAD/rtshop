@@ -5002,4 +5002,42 @@ final class ClientSelfTest2 {
             waitTicks(5);
         });
     }
+
+    // 4.3.1: 생활 직업 Lv 30 「장인」 — 직업 화면 · 가방의 직업 딱지에 「장인 농부」 와 끝 솜씨 「풍년의 낫」
+    private static volatile String[] jobs431Before = {"", ""};
+    private static volatile int farmer431Before = 1;
+
+    static {
+        add(mc -> {
+            mc.setScreen(null);
+            onServer(mc, sp -> {
+                com.rtshop.job.JobData.Entry e = com.rtshop.job.Jobs.entry(sp);
+                jobs431Before = new String[]{e.combat, e.life};
+                farmer431Before = com.rtshop.growth.Growth.level(sp, "farmer");
+                job410(sp, "life", "farmer");
+                com.rtshop.growth.Growth.setLevel(sp, "farmer", com.rtshop.growth.Growth.MAX_LEVEL);
+                com.rtshop.growth.Growth.sync(sp);
+                com.rtshop.job.Jobs.open(sp, -1);
+            });
+            waitTicks(15);
+        });
+        add(mc -> {
+            JobScreen js = mc.screen instanceof JobScreen x ? x : null;
+            if (js != null) js.selectForTest("life", "farmer");
+            String life = com.rtshop.job.ClientJobCache.life;
+            check("4.3.1 a Lv 30 farmer is a Master: the bag's job badge names the life job 'Master' (장인 농부)", life.contains("장인") || life.contains("Master"), life);
+            waitTicks(3);
+        });
+        add(mc -> {
+            shot(mc, "431_master_farmer");
+            mc.setScreen(null);
+            onServer(mc, sp -> {
+                com.rtshop.growth.Growth.setLevel(sp, "farmer", farmer431Before);
+                job410(sp, "combat", jobs431Before[0]);
+                job410(sp, "life", jobs431Before[1]);
+                com.rtshop.growth.Growth.sync(sp);
+            });
+            waitTicks(5);
+        });
+    }
 }

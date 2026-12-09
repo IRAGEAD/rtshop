@@ -89,7 +89,8 @@ public final class Promotion {
 
     /** 4.2.1: 화면에 쓰는 직업 이름 — 전직했으면 「블레이드 (검사)」, 아니면 원래 이름 그대로 (직업 화면 · 가방의 직업 딱지 · 스킬 트리). */
     public static String displayName(ServerPlayer p, String job, String base) {
-        if (p == null || job == null || !combat(job)) return base;
+        if (p == null || job == null) return base;
+        if (!combat(job)) return LifeMastery.displayName(p, job, base);   // 4.3.1: 생활 직업 Lv 30 = 「장인 농부」
         int s = stage(p, job);
         if (s <= 0) return base;
         String br = branch(p, job);
@@ -186,6 +187,7 @@ public final class Promotion {
         Growth.sync(p);
         send(p, view(p, job, true));
         com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.promo.done", title(p, job), POINTS[stage]).withStyle(net.minecraft.ChatFormatting.GOLD), false);
+        if (stage == 1) PromoBooks.give(p, job);   // 4.3.1: 1차 전직 = RPG 시리즈 주문서 하나
     }
 
     /** 시련 재료 (들어갈 때 하나를 가져감): 1차 = 2장 보스 재료, 2차 = 4장 보스 재료. 그 모드가 없으면 대신 다이아몬드 블록 · 네더라이트 주괴. */

@@ -106,6 +106,7 @@ public final class FoodScale {
         boolean chef = chefOn && com.rtshop.job.CookMade.is(stack);
         double bonus = chef ? chefBonus + Math.max(0, cook) : 0;
         double time = chef ? chefTime : 1;
+        if (chef && com.rtshop.job.CookMade.feast(stack)) time = Math.max(time, com.rtshop.growth.LifeMastery.FEAST_TIME);   // 4.3.1 「잔칫상」: 효과 시간 두 배
         int n0 = base.getNutrition();
         int n = nutrition(n0, staple, factor, bonus);
         // 3.90.1 (P-12): 양산 음식의 포만감은 허기 칸과 따로 — 원래 포만감(n0 × 계수 × 2)의 sat 배가 되도록 계수를 맞춘다 (요리사 보너스는 그 위에 같은 비율로)

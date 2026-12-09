@@ -2850,5 +2850,8 @@
   "item.rtshop.trial_wand_fire": "Trial Wand — Fire Bolt",
   "item.rtshop.trial_wand_ice": "Trial Wand — Ice Spear",
   "item.rtshop.trial_wand.tip": "Damage %s · trial mana %s",
-  "item.rtshop.trial_wand.tip2": "Only inside the Star Sage trial (gone afterwards)"
+  "item.rtshop.trial_wand.tip2": "Only inside the Star Sage trial (gone afterwards)",
+  "rtshop.promo.book": "✦ Promotion spell book: %s (%s) — equip it to cast that school's spells",
+  "rtshop.growth.master": "✦ %s — your capstone is unlocked! %s",
+  "rtshop.chef.feast": "✦ A master's feast — food effects last twice as long"
 }
