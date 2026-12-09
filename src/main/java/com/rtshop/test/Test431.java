@@ -123,8 +123,10 @@ final class Test431 {
             String ns = e.getValue()[0];
             String id = PromoBooks.bookId(e.getKey());
             found.append(e.getKey()).append('=').append(id.isEmpty() ? "-" : id).append(' ');
-            if (ModList.get().isLoaded(ns)) modsOk &= id.startsWith(ns + ":");
-            else modsOk &= id.isEmpty();
+            if (ModList.get().isLoaded(ns)) {
+                modsOk &= id.startsWith(ns + ":");
+                if (id.isEmpty()) found.append("(").append(ns).append(" books: ").append(PromoBooks.candidates(ns)).append(") ");
+            } else modsOk &= id.isEmpty();
         }
         SelfTest.check("4.3.1 each combat job's RPG Series spell book is found when its mod is here (Rogues & Warriors · Paladins · Archers · Wizards), and none without the mod",
                 modsOk, found.toString().trim());
