@@ -5042,7 +5042,7 @@ final class ClientSelfTest2 {
     }
     // ------------------------------------------------------------------ 4.4.0 화살의 모습 · 로켓 · 지뢰 · 꽂힌 화살 · 최초의 불꽃 1인칭 당김
 
-    private static volatile int ffFp440, burns440, bands440, tip441, drawSnd441, loops441, sun441;
+    private static volatile int ffFp440, burns440, bands440, tip441, drawSnd441, loops441, sun441, cap443, efBands443;
     private static volatile net.minecraft.client.CameraType cam440;
 
     private static void hold440(net.minecraft.server.level.ServerPlayer sp, ItemStack main) {
@@ -5113,6 +5113,7 @@ final class ClientSelfTest2 {
             ffFp440 = FirstFlameFx.firstPersonFxForTest;
             tip441 = FirstFlameFx.tipDrawnForTest;
             drawSnd441 = FirstFlameFx.drawSoundsForTest;
+            cap443 = FirstFlameFx.capturedForTest;
             mc.options.keyUse.setDown(true);   // 쓰기 단추를 누른 채로 (놓으면 바닐라가 곧바로 쏨)
             mc.gameMode.useItem(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND);
             waitTicks(24);
@@ -5126,11 +5127,24 @@ final class ClientSelfTest2 {
             boolean right = mc.options.mainHand().get() == net.minecraft.world.entity.HumanoidArm.RIGHT;
             boolean corner = (right ? tip.dot(side) > 0 : tip.dot(side) < 0) && tip.dot(up) < 0;
             // 4.4.1 (사용자 12-09 18:5x 답 「라 · 빛나는 화살촉」): 1인칭에서는 화살촉만 흰 금빛으로 달아오르고 (조준점 오른쪽 아래의 작은 빛) 불티가 흘러내림
+            // 4.4.3 (사용자 12-10 06:25 「진행」): 그 자리는 실제로 그려진 활 그림의 화살촉에서 잼 — 바닐라 1인칭이면 화면 시험으로 맞춘 자리와 같아야 하고,
+            // 에픽 파이트가 1인칭 몸 (팔과 활) 을 그리면 그 활의 화살촉 (화면 안)
+            boolean ef443 = net.minecraftforge.fml.ModList.get().isLoaded("epicfight");
+            boolean captured443 = FirstFlameFx.capturedForTest > cap443;
+            double calX443 = FirstFlameFx.tipFracX(mc.getWindow().getHeight() > 0 ? mc.getWindow().getWidth() / (double) mc.getWindow().getHeight() : 16.0 / 9.0, 2),
+                    calY443 = -FirstFlameFx.TIP_VY / Math.tan(Math.toRadians(35.0));
+            double[] at443 = FirstFlameFx.capturedAtForTest();
+            boolean placed443 = ef443 ? Math.abs(at443[0]) <= 1.0 && Math.abs(at443[1]) <= 1.0
+                    : Math.abs(at443[0] - (right ? calX443 : -calX443)) < 0.2 && Math.abs(at443[1] - calY443) < 0.2;
             check("4.4.1 drawing the First Flame in first person lights only the arrowhead (a small glow on the bow's arrowhead, right of the crosshair, a four-point flare at full draw) "
-                            + "with sparks dripping from it, and the solar draw sound plays",
-                    FirstFlameFx.firstPersonFxForTest > ffFp440 && ang > 15 && ang < 45 && corner && FirstFlameFx.tipDrawnForTest > tip441 && FirstFlameFx.drawSoundsForTest > drawSnd441,
+                            + "with sparks dripping from it, and the solar draw sound plays; 4.4.3 the glow sits on the arrowhead of the bow actually drawn "
+                            + (ef443 ? "(Epic Fight draws the first-person arm and bow — measured from that bow, on screen)" : "(vanilla first person — the measured spot matches the screen-tested one)"),
+                    FirstFlameFx.firstPersonFxForTest > ffFp440 && (ef443 || ang > 15 && ang < 45 && corner) && FirstFlameFx.tipDrawnForTest > tip441
+                            && FirstFlameFx.drawSoundsForTest > drawSnd441 && captured443 && placed443,
                     (FirstFlameFx.firstPersonFxForTest - ffFp440) + String.format(" · %.1f° off the crosshair", ang) + " · corner " + corner + " · tip drawn "
-                            + (FirstFlameFx.tipDrawnForTest - tip441) + " · draw sound " + (FirstFlameFx.drawSoundsForTest - drawSnd441));
+                            + (FirstFlameFx.tipDrawnForTest - tip441) + " · draw sound " + (FirstFlameFx.drawSoundsForTest - drawSnd441)
+                            + " · measured " + (FirstFlameFx.capturedForTest - cap443) + " " + FirstFlameFx.capturedWhereForTest
+                            + String.format(" · vanilla spot (%.3f, %.3f)", right ? calX443 : -calX443, calY443) + (ef443 ? " · epic fight" : ""));
             shot(mc, "441_first_flame_tip");
             mc.options.keyUse.setDown(false);
             mc.player.stopUsingItem();
@@ -5188,17 +5202,22 @@ final class ClientSelfTest2 {
                 }
             });
             bands440 = ArrowLooks.bandsForTest;
+            efBands443 = ArrowLooks.efBandsForTest;
             waitTicks(8);
         });
         add(mc -> {
             int[] k = ArrowLooks.stuckForTest(mc.player.getId());
-            // 에픽 파이트가 있으면 사람 몸은 그 모드의 모델이 그린다 — 그 모델은 몸에 꽂힌 화살 (바닐라 것도) 을 그리지 않아 색 띠도 그려지지 않음 (모드팩 시험에서 확인)
+            // 4.4.3 (사용자 12-10 06:25 「진행」): 에픽 파이트가 사람 몸을 그리면 꽂힌 화살도 그 모델의 뼈대를 따라 그 모드가 그림 — 그 화살마다 같은 색 띠를 두름.
+            // 그 모드 설정의 「꽂힌 화살 최대 수」 가 0 이면 꽂힌 화살 자체를 그리지 않으므로 띠도 없음 (그때는 자료가 닿는지만 봄)
             boolean ef440 = net.minecraftforge.fml.ModList.get().isLoaded("epicfight"), drawn440 = ArrowLooks.bandsForTest > bands440;
-            check(ef440 ? "4.4.0 arrows stuck in a player: with Epic Fight drawing the body, stuck arrows (vanilla ones too) are not drawn on it, so neither are the bands — "
-                            + "the band data still reaches the screen (bands show wherever the vanilla body is drawn)"
+            int efMax443 = ArrowLooks.efMaxStuckForTest(), efDrawn443 = ArrowLooks.efBandsForTest - efBands443;
+            boolean efShows443 = ef440 && efMax443 > 0;
+            check(ef440 ? "4.4.0 arrows stuck in a player wear a band in their effect arrow's color; 4.4.3 with Epic Fight drawing the body, the bands follow the arrows Epic Fight draws on it "
+                            + (efShows443 ? "(rocket · mine · scatter, seen from the front)" : "(its setting draws no stuck arrows here, so only the band data is checked)")
                             : "4.4.0 arrows stuck in a player wear a band in their effect arrow's color (here rocket · mine · scatter, seen from the front)",
-                    k != null && k.length == 3 && (drawn440 || ef440), (k == null ? "none" : java.util.Arrays.toString(k)) + " · drawn " + (ArrowLooks.bandsForTest - bands440)
-                            + (ef440 ? " · epic fight" : ""));
+                    k != null && k.length == 3 && (ef440 ? !efShows443 || efDrawn443 > 0 : drawn440),
+                    (k == null ? "none" : java.util.Arrays.toString(k)) + " · drawn " + (ArrowLooks.bandsForTest - bands440)
+                            + (ef440 ? " · epic fight bands " + efDrawn443 + " · its max stuck arrows " + efMax443 + " · arrows " + mc.player.getArrowCount() : ""));
             shot(mc, "440_stuck_bands");
             mc.options.setCameraType(cam440 == null ? net.minecraft.client.CameraType.FIRST_PERSON : cam440);
             onServer(mc, sp -> {

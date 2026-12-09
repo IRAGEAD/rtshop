@@ -15,7 +15,10 @@
     "PartyGlowMixin",
     "PartyGlowEarlyMixin",
     "PartyGlowColorMixin",
-    "NightfallJceCameraMixin"
+    "NightfallJceCameraMixin",
+    "FirstFlameTipMixin",
+    "EfStuckBandMixin",
+    "EfStuckResetMixin"
   ],
   "injectors": {
     "defaultRequire": 0

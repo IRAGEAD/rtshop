@@ -114,7 +114,7 @@ public final class ArrowLooks {
         }
 
         /** ArrowLayer.renderStuckItem + ArrowRenderer 의 돌림 · 줄임을 그대로 따라 화살 좌표 (x −12 ~ 4, 머리가 +x) 에서 x −7.6 ~ −5.6 자리에 띠. */
-        private static void band(PoseStack pose, MultiBufferSource buffers, int light, int rgb, float x, float y, float z) {
+        static void band(PoseStack pose, MultiBufferSource buffers, int light, int rgb, float x, float y, float z) {
             float h = Mth.sqrt(x * x + z * z);
             float yRot = (float) (Math.atan2(x, z) * (180F / Math.PI)), xRot = (float) (Math.atan2(y, h) * (180F / Math.PI));
             pose.pushPose();
@@ -144,6 +144,45 @@ public final class ArrowLooks {
                             .overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, q[12], q[13], q[14]).endVertex();
                 }
             }
+        }
+    }
+
+    // ------------------------------------------------------------------ 4.4.3 에픽 파이트가 몸을 그릴 때
+
+    private static int efIndex, efEntity = Integer.MIN_VALUE;
+    /** 점검용: 에픽 파이트의 꽂힌 화살에 두른 띠 수. */
+    public static volatile int efBandsForTest;
+
+    /** 한 사람의 꽂힌 화살을 그리기 시작함 (mixin EfStuckResetMixin). */
+    public static void efReset() {
+        efIndex = 0;
+        efEntity = Integer.MIN_VALUE;
+    }
+
+    /**
+     * 에픽 파이트의 PatchedArrowLayer 가 j 번째 꽂힌 화살을 그리기 직전 (mixin EfStuckBandMixin) — 자리 · 방향은 이미 정해져 있고 (그 모델의 뼈대), (x, y, z) 는
+     * 바닐라 ArrowLayer 와 같은 뜻 (화살의 방향) 이라 바닐라 때와 같은 띠를 그대로 두른다. 차례는 바닐라와 같은 j (몇 번째 화살인지 — STUCK 의 차례).
+     */
+    public static void efBand(PoseStack pose, MultiBufferSource buffers, int light, net.minecraft.world.entity.Entity e, float x, float y, float z) {
+        if (e == null) return;
+        if (e.getId() != efEntity) {
+            efEntity = e.getId();
+            efIndex = 0;
+        }
+        int j = efIndex++;
+        int[] kinds = STUCK.get(e.getId());
+        if (kinds == null || j >= kinds.length || kinds[j] < 0) return;
+        Bands.band(pose, buffers, light, ArrowKind.byIndex(kinds[j]).color, x, y, z);
+        bandsForTest++;
+        efBandsForTest++;
+    }
+
+    /** 점검용: 에픽 파이트가 그리는 꽂힌 화살의 최대 수 (설정 — 0 이면 꽂힌 화살을 아예 그리지 않음), 없으면 −1. */
+    public static int efMaxStuckForTest() {
+        try {
+            return Class.forName("yesman.epicfight.config.ClientConfig").getField("maxStuckProjectiles").getInt(null);
+        } catch (Throwable t) {
+            return -1;
         }
     }
 

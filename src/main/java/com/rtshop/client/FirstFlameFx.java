@@ -11,6 +11,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
@@ -18,6 +19,7 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.joml.Vector3f;
+import org.joml.Vector4f;
 
 /**
  * 4.0.0 최초의 불꽃의 화면 쪽 연출 (15:31 「매우 특별한 설정과 위력을 지닌 만큼 이펙트를 특별하게」):
@@ -58,8 +60,26 @@ public final class FirstFlameFx {
     /** 점검용: 1인칭 연출 수 · 마지막 불티 자리 (눈에서). */
     public static volatile int firstPersonFxForTest;
     public static volatile Vec3 lastTipForTest = Vec3.ZERO;
+    /**
+     * 4.4.3 (사용자 12-10 06:25 「진행」): 실제로 그려진 활 그림에서 잰 화살촉 자리 (화면 NDC, −1 ~ 1, 위 +) — ItemRenderer 가 활을 그리기 직전 (mixin FirstFlameTipMixin)
+     * 그 그림의 화살촉 칸을 지금 그리기 행렬로 화면에 옮겨 잼. 다른 모드 (모드팩의 에픽 파이트 1인칭 몸 — 팔이 보이고 활이 화면 오른쪽 끝) 가 1인칭 활을 바꿔 그려도
+     * 빛 · 불티가 그 화살촉에서 나옴. 이 장면 (frame) 에 잰 것이 없으면 바닐라 1인칭에 맞춘 자리 (TIP_VX · TIP_VY) 를 씀.
+     */
+    private static volatile float capX, capY;
+    private static volatile int capFrame = -10, capRank;
+    private static int frame;
+    /** 바닐라 활 그림 bow_pulling_0 · 1 · 2 의 화살촉 (흰 회색 세 칸의 가운데 — 그림 칸, 왼쪽 위 0). */
+    static final float[][] TIP_PIXEL = {{1.83F, 1.17F}, {2.83F, 2.17F}, {3.83F, 3.17F}};
+    /** 점검용: 활 그림에서 화살촉 자리를 잰 횟수 · 마지막으로 잰 자리 (NDC) · 그때의 그리기 맥락. */
+    public static volatile int capturedForTest;
+    public static volatile String capturedWhereForTest = "";
     /** 점검용. */
     public static volatile int drawFxForTest, flashesForTest;
+
+    /** 점검용: 마지막으로 잰 화살촉 자리 (NDC x, y). */
+    public static double[] capturedAtForTest() {
+        return new double[]{capX, capY};
+    }
 
     public static void flash(float strength) {
         flashAt = Util.getMillis();
@@ -70,6 +90,7 @@ public final class FirstFlameFx {
     /** 맞은 자리 둘레: 0.7초 동안 화면 가장자리에 금빛 (가운데는 맑게). 4.4.1: 1인칭으로 당기는 동안 화살촉의 빛 (renderTip). */
     public static void render(GuiGraphics g, int sw, int sh) {
         renderTip(g, sw, sh);
+        frame++;   // 다음 장면에 잴 것과 구분 (그리기 순서: 세상 · 손 (여기서 잼) → 화면 표시 (여기))
         float t = (Util.getMillis() - flashAt) / 700F;
         if (t < 0F || t >= 1F) return;
         float a = (t < 0.15F ? t / 0.15F : 1F - (t - 0.15F) / 0.85F) * 0.55F * flashStrength;
@@ -97,6 +118,10 @@ public final class FirstFlameFx {
         float pw = Math.max(0F, Math.min(1F, tipPower));
         double aspect = sw / (double) sh;
         float cx = sw / 2F + (tipRight ? 1 : -1) * (float) tipFracX(aspect, tipStage) * sw / 2F, cy = sh / 2F + (float) (TIP_VY / HAND_TAN) * sh / 2F;
+        if (capFrame == frame) {   // 4.4.3: 이 장면에 실제로 그려진 활에서 잰 자리
+            cx = (capX + 1F) / 2F * sw;
+            cy = (1F - capY) / 2F * sh;
+        }
         int d = Math.max(3, Math.round(sh * (0.02F + 0.022F * pw)));
         try {
             com.mojang.blaze3d.systems.RenderSystem.enableBlend();
@@ -115,6 +140,40 @@ public final class FirstFlameFx {
             com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
             com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
         }
+    }
+
+    /**
+     * 4.4.3: ItemRenderer.render 의 처음 (mixin FirstFlameTipMixin) — 내가 1인칭으로 최초의 불꽃을 당기는 활을 그리려 할 때, 그 그림의 화살촉 칸이 화면 어디에 그려질지 잼.
+     * 1인칭 맥락 (바닐라 손) 을 먼저, 없으면 3인칭 손 맥락 (에픽 파이트의 1인칭 몸은 손에 든 것을 3인칭 손으로 그림).
+     */
+    public static void captureItem(ItemStack stack, ItemDisplayContext ctx, boolean leftHand, com.mojang.blaze3d.vertex.PoseStack pose,
+                                   net.minecraft.client.resources.model.BakedModel model) {
+        Minecraft mc = Minecraft.getInstance();
+        Player p = mc.player;
+        if (p == null || stack == null || stack.isEmpty() || !p.isUsingItem() || stack != p.getUseItem() || !(stack.getItem() instanceof BowItem)) return;
+        if (p.tickCount < tipTick || p.tickCount - tipTick > 2 || !mc.options.getCameraType().isFirstPerson()) return;
+        int rank = ctx.firstPerson() ? 2 : ctx == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND || ctx == ItemDisplayContext.THIRD_PERSON_LEFT_HAND ? 1 : 0;
+        if (rank == 0 || capFrame == frame && capRank > rank) return;
+        com.mojang.blaze3d.vertex.PoseStack tmp = new com.mojang.blaze3d.vertex.PoseStack();
+        tmp.last().pose().set(pose.last().pose());
+        tmp.last().normal().set(pose.last().normal());
+        model.applyTransform(ctx, tmp, leftHand);
+        tmp.translate(-0.5F, -0.5F, -0.5F);
+        float pull = p.getTicksUsingItem() / 20F;
+        float[] px = TIP_PIXEL[pull >= 0.9F ? 2 : pull >= 0.65F ? 1 : 0];
+        Vector4f v = new Vector4f(px[0] / 16F, 1F - px[1] / 16F, 0.5F, 1F);
+        tmp.last().pose().transform(v);
+        com.mojang.blaze3d.systems.RenderSystem.getModelViewMatrix().transform(v);
+        com.mojang.blaze3d.systems.RenderSystem.getProjectionMatrix().transform(v);
+        if (v.w() <= 1.0E-4F) return;
+        float x = v.x() / v.w(), y = v.y() / v.w();
+        if (!Float.isFinite(x) || !Float.isFinite(y) || Math.abs(x) > 1.3F || Math.abs(y) > 1.3F) return;   // 화면 밖 (그림자 그리기 같은 다른 시점) 은 버림
+        capX = x;
+        capY = y;
+        capFrame = frame;
+        capRank = rank;
+        capturedForTest++;
+        capturedWhereForTest = ctx.name().toLowerCase() + String.format(" (%.3f, %.3f)", capX, capY);
     }
 
     @SubscribeEvent
@@ -165,10 +224,16 @@ public final class FirstFlameFx {
             double tanHalf = Math.tan(Math.toRadians(Math.max(20.0, Math.min(150.0, fov)) / 2.0));
             double aspect = mc.getWindow().getHeight() > 0 ? mc.getWindow().getWidth() / (double) mc.getWindow().getHeight() : 16.0 / 9.0;
             Vec3 up = side.cross(look).normalize();
-            int stage = power >= 0.9F ? 2 : power >= 0.65F ? 1 : 0;
-            double fx = tipFracX(aspect, stage), fy = TIP_VY / HAND_TAN;   // 화면의 자리 (가운데에서 반 폭의 몇 할)
+            // 활 그림의 단계 (바닐라 「pull」 = 당긴 틱 / 20 — 0.65 · 0.9 에서 바뀜)
+            float pull = p.getTicksUsingItem() / 20F;
+            int stage = pull >= 0.9F ? 2 : pull >= 0.65F ? 1 : 0;
+            double fx = (right ? 1 : -1) * tipFracX(aspect, stage), fy = -TIP_VY / HAND_TAN;   // 화면의 자리 (가운데에서 반 폭 · 반 높이의 몇 할, 오른쪽 · 위 +)
+            if (frame - capFrame <= 3) {   // 4.4.3: 실제로 그려진 활에서 잰 자리
+                fx = capX;
+                fy = capY;
+            }
             // 세상의 불티도 같은 화면 자리에 — 세상은 활 당김으로 확대된 시야라 그 시야로 되짚음
-            Vec3 tip = p.getEyePosition(1F).add(look.scale(d)).add(side.scale((right ? 1 : -1) * fx * d * tanHalf * aspect)).add(up.scale(-fy * d * tanHalf));
+            Vec3 tip = p.getEyePosition(1F).add(look.scale(d)).add(side.scale(fx * d * tanHalf * aspect)).add(up.scale(fy * d * tanHalf));
             tipStage = stage;
             int n = power >= 1F ? 2 : (p.tickCount % 2 == 0 ? 1 : 0);
             for (int i = 0; i < n; i++) {

@@ -223,6 +223,16 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 - **늘 지킬 규칙 (12-09 00:52 사용자)**: 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」 — 새 능력 · 화살 · 성장은 장마다의 보스 · 몹과 견주어 보고 넣는다
   (견주기: docs/balance_growth_1209.md). 수치를 바꾸는 것은 여전히 사용자가 고른 뒤에만.
+- **(12-10 아침) 4.4.3 — 에픽 파이트와 함께 보이는 화살** (작업 가지 v5-next95, 사용자 12-10 06:25 「진행해 주고, 나머지 작업도 이어서」 — docs/worklist.md). 시험은 4.4.0 의 색 띠 ·
+  4.4.1 의 화살촉 항목을 고쳐 씀 (화면 「440_stuck_bands · 441_first_flame_tip」). **꽂힌 화살의 띠**: 에픽 파이트 (모드팩 20.14.x) 는 사람 몸을 그릴 때 바닐라 층 대신
+  PatchedArrowLayer (PatchedStuckInBodyLayer — 엔티티 번호 난수로 뼈 · 자리 · 방향, 바닐라와 같은 뜻의 (x, y, z) 로 renderStuckItem) 가 꽂힌 화살을 그림 — mixin EfStuckResetMixin
+  (renderLayer 처음 → ArrowLooks.efReset) · EfStuckBandMixin (renderStuckItem 처음 → ArrowLooks.efBand: j 번째 화살에 STUCK[j] 색으로 Bands.band 그대로). 둘 다 @Pseudo · require 0
+  (에픽 파이트가 없으면 붙지 않음). 그 모드 설정 ClientConfig.maxStuckProjectiles 가 0 이면 화살도 띠도 없음 (시험은 그 값을 적음). **1인칭 화살촉**: mixin FirstFlameTipMixin
+  (ItemRenderer 의 render(ItemStack, ItemDisplayContext, boolean, PoseStack, MultiBufferSource, int, int, BakedModel) 처음 — 이름 대신 모양으로 고름, refmap 없음) →
+  FirstFlameFx.captureItem: 내가 1인칭으로 당기는 활 (getUseItem 과 같은 것) 이면 그 모델의 applyTransform · (−0.5) 뒤 바닐라 활 그림의 화살촉 칸 (TIP_PIXEL — pulling_0/1/2 의 흰 회색 셋의
+  가운데) 을 지금 그리기 행렬 (pose → RenderSystem 모델뷰 → 투영) 로 화면 NDC 에 옮겨 잼. 1인칭 맥락 (바닐라 손) 을 3인칭 손 맥락 (에픽 파이트의 1인칭 몸) 보다 먼저, 화면 밖 (|NDC| > 1.3) 은 버림.
+  renderTip 은 이 장면에 잰 것을, 불티 (틱) 는 3장면 안에 잰 것을 쓰고, 없으면 예전 바닐라 자리 (TIP_VX · TIP_VY). 시험: 바닐라는 잰 자리가 예전 자리와 0.2 안, 에픽 파이트는 화면 안.
+  결과: (CI 뒤에 적음)
 - **(12-09 저녁) 4.4.2 — 직업 시련 공간 넷** (작업 가지 v5-next93, 시험 Test442 · Test430 arena · 화면 「442_<forge|gate|forest|observatory>_<south|north>」). 고르신 것: 넷 모두 시안 「가」
   (docs/design/t5 · tools/gen_trial_space_mock.py, docs/worklist.md 12-09 17:04 · 17:32 — 다시 묻지 마). growth/TrialArena: Theme (FORGE · GATE · FOREST · OBSERVATORY — TrialKind.theme(),
   build 는 기본 메서드). 세우기 = clear (반지름 22.5 · 높이 −14 ~ 18 통을 비움 — 옛 수련장 TrialRoom.build 도 먼저) → 마당 · 둘레 · 벽 (4.3.0 그대로: 반지름 12.5 바닥, 12.5 ~ 13.5 둘레 위 높이 4 의 BARRIER,
