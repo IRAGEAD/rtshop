@@ -22,6 +22,8 @@ import org.joml.Vector3f;
  */
 public class FirstFlameArrow extends AbstractArrow {
     private String flameId = "";
+    /** 4.4.0: 이번에 친 그대로의 피해 (FirstFlame.onAttack 이 적음 — 낙인 · 파문의 바탕). */
+    public float rawHit;
     private boolean done;
     private int flight;
     private static final DustParticleOptions GOLD = new DustParticleOptions(new Vector3f(1.0F, 0.84F, 0.4F), 1.3F);
@@ -81,15 +83,18 @@ public class FirstFlameArrow extends AbstractArrow {
         double mul = FirstFlame.DAMAGE_MUL;
         if (target instanceof LivingEntity le && le.getMobType() == MobType.UNDEAD) mul *= FirstFlame.UNDEAD_MUL;
         float before = target instanceof LivingEntity le0 ? le0.getHealth() + le0.getAbsorptionAmount() : 0F;
+        rawHit = 0F;
         setBaseDamage(keep * mul);
+        double speed = getDeltaMovement().length();
         super.onHitEntity(r);
         setBaseDamage(keep);
+        float hit = rawHit > 0F ? rawHit : (float) Math.ceil(speed * keep * mul);
         if (level().isClientSide || !(level() instanceof ServerLevel sl)) return;
         boolean landed = target instanceof LivingEntity le1 ? !le1.isAlive() || le1.getHealth() + le1.getAbsorptionAmount() < before : isRemoved();
         Vec3 at = target.position().add(0, target.getBbHeight() * 0.5, 0);
         if (landed) {
-            if (target instanceof LivingEntity le && le.isAlive() && !EffectArrow.spared(sl, le, getOwner())) FirstFlame.brand(le, getOwner(), this);
-            FirstFlame.ripple(sl, target.position(), this, getOwner(), target);
+            if (target instanceof LivingEntity le && le.isAlive() && !EffectArrow.spared(sl, le, getOwner())) FirstFlame.brand(le, getOwner(), this, FirstFlame.brandPerSecond(hit));
+            FirstFlame.ripple(sl, target.position(), this, getOwner(), target, FirstFlame.rippleDamage(hit));
             FirstFlame.impactFx(sl, target.position());
         }
         // 막혀서 튕겨 나왔으면 (방패 · 엔더맨) 그대로 날다가 돌아간다 — 다만 바닐라가 멈춘 화살을 지웠으면 지금 돌아간다
@@ -101,7 +106,7 @@ public class FirstFlameArrow extends AbstractArrow {
         super.onHitBlock(r);
         if (level().isClientSide || done || !(level() instanceof ServerLevel sl)) return;
         Vec3 at = r.getLocation();
-        FirstFlame.ripple(sl, at, this, getOwner(), null);
+        FirstFlame.ripple(sl, at, this, getOwner(), null, FirstFlame.RIPPLE_DAMAGE);
         FirstFlame.impactFx(sl, at);
         homeFrom(at);
     }

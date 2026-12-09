@@ -71,6 +71,9 @@ public final class ArrowLooks {
     }
 
     /** 시험용. */
+    /** 점검용: 띠를 그린 횟수. */
+    public static volatile int bandsForTest;
+
     public static int[] stuckForTest(int id) {
         return STUCK.get(id);
     }
@@ -94,6 +97,7 @@ public final class ArrowLooks {
             int n = player.getArrowCount();
             int[] kinds = STUCK.get(player.getId());
             if (n <= 0 || kinds == null) return;
+            bandsForTest++;
             RandomSource random = RandomSource.create(player.getId());
             for (int j = 0; j < n; j++) {
                 pose.pushPose();

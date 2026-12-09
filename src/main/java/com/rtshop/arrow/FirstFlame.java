@@ -67,8 +67,24 @@ public final class FirstFlame {
     public static final double DAMAGE_MUL = 3.0, UNDEAD_MUL = 1.5;
     public static final int BRAND_TICKS = 100;
     public static final float BRAND_DAMAGE = 3.0F;
+    /**
+     * 4.4.0 (사용자 12-09 18:09 「성능도 재검토」 → 답 「나 · 낙인 · 파문이 피해를 따라감」): 맞힘 ×3 은 그대로, 낙인 = 맞힌 피해의 25% 를 5초에 나눠
+     * (초당 5%, 적어도 초당 BRAND_DAMAGE), 파문 = 맞힌 피해의 30% (적어도 RIPPLE_DAMAGE). 맞힌 피해 = 화살이 친 그대로의 값 (치명 포함, 강화 · 직업 보정 앞 —
+     * 낙인 · 파문도 이 화살이 주는 피해라 같은 보정을 받으므로, 결국 보정 뒤 맞힌 피해의 25% · 30%).
+     */
+    public static final double BRAND_SHARE = 0.25, RIPPLE_SHARE = 0.30;
     public static final double RIPPLE_RADIUS = 3.0;
     public static final float RIPPLE_DAMAGE = 8.0F;
+
+    /** 맞힌 피해 hit 에서 낙인의 초당 피해 (적어도 BRAND_DAMAGE). */
+    public static float brandPerSecond(float hit) {
+        return Math.max(BRAND_DAMAGE, (float) (hit * BRAND_SHARE / (BRAND_TICKS / 20.0)));
+    }
+
+    /** 맞힌 피해 hit 에서 파문의 피해 (적어도 RIPPLE_DAMAGE). */
+    public static float rippleDamage(float hit) {
+        return Math.max(RIPPLE_DAMAGE, (float) (hit * RIPPLE_SHARE));
+    }
     public static final int COOLDOWN = 200, RETURN_AFTER = 60;
     /** 아이템의 표식 (주인 · 번호) · 사람의 기록 (지금 번호 · 날아가 있는 동안의 게임 시간). */
     static final String TAG = "rtshop_ff", K_OWNER = "o", K_ID = "id", DATA = "rtshop_ff", K_OUT = "out";
@@ -298,16 +314,19 @@ public final class FirstFlame {
         Entity owner;
         Entity arrow;
         int left;
+        float dmg = BRAND_DAMAGE;
     }
 
     private static final List<Brand> BRANDS = new ArrayList<>();
 
-    static void brand(LivingEntity target, Entity owner, Entity arrow) {
+    static void brand(LivingEntity target, Entity owner, Entity arrow, float perSecond) {
         synchronized (BRANDS) {
             for (Brand b : BRANDS) {
                 if (b.target == target) {
-                    b.left = BRAND_TICKS;   // 다시 맞으면 처음부터 (겹치지 않음)
+                    b.left = BRAND_TICKS;   // 다시 맞으면 처음부터 (겹치지 않음 — 더 센 쪽으로)
                     b.owner = owner;
+                    b.arrow = arrow;
+                    b.dmg = Math.max(b.dmg, perSecond);
                     return;
                 }
             }
@@ -317,6 +336,7 @@ public final class FirstFlame {
             b.owner = owner;
             b.arrow = arrow;
             b.left = BRAND_TICKS;
+            b.dmg = perSecond;
             BRANDS.add(b);
         }
     }
@@ -362,7 +382,7 @@ public final class FirstFlame {
                 }
                 if (b.left % 20 == 0) {
                     t.invulnerableTime = 0;
-                    t.hurt(source(sl, b.arrow, b.owner), BRAND_DAMAGE);
+                    t.hurt(source(sl, b.arrow, b.owner), b.dmg);
                     sl.sendParticles(ParticleTypes.END_ROD, t.getX(), t.getY() + t.getBbHeight() * 0.6, t.getZ(), 4, 0.2, 0.3, 0.2, 0.03);
                 }
             }
@@ -391,13 +411,13 @@ public final class FirstFlame {
 
     // ------------------------------------------------------------------ 파문 · 맞은 자리의 연출
 
-    /** 맞은 자리 둘레 3칸에 피해 8 (바로 맞은 것 · 나 · 파티 · 우리 펫 · 갑옷 거치대는 빼고). 맞은 수. */
-    static int ripple(ServerLevel sl, Vec3 at, Entity arrow, Entity owner, Entity direct) {
+    /** 맞은 자리 둘레 3칸에 피해 dmg (4.4.0: 맞힌 피해의 30%, 적어도 8 — 바로 맞은 것 · 나 · 파티 · 우리 펫 · 갑옷 거치대는 빼고). 맞은 수. */
+    static int ripple(ServerLevel sl, Vec3 at, Entity arrow, Entity owner, Entity direct, float dmg) {
         int n = 0;
         DamageSource src = source(sl, arrow, owner);
         for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(RIPPLE_RADIUS))) {
             if (e == direct || !e.isAlive() || e.distanceToSqr(at) > RIPPLE_RADIUS * RIPPLE_RADIUS + 1.0 || EffectArrow.spared(sl, e, owner)) continue;
-            if (e.hurt(src, RIPPLE_DAMAGE)) {
+            if (e.hurt(src, dmg)) {
                 Vec3 d = e.position().subtract(at);
                 double len = Math.max(0.3, d.horizontalDistance());
                 e.push(d.x / len * 0.4, 0.2, d.z / len * 0.4);
@@ -460,6 +480,20 @@ public final class FirstFlame {
             if (valid(p, s)) p.getInventory().add(s.copy());
             Notice.send(p, Component.translatable("rtshop.firstflame.no_drop").withStyle(ChatFormatting.GOLD), true);
         }
+    }
+
+    /** 4.4.0: 이 화살이 친 그대로의 피해 (치명 포함 · 강화 · 직업 · 보스 보정 앞) 를 화살에 적는다 — 낙인 · 파문의 바탕. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onAttack(net.minecraftforge.event.entity.living.LivingAttackEvent e) {
+        try {
+            onAttack$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("FirstFlame.onAttack", rtshop$t);
+        }
+    }
+
+    private static void onAttack$safe(net.minecraftforge.event.entity.living.LivingAttackEvent e) {
+        if (e.getSource().getDirectEntity() instanceof FirstFlameArrow a && e.getSource().is(net.minecraft.world.damagesource.DamageTypes.ARROW)) a.rawHit = e.getAmount();
     }
 
     /** 어떤 길로든 땅에 떨어지려는 불꽃 화살(쓰러짐 · 부서진 상자 …)은 떨어지지 않는다 — 주인의 손에는 곧 다시 들린다. */

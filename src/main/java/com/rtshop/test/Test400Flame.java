@@ -314,8 +314,23 @@ final class Test400Flame {
         float brand = afterHit - blaze.getHealth(), pigBrand = pigBefore - pigB.getHealth();
         FirstFlame.tickForTest(100);
         boolean over = !FirstFlame.brandedForTest(blaze);
-        SelfTest.check("4.0.0 First Flame's brand burns 3 every second for 5 s — even a fire-immune blaze — and then ends",
+        SelfTest.check("4.0.0 First Flame's brand burns 3 every second for 5 s (at least — more after a big hit since 4.4.0) — even a fire-immune blaze — and then ends",
                 branded && Math.abs(brand - 3F) < 0.01F && Math.abs(pigBrand - 3F) < 0.01F && over, branded + " · blaze " + brand + " · pig " + pigBrand + " · ended " + over);
+        // 4.4.0 (사용자 12-09 18:09 「성능도 재검토」 → 답 「나」): 낙인 · 파문이 맞힌 피해를 따라 — 맞힌 피해 120 이면 파문 36 (30%) · 낙인 초당 6 (5초에 25%)
+        LivingEntity pigC = target(level, EntityType.PIG, X + 4, Y, Z + 17, spawned);
+        LivingEntity pigD = target(level, EntityType.PIG, X + 5.5, Y, Z + 17, spawned);
+        FirstFlameArrow strong = new FirstFlameArrow(level, p, id);
+        strong.setBaseDamage(20.0);   // 2 칸/틱 × 20 × 3 = 120
+        fly(level, strong, mid(pigC));
+        float hitC = 500 - pigC.getHealth(), rippleD = 500 - pigD.getHealth();
+        FirstFlame.tickForTest(20);
+        float brandC = 500 - pigC.getHealth() - hitC;
+        FirstFlame.tickForTest(100);
+        SelfTest.check("4.4.0 First Flame's brand and ripple follow the hit: 25 % of it over the 5 s brand (at least 3 a second) and 30 % for the ripple (at least 8) — a 120 hit "
+                        + "brands 6 a second and ripples 36",
+                Math.abs(hitC - 120F) < 0.01F && Math.abs(rippleD - 36F) < 0.01F && Math.abs(brandC - 6F) < 0.01F && FirstFlame.brandPerSecond(10F) == 3F
+                        && FirstFlame.rippleDamage(10F) == 8F && FirstFlame.BRAND_SHARE == 0.25 && FirstFlame.RIPPLE_SHARE == 0.30,
+                "hit " + hitC + " · ripple " + rippleD + " · brand " + brandC + "/s");
         // 언데드 ×1.5 더 (허스크: 조명 화살의 4.5 배)
         LivingEntity h1 = target(level, EntityType.HUSK, X, Y, Z + 20, spawned);
         LivingEntity h2 = target(level, EntityType.HUSK, X, Y, Z + 26, spawned);

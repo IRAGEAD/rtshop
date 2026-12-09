@@ -68,9 +68,9 @@ public final class ArrowEvents {
         if (src.getDirectEntity() instanceof EffectArrow ea && ea.kind() == ArrowKind.PIERCE) {
             amount = halfArmor(amount, (float) e.getArmorValue(), (float) e.getAttributeValue(Attributes.ARMOR_TOUGHNESS));
         }
-        // 4.4.0 로켓 추진: 빠를수록 방어를 덜 셈 (가장 빠를 때 25% 무시) · 보스에게는 × 0.75
+        // 4.4.0 로켓 추진: 힘이 오를수록 방어를 덜 셈 (가장 셀 때 35% 무시 — 사용자 12-09 18:21 답) · 보스에게는 × 0.75
         if (src.getDirectEntity() instanceof EffectArrow ea && ea.kind() == ArrowKind.ROCKET && ea.rocketState() != EffectArrow.ROCKET_NONE && !ea.isChild()) {
-            double ignore = ArrowKind.ROCKET_ARMOR_IGNORE * ea.rocketNormNow();
+            double ignore = ArrowKind.ROCKET_ARMOR_IGNORE * ea.rocketPowerNow();
             if (ignore > 0) amount = armorScaled(amount, (float) e.getArmorValue(), (float) e.getAttributeValue(Attributes.ARMOR_TOUGHNESS), (float) (1 - ignore));
             if (boss(e)) amount *= (float) ArrowKind.ROCKET_BOSS_MUL;
         }

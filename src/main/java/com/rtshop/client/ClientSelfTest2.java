@@ -5040,4 +5040,150 @@ final class ClientSelfTest2 {
             waitTicks(5);
         });
     }
+    // ------------------------------------------------------------------ 4.4.0 화살의 모습 · 로켓 · 지뢰 · 꽂힌 화살 · 최초의 불꽃 1인칭 당김
+
+    private static volatile int ffFp440, burns440, bands440;
+    private static volatile net.minecraft.client.CameraType cam440;
+
+    private static void hold440(net.minecraft.server.level.ServerPlayer sp, ItemStack main) {
+        sp.getInventory().clearContent();
+        sp.getInventory().setItem(0, main);
+        sp.getInventory().selected = 0;
+        sp.connection.send(new net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket(0));
+    }
+
+    static {
+        // ① 쇠뇌에 장전한 로켓 화살이 쇠뇌 그림에 보임 · 덧그림 80 (화살 스물 × 활 당김 셋 + 쇠뇌)
+        add(mc -> {
+            mc.setScreen(null);
+            cam440 = mc.options.getCameraType();
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            onServer(mc, sp -> {
+                ItemStack cb = new ItemStack(Items.CROSSBOW);
+                net.minecraft.nbt.CompoundTag tag = cb.getOrCreateTag();
+                tag.putBoolean("Charged", true);
+                net.minecraft.nbt.ListTag list = new net.minecraft.nbt.ListTag();
+                list.add(new ItemStack(com.rtshop.arrow.EffectArrows.item(com.rtshop.arrow.ArrowKind.ROCKET)).save(new net.minecraft.nbt.CompoundTag()));
+                tag.put("ChargedProjectiles", list);
+                hold440(sp, cb);
+            });
+            waitTicks(6);
+        });
+        add(mc -> {
+            ItemStack cb = mc.player.getMainHandItem();
+            net.minecraft.client.resources.model.BakedModel m = mc.getItemRenderer().getModel(cb, mc.level, mc.player, 0);
+            boolean loaded = cb.is(Items.CROSSBOW) && BowArrowModels.overlaidForTest(m);
+            check("4.4.0 bows and crossbows get an overlay picture for every effect arrow (20 arrows × the bow's three pulls and the crossbow = 80), "
+                    + "and a crossbow loaded with a rocket arrow shows it", BowArrowModels.wrappedForTest == 80 && loaded,
+                    BowArrowModels.wrappedForTest + " · " + cb + " · " + m.getClass().getSimpleName());
+            shot(mc, "440_crossbow_rocket");
+            onServer(mc, sp -> {
+                hold440(sp, new ItemStack(Items.BOW));
+                sp.getInventory().setItem(9, new ItemStack(com.rtshop.arrow.EffectArrows.item(com.rtshop.arrow.ArrowKind.ROCKET), 16));
+                com.rtshop.arrow.ArrowPick.set(sp, "rtshop:" + com.rtshop.arrow.ArrowKind.ROCKET.itemId());
+            });
+            waitTicks(6);
+        });
+        // ② 활을 끝까지 당기면 그 화살 (로켓) 이 활에 그려짐
+        add(mc -> {
+            mc.gameMode.useItem(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND);
+            waitTicks(22);
+        });
+        add(mc -> {
+            ItemStack bow = mc.player.getUseItem();
+            net.minecraft.client.resources.model.BakedModel m = mc.getItemRenderer().getModel(bow, mc.level, mc.player, 0);
+            boolean drawn = mc.player.isUsingItem() && bow.is(Items.BOW) && BowArrowModels.overlaidForTest(m);
+            check("4.4.0 drawing a bow with a rocket arrow shows the rocket arrow on the bow (first person)", drawn,
+                    mc.player.isUsingItem() + " · " + bow + " · " + m.getClass().getSimpleName());
+            shot(mc, "440_bow_rocket_draw");
+            mc.player.stopUsingItem();
+            onServer(mc, sp -> {
+                sp.stopUsingItem();
+                hold440(sp, new ItemStack(Items.BOW));
+                com.rtshop.quest.QuestManager.setFlag(sp, com.rtshop.arrow.FirstFlame.FLAG, true);
+                com.rtshop.arrow.FirstFlame.check(sp);
+                com.rtshop.arrow.ArrowPick.set(sp, com.rtshop.arrow.FirstFlame.ITEM_ID);
+            });
+            waitTicks(6);
+        });
+        // ③ 최초의 불꽃을 1인칭으로 당기면 불티가 활 쪽 화면 아래 가장자리에 (조준점 앞은 비움 — 사용자 12-09 18:05)
+        add(mc -> {
+            ffFp440 = FirstFlameFx.firstPersonFxForTest;
+            mc.gameMode.useItem(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND);
+            waitTicks(24);
+        });
+        add(mc -> {
+            net.minecraft.world.phys.Vec3 tip = FirstFlameFx.lastTipForTest;
+            net.minecraft.world.phys.Vec3 look = mc.player.getViewVector(1F);
+            net.minecraft.world.phys.Vec3 side = new net.minecraft.world.phys.Vec3(-look.z, 0, look.x).normalize();
+            net.minecraft.world.phys.Vec3 up = side.cross(look).normalize();
+            double ang = tip.lengthSqr() < 1e-6 ? 0 : Math.toDegrees(Math.acos(Math.max(-1, Math.min(1, tip.normalize().dot(look)))));
+            boolean right = mc.options.mainHand().get() == net.minecraft.world.entity.HumanoidArm.RIGHT;
+            boolean corner = (right ? tip.dot(side) > 0 : tip.dot(side) < 0) && tip.dot(up) < 0;
+            check("4.4.0 drawing the First Flame in first person gathers small sparks at the bow's lower screen edge, away from the crosshair (12-09 18:05: it blocked the view)",
+                    FirstFlameFx.firstPersonFxForTest > ffFp440 && ang > 25 && corner,
+                    (FirstFlameFx.firstPersonFxForTest - ffFp440) + String.format(" · %.1f° off the crosshair", ang) + " · corner " + corner);
+            shot(mc, "440_first_flame_draw_fp");
+            mc.player.stopUsingItem();
+            onServer(mc, sp -> {
+                sp.stopUsingItem();
+                com.rtshop.quest.QuestManager.setFlag(sp, com.rtshop.arrow.FirstFlame.FLAG, false);
+                com.rtshop.arrow.FirstFlame.resetForTest(sp);
+                com.rtshop.arrow.ArrowPick.set(sp, "");
+                hold440(sp, ItemStack.EMPTY);
+                // ④ 끝까지 당겨 쏜 로켓이 앞으로 날아감 · 앞 땅에 내 지뢰
+                net.minecraft.server.level.ServerLevel sl = sp.serverLevel();
+                net.minecraft.world.phys.Vec3 look = sp.getLookAngle();
+                net.minecraft.world.phys.Vec3 flat = new net.minecraft.world.phys.Vec3(look.x, 0, look.z).normalize();
+                net.minecraft.world.phys.Vec3 from = sp.getEyePosition().add(flat.scale(2.5)).add(0, -0.4, 0);
+                com.rtshop.arrow.EffectArrow a = new com.rtshop.arrow.EffectArrow(sl, sp, com.rtshop.arrow.ArrowKind.ROCKET);
+                a.setPos(from.x, from.y, from.z);
+                a.setDeltaMovement(flat.scale(3.0).add(0, 0.05, 0));
+                a.setCritArrow(true);
+                a.pickup = net.minecraft.world.entity.projectile.AbstractArrow.Pickup.CREATIVE_ONLY;
+                a.getPersistentData().putBoolean("rtshop_test_arrow", true);
+                sl.addFreshEntity(a);
+                net.minecraft.world.phys.Vec3 at = sp.position().add(flat.scale(3.5)).add(new net.minecraft.world.phys.Vec3(-flat.z, 0, flat.x).scale(-1.2));
+                int gy = sl.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, (int) Math.floor(at.x), (int) Math.floor(at.z));
+                com.rtshop.arrow.ArrowMine mine = new com.rtshop.arrow.ArrowMine(sl, new net.minecraft.world.phys.Vec3(at.x, gy, at.z), sp);
+                mine.getPersistentData().putBoolean("rtshop_test_arrow", true);
+                sl.addFreshEntity(mine);
+            });
+            burns440 = RocketClient.burnsForTest;
+            waitTicks(16);
+        });
+        add(mc -> {
+            check("4.4.0 a fully drawn rocket arrow ignites on the screen too (its flight sound and trail start)", RocketClient.burnsForTest > burns440,
+                    String.valueOf(RocketClient.burnsForTest - burns440));
+            shot(mc, "440_rocket_mine");
+            // ⑤ 사람 몸에 꽂힌 효과 화살마다 그 화살 색 띠 (3인칭 앞에서)
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+            onServer(mc, sp -> {
+                sp.setArrowCount(0);
+                com.rtshop.arrow.StuckArrows.reconcileForTest(sp);
+                for (com.rtshop.arrow.ArrowKind k : new com.rtshop.arrow.ArrowKind[]{com.rtshop.arrow.ArrowKind.ROCKET, com.rtshop.arrow.ArrowKind.MINE,
+                        com.rtshop.arrow.ArrowKind.SCATTER}) {
+                    sp.setArrowCount(sp.getArrowCount() + 1);
+                    com.rtshop.arrow.StuckArrows.hitForTest(sp, k);
+                    com.rtshop.arrow.StuckArrows.reconcileForTest(sp);
+                }
+            });
+            bands440 = ArrowLooks.bandsForTest;
+            waitTicks(8);
+        });
+        add(mc -> {
+            int[] k = ArrowLooks.stuckForTest(mc.player.getId());
+            check("4.4.0 arrows stuck in a player wear a band in their effect arrow's color (here rocket · mine · scatter, seen from the front)",
+                    k != null && k.length == 3 && ArrowLooks.bandsForTest > bands440, (k == null ? "none" : java.util.Arrays.toString(k)) + " · drawn " + (ArrowLooks.bandsForTest - bands440));
+            shot(mc, "440_stuck_bands");
+            mc.options.setCameraType(cam440 == null ? net.minecraft.client.CameraType.FIRST_PERSON : cam440);
+            onServer(mc, sp -> {
+                sp.setArrowCount(0);
+                com.rtshop.arrow.StuckArrows.reconcileForTest(sp);
+                for (net.minecraft.world.entity.Entity e : sp.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Entity.class, sp.getBoundingBox().inflate(200),
+                        x -> x.getPersistentData().getBoolean("rtshop_test_arrow"))) e.discard();
+            });
+            waitTicks(5);
+        });
+    }
 }

@@ -62,6 +62,7 @@ public final class RocketClient {
                 s.high = new Loop(a, ArrowSounds.ROCKET_HIGH.get(), 2);
                 mc.getSoundManager().play(s.low);
                 mc.getSoundManager().play(s.high);
+                burnsForTest++;
             }
             trail(a, prev, now);
             passBy(mc, a, s);
@@ -107,6 +108,8 @@ public final class RocketClient {
     }
 
     public static volatile int passedForTest;
+    /** 점검용: 화면 쪽에서 타오르기 시작한 로켓 수 (날아가는 소리 고리를 튼 수). */
+    public static volatile int burnsForTest;
 
     /** 화살을 따라 움직이는 소리 (0 심지 · 1 느릴 때 · 2 빠를 때 · 3 곁을 지날 때). */
     static final class Loop extends AbstractTickableSoundInstance {

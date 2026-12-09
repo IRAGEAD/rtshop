@@ -242,13 +242,25 @@ final class Test440 {
         boolean ramps = Math.abs(speed[11] - ramp(v0, ign, 1) * drag) < 0.02 && Math.abs(speed[25] - ramp(v0, ign, 15) * drag) < 0.02
                 && Math.abs(speed[40] - 12.0 * drag) < 0.02 && Math.abs(speed[70] - 12.0 * drag) < 0.02;
         boolean gentle = ramp(v0, ign, 5) < 6.0 && speed[15] < speed[25] && speed[25] < speed[40];   // 0.25초 뒤에도 가장 빠를 때의 절반이 안 됨 (천천히 붙다 빨라짐)
+        // 4.4.0 (18:17 답 「가」): 힘 (피해 ×2 · 꿰뚫음 · 방어 무시) 은 빠르기가 절반쯤 오르면 가득 — 쏜 뒤 약 1초 · 78칸 (전에는 2초 · 300칸)
+        int full = -1;
+        double went = 0;
+        for (int t = 1; t <= 70; t++) {
+            double cmd = speed[t] / drag;
+            went += cmd;
+            if (full < 0 && EffectArrow.rocketPower(cmd, v0) >= 1.0) {
+                full = t;
+                break;
+            }
+        }
+        boolean early = full >= 17 && full <= 21 && went >= 60 && went <= 85;
         boolean spent = state[70] == EffectArrow.ROCKET_BURNING && state[71] == EffectArrow.ROCKET_SPENT && !a.isNoGravity()
                 && ear.has("rtshop:arrow.rocket.fizzle", (float) (ArrowKind.ROCKET_HIT_HEAR / 16.0));
         SelfTest.check("4.4.0 rocket arrow (full draw): no gravity from the shot, ignites after 0.5 s (a 96-block whoosh), then takes 1.5 s to reach 4 × the shot's speed "
-                        + "(slow at first) and flies straight until 3 s after ignition, then falls like an arrow",
-                armed && waits && lit && ramps && gentle && straight && spent,
-                armed + " " + waits + " " + lit + " " + ramps + " " + gentle + " " + straight + " " + spent + String.format(" · speed t10 %.3f t11 %.3f t25 %.3f t40 %.3f t70 %.3f",
-                        speed[10], speed[11], speed[25], speed[40], speed[70]) + " · " + ear);
+                        + "(slow at first) and flies straight until 3 s after ignition, then falls like an arrow; its full power (× 2) comes about 1 s and 78 blocks after the shot",
+                armed && waits && lit && ramps && gentle && straight && spent && early,
+                armed + " " + waits + " " + lit + " " + ramps + " " + gentle + " " + straight + " " + spent + " " + early + String.format(" · speed t10 %.3f t11 %.3f t25 %.3f t40 %.3f t70 %.3f",
+                        speed[10], speed[11], speed[25], speed[40], speed[70]) + String.format(" · full power at tick %d, %.1f blocks", full, went) + " · " + ear);
         // 끝까지 당기지 않았으면 (치명 아님) 보통 화살
         EffectArrow weak = rocket(level, p, at.add(0, 3, 0), false, spawned);
         int ign1 = EffectArrow.ignitedForTest;
@@ -313,15 +325,36 @@ final class Test440 {
         Mob zombie = target(level, EntityType.ZOMBIE, at4.x + 5, at4.y - 0.975, at4.z, spawned);
         zombie.getAttribute(Attributes.ARMOR).setBaseValue(10);
         step(d, at4);
-        float expect = CombatRules.getDamageAfterAbsorb(ArrowEvents.armorScaled(12F, 10F, 0F, 0.75F), 10F, 0F);
+        float keepArmor = (float) (1 - ArrowKind.ROCKET_ARMOR_IGNORE);
+        float expect = CombatRules.getDamageAfterAbsorb(ArrowEvents.armorScaled(12F, 10F, 0F, keepArmor), 10F, 0F);
         float plain = CombatRules.getDamageAfterAbsorb(12F, 10F, 0F);
-        boolean armor = Math.abs(lost(zombie) - expect) < 0.02F && lost(zombie) > plain + 1F && ArrowEvents.armorScaled(12F, 0F, 0F, 0.75F) == 12F
+        boolean armor = ArrowKind.ROCKET_ARMOR_IGNORE == 0.35 && Math.abs(lost(zombie) - expect) < 0.02F && lost(zombie) > plain + 1F && ArrowEvents.armorScaled(12F, 0F, 0F, keepArmor) == 12F
                 && ArrowEvents.armorScaled(12F, 10F, 0F, 1F) == 12F;
         SelfTest.check("4.4.0 rocket arrow at top speed: twice the damage of a fully drawn arrow (6 → 12) with the flesh hit sound, through up to three targets (the fourth is spared), "
-                        + "bosses take × 0.75 (9) and armor counts only 75 %",
+                        + "bosses take × 0.75 (9) and armor counts only 65 % (35 % ignored)",
                 pigOk && pierce && Math.abs(bossLost - 9F) < 1e-3 && armor,
                 pigOk + " · pig −" + lost(pig) + " " + EffectArrow.lastRocketHitForTest + " · pierce " + hit + " (4th −" + lost(row[3]) + ") · boss −" + bossLost
                         + " · armor −" + lost(zombie) + " (expect " + expect + ", plain " + plain + ")");
+        // 4.4.0 (18:17 답 「가」): 점화 뒤 0.55초 (쏜 뒤 약 1초) 면 벌써 ×2 (12) · 점화 직후 (점화 뒤 3틱) 는 힘을 따라 (6 × 1.38 → 9)
+        Vec3 at7 = at.add(0, 0, 18);
+        EffectArrow mid = rocket(level, p, at7, true, spawned);
+        step(mid, at7);
+        mid.setCritArrow(false);
+        for (int t = 2; t <= 20; t++) step(mid, at7);
+        Mob pm = target(level, EntityType.PIG, at7.x + 5, at7.y - 0.45, at7.z, spawned);
+        step(mid, at7);
+        Vec3 at8 = at.add(0, 0, 21);
+        EffectArrow young = rocket(level, p, at8, true, spawned);
+        step(young, at8);
+        young.setCritArrow(false);
+        for (int t = 2; t <= 12; t++) step(young, at8);
+        Mob py = target(level, EntityType.PIG, at8.x + 3, at8.y - 0.45, at8.z, spawned);
+        step(young, at8);
+        double ign = 3.0 * Math.pow(0.99, 10);
+        float youngExpect = (float) Math.ceil(6.0 * (1 + EffectArrow.rocketPower(ramp(3.0, ign, 3), 3.0)) - 1e-6);
+        boolean early = Math.abs(lost(pm) - 12F) < 1e-3 && Math.abs(lost(py) - youngExpect) < 1e-3 && youngExpect > 6F && youngExpect < 12F;
+        SelfTest.check("4.4.0 rocket arrow: already × 2 (12) about 1 s after the shot (half-way up to top speed), and in between it grows with its power (just after ignition 6 → "
+                        + (int) youngExpect + ")", early, "1 s −" + lost(pm) + " · just lit −" + lost(py) + " (expect " + youngExpect + ")");
         // 블록: 재질마다 소리 · 꽂히면 남은 불을 뿜다 꺼짐
         Vec3 at5 = at.add(0, 0, 12);
         BlockPos wall = BlockPos.containing(at5.x + 6, at5.y, at5.z);

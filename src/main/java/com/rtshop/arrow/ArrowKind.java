@@ -108,10 +108,15 @@ public enum ArrowKind {
     /** 끝까지 당겨 쏜 것 (치명 화살 — 쇠뇌는 언제나) 만 점화: 쏘고 0.5초 뒤 점화 → 1.5초에 걸쳐 쏜 빠르기의 4배까지 → 점화 뒤 3초 동안 일직선 (쏜 순간부터 중력 없음), 그 뒤 보통 화살. */
     public static final int ROCKET_IGNITE = 10, ROCKET_RAMP = 30, ROCKET_BURN = 60;
     public static final double ROCKET_MAX_MUL = 4.0, ROCKET_MAX_SPEED = 16.0;
-    /** 피해는 빠르기에 따라 오름 — 가장 빠를 때 끝까지 당긴 보통 화살의 2배. 꿰뚫음: 빠르기 절반부터 1마리, 거의 가장 빠를 때 2마리 (= 3마리까지 맞힘). */
+    /** 피해는 힘 (ROCKET_FULL_AT — 빠르기를 따름) 에 따라 오름 — 가장 셀 때 끝까지 당긴 보통 화살의 2배. 꿰뚫음: 힘 절반부터 1마리, 거의 가장 셀 때 2마리 (= 3마리까지 맞힘). */
     public static final double ROCKET_DAMAGE_MAX = 2.0, ROCKET_PIERCE_1 = 0.5, ROCKET_PIERCE_2 = 0.95;
-    /** 가장 빠를 때 방어 25% 무시 (빠르기만큼) · 보스에게는 피해 × 0.75. */
-    public static final double ROCKET_ARMOR_IGNORE = 0.25, ROCKET_BOSS_MUL = 0.75;
+    /** 4.4.0 (사용자 12-09 18:21 「방어 무시 수치도 조금 상향」 → 답 「가 · 35%」): 가장 셀 때 방어 35% 무시 (25 → 35). */
+    public static final double ROCKET_ARMOR_IGNORE = 0.35, ROCKET_BOSS_MUL = 0.75;
+    /**
+     * 4.4.0 (사용자 12-09 18:17 「x2가 되는 시점을 더 빠르게」 → 답 「가 · 1초 · 78칸」): 피해 · 꿰뚫음 · 방어 무시는 빠르기가 이만큼 (점화할 때 → 가장 빠를 때의
+     * 절반) 오르면 가장 셈 — 날아가는 빠르기는 그대로 (1.5초에 걸쳐 4배), 쏜 뒤 약 1초 · 78칸에서 ×2 (전에는 2초 · 300칸).
+     */
+    public static final double ROCKET_FULL_AT = 0.5;
     /** 들리는 거리: 점화 · 날아가는 소리 96칸, 맞을 때 48칸, 심지 24칸 · 곁 8칸 안을 지나가면 「휘익」 · 48칸 넘게 멀리서 맞히면 쏜 사람에게만 작은 알림. */
     public static final double ROCKET_HEAR = 96, ROCKET_HIT_HEAR = 48, ROCKET_FUSE_HEAR = 24, ROCKET_PASS = 8, ROCKET_CONFIRM_FAR = 48;
 

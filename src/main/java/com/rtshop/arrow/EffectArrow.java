@@ -182,6 +182,15 @@ public class EffectArrow extends AbstractArrow {
         return rocketNorm(getDeltaMovement().length(), rocketV0());
     }
 
+    /** 4.4.0 로켓의 힘 0 ~ 1 (피해 ×1 ~ ×2 · 꿰뚫음 · 방어 무시): 빠르기가 ROCKET_FULL_AT 만큼 오르면 1 (약 1초 · 78칸). 소리 높이는 빠르기(rocketNorm)를 따름. */
+    public static double rocketPower(double speed, double v0) {
+        return Math.min(1.0, rocketNorm(speed, v0) / ArrowKind.ROCKET_FULL_AT);
+    }
+
+    public double rocketPowerNow() {
+        return rocketPower(getDeltaMovement().length(), rocketV0());
+    }
+
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
@@ -270,8 +279,8 @@ public class EffectArrow extends AbstractArrow {
             double u = Math.min(1.0, t / (double) ArrowKind.ROCKET_RAMP);
             double speed = rocketIgnite + (max - rocketIgnite) * (1 - (1 - u) * (1 - u));
             setDeltaMovement(rocketDir.scale(speed));
-            double sn = rocketNorm(speed, rocketV0);
-            byte pierce = (byte) (sn >= ArrowKind.ROCKET_PIERCE_2 ? 2 : sn >= ArrowKind.ROCKET_PIERCE_1 ? 1 : 0);
+            double pw = rocketPower(speed, rocketV0);
+            byte pierce = (byte) (pw >= ArrowKind.ROCKET_PIERCE_2 ? 2 : pw >= ArrowKind.ROCKET_PIERCE_1 ? 1 : 0);
             if (getPierceLevel() < pierce) setPierceLevel(pierce);
         }
         if (level() instanceof ServerLevel sl && !sl.isPositionEntityTicking(BlockPos.containing(position().add(getDeltaMovement())))) {
@@ -457,13 +466,14 @@ public class EffectArrow extends AbstractArrow {
         if (k == ArrowKind.DOUSE && target instanceof LivingEntity le && fireMob(le)) {
             setBaseDamage(keep * ArrowKind.DOUSE_MUL);
         }
-        // 4.4.0 로켓 추진: 피해 = 끝까지 당긴 보통 화살 × (1 ~ 2, 빠를수록) — 바닐라는 「빠르기 × 기본 피해」 라 지금 빠르기로 나눠 맞춤
+        // 4.4.0 로켓 추진: 피해 = 끝까지 당긴 보통 화살 × (1 ~ 2, 힘을 따라) — 바닐라는 「빠르기(float) × 기본 피해」 의 올림이라 지금 빠르기로 나눠 맞춤
+        // (아주 조금 덜어 소수점 오차로 1 이 더 올라가지 않게)
         boolean rocket = k == ArrowKind.ROCKET && entityData.get(ROCKET) != ROCKET_NONE && rocketV0 > 0.01;
         double sn = 0;
         if (rocket) {
-            double speed = Math.max(0.01, getDeltaMovement().length());
-            sn = rocketNorm(speed, rocketV0);
-            setBaseDamage(keep * rocketV0 * (1 + sn * (ArrowKind.ROCKET_DAMAGE_MAX - 1)) / speed);
+            double speed = Math.max(0.01, (float) getDeltaMovement().length());
+            sn = rocketPower(speed, rocketV0);
+            setBaseDamage(keep * rocketV0 * (1 + sn * (ArrowKind.ROCKET_DAMAGE_MAX - 1)) / speed - 1e-6);
             setSilent(true);   // 바닐라의 「툭」 대신 로켓의 맞는 소리
         }
         float before = target instanceof LivingEntity le ? le.getHealth() + le.getAbsorptionAmount() : 0;
@@ -578,7 +588,7 @@ public class EffectArrow extends AbstractArrow {
             return;
         }
         byte rocket = k == ArrowKind.ROCKET ? entityData.get(ROCKET) : ROCKET_NONE;
-        double sn = rocket != ROCKET_NONE ? rocketNorm(getDeltaMovement().length(), rocketV0) : 0;
+        double sn = rocket != ROCKET_NONE ? rocketPower(getDeltaMovement().length(), rocketV0) : 0;
         if (rocket != ROCKET_NONE) setSilent(true);
         super.onHitBlock(r);
         if (rocket != ROCKET_NONE) setSilent(false);
