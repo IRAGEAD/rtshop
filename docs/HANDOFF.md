@@ -231,7 +231,7 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   아래 흑암으로 둘러쌈 (Test442 lava leaks 0). 가디언 고리 = RING_LAMP (황토빛 개구리불, 예전 바다 랜턴), 헌터 길 = trackCell (굵은 흙 · 뿌리 흙 — 높이가 다른 흙길 블록은 쓰지 않음).
   하늘 알갱이 TrialArena.ambient (TrialRoom.tick 에서 시련마다) → TrialFx (rtshop:firefly · ember · twinkle — SimpleParticleType) · 화면 client/AmbientGlowParticle (스스로 빛남 · 반딧불이 깜빡임 ·
   불티 식음 · 별빛 네 갈래 — 그림 textures/particle/glow_dot · twinkle, tools/gen_trial_particles.py). 멀리서도 보이게 longDistance 로 96칸 안의 사람에게. 성문은 알갱이 없음.
-  결과: (CI 뒤에 적음)
+  결과: run 48311208695 (0724c92, 가지 v5-next94 — 4.4.0 · 4.4.1 · 4.4.2 를 한 판으로 배포) — 서버 1530 · 화면 기본 5 (알려진 것) / 453 · 통합 1558 · 모드팩 서버 1652 · 모드팩 화면 483 · 셰이더 20 모두 통과. 만드는 동안 모드팩 시험에서 찾아 고친 것: ① 화면 밖 · 블록 뒤의 개체는 틱을 건너뛰는 Entity Culling 때문에 로켓의 점화 소리 · 꼬리가 나오지 않을 수 있었음 → client/ProjectileWatch 가 화면 틱마다 로켓 (RocketClient.watch · 셈은 State.age) 과 최초의 불꽃 (FirstFlameClient.watch) 을 돌봄 (화살 자신의 틱에서 부르지 않음). ② 1인칭 화살촉의 빛은 시계 0.12초가 아니라 틱 (FirstFlameFx.tipTick — 느린 화면에서 그려지기 전에 꺼졌음). ③ 에픽 파이트의 사람 모델은 몸에 꽂힌 화살 (바닐라 것도) 을 그리지 않아 색 띠도 보이지 않음 — 화면 시험은 띠 자료가 닿는지만 봄. ④ 화면 시험의 로켓 · 날아가는 최초의 불꽃은 화면 가운데 하늘로 (바라보는 쪽은 화면에서 넘김) · 소식이 닿을 때까지 10틱씩 더 기다림. 모드팩에서는 다른 모드가 1인칭 활을 바꿔 그려 (팔이 보이고 활이 화면 오른쪽 끝) 화살촉의 빛이 화살촉에서 벗어날 수 있음 — 활 그림 (BowArrowModels) 에 빛을 넣는 것은 다음 일.
 - **(12-09 저녁) 4.4.1 — 최초의 불꽃: 작은 해 · 태양 폭발 소리 · 빛나는 화살촉** (작업 가지 v5-next92, 시험 Test441 · 화면 「441_first_flame_tip · 441_first_flame_flight ·
   441_first_flame_impact · 441_first_flame_brand」). 고르신 것: 그림 「나 · 태양」 · 소리 「ㄷ · 태양 폭발」 (둘째 시안) · 1인칭 「라 · 빛나는 화살촉」 (docs/worklist.md 12-09 18:04 ~ 18:5x,
   다시 묻지 마). **소리** tools/gen_first_flame_sounds.py (numpy 합성 → sounds/first_flame/*.ogg 열둘 · sounds.json first_flame.* 일곱 · 자막) · ArrowSounds.FF_* (쏨 3 · 맞음 6 ·
@@ -239,7 +239,7 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   돌며 숨 쉼) · FirstFlameArrow.trail (나선 HELIX 0.3 · 흰 꼬리) · FirstFlame.impactFx (FLASH · 햇살 24 · 고리 R/3 은 바로, 2R/3 · R 은 later 스케줄러 (서버 틱 END) · 화면 번쩍 패킷) ·
   낙인의 해 (4틱마다) · comeBack 혜성 8틱. **1인칭** client/FirstFlameFx.renderTip: 손은 시야 70° 고정이라 화살촉 자리를 TIP_VX 0.687 · TIP_VY 0.0644 로 (바닐라 다 당김을
   1280×720 화면 시험에서 잼 — (993, 393)), 당긴 단계마다 TIP_STAGE_DX 0.045, 화면 비율로 나눠 그림 (first_flame_tip(_star).png 더하기 섞음) · 같은 자리에서 불티 (GOLD_SMALL).
-  결과: (CI 뒤에 적음)
+  결과: 4.4.2 판에 함께 담아 배포 (run 48311208695 — 4.4.2 항목 참고). 4.4.1 만의 시험: run 48277802160 (d3fcb84) — 서버 1522 · 화면 5 / 449 · 통합 1550.
 - **(12-09 저녁) 4.4.0 — 새 화살 넷 · 화살의 모습 · 최초의 불꽃 성능** (작업 가지 v5-next91, 시험 Test440 · Test400Flame 「creative」 · 화면 「440_crossbow_rocket · 440_bow_rocket_draw ·
   441_first_flame_tip (4.4.1 에서 이름이 바뀜) · 440_rocket_mine · 440_stuck_bands」). 고르신 값은 docs/worklist.md 12-09 16:08 ~ 18:2x (다시 묻지 마).
   **로켓 추진** EffectArrow.rocketBefore (super.tick 앞): 치명 화살만 무장 (중력 없음) → ROCKET_IGNITE 10틱 뒤 점화 → ROCKET_RAMP 30틱에 4배 (1 − (1 − u)²) →
@@ -253,7 +253,7 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   arrow/StuckArrows + client/ArrowLooks (꽂힌 화살 차례 StoryPacket STUCK · 당기는 화살 DRAW). 화살비 24발 · 반경 4.5 · 85 G (REPRICED 60>85) · 폭발 소리 크기 4.
   **최초의 불꽃** 창작 모드 시험 (FirstFlame.check: 주인 없는 것을 묶음 · 마우스로 옮기는 동안 CREATIVE_GRACE 100틱 · 관리자에게 시험 명령 알림) · 낙인 = 맞힌 피해 (LivingAttackEvent 의
   그대로의 값) × 25% / 5초 (적어도 초당 3) · 파문 30% (적어도 8) · 1인칭 당김을 가장자리로 (4.4.1 에서 「빛나는 화살촉」으로 바뀜).
-  결과: (CI 뒤에 적음)
+  결과: 4.4.2 판에 함께 담아 배포 (run 48311208695 — 4.4.2 항목 참고). 4.4.0 만의 시험: run 48274511466 (a040c72) — 서버 1519 · 화면 5 / 448 · 통합 · 모드팩 서버 1641 · 셰이더 20 통과, 모드팩 화면은 로켓 점화 · 색 띠 두 항목 (까닭은 4.4.2 결과의 ① ③).
 - **(12-09 낮) 4.3.1 — 전직 주문서 · 생활 직업의 끝 솜씨 (장인)** (작업 가지 v5-next90 — 89 는 되감기 전의 것, 시험 Test431 · 화면 「431_master_farmer」).
   답 P 「1차 전직 때 — 이미 전직한 사람은 다음 접속 때」 · Q 넷 모두 추천안 (다시 묻지 마). **주문서** growth/PromoBooks: RPG 시리즈 3.x (Spell Engine 1.10.10) 의 주문서는 아이템 하나
   spell_engine:spell_book 에 주문 묶음을 NBT 로 매긴 것 (CI 조사 ci-inspect 가지 spellbook431/ — 그 모드들에는 book 이 든 아이템이 없음). 직업 → 주문 묶음 태그 (검사 rogues:spell_book/rogue ·
