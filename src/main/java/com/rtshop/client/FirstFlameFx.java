@@ -32,6 +32,12 @@ public final class FirstFlameFx {
     private static float flashStrength;
     private static boolean wasDrawing, full;
     private static final DustParticleOptions GOLD = new DustParticleOptions(new Vector3f(1.0F, 0.84F, 0.4F), 0.8F);
+    /** 4.4.0: 1인칭에서 쓰는 작은 불티 · 화면에서의 자리 (가운데에서 가로 · 세로 몇 할 바깥). */
+    private static final DustParticleOptions GOLD_SMALL = new DustParticleOptions(new Vector3f(1.0F, 0.84F, 0.4F), 0.35F);
+    public static final double FP_SIDE = 0.55, FP_DOWN = 0.6;
+    /** 점검용: 1인칭 연출 수 · 마지막 불티 자리 (눈에서). */
+    public static volatile int firstPersonFxForTest;
+    public static volatile Vec3 lastTipForTest = Vec3.ZERO;
     /** 점검용. */
     public static volatile int drawFxForTest, flashesForTest;
 
@@ -96,18 +102,39 @@ public final class FirstFlameFx {
             mc.level.playLocalSound(p.getX(), p.getY(), p.getZ(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 0.35F, 1.6F, false);
         }
         wasDrawing = true;
-        // 활 끝 (눈 앞 · 쥔 손 쪽) 에 불티가 모인다
         Vec3 look = p.getViewVector(1F);
-        Vec3 side = new Vec3(-look.z, 0, look.x).normalize().scale(p.getUsedItemHand() == net.minecraft.world.InteractionHand.MAIN_HAND ? 0.28 : -0.28);
-        Vec3 tip = p.getEyePosition(1F).add(look.scale(0.75)).add(side).add(0, -0.18, 0);
-        int n = 1 + Math.round(power * 3);
-        for (int i = 0; i < n; i++) {
-            double ox = (p.getRandom().nextDouble() - 0.5) * 0.5, oy = (p.getRandom().nextDouble() - 0.5) * 0.4, oz = (p.getRandom().nextDouble() - 0.5) * 0.5;
-            // 둘레에서 끝으로 모여드는 불티
-            mc.level.addParticle(GOLD, tip.x + ox, tip.y + oy, tip.z + oz, -ox * 0.15, -oy * 0.15, -oz * 0.15);
+        boolean main = p.getUsedItemHand() == net.minecraft.world.InteractionHand.MAIN_HAND;
+        boolean right = main == (mc.options.mainHand().get() == net.minecraft.world.entity.HumanoidArm.RIGHT);
+        Vec3 side = new Vec3(-look.z, 0, look.x).normalize();
+        if (mc.options.getCameraType().isFirstPerson() && mc.getCameraEntity() == p) {
+            // 4.4.0 (사용자 12-09 18:05 「1인칭 시점에서 너무 앞을 가리는 것 같아」): 1인칭에서는 눈앞 대신 활을 쥔 쪽 화면 아래 가장자리에 —
+            // 시야각 · 활을 당길 때의 줌을 따라 늘 화면의 같은 자리 (가로 55% · 세로 60% 바깥쪽) 에 작고 적게, 조준점 앞에는 아무것도 두지 않는다.
+            double d = 0.9;
+            double fov = mc.options.fov().get() * (p instanceof net.minecraft.client.player.AbstractClientPlayer acp ? acp.getFieldOfViewModifier() : 1.0F);
+            double tanHalf = Math.tan(Math.toRadians(Math.max(20.0, Math.min(150.0, fov)) / 2.0));
+            double aspect = mc.getWindow().getHeight() > 0 ? mc.getWindow().getWidth() / (double) mc.getWindow().getHeight() : 16.0 / 9.0;
+            Vec3 up = side.cross(look).normalize();   // 화면의 위쪽
+            Vec3 tip = p.getEyePosition(1F).add(look.scale(d)).add(side.scale((right ? 1 : -1) * FP_SIDE * d * tanHalf * aspect))
+                    .add(up.scale(-FP_DOWN * d * tanHalf));
+            int n = power >= 0.5F ? 2 : 1;
+            for (int i = 0; i < n; i++) {
+                double ox = (p.getRandom().nextDouble() - 0.5) * 0.12, oy = (p.getRandom().nextDouble() - 0.5) * 0.1, oz = (p.getRandom().nextDouble() - 0.5) * 0.12;
+                mc.level.addParticle(GOLD_SMALL, tip.x + ox, tip.y + oy, tip.z + oz, -ox * 0.1, -oy * 0.1, -oz * 0.1);
+            }
+            lastTipForTest = tip.subtract(p.getEyePosition(1F));
+            firstPersonFxForTest++;
+        } else {
+            // 활 끝 (눈 앞 · 쥔 손 쪽) 에 불티가 모인다 (3인칭)
+            Vec3 tip = p.getEyePosition(1F).add(look.scale(0.75)).add(side.scale(main ? 0.28 : -0.28)).add(0, -0.18, 0);
+            int n = 1 + Math.round(power * 3);
+            for (int i = 0; i < n; i++) {
+                double ox = (p.getRandom().nextDouble() - 0.5) * 0.5, oy = (p.getRandom().nextDouble() - 0.5) * 0.4, oz = (p.getRandom().nextDouble() - 0.5) * 0.5;
+                // 둘레에서 끝으로 모여드는 불티
+                mc.level.addParticle(GOLD, tip.x + ox, tip.y + oy, tip.z + oz, -ox * 0.15, -oy * 0.15, -oz * 0.15);
+            }
+            if (p.tickCount % 2 == 0) mc.level.addParticle(ParticleTypes.FLAME, tip.x, tip.y, tip.z, 0, 0.005, 0);
+            if (power >= 1F && p.tickCount % 3 == 0) mc.level.addParticle(ParticleTypes.END_ROD, tip.x, tip.y, tip.z, look.x * 0.02, 0.01, look.z * 0.02);
         }
-        if (p.tickCount % 2 == 0) mc.level.addParticle(ParticleTypes.FLAME, tip.x, tip.y, tip.z, 0, 0.005, 0);
-        if (power >= 1F && p.tickCount % 3 == 0) mc.level.addParticle(ParticleTypes.END_ROD, tip.x, tip.y, tip.z, look.x * 0.02, 0.01, look.z * 0.02);
         drawFxForTest++;
     }
 }

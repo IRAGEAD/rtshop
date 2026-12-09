@@ -151,6 +151,13 @@ public class EffectArrow extends AbstractArrow {
         return child;
     }
 
+    /** 바닐라는 주인이 정해질 때 줍기를 다시 정한다 (생존 모드의 사람이면 주울 수 있게) — 곁 화살 · 화살비 한 발은 그래도 줍지 못함. */
+    @Override
+    public void setOwner(Entity owner) {
+        super.setOwner(owner);
+        if (child) pickup = Pickup.CREATIVE_ONLY;
+    }
+
     /** 꽂혀 있는가 (화면 쪽에서도 바닐라가 셈). */
     public boolean stuck() {
         return inGround;
@@ -321,7 +328,7 @@ public class EffectArrow extends AbstractArrow {
         if (s.contains("grass") || s.contains("gravel") || s.contains("sand") || s.contains("snow") || s.contains("wool") || s.contains("dirt") || s.contains("mud")
                 || s.contains("moss") || s.contains("soul_s") || s.contains("slime") || s.contains("honey") || s.contains("crop") || s.contains("nylium")
                 || s.contains("fungus") || s.contains("roots") || s.contains("azalea") || s.contains("leaves") || s.contains("vine") || s.contains("wart")
-                || s.contains("froglight") == false && s.contains("sponge")) return 4;
+                || s.contains("sponge")) return 4;
         return 2;
     }
 

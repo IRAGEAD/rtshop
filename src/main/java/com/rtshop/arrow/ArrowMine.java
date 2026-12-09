@@ -107,7 +107,7 @@ public class ArrowMine extends Entity {
     }
 
     /** 터뜨리는 것: 적 (Enemy) · 나나 파티원을 노리는 몹 · PvP 로 칠 수 있는 남 — 나 · 파티원 · 우리 펫 · 주민 · 동물 · 갑옷 거치대는 아님. */
-    boolean target(ServerLevel sl, LivingEntity e) {
+    public boolean target(ServerLevel sl, LivingEntity e) {
         if (!e.isAlive() || e.isSpectator()) return false;
         Entity owner = ownerEntity(sl);
         if (EffectArrow.spared(sl, e, owner)) return false;
