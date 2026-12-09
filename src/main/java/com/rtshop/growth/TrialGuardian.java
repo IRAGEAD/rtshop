@@ -29,7 +29,7 @@ public final class TrialGuardian implements TrialKind {
     public static final int[] WIND = {20, 16};
     public static final int DAZE = 60, IDLE_MIN = 50, IDLE_MAX = 80, CHARGE_TICKS = 16, PUSHES_LOSE = 3, CHECK_AFTER = 15;
     public static final double CHARGE_SPEED = 0.9, PUSH = 1.6, KEEP = 6.0;
-    public static final int CHARGE = 3;   // 돌진 중 (IDLE · WIND · DAZED 다음)
+    public static final int CHARGING = 3;   // 돌진 중 (IDLE · WIND · DAZED 다음)
 
     @Override
     public void build(ServerLevel level, BlockPos c) {
@@ -111,13 +111,13 @@ public final class TrialGuardian implements TrialKind {
                 double dx = p.getX() - m.getX(), dz = p.getZ() - m.getZ(), d = Math.max(1e-3, Math.sqrt(dx * dx + dz * dz));
                 s.tx = dx / d;
                 s.tz = dz / d;
-                s.phase = CHARGE;
+                s.phase = CHARGING;
                 s.phaseEnd = now + CHARGE_TICKS;
                 level.playSound(null, m.blockPosition(), SoundEvents.RAVAGER_STEP, SoundSource.HOSTILE, 1.0F, 0.8F);
             }
             return;
         }
-        if (s.phase == CHARGE) {
+        if (s.phase == CHARGING) {
             double nx = m.getX() + s.tx * CHARGE_SPEED, nz = m.getZ() + s.tz * CHARGE_SPEED;
             TrialArena.step(m, c, nx, nz, CHARGE_SPEED);
             level.sendParticles(ParticleTypes.CLOUD, m.getX(), m.getY() + 0.2, m.getZ(), 2, 0.2, 0.05, 0.2, 0.01);
