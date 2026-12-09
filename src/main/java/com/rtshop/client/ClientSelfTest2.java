@@ -5134,6 +5134,11 @@ final class ClientSelfTest2 {
             shot(mc, "441_first_flame_tip");
             mc.options.keyUse.setDown(false);
             mc.player.stopUsingItem();
+            // 로켓은 화면 가운데로 하늘을 향해 (30° 위) 쏨 — 모드팩 시험에서 앞이 언덕 · 바위이거나, 화면 밖 · 블록 뒤의 개체는 그리지도 움직이지도 않는
+            // 모드 (Entity Culling) 때문에 점화를 보지 못했음. 화면이 바라보는 쪽을 그대로 서버에 넘김 (서버는 고개 돌림을 한 틱 늦게 앎)
+            mc.player.setXRot(-30F);
+            mc.player.xRotO = -30F;
+            final net.minecraft.world.phys.Vec3 aim440 = mc.player.getViewVector(1F);
             onServer(mc, sp -> {
                 sp.stopUsingItem();
                 com.rtshop.quest.QuestManager.setFlag(sp, com.rtshop.arrow.FirstFlame.FLAG, false);
@@ -5144,9 +5149,8 @@ final class ClientSelfTest2 {
                 net.minecraft.server.level.ServerLevel sl = sp.serverLevel();
                 net.minecraft.world.phys.Vec3 eyeLook = sp.getLookAngle();
                 net.minecraft.world.phys.Vec3 flat = new net.minecraft.world.phys.Vec3(eyeLook.x, 0, eyeLook.z).normalize();
-                // 하늘로 비스듬히 (55°) — 모드팩의 시험 세계처럼 앞에 나무 · 언덕이 있어도 점화 (0.5초 · 약 30칸) 전에 부딪히지 않게
-                net.minecraft.world.phys.Vec3 from = sp.getEyePosition().add(flat.scale(1.5)).add(0, 1.5, 0);
-                net.minecraft.world.phys.Vec3 dir = flat.scale(Math.cos(Math.toRadians(55))).add(0, Math.sin(Math.toRadians(55)), 0);
+                net.minecraft.world.phys.Vec3 from = sp.getEyePosition().add(aim440.scale(2.0));
+                net.minecraft.world.phys.Vec3 dir = aim440;
                 com.rtshop.arrow.EffectArrow a = new com.rtshop.arrow.EffectArrow(sl, sp, com.rtshop.arrow.ArrowKind.ROCKET);
                 a.setPos(from.x, from.y, from.z);
                 a.setDeltaMovement(dir.scale(3.0));
@@ -5163,10 +5167,14 @@ final class ClientSelfTest2 {
             burns440 = RocketClient.burnsForTest;
             waitTicks(24);
         });
+        // 모드팩처럼 서버 · 화면이 느리면 점화 소식이 늦게 닿음 — 닿을 때까지 10틱씩 더 기다림 (많아야 80틱)
+        for (int i = 0; i < 8; i++) add(mc -> waitTicks(RocketClient.burnsForTest > burns440 ? 0 : 10));
         add(mc -> {
             check("4.4.0 a fully drawn rocket arrow ignites on the screen too (its flight sound and trail start)", RocketClient.burnsForTest > burns440,
                     String.valueOf(RocketClient.burnsForTest - burns440));
             shot(mc, "440_rocket_mine");
+            mc.player.setXRot(0F);
+            mc.player.xRotO = 0F;
             // ⑤ 사람 몸에 꽂힌 효과 화살마다 그 화살 색 띠 (3인칭 앞에서)
             mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
             onServer(mc, sp -> {
@@ -5210,25 +5218,32 @@ final class ClientSelfTest2 {
             mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
             loops441 = FirstFlameClient.loopsForTest;
             sun441 = FirstFlameRenderer.sunDrawnForTest;
+            // 하늘을 배경으로 (20° 위) — 블록 뒤에 가려지면 그리지 않는 모드 (Entity Culling) 가 있어도 보이게. 바라보는 쪽은 화면에서 넘김
+            mc.player.setXRot(-20F);
+            mc.player.xRotO = -20F;
+            final net.minecraft.world.phys.Vec3 look441 = mc.player.getViewVector(1F);
             onServer(mc, sp -> {
                 net.minecraft.server.level.ServerLevel sl = sp.serverLevel();
-                net.minecraft.world.phys.Vec3 eyeLook = sp.getLookAngle();
-                net.minecraft.world.phys.Vec3 flat = new net.minecraft.world.phys.Vec3(eyeLook.x, 0, eyeLook.z).normalize();
+                net.minecraft.world.phys.Vec3 flat = new net.minecraft.world.phys.Vec3(look441.x, 0, look441.z).normalize();
                 net.minecraft.world.phys.Vec3 right = new net.minecraft.world.phys.Vec3(-flat.z, 0, flat.x);
-                net.minecraft.world.phys.Vec3 from = sp.getEyePosition().add(flat.scale(7)).add(right.scale(-4)).add(0, 0.3, 0);
+                net.minecraft.world.phys.Vec3 from = sp.getEyePosition().add(look441.scale(7)).add(right.scale(-3));
                 com.rtshop.arrow.FirstFlameArrow a = new com.rtshop.arrow.FirstFlameArrow(sl, sp, "test-441");
                 a.setPos(from.x, from.y, from.z);
                 a.setDeltaMovement(right.scale(0.35));
+                a.setNoGravity(true);   // 느린 화면 (모드팩) 에서도 몇 장은 그려지게 — 떨어져 땅에 닿으면 곧 손으로 돌아가 사라짐
                 a.getPersistentData().putBoolean("rtshop_test_arrow", true);
                 sl.addFreshEntity(a);
             });
             waitTicks(12);
         });
+        for (int i = 0; i < 6; i++) add(mc -> waitTicks(FirstFlameRenderer.sunDrawnForTest > sun441 && FirstFlameClient.loopsForTest > loops441 ? 0 : 10));
         add(mc -> {
             check("4.4.1 a flying First Flame is drawn wrapped in a small sun with golden sparks spiralling around it, and its roaring flight sound follows it",
                     FirstFlameClient.loopsForTest > loops441 && FirstFlameRenderer.sunDrawnForTest > sun441,
                     "loops " + (FirstFlameClient.loopsForTest - loops441) + " · sun drawn " + (FirstFlameRenderer.sunDrawnForTest - sun441));
             shot(mc, "441_first_flame_flight");
+            mc.player.setXRot(0F);
+            mc.player.xRotO = 0F;
             onServer(mc, sp -> {
                 for (net.minecraft.world.entity.Entity e : sp.serverLevel().getEntitiesOfClass(com.rtshop.arrow.FirstFlameArrow.class, sp.getBoundingBox().inflate(64),
                         x -> x.getPersistentData().getBoolean("rtshop_test_arrow"))) e.discard();
