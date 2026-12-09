@@ -64,6 +64,16 @@ public final class PromoBooks {
         return id == null ? "" : id.toString();
     }
 
+    /** 점검 · 안내용: 그 모드의 아이템 가운데 이름에 book 이 든 것 (주문서를 못 찾았을 때 무엇이 있는지 보려고). */
+    public static List<String> candidates(String ns) {
+        List<String> out = new ArrayList<>();
+        for (ResourceLocation id : ForgeRegistries.ITEMS.getKeys()) {
+            if (id.getNamespace().equals(ns) && id.getPath().contains("book")) out.add(id.toString());
+        }
+        out.sort(String::compareTo);
+        return out;
+    }
+
     private static synchronized void scan() {
         if (scanned) return;
         for (Map.Entry<String, String[]> e : BOOKS.entrySet()) {
