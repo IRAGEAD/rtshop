@@ -37,6 +37,14 @@ public final class ArrowSounds {
     public static final RegistryObject<SoundEvent> RICOCHET = reg("arrow.ricochet.bounce");
     /** 산탄 화살을 쏠 때 「퍽」. */
     public static final RegistryObject<SoundEvent> SCATTER_SHOT = reg("arrow.scatter.shot");
+    /**
+     * 4.4.1 최초의 불꽃 (사용자 12-09 18:4x 답 「ㄷ · 태양 폭발」 — 깊은 우르릉 · 끓는 불 · 아주 큰 폭음): 당기기 · 다 당김 (쏜 사람에게만) · 쏨 48칸 ·
+     * 날아감 (화면 쪽이 화살을 따라 64칸) · 맞힘 96칸 · 낙인 24칸 · 돌아옴 16칸. 소리 파일은 tools/gen_first_flame_sounds.py.
+     */
+    public static final RegistryObject<SoundEvent> FF_DRAW = reg("first_flame.draw"), FF_FULL = reg("first_flame.full"), FF_SHOT = reg("first_flame.shot"),
+            FF_FLIGHT = reg("first_flame.flight"), FF_IMPACT = reg("first_flame.impact"), FF_BRAND = reg("first_flame.brand"), FF_RETURN = reg("first_flame.return");
+    public static final float FF_SHOT_VOL = 3.0F, FF_IMPACT_VOL = 6.0F, FF_BRAND_VOL = 1.5F, FF_RETURN_VOL = 1.0F;
+    public static final double FF_FLIGHT_HEAR = 64;
 
     static {
         for (int m = 0; m < MATERIALS.length; m++) {

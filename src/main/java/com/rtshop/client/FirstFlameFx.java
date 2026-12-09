@@ -35,6 +35,14 @@ public final class FirstFlameFx {
     /** 4.4.0: 1인칭에서 쓰는 작은 불티 · 화면에서의 자리 (가운데에서 가로 · 세로 몇 할 바깥). */
     private static final DustParticleOptions GOLD_SMALL = new DustParticleOptions(new Vector3f(1.0F, 0.84F, 0.4F), 0.35F);
     public static final double FP_SIDE = 0.55, FP_DOWN = 0.6;
+    /** 4.4.1 「라 · 빛나는 화살촉」: 1인칭 화살촉의 화면 자리 (가운데에서 가로 · 세로로 반 폭의 몇 할 바깥 — 오른손이면 오른쪽 아래). */
+    public static final double TIP_X = 0.10, TIP_Y = 0.16;
+    private static final net.minecraft.resources.ResourceLocation TIP = new net.minecraft.resources.ResourceLocation(RtShop.MODID, "textures/gui/first_flame_tip.png"),
+            TIP_STAR = new net.minecraft.resources.ResourceLocation(RtShop.MODID, "textures/gui/first_flame_tip_star.png");
+    private static volatile float tipPower;
+    private static volatile boolean tipRight = true;
+    private static volatile long tipUntil;
+    public static volatile int tipDrawnForTest, drawSoundsForTest;
     /** 점검용: 1인칭 연출 수 · 마지막 불티 자리 (눈에서). */
     public static volatile int firstPersonFxForTest;
     public static volatile Vec3 lastTipForTest = Vec3.ZERO;
@@ -47,8 +55,9 @@ public final class FirstFlameFx {
         flashesForTest++;
     }
 
-    /** 맞은 자리 둘레: 0.7초 동안 화면 가장자리에 금빛 (가운데는 맑게). */
+    /** 맞은 자리 둘레: 0.7초 동안 화면 가장자리에 금빛 (가운데는 맑게). 4.4.1: 1인칭으로 당기는 동안 화살촉의 빛 (renderTip). */
     public static void render(GuiGraphics g, int sw, int sh) {
+        renderTip(g, sw, sh);
         float t = (Util.getMillis() - flashAt) / 700F;
         if (t < 0F || t >= 1F) return;
         float a = (t < 0.15F ? t / 0.15F : 1F - (t - 0.15F) / 0.85F) * 0.55F * flashStrength;
@@ -63,6 +72,34 @@ public final class FirstFlameFx {
             Fx2D.end();
         } catch (RuntimeException e) {
             Fx2D.abort();
+        }
+    }
+
+    /**
+     * 4.4.1 「라 · 빛나는 화살촉」: 화살촉 자리에 흰 금빛 둥근 빛 (당긴 만큼 커짐 — 화살촉보다 조금 큰 만큼만), 다 당기면 작은 네 갈래 빛이 깜빡임.
+     * 빛은 더해서 그림 (어두운 곳은 그대로). 당기기를 멈추면 0.12초 안에 사라짐.
+     */
+    static void renderTip(GuiGraphics g, int sw, int sh) {
+        if (Util.getMillis() > tipUntil || sw <= 0 || sh <= 0) return;
+        float pw = Math.max(0F, Math.min(1F, tipPower));
+        float cx = sw / 2F + (tipRight ? 1 : -1) * (float) TIP_X * sw / 2F, cy = sh / 2F + (float) TIP_Y * sh / 2F;
+        int d = Math.max(3, Math.round(sh * (0.02F + 0.022F * pw)));
+        try {
+            com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+            com.mojang.blaze3d.systems.RenderSystem.blendFunc(com.mojang.blaze3d.platform.GlStateManager.SourceFactor.SRC_ALPHA,
+                    com.mojang.blaze3d.platform.GlStateManager.DestFactor.ONE);
+            com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1F, 1F, 1F, 0.55F + 0.45F * pw);
+            g.blit(TIP, Math.round(cx - d / 2F), Math.round(cy - d / 2F), d, d, 0, 0, 32, 32, 32, 32);
+            if (pw >= 1F) {
+                float tw = (Util.getMillis() % 900) / 900F;
+                int ds = Math.max(5, Math.round(sh * 0.06F * (0.85F + 0.15F * (float) Math.sin(tw * Math.PI * 2))));
+                com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1F, 1F, 1F, 0.9F);
+                g.blit(TIP_STAR, Math.round(cx - ds / 2F), Math.round(cy - ds / 2F), ds, ds, 0, 0, 32, 32, 32, 32);
+            }
+            tipDrawnForTest++;
+        } finally {
+            com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
+            com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
         }
     }
 
@@ -92,14 +129,14 @@ public final class FirstFlameFx {
             return;
         }
         float power = BowItem.getPowerForTime(p.getTicksUsingItem());
+        // 4.4.1 (소리 「ㄷ · 태양 폭발」): 당기기 시작하면 땅속 같은 우르릉이 차오르고, 다 당기면 낮은 「훔」
         if (!wasDrawing) {
-            mc.level.playLocalSound(p.getX(), p.getY(), p.getZ(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.25F, 1.6F, false);
-            mc.level.playLocalSound(p.getX(), p.getY(), p.getZ(), SoundEvents.BEACON_AMBIENT, SoundSource.PLAYERS, 0.5F, 1.4F, false);
+            mc.level.playLocalSound(p.getX(), p.getY(), p.getZ(), com.rtshop.arrow.ArrowSounds.FF_DRAW.get(), SoundSource.PLAYERS, 0.9F, 1.0F, false);
+            drawSoundsForTest++;
         }
         if (power >= 1F && !full) {
             full = true;
-            mc.level.playLocalSound(p.getX(), p.getY(), p.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 1.2F, false);
-            mc.level.playLocalSound(p.getX(), p.getY(), p.getZ(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 0.35F, 1.6F, false);
+            mc.level.playLocalSound(p.getX(), p.getY(), p.getZ(), com.rtshop.arrow.ArrowSounds.FF_FULL.get(), SoundSource.PLAYERS, 0.9F, 1.0F, false);
         }
         wasDrawing = true;
         Vec3 look = p.getViewVector(1F);
@@ -107,21 +144,23 @@ public final class FirstFlameFx {
         boolean right = main == (mc.options.mainHand().get() == net.minecraft.world.entity.HumanoidArm.RIGHT);
         Vec3 side = new Vec3(-look.z, 0, look.x).normalize();
         if (mc.options.getCameraType().isFirstPerson() && mc.getCameraEntity() == p) {
-            // 4.4.0 (사용자 12-09 18:05 「1인칭 시점에서 너무 앞을 가리는 것 같아」): 1인칭에서는 눈앞 대신 활을 쥔 쪽 화면 아래 가장자리에 —
-            // 시야각 · 활을 당길 때의 줌을 따라 늘 화면의 같은 자리 (가로 55% · 세로 60% 바깥쪽) 에 작고 적게, 조준점 앞에는 아무것도 두지 않는다.
-            double d = 0.9;
+            // 4.4.1 (사용자 12-09 18:5x 답 「라 · 빛나는 화살촉」): 1인칭에서는 화살촉만 흰 금빛으로 달아오르고 (화면 위 빛 — renderTip), 불티가 아래로 흘러내림.
+            // 화살촉의 자리 = 화면 가운데에서 가로 TIP_X · 세로 TIP_Y 바깥 (바닐라 1인칭 활의 화살촉 — 화면 시험 「441_first_flame_tip」 으로 맞춤).
+            double d = 1.0;
             double fov = mc.options.fov().get() * (p instanceof net.minecraft.client.player.AbstractClientPlayer acp ? acp.getFieldOfViewModifier() : 1.0F);
             double tanHalf = Math.tan(Math.toRadians(Math.max(20.0, Math.min(150.0, fov)) / 2.0));
             double aspect = mc.getWindow().getHeight() > 0 ? mc.getWindow().getWidth() / (double) mc.getWindow().getHeight() : 16.0 / 9.0;
-            Vec3 up = side.cross(look).normalize();   // 화면의 위쪽
-            Vec3 tip = p.getEyePosition(1F).add(look.scale(d)).add(side.scale((right ? 1 : -1) * FP_SIDE * d * tanHalf * aspect))
-                    .add(up.scale(-FP_DOWN * d * tanHalf));
-            int n = power >= 0.5F ? 2 : 1;
+            Vec3 up = side.cross(look).normalize();
+            Vec3 tip = p.getEyePosition(1F).add(look.scale(d)).add(side.scale((right ? 1 : -1) * TIP_X * d * tanHalf * aspect)).add(up.scale(-TIP_Y * d * tanHalf));
+            int n = power >= 1F ? 2 : (p.tickCount % 2 == 0 ? 1 : 0);
             for (int i = 0; i < n; i++) {
-                double ox = (p.getRandom().nextDouble() - 0.5) * 0.12, oy = (p.getRandom().nextDouble() - 0.5) * 0.1, oz = (p.getRandom().nextDouble() - 0.5) * 0.12;
-                mc.level.addParticle(GOLD_SMALL, tip.x + ox, tip.y + oy, tip.z + oz, -ox * 0.1, -oy * 0.1, -oz * 0.1);
+                double ox = (p.getRandom().nextDouble() - 0.5) * 0.012, oz = (p.getRandom().nextDouble() - 0.5) * 0.012;
+                mc.level.addParticle(GOLD_SMALL, tip.x + ox, tip.y - 0.004, tip.z + oz, ox * 0.2, -0.012 - p.getRandom().nextDouble() * 0.01, oz * 0.2);
             }
             lastTipForTest = tip.subtract(p.getEyePosition(1F));
+            tipPower = power;
+            tipRight = right;
+            tipUntil = Util.getMillis() + 120;
             firstPersonFxForTest++;
         } else {
             // 활 끝 (눈 앞 · 쥔 손 쪽) 에 불티가 모인다 (3인칭)

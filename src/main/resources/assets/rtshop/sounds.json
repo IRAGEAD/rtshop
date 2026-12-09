@@ -330,5 +330,76 @@
         "name": "rtshop:arrow/scatter_shot"
       }
     ]
+  },
+  "first_flame.draw": {
+    "subtitle": "rtshop.subtitle.first_flame_draw",
+    "sounds": [
+      {
+        "name": "rtshop:first_flame/draw"
+      }
+    ]
+  },
+  "first_flame.full": {
+    "subtitle": "rtshop.subtitle.first_flame_full",
+    "sounds": [
+      {
+        "name": "rtshop:first_flame/full"
+      }
+    ]
+  },
+  "first_flame.shot": {
+    "subtitle": "rtshop.subtitle.first_flame_shot",
+    "sounds": [
+      {
+        "name": "rtshop:first_flame/shot_1"
+      },
+      {
+        "name": "rtshop:first_flame/shot_2"
+      }
+    ]
+  },
+  "first_flame.flight": {
+    "subtitle": "rtshop.subtitle.first_flame_flight",
+    "sounds": [
+      {
+        "name": "rtshop:first_flame/flight"
+      }
+    ]
+  },
+  "first_flame.impact": {
+    "subtitle": "rtshop.subtitle.first_flame_impact",
+    "sounds": [
+      {
+        "name": "rtshop:first_flame/impact_1"
+      },
+      {
+        "name": "rtshop:first_flame/impact_2"
+      },
+      {
+        "name": "rtshop:first_flame/impact_3"
+      }
+    ]
+  },
+  "first_flame.brand": {
+    "subtitle": "rtshop.subtitle.first_flame_brand",
+    "sounds": [
+      {
+        "name": "rtshop:first_flame/brand_1"
+      },
+      {
+        "name": "rtshop:first_flame/brand_2"
+      },
+      {
+        "name": "rtshop:first_flame/brand_3"
+      }
+    ]
+  },
+  "first_flame.return": {
+    "subtitle": "rtshop.subtitle.first_flame_return",
+    "sounds": [
+      {
+        "name": "rtshop:first_flame/return"
+      }
+    ]
   }
 }

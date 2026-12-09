@@ -28,6 +28,9 @@ public class FirstFlameArrow extends AbstractArrow {
     private int flight;
     private static final DustParticleOptions GOLD = new DustParticleOptions(new Vector3f(1.0F, 0.84F, 0.4F), 1.3F);
     private static final DustParticleOptions WHITE = new DustParticleOptions(new Vector3f(1.0F, 0.97F, 0.88F), 0.9F);
+    /** 4.4.1: 나선의 금빛 불티 · 나선의 반지름 (칸). */
+    private static final DustParticleOptions GOLD_S = new DustParticleOptions(new Vector3f(1.0F, 0.8F, 0.32F), 0.75F);
+    public static final double HELIX = 0.3;
     /** 점검용: 마지막으로 돌아간 자리 · 맞힌 피해. */
     public static volatile Vec3 lastHomeForTest;
 
@@ -63,17 +66,32 @@ public class FirstFlameArrow extends AbstractArrow {
         if (!done && (inGround || flight >= FirstFlame.RETURN_AFTER)) home();
     }
 
+    /**
+     * 4.4.1 (사용자 12-09 18:4x 답 그림 「나 · 태양」): 작은 해 (FirstFlameRenderer) 둘레를 금빛 불티 두 줄이 나선으로 감고, 흰 빛 꼬리가 남는다.
+     * 날아가는 소리는 화면 쪽 FirstFlameClient 가 화살을 따라 튼다.
+     */
     private void trail() {
         Vec3 v = getDeltaMovement();
-        for (int i = 0; i < 3; i++) {
-            double f = i / 3.0;
-            double x = getX() - v.x * f, y = getY() - v.y * f, z = getZ() - v.z * f;
-            level().addParticle(WHITE, x, y, z, 0, 0, 0);
-            if (i == 0) level().addParticle(GOLD, x, y, z, 0, 0, 0);
+        Vec3 now = position(), prev = new Vec3(xo, yo, zo);
+        if (prev.distanceToSqr(now) > 100) prev = now.subtract(v);
+        Vec3 dir = v.lengthSqr() > 1e-6 ? v.normalize() : new Vec3(0, 0, 1);
+        Vec3 up = Math.abs(dir.y) > 0.95 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0);
+        Vec3 a = dir.cross(up).normalize(), b = dir.cross(a).normalize();
+        for (int i = 0; i < 4; i++) {
+            double f = i / 4.0;
+            Vec3 at = prev.add(now.subtract(prev).scale(f));
+            double ang = (tickCount + f) * 0.9;
+            for (int s = 0; s < 2; s++) {
+                double an = ang + s * Math.PI;
+                Vec3 o = a.scale(Math.cos(an) * HELIX).add(b.scale(Math.sin(an) * HELIX));
+                level().addParticle(GOLD_S, at.x + o.x, at.y + o.y, at.z + o.z, 0, 0, 0);
+            }
+            level().addParticle(WHITE, at.x, at.y, at.z, 0, 0, 0);
+            if (i == 0) level().addParticle(GOLD, at.x, at.y, at.z, 0, 0, 0);
         }
-        level().addParticle(ParticleTypes.END_ROD, getX(), getY(), getZ(), -v.x * 0.02, -v.y * 0.02, -v.z * 0.02);
-        if (tickCount % 2 == 0) level().addParticle(ParticleTypes.FLAME, getX(), getY(), getZ(), 0, 0.01, 0);
-        if (tickCount % 3 == 0) level().addParticle(ParticleTypes.WHITE_ASH, getX(), getY() + 0.1, getZ(), 0, 0, 0);
+        if (tickCount % 2 == 0) level().addParticle(ParticleTypes.END_ROD, getX(), getY(), getZ(), -v.x * 0.02, -v.y * 0.02, -v.z * 0.02);
+        if (tickCount % 3 == 0) level().addParticle(ParticleTypes.FLAME, getX(), getY(), getZ(), 0, 0.01, 0);
+        net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.rtshop.client.FirstFlameClient.tick(this));
     }
 
     @Override

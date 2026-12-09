@@ -5042,7 +5042,7 @@ final class ClientSelfTest2 {
     }
     // ------------------------------------------------------------------ 4.4.0 화살의 모습 · 로켓 · 지뢰 · 꽂힌 화살 · 최초의 불꽃 1인칭 당김
 
-    private static volatile int ffFp440, burns440, bands440;
+    private static volatile int ffFp440, burns440, bands440, tip441, drawSnd441, loops441, sun441;
     private static volatile net.minecraft.client.CameraType cam440;
 
     private static void hold440(net.minecraft.server.level.ServerPlayer sp, ItemStack main) {
@@ -5111,6 +5111,8 @@ final class ClientSelfTest2 {
         // ③ 최초의 불꽃을 1인칭으로 당기면 불티가 활 쪽 화면 아래 가장자리에 (조준점 앞은 비움 — 사용자 12-09 18:05)
         add(mc -> {
             ffFp440 = FirstFlameFx.firstPersonFxForTest;
+            tip441 = FirstFlameFx.tipDrawnForTest;
+            drawSnd441 = FirstFlameFx.drawSoundsForTest;
             mc.options.keyUse.setDown(true);   // 쓰기 단추를 누른 채로 (놓으면 바닐라가 곧바로 쏨)
             mc.gameMode.useItem(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND);
             waitTicks(24);
@@ -5123,10 +5125,13 @@ final class ClientSelfTest2 {
             double ang = tip.lengthSqr() < 1e-6 ? 0 : Math.toDegrees(Math.acos(Math.max(-1, Math.min(1, tip.normalize().dot(look)))));
             boolean right = mc.options.mainHand().get() == net.minecraft.world.entity.HumanoidArm.RIGHT;
             boolean corner = (right ? tip.dot(side) > 0 : tip.dot(side) < 0) && tip.dot(up) < 0;
-            check("4.4.0 drawing the First Flame in first person gathers small sparks at the bow's lower screen edge, away from the crosshair (12-09 18:05: it blocked the view)",
-                    FirstFlameFx.firstPersonFxForTest > ffFp440 && ang > 25 && corner,
-                    (FirstFlameFx.firstPersonFxForTest - ffFp440) + String.format(" · %.1f° off the crosshair", ang) + " · corner " + corner);
-            shot(mc, "440_first_flame_draw_fp");
+            // 4.4.1 (사용자 12-09 18:5x 답 「라 · 빛나는 화살촉」): 1인칭에서는 화살촉만 흰 금빛으로 달아오르고 (조준점 오른쪽 아래의 작은 빛) 불티가 흘러내림
+            check("4.4.1 drawing the First Flame in first person lights only the arrowhead (a small glow just right-below the crosshair, a four-point flare at full draw) "
+                            + "with sparks dripping from it, and the solar draw sound plays",
+                    FirstFlameFx.firstPersonFxForTest > ffFp440 && ang > 3 && ang < 20 && corner && FirstFlameFx.tipDrawnForTest > tip441 && FirstFlameFx.drawSoundsForTest > drawSnd441,
+                    (FirstFlameFx.firstPersonFxForTest - ffFp440) + String.format(" · %.1f° off the crosshair", ang) + " · corner " + corner + " · tip drawn "
+                            + (FirstFlameFx.tipDrawnForTest - tip441) + " · draw sound " + (FirstFlameFx.drawSoundsForTest - drawSnd441));
+            shot(mc, "441_first_flame_tip");
             mc.options.keyUse.setDown(false);
             mc.player.stopUsingItem();
             onServer(mc, sp -> {
@@ -5188,6 +5193,76 @@ final class ClientSelfTest2 {
                         x -> x.getPersistentData().getBoolean("rtshop_test_arrow"))) e.discard();
             });
             waitTicks(5);
+        });
+    }
+    // ------------------------------------------------------------------ 4.4.1 최초의 불꽃 (태양): 날아갈 때 작은 해 · 나선 · 소리, 맞을 때 충격파 고리, 낙인의 작은 해
+
+    static {
+        add(mc -> {
+            mc.setScreen(null);
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            loops441 = FirstFlameClient.loopsForTest;
+            sun441 = FirstFlameRenderer.sunDrawnForTest;
+            onServer(mc, sp -> {
+                net.minecraft.server.level.ServerLevel sl = sp.serverLevel();
+                net.minecraft.world.phys.Vec3 eyeLook = sp.getLookAngle();
+                net.minecraft.world.phys.Vec3 flat = new net.minecraft.world.phys.Vec3(eyeLook.x, 0, eyeLook.z).normalize();
+                net.minecraft.world.phys.Vec3 right = new net.minecraft.world.phys.Vec3(-flat.z, 0, flat.x);
+                net.minecraft.world.phys.Vec3 from = sp.getEyePosition().add(flat.scale(7)).add(right.scale(-4)).add(0, 0.3, 0);
+                com.rtshop.arrow.FirstFlameArrow a = new com.rtshop.arrow.FirstFlameArrow(sl, sp, "test-441");
+                a.setPos(from.x, from.y, from.z);
+                a.setDeltaMovement(right.scale(0.35));
+                a.getPersistentData().putBoolean("rtshop_test_arrow", true);
+                sl.addFreshEntity(a);
+            });
+            waitTicks(12);
+        });
+        add(mc -> {
+            check("4.4.1 a flying First Flame is drawn wrapped in a small sun with golden sparks spiralling around it, and its roaring flight sound follows it",
+                    FirstFlameClient.loopsForTest > loops441 && FirstFlameRenderer.sunDrawnForTest > sun441,
+                    "loops " + (FirstFlameClient.loopsForTest - loops441) + " · sun drawn " + (FirstFlameRenderer.sunDrawnForTest - sun441));
+            shot(mc, "441_first_flame_flight");
+            onServer(mc, sp -> {
+                for (net.minecraft.world.entity.Entity e : sp.serverLevel().getEntitiesOfClass(com.rtshop.arrow.FirstFlameArrow.class, sp.getBoundingBox().inflate(64),
+                        x -> x.getPersistentData().getBoolean("rtshop_test_arrow"))) e.discard();
+                net.minecraft.server.level.ServerLevel sl = sp.serverLevel();
+                net.minecraft.world.phys.Vec3 eyeLook = sp.getLookAngle();
+                net.minecraft.world.phys.Vec3 flat = new net.minecraft.world.phys.Vec3(eyeLook.x, 0, eyeLook.z).normalize();
+                net.minecraft.world.phys.Vec3 at = sp.position().add(flat.scale(9));
+                int gy = sl.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, (int) Math.floor(at.x), (int) Math.floor(at.z));
+                com.rtshop.arrow.FirstFlame.impactFx(sl, new net.minecraft.world.phys.Vec3(at.x, gy, at.z));
+            });
+            waitTicks(4);
+        });
+        add(mc -> {
+            shot(mc, "441_first_flame_impact");
+            onServer(mc, sp -> {
+                net.minecraft.server.level.ServerLevel sl = sp.serverLevel();
+                net.minecraft.world.phys.Vec3 eyeLook = sp.getLookAngle();
+                net.minecraft.world.phys.Vec3 flat = new net.minecraft.world.phys.Vec3(eyeLook.x, 0, eyeLook.z).normalize();
+                net.minecraft.world.phys.Vec3 at = sp.position().add(flat.scale(5));
+                net.minecraft.world.entity.animal.Pig pig = net.minecraft.world.entity.EntityType.PIG.create(sl);
+                if (pig != null) {
+                    int gy = sl.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, (int) Math.floor(at.x), (int) Math.floor(at.z));
+                    pig.moveTo(at.x, gy, at.z, sp.getYRot() + 180, 0);
+                    pig.setNoAi(true);
+                    pig.setSilent(true);
+                    pig.setInvulnerable(true);
+                    pig.getPersistentData().putBoolean("rtshop_test_arrow", true);
+                    sl.addFreshEntity(pig);
+                    com.rtshop.arrow.FirstFlame.brand(pig, sp, pig, 0F);
+                }
+            });
+            waitTicks(10);
+        });
+        add(mc -> {
+            shot(mc, "441_first_flame_brand");
+            onServer(mc, sp -> {
+                com.rtshop.arrow.FirstFlame.clearForTest();
+                for (net.minecraft.world.entity.Entity e : sp.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Entity.class, sp.getBoundingBox().inflate(64),
+                        x -> x.getPersistentData().getBoolean("rtshop_test_arrow"))) e.discard();
+            });
+            waitTicks(3);
         });
     }
 }

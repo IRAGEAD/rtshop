@@ -30,6 +30,11 @@ public class FirstFlameArrowItem extends ArrowItem {
             p.getCooldowns().addCooldown(this, FirstFlame.COOLDOWN);
             if (p instanceof ServerPlayer sp) FirstFlame.launched(sp);
         }
+        if (!level.isClientSide()) {
+            // 4.4.1 (소리 「ㄷ · 태양 폭발」): 쏠 때 「쩍 — 쿵」 (48칸)
+            level.playSound(null, shooter.getX(), shooter.getEyeY(), shooter.getZ(), ArrowSounds.FF_SHOT.get(), net.minecraft.sounds.SoundSource.PLAYERS,
+                    ArrowSounds.FF_SHOT_VOL, 1.0F);
+        }
         return a;
     }
 

@@ -283,7 +283,7 @@ public final class FirstFlame {
     }
 
     /** 불티가 주인에게 돌아옴: 지금 번호의 화살이면 가방으로 (창작 모드라 줄지 않았으면 더 주지 않음), 맞은 자리에서 주인까지 불티 줄. */
-    static void comeBack(ServerLevel level, Vec3 from, Entity owner, String id) {
+    public static void comeBack(ServerLevel level, Vec3 from, Entity owner, String id) {
         if (!(owner instanceof ServerPlayer p) || p.isRemoved() || id == null || id.isEmpty()) return;
         CompoundTag d = data(p);
         if (!id.equals(d.getString(K_ID))) return;   // 옛 번호 (그새 새로 들려 줌)
@@ -293,17 +293,26 @@ public final class FirstFlame {
         if (!have && !p.getInventory().add(make(p, id))) return;   // 가방이 차 있으면 check 가 빈칸이 날 때 다시 들려 준다
         returnedForTest++;
         if (p.level() == level) {
-            Vec3 to = p.position().add(0, p.getBbHeight() * 0.6, 0);
-            Vec3 d2 = to.subtract(from);
-            int n = (int) Math.min(48, Math.max(4, d2.length() * 2));
+            // 4.4.1 (그림 「나 · 태양」): 긴 꼬리의 금빛 혜성이 COMET_TICKS 틱에 걸쳐 주인 손으로 (아이템은 벌써 가방에)
+            Vec3 first = p.position().add(0, p.getBbHeight() * 0.6, 0);
             DustParticleOptions gold = new DustParticleOptions(new Vector3f(1.0F, 0.82F, 0.38F), 1.1F);
-            for (int i = 0; i <= n; i++) {
-                Vec3 at = from.add(d2.scale(i / (double) n));
-                level.sendParticles(gold, at.x, at.y, at.z, 1, 0.04, 0.04, 0.04, 0);
-                if (i % 3 == 0) level.sendParticles(ParticleTypes.END_ROD, at.x, at.y, at.z, 1, 0.02, 0.02, 0.02, 0.005);
-            }
+            DustParticleOptions white = new DustParticleOptions(new Vector3f(1.0F, 0.98F, 0.9F), 1.3F);
+            later(level, COMET_TICKS, (l, step) -> {
+                Vec3 to = p.isRemoved() || p.level() != l ? first : p.position().add(0, p.getBbHeight() * 0.6, 0);
+                Vec3 d2 = to.subtract(from);
+                double u0 = step / (double) COMET_TICKS, u1 = (step + 1) / (double) COMET_TICKS;
+                int n = (int) Math.min(24, Math.max(4, d2.length() * 2 / COMET_TICKS + 4));
+                for (int i = 0; i <= n; i++) {
+                    Vec3 at = from.add(d2.scale(u0 + (u1 - u0) * i / n));
+                    l.sendParticles(gold, at.x, at.y, at.z, 1, 0.03, 0.03, 0.03, 0);
+                }
+                Vec3 head = from.add(d2.scale(u1));
+                l.sendParticles(white, head.x, head.y, head.z, 3, 0.05, 0.05, 0.05, 0);
+                l.sendParticles(ParticleTypes.END_ROD, head.x, head.y, head.z, 1, 0.02, 0.02, 0.02, 0.005);
+                cometStepsForTest++;
+            });
         }
-        level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.7F, 1.5F);
+        level.playSound(null, p.getX(), p.getY(), p.getZ(), ArrowSounds.FF_RETURN.get(), SoundSource.PLAYERS, ArrowSounds.FF_RETURN_VOL, 1.0F);
     }
 
     // ------------------------------------------------------------------ 낙인 (5초 동안 초당 3, 불 면역 · 물도 소용없음)
@@ -319,7 +328,7 @@ public final class FirstFlame {
 
     private static final List<Brand> BRANDS = new ArrayList<>();
 
-    static void brand(LivingEntity target, Entity owner, Entity arrow, float perSecond) {
+    public static void brand(LivingEntity target, Entity owner, Entity arrow, float perSecond) {
         synchronized (BRANDS) {
             for (Brand b : BRANDS) {
                 if (b.target == target) {
@@ -358,7 +367,10 @@ public final class FirstFlame {
     }
 
     private static void onServerTick$safe(TickEvent.ServerTickEvent event) {
-        if (event.phase == TickEvent.Phase.END) tickBrands();
+        if (event.phase == TickEvent.Phase.END) {
+            tickBrands();
+            tickLater();
+        }
     }
 
     static void tickBrands() {
@@ -377,12 +389,24 @@ public final class FirstFlame {
             }
             if (t.level() instanceof ServerLevel sl) {
                 if (b.left % 4 == 0) {
-                    sl.sendParticles(ParticleTypes.FLAME, t.getX(), t.getY() + t.getBbHeight() * 0.5, t.getZ(), 3, t.getBbWidth() * 0.35, t.getBbHeight() * 0.35, t.getBbWidth() * 0.35, 0.01);
-                    sl.sendParticles(gold, t.getX(), t.getY() + t.getBbHeight() * 0.7, t.getZ(), 2, t.getBbWidth() * 0.3, t.getBbHeight() * 0.3, t.getBbWidth() * 0.3, 0);
+                    // 4.4.1 (그림 「나 · 태양」): 맞은 것의 머리 위에 작은 해가 떠서 빛을 내리쬠
+                    double sy = t.getY() + t.getBbHeight() + 0.55;
+                    sl.sendParticles(ParticleTypes.END_ROD, t.getX(), sy, t.getZ(), 1, 0.02, 0.02, 0.02, 0);
+                    sl.sendParticles(gold, t.getX(), sy, t.getZ(), 5, 0.16, 0.16, 0.16, 0);
+                    if (b.left % 8 == 0) {
+                        for (int i = 0; i < 3; i++) {
+                            sl.sendParticles(gold, t.getX() + (sl.random.nextDouble() - 0.5) * t.getBbWidth() * 0.8, sy - 0.3 - i * 0.28,
+                                    t.getZ() + (sl.random.nextDouble() - 0.5) * t.getBbWidth() * 0.8, 1, 0, 0, 0, 0);
+                        }
+                        sl.sendParticles(ParticleTypes.FLAME, t.getX(), t.getY() + t.getBbHeight() * 0.5, t.getZ(), 2, t.getBbWidth() * 0.35, t.getBbHeight() * 0.35, t.getBbWidth() * 0.35, 0.01);
+                    }
+                    brandSunsForTest++;
                 }
                 if (b.left % 20 == 0) {
                     t.invulnerableTime = 0;
                     t.hurt(source(sl, b.arrow, b.owner), b.dmg);
+                    sl.playSound(null, t.getX(), t.getY() + t.getBbHeight() * 0.6, t.getZ(), ArrowSounds.FF_BRAND.get(), SoundSource.PLAYERS, ArrowSounds.FF_BRAND_VOL,
+                            0.95F + sl.random.nextFloat() * 0.1F);
                     sl.sendParticles(ParticleTypes.END_ROD, t.getX(), t.getY() + t.getBbHeight() * 0.6, t.getZ(), 4, 0.2, 0.3, 0.2, 0.03);
                 }
             }
@@ -407,6 +431,9 @@ public final class FirstFlame {
         synchronized (BRANDS) {
             BRANDS.clear();
         }
+        synchronized (LATER) {
+            LATER.clear();
+        }
     }
 
     // ------------------------------------------------------------------ 파문 · 맞은 자리의 연출
@@ -429,29 +456,30 @@ public final class FirstFlame {
     }
 
     /** 불기둥 · 두 겹 고리 · 날아드는 글자(마법 부여 글자) · 종소리 · 둘레 사람들 화면 가장자리에 금빛. */
-    static void impactFx(ServerLevel sl, Vec3 at) {
-        DustParticleOptions gold = new DustParticleOptions(new Vector3f(1.0F, 0.84F, 0.42F), 1.6F);
-        DustParticleOptions white = new DustParticleOptions(new Vector3f(1.0F, 0.97F, 0.86F), 1.2F);
-        for (int i = 0; i < 22; i++) {
-            double y = at.y + i * 0.25;
-            sl.sendParticles(ParticleTypes.FLAME, at.x, y, at.z, 2, 0.12, 0.05, 0.12, 0.01);
-            if (i % 2 == 0) sl.sendParticles(white, at.x, y, at.z, 1, 0.08, 0.05, 0.08, 0);
-            if (i % 4 == 0) sl.sendParticles(ParticleTypes.END_ROD, at.x, y, at.z, 1, 0.1, 0.1, 0.1, 0.02);
+    /**
+     * 4.4.1 (사용자 12-09 18:4x 답 그림 「나 · 태양」 · 소리 「ㄷ · 태양 폭발」): 맞은 자리에 작은 해가 터진다 — 번쩍 · 흰 금빛 몸 · 사방으로 뻗는 빛살 스물넷 ·
+     * 땅에 충격파 고리 셋 (1 · 2 · 3칸, 2틱 사이로 — 파문의 넓이) · 아주 큰 폭음 (96칸). 둘레 24칸 안의 사람은 화면 가장자리가 금빛으로 번쩍 (전과 같음).
+     */
+    public static void impactFx(ServerLevel sl, Vec3 at) {
+        DustParticleOptions gold = new DustParticleOptions(new Vector3f(1.0F, 0.84F, 0.42F), 1.8F);
+        DustParticleOptions white = new DustParticleOptions(new Vector3f(1.0F, 0.98F, 0.9F), 1.6F);
+        double cy = at.y + 0.9;
+        sl.sendParticles(ParticleTypes.FLASH, at.x, cy, at.z, 1, 0, 0, 0, 0);
+        sl.sendParticles(white, at.x, cy, at.z, 40, 0.32, 0.32, 0.32, 0);
+        sl.sendParticles(gold, at.x, cy, at.z, 50, 0.6, 0.6, 0.6, 0);
+        for (int i = 0; i < SUN_RAYS; i++) {   // 고르게 흩은 구면 위의 빛살 (해바라기 씨 꼴)
+            double u = (i + 0.5) / SUN_RAYS, phi = Math.acos(1 - 2 * u), th = Math.PI * (1 + Math.sqrt(5)) * i;
+            double dx = Math.sin(phi) * Math.cos(th), dy = Math.cos(phi), dz = Math.sin(phi) * Math.sin(th);
+            sl.sendParticles(ParticleTypes.END_ROD, at.x + dx * 0.3, cy + dy * 0.3, at.z + dz * 0.3, 0, dx, dy, dz, 0.38);
+            sl.sendParticles(ParticleTypes.END_ROD, at.x + dx * 0.3, cy + dy * 0.3, at.z + dz * 0.3, 0, dx, dy, dz, 0.22);
         }
-        for (double r : new double[]{RIPPLE_RADIUS * 0.5, RIPPLE_RADIUS}) {
-            int n = (int) (r * 16);
-            for (int i = 0; i < n; i++) {
-                double a = Math.PI * 2 * i / n;
-                double x = at.x + Math.cos(a) * r, z = at.z + Math.sin(a) * r;
-                sl.sendParticles(gold, x, at.y + 0.15, z, 1, 0.02, 0.02, 0.02, 0);
-                if (i % 2 == 0) sl.sendParticles(ParticleTypes.FLAME, x, at.y + 0.1, z, 1, 0.02, 0.02, 0.02, 0.004);
-            }
-        }
-        sl.sendParticles(ParticleTypes.ENCHANT, at.x, at.y + 1.2, at.z, 60, 1.6, 0.9, 1.6, 0.6);
-        sl.sendParticles(ParticleTypes.WHITE_ASH, at.x, at.y + 1.0, at.z, 30, 1.8, 1.0, 1.8, 0.02);
-        sl.playSound(null, at.x, at.y, at.z, SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 1.6F, 0.7F);
-        sl.playSound(null, at.x, at.y, at.z, SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 1.0F, 1.1F);
-        sl.playSound(null, at.x, at.y, at.z, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.9F, 0.6F);
+        sl.sendParticles(ParticleTypes.FLAME, at.x, cy, at.z, 30, 0.5, 0.5, 0.5, 0.08);
+        sl.sendParticles(ParticleTypes.LAVA, at.x, cy, at.z, 6, 0.4, 0.3, 0.4, 0);
+        later(sl, 5, (l, step) -> {
+            if (step % 2 == 0) ring(l, at, RIPPLE_RADIUS * (step / 2 + 1) / 3.0, step / 2);
+        });
+        sl.playSound(null, at.x, at.y, at.z, ArrowSounds.FF_IMPACT.get(), SoundSource.PLAYERS, ArrowSounds.FF_IMPACT_VOL, 1.0F);
+        impactsForTest++;
         for (ServerPlayer sp : sl.players()) {
             double d = sp.distanceToSqr(at);
             if (d > 24 * 24 || sp instanceof FakePlayer || sp.connection == null) continue;
@@ -459,6 +487,66 @@ public final class FirstFlame {
             com.rtshop.net.ShopNet.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> sp),
                     new com.rtshop.net.StoryPacket(com.rtshop.net.StoryPacket.FLAME, Float.toString(strength)));
         }
+    }
+
+    public static final int SUN_RAYS = 24, COMET_TICKS = 8;
+    public static volatile int impactsForTest, ringsForTest, cometStepsForTest, brandSunsForTest;
+
+    /** 땅 위 반지름 r 의 충격파 고리 (k = 몇째 — 바깥일수록 붉게). */
+    static void ring(ServerLevel sl, Vec3 at, double r, int k) {
+        DustParticleOptions gold = new DustParticleOptions(new Vector3f(1.0F, 0.86F - k * 0.1F, 0.46F - k * 0.12F), 1.5F);
+        int n = (int) Math.max(12, r * 22);
+        for (int i = 0; i < n; i++) {
+            double a = Math.PI * 2 * i / n;
+            double x = at.x + Math.cos(a) * r, z = at.z + Math.sin(a) * r;
+            sl.sendParticles(gold, x, at.y + 0.12, z, 1, 0.03, 0.02, 0.03, 0);
+            if (i % 3 == 0) sl.sendParticles(ParticleTypes.END_ROD, x, at.y + 0.12, z, 0, Math.cos(a), 0.12, Math.sin(a), 0.07);
+        }
+        ringsForTest++;
+    }
+
+    /** 몇 틱에 걸쳐 그리는 연출 (충격파 고리 · 돌아오는 혜성) — 서버 틱마다 step 0, 1, … */
+    private static final class Later {
+        ServerLevel level;
+        int step, steps;
+        java.util.function.BiConsumer<ServerLevel, Integer> fn;
+    }
+
+    private static final List<Later> LATER = new ArrayList<>();
+
+    static void later(ServerLevel sl, int steps, java.util.function.BiConsumer<ServerLevel, Integer> fn) {
+        Later l = new Later();
+        l.level = sl;
+        l.steps = steps;
+        l.fn = fn;
+        synchronized (LATER) {
+            LATER.add(l);
+        }
+    }
+
+    static void tickLater() {
+        List<Later> now;
+        synchronized (LATER) {
+            if (LATER.isEmpty()) return;
+            now = new ArrayList<>(LATER);
+        }
+        List<Later> done = new ArrayList<>();
+        for (Later l : now) {
+            try {
+                l.fn.accept(l.level, l.step);
+            } catch (RuntimeException ex) {
+                l.step = l.steps;
+            }
+            if (++l.step >= l.steps) done.add(l);
+        }
+        synchronized (LATER) {
+            LATER.removeAll(done);
+        }
+    }
+
+    /** 점검용: 남은 연출을 n 틱 돌린다. */
+    public static void laterForTest(int n) {
+        for (int i = 0; i < n; i++) tickLater();
     }
 
     // ------------------------------------------------------------------ 묶임 (버리기 · 땅에 떨어지기 · 접속)
