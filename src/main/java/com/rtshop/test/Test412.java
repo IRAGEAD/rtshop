@@ -50,8 +50,8 @@ final class Test412 {
         }
     }
 
-    private static List<Arrow> kids(ServerLevel level) {
-        return level.getEntitiesOfClass(Arrow.class, new AABB(X - 2, Y - 2, Z - 8, X + 45, Y + 8, Z + 8), ar -> ar.getPersistentData().getBoolean(EffectArrows.SPLIT_CHILD));
+    private static List<AbstractArrow> kids(ServerLevel level) {   // 4.4.0: 곁 화살은 분열 화살 그림의 EffectArrow
+        return level.getEntitiesOfClass(AbstractArrow.class, new AABB(X - 2, Y - 2, Z - 8, X + 45, Y + 8, Z + 8), ar -> ar.getPersistentData().getBoolean(EffectArrows.SPLIT_CHILD));
     }
 
     private static void aim(ServerLevel level, FakePlayer p) {
@@ -78,17 +78,17 @@ final class Test412 {
         double at = -1;
         for (int i = 0; i < 40 && sa.isAlive(); i++) {
             sa.tick();
-            List<Arrow> k = kids(level);
+            List<AbstractArrow> k = kids(level);
             if (!k.isEmpty()) {
                 splitTick = i;
                 at = k.get(0).position().distanceTo(start);
                 break;
             }
         }
-        List<Arrow> k = kids(level);
+        List<AbstractArrow> k = kids(level);
         double spread = -1;
         boolean sides = k.size() == 2;
-        for (Arrow ar : k) {
+        for (AbstractArrow ar : k) {
             Vec3 v = ar.getDeltaMovement();
             double s = (25 - at) * Math.abs(v.z) / Math.max(1e-6, Math.abs(v.x));
             spread = spread < 0 ? s : Math.min(spread, s);
@@ -99,7 +99,7 @@ final class Test412 {
                 dist && ang && sides && at > 25 - w - 1.5 && at < 25 - w + 1.5 && Math.abs(spread - ArrowKind.SPLIT_WIDTH) < 0.15,
                 "far " + far + " near " + near + " none " + none + " angles " + ang + " · split after " + at + " (tick " + splitTick + ") sides " + k.size() + " " + sides
                         + " · out at the aim " + spread);
-        for (Arrow ar : k) ar.discard();
+        for (AbstractArrow ar : k) ar.discard();
         sa.discard();
     }
 
@@ -165,8 +165,9 @@ final class Test412 {
         ShopLoader.Price split = ShopServer.loaded().prices.get("rtshop:split_arrow"), volley = ShopServer.loaded().prices.get("rtshop:volley_arrow");
         boolean marks = java.util.Arrays.asList(ShopLoader.REPRICED).contains("blacksmith:rtshop:split_arrow=30>35@1")
                 && java.util.Arrays.asList(ShopLoader.REPRICED).contains("blacksmith:rtshop:volley_arrow=50>60@1");
-        SelfTest.check("4.1.2 the split arrow costs 35 G (30 before) and the volley arrow 60 G (50 before); shops still at the old default are repriced once",
-                split != null && split.price == 35 && volley != null && volley.price == 60 && marks,
+        // 4.4.0: 화살비는 24발 · 반경 4.5 로 커지며 85 G (60 → 85, 사용자 12-09 17:36) — 4.1.2 의 값 고침 표식(50>60)은 그대로 남는다
+        SelfTest.check("4.1.2 the split arrow costs 35 G (30 before) and the volley arrow 60 G (50 before, 85 G from 4.4.0); shops still at the old default are repriced once",
+                split != null && split.price == 35 && volley != null && volley.price == 85 && marks,
                 "split " + (split == null ? "?" : split.price) + " · volley " + (volley == null ? "?" : volley.price) + " · marks " + marks);
     }
 

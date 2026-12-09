@@ -2890,5 +2890,7 @@
   "rtshop.subtitle.arrow_rocket_hit_soft_3": "Rocket strikes earth",
   "rtshop.subtitle.arrow_rocket_confirm_1": "Rocket hit",
   "rtshop.subtitle.arrow_rocket_confirm_2": "Rocket hit",
-  "rtshop.subtitle.arrow_rocket_confirm_3": "Rocket hit"
+  "rtshop.subtitle.arrow_rocket_confirm_3": "Rocket hit",
+  "rtshop.firstflame.test_hint": "[RT Shop] Only the one arrow bound to someone who finished the hidden story \"The First Flame\" stays. To test it, enter %s in creative mode — with the mark, a bound arrow reaches your hand within a second and stays in survival too. (A copy you take in creative mode is bound to you for testing, without the mark.)",
+  "rtshop.firstflame.test_hint_hover": "Click to put it in the chat box (an operator command that gives the hidden story's mark; use clear instead of set to undo)"
 }

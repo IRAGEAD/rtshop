@@ -2890,5 +2890,7 @@
   "rtshop.subtitle.arrow_rocket_hit_soft_3": "로켓이 흙에 박힘",
   "rtshop.subtitle.arrow_rocket_confirm_1": "로켓이 맞힘",
   "rtshop.subtitle.arrow_rocket_confirm_2": "로켓이 맞힘",
-  "rtshop.subtitle.arrow_rocket_confirm_3": "로켓이 맞힘"
+  "rtshop.subtitle.arrow_rocket_confirm_3": "로켓이 맞힘",
+  "rtshop.firstflame.test_hint": "[RT Shop] 최초의 불꽃은 숨은 이야기 「최초의 불꽃」을 마친 사람에게 묶인 한 발만 남습니다. 시험하려면 창작 모드에서 %s 를 넣으세요 — 표식을 받으면 1초 안에 묶인 한 발이 손에 들어오고 생존 모드에서도 남습니다. (창작 모드에서 꺼낸 것은 표식 없이 시험용으로 묶입니다.)",
+  "rtshop.firstflame.test_hint_hover": "눌러서 채팅 칸에 넣기 (관리자 명령 · 숨은 이야기의 표식을 줌, 되돌리기는 set 대신 clear)"
 }

@@ -306,13 +306,13 @@ public class EffectArrow extends AbstractArrow {
     }
 
     /** 로켓이 맞힌 것의 재질 (소리): 0 몸 · 1 나무 · 2 돌 · 3 쇠 · 4 흙 · 모래. */
-    static int material(Entity e) {
+    public static int material(Entity e) {
         if (e instanceof net.minecraft.world.entity.animal.IronGolem || e instanceof net.minecraft.world.entity.monster.Shulker) return 3;
         if (e instanceof net.minecraft.world.entity.monster.Slime) return 4;
         return 0;
     }
 
-    static int material(Level level, BlockPos pos, Entity by) {
+    public static int material(Level level, BlockPos pos, Entity by) {
         BlockState st = level.getBlockState(pos);
         String s = st.getSoundType(level, pos, by).getBreakSound().getLocation().getPath();
         if (s.contains("wood") || s.contains("bamboo") || s.contains("ladder") || s.contains("scaffold") || s.contains("barrel") || s.contains("chiseled_bookshelf")) return 1;
@@ -649,7 +649,7 @@ public class EffectArrow extends AbstractArrow {
     }
 
     /** 지뢰를 묻을 자리 (바닥 위 한가운데가 아닌, 맞은 자리 그대로의 x · z), 없으면 null. */
-    static Vec3 mineSpot(ServerLevel sl, BlockHitResult r) {
+    public static Vec3 mineSpot(ServerLevel sl, BlockHitResult r) {
         Vec3 hit = r.getLocation();
         if (r.getDirection() == Direction.UP) {
             BlockPos below = r.getBlockPos();

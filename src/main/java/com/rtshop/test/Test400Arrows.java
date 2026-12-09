@@ -47,8 +47,9 @@ final class Test400Arrows {
     }
 
     /** ArrowKind 차례 (장 → 값): 조명 바람 불꽃 서리 · 물 축복 관통 연막 속박 독구름 · 분열 표식 흡혈 폭발 · 화살비 번개. */
-    private static final int[] PRICE = {10, 12, 12, 12, 18, 18, 20, 20, 25, 25, 35, 30, 35, 40, 60, 60};   // 4.1.2: 분열 30 → 35 · 화살비 50 → 60
-    private static final int[] MADE = {4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 1, 4, 4, 2, 2, 2};
+    private static final int[] PRICE = {10, 12, 12, 12, 18, 18, 20, 20, 25, 25, 35, 30, 35, 40, 85, 60,   // 4.1.2: 분열 30 → 35 · 화살비 50 → 60 · 4.4.0: 화살비 60 → 85
+            80, 55, 25, 50};   // 4.4.0: 로켓 추진 · 지뢰 · 도탄 · 산탄
+    private static final int[] MADE = {4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 1, 4, 4, 2, 2, 2, 1, 2, 4, 2};
 
     static void run(MinecraftServer server, ServerLevel level) {
         FakePlayer p = Test398.fresh(level, "t400_archer");
@@ -77,8 +78,8 @@ final class Test400Arrows {
             ItemStack out = r == null ? ItemStack.EMPTY : r.getResultItem(server.registryAccess());
             if (!out.is(s.getItem()) || out.getCount() != MADE[k.ordinal()]) bad.append(k.id).append(":recipe ");
         }
-        SelfTest.check("4.0.0 sixteen effect arrows are registered as arrows (in #minecraft:arrows, so bows and crossbows load them) and each has its crafting recipe",
-                bad.length() == 0 && ArrowKind.values().length == 16 && EffectArrows.EFFECT_ARROW.get() != null, bad.toString());
+        SelfTest.check("4.0.0 · 4.4.0 twenty effect arrows are registered as arrows (in #minecraft:arrows, so bows and crossbows load them) and each has its crafting recipe",
+                bad.length() == 0 && ArrowKind.values().length == 20 && EffectArrows.EFFECT_ARROW.get() != null, bad.toString());
         ItemStack bow = new ItemStack(Items.BOW);
         bow.enchant(Enchantments.INFINITY_ARROWS, 1);
         boolean plainFree = ((ArrowItem) Items.ARROW).isInfinite(new ItemStack(Items.ARROW), bow, p);
@@ -316,18 +317,20 @@ final class Test400Arrows {
         sa.setDeltaMovement(new Vec3(2.0, 0, 0));
         level.addFreshEntity(sa);
         for (int i = 0; i < 4 && sa.isAlive(); i++) sa.tick();
-        List<Arrow> kids = level.getEntitiesOfClass(Arrow.class, new AABB(X - 2, Y, Z + 36, X + 20, Y + 6, Z + 44),
+        List<AbstractArrow> kids = level.getEntitiesOfClass(AbstractArrow.class, new AABB(X - 2, Y, Z + 36, X + 20, Y + 6, Z + 44),
                 ar -> ar.getPersistentData().getBoolean(EffectArrows.SPLIT_CHILD));
         boolean halves = !kids.isEmpty();
         double zs = 0, yHi = -9, yLo = 9;
-        for (Arrow k : kids) {
-            halves &= Math.abs(k.getBaseDamage() - sa.getBaseDamage() * ArrowKind.SPLIT_SIDE_DAMAGE) < 1e-6 && k.pickup == AbstractArrow.Pickup.CREATIVE_ONLY;
+        for (AbstractArrow k : kids) {
+            halves &= Math.abs(k.getBaseDamage() - sa.getBaseDamage() * ArrowKind.SPLIT_SIDE_DAMAGE) < 1e-6 && k.pickup == AbstractArrow.Pickup.CREATIVE_ONLY
+                    && k instanceof EffectArrow ek && ek.kind() == ArrowKind.SPLIT && ek.isChild();   // 4.4.0: 곁 화살도 분열 화살의 그림 (효과 없음)
             zs += Math.abs(k.getDeltaMovement().z);
             yHi = Math.max(yHi, k.getDeltaMovement().y);
             yLo = Math.min(yLo, k.getDeltaMovement().y);
         }
         double ys = yHi - yLo;
-        SelfTest.check("4.0.0 split arrow: with nothing aimed at, one tick after the shot two more arrows fly beside it (sideways, 35% damage since 4.1.2, can't be picked up)",
+        SelfTest.check("4.0.0 split arrow: with nothing aimed at, one tick after the shot two more arrows fly beside it (sideways, 35% damage since 4.1.2, can't be picked up, "
+                        + "and since 4.4.0 they look like split arrows)",
                 kids.size() == 2 && halves && zs > 0.4 && ys < 0.05, kids.size() + " · " + halves + " · side " + zs + " · up/down " + ys);
         // 분열 · 세로: 바퀴에서 「세로」를 고르고 쏘면 위아래로 갈라짐
         EffectArrow va = new EffectArrow(level, p, ArrowKind.SPLIT);
@@ -336,10 +339,10 @@ final class Test400Arrows {
         va.setDeltaMovement(new Vec3(2.0, 0, 0));
         level.addFreshEntity(va);
         for (int i = 0; i < 4 && va.isAlive(); i++) va.tick();
-        List<Arrow> vk = level.getEntitiesOfClass(Arrow.class, new AABB(X - 2, Y - 2, Z + 77, X + 20, Y + 9, Z + 83),
+        List<AbstractArrow> vk = level.getEntitiesOfClass(AbstractArrow.class, new AABB(X - 2, Y - 2, Z + 77, X + 20, Y + 9, Z + 83),
                 ar -> ar.getPersistentData().getBoolean(EffectArrows.SPLIT_CHILD));
         double up = -9, down = 9, side = 0;
-        for (Arrow k : vk) {
+        for (AbstractArrow k : vk) {
             up = Math.max(up, k.getDeltaMovement().y);
             down = Math.min(down, k.getDeltaMovement().y);
             side += Math.abs(k.getDeltaMovement().z);
@@ -408,22 +411,35 @@ final class Test400Arrows {
         SelfTest.check("4.0.0 smoke arrow: a smoke cloud blinds those inside and mobs lose their target (one outside stays clear)",
                 zombie.hasEffect(MobEffects.BLINDNESS) && zombie.getTarget() == null && !bait.hasEffect(MobEffects.BLINDNESS),
                 zombie.hasEffect(MobEffects.BLINDNESS) + " · target " + zombie.getTarget() + " · outside " + bait.hasEffect(MobEffects.BLINDNESS));
-        // 화살비: 0.5초 뒤 위에서 여섯 발 (피해 절반, 줍지 못함)
+        // 화살비 (4.4.0): 0.1초 뒤부터 1.5초 동안 스물네 발이 한 발씩 다른 때에, 반경 4.5 안으로 (피해 40%, 줍지 못함, 화살비 그림)
         LivingEntity r1 = target(level, EntityType.PIG, X, Y, Z + 75, spawned);
+        com.rtshop.arrow.ArrowClouds.rainedForTest = 0;
         shoot(level, p, ArrowKind.VOLLEY, mid(r1));
-        com.rtshop.arrow.ArrowClouds.tickForTest(server, ArrowKind.VOLLEY_DELAY - 1);
-        int early = level.getEntitiesOfClass(Arrow.class, new AABB(X - 4, Y - 2, Z + 71, X + 4, Y + 13, Z + 79),
-                ar -> ar.getPersistentData().getBoolean(com.rtshop.arrow.ArrowClouds.VOLLEY_CHILD)).size();
-        com.rtshop.arrow.ArrowClouds.tickForTest(server, 1);
-        List<Arrow> rain = level.getEntitiesOfClass(Arrow.class, new AABB(X - 4, Y - 2, Z + 71, X + 4, Y + 13, Z + 79),
-                ar -> ar.getPersistentData().getBoolean(com.rtshop.arrow.ArrowClouds.VOLLEY_CHILD));
-        boolean rainOk = true;
-        for (Arrow ar : rain) {
-            rainOk &= Math.abs(ar.getBaseDamage() - 2.0 * ArrowKind.VOLLEY_DAMAGE) < 1e-6 && ar.pickup == AbstractArrow.Pickup.CREATIVE_ONLY
-                    && ar.getY() > r1.getY() + 3 && ar.getDeltaMovement().y < -1.0;
+        com.rtshop.arrow.ArrowClouds.tickForTest(level.getServer(), ArrowKind.VOLLEY_DELAY - 1);
+        int early = com.rtshop.arrow.ArrowClouds.rainedForTest;
+        com.rtshop.arrow.ArrowClouds.tickForTest(level.getServer(), 1);
+        int first = com.rtshop.arrow.ArrowClouds.rainedForTest;
+        java.util.Map<java.util.UUID, AbstractArrow> seen = new java.util.HashMap<>();
+        int half = -1;
+        for (int t = 0; t < ArrowKind.VOLLEY_WINDOW + 1; t++) {
+            for (AbstractArrow ar : level.getEntitiesOfClass(AbstractArrow.class, new AABB(X - 7, Y - 2, Z + 68, X + 7, Y + 16, Z + 82),
+                    a -> a.getPersistentData().getBoolean(com.rtshop.arrow.ArrowClouds.VOLLEY_CHILD))) seen.putIfAbsent(ar.getUUID(), ar);
+            if (t == ArrowKind.VOLLEY_WINDOW / 2) half = com.rtshop.arrow.ArrowClouds.rainedForTest;
+            com.rtshop.arrow.ArrowClouds.tickForTest(level.getServer(), 1);
         }
-        SelfTest.check("4.0.0 volley arrow: half a second after it hits, six arrows fall from above around the spot (40% damage each since 4.1.2, can't be picked up)",
-                early == 0 && rain.size() == ArrowKind.VOLLEY_COUNT && rainOk, early + " early · " + rain.size() + " · " + rainOk);
-        for (Arrow ar : rain) ar.discard();
+        boolean rainOk = !seen.isEmpty();
+        double far = 0;
+        for (AbstractArrow ar : seen.values()) {
+            rainOk &= Math.abs(ar.getBaseDamage() - 2.0 * ArrowKind.VOLLEY_DAMAGE) < 1e-6 && ar.pickup == AbstractArrow.Pickup.CREATIVE_ONLY
+                    && ar.getDeltaMovement().y < -1.0 && ar instanceof EffectArrow ea && ea.kind() == ArrowKind.VOLLEY && ea.isChild();
+            far = Math.max(far, Math.sqrt(Math.pow(ar.getX() - r1.getX(), 2) + Math.pow(ar.getZ() - r1.getZ(), 2)));
+        }
+        SelfTest.check("4.4.0 volley arrow: from 0.1 s after it hits, twenty-four arrows fall one by one over 1.5 s (not all at once) within 4.5 blocks of the spot "
+                        + "(40% damage each, can't be picked up, drawn as volley arrows)",
+                early == 0 && first >= 1 && first < ArrowKind.VOLLEY_COUNT && half > first && half < ArrowKind.VOLLEY_COUNT
+                        && com.rtshop.arrow.ArrowClouds.rainedForTest == ArrowKind.VOLLEY_COUNT && rainOk && far <= ArrowKind.VOLLEY_RADIUS + 0.3,
+                early + " early · " + first + " first · " + half + " half · " + com.rtshop.arrow.ArrowClouds.rainedForTest + " all · seen " + seen.size() + " · " + rainOk
+                        + " · far " + String.format(java.util.Locale.ROOT, "%.2f", far));
+        for (AbstractArrow ar : seen.values()) ar.discard();
     }
 }

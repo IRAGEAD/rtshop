@@ -26,6 +26,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -54,6 +55,7 @@ final class Test400Flame {
             binding(p, other);
             choosing(p, other);
             shooting(level, p, spawned);
+            creative(server, p);
         } finally {
             for (Entity e : spawned) if (e.isAlive()) e.discard();
             for (Entity e : level.getEntitiesOfClass(Entity.class, new AABB(X - 10, Y - 10, Z - 10, X + 20, Y + 20, Z + 60),
@@ -151,6 +153,73 @@ final class Test400Flame {
         boolean back = FirstFlame.check(p) && count(p) == 1 && !FirstFlame.currentId(p).equals(id);
         SelfTest.check("4.0.0 First Flame: kept in your ender chest it stays put; lost (death · a chest · someone else) it soon comes back to your hand with a new number",
                 stays && back, stays + " · " + back + " · " + id + " → " + FirstFlame.currentId(p));
+    }
+
+    /**
+     * 4.4.0 (사용자 12-09 17:48 「최초의 불꽃 화살을 테스트 하려고 하는데 자꾸 인벤토리에서 사라져」): 창작 모드는 시험용 — 창작 탭에서 꺼낸 것이 묶여 남고
+     * (한 발만), 마우스로 옮기는 동안(서버에는 빈 칸) 새 화살을 주지 않으며, 생존 모드로 돌아가 표식이 없으면 재. 묶이지 않은 것이 재가 될 때 관리자에게만 시험 명령을 알려 준다.
+     */
+    private static void creative(MinecraftServer server, FakePlayer p) {
+        QuestManager.setFlag(p, FirstFlame.FLAG, false);
+        FirstFlame.resetForTest(p);
+        p.getInventory().clearContent();
+        p.getEnderChestInventory().clearContent();
+        try {
+            p.setGameMode(GameType.CREATIVE);
+            int adopted = FirstFlame.adoptedForTest, faded = FirstFlame.fadedForTest;
+            p.getInventory().setItem(4, new ItemStack(ff()));   // 창작 탭에서 꺼낸 것 (주인 · 번호 없음)
+            p.getInventory().setItem(5, new ItemStack(ff()));   // 하나 더 — 한 사람에 한 발
+            boolean issued = FirstFlame.check(p);
+            ItemStack kept = p.getInventory().getItem(4);
+            String id = FirstFlame.currentId(p);
+            boolean bound = !issued && count(p) == 1 && FirstFlame.is(kept) && p.getUUID().equals(FirstFlame.ownerOf(kept)) && !id.isEmpty()
+                    && id.equals(FirstFlame.idOf(kept)) && FirstFlame.valid(p, kept) && FirstFlame.adoptedForTest == adopted + 1
+                    && FirstFlame.fadedForTest == faded + 1 && !QuestManager.hasFlag(p, FirstFlame.FLAG);
+            boolean again = !FirstFlame.check(p) && count(p) == 1 && FirstFlame.adoptedForTest == adopted + 1;   // 이미 묶인 것은 그대로
+            // 표식이 있어도: 마우스로 옮기는 동안(서버에는 빈 칸)은 새 화살을 주지 않고, 내려놓으면 그대로 남는다
+            QuestManager.setFlag(p, FirstFlame.FLAG, true);
+            boolean keepsMarked = !FirstFlame.check(p) && count(p) == 1;
+            ItemStack onMouse = p.getInventory().removeItem(4, 1);
+            boolean waits = !FirstFlame.check(p) && count(p) == 0;
+            p.getInventory().setItem(9, onMouse);
+            int f2 = FirstFlame.fadedForTest;
+            boolean putDown = !FirstFlame.check(p) && count(p) == 1 && FirstFlame.fadedForTest == f2 && id.equals(FirstFlame.currentId(p));
+            // 정말 잃었으면 기다림(5초)이 지난 뒤 새 번호로
+            p.getInventory().clearContent();
+            boolean stillWaits = !FirstFlame.check(p) && count(p) == 0;
+            FirstFlame.ageSeenForTest(p, FirstFlame.CREATIVE_GRACE);
+            boolean later = FirstFlame.check(p) && count(p) == 1 && !id.equals(FirstFlame.currentId(p));
+            // 생존 모드로 돌아가 표식이 없으면 재가 된다
+            QuestManager.setFlag(p, FirstFlame.FLAG, false);
+            p.setGameMode(GameType.SURVIVAL);
+            boolean ash = !FirstFlame.check(p) && count(p) == 0;
+            SelfTest.check("4.4.0 First Flame in creative mode is for testing: a copy from the creative tab is bound to you (without the story's mark) and works, one only; moving it with the mouse brings no second; back in survival without the mark it crumbles",
+                    bound && again && keepsMarked && waits && putDown && stillWaits && later && ash,
+                    bound + " " + again + " " + keepsMarked + " " + waits + " " + putDown + " " + stillWaits + " " + later + " " + ash
+                            + " · adopted " + (FirstFlame.adoptedForTest - adopted) + " · faded " + (FirstFlame.fadedForTest - faded));
+            // 묶이지 않은 것이 재가 될 때: 관리자에게만 시험 명령을 알려 줌 (같은 사람에게 1분에 한 번)
+            boolean wasOp = p.hasPermissions(2);
+            int h0 = FirstFlame.hintedForTest;
+            p.getInventory().setItem(2, new ItemStack(ff()));
+            FirstFlame.check(p);
+            boolean quiet = wasOp || FirstFlame.hintedForTest == h0;
+            FirstFlame.resetForTest(p);
+            server.getPlayerList().op(p.getGameProfile());
+            int h1 = FirstFlame.hintedForTest;
+            p.getInventory().setItem(2, new ItemStack(ff()));
+            FirstFlame.check(p);
+            p.getInventory().setItem(3, new ItemStack(ff()));
+            FirstFlame.check(p);
+            boolean once = FirstFlame.hintedForTest == h1 + 1 && count(p) == 0;
+            SelfTest.check("4.4.0 First Flame: when a copy bound to no one (creative tab · JEI · /give) crumbles, an operator is told the test command (once a minute), others are not",
+                    quiet && once && p.hasPermissions(2), quiet + " " + once + " · op " + p.hasPermissions(2) + " · hints " + (FirstFlame.hintedForTest - h1));
+        } finally {
+            server.getPlayerList().deop(p.getGameProfile());
+            p.setGameMode(GameType.SURVIVAL);
+            QuestManager.setFlag(p, FirstFlame.FLAG, false);
+            FirstFlame.resetForTest(p);
+            p.getInventory().clearContent();
+        }
     }
 
     private static void choosing(FakePlayer p, FakePlayer other) {

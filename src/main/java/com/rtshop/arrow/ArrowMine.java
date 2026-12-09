@@ -206,6 +206,14 @@ public class ArrowMine extends Entity {
 
     public static volatile int blownForTest;
 
+    public void setPlacedAtForTest(long t) {
+        placedAt = t;
+    }
+
+    public void setAgeForTest(int a) {
+        age = a;
+    }
+
     // ------------------------------------------------------------------ 한 사람 4개까지
 
     /** 사람마다 묻은 지뢰 (묻은 때 차례) — 넷이 넘으면 가장 오래된 것부터 「사라질 것」 으로 적어 두고, 그 지뢰가 다음 틱에 스스로 사라짐. */

@@ -138,29 +138,66 @@ public final class FirstFlame {
 
     // ------------------------------------------------------------------ 들려 주기 · 거두기
 
+    /** 4.4.0: 창작 모드에서는 화살을 마우스로 옮기는 동안 서버에 빈 칸으로 보인다 — 마지막으로 본 뒤 이만큼(5초)은 새 화살을 주지 않고 기다린다. */
+    public static final int CREATIVE_GRACE = 100;
+    /** 4.4.0: 묶이지 않은 것이 재가 될 때 관리자에게 시험 명령을 알려 주는 사이 (같은 사람에게 1분에 한 번). */
+    public static final int HINT_EVERY = 1200;
+    private static final java.util.Map<UUID, Long> SEEN = new java.util.concurrent.ConcurrentHashMap<>(), HINTED = new java.util.concurrent.ConcurrentHashMap<>();
+    public static volatile int adoptedForTest, hintedForTest;
+
     /**
-     * 1초마다: 가방 · 엔더 상자 · 손에 쥔 것(창 안의 마우스)에서 내 것이 아닌 불꽃 화살(남의 것 · 옛 번호 · 두 번째)은 재로 사라지고,
-     * 표식이 있는데 한 발도 없고 날아가 있지도 않으면 새 번호로 들려 준다. 들려 주었으면 true.
+     * 1초마다: 가방 · 엔더 상자 · 손에 쥔 것(창 안의 마우스)의 불꽃 화살 가운데 한 발만 남긴다 — 표식이 있는 사람의 지금 번호의 것.
+     * 4.4.0 (사용자 12-09 17:48 「테스트 하려고 하는데 자꾸 인벤토리에서 사라져」): 창작 모드는 시험용 — 지금 번호의 것이 없으면 주인 없는 것
+     * (창작 탭 · JEI · /give) 이나 내 옛 번호의 것 하나를 나에게 묶어 남긴다 (표식은 주지 않음 — 생존 모드로 돌아가 표식이 없으면 재가 된다).
+     * 나머지(남의 것 · 옛 번호 · 두 번째)는 재로 사라지고, 표식이 있는데 한 발도 없고 날아가 있지도 않으면 새 번호로 들려 준다. 들려 주었으면 true.
      */
     public static boolean check(ServerPlayer p) {
         boolean owner = QuestManager.hasFlag(p, FLAG);
+        boolean test = p.isCreative();
         String cur = currentId(p);
-        int[] valid = {0};
-        int faded = sweep(p, p.getInventory(), owner, cur, valid) + sweep(p, p.getEnderChestInventory(), owner, cur, valid);
+        List<ItemStack> found = new ArrayList<>();
+        List<Runnable> remove = new ArrayList<>();
+        gather(p.getInventory(), found, remove);
+        gather(p.getEnderChestInventory(), found, remove);
         ItemStack carried = p.containerMenu == null ? ItemStack.EMPTY : p.containerMenu.getCarried();
         if (is(carried)) {
-            if (owner && valid[0] == 0 && p.getUUID().equals(ownerOf(carried)) && cur.equals(idOf(carried))) {
-                valid[0]++;
-            } else {
-                p.containerMenu.setCarried(ItemStack.EMPTY);
-                faded++;
+            found.add(carried);
+            remove.add(() -> p.containerMenu.setCarried(ItemStack.EMPTY));
+        }
+        int keep = -1;
+        if ((owner || test) && !cur.isEmpty()) {
+            for (int i = 0; i < found.size() && keep < 0; i++) {
+                if (p.getUUID().equals(ownerOf(found.get(i))) && cur.equals(idOf(found.get(i)))) keep = i;
             }
         }
+        if (keep < 0 && test) {
+            for (int i = 0; i < found.size() && keep < 0; i++) {
+                UUID o = ownerOf(found.get(i));
+                if (o == null || o.equals(p.getUUID())) keep = i;
+            }
+            if (keep >= 0) cur = adopt(p, found.get(keep));
+        }
+        int faded = 0;
+        boolean loose = false;
+        for (int i = 0; i < found.size(); i++) {
+            if (i == keep) {
+                if (found.get(i).getCount() > 1) found.get(i).setCount(1);
+                continue;
+            }
+            if (ownerOf(found.get(i)) == null) loose = true;
+            remove.get(i).run();
+            faded++;
+        }
+        long now = p.level().getGameTime();
+        if (keep >= 0) SEEN.put(p.getUUID(), now);
         if (faded > 0) {
             fadedForTest += faded;
             Notice.send(p, Component.translatable("rtshop.firstflame.faded").withStyle(ChatFormatting.GOLD), true);
+            if (loose) hint(p, now);
         }
-        if (!owner || valid[0] > 0 || data(p).getLong(K_OUT) > p.level().getGameTime()) return false;
+        if (!owner || keep >= 0 || data(p).getLong(K_OUT) > now) return false;
+        Long seen = SEEN.get(p.getUUID());
+        if (test && seen != null && now >= seen && now - seen < CREATIVE_GRACE) return false;
         String id = UUID.randomUUID().toString();
         ItemStack s = make(p, id);
         if (!p.getInventory().add(s)) {
@@ -177,20 +214,51 @@ public final class FirstFlame {
         return true;
     }
 
-    private static int sweep(ServerPlayer p, Container c, boolean owner, String cur, int[] valid) {
-        int faded = 0;
+    private static void gather(Container c, List<ItemStack> found, List<Runnable> remove) {
         for (int i = 0; i < c.getContainerSize(); i++) {
             ItemStack s = c.getItem(i);
             if (!is(s)) continue;
-            if (owner && valid[0] == 0 && p.getUUID().equals(ownerOf(s)) && cur.equals(idOf(s))) {
-                valid[0]++;
-                if (s.getCount() > 1) s.setCount(1);
-                continue;
-            }
-            c.setItem(i, ItemStack.EMPTY);
-            faded++;
+            int at = i;
+            found.add(s);
+            remove.add(() -> c.setItem(at, ItemStack.EMPTY));
         }
-        return faded;
+    }
+
+    /** 4.4.0 창작 모드의 시험용: 이 화살을 이 사람의 지금 번호로 묶는다 (번호가 없으면 새로 — 표식은 주지 않는다). 그 번호. */
+    static String adopt(ServerPlayer p, ItemStack s) {
+        String id = currentId(p);
+        if (id.isEmpty()) {
+            id = UUID.randomUUID().toString();
+            data(p).putString(K_ID, id);
+        }
+        CompoundTag t = s.getOrCreateTagElement(TAG);
+        t.putUUID(K_OWNER, p.getUUID());
+        t.putString(K_ID, id);
+        adoptedForTest++;
+        return id;
+    }
+
+    /**
+     * 4.4.0: 주인 없는 것(창작 탭 · JEI · /give)이 재가 되었을 때 관리자에게만 시험하는 길을 알려 준다 — 숨은 이야기의 표식을 주는 명령
+     * (눌러서 채팅 칸에 넣음). 같은 사람에게 1분에 한 번.
+     */
+    static void hint(ServerPlayer p, long now) {
+        if (!p.hasPermissions(2)) return;
+        Long last = HINTED.get(p.getUUID());
+        if (last != null && now >= last && now - last < HINT_EVERY) return;
+        HINTED.put(p.getUUID(), now);
+        hintedForTest++;
+        String cmd = "/rtshop quest flag " + p.getGameProfile().getName() + " set " + FLAG;
+        Component link = Component.literal(cmd).withStyle(st -> st.withColor(ChatFormatting.AQUA).withUnderlined(true)
+                .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.SUGGEST_COMMAND, cmd))
+                .withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT,
+                        Component.translatable("rtshop.firstflame.test_hint_hover"))));
+        p.sendSystemMessage(Component.translatable("rtshop.firstflame.test_hint", link).withStyle(ChatFormatting.GRAY));
+    }
+
+    /** 점검용: 창작 모드에서 마지막으로 본 때를 그만큼 앞당긴다 (기다림이 지난 것처럼). */
+    public static void ageSeenForTest(ServerPlayer p, long ticks) {
+        SEEN.computeIfPresent(p.getUUID(), (k, v) -> v - ticks);
     }
 
     /** 쏘았다: 날아가 있는 동안(최대 10초)은 새로 들려 주지 않는다. */
@@ -436,6 +504,21 @@ public final class FirstFlame {
         if (e.getEntity() instanceof ServerPlayer p && !(p instanceof FakePlayer)) check(p);
     }
 
+    /** 4.4.0: 나간 사람의 창작 모드 기다림 · 알림 기록을 지운다. */
+    @SubscribeEvent
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
+        try {
+            onLogout$safe(e);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("FirstFlame.onLogout", rtshop$t);
+        }
+    }
+
+    private static void onLogout$safe(PlayerEvent.PlayerLoggedOutEvent e) {
+        SEEN.remove(e.getEntity().getUUID());
+        HINTED.remove(e.getEntity().getUUID());
+    }
+
     @SubscribeEvent
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent e) {
         try {
@@ -455,6 +538,8 @@ public final class FirstFlame {
         CompoundTag per = root.getCompound(Player.PERSISTED_NBT_TAG);
         per.remove(DATA);
         root.put(Player.PERSISTED_NBT_TAG, per);
+        SEEN.remove(p.getUUID());
+        HINTED.remove(p.getUUID());
     }
 
     public static MinecraftServer serverOf(Entity e) {

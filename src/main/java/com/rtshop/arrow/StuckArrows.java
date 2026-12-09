@@ -45,6 +45,10 @@ public final class StuckArrows {
         PENDING.put(p.getUUID(), k.ordinal());
     }
 
+    public static void hitForTest(Player p, ArrowKind k) {
+        hit(p, k);
+    }
+
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
         try {
