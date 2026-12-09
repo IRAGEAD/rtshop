@@ -5133,8 +5133,8 @@ final class ClientSelfTest2 {
                 hold440(sp, ItemStack.EMPTY);
                 // ④ 끝까지 당겨 쏜 로켓이 앞으로 날아감 · 앞 땅에 내 지뢰
                 net.minecraft.server.level.ServerLevel sl = sp.serverLevel();
-                net.minecraft.world.phys.Vec3 look = sp.getLookAngle();
-                net.minecraft.world.phys.Vec3 flat = new net.minecraft.world.phys.Vec3(look.x, 0, look.z).normalize();
+                net.minecraft.world.phys.Vec3 eyeLook = sp.getLookAngle();
+                net.minecraft.world.phys.Vec3 flat = new net.minecraft.world.phys.Vec3(eyeLook.x, 0, eyeLook.z).normalize();
                 net.minecraft.world.phys.Vec3 from = sp.getEyePosition().add(flat.scale(2.5)).add(0, -0.4, 0);
                 com.rtshop.arrow.EffectArrow a = new com.rtshop.arrow.EffectArrow(sl, sp, com.rtshop.arrow.ArrowKind.ROCKET);
                 a.setPos(from.x, from.y, from.z);
