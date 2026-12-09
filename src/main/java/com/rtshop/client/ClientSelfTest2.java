@@ -5126,9 +5126,9 @@ final class ClientSelfTest2 {
             boolean right = mc.options.mainHand().get() == net.minecraft.world.entity.HumanoidArm.RIGHT;
             boolean corner = (right ? tip.dot(side) > 0 : tip.dot(side) < 0) && tip.dot(up) < 0;
             // 4.4.1 (사용자 12-09 18:5x 답 「라 · 빛나는 화살촉」): 1인칭에서는 화살촉만 흰 금빛으로 달아오르고 (조준점 오른쪽 아래의 작은 빛) 불티가 흘러내림
-            check("4.4.1 drawing the First Flame in first person lights only the arrowhead (a small glow just right-below the crosshair, a four-point flare at full draw) "
+            check("4.4.1 drawing the First Flame in first person lights only the arrowhead (a small glow on the bow's arrowhead, right of the crosshair, a four-point flare at full draw) "
                             + "with sparks dripping from it, and the solar draw sound plays",
-                    FirstFlameFx.firstPersonFxForTest > ffFp440 && ang > 3 && ang < 20 && corner && FirstFlameFx.tipDrawnForTest > tip441 && FirstFlameFx.drawSoundsForTest > drawSnd441,
+                    FirstFlameFx.firstPersonFxForTest > ffFp440 && ang > 15 && ang < 45 && corner && FirstFlameFx.tipDrawnForTest > tip441 && FirstFlameFx.drawSoundsForTest > drawSnd441,
                     (FirstFlameFx.firstPersonFxForTest - ffFp440) + String.format(" · %.1f° off the crosshair", ang) + " · corner " + corner + " · tip drawn "
                             + (FirstFlameFx.tipDrawnForTest - tip441) + " · draw sound " + (FirstFlameFx.drawSoundsForTest - drawSnd441));
             shot(mc, "441_first_flame_tip");

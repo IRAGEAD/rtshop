@@ -35,11 +35,22 @@ public final class FirstFlameFx {
     /** 4.4.0: 1인칭에서 쓰는 작은 불티 · 화면에서의 자리 (가운데에서 가로 · 세로 몇 할 바깥). */
     private static final DustParticleOptions GOLD_SMALL = new DustParticleOptions(new Vector3f(1.0F, 0.84F, 0.4F), 0.35F);
     public static final double FP_SIDE = 0.55, FP_DOWN = 0.6;
-    /** 4.4.1 「라 · 빛나는 화살촉」: 1인칭 화살촉의 화면 자리 (가운데에서 가로 · 세로로 반 폭의 몇 할 바깥 — 오른손이면 오른쪽 아래). */
-    public static final double TIP_X = 0.10, TIP_Y = 0.16;
+    /**
+     * 4.4.1 「라 · 빛나는 화살촉」: 바닐라 1인칭에서 끝까지 당긴 활의 화살촉 자리 — 눈 기준 (옆 / 앞, 아래 / 앞). 손은 시야 70° 고정으로 그려지므로 (활 당김의 확대와 상관없이)
+     * 화면에서는 가로 TIP_VX / (tan35° · 화면비), 세로 TIP_VY / tan35° 바깥 (16:9 에서 가로 반 폭의 55% · 세로 9% — 화면 시험 「440_first_flame_draw_fp」 에서 잰 값).
+     * 덜 당겼을 때는 화살촉이 조금 앞 (화면 왼쪽) 에 있다 (활 그림 bow_pulling_0 · 1).
+     */
+    public static final double TIP_VX = 0.687, TIP_VY = 0.0644, TIP_STAGE_DX = 0.045;
+    private static final double HAND_TAN = Math.tan(Math.toRadians(35.0));
     private static final net.minecraft.resources.ResourceLocation TIP = new net.minecraft.resources.ResourceLocation(RtShop.MODID, "textures/gui/first_flame_tip.png"),
             TIP_STAR = new net.minecraft.resources.ResourceLocation(RtShop.MODID, "textures/gui/first_flame_tip_star.png");
     private static volatile float tipPower;
+    private static volatile int tipStage = 2;
+
+    /** 화살촉의 화면 가로 자리 (가운데에서 반 폭의 몇 할) — 화면비 · 당긴 단계 (0 · 1 · 2) 에 따라. */
+    static double tipFracX(double aspect, int stage) {
+        return TIP_VX / (HAND_TAN * Math.max(0.5, aspect)) - (2 - stage) * TIP_STAGE_DX;
+    }
     private static volatile boolean tipRight = true;
     private static volatile long tipUntil;
     public static volatile int tipDrawnForTest, drawSoundsForTest;
@@ -82,7 +93,8 @@ public final class FirstFlameFx {
     static void renderTip(GuiGraphics g, int sw, int sh) {
         if (Util.getMillis() > tipUntil || sw <= 0 || sh <= 0) return;
         float pw = Math.max(0F, Math.min(1F, tipPower));
-        float cx = sw / 2F + (tipRight ? 1 : -1) * (float) TIP_X * sw / 2F, cy = sh / 2F + (float) TIP_Y * sh / 2F;
+        double aspect = sw / (double) sh;
+        float cx = sw / 2F + (tipRight ? 1 : -1) * (float) tipFracX(aspect, tipStage) * sw / 2F, cy = sh / 2F + (float) (TIP_VY / HAND_TAN) * sh / 2F;
         int d = Math.max(3, Math.round(sh * (0.02F + 0.022F * pw)));
         try {
             com.mojang.blaze3d.systems.RenderSystem.enableBlend();
@@ -151,7 +163,11 @@ public final class FirstFlameFx {
             double tanHalf = Math.tan(Math.toRadians(Math.max(20.0, Math.min(150.0, fov)) / 2.0));
             double aspect = mc.getWindow().getHeight() > 0 ? mc.getWindow().getWidth() / (double) mc.getWindow().getHeight() : 16.0 / 9.0;
             Vec3 up = side.cross(look).normalize();
-            Vec3 tip = p.getEyePosition(1F).add(look.scale(d)).add(side.scale((right ? 1 : -1) * TIP_X * d * tanHalf * aspect)).add(up.scale(-TIP_Y * d * tanHalf));
+            int stage = power >= 0.9F ? 2 : power >= 0.65F ? 1 : 0;
+            double fx = tipFracX(aspect, stage), fy = TIP_VY / HAND_TAN;   // 화면의 자리 (가운데에서 반 폭의 몇 할)
+            // 세상의 불티도 같은 화면 자리에 — 세상은 활 당김으로 확대된 시야라 그 시야로 되짚음
+            Vec3 tip = p.getEyePosition(1F).add(look.scale(d)).add(side.scale((right ? 1 : -1) * fx * d * tanHalf * aspect)).add(up.scale(-fy * d * tanHalf));
+            tipStage = stage;
             int n = power >= 1F ? 2 : (p.tickCount % 2 == 0 ? 1 : 0);
             for (int i = 0; i < n; i++) {
                 double ox = (p.getRandom().nextDouble() - 0.5) * 0.012, oz = (p.getRandom().nextDouble() - 0.5) * 0.012;
