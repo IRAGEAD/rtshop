@@ -79,3 +79,28 @@ if [ -n "$EFJ" ]; then
     for c in $(find /tmp/efsk -name "*.class" | head -n 8); do echo "==== $c"; javap -p -c -constants "$c" | grep -n -i "KEEP_SKILL\|keepSkill\|Clone\|copyFrom\|getRuleValue\|EpicFightGameRules" | head -n 40; done
   } > /tmp/inspect2/epicfight-gamerules.txt 2>&1 || true
 fi
+# 4.3.1: RPG 시리즈 주문서가 어떻게 등록되는지 (그 모드들의 아이템 가운데 이름에 book 이 든 것이 하나도 없었다 — 모드팩 서버 시험 12-09)
+mkdir -p /tmp/inspect/spellbook431
+{
+  for J in $(ls packcache/*.jar | grep -iE "/(spell_engine|wizards|paladins|rogues|archers)[-_]"); do
+    echo "######## $J"
+    unzip -l "$J" | awk '{print $4}' | grep -iE "book|binding|tome" | head -n 120
+    for L in $(unzip -l "$J" | awk '{print $4}' | grep -E "assets/[^/]+/lang/en_us\.json$"); do
+      echo "==== $L (book / binding lines)"; unzip -p "$J" "$L" | grep -iE "book|binding|tome" | head -n 60
+    done
+    for f in $(unzip -l "$J" | awk '{print $4}' | grep -E "^data/.*\.json$" | grep -iE "book|binding" | head -n 30); do
+      echo "---- $f"; unzip -p "$J" "$f" | head -c 1500; echo
+    done
+    for f in $(unzip -l "$J" | awk '{print $4}' | grep -E "^data/.*\.json$" | head -n 400); do
+      if unzip -p "$J" "$f" | grep -qi "spell_book"; then echo "---- (mentions spell_book) $f"; unzip -p "$J" "$f" | head -c 1200; echo; fi
+    done
+  done
+} > /tmp/inspect/spellbook431/list.txt 2>&1 || true
+SEJ="$(ls packcache/*.jar | grep -i "spell_engine" | head -1)"
+if [ -n "$SEJ" ]; then
+  java -jar /tmp/cfr.jar "$PWD/$SEJ" --outputdir /tmp/inspect/spellbook431/src-spell_engine --silent true --jarfilter ".*([Bb]ook|[Bb]inding|ItemRegistry|Items|RPGSeries|rpg_series).*" > /tmp/inspect/spellbook431/cfr.log 2>&1 || echo "se book cfr failed"
+fi
+WZJ="$(ls packcache/*.jar | grep -i "wizards-forge" | head -1)"
+if [ -n "$WZJ" ]; then
+  java -jar /tmp/cfr.jar "$PWD/$WZJ" --outputdir /tmp/inspect/spellbook431/src-wizards --silent true --jarfilter ".*([Bb]ook|[Ii]tems|Group|WizardsMod|Registr).*" >> /tmp/inspect/spellbook431/cfr.log 2>&1 || echo "wz cfr failed"
+fi
