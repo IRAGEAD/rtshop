@@ -5139,10 +5139,12 @@ final class ClientSelfTest2 {
                 net.minecraft.server.level.ServerLevel sl = sp.serverLevel();
                 net.minecraft.world.phys.Vec3 eyeLook = sp.getLookAngle();
                 net.minecraft.world.phys.Vec3 flat = new net.minecraft.world.phys.Vec3(eyeLook.x, 0, eyeLook.z).normalize();
-                net.minecraft.world.phys.Vec3 from = sp.getEyePosition().add(flat.scale(2.5)).add(0, -0.4, 0);
+                // 하늘로 비스듬히 (55°) — 모드팩의 시험 세계처럼 앞에 나무 · 언덕이 있어도 점화 (0.5초 · 약 30칸) 전에 부딪히지 않게
+                net.minecraft.world.phys.Vec3 from = sp.getEyePosition().add(flat.scale(1.5)).add(0, 1.5, 0);
+                net.minecraft.world.phys.Vec3 dir = flat.scale(Math.cos(Math.toRadians(55))).add(0, Math.sin(Math.toRadians(55)), 0);
                 com.rtshop.arrow.EffectArrow a = new com.rtshop.arrow.EffectArrow(sl, sp, com.rtshop.arrow.ArrowKind.ROCKET);
                 a.setPos(from.x, from.y, from.z);
-                a.setDeltaMovement(flat.scale(3.0).add(0, 0.05, 0));
+                a.setDeltaMovement(dir.scale(3.0));
                 a.setCritArrow(true);
                 a.pickup = net.minecraft.world.entity.projectile.AbstractArrow.Pickup.CREATIVE_ONLY;
                 a.getPersistentData().putBoolean("rtshop_test_arrow", true);
@@ -5154,7 +5156,7 @@ final class ClientSelfTest2 {
                 sl.addFreshEntity(mine);
             });
             burns440 = RocketClient.burnsForTest;
-            waitTicks(16);
+            waitTicks(24);
         });
         add(mc -> {
             check("4.4.0 a fully drawn rocket arrow ignites on the screen too (its flight sound and trail start)", RocketClient.burnsForTest > burns440,
@@ -5177,8 +5179,13 @@ final class ClientSelfTest2 {
         });
         add(mc -> {
             int[] k = ArrowLooks.stuckForTest(mc.player.getId());
-            check("4.4.0 arrows stuck in a player wear a band in their effect arrow's color (here rocket · mine · scatter, seen from the front)",
-                    k != null && k.length == 3 && ArrowLooks.bandsForTest > bands440, (k == null ? "none" : java.util.Arrays.toString(k)) + " · drawn " + (ArrowLooks.bandsForTest - bands440));
+            // 에픽 파이트가 있으면 사람 몸은 그 모드의 모델이 그린다 — 그 모델은 몸에 꽂힌 화살 (바닐라 것도) 을 그리지 않아 색 띠도 그려지지 않음 (모드팩 시험에서 확인)
+            boolean ef440 = net.minecraftforge.fml.ModList.get().isLoaded("epicfight"), drawn440 = ArrowLooks.bandsForTest > bands440;
+            check(ef440 ? "4.4.0 arrows stuck in a player: with Epic Fight drawing the body, stuck arrows (vanilla ones too) are not drawn on it, so neither are the bands — "
+                            + "the band data still reaches the screen (bands show wherever the vanilla body is drawn)"
+                            : "4.4.0 arrows stuck in a player wear a band in their effect arrow's color (here rocket · mine · scatter, seen from the front)",
+                    k != null && k.length == 3 && (drawn440 || ef440), (k == null ? "none" : java.util.Arrays.toString(k)) + " · drawn " + (ArrowLooks.bandsForTest - bands440)
+                            + (ef440 ? " · epic fight" : ""));
             shot(mc, "440_stuck_bands");
             mc.options.setCameraType(cam440 == null ? net.minecraft.client.CameraType.FIRST_PERSON : cam440);
             onServer(mc, sp -> {
