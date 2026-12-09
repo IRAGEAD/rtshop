@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-12-09 저녁 — 4.4.1 까지: 최초의 불꽃 작은 해 · 태양 폭발 소리 · 빛나는 화살촉 / 4.4.0: 새 화살 넷 (로켓 추진 · 지뢰 · 도탄 · 산탄) · 화살의 모습 · 최초의 불꽃 성능 / 4.3.1: 전직 주문서 · 생활 직업 장인)
+# 이어받기 안내 (2026-12-09 저녁 — 4.4.2 까지: 직업 시련 공간 넷 (거인의 대장간 · 성문 앞 마당 · 숲속 빈터 · 별 관측탑) / 4.4.1: 최초의 불꽃 작은 해 · 태양 폭발 소리 · 빛나는 화살촉 / 4.4.0: 새 화살 넷 (로켓 추진 · 지뢰 · 도탄 · 산탄) · 화살의 모습 · 최초의 불꽃 성능 / 4.3.1: 전직 주문서 · 생활 직업 장인)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -223,6 +223,15 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 - **늘 지킬 규칙 (12-09 00:52 사용자)**: 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」 — 새 능력 · 화살 · 성장은 장마다의 보스 · 몹과 견주어 보고 넣는다
   (견주기: docs/balance_growth_1209.md). 수치를 바꾸는 것은 여전히 사용자가 고른 뒤에만.
+- **(12-09 저녁) 4.4.2 — 직업 시련 공간 넷** (작업 가지 v5-next93, 시험 Test442 · Test430 arena · 화면 「442_<forge|gate|forest|observatory>_<south|north>」). 고르신 것: 넷 모두 시안 「가」
+  (docs/design/t5 · tools/gen_trial_space_mock.py, docs/worklist.md 12-09 17:04 · 17:32 — 다시 묻지 마). growth/TrialArena: Theme (FORGE · GATE · FOREST · OBSERVATORY — TrialKind.theme(),
+  build 는 기본 메서드). 세우기 = clear (반지름 22.5 · 높이 −14 ~ 18 통을 비움 — 옛 수련장 TrialRoom.build 도 먼저) → 마당 · 둘레 · 벽 (4.3.0 그대로: 반지름 12.5 바닥, 12.5 ~ 13.5 둘레 위 높이 4 의 BARRIER,
+  북쪽 문 (0, 1, −12) — 테마마다 문 나무만 다름, y 7 의 LIGHT 15) → 테마 꾸밈. 꾸밈은 B.deco 만 거침 — decoOk 가 마당 위 (반지름 ≤ 12.5 · y ≥ 1) · 벽 (≤ 13.5 · y 1 ~ 4) · 바닥 둘 · 통 밖을 막음,
+  잎은 반지름 13 안 금지. 쇠창살 · 담은 B.shaped → 끝에 Block.updateFromNeighbourShapes. 칸마다 정해진 수 h(x, z, salt) 로 같은 모습. 대장간 용암밭 (16.5 ~ 19.5) 은 안쪽 땅 · 바깥 현무암 고리 ·
+  아래 흑암으로 둘러쌈 (Test442 lava leaks 0). 가디언 고리 = RING_LAMP (황토빛 개구리불, 예전 바다 랜턴), 헌터 길 = trackCell (굵은 흙 · 뿌리 흙 — 높이가 다른 흙길 블록은 쓰지 않음).
+  하늘 알갱이 TrialArena.ambient (TrialRoom.tick 에서 시련마다) → TrialFx (rtshop:firefly · ember · twinkle — SimpleParticleType) · 화면 client/AmbientGlowParticle (스스로 빛남 · 반딧불이 깜빡임 ·
+  불티 식음 · 별빛 네 갈래 — 그림 textures/particle/glow_dot · twinkle, tools/gen_trial_particles.py). 멀리서도 보이게 longDistance 로 96칸 안의 사람에게. 성문은 알갱이 없음.
+  결과: (CI 뒤에 적음)
 - **(12-09 저녁) 4.4.1 — 최초의 불꽃: 작은 해 · 태양 폭발 소리 · 빛나는 화살촉** (작업 가지 v5-next92, 시험 Test441 · 화면 「441_first_flame_tip · 441_first_flame_flight ·
   441_first_flame_impact · 441_first_flame_brand」). 고르신 것: 그림 「나 · 태양」 · 소리 「ㄷ · 태양 폭발」 (둘째 시안) · 1인칭 「라 · 빛나는 화살촉」 (docs/worklist.md 12-09 18:04 ~ 18:5x,
   다시 묻지 마). **소리** tools/gen_first_flame_sounds.py (numpy 합성 → sounds/first_flame/*.ogg 열둘 · sounds.json first_flame.* 일곱 · 자막) · ArrowSounds.FF_* (쏨 3 · 맞음 6 ·
