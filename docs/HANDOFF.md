@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-12-09 낮 — 4.3.1 까지: 전직 주문서 · 생활 직업 장인 (끝 솜씨 넷) / 4.3.0: 파이터 · 가디언 · 헌터 · 소서러 전직 · 공허의 원형 투기장 시련 넷 / 4.2.1: 전직 이름을 직업 화면 · 직업 딱지 · 스킬 트리에 / 4.2.0: 전직 (검사 줄 — 블레이드 · 소드마스터 · 듀얼리스트) · 옛 수련장 직업 시련 / 4.1.2: 분열 화살 조준 자동 · 곁 화살 · 화살비가 몹의 무적을 무시 (보스 절반) / 4.1.1: 스킬 트리 화면 매끈하게 (RTShop Clean 글꼴 · 선 아이콘 · 탱커 방패 반쪽 채움) / 4.1.0: 생활 직업 레벨 · 스킬 트리 아홉 · 스킬 포인트 (마크 경험치 300 + 30) / 4.0.0: 강화 비용 −30% · 농부 땅(구획 2개 · 둘째 2배 · 씨앗은 농경지에만) · 효과 화살 열여섯 · 화살 바퀴 · 최초의 불꽃 (숨은 이야기) / 3.99.2 출석 인정 · 무한은 3장부터 / 3.99.1 이동 상인 값 마을 + 20% · 대여 장비 고르기 / 3.99.0 1~3장 장비 의뢰 묶음 / 3.98.0 장비 의뢰 (대장장이 브람의 진열대 · 4장 · 종장 묶음 · 의뢰 사슬 · 수수료 20% · 다시 의뢰) / 3.97.0 대여 장비 (장마다 큰 보스 퀘스트 다섯, 보스 구역에서만 제 힘) / 3.96.0: FB-1 2단계 연출 · 대화 카메라와 셰이더 · 이동 상인 호출권 · 주간 순위 보상 · 인챈트 두 칸 / 계획 docs/plan_gear_1207.md)
+# 이어받기 안내 (2026-12-09 저녁 — 4.4.1 까지: 최초의 불꽃 작은 해 · 태양 폭발 소리 · 빛나는 화살촉 / 4.4.0: 새 화살 넷 (로켓 추진 · 지뢰 · 도탄 · 산탄) · 화살의 모습 · 최초의 불꽃 성능 / 4.3.1: 전직 주문서 · 생활 직업 장인)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -223,6 +223,28 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 - **늘 지킬 규칙 (12-09 00:52 사용자)**: 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」 — 새 능력 · 화살 · 성장은 장마다의 보스 · 몹과 견주어 보고 넣는다
   (견주기: docs/balance_growth_1209.md). 수치를 바꾸는 것은 여전히 사용자가 고른 뒤에만.
+- **(12-09 저녁) 4.4.1 — 최초의 불꽃: 작은 해 · 태양 폭발 소리 · 빛나는 화살촉** (작업 가지 v5-next92, 시험 Test441 · 화면 「441_first_flame_tip · 441_first_flame_flight ·
+  441_first_flame_impact · 441_first_flame_brand」). 고르신 것: 그림 「나 · 태양」 · 소리 「ㄷ · 태양 폭발」 (둘째 시안) · 1인칭 「라 · 빛나는 화살촉」 (docs/worklist.md 12-09 18:04 ~ 18:5x,
+  다시 묻지 마). **소리** tools/gen_first_flame_sounds.py (numpy 합성 → sounds/first_flame/*.ogg 열둘 · sounds.json first_flame.* 일곱 · 자막) · ArrowSounds.FF_* (쏨 3 · 맞음 6 ·
+  낙인 1.5 · 돌아옴 1). 날아가는 소리는 client/FirstFlameClient.Loop (Attenuation.NONE · 64칸 (1 − d/64)² · 도플러). **모습** client/FirstFlameRenderer (RenderType.eyes 해 그림 · 0.6 ·
+  돌며 숨 쉼) · FirstFlameArrow.trail (나선 HELIX 0.3 · 흰 꼬리) · FirstFlame.impactFx (FLASH · 햇살 24 · 고리 R/3 은 바로, 2R/3 · R 은 later 스케줄러 (서버 틱 END) · 화면 번쩍 패킷) ·
+  낙인의 해 (4틱마다) · comeBack 혜성 8틱. **1인칭** client/FirstFlameFx.renderTip: 손은 시야 70° 고정이라 화살촉 자리를 TIP_VX 0.687 · TIP_VY 0.0644 로 (바닐라 다 당김을
+  1280×720 화면 시험에서 잼 — (993, 393)), 당긴 단계마다 TIP_STAGE_DX 0.045, 화면 비율로 나눠 그림 (first_flame_tip(_star).png 더하기 섞음) · 같은 자리에서 불티 (GOLD_SMALL).
+  결과: (CI 뒤에 적음)
+- **(12-09 저녁) 4.4.0 — 새 화살 넷 · 화살의 모습 · 최초의 불꽃 성능** (작업 가지 v5-next91, 시험 Test440 · Test400Flame 「creative」 · 화면 「440_crossbow_rocket · 440_bow_rocket_draw ·
+  441_first_flame_tip (4.4.1 에서 이름이 바뀜) · 440_rocket_mine · 440_stuck_bands」). 고르신 값은 docs/worklist.md 12-09 16:08 ~ 18:2x (다시 묻지 마).
+  **로켓 추진** EffectArrow.rocketBefore (super.tick 앞): 치명 화살만 무장 (중력 없음) → ROCKET_IGNITE 10틱 뒤 점화 → ROCKET_RAMP 30틱에 4배 (1 − (1 − u)²) →
+  점화 뒤 ROCKET_BURN 60틱에 다 탐 (SPENT · 중력). 힘 rocketPower = min(1, rocketNorm / ROCKET_FULL_AT 0.5) — 피해 ×(1 + 힘) (바닐라는 float 빠르기 × 기본 피해의 올림이라
+  지금 빠르기로 나누고 1e-6 덜어 냄) · 꿰뚫음 (힘 0.5 → 1 · 0.95 → 2) · 방어 무시 35% × 힘 (ArrowEvents.armorScaled) · 보스 0.75. 다음 자리가 움직이지 않는 곳이면 fizzle.
+  화면 쪽 client/RocketClient (Attenuation.NONE 고리 넷 · 도플러 · 곁 8칸 「휘익」 · 꼬리). 소리 tools/gen_rocket_sounds.py (재질 다섯 × 세기 셋 × 둘).
+  **지뢰** arrow/ArrowMine (엔티티 · 주인 UUID 동기화 · 묻은 때 · 한 사람 넷 Registry · 3600틱 · 바닥이 없어지면 사라짐 · target: Enemy · 나를 노리는 몹 · PvP 허용 사람) ·
+  EffectArrow.mineSpot (윗면 그 자리 · 벽이면 아래 4칸 안의 바닥). **도탄** EffectArrow.ricochet (거울 반사 × 0.85, 두 번). **산탄** arrow/ScatterPellet (여덟 알 · 18칸 ·
+  한 번 쏜 알에서 몹마다 한 번 밀침 + 느림 II · ArrowEvents.multi 로 무적 무시 · 보스 절반). 곁 화살 · 화살비 한 발은 EffectArrow.child (그림만, setOwner 뒤에도 줍지 못함).
+  **모습** client/BowArrowModels (활 bow_0/1/2 · 쇠뇌 덧그림 80, ModifyBakingResult 로 감쌈 — 바닐라 그림의 화살 칸은 ci-vanilla-tex 의 pixels.txt 로 찾음) ·
+  arrow/StuckArrows + client/ArrowLooks (꽂힌 화살 차례 StoryPacket STUCK · 당기는 화살 DRAW). 화살비 24발 · 반경 4.5 · 85 G (REPRICED 60>85) · 폭발 소리 크기 4.
+  **최초의 불꽃** 창작 모드 시험 (FirstFlame.check: 주인 없는 것을 묶음 · 마우스로 옮기는 동안 CREATIVE_GRACE 100틱 · 관리자에게 시험 명령 알림) · 낙인 = 맞힌 피해 (LivingAttackEvent 의
+  그대로의 값) × 25% / 5초 (적어도 초당 3) · 파문 30% (적어도 8) · 1인칭 당김을 가장자리로 (4.4.1 에서 「빛나는 화살촉」으로 바뀜).
+  결과: (CI 뒤에 적음)
 - **(12-09 낮) 4.3.1 — 전직 주문서 · 생활 직업의 끝 솜씨 (장인)** (작업 가지 v5-next90 — 89 는 되감기 전의 것, 시험 Test431 · 화면 「431_master_farmer」).
   답 P 「1차 전직 때 — 이미 전직한 사람은 다음 접속 때」 · Q 넷 모두 추천안 (다시 묻지 마). **주문서** growth/PromoBooks: RPG 시리즈 3.x (Spell Engine 1.10.10) 의 주문서는 아이템 하나
   spell_engine:spell_book 에 주문 묶음을 NBT 로 매긴 것 (CI 조사 ci-inspect 가지 spellbook431/ — 그 모드들에는 book 이 든 아이템이 없음). 직업 → 주문 묶음 태그 (검사 rogues:spell_book/rogue ·
