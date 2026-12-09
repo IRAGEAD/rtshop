@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-12-09 저녁 — 4.4.0 까지: 새 화살 넷 (로켓 추진 · 지뢰 · 도탄 · 산탄) · 화살의 모습 · 최초의 불꽃 성능 / 4.3.1: 전직 주문서 · 생활 직업 장인)
+# 이어받기 안내 (2026-12-09 저녁 — 4.4.1 까지: 최초의 불꽃 작은 해 · 태양 폭발 소리 · 빛나는 화살촉 / 4.4.0: 새 화살 넷 (로켓 추진 · 지뢰 · 도탄 · 산탄) · 화살의 모습 · 최초의 불꽃 성능 / 4.3.1: 전직 주문서 · 생활 직업 장인)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -223,6 +223,14 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 - **늘 지킬 규칙 (12-09 00:52 사용자)**: 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」 — 새 능력 · 화살 · 성장은 장마다의 보스 · 몹과 견주어 보고 넣는다
   (견주기: docs/balance_growth_1209.md). 수치를 바꾸는 것은 여전히 사용자가 고른 뒤에만.
+- **(12-09 저녁) 4.4.1 — 최초의 불꽃: 작은 해 · 태양 폭발 소리 · 빛나는 화살촉** (작업 가지 v5-next92, 시험 Test441 · 화면 「441_first_flame_tip · 441_first_flame_flight ·
+  441_first_flame_impact · 441_first_flame_brand」). 고르신 것: 그림 「나 · 태양」 · 소리 「ㄷ · 태양 폭발」 (둘째 시안) · 1인칭 「라 · 빛나는 화살촉」 (docs/worklist.md 12-09 18:04 ~ 18:5x,
+  다시 묻지 마). **소리** tools/gen_first_flame_sounds.py (numpy 합성 → sounds/first_flame/*.ogg 열둘 · sounds.json first_flame.* 일곱 · 자막) · ArrowSounds.FF_* (쏨 3 · 맞음 6 ·
+  낙인 1.5 · 돌아옴 1). 날아가는 소리는 client/FirstFlameClient.Loop (Attenuation.NONE · 64칸 (1 − d/64)² · 도플러). **모습** client/FirstFlameRenderer (RenderType.eyes 해 그림 · 0.6 ·
+  돌며 숨 쉼) · FirstFlameArrow.trail (나선 HELIX 0.3 · 흰 꼬리) · FirstFlame.impactFx (FLASH · 햇살 24 · 고리 R/3 은 바로, 2R/3 · R 은 later 스케줄러 (서버 틱 END) · 화면 번쩍 패킷) ·
+  낙인의 해 (4틱마다) · comeBack 혜성 8틱. **1인칭** client/FirstFlameFx.renderTip: 손은 시야 70° 고정이라 화살촉 자리를 TIP_VX 0.687 · TIP_VY 0.0644 로 (바닐라 다 당김을
+  1280×720 화면 시험에서 잼 — (993, 393)), 당긴 단계마다 TIP_STAGE_DX 0.045, 화면 비율로 나눠 그림 (first_flame_tip(_star).png 더하기 섞음) · 같은 자리에서 불티 (GOLD_SMALL).
+  결과: (CI 뒤에 적음)
 - **(12-09 저녁) 4.4.0 — 새 화살 넷 · 화살의 모습 · 최초의 불꽃 성능** (작업 가지 v5-next91, 시험 Test440 · Test400Flame 「creative」 · 화면 「440_crossbow_rocket · 440_bow_rocket_draw ·
   441_first_flame_tip (4.4.1 에서 이름이 바뀜) · 440_rocket_mine · 440_stuck_bands」). 고르신 값은 docs/worklist.md 12-09 16:08 ~ 18:2x (다시 묻지 마).
   **로켓 추진** EffectArrow.rocketBefore (super.tick 앞): 치명 화살만 무장 (중력 없음) → ROCKET_IGNITE 10틱 뒤 점화 → ROCKET_RAMP 30틱에 4배 (1 − (1 − u)²) →
