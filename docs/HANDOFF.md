@@ -234,7 +234,7 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   timeUntilLured / timeUntilHooked 를 0.43 틱씩 더 줄임 (반사: 개발 환경은 이름, 실제 게임은 인스턴스 int 다섯의 넷째 · 다섯째 — 다섯이 아니면 끔) ·
   광부 = BreakEvent (LOW) 에서 같은 갈래 (forge:ores/…) 광석을 26칸씩 찾아 gameMode.destroyBlock (땅 보호 · 전리품 · 경험치 · 닳음 그대로) 모두 8개 ·
   요리사 = CookMade 가 장인의 음식에 rtshop_feast → FoodScale 효과 시간 max(2, chefEffectTime) · 설명 「장인의 잔칫상」. 안내서 판 42 (en2/p1486.py).
-  결과: (CI 뒤에 적음)
+  결과: run 48247048568 (f6ae6ae) — 서버 ALL PASS 1501 · 기본 화면 시험은 늘 실패하는 5개만 (443 중) · 통합 ALL PASS 1529 · 모드팩 서버 ALL PASS 1623 · 모드팩 화면 ALL PASS 473 · 셰이더 ALL PASS 20 (모드팩 화면은 세 번 다른 것이 한 번씩 흔들려 다시 돌림 — P-14 붉은 달 · 탈출 뒤 세계 · 이사벨 모습) → 12-09 저녁 main · v5 에 배포.
 - **(12-09 낮) 4.3.0 — 다른 네 직업의 전직 · 공허의 원형 투기장 시련 넷** (작업 가지 v5-next88, 시험 Test430 · 화면 「430_trial_warrior · tank · archer · mage」 · 센티넬 걸음).
   계획 docs/plan_trials_1209.md (답 L 나 · M 다 · N 가 · O 가, R ~ U 보통, V 이 짜임대로, W 시련이 주는 주문 — 다시 묻지 마). Promotion.READY = 다섯 모두.
   **시련** TrialKind (직업마다: build · gear · create · begin · tick · masterAttacked · masterHurt · playerHurt · playerDamaged · addDied · hud · cleanup) — TrialRoom.KINDS (검사는 TrialRoom 의 옛 수련장 그대로).
@@ -251,7 +251,7 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   **능력** growth/PromoSkills (1차 능력은 2차 뒤에도): 투지 (ATTACK_DAMAGE MULTIPLY_TOTAL 0.04 × 겹) · 피의 광기 · 대지 가르기 (Enemy 만) · 굳건한 방패 (밀림 저항 +1) · 수호의 빛 (Party, 시험은 partyForTest) ·
   강철 성벽 (shieldReflect +0.15 · client/PromoClient 가 방패를 든 입력 × 5 — ClientGrowth.promo = Promotion.currentKey) · 집중 (끝까지 당김 20틱 + 20틱 → Stop → 같은 틱의 화살 치명 · ×1.2) ·
   한 발 (distanceBonus 두 배 · 머리 +25%) · 연사 (Tick 마다 duration 을 15% 꼴로 더 줄임 · arrowSave +0.15) · 마나 순환 (Iron's MagicData 반사) · 대주문 · 흐름 (Jobs 의 PROMO_COOLDOWN = cooldown_reduction).
-  결과: (CI 뒤에 적음)
+  결과: run 48245277553 (57cd1db) — 서버 ALL PASS 1493 · 기본 화면 시험은 늘 실패하는 5개만 (442 중) · 통합 ALL PASS 1521 · 모드팩 서버 ALL PASS 1615 · 모드팩 화면 ALL PASS 472 · 셰이더 ALL PASS 20 → 12-09 낮 main · v5 에 배포.
 - **(12-09 아침) 4.2.1 — 전직 이름 · 다듬기** (작업 가지 v5-next87, 시험 Test421 · 화면 시험 「4.2.1 직업 딱지」 한 줄).
   계획 0절 「직업 이름이 보이는 곳이 새 이름으로」: Promotion.NAMES (한국어 원문 열다섯, 영어는 story_lang build.py EXTRA) · displayName = 「블레이드 (검사)」 꼴 —
   Jobs.view (직업 화면의 목록 · 머리) · Jobs 의 직업 딱지 sync (JobSyncPacket 의 전투 직업 이름, 다시 보내는 열쇠에도) · Growth.view (스킬 트리 제목). 이름표에는 직업 머리말이 없어 그대로.
