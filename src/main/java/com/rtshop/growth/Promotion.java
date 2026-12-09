@@ -33,12 +33,14 @@ public final class Promotion {
 
     public static final String[] COMBAT = {"swordsman", "warrior", "tank", "archer", "mage"};
     /** 4.2.0 에 시련 방이 있는 직업 (나머지는 4.3.0 — 고른 답 K 「기다림」). */
-    public static final Set<String> READY = Set.of("swordsman");
+    public static final Set<String> READY = Set.of("swordsman", "warrior", "tank", "archer", "mage");   // 4.3.0: 다섯 모두
     /** 전직 보상 (고른 답): 1차 = 스킬 포인트 3 + 최대 체력 2, 2차 = 포인트 5 + 최대 체력 2 · 그 직업 무기 피해 +5% (직업마다, 영구). */
     public static final int[] POINTS = {0, 3, 5};
     public static final double HP_EACH = 2.0, WEAPON_AT_2 = 0.05;
     /** 소드마스터 「일섬」 치명 피해 +25% (보통). 연쇄 치명은 PromoAbilities. */
     public static final double SWORD_MASTER_CRIT = 0.25;
+    /** 4.3.0 갈래 수치 (보통). */
+    public static final double RANGER_SAVE = 0.15, SENTINEL_REFLECT = 0.15, ARCHMAGE_POWER = 0.20, ARCHMAGE_SLOW = 0.10, SAGE_MANA = 0.20, SAGE_FAST = 0.15;
 
     public static boolean combat(String job) {
         for (String j : COMBAT) if (j.equals(job)) return true;
@@ -114,6 +116,27 @@ public final class Promotion {
         return branch == null || branch.isEmpty() || branch.equals(branch(p, job));
     }
 
+    /** 4.3.0: 지금 전투 직업의 전직 「tank.2b」 꼴 (없으면 "") — 클라이언트가 아는 몫 (센티넬은 막는 동안 느려지지 않음). */
+    public static String currentKey(ServerPlayer p) {
+        String job = Jobs.entry(p).combat;
+        if (job == null || job.isEmpty() || !combat(job)) return "";
+        int s = stage(p, job);
+        if (s <= 0) return "";
+        String br = branch(p, job);
+        return job + "." + (s == 1 ? "1" : "2" + (br.isEmpty() ? "a" : br));
+    }
+
+    private static final java.util.Map<java.util.UUID, String> SENT = new java.util.HashMap<>();
+
+    /** 능력치를 다시 매길 때 (Jobs.applyAttributes) 전직 열쇠가 바뀌었으면 알려 준다. */
+    public static void syncIfChanged(ServerPlayer p) {
+        if (p instanceof FakePlayer || p.connection == null) return;
+        String k = currentKey(p);
+        if (k.equals(SENT.get(p.getUUID()))) return;
+        SENT.put(p.getUUID(), k);
+        Growth.sync(p);
+    }
+
     /** 점검용: 가짜 플레이어도 전직 능력을 받는다. */
     public static boolean fakeForTest;
 
@@ -129,6 +152,20 @@ public final class Promotion {
         if ("maxHealth".equals(key)) v += HP_EACH * s;
         if ("jobWeaponDamage".equals(key) && s >= 2) v += WEAPON_AT_2;
         if ("critDamage".equals(key) && s >= 2 && "swordsman".equals(combat) && "a".equals(branch(p, combat))) v += SWORD_MASTER_CRIT;
+        // 4.3.0 (plan_promotion_1208.md 8절 「보통」): 스나이퍼 거리 보너스 2배 · 레인저 화살 아끼기 +15% · 센티넬 방패 반사 5% → 20% ·
+        // 아크메이지 주문 위력 +20% · 재사용 +10% / 세이지 최대 마나 +20% · 재사용 −15%
+        if (s >= 2) {
+            String br = branch(p, combat);
+            if ("archer".equals(combat) && "a".equals(br) && "distanceBonus".equals(key)) {
+                JobConfig.JobDef d = JobConfig.get().jobs.get("archer");
+                v += d == null ? 0.15 : d.param("distanceBonus", 0.15);
+            }
+            if ("archer".equals(combat) && "b".equals(br) && "arrowSave".equals(key)) v += RANGER_SAVE;
+            if ("tank".equals(combat) && "b".equals(br) && "shieldReflect".equals(key)) v += SENTINEL_REFLECT;
+            if ("mage".equals(combat) && "a".equals(br) && "spellPower".equals(key)) v += ARCHMAGE_POWER;
+            if ("mage".equals(combat) && "b".equals(br) && "maxMana".equals(key)) v += SAGE_MANA;
+            if ("mage".equals(combat) && "spellCooldown".equals(key)) v += "a".equals(br) ? -ARCHMAGE_SLOW : SAGE_FAST;
+        }
         return v;
     }
 

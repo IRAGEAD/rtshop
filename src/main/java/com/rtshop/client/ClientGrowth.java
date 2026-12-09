@@ -14,9 +14,12 @@ public final class ClientGrowth {
 
     private static final Map<String, int[]> LEVELS = new HashMap<>();
     public static int points;
+    /** 4.3.0: 지금 전투 직업의 전직 (「tank.2b」 꼴, 없으면 ""). */
+    public static volatile String promo = "";
 
     public static void receive(JsonObject o) {
         if (o.has("points")) points = o.get("points").getAsInt();
+        if (o.has("promo")) promo = o.get("promo").getAsString();
         if (o.has("levels") && o.get("levels").isJsonObject()) {
             LEVELS.clear();
             for (Map.Entry<String, JsonElement> e : o.getAsJsonObject("levels").entrySet()) {

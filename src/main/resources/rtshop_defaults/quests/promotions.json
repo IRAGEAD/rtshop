@@ -1,5 +1,5 @@
 {
- "_help": "4.2.0 전직 의뢰 (docs/plan_promotion_1208.md). 1차는 직업 안내인이 주고, 2차 두 갈래(giver promo)는 전직 화면의 카드 [이 길로] 로만 받는다. 'job:<직업>' 표식은 지금 직업. 다른 네 직업은 4.3.0.",
+ "_help": "4.2.0 · 4.3.0 전직 의뢰 (docs/plan_promotion_1208.md · plan_trials_1209.md). 1차는 직업 안내인이 주고, 2차 두 갈래(giver promo)는 전직 화면의 카드 [이 길로] 로만 받는다. 'job:<직업>' 표식은 지금 직업. 목표 rtshop:… 는 코드(PromoAbilities)가 올리는 셈.",
  "npcs": [],
  "quests": [
   {
@@ -108,6 +108,441 @@
    "reward": {
     "flags": [
      "promo:swordsman:2b"
+    ]
+   }
+  },
+  {
+   "id": "promo_warrior_1",
+   "chain": "전직 — 파이터",
+   "order": 903,
+   "title": "파이터의 길",
+   "giver": "job",
+   "turnIn": "job",
+   "requiresFlags": [
+    "story_ch2_done",
+    "job:warrior"
+   ],
+   "intro": "2장을 지나온 전사여, 맞을수록 단단해지는 몸이 되었군요. 더 거칠게 싸우고 싶다면 「파이터」의 길이 있습니다. 도끼나 둔기로 몹 쉰을 쓰러뜨리고, 2장 보스에게서 얻은 재료 하나를 시련의 값으로 챙기세요. 공허의 원형 투기장에서 「분노의 거인」이 기다립니다.",
+   "progress": "도끼 · 둔기로 몹을 쓰러뜨리고, 2장 보스 재료를 하나 챙겨 직업 안내인 앞에서 [전직] 화면의 [시련의 문]을 여세요. 거인의 주먹을 맞으며 투지를 다섯 겹 채운 채 치면 갑옷이 깨집니다.",
+   "done": "맞고도 물러서지 않고 거인의 갑옷을 세 번 깨뜨렸군요. 오늘부터 당신은 파이터입니다. 맞을수록 달아오르는 투지는 바깥의 싸움에서도 그대로입니다.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "*",
+     "count": 50,
+     "with": "axe,blunt",
+     "text": "도끼 · 둔기로 몹 쓰러뜨리기"
+    },
+    {
+     "type": "FLAG",
+     "target": "promo_trial_warrior_1",
+     "text": "공허의 원형 투기장의 시련 — 「분노의 거인」을 이기기 (갑옷 깨기 3번 + 쓰러뜨리기)"
+    }
+   ],
+   "reward": {
+    "flags": [
+     "promo:warrior:1"
+    ]
+   }
+  },
+  {
+   "id": "promo_warrior_2a",
+   "chain": "전직 — 버서커",
+   "order": 904,
+   "title": "버서커의 길",
+   "giver": "promo",
+   "turnIn": "job",
+   "requiresFlags": [
+    "story_ch4_done",
+    "promo:warrior:1",
+    "job:warrior"
+   ],
+   "blockedByFlags": [
+    "promo_branch:warrior:b"
+   ],
+   "intro": "피가 끓을수록 강해지는 길, 「버서커」. 체력이 반 아래인 채로 몹 쉰을 쓰러뜨리고, 4장 보스의 재료 하나를 챙겨 두 번째 시련에 오르세요.",
+   "progress": "체력이 반 아래일 때 몹을 쓰러뜨리고, 4장 보스 재료를 하나 챙겨 직업 안내인 앞에서 [전직] 화면의 [시련의 문]을 여세요. 이번 거인은 더 세게 칩니다.",
+   "done": "쓰러질 듯한 순간에 가장 세게 치는군요. 이제 당신은 버서커입니다.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "*",
+     "count": 50,
+     "with": "low",
+     "text": "체력이 반 아래일 때 몹 쓰러뜨리기"
+    },
+    {
+     "type": "FLAG",
+     "target": "promo_trial_warrior_2",
+     "text": "공허의 원형 투기장의 두 번째 시련 — 「분노의 거인」을 이기기"
+    }
+   ],
+   "reward": {
+    "flags": [
+     "promo:warrior:2a"
+    ]
+   }
+  },
+  {
+   "id": "promo_warrior_2b",
+   "chain": "전직 — 디스트로이어",
+   "order": 905,
+   "title": "디스트로이어의 길",
+   "giver": "promo",
+   "turnIn": "job",
+   "requiresFlags": [
+    "story_ch4_done",
+    "promo:warrior:1",
+    "job:warrior"
+   ],
+   "blockedByFlags": [
+    "promo_branch:warrior:a"
+   ],
+   "intro": "한 번의 내리침으로 둘레를 가르는 길, 「디스트로이어」. 한 번에 몹 둘 이상을 맞히기를 이백 번 해내고, 4장 보스의 재료 하나를 챙겨 두 번째 시련에 오르세요.",
+   "progress": "한 번에 몹 둘 이상을 맞히고, 4장 보스 재료를 하나 챙겨 직업 안내인 앞에서 [전직] 화면의 [시련의 문]을 여세요. 이번 거인은 더 세게 칩니다.",
+   "done": "내리칠 때마다 땅이 갈라지는군요. 이제 당신은 디스트로이어입니다.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "rtshop:multi_hit",
+     "count": 200,
+     "text": "한 번에 몹 둘 이상 맞히기"
+    },
+    {
+     "type": "FLAG",
+     "target": "promo_trial_warrior_2",
+     "text": "공허의 원형 투기장의 두 번째 시련 — 「분노의 거인」을 이기기"
+    }
+   ],
+   "reward": {
+    "flags": [
+     "promo:warrior:2b"
+    ]
+   }
+  },
+  {
+   "id": "promo_tank_1",
+   "chain": "전직 — 가디언",
+   "order": 906,
+   "title": "가디언의 길",
+   "giver": "job",
+   "turnIn": "job",
+   "requiresFlags": [
+    "story_ch2_done",
+    "job:tank"
+   ],
+   "intro": "2장을 지나온 탱커여, 방패 뒤에서 버티는 법을 익혔군요. 밀려나지 않는 벽이 되고 싶다면 「가디언」의 길이 있습니다. 방패로 공격을 백 번 막아 내고, 2장 보스에게서 얻은 재료 하나를 시련의 값으로 챙기세요. 공허의 원형 투기장에서 「철의 파수꾼」이 기다립니다.",
+   "progress": "방패로 공격을 막고, 2장 보스 재료를 하나 챙겨 직업 안내인 앞에서 [전직] 화면의 [시련의 문]을 여세요. 파수꾼이 몸을 낮추면 돌진이 옵니다 — 방패를 들어 그쪽을 막으세요. 빛나는 고리 밖으로 세 번 밀려나면 집니다.",
+   "done": "파수꾼의 돌진을 세 번 받아 내고도 고리 안에 서 있군요. 오늘부터 당신은 가디언입니다. 막는 순간 단단해지는 방패는 바깥에서도 그대로입니다.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "rtshop:shield_block",
+     "count": 100,
+     "text": "방패로 공격 막기"
+    },
+    {
+     "type": "FLAG",
+     "target": "promo_trial_tank_1",
+     "text": "공허의 원형 투기장의 시련 — 「철의 파수꾼」을 이기기 (막기 3번 + 쓰러뜨리기)"
+    }
+   ],
+   "reward": {
+    "flags": [
+     "promo:tank:1"
+    ]
+   }
+  },
+  {
+   "id": "promo_tank_2a",
+   "chain": "전직 — 팔라딘",
+   "order": 907,
+   "title": "팔라딘의 길",
+   "giver": "promo",
+   "turnIn": "job",
+   "requiresFlags": [
+    "story_ch4_done",
+    "promo:tank:1",
+    "job:tank"
+   ],
+   "blockedByFlags": [
+    "promo_branch:tank:b"
+   ],
+   "intro": "막으며 곁을 지키는 빛의 길, 「팔라딘」. 다친 채로 방패로 막기를 백 번 해내고, 4장 보스의 재료 하나를 챙겨 두 번째 시련에 오르세요.",
+   "progress": "다친 채로 방패로 막고, 4장 보스 재료를 하나 챙겨 직업 안내인 앞에서 [전직] 화면의 [시련의 문]을 여세요. 이번 파수꾼은 더 빨리 달려듭니다.",
+   "done": "상처를 입고도 끝까지 막아 섰군요. 이제 당신은 팔라딘입니다.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "rtshop:hurt_block",
+     "count": 100,
+     "text": "다친 채로 방패로 막기"
+    },
+    {
+     "type": "FLAG",
+     "target": "promo_trial_tank_2",
+     "text": "공허의 원형 투기장의 두 번째 시련 — 「철의 파수꾼」을 이기기"
+    }
+   ],
+   "reward": {
+    "flags": [
+     "promo:tank:2a"
+    ]
+   }
+  },
+  {
+   "id": "promo_tank_2b",
+   "chain": "전직 — 센티넬",
+   "order": 908,
+   "title": "센티넬의 길",
+   "giver": "promo",
+   "turnIn": "job",
+   "requiresFlags": [
+    "story_ch4_done",
+    "promo:tank:1",
+    "job:tank"
+   ],
+   "blockedByFlags": [
+    "promo_branch:tank:a"
+   ],
+   "intro": "막은 힘을 그대로 되돌려 주는 강철의 길, 「센티넬」. 몹의 근접 공격을 방패로 이백 번 막아 내고, 4장 보스의 재료 하나를 챙겨 두 번째 시련에 오르세요.",
+   "progress": "몹의 근접 공격을 방패로 막고, 4장 보스 재료를 하나 챙겨 직업 안내인 앞에서 [전직] 화면의 [시련의 문]을 여세요. 이번 파수꾼은 더 빨리 달려듭니다.",
+   "done": "당신의 방패에 부딪힌 것들이 도리어 물러나는군요. 이제 당신은 센티넬입니다.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "rtshop:melee_block",
+     "count": 200,
+     "text": "몹의 근접 공격을 방패로 막기"
+    },
+    {
+     "type": "FLAG",
+     "target": "promo_trial_tank_2",
+     "text": "공허의 원형 투기장의 두 번째 시련 — 「철의 파수꾼」을 이기기"
+    }
+   ],
+   "reward": {
+    "flags": [
+     "promo:tank:2b"
+    ]
+   }
+  },
+  {
+   "id": "promo_archer_1",
+   "chain": "전직 — 헌터",
+   "order": 909,
+   "title": "헌터의 길",
+   "giver": "job",
+   "turnIn": "job",
+   "requiresFlags": [
+    "story_ch2_done",
+    "job:archer"
+   ],
+   "intro": "2장을 지나온 궁수여, 시위를 당기는 손이 흔들리지 않게 되었군요. 기다렸다 한 발에 꿰뚫고 싶다면 「헌터」의 길이 있습니다. 활이나 석궁으로 몹 쉰을 쓰러뜨리고, 2장 보스에게서 얻은 재료 하나를 시련의 값으로 챙기세요. 공허의 원형 투기장에서 「바람의 사냥꾼」이 기다립니다.",
+   "progress": "활 · 석궁으로 몹을 쓰러뜨리고, 2장 보스 재료를 하나 챙겨 직업 안내인 앞에서 [전직] 화면의 [시련의 문]을 여세요. 사냥꾼은 달리는 동안 방패로 막습니다 — 멈춰 활을 당길 때 빛나는 가슴의 과녁을 끝까지 당긴 화살로 맞히세요.",
+   "done": "바람처럼 달리는 사냥꾼의 틈을 세 번 꿰뚫었군요. 오늘부터 당신은 헌터입니다. 끝까지 당겨 기다린 화살은 바깥에서도 반드시 급소를 찾습니다.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "*",
+     "count": 50,
+     "with": "bow,crossbow",
+     "text": "활 · 석궁으로 몹 쓰러뜨리기"
+    },
+    {
+     "type": "FLAG",
+     "target": "promo_trial_archer_1",
+     "text": "공허의 원형 투기장의 시련 — 「바람의 사냥꾼」을 이기기 (맞히기 3번 + 쓰러뜨리기)"
+    }
+   ],
+   "reward": {
+    "flags": [
+     "promo:archer:1"
+    ]
+   }
+  },
+  {
+   "id": "promo_archer_2a",
+   "chain": "전직 — 스나이퍼",
+   "order": 910,
+   "title": "스나이퍼의 길",
+   "giver": "promo",
+   "turnIn": "job",
+   "requiresFlags": [
+    "story_ch4_done",
+    "promo:archer:1",
+    "job:archer"
+   ],
+   "blockedByFlags": [
+    "promo_branch:archer:b"
+   ],
+   "intro": "멀수록 날카로워지는 한 발의 길, 「스나이퍼」. 스무 칸 밖에서 몹 백을 쓰러뜨리고, 4장 보스의 재료 하나를 챙겨 두 번째 시련에 오르세요.",
+   "progress": "스무 칸 밖에서 몹을 쓰러뜨리고, 4장 보스 재료를 하나 챙겨 직업 안내인 앞에서 [전직] 화면의 [시련의 문]을 여세요. 이번 사냥꾼의 틈은 더 짧습니다.",
+   "done": "보이지도 않을 만큼 먼 곳의 과녁을 꿰뚫는군요. 이제 당신은 스나이퍼입니다.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "*",
+     "count": 100,
+     "with": "far",
+     "text": "20칸 밖에서 몹 쓰러뜨리기"
+    },
+    {
+     "type": "FLAG",
+     "target": "promo_trial_archer_2",
+     "text": "공허의 원형 투기장의 두 번째 시련 — 「바람의 사냥꾼」을 이기기"
+    }
+   ],
+   "reward": {
+    "flags": [
+     "promo:archer:2a"
+    ]
+   }
+  },
+  {
+   "id": "promo_archer_2b",
+   "chain": "전직 — 레인저",
+   "order": 911,
+   "title": "레인저의 길",
+   "giver": "promo",
+   "turnIn": "job",
+   "requiresFlags": [
+    "story_ch4_done",
+    "promo:archer:1",
+    "job:archer"
+   ],
+   "blockedByFlags": [
+    "promo_branch:archer:a"
+   ],
+   "intro": "쉬지 않고 쏟아붓는 화살의 길, 「레인저」. 활이나 석궁으로 몹 삼백을 쓰러뜨리고, 4장 보스의 재료 하나를 챙겨 두 번째 시련에 오르세요.",
+   "progress": "활 · 석궁으로 몹을 쓰러뜨리고, 4장 보스 재료를 하나 챙겨 직업 안내인 앞에서 [전직] 화면의 [시련의 문]을 여세요. 이번 사냥꾼의 틈은 더 짧습니다.",
+   "done": "화살이 비처럼 쏟아지는군요. 이제 당신은 레인저입니다.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "*",
+     "count": 300,
+     "with": "bow,crossbow",
+     "text": "활 · 석궁으로 몹 쓰러뜨리기"
+    },
+    {
+     "type": "FLAG",
+     "target": "promo_trial_archer_2",
+     "text": "공허의 원형 투기장의 두 번째 시련 — 「바람의 사냥꾼」을 이기기"
+    }
+   ],
+   "reward": {
+    "flags": [
+     "promo:archer:2b"
+    ]
+   }
+  },
+  {
+   "id": "promo_mage_1",
+   "chain": "전직 — 소서러",
+   "order": 912,
+   "title": "소서러의 길",
+   "giver": "job",
+   "turnIn": "job",
+   "requiresFlags": [
+    "story_ch2_done",
+    "job:mage"
+   ],
+   "intro": "2장을 지나온 마법사여, 마나의 흐름을 느끼게 되었군요. 싸울수록 마나가 돌아오는 법을 익히고 싶다면 「소서러」의 길이 있습니다. 주문으로 몹 쉰을 쓰러뜨리고, 2장 보스에게서 얻은 재료 하나를 시련의 값으로 챙기세요. 공허의 원형 투기장에서 「별의 현자」가 기다립니다.",
+   "progress": "주문으로 몹을 쓰러뜨리고, 2장 보스 재료를 하나 챙겨 직업 안내인 앞에서 [전직] 화면의 [시련의 문]을 여세요. 현자의 보호막은 시련의 주문으로만 깨집니다 — 마나가 모자라면 별빛 정령을 주문으로 잡아 채우세요.",
+   "done": "마나를 다 쓰고도 정령에게서 다시 길어 올려 보호막을 세 번 깨뜨렸군요. 오늘부터 당신은 소서러입니다. 주문으로 쓰러뜨린 것에서 마나가 돌아오는 흐름은 바깥에서도 그대로입니다.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "*",
+     "count": 50,
+     "with": "magic",
+     "text": "주문으로 몹 쓰러뜨리기"
+    },
+    {
+     "type": "FLAG",
+     "target": "promo_trial_mage_1",
+     "text": "공허의 원형 투기장의 시련 — 「별의 현자」를 이기기 (보호막 깨기 3번 + 쓰러뜨리기)"
+    }
+   ],
+   "reward": {
+    "flags": [
+     "promo:mage:1"
+    ]
+   }
+  },
+  {
+   "id": "promo_mage_2a",
+   "chain": "전직 — 아크메이지",
+   "order": 913,
+   "title": "아크메이지의 길",
+   "giver": "promo",
+   "turnIn": "job",
+   "requiresFlags": [
+    "story_ch4_done",
+    "promo:mage:1",
+    "job:mage"
+   ],
+   "blockedByFlags": [
+    "promo_branch:mage:b"
+   ],
+   "intro": "한 번의 주문에 모든 힘을 싣는 길, 「아크메이지」. 주문으로 몹 백오십을 쓰러뜨리고, 4장 보스의 재료 하나를 챙겨 두 번째 시련에 오르세요.",
+   "progress": "주문으로 몹을 쓰러뜨리고, 4장 보스 재료를 하나 챙겨 직업 안내인 앞에서 [전직] 화면의 [시련의 문]을 여세요. 이번 현자의 보호막은 더 두껍습니다.",
+   "done": "주문 하나하나가 하늘을 가르는군요. 이제 당신은 아크메이지입니다.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "*",
+     "count": 150,
+     "with": "magic",
+     "text": "주문으로 몹 쓰러뜨리기"
+    },
+    {
+     "type": "FLAG",
+     "target": "promo_trial_mage_2",
+     "text": "공허의 원형 투기장의 두 번째 시련 — 「별의 현자」를 이기기"
+    }
+   ],
+   "reward": {
+    "flags": [
+     "promo:mage:2a"
+    ]
+   }
+  },
+  {
+   "id": "promo_mage_2b",
+   "chain": "전직 — 세이지",
+   "order": 914,
+   "title": "세이지의 길",
+   "giver": "promo",
+   "turnIn": "job",
+   "requiresFlags": [
+    "story_ch4_done",
+    "promo:mage:1",
+    "job:mage"
+   ],
+   "blockedByFlags": [
+    "promo_branch:mage:a"
+   ],
+   "intro": "끊이지 않고 흐르는 마나의 길, 「세이지」. 주문을 사백 번 쓰고, 4장 보스의 재료 하나를 챙겨 두 번째 시련에 오르세요.",
+   "progress": "주문을 쓰고, 4장 보스 재료를 하나 챙겨 직업 안내인 앞에서 [전직] 화면의 [시련의 문]을 여세요. 이번 현자의 보호막은 더 두껍습니다.",
+   "done": "마나가 물처럼 흐르는군요. 이제 당신은 세이지입니다.",
+   "objectives": [
+    {
+     "type": "KILL",
+     "target": "rtshop:spell_cast",
+     "count": 400,
+     "text": "주문 쓰기"
+    },
+    {
+     "type": "FLAG",
+     "target": "promo_trial_mage_2",
+     "text": "공허의 원형 투기장의 두 번째 시련 — 「별의 현자」를 이기기"
+    }
+   ],
+   "reward": {
+    "flags": [
+     "promo:mage:2b"
     ]
    }
   }

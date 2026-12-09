@@ -262,6 +262,11 @@ public final class QuestActs {
      * 근접 무기는 직접 때린 것만, 활 · 석궁은 화살로 잡은 것도, magic 은 주문 피해, ranged 는 투사체, shield 는 방패를 든 채.
      */
     public static boolean withOk(ServerPlayer p, DamageSource src, String with) {
+        return withOk(p, src, with, null);
+    }
+
+    /** 4.3.0: low = 그 사람의 체력이 반 아래 (버서커 의뢰) · far = 20칸 밖에서 쏜 것 (스나이퍼 의뢰, victim 이 있어야). */
+    public static boolean withOk(ServerPlayer p, DamageSource src, String with, net.minecraft.world.entity.LivingEntity victim) {
         if (with == null || with.isBlank()) return true;
         if (src == null) return false;
         Entity direct = src.getDirectEntity();
@@ -282,6 +287,14 @@ public final class QuestActs {
                 case "crit" -> {
                     // 4.2.0: 치명타로 잡았다 (이번 틱에 치명타를 냄 — 소드마스터 전직 의뢰)
                     if (direct == p && com.rtshop.growth.PromoAbilities.critNow(p)) return true;
+                }
+                case "low" -> {
+                    // 4.3.0: 체력이 반 아래일 때 (버서커 전직 의뢰)
+                    if (p.getHealth() <= p.getMaxHealth() * 0.5F) return true;
+                }
+                case "far" -> {
+                    // 4.3.0: 20칸 밖에서 쏴서 (스나이퍼 전직 의뢰)
+                    if (victim != null && direct instanceof Projectile pr && pr.getOwner() == p && p.distanceTo(victim) >= 20.0F) return true;
                 }
                 case "ranged" -> {
                     if (direct instanceof Projectile pr && pr.getOwner() == p) return true;

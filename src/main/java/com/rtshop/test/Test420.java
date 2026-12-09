@@ -189,10 +189,10 @@ final class Test420 {
                 && TrialRoom.WINDUP[0] == 20 && TrialRoom.WINDUP[1] == 16 && TrialRoom.WINDOW[0] == 9 && TrialRoom.WINDOW[1] == 7 && TrialRoom.STAGGER == 60 && TrialRoom.STAGGER_MUL == 2F
                 && PromoAbilities.PARRY_TICKS == 5 && PromoAbilities.PARRY_CUT == 0.60 && PromoAbilities.COUNTER_MUL == 1.40 && PromoAbilities.DAZE_TICKS == 20
                 && PromoAbilities.CHAIN_TICKS == 30 && PromoAbilities.COMBO_SPEED == 0.05 && PromoAbilities.COMBO_MAX == 5 && PromoAbilities.COMBO_TICKS == 60
-                && Promotion.READY.equals(Set.of(SW)) && Promotion.COMBAT.length == 5 && !Promotion.materials(1).isEmpty() && !Promotion.materials(2).isEmpty();
+                && Promotion.READY.contains(SW) && Promotion.COMBAT.length == 5 && !Promotion.materials(1).isEmpty() && !Promotion.materials(2).isEmpty();
         SelfTest.check("4.2.0 the chosen numbers are in: commissions (50 sword kills · 100 critical kills / 300 follow-up hits, each with its trial), rewards (3 · 5 points, +2 health each, "
                         + "+5% job weapon damage at the second), Blade parry (0.25 s · −60% · 1 s daze · +40% counter), Sword Master (+25% crit damage · 1.5 s follow-up crit), "
-                        + "Duelist (+5% attack speed per hit, 5 stacks, 3 s), trial (3 parries · 200 / 400 health · window 0.45 / 0.35 s · big hit 8 / 12), only the swordsman ready",
+                        + "Duelist (+5% attack speed per hit, 5 stacks, 3 s), trial (3 parries · 200 / 400 health · window 0.45 / 0.35 s · big hit 8 / 12)",
                 quests && nums, "quests " + quests + " · numbers " + nums + " · materials " + Promotion.materials(1) + " / " + Promotion.materials(2));
     }
 
@@ -206,17 +206,17 @@ final class Test420 {
         QuestManager.setFlag(p, "story_ch2_done", true);
         boolean open = QuestManager.isAvailable(p, q1);
         setJob(server, p, "warrior");
-        Promotion.Result other = Promotion.take(p, "warrior", "1");
         String hint = QuestManager.lockedHint(p, "job");
-        boolean otherWaits = !QuestManager.isAvailable(p, q1) && !other.ok() && "rtshop.promo.err.building".equals(other.code())
-                && "building".equals(card(Promotion.view(p, "", false), 0, "state")) && !hint.contains("블레이드") && !hint.contains("Blade");
+        String otherCard = card(Promotion.view(p, "", false), 0, "state");
+        // 4.3.0: 다른 네 직업도 시련 방이 있다 — 전사의 카드는 제 의뢰 (파이터)를 내놓고, 검사의 의뢰는 받을 수 없다
+        boolean otherWaits = !QuestManager.isAvailable(p, q1) && "offer".equals(otherCard) && !hint.contains("블레이드") && !hint.contains("Blade");
         setJob(server, p, SW);
         String offer = card(Promotion.view(p, "", false), 0, "state");
         Promotion.Result took = Promotion.take(p, SW, "1");
         boolean active = took.ok() && QuestManager.isActive(p, q1id) && "active".equals(card(Promotion.view(p, "", false), 0, "state"));
-        SelfTest.check("4.2.0 the Blade commission opens after Chapter 2 for a swordsman only (a warrior's card says its trial room is still being built — 4.3.0), and the card's button takes it",
+        SelfTest.check("4.2.0 the Blade commission opens after Chapter 2 for a swordsman only (a warrior's card offers the warrior's own commission — 4.3.0), and the card's button takes it",
                 lockedBefore && open && otherWaits && "offer".equals(offer) && active,
-                "locked " + lockedBefore + " · open " + open + " · warrior " + other.code() + " " + otherWaits + " (hint '" + hint + "') · card " + offer + " · took " + took.code() + " " + active);
+                "locked " + lockedBefore + " · open " + open + " · warrior card " + otherCard + " " + otherWaits + " (hint '" + hint + "') · card " + offer + " · took " + took.code() + " " + active);
 
         // 검으로 잡은 몹만 센다
         int[] pg = QuestManager.progressOf(p, q1id);

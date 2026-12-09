@@ -578,6 +578,7 @@ public final class Growth {
         JsonObject o = new JsonObject();
         o.addProperty("levelsOnly", true);
         o.addProperty("points", g == null ? 0 : g.points);
+        o.addProperty("promo", Promotion.currentKey(p));   // 4.3.0
         o.add("levels", levels(p, g));
         send(p, o);
     }

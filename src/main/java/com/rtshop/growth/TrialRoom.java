@@ -25,6 +25,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.WitherSkeleton;
 import net.minecraft.world.item.ItemStack;
@@ -69,6 +70,8 @@ public final class TrialRoom {
     }
 
     public static final String MASTER_TAG = "rtshop_trial_master";
+    /** 4.3.0: 시련이 부른 몹 (소서러 시련의 별빛 정령) — 처치 · 전리품 · 경험치로 치지 않는다. */
+    public static final String ADD_TAG = TrialSorcerer.ADD_TAG;
     private static final String NBT_STASH = "rtshop_trial_stash", NBT_FROM = "rtshop_trial_from", NBT_HEALTH = "rtshop_trial_health";
     private static final int SPACING = 256, ROW_Z = 4096, FLOOR_Y = 100, R = 8;
 
@@ -90,6 +93,42 @@ public final class TrialRoom {
         public LivingEntity masterRef;
         public long started, phaseEnd;
         public boolean over;
+        // 4.3.0 다른 직업 시련의 셈 (TrialKind): 밀려난 수 · 투지 겹 · 다음 행동 · 보호막 · 시련 마나 · 둘레를 도는 각 · 돌진 방향 · 부른 몹
+        public int misses, stacks;
+        public long stackUntil, nextAct, nextAdd, pushAt;
+        public float shield, shieldMax, mana;
+        public double angle, dir = 1, tx, tz;
+        public boolean pushCheck;
+        public final java.util.List<UUID> adds = new ArrayList<>();
+    }
+
+    /** 4.3.0: 직업마다의 시련 (검사 = 이 파일의 옛 수련장 · 튕겨내기 그대로). */
+    static final Map<String, TrialKind> KINDS = Map.of("warrior", new TrialFighter(), "tank", new TrialGuardian(), "archer", new TrialHunter(), "mage", new TrialSorcerer());
+
+    static TrialKind kind(Session s) {
+        return s == null ? null : KINDS.get(s.job);
+    }
+
+    static BlockPos centerOf(MinecraftServer server, Session s) {
+        return center(server, s.slot);
+    }
+
+    /** 시련관이 사람을 친다 (시련이 정한 공격 — 막지 않음). */
+    static void masterHit(ServerPlayer p, Entity m, float damage, double knock) {
+        bigHit = true;
+        try {
+            p.hurt(m.level().damageSources().mobAttack((LivingEntity) m), damage);
+        } finally {
+            bigHit = false;
+        }
+        if (knock > 0) {
+            p.knockback(knock, m.getX() - p.getX(), m.getZ() - p.getZ());
+            p.hurtMarked = true;
+        }
+    }
+
+    static void hudNow(ServerPlayer p, Session s, ServerLevel level) {
+        hud(p, s, level);
     }
 
     /** 이 시련의 시련관 (찾지 못하면 세운 것 그대로). */
@@ -99,8 +138,8 @@ public final class TrialRoom {
     }
 
     private static final Map<UUID, Session> SESSIONS = new HashMap<>();
-    private static long now;
-    private static final java.util.Random RNG = new java.util.Random();
+    static long now;
+    static final java.util.Random RNG = new java.util.Random();
 
     /** 점검용: 기억의 차원 대신 오버월드 먼 하늘 (가짜 플레이어는 차원을 옮길 수 없다). */
     public static boolean testOverworld;
@@ -147,7 +186,9 @@ public final class TrialRoom {
         while (used.contains(slot)) slot++;
         ServerLevel level = level(server);
         BlockPos c = center(server, slot);
-        build(level, c);
+        TrialKind k = KINDS.get(job);
+        if (k == null) build(level, c);
+        else k.build(level, c);
         // 처음 자리 · 체력 · 가방을 맡긴다
         CompoundTag from = new CompoundTag();
         from.putString("dim", p.level().dimension().location().toString());
@@ -160,7 +201,11 @@ public final class TrialRoom {
         p.getPersistentData().putFloat(NBT_HEALTH, p.getHealth());
         p.getPersistentData().put(NBT_STASH, p.getInventory().save(new ListTag()));
         p.getInventory().clearContent();
-        gear(p, stage);
+        if (k == null) gear(p, stage);
+        else {
+            k.gear(p, stage);
+            p.inventoryMenu.broadcastChanges();
+        }
         Session s = new Session();
         s.player = p.getUUID();
         s.job = job;
@@ -169,8 +214,10 @@ public final class TrialRoom {
         s.started = now;
         s.phaseEnd = now + 60;   // 들어가서 3초 뒤부터
         // 서버가 시련 중에 꺼졌으면 그때의 시련관이 방에 남아 있다 — 새로 세우기 전에 치운다
-        for (Entity old : level.getEntitiesOfClass(Entity.class, new net.minecraft.world.phys.AABB(c).inflate(R + 2, 8, R + 2), e -> e.getTags().contains(MASTER_TAG))) old.discard();
-        WitherSkeleton m = spawnMaster(level, c, stage);
+        int box = (k == null ? R : TrialArena.A) + 4;
+        for (Entity old : level.getEntitiesOfClass(Entity.class, new net.minecraft.world.phys.AABB(c).inflate(box, 10, box),
+                e -> e.getTags().contains(MASTER_TAG) || e.getTags().contains(TrialSorcerer.ADD_TAG))) old.discard();
+        Mob m = k == null ? spawnMaster(level, c, stage) : dress(level, k.create(level, c, stage), job);
         if (m == null) {
             restore(p);
             return false;
@@ -178,13 +225,14 @@ public final class TrialRoom {
         s.master = m.getUUID();
         s.masterRef = m;
         SESSIONS.put(p.getUUID(), s);
-        double x = c.getX() + 0.5, y = c.getY() + 1, z = c.getZ() - R + 2.5;
-        if (p instanceof FakePlayer) p.setPos(x, y, z);
-        else p.teleportTo(level, x, y, z, 0F, 0F);
+        net.minecraft.world.phys.Vec3 at = k == null ? new net.minecraft.world.phys.Vec3(c.getX() + 0.5, c.getY() + 1, c.getZ() - R + 2.5) : k.start(c);
+        if (p instanceof FakePlayer) p.setPos(at.x, at.y, at.z);
+        else p.teleportTo(level, at.x, at.y, at.z, 0F, 0F);
         p.setHealth(p.getMaxHealth());
+        if (k != null) k.begin(s, p);
         level.playSound(null, c, SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 1.0F, 0.6F);
-        com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.trial.inside", Component.translatable("rtshop.trial.master." + job), NEED_PARRIES)
-                .withStyle(ChatFormatting.GOLD), true);
+        com.rtshop.notice.Notice.send(p, Component.translatable(k == null ? "rtshop.trial.inside" : "rtshop.trial.inside." + job,
+                Component.translatable("rtshop.trial.master." + job), NEED_PARRIES).withStyle(ChatFormatting.GOLD), true);
         hud(p, s, level);
         return true;
     }
@@ -206,7 +254,7 @@ public final class TrialRoom {
         p.inventoryMenu.broadcastChanges();
     }
 
-    private static void mark(ItemStack s) {
+    static void mark(ItemStack s) {
         s.getOrCreateTag().putBoolean("rtshop_trial_gear", true);
         s.getOrCreateTag().putBoolean("Unbreakable", true);
     }
@@ -245,6 +293,8 @@ public final class TrialRoom {
         SESSIONS.remove(s.player);
         Entity m = master(server, s);
         if (m != null) m.discard();
+        TrialKind k = kind(s);
+        if (k != null) k.cleanup(level(server), s);
         ServerPlayer p = server.getPlayerList().getPlayer(s.player);
         if (p == null) p = testPlayers.get(s.player);
         if (p == null) return;   // 접속을 끊었다: 다음 접속 때 돌려준다
@@ -317,7 +367,21 @@ public final class TrialRoom {
     /** 문인가 (수련장의 앞 벽 가운데 두 칸). */
     private static boolean door(MinecraftServer server, Session s, BlockPos at) {
         BlockPos c = center(server, s.slot);
-        return at.getX() == c.getX() && at.getZ() == c.getZ() - R - 1 && at.getY() >= c.getY() + 1 && at.getY() <= c.getY() + 2;
+        TrialKind k = kind(s);
+        BlockPos d = k == null ? c.offset(0, 1, -R - 1) : k.door(c);
+        return at.getX() == d.getX() && at.getZ() == d.getZ() && at.getY() >= d.getY() && at.getY() <= d.getY() + 1;
+    }
+
+    /** 4.3.0 다른 직업의 시련관에 공통으로: 표식 · 이름 · 저장 · 세상에 넣기. */
+    private static Mob dress(ServerLevel level, Mob m, String job) {
+        if (m == null) return null;
+        m.setPersistenceRequired();
+        m.addTag(MASTER_TAG);
+        m.setCustomName(Component.translatable("rtshop.trial.master." + job));
+        m.setCustomNameVisible(true);
+        m.setSilent(false);
+        level.addFreshEntity(m);
+        return m;
     }
 
     /** 시련관의 칼: 보이기만 하고 공격력은 더하지 않는다 (빈 AttributeModifiers — 보통 공격은 SWING 그대로, 철 검이면 +5 가 붙어 큰 공격만큼 아팠다). */
@@ -388,7 +452,7 @@ public final class TrialRoom {
             finish(server, s, false, null);
             return;
         }
-        if (!(me instanceof WitherSkeleton m) || !m.isAlive()) {
+        if (!(me instanceof Mob m) || !m.isAlive()) {
             // 쓰러뜨린 것은 onDeath 가 먼저 끝낸다 — 여기는 사라진 것 (쓰러진 채면 튕겨내기 3번일 때만 이김)
             finish(server, s, s.parries >= NEED_PARRIES && me instanceof LivingEntity l && l.isDeadOrDying(), null);
             return;
@@ -399,6 +463,12 @@ public final class TrialRoom {
         }
         if (!(p instanceof FakePlayer) && (p.level() != level || p.distanceToSqr(m) > 40 * 40)) {
             finish(server, s, false, "rtshop.trial.left");
+            return;
+        }
+        TrialKind kind = kind(s);
+        if (kind != null) {
+            kind.tick(server, s, p, m, level, now);
+            if (!s.over && now % 5 == 0) hud(p, s, level);
             return;
         }
         int k = s.stage >= 2 ? 1 : 0;
@@ -487,13 +557,15 @@ public final class TrialRoom {
             o.addProperty("job", s.job);
             o.addProperty("stage", s.stage);
             o.addProperty("hp", me instanceof LivingEntity m ? m.getHealth() : 0);
-            o.addProperty("max", MASTER_HP[k]);
+            o.addProperty("max", me instanceof LivingEntity m2 ? m2.getMaxHealth() : MASTER_HP[k]);
             o.addProperty("parries", s.parries);
             o.addProperty("need", NEED_PARRIES);
             o.addProperty("phase", s.phase);
             o.addProperty("left", Math.max(0, s.phaseEnd - now));
             o.addProperty("windup", WINDUP[k]);
             o.addProperty("window", WINDOW[k]);
+            TrialKind kind = kind(s);
+            if (kind != null) kind.hud(s, o);
         }
         ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new StoryPacket(StoryPacket.TRIAL, o.toString()));
     }
@@ -521,11 +593,31 @@ public final class TrialRoom {
         MinecraftServer server = event.getEntity().getServer();
         if (onMaster != null && server != null) {
             Entity by = event.getSource().getEntity();
-            if (by != null && by.getUUID().equals(onMaster.player)) parry(server, onMaster);
+            TrialKind k = kind(onMaster);
+            if (k == null) {
+                if (by != null && by.getUUID().equals(onMaster.player)) parry(server, onMaster);
+                return;
+            }
+            ServerPlayer p = player(server, onMaster);
+            if (p != null && by == p && event.getEntity() instanceof Mob m && k.masterAttacked(server, onMaster, p, m, event.getSource(), now)) event.setCanceled(true);
+            else if (p != null && by != p && by != null && !(by instanceof ServerPlayer)) event.setCanceled(true);   // 시련관끼리 · 정령 · 구슬은 시련관을 다치게 하지 않음
             return;
         }
-        Session byMaster = ofMaster(event.getSource().getEntity());
-        if (byMaster != null && !bigHit && byMaster.phase != IDLE) event.setCanceled(true);
+        Entity src = event.getSource().getEntity();
+        Session byMaster = ofMaster(src);
+        if (byMaster == null && src != null && src.getTags().contains(TrialSorcerer.ADD_TAG) && event.getEntity() instanceof ServerPlayer tp) byMaster = of(tp);
+        if (byMaster == null) return;
+        TrialKind k = kind(byMaster);
+        if (k == null) {
+            if (!bigHit && byMaster.phase != IDLE) event.setCanceled(true);
+            return;
+        }
+        if (event.getEntity() instanceof ServerPlayer tp && byMaster.player.equals(tp.getUUID()) && k.playerAttacked(byMaster, tp, event.getSource())) event.setCanceled(true);
+    }
+
+    static ServerPlayer player(MinecraftServer server, Session s) {
+        ServerPlayer p = server.getPlayerList().getPlayer(s.player);
+        return p != null ? p : testPlayers.get(s.player);
     }
 
     /** 비틀거리는 시련관은 2배로 맞는다. */
@@ -539,9 +631,30 @@ public final class TrialRoom {
     }
 
     private static void onHurt$safe(LivingHurtEvent event) {
-        if (SESSIONS.isEmpty()) return;
+        if (SESSIONS.isEmpty() || event.getEntity().level().isClientSide()) return;
+        // 4.3.0 시련 주문 (소서러 시련의 지팡이): 피해는 주문이 정함 · 얼음 창은 느리게
+        TrialWandItem.Spell spell = TrialWandItem.spellOf(event.getSource());
+        if (spell != null) {
+            event.setAmount(spell.damage);
+            if (spell == TrialWandItem.Spell.ICE) event.getEntity().addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+        }
         Session s = ofMaster(event.getEntity());
-        if (s != null && s.phase == DAZED) event.setAmount(event.getAmount() * STAGGER_MUL);
+        MinecraftServer server = event.getEntity().getServer();
+        if (s != null && server != null) {
+            TrialKind k = kind(s);
+            if (k == null) {
+                if (s.phase == DAZED) event.setAmount(event.getAmount() * STAGGER_MUL);
+            } else {
+                ServerPlayer p = player(server, s);
+                if (p != null && event.getEntity() instanceof Mob m) event.setAmount(k.masterHurt(server, s, p, m, event.getSource(), event.getAmount(), now));
+            }
+            return;
+        }
+        if (event.getEntity() instanceof ServerPlayer p) {
+            Session mine = of(p);
+            TrialKind k = kind(mine);
+            if (k != null) event.setAmount(k.playerHurt(mine, p, event.getSource(), event.getAmount()));
+        }
     }
 
     /** 튕겨내기 3번 전에는 시련관이 쓰러지지 않는다 · 시련 중인 사람은 죽지 않고 진다. */
@@ -562,7 +675,9 @@ public final class TrialRoom {
             event.setAmount(Math.max(0, e.getHealth() - 1));
             MinecraftServer server = e.getServer();
             ServerPlayer p = server == null ? null : server.getPlayerList().getPlayer(s.player);
-            if (p != null) com.rtshop.notice.Notice.send(p, Component.translatable("rtshop.trial.need_parry", NEED_PARRIES - s.parries).withStyle(ChatFormatting.YELLOW), true);
+            if (p == null) p = testPlayers.get(s.player);
+            if (p != null) com.rtshop.notice.Notice.send(p, Component.translatable(kind(s) == null ? "rtshop.trial.need_parry" : "rtshop.trial.need." + s.job, NEED_PARRIES - s.parries)
+                    .withStyle(ChatFormatting.YELLOW), true);
             return;
         }
         if (e instanceof ServerPlayer p) {
@@ -571,6 +686,8 @@ public final class TrialRoom {
                 event.setCanceled(true);
                 p.setHealth(1F);
                 finish(p.server, mine, false, null);
+            } else if (mine != null && kind(mine) != null) {
+                kind(mine).playerDamaged(mine, p, event.getSource(), event.getAmount(), now);
             }
         }
     }
@@ -588,7 +705,19 @@ public final class TrialRoom {
         if (SESSIONS.isEmpty()) return;
         Session s = ofMaster(event.getEntity());
         MinecraftServer server = event.getEntity().getServer();
-        if (s != null && server != null) finish(server, s, s.parries >= NEED_PARRIES, null);
+        if (s != null && server != null) {
+            finish(server, s, s.parries >= NEED_PARRIES, null);
+            return;
+        }
+        // 4.3.0: 시련이 부른 몹 (소서러의 별빛 정령)
+        if (server != null && event.getEntity().getTags().contains(TrialSorcerer.ADD_TAG)) {
+            for (Session x : new ArrayList<>(SESSIONS.values())) {
+                if (!x.adds.contains(event.getEntity().getUUID())) continue;
+                ServerPlayer p = player(server, x);
+                TrialKind k = kind(x);
+                if (p != null && k != null) k.addDied(x, p, event.getEntity(), event.getSource());
+            }
+        }
     }
 
     /** 시련관은 아무것도 떨어뜨리지 않는다. */
@@ -602,7 +731,7 @@ public final class TrialRoom {
     }
 
     private static void onDrops$safe(LivingDropsEvent event) {
-        if (event.getEntity().getTags().contains(MASTER_TAG)) event.setCanceled(true);
+        if (event.getEntity().getTags().contains(MASTER_TAG) || event.getEntity().getTags().contains(TrialSorcerer.ADD_TAG)) event.setCanceled(true);
     }
 
     @SubscribeEvent
@@ -615,7 +744,7 @@ public final class TrialRoom {
     }
 
     private static void onXp$safe(LivingExperienceDropEvent event) {
-        if (event.getEntity().getTags().contains(MASTER_TAG)) event.setCanceled(true);
+        if (event.getEntity().getTags().contains(MASTER_TAG) || event.getEntity().getTags().contains(TrialSorcerer.ADD_TAG)) event.setCanceled(true);
     }
 
     /** 시련관의 칼은 시듦을 걸지 않는다 (위더 스켈레톤이지만). */
@@ -630,7 +759,25 @@ public final class TrialRoom {
 
     private static void onEffect$safe(MobEffectEvent.Applicable event) {
         if (SESSIONS.isEmpty() || !(event.getEntity() instanceof ServerPlayer p) || of(p) == null) return;
-        if (event.getEffectInstance().getEffect() == MobEffects.WITHER) event.setResult(Event.Result.DENY);
+        if (event.getEffectInstance().getEffect() == MobEffects.WITHER || event.getEffectInstance().getEffect() == MobEffects.LEVITATION) event.setResult(Event.Result.DENY);
+    }
+
+    /** 4.3.0 시련 주문이 블록에 닿으면 사라진다 (불꽃 화살이 불을 놓거나 마법 화살이 꽂혀 남지 않게). */
+    @SubscribeEvent
+    public static void onImpact(net.minecraftforge.event.entity.ProjectileImpactEvent event) {
+        try {
+            onImpact$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("TrialRoom.onImpact", rtshop$t);
+        }
+    }
+
+    private static void onImpact$safe(net.minecraftforge.event.entity.ProjectileImpactEvent event) {
+        if (event.getEntity().level().isClientSide() || TrialWandItem.spellOf(event.getEntity()) == null) return;
+        if (event.getRayTraceResult().getType() == net.minecraft.world.phys.HitResult.Type.BLOCK) {
+            event.setCanceled(true);
+            event.getEntity().discard();
+        }
     }
 
     /** 수련장의 문을 오른쪽 클릭하면 그만둔다. */
@@ -688,6 +835,8 @@ public final class TrialRoom {
         SESSIONS.remove(s.player);
         Entity m = master(p.server, s);
         if (m != null) m.discard();
+        TrialKind k = kind(s);
+        if (k != null) k.cleanup(level(p.server), s);   // 4.3.0: 별빛 정령 · 구슬도 치운다
     }
 
     /** 서버가 시련 중에 꺼져 저장된 옛 시련관은 불러올 때 지운다 (지금 시련의 것이 아니면 — 새로 세우는 것은 디스크에서 오지 않음). */
@@ -701,8 +850,16 @@ public final class TrialRoom {
     }
 
     private static void onJoin$safe(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
-        if (event.getLevel().isClientSide() || !event.loadedFromDisk() || !event.getEntity().getTags().contains(MASTER_TAG)) return;
-        if (ofMaster(event.getEntity()) == null) event.setCanceled(true);
+        if (event.getLevel().isClientSide() || !event.loadedFromDisk()) return;
+        Entity e = event.getEntity();
+        if (e.getTags().contains(MASTER_TAG)) {
+            if (ofMaster(e) == null) event.setCanceled(true);
+        } else if (e.getTags().contains(ADD_TAG)) {
+            // 4.3.0: 지금 시련이 부른 것이 아닌 별빛 정령 (서버가 시련 중에 꺼졌던 것)
+            boolean live = false;
+            for (Session s : SESSIONS.values()) if (s.adds.contains(e.getUUID())) live = true;
+            if (!live) event.setCanceled(true);
+        }
     }
 
     /** 시련 중에 나갔다 들어왔거나 서버가 꺼졌던 사람: 가방 · 자리를 돌려준다. */

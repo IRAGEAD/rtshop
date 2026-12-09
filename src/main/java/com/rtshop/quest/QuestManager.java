@@ -2281,7 +2281,7 @@ public final class QuestManager {
                 if (ob.type != QuestDef.Type.KILL || pg[i] >= ob.count) {
                     continue;
                 }
-                if (!ob.with.isEmpty() && (src == null || !QuestActs.withOk(p, src, ob.with))) {
+                if (!ob.with.isEmpty() && (src == null || !QuestActs.withOk(p, src, ob.with, victim))) {
                     continue;
                 }
                 if (ob.target.equals(id) || (ob.target.equals("*") && monster)) {
@@ -2697,6 +2697,7 @@ public final class QuestManager {
         }
         LivingEntity victim = event.getEntity();
         if (victim.getTags().contains(com.rtshop.growth.TrialRoom.MASTER_TAG)) return;   // 4.2.0: 시련관은 처치로 치지 않는다 (의뢰 · 토벌 · 기록 · 도감)
+        if (victim.getTags().contains(com.rtshop.growth.TrialRoom.ADD_TAG)) return;      // 4.3.0: 시련이 부른 별빛 정령도
         net.minecraft.server.MinecraftServer server = victim.getServer();
         if (server == null || victim instanceof ServerPlayer) {
             if (event.getSource().getEntity() instanceof ServerPlayer sp && victim != sp) onKill(sp, victim, event.getSource());

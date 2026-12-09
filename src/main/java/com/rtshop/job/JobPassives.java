@@ -31,7 +31,7 @@ public final class JobPassives {
     /** 이 공격에 쓴 무기 종류: 주문이면 magic, 투사체면 손에 든 발사 무기(없으면 활), 아니면 주 손 무기. */
     public static String attackType(ServerPlayer attacker, net.minecraft.world.damagesource.DamageSource source) {
         JobConfig cfg = JobConfig.get();
-        if (WeaponTypes.isMagic(source)) {
+        if (WeaponTypes.isMagic(source) || com.rtshop.growth.TrialWandItem.spellOf(source) != null) {   // 4.3.0: 소서러 시련의 주문도 주문 (손의 지팡이 · 화살 꼴로 깎지 않음)
             return WeaponTypes.MAGIC;
         }
         String main = cfg.weaponType(attacker.getMainHandItem());

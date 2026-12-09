@@ -1,0 +1,6 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "rtshop:item/trial_wand_ice"
+  }
+}

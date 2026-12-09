@@ -4873,4 +4873,131 @@ final class ClientSelfTest2 {
             waitTicks(5);
         });
     }
+
+    // 4.3.0: 파이터 · 가디언 · 헌터 · 소서러의 시련 (공허의 원형 투기장 — 사용자 12-09 낮 L · M · N · O) — 들어가면 그 시련의 표시 (갑옷 깨기 · 막기 · 맞히기 · 보호막 깨기),
+    // 사진 넷, 문으로 나오기 · 센티넬은 방패를 든 채 느려지지 않음
+    private static volatile String trial430 = "";
+    private static volatile String[] jobs430Before = {"", ""};
+    private static volatile boolean ch2Before430;
+    private static volatile String dim430Before = "";
+    private static volatile ItemStack off430Before = ItemStack.EMPTY;
+    private static final String[][] TRIALS_430 = {
+            {"warrior", "rtshop.trial.hud.breaks"}, {"tank", "rtshop.trial.hud.blocks"}, {"archer", "rtshop.trial.hud.hits"}, {"mage", "rtshop.trial.hud.shields"}};
+
+    private static void clearPromo430(net.minecraft.server.level.ServerPlayer sp) {
+        com.rtshop.quest.QuestData.Progress pr = com.rtshop.quest.QuestManager.progressOf(sp);
+        pr.flags.removeIf(f -> f.startsWith("promo"));
+        for (String j : com.rtshop.growth.Promotion.COMBAT) {
+            for (String st : new String[]{"1", "2a", "2b"}) {
+                pr.active.remove(com.rtshop.growth.Promotion.questId(j, st));
+                pr.completed.remove(com.rtshop.growth.Promotion.questId(j, st));
+            }
+        }
+        com.rtshop.quest.QuestData.get(sp.server).setDirty();
+    }
+
+    static {
+        add(mc -> {
+            mc.setScreen(null);
+            dim430Before = mc.level.dimension().location().toString();
+            onServer(mc, sp -> {
+                com.rtshop.job.JobData.Entry e = com.rtshop.job.Jobs.entry(sp);
+                jobs430Before = new String[]{e.combat, e.life};
+                ch2Before430 = com.rtshop.quest.QuestManager.hasFlag(sp, "story_ch2_done");
+                com.rtshop.growth.Promotion.trialAnywhereForTest = true;
+            });
+            waitTicks(5);
+        });
+        for (String[] t : TRIALS_430) {
+            String job = t[0], label = t[1];
+            add(mc -> {
+                onServer(mc, sp -> {
+                    job410(sp, "combat", job);
+                    clearPromo430(sp);
+                    com.rtshop.quest.QuestManager.setFlag(sp, "story_ch2_done", true);
+                    com.rtshop.growth.Promotion.Result took = com.rtshop.growth.Promotion.take(sp, job, "1");
+                    String id = com.rtshop.growth.Promotion.questId(job, "1");
+                    int[] pg = com.rtshop.quest.QuestManager.progressOf(sp, id);
+                    com.rtshop.quest.QuestDef q = com.rtshop.quest.QuestManager.loaded().quests.get(id);
+                    if (pg != null && q != null) pg[0] = q.objectives.get(0).count;
+                    net.minecraft.world.item.Item mat = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(
+                            new net.minecraft.resources.ResourceLocation(com.rtshop.growth.Promotion.materials(1).get(0)));
+                    sp.getInventory().add(new ItemStack(mat, 1));
+                    com.rtshop.growth.Promotion.Result in = com.rtshop.growth.Promotion.trial(sp, job);
+                    trial430 = took.code() + " / " + in.code();
+                });
+                waitTicks(60);
+            });
+            add(mc -> {
+                String dim = mc.level.dimension().location().toString();
+                boolean in = dim.equals("rtshop:memory") && TrialHud.on() && label.equals(TrialHud.labelForTest());
+                check("4.3.0 the " + job + "'s Trial Gate opens the Void Arena in the memory world, and the trial display counts its own skill (" + label + ")", in,
+                        dim + " · hud " + TrialHud.on() + " " + TrialHud.labelForTest() + " · " + trial430);
+                onServer(mc, sp -> {
+                    com.rtshop.growth.TrialRoom.Session s = com.rtshop.growth.TrialRoom.of(sp);
+                    net.minecraft.world.entity.LivingEntity m = s == null ? null : com.rtshop.growth.TrialRoom.masterForTest(sp.server, s);
+                    if (s != null) s.phaseEnd = com.rtshop.growth.TrialRoom.nowForTest() + 400;   // 사진을 찍는 동안 큰 행동 없이
+                    trial430 = s == null ? "no session" : "stage " + s.stage + " · master " + (m == null ? "-" : m.getType().getDescriptionId() + " " + m.getMaxHealth())
+                            + " · hand " + sp.getMainHandItem().getItem();
+                });
+                switch (job) {
+                    case "warrior" -> TrialHud.showKindForTest(job, label, 0, 0, 1, 4, -1F, -1F, -1);
+                    case "tank" -> TrialHud.showKindForTest(job, label, 1, 7, 1, -1, -1F, -1F, 1);
+                    case "archer" -> TrialHud.showKindForTest(job, label, 1, 9, 2, -1, -1F, -1F, -1);
+                    default -> TrialHud.showKindForTest(job, label, 0, 0, 1, -1, 0.55F, 0.42F, -1);
+                }
+                waitTicks(4);
+            });
+            add(mc -> {
+                shot(mc, "430_trial_" + job);
+                check("4.3.0 the " + job + " trial stands on the server with its master and trial gear", trial430.startsWith("stage 1") && !trial430.contains("master -"), trial430);
+                TrialHud.hideForTest();
+                onServer(mc, sp -> com.rtshop.growth.TrialRoom.leave(sp));
+                waitTicks(40);
+            });
+            add(mc -> {
+                String dim = mc.level.dimension().location().toString();
+                check("4.3.0 leaving the " + job + " trial brings the player back (display off)", dim.equals(dim430Before) && !TrialHud.on(), dim + " (was " + dim430Before + ") · hud " + TrialHud.on());
+                waitTicks(3);
+            });
+        }
+        // 센티넬 「강철 성벽」: 방패를 든 채 걸어도 느려지지 않음 (클라이언트가 입력을 5배로 — 바닐라가 뒤에 0.2배), 가디언은 그대로
+        add(mc -> {
+            onServer(mc, sp -> {
+                off430Before = sp.getOffhandItem().copy();
+                sp.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, new ItemStack(Items.SHIELD));
+            });
+            waitTicks(5);
+        });
+        add(mc -> {
+            String was = ClientGrowth.promo;
+            boolean shield = mc.player.getOffhandItem().is(Items.SHIELD);
+            mc.player.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
+            ClientGrowth.promo = PromoClient.SENTINEL;
+            int s0 = PromoClient.steadyForTest;
+            net.minecraft.client.player.Input a = new net.minecraft.client.player.Input();
+            a.forwardImpulse = 1F;
+            a.leftImpulse = 0.5F;
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.client.event.MovementInputUpdateEvent(mc.player, a));
+            ClientGrowth.promo = "tank.1";
+            net.minecraft.client.player.Input b = new net.minecraft.client.player.Input();
+            b.forwardImpulse = 1F;
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.client.event.MovementInputUpdateEvent(mc.player, b));
+            mc.player.stopUsingItem();
+            ClientGrowth.promo = was;
+            check("4.3.0 a Sentinel keeps full walking speed with a raised shield (the client lifts the input to undo the vanilla slowdown); a Guardian slows as usual",
+                    shield && PromoClient.steadyForTest == s0 + 1 && Math.abs(a.forwardImpulse - 5F) < 1e-4 && Math.abs(a.leftImpulse - 2.5F) < 1e-4 && Math.abs(b.forwardImpulse - 1F) < 1e-4,
+                    "shield " + shield + " · steady " + (PromoClient.steadyForTest - s0) + " · sentinel " + a.forwardImpulse + "/" + a.leftImpulse + " · guardian " + b.forwardImpulse);
+            onServer(mc, sp -> {
+                sp.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, off430Before);
+                clearPromo430(sp);
+                com.rtshop.quest.QuestManager.setFlag(sp, "story_ch2_done", ch2Before430);
+                com.rtshop.growth.Promotion.trialAnywhereForTest = false;
+                job410(sp, "combat", jobs430Before[0]);
+                job410(sp, "life", jobs430Before[1]);
+                com.rtshop.growth.Growth.sync(sp);
+            });
+            waitTicks(5);
+        });
+    }
 }

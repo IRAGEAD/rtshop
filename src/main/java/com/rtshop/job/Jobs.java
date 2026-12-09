@@ -379,6 +379,8 @@ public final class Jobs {
     /** 4.1.0 스킬 트리: 공격 속도 · 방어력. */
     private static final UUID GROWTH_ATTACK_SPEED = UUID.fromString("6f1d2a40-5b1e-4c7e-9d3a-1a2b3c4d5e0c");
     private static final UUID GROWTH_ARMOR = UUID.fromString("6f1d2a40-5b1e-4c7e-9d3a-1a2b3c4d5e0d");
+    /** 4.3.0 전직 (아크메이지 재사용 +10% · 세이지 −15%): Iron's 재사용 줄이기 (+ = 빨라짐). */
+    private static final UUID PROMO_COOLDOWN = UUID.fromString("6f1d2a40-5b1e-4c7e-9d3a-1a2b3c4d5e11");
     private static final Set<String> SPELL_SCHOOLS = Set.of("arcane", "fire", "frost", "healing", "lightning", "soul", "air");
 
     /** 지팡이를 들었는가 (주 손 · 다른 손). 3.84 (M-64): 들지 않고 쓰는 주문은 위력이 낮다 (SpellItems). */
@@ -458,6 +460,8 @@ public final class Jobs {
         }
         modifier(p, attribute("irons_spellbooks:cast_time_reduction"), NONMAGE_CAST, "non-mage", -slow, AttributeModifier.Operation.ADDITION);
         modifier(p, attribute("irons_spellbooks:cooldown_reduction"), NONMAGE_COOLDOWN, "non-mage", -slow, AttributeModifier.Operation.ADDITION);
+        modifier(p, attribute("irons_spellbooks:cooldown_reduction"), PROMO_COOLDOWN, "promotion", stat(p, "spellCooldown"), AttributeModifier.Operation.ADDITION);
+        com.rtshop.growth.Promotion.syncIfChanged(p);
         modifier(p, attribute("spell_power:haste"), NONMAGE_HASTE, "non-mage", haste, AttributeModifier.Operation.MULTIPLY_TOTAL);
         // 채굴 속도는 클라이언트도 알아야 블록이 빨리 깨진다
         // 지금 직업의 이름과 패시브 설명도 함께 보낸다 (가방 창의 직업 딱지)

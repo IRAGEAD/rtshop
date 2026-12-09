@@ -12,6 +12,14 @@ public final class ModItems {
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, RtShop.MODID);
 
+    /** 4.3.0 소서러 시련의 지팡이 셋 (시련 장비 — 시련 안에서만, 끝나면 사라짐). */
+    public static final RegistryObject<Item> TRIAL_WAND_ARCANE = ITEMS.register("trial_wand_arcane",
+            () -> new com.rtshop.growth.TrialWandItem(com.rtshop.growth.TrialWandItem.Spell.ARCANE, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> TRIAL_WAND_FIRE = ITEMS.register("trial_wand_fire",
+            () -> new com.rtshop.growth.TrialWandItem(com.rtshop.growth.TrialWandItem.Spell.FIRE, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> TRIAL_WAND_ICE = ITEMS.register("trial_wand_ice",
+            () -> new com.rtshop.growth.TrialWandItem(com.rtshop.growth.TrialWandItem.Spell.ICE, new Item.Properties().stacksTo(1)));
+
     /** Gold 수표: 우클릭하면 적힌 금액이 소지금에 들어온다. */
     public static final RegistryObject<Item> GOLD_CHECK = ITEMS.register("gold_check",
             () -> new CheckItem(new Item.Properties().stacksTo(1)));
