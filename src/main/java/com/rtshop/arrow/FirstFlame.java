@@ -475,8 +475,10 @@ public final class FirstFlame {
         }
         sl.sendParticles(ParticleTypes.FLAME, at.x, cy, at.z, 30, 0.5, 0.5, 0.5, 0.08);
         sl.sendParticles(ParticleTypes.LAVA, at.x, cy, at.z, 6, 0.4, 0.3, 0.4, 0);
-        later(sl, 5, (l, step) -> {
-            if (step % 2 == 0) ring(l, at, RIPPLE_RADIUS * (step / 2 + 1) / 3.0, step / 2);
+        ring(sl, at, RIPPLE_RADIUS / 3.0, 0);   // 첫 고리는 바로, 나머지 둘은 2틱 · 4틱 뒤
+        later(sl, 4, (l, step) -> {
+            if (step == 1) ring(l, at, RIPPLE_RADIUS * 2 / 3.0, 1);
+            if (step == 3) ring(l, at, RIPPLE_RADIUS, 2);
         });
         sl.playSound(null, at.x, at.y, at.z, ArrowSounds.FF_IMPACT.get(), SoundSource.PLAYERS, ArrowSounds.FF_IMPACT_VOL, 1.0F);
         impactsForTest++;
