@@ -274,7 +274,8 @@ public final class ShopLoader {
             "blacksmith+blacksmith_rough@1",   // 3.94.3 (SU-1): 장비 상인의 광물 칸에 Spelunkery 의 거친 진사 240 G · 거친 청금석 48 G (64개 납품 뒤 구매)
             "food+food_bnc@1",   // 3.94.10 (BC-1): Brewin' And Chewin' 의 술통 술을 「음료·주류」로 (술집 술처럼, 값은 재료 값 기준)
             "food+food_bnc@2",   // 3.94.13 (아래 줄 설명)
-            "blacksmith+blacksmith_arrows@1"};   // 4.0.0 (사용자 12-08 메모 46): 장비 상인의 효과 화살 열 가지 · 물약 화살 다섯 가지 (사 주지 않음, 장으로 잠금은 StoryGates)
+            "blacksmith+blacksmith_arrows@1",   // 4.0.0 (사용자 12-08 메모 46): 장비 상인의 효과 화살 열 가지 · 물약 화살 다섯 가지 (사 주지 않음, 장으로 잠금은 StoryGates)
+            "blacksmith+blacksmith_arrows@2"};   // 4.4.0 (사용자 12-09): 도탄 25 · 산탄 50 · 지뢰 55 · 로켓 추진 80 G (이미 있는 화살은 그대로)
     // 3.94.13 (BC-2, 사용자 12-04 11:36 "brewin' and chewin' 모드의 음식들이 상인들에게서 구매와 판매가 모두 막혀"): 술통에서 익히는 음식 · 퐁뒤 냄비 · 그 밖의 B&C 음식
 
     /** 한 번만 하는 상점 파일 고치기 (3.74.0 부터): 이름 → 할 일. 기록(added_shops.txt)에 이름이 없을 때 한 번. */
@@ -298,7 +299,9 @@ public final class ShopLoader {
             // 4.0.0 (사용자 12-08 14:35 「화살의 능력과 밸런스에 따라 값을 잘 조정해줘」): 분광 화살 50 → 15 G (빛나게만 하는 화살 — 효과 화살 값에 맞춤)
             "blacksmith:minecraft:spectral_arrow=50>15@1",
             // 4.1.2 (사용자 12-09 「폭 ±1.5칸 · 곁 35% · 35 G」 · 「보스는 무시하되 피해 절반」 — 화살비 60 G): 조준 자동 분열 · 무적을 무시하는 곁 화살 · 화살비
-            "blacksmith:rtshop:split_arrow=30>35@1", "blacksmith:rtshop:volley_arrow=50>60@1"};
+            "blacksmith:rtshop:split_arrow=30>35@1", "blacksmith:rtshop:volley_arrow=50>60@1",
+            // 4.4.0 (사용자 12-09 17:32 「화살비의 개수와 범위를 훨씬 늘리고 … 가격을 조정」 → 24발 · 반경 4.5 · 85 G)
+            "blacksmith:rtshop:volley_arrow=60>85@1"};
 
     /**
      * 설치된 상점 파일의 매입가(sellPrice) 고치기: "상점:품목=옛 값>새 값@판". 옛 기본값 그대로일 때만 (주인이 고친 값은 그대로).

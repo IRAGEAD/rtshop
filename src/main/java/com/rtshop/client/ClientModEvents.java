@@ -61,6 +61,14 @@ public final class ClientModEvents {
         event.registerEntityRenderer(com.rtshop.story.Companions.TYPE.get(), CompanionRenderer::new);
         event.registerEntityRenderer(com.rtshop.arrow.EffectArrows.EFFECT_ARROW.get(), EffectArrowRenderer::new);   // 4.0.0
         event.registerEntityRenderer(com.rtshop.arrow.EffectArrows.FIRST_FLAME_ARROW.get(), FirstFlameRenderer::new);   // 4.0.0 최초의 불꽃
+        event.registerEntityRenderer(com.rtshop.arrow.EffectArrows.ARROW_MINE.get(), MineRenderer::new);   // 4.4.0 지뢰
+        event.registerEntityRenderer(com.rtshop.arrow.EffectArrows.SCATTER_PELLET.get(), PelletRenderer::new);   // 4.4.0 산탄 한 알
+    }
+
+    /** 4.4.0: 사람 몸에 꽂힌 효과 화살의 색 띠. */
+    @SubscribeEvent
+    public static void onAddLayers(net.minecraftforge.client.event.EntityRenderersEvent.AddLayers event) {
+        ArrowLooks.addLayers(event);
     }
 
     @SubscribeEvent

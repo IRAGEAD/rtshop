@@ -52,7 +52,7 @@ public final class ArrowEvents {
     public static boolean multi(DamageSource src) {
         Entity d = src.getDirectEntity();
         return d instanceof AbstractArrow a && (a.getPersistentData().getBoolean(EffectArrows.SPLIT_CHILD)
-                || a.getPersistentData().getBoolean(ArrowClouds.VOLLEY_CHILD));
+                || a.getPersistentData().getBoolean(ArrowClouds.VOLLEY_CHILD) || a.getPersistentData().getBoolean(ScatterPellet.PELLET));
     }
 
     /** 보스 (파티 설정의 보스 · 투기장 보스 · 보스 태그). 플레이어는 아님. */
@@ -68,12 +68,27 @@ public final class ArrowEvents {
         if (src.getDirectEntity() instanceof EffectArrow ea && ea.kind() == ArrowKind.PIERCE) {
             amount = halfArmor(amount, (float) e.getArmorValue(), (float) e.getAttributeValue(Attributes.ARMOR_TOUGHNESS));
         }
+        // 4.4.0 로켓 추진: 빠를수록 방어를 덜 셈 (가장 빠를 때 25% 무시) · 보스에게는 × 0.75
+        if (src.getDirectEntity() instanceof EffectArrow ea && ea.kind() == ArrowKind.ROCKET && ea.rocketState() != EffectArrow.ROCKET_NONE && !ea.isChild()) {
+            double ignore = ArrowKind.ROCKET_ARMOR_IGNORE * ea.rocketNormNow();
+            if (ignore > 0) amount = armorScaled(amount, (float) e.getArmorValue(), (float) e.getAttributeValue(Attributes.ARMOR_TOUGHNESS), (float) (1 - ignore));
+            if (boss(e)) amount *= (float) ArrowKind.ROCKET_BOSS_MUL;
+        }
         if (EffectArrows.marked(e)) {
             MinecraftServer server = e.getServer();
             if (server != null && com.rtshop.pvp.Pvp.attackerOf(src, server) != null) amount *= (float) ArrowKind.MARK_MUL;
         }
         if (multi(src) && boss(e)) amount *= (float) ArrowKind.MULTI_BOSS_MUL;   // 4.1.2: 보스에게는 곁 화살 · 화살비 피해 절반
         if (amount != event.getAmount()) event.setAmount(amount);
+    }
+
+    /** 방어 · 방어 강도를 keep 배만 셀 때와 같은 결과가 되도록 방어 앞의 피해를 늘린다 (4.4.0 로켓 — 방어가 없으면 그대로). */
+    public static float armorScaled(float amount, float armor, float toughness, float keep) {
+        if (armor <= 0 || amount <= 0) return amount;
+        float full = CombatRules.getDamageAfterAbsorb(amount, armor, toughness);
+        float part = CombatRules.getDamageAfterAbsorb(amount, armor * keep, toughness * keep);
+        if (full <= 0.001F) return amount;
+        return amount * part / full;
     }
 
     /** 방어 · 방어 강도를 절반만 셀 때와 같은 결과가 되도록 방어 앞의 피해를 늘린다 (방어가 없으면 그대로). */

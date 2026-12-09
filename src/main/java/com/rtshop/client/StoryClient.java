@@ -57,6 +57,12 @@ public final class StoryClient {
             }
         } else if (kind == StoryPacket.ARROW) {
             com.rtshop.arrow.ArrowPick.clientKey = json == null ? "" : json;   // 4.0.0: 서버에 저장된 고른 화살 (접속할 때)
+        } else if (kind == StoryPacket.STUCK || kind == StoryPacket.DRAW) {
+            try {
+                ArrowLooks.receive(kind, json);   // 4.4.0: 사람 몸에 꽂힌 화살 · 남이 당기는 활의 화살
+            } catch (Exception e) {
+                com.rtshop.util.Safe.report("ArrowLooks.receive", e);
+            }
         } else if (kind == StoryPacket.PROMO) {
             try {
                 PromotionScreen.receive(json);   // 4.2.0: 전직 화면 (두 장의 카드)

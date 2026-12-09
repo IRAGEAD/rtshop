@@ -17,6 +17,10 @@
     "rtshop:blast_arrow",
     "rtshop:volley_arrow",
     "rtshop:storm_arrow",
+    "rtshop:rocket_arrow",
+    "rtshop:mine_arrow",
+    "rtshop:ricochet_arrow",
+    "rtshop:scatter_arrow",
     "rtshop:first_flame_arrow"
   ]
 }

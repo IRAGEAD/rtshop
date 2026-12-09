@@ -43,6 +43,9 @@ public final class ArrowClouds {
         Entity ownerRef;
         double baseDamage;
         int age;
+        /** 4.4.0 화살비: 한 발마다 떨어지는 때 (age) — 한 발씩 다른 때에. */
+        int[] drops;
+        long seed;
     }
 
     private static final List<Cloud> CLOUDS = new ArrayList<>();
@@ -57,6 +60,15 @@ public final class ArrowClouds {
         c.owner = owner == null ? null : owner.getUUID();
         c.ownerRef = owner;
         c.baseDamage = baseDamage;
+        if (kind == ArrowKind.VOLLEY) {
+            c.seed = level.getRandom().nextLong();
+            java.util.Random r = new java.util.Random(c.seed);
+            c.drops = new int[ArrowKind.VOLLEY_COUNT];
+            for (int i = 0; i < c.drops.length; i++) {
+                // 처음 한 발은 바로 (0.1초 뒤), 나머지는 1.5초 안에 흩어지게 — 앞쪽이 조금 더 빽빽 (빗발이 쏟아지다 잦아듦)
+                c.drops[i] = ArrowKind.VOLLEY_DELAY + (i == 0 ? 0 : (int) Math.round(ArrowKind.VOLLEY_WINDOW * Math.pow(r.nextDouble(), 1.2)));
+            }
+        }
         synchronized (CLOUDS) {
             CLOUDS.add(c);
         }
@@ -137,10 +149,10 @@ public final class ArrowClouds {
                     if (c.age >= ArrowKind.SMOKE_TICKS) done.add(c);
                 }
                 case VOLLEY -> {
-                    if (c.age >= ArrowKind.VOLLEY_DELAY) {
-                        rain(level, c, owner);
-                        done.add(c);
+                    for (int i = 0; i < c.drops.length; i++) {
+                        if (c.drops[i] == c.age) rain(level, c, owner, i);
                     }
+                    if (c.age >= ArrowKind.VOLLEY_DELAY + ArrowKind.VOLLEY_WINDOW) done.add(c);
                 }
                 default -> done.add(c);
             }
@@ -158,27 +170,33 @@ public final class ArrowClouds {
         return out;
     }
 
-    /** 화살비: 꽂힌 자리 위(10칸, 천장이 있으면 그 아래)에서 여섯 발이 반경 2.2 안으로 떨어짐. */
-    private static void rain(ServerLevel level, Cloud c, Entity owner) {
-        java.util.Random rng = new java.util.Random(c.at.hashCode() ^ c.age);
-        for (int i = 0; i < ArrowKind.VOLLEY_COUNT; i++) {
-            double a = Math.PI * 2 * (i + rng.nextDouble() * 0.6) / ArrowKind.VOLLEY_COUNT, r = ArrowKind.VOLLEY_RADIUS * (0.35 + 0.65 * rng.nextDouble());
-            double x = c.at.x + Math.cos(a) * r, z = c.at.z + Math.sin(a) * r;
-            double top = c.at.y + ArrowKind.VOLLEY_HEIGHT;
-            for (int y = (int) Math.floor(c.at.y) + 1; y <= (int) Math.floor(c.at.y + ArrowKind.VOLLEY_HEIGHT); y++) {
-                if (!level.getBlockState(BlockPos.containing(x, y, z)).getCollisionShape(level, BlockPos.containing(x, y, z)).isEmpty()) {
-                    top = Math.max(c.at.y + 0.5, y - 1.2);   // 천장 바로 밑 (맞은 자리보다 낮아지지는 않게)
-                    break;
-                }
+    /**
+     * 화살비의 한 발 (4.4.0): 반경 4.5 안의 고르게 흩어진 자리 (넓이로 고르게 — 반지름은 √) 로, 10 ~ 13칸 위 (천장이 있으면 그 아래) 에서 떨어짐.
+     * 화살비 그림의 화살 (EffectArrow.child — 효과 없음 · 줍지 못함), 한 발 피해 40% (무적 무시 · 보스 절반은 ArrowEvents).
+     */
+    private static void rain(ServerLevel level, Cloud c, Entity owner, int i) {
+        java.util.Random rng = new java.util.Random(c.seed * 31 + i * 7919L);
+        double a = Math.PI * 2 * rng.nextDouble(), r = ArrowKind.VOLLEY_RADIUS * Math.sqrt(0.02 + 0.98 * rng.nextDouble());
+        double x = c.at.x + Math.cos(a) * r, z = c.at.z + Math.sin(a) * r;
+        double high = ArrowKind.VOLLEY_HEIGHT + ArrowKind.VOLLEY_HEIGHT_JITTER * rng.nextDouble();
+        double top = c.at.y + high;
+        for (int y = (int) Math.floor(c.at.y) + 1; y <= (int) Math.floor(c.at.y + high); y++) {
+            if (!level.getBlockState(BlockPos.containing(x, y, z)).getCollisionShape(level, BlockPos.containing(x, y, z)).isEmpty()) {
+                top = Math.max(c.at.y + 0.5, y - 1.2);   // 천장 바로 밑 (맞은 자리보다 낮아지지는 않게)
+                break;
             }
-            Arrow ar = new Arrow(level, x, top, z);
-            ar.setOwner(owner);
-            ar.setDeltaMovement((rng.nextDouble() - 0.5) * 0.08, -1.7, (rng.nextDouble() - 0.5) * 0.08);
-            ar.setBaseDamage(c.baseDamage * ArrowKind.VOLLEY_DAMAGE);
-            ar.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
-            ar.getPersistentData().putBoolean(VOLLEY_CHILD, true);
-            level.addFreshEntity(ar);
         }
-        level.playSound(null, c.at.x, c.at.y + 4, c.at.z, net.minecraft.sounds.SoundEvents.ARROW_SHOOT, net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, 0.6F);
+        EffectArrow ar = EffectArrow.child(level, x, top, z, ArrowKind.VOLLEY, VOLLEY_CHILD);
+        ar.setOwner(owner);
+        ar.setDeltaMovement((rng.nextDouble() - 0.5) * 0.08, -1.7 - rng.nextDouble() * 0.2, (rng.nextDouble() - 0.5) * 0.08);
+        ar.setBaseDamage(c.baseDamage * ArrowKind.VOLLEY_DAMAGE);
+        level.addFreshEntity(ar);
+        if (i % 3 == 0) {
+            level.playSound(null, x, top, z, net.minecraft.sounds.SoundEvents.ARROW_SHOOT, net.minecraft.sounds.SoundSource.PLAYERS, 0.6F, 0.55F + rng.nextFloat() * 0.25F);
+        }
+        rainedForTest++;
     }
+
+    /** 시험용: 떨어진 화살비 수. */
+    public static volatile int rainedForTest;
 }

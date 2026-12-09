@@ -47,6 +47,11 @@ import java.util.UUID;
  */
 public class EffectArrow extends AbstractArrow {
     private static final EntityDataAccessor<Byte> KIND = SynchedEntityData.defineId(EffectArrow.class, EntityDataSerializers.BYTE);
+    /** 4.4.0 로켓 추진: 0 = 점화 안 함 (덜 당김 · 디스펜서 · 곁 화살), 1 = 점화 기다림, 2 = 타는 중, 3 = 다 탐. 화면 쪽 소리 · 불꽃이 봄. */
+    private static final EntityDataAccessor<Byte> ROCKET = SynchedEntityData.defineId(EffectArrow.class, EntityDataSerializers.BYTE);
+    /** 4.4.0 로켓 추진: 쏜 빠르기 (칸/틱) — 화면 쪽이 지금 빠르기와 견줘 「얼마나 빨라졌나」 를 셈. */
+    private static final EntityDataAccessor<Float> ROCKET_V0 = SynchedEntityData.defineId(EffectArrow.class, EntityDataSerializers.FLOAT);
+    public static final byte ROCKET_NONE = 0, ROCKET_ARMED = 1, ROCKET_BURNING = 2, ROCKET_SPENT = 3;
     /** 분열을 했는가 · 폭발/번개가 터졌는가 (한 번만). */
     private boolean split, burst;
     /** 분열 화살이 위아래로 퍼지는가 (바퀴에서 「분열 · 세로」를 고르고 쏜 것). */
@@ -56,6 +61,14 @@ public class EffectArrow extends AbstractArrow {
     /** 4.1.2 분열: 쏠 때 잰 조준점까지의 거리 (없으면 −1 — 예전처럼 1틱에 갈라짐) · 갈라질 거리 · 쏜 자리. */
     private double aimDist = -1, splitAt = -1;
     private Vec3 from;
+    /** 4.4.0 (사용자 12-09 16:08 「여러 화살들의 모습이 … 날아갈 때 제대로」): 분열 곁 화살 · 화살비 한 발 = 부모 화살의 그림으로 날아가되 효과는 없음. */
+    private boolean child;
+    /** 4.4.0 도탄: 남은 튕김. */
+    private int bounces;
+    /** 4.4.0 로켓 추진: 쏜 뒤의 틱 · 쏜 방향 · 쏜 빠르기 · 점화할 때의 빠르기. */
+    private int rocketTick;
+    private Vec3 rocketDir;
+    private double rocketV0, rocketIgnite;
 
     public EffectArrow(EntityType<? extends EffectArrow> type, Level level) {
         super(type, level);
@@ -116,12 +129,58 @@ public class EffectArrow extends AbstractArrow {
         entityData.set(KIND, (byte) k.ordinal());
         if (k == ArrowKind.FIRE) setSecondsOnFire(100);   // 불붙은 화살 (바닐라: 맞은 것을 5초 동안 태움, 물 · 비에서 꺼짐)
         if (k == ArrowKind.PIERCE) setPierceLevel(ArrowKind.PIERCE_LEVEL);
+        if (k == ArrowKind.RICOCHET) bounces = ArrowKind.RICOCHET_BOUNCES;
+    }
+
+    /** 4.4.0: 분열 곁 화살 · 화살비 한 발 (그 화살의 그림, 효과 없음 · 줍지 못함). */
+    public static EffectArrow child(Level level, double x, double y, double z, ArrowKind kind, String tag) {
+        EffectArrow a = new EffectArrow(level, x, y, z, kind);
+        a.child = true;
+        a.split = true;
+        a.burst = true;
+        a.bounces = 0;
+        a.setSecondsOnFire(0);
+        a.clearFire();
+        a.setPierceLevel((byte) 0);
+        a.pickup = Pickup.CREATIVE_ONLY;
+        a.getPersistentData().putBoolean(tag, true);
+        return a;
+    }
+
+    public boolean isChild() {
+        return child;
+    }
+
+    /** 꽂혀 있는가 (화면 쪽에서도 바닐라가 셈). */
+    public boolean stuck() {
+        return inGround;
+    }
+
+    public byte rocketState() {
+        return entityData.get(ROCKET);
+    }
+
+    public float rocketV0() {
+        return entityData.get(ROCKET_V0);
+    }
+
+    /** 로켓의 지금 빠르기 0 (점화할 때) ~ 1 (가장 빠를 때) — 소리 높이 · 피해 · 꿰뚫음이 따름. */
+    public static double rocketNorm(double speed, double v0) {
+        if (v0 <= 0.01) return 0;
+        double max = Math.min(ArrowKind.ROCKET_MAX_SPEED, v0 * ArrowKind.ROCKET_MAX_MUL), low = v0 * 0.9;
+        return Math.max(0, Math.min(1, (speed - low) / Math.max(0.01, max - low)));
+    }
+
+    public double rocketNormNow() {
+        return rocketNorm(getDeltaMovement().length(), rocketV0());
     }
 
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
         entityData.define(KIND, (byte) 0);
+        entityData.define(ROCKET, ROCKET_NONE);
+        entityData.define(ROCKET_V0, 0F);
     }
 
     public ArrowKind kind() {
@@ -130,25 +189,186 @@ public class EffectArrow extends AbstractArrow {
 
     @Override
     protected ItemStack getPickupItem() {
-        return new ItemStack(EffectArrows.item(kind()));
+        return child ? ItemStack.EMPTY : new ItemStack(EffectArrows.item(kind()));
     }
 
     // ------------------------------------------------------------------ 날아가는 동안
 
     @Override
     public void tick() {
+        if (!level().isClientSide && kind() == ArrowKind.ROCKET && !child) rocketBefore();
+        if (isRemoved()) return;
         super.tick();
         if (level().isClientSide) {
-            if (!inGround && tickCount % 2 == 0) trail();
+            if (kind() == ArrowKind.ROCKET) {
+                net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.rtshop.client.RocketClient.tick(this));
+            } else if (!inGround && tickCount % 2 == 0) {
+                trail();
+            }
             return;
         }
         if (!inGround) flight++;
+        if (child) return;
         if (kind() == ArrowKind.SPLIT && !split && !inGround && isAlive()
                 && (splitAt < 0 || from == null ? flight >= ArrowKind.SPLIT_AT_TICK : position().distanceTo(from) >= splitAt)) {
             split = true;
             doSplit();
         }
+        // 4.4.0 산탄: 쏘자마자 (첫 틱에) 여덟 알로 퍼짐
+        if (kind() == ArrowKind.SCATTER && !burst && isAlive()) {
+            burst = true;
+            scatter();
+        }
     }
+
+    // ------------------------------------------------------------------ 4.4.0 로켓 추진
+
+    /**
+     * 바닐라가 움직이기 전에 이번 틱의 빠르기를 정한다 (서버). 끝까지 당겨 쏜 것 (치명 화살) 만: 쏜 순간부터 중력 없이 쏜 방향 그대로, 0.5초 뒤 점화 →
+     * 1.5초에 걸쳐 쏜 빠르기의 4배까지 (천천히 붙다 빨라짐) → 점화 뒤 3초에 다 타서 보통 화살 (중력 · 공기). 날아가는 동안은 매 틱 자리 · 빠르기를 보내
+     * 화면 쪽이 화살을 놓치지 않게 (hasImpulse). 다음 자리가 서버가 움직이게 두는 곳 밖이면 「피식」 꺼져 사라짐 (공중에 멈춰 있지 않게).
+     */
+    private void rocketBefore() {
+        if (inGround) return;
+        byte st = entityData.get(ROCKET);
+        if (rocketTick == 0 && st == ROCKET_NONE) {
+            Vec3 v = getDeltaMovement();
+            double sp = v.length();
+            if (isCritArrow() && sp > 0.5) {
+                rocketDir = v.normalize();
+                rocketV0 = sp;
+                entityData.set(ROCKET_V0, (float) sp);
+                entityData.set(ROCKET, ROCKET_ARMED);
+                setNoGravity(true);
+                st = ROCKET_ARMED;
+            }
+        }
+        rocketTick++;
+        if (st == ROCKET_NONE || st == ROCKET_SPENT || rocketDir == null) return;
+        if (st == ROCKET_ARMED) {
+            if (rocketTick > ArrowKind.ROCKET_IGNITE) {
+                ignite();
+                st = ROCKET_BURNING;
+            } else {
+                setDeltaMovement(rocketDir.scale(getDeltaMovement().length()));
+            }
+        }
+        if (st == ROCKET_BURNING) {
+            int t = rocketTick - ArrowKind.ROCKET_IGNITE;
+            if (t > ArrowKind.ROCKET_BURN) {
+                burnOut(false);
+                return;
+            }
+            double max = Math.min(ArrowKind.ROCKET_MAX_SPEED, rocketV0 * ArrowKind.ROCKET_MAX_MUL);
+            double u = Math.min(1.0, t / (double) ArrowKind.ROCKET_RAMP);
+            double speed = rocketIgnite + (max - rocketIgnite) * (1 - (1 - u) * (1 - u));
+            setDeltaMovement(rocketDir.scale(speed));
+            double sn = rocketNorm(speed, rocketV0);
+            byte pierce = (byte) (sn >= ArrowKind.ROCKET_PIERCE_2 ? 2 : sn >= ArrowKind.ROCKET_PIERCE_1 ? 1 : 0);
+            if (getPierceLevel() < pierce) setPierceLevel(pierce);
+        }
+        if (level() instanceof ServerLevel sl && !sl.isPositionEntityTicking(BlockPos.containing(position().add(getDeltaMovement())))) {
+            fizzle(sl);
+            return;
+        }
+        hasImpulse = true;
+    }
+
+    private void ignite() {
+        entityData.set(ROCKET, ROCKET_BURNING);
+        rocketIgnite = Math.max(0.5, getDeltaMovement().length());
+        level().playSound(null, getX(), getY(), getZ(), ArrowSounds.ROCKET_IGNITE.get(), SoundSource.PLAYERS, (float) (ArrowKind.ROCKET_HEAR / 16.0), 1.0F);
+        if (level() instanceof ServerLevel sl) {
+            sl.sendParticles(ParticleTypes.FLASH, getX(), getY(), getZ(), 1, 0, 0, 0, 0);
+            sl.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY(), getZ(), 6, 0.15, 0.15, 0.15, 0.02);
+            sl.sendParticles(ParticleTypes.FLAME, getX(), getY(), getZ(), 10, 0.1, 0.1, 0.1, 0.06);
+        }
+        ignitedForTest++;
+    }
+
+    /** 다 탐: 그 뒤 보통 화살처럼 (중력 · 공기). 꽂혀서 꺼질 때는 남은 불을 뿜다 꺼지는 소리. */
+    private void burnOut(boolean stuckNow) {
+        entityData.set(ROCKET, ROCKET_SPENT);
+        setNoGravity(false);
+        if (stuckNow) {
+            level().playSound(null, getX(), getY(), getZ(), ArrowSounds.ROCKET_SPUTTER.get(), SoundSource.PLAYERS, (float) (ArrowKind.ROCKET_HIT_HEAR / 16.0), 1.0F);
+        } else {
+            level().playSound(null, getX(), getY(), getZ(), ArrowSounds.ROCKET_FIZZLE.get(), SoundSource.PLAYERS, (float) (ArrowKind.ROCKET_HIT_HEAR / 16.0), 1.0F);
+        }
+    }
+
+    /** 서버가 움직이게 두지 않는 곳에 닿음: 「피식」 꺼져 사라짐. */
+    private void fizzle(ServerLevel sl) {
+        sl.playSound(null, getX(), getY(), getZ(), ArrowSounds.ROCKET_FIZZLE.get(), SoundSource.PLAYERS, (float) (ArrowKind.ROCKET_HIT_HEAR / 16.0), 1.0F);
+        sl.sendParticles(ParticleTypes.SMOKE, getX(), getY(), getZ(), 8, 0.1, 0.1, 0.1, 0.02);
+        fizzledForTest++;
+        discard();
+    }
+
+    /** 로켓이 맞힌 것의 재질 (소리): 0 몸 · 1 나무 · 2 돌 · 3 쇠 · 4 흙 · 모래. */
+    static int material(Entity e) {
+        if (e instanceof net.minecraft.world.entity.animal.IronGolem || e instanceof net.minecraft.world.entity.monster.Shulker) return 3;
+        if (e instanceof net.minecraft.world.entity.monster.Slime) return 4;
+        return 0;
+    }
+
+    static int material(Level level, BlockPos pos, Entity by) {
+        BlockState st = level.getBlockState(pos);
+        String s = st.getSoundType(level, pos, by).getBreakSound().getLocation().getPath();
+        if (s.contains("wood") || s.contains("bamboo") || s.contains("ladder") || s.contains("scaffold") || s.contains("barrel") || s.contains("chiseled_bookshelf")) return 1;
+        if (s.contains("metal") || s.contains("anvil") || s.contains("copper") || s.contains("netherite") || s.contains("chain") || s.contains("lantern")
+                || s.contains("iron") || s.contains("lodestone")) return 3;
+        if (s.contains("grass") || s.contains("gravel") || s.contains("sand") || s.contains("snow") || s.contains("wool") || s.contains("dirt") || s.contains("mud")
+                || s.contains("moss") || s.contains("soul_s") || s.contains("slime") || s.contains("honey") || s.contains("crop") || s.contains("nylium")
+                || s.contains("fungus") || s.contains("roots") || s.contains("azalea") || s.contains("leaves") || s.contains("vine") || s.contains("wart")
+                || s.contains("froglight") == false && s.contains("sponge")) return 4;
+        return 2;
+    }
+
+    /** 로켓의 맞는 소리 (재질 · 빠르기) — 48칸, 멀리서 맞힌 쏜 사람에게는 작은 알림. */
+    private void rocketHitSound(Vec3 at, int material, double sn, boolean entityHit) {
+        level().playSound(null, at.x, at.y, at.z, ArrowSounds.hit(material, sn), SoundSource.PLAYERS, (float) (ArrowKind.ROCKET_HIT_HEAR / 16.0), 1.0F);
+        if (entityHit && getOwner() instanceof ServerPlayer sp && sp.position().distanceTo(at) > ArrowKind.ROCKET_CONFIRM_FAR) {
+            sp.playNotifySound(ArrowSounds.confirm(sn), SoundSource.PLAYERS, 0.7F, 1.0F);
+            confirmedForTest++;
+        }
+        lastRocketHitForTest = ArrowSounds.MATERIALS[material] + "_" + ArrowSounds.level(sn);
+    }
+
+    /** 시험용: 점화 · 꺼짐 · 알림 수와 마지막 맞는 소리 (재질_세기). */
+    public static volatile int ignitedForTest, fizzledForTest, confirmedForTest;
+    public static volatile String lastRocketHitForTest = "";
+
+    // ------------------------------------------------------------------ 4.4.0 산탄
+
+    /** 여덟 알을 12° 안으로 (가운데 한 알 + 둘레 일곱, 조금씩 흩어지게) · 한 알 피해 30% · 쏜 자리에 작은 연기 「퍽」. 화살은 사라짐. */
+    private void scatter() {
+        Vec3 v = getDeltaMovement();
+        double sp = v.length();
+        if (sp < 0.2 || !(level() instanceof ServerLevel sl)) {
+            discard();
+            return;
+        }
+        Vec3 dir = v.normalize();
+        Vec3 up = Math.abs(dir.y) > 0.95 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0);
+        Vec3 a = dir.cross(up).normalize(), b = dir.cross(a).normalize();
+        double half = Math.toRadians(ArrowKind.SCATTER_CONE / 2.0);
+        UUID volley = UUID.randomUUID();
+        for (int i = 0; i < ArrowKind.SCATTER_PELLETS; i++) {
+            double ang = i == 0 ? 0 : half * Math.sqrt(0.3 + 0.7 * random.nextDouble());
+            double rot = i == 0 ? 0 : Math.PI * 2 * (i - 1 + random.nextDouble() * 0.5) / (ArrowKind.SCATTER_PELLETS - 1);
+            Vec3 d = dir.scale(Math.cos(ang)).add(a.scale(Math.sin(ang) * Math.cos(rot))).add(b.scale(Math.sin(ang) * Math.sin(rot))).normalize();
+            ScatterPellet p = new ScatterPellet(sl, this, getOwner(), d.scale(sp), getBaseDamage() * ArrowKind.SCATTER_DAMAGE, volley);
+            sl.addFreshEntity(p);
+        }
+        sl.playSound(null, getX(), getY(), getZ(), ArrowSounds.SCATTER_SHOT.get(), SoundSource.PLAYERS, 1.5F, 1.0F);
+        sl.sendParticles(ParticleTypes.SMOKE, getX(), getY(), getZ(), 6, 0.1, 0.1, 0.1, 0.03);
+        sl.sendParticles(ParticleTypes.CRIT, getX(), getY(), getZ(), 6, 0.1, 0.1, 0.1, 0.3);
+        scatteredForTest++;
+        discard();
+    }
+
+    public static volatile int scatteredForTest;
 
     /**
      * 분열: 곁으로 두 발 (가로 = 좌우, 세로 = 위아래, 피해 SPLIT_SIDE_DAMAGE, 줍지 못함). 조준점이 있으면 남은 거리로 각도를 재어 그 자리에서 SPLIT_WIDTH 칸씩 벌어지게
@@ -159,13 +379,12 @@ public class EffectArrow extends AbstractArrow {
         if (v.lengthSqr() < 0.01) return;
         float ang = splitAngle(aimDist < 0 || from == null ? -1 : aimDist - position().distanceTo(from));
         for (int s : new int[]{-1, 1}) {
-            Arrow a = new Arrow(level(), getX(), getY(), getZ());
+            // 4.4.0: 곁 화살도 분열 화살의 그림으로 날아감 (효과 없음 · 줍지 못함)
+            EffectArrow a = child(level(), getX(), getY(), getZ(), ArrowKind.SPLIT, EffectArrows.SPLIT_CHILD);
             a.setOwner(getOwner());
             a.setDeltaMovement(vertical ? pitched(v, ang * s) : v.yRot((float) Math.toRadians(ang * s)));
             a.setBaseDamage(getBaseDamage() * ArrowKind.SPLIT_SIDE_DAMAGE);
             a.setCritArrow(isCritArrow());
-            a.pickup = Pickup.CREATIVE_ONLY;
-            a.getPersistentData().putBoolean(EffectArrows.SPLIT_CHILD, true);
             level().addFreshEntity(a);
         }
         level().playSound(null, getX(), getY(), getZ(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 0.5F, 1.6F);
@@ -206,6 +425,9 @@ public class EffectArrow extends AbstractArrow {
             case MARK -> new DustParticleOptions(new Vector3f(0.95F, 0.2F, 0.25F), 1.0F);
             case BLAST -> ParticleTypes.SMOKE;
             case STORM -> ParticleTypes.ELECTRIC_SPARK;
+            case ROCKET, SCATTER -> ParticleTypes.SMOKE;
+            case MINE -> new DustParticleOptions(new Vector3f(0.45F, 0.48F, 0.3F), 0.8F);
+            case RICOCHET -> new DustParticleOptions(new Vector3f(0.45F, 0.92F, 0.96F), 0.9F);
         };
         level().addParticle(p, getX(), getY(), getZ(), 0, 0, 0);
     }
@@ -217,16 +439,40 @@ public class EffectArrow extends AbstractArrow {
         ArrowKind k = kind();
         Entity target = r.getEntity();
         double keep = getBaseDamage();
+        if (child) {
+            super.onHitEntity(r);
+            if (!level().isClientSide && target instanceof Player pl && getPierceLevel() <= 0) StuckArrows.hit(pl, k);
+            return;
+        }
         if (k == ArrowKind.HOLY && target instanceof LivingEntity le && le.getMobType() == MobType.UNDEAD) {
             setBaseDamage(keep * ArrowKind.HOLY_MUL);
         }
         if (k == ArrowKind.DOUSE && target instanceof LivingEntity le && fireMob(le)) {
             setBaseDamage(keep * ArrowKind.DOUSE_MUL);
         }
+        // 4.4.0 로켓 추진: 피해 = 끝까지 당긴 보통 화살 × (1 ~ 2, 빠를수록) — 바닐라는 「빠르기 × 기본 피해」 라 지금 빠르기로 나눠 맞춤
+        boolean rocket = k == ArrowKind.ROCKET && entityData.get(ROCKET) != ROCKET_NONE && rocketV0 > 0.01;
+        double sn = 0;
+        if (rocket) {
+            double speed = Math.max(0.01, getDeltaMovement().length());
+            sn = rocketNorm(speed, rocketV0);
+            setBaseDamage(keep * rocketV0 * (1 + sn * (ArrowKind.ROCKET_DAMAGE_MAX - 1)) / speed);
+            setSilent(true);   // 바닐라의 「툭」 대신 로켓의 맞는 소리
+        }
         float before = target instanceof LivingEntity le ? le.getHealth() + le.getAbsorptionAmount() : 0;
         super.onHitEntity(r);
         setBaseDamage(keep);
+        if (rocket) setSilent(false);
         if (level().isClientSide) return;
+        if (rocket) {
+            Vec3 at = target.position().add(0, target.getBbHeight() * 0.6, 0);
+            rocketHitSound(at, material(target), sn, true);
+            if (level() instanceof ServerLevel sl) sl.sendParticles(ParticleTypes.CRIT, at.x, at.y, at.z, 10, 0.2, 0.2, 0.2, 0.4);
+            // 막혀서 튕겨 나왔으면 (방패 · 무적) 더 타지 않음 — 다시 앞으로 밀려 같은 것을 거듭 치지 않게
+            if (!isRemoved() && rocketDir != null && getDeltaMovement().dot(rocketDir) <= 0 && entityData.get(ROCKET) != ROCKET_SPENT) {
+                burnOut(false);
+            }
+        }
         if (k == ArrowKind.LEECH && target instanceof LivingEntity le && getOwner() instanceof LivingEntity shooter && shooter.isAlive()) {
             float dealt = Math.max(0, before - (le.isAlive() ? le.getHealth() + le.getAbsorptionAmount() : 0));
             float heal = Math.min(ArrowKind.LEECH_MAX, dealt * (float) ArrowKind.LEECH_SHARE * (le instanceof Player ? 0.5F : 1.0F));
@@ -243,6 +489,8 @@ public class EffectArrow extends AbstractArrow {
         } else if (k == ArrowKind.DOUSE) {
             douse(mid);
         }
+        // 4.4.0: 사람 몸에 꽂힌 화살의 그림 (StuckArrows 가 맞힌 종류를 기억)
+        if (target instanceof Player pl && getPierceLevel() <= 0) StuckArrows.hit(pl, k);
     }
 
     /** 불에 강한 몹 (물 화살이 더 셈): 불 면역 · 물에 약한 것(블레이즈 · 엔더맨 · 스트라이더 …). */
@@ -276,7 +524,7 @@ public class EffectArrow extends AbstractArrow {
     @Override
     protected void doPostHurtEffects(LivingEntity target) {
         super.doPostHurtEffects(target);
-        if (level().isClientSide) return;
+        if (level().isClientSide || child) return;
         boolean tough = EffectArrows.tough(target);
         switch (kind()) {
             case FROST -> {
@@ -317,9 +565,23 @@ public class EffectArrow extends AbstractArrow {
 
     @Override
     protected void onHitBlock(BlockHitResult r) {
-        super.onHitBlock(r);
-        if (level().isClientSide) return;
         ArrowKind k = kind();
+        if (!level().isClientSide && !child && k == ArrowKind.RICOCHET && bounces > 0 && getDeltaMovement().length() > ArrowKind.RICOCHET_MIN_SPEED) {
+            ricochet(r);
+            return;
+        }
+        byte rocket = k == ArrowKind.ROCKET ? entityData.get(ROCKET) : ROCKET_NONE;
+        double sn = rocket != ROCKET_NONE ? rocketNorm(getDeltaMovement().length(), rocketV0) : 0;
+        if (rocket != ROCKET_NONE) setSilent(true);
+        super.onHitBlock(r);
+        if (rocket != ROCKET_NONE) setSilent(false);
+        if (level().isClientSide || child) return;
+        if (rocket != ROCKET_NONE) {
+            rocketHitSound(r.getLocation(), material(level(), r.getBlockPos(), this), sn, false);
+            if (level() instanceof ServerLevel sl) sl.sendParticles(ParticleTypes.CRIT, r.getLocation().x, r.getLocation().y, r.getLocation().z, 8, 0.1, 0.1, 0.1, 0.3);
+            if (rocket == ROCKET_BURNING || rocket == ROCKET_ARMED) burnOut(rocket == ROCKET_BURNING);
+            setNoGravity(false);
+        }
         if (k == ArrowKind.BLAST || k == ArrowKind.STORM) {
             impact(r.getLocation(), null);
         } else if (k == ArrowKind.VENOM || k == ArrowKind.SMOKE || k == ArrowKind.VOLLEY) {
@@ -328,7 +590,83 @@ public class EffectArrow extends AbstractArrow {
             douse(r.getLocation());
         } else if (k == ArrowKind.TORCH) {
             placeTorch(r);
+        } else if (k == ArrowKind.MINE) {
+            placeMine(r);
         }
+    }
+
+    // ------------------------------------------------------------------ 4.4.0 도탄
+
+    /**
+     * 벽 · 바닥 · 천장에 닿으면 그 면에 비친 쪽으로 튕김 (빠르기 85%) — 맞은 자리에서 다시 날아감. 남은 튕김이 없으면 보통 화살처럼 꽂힘.
+     * 「땅!」 + 불똥, 튕긴 자리에 짧은 빛 줄 (어디서 꺾였는지 보이게).
+     */
+    private void ricochet(BlockHitResult r) {
+        Vec3 v = getDeltaMovement();
+        net.minecraft.core.Vec3i n = r.getDirection().getNormal();
+        Vec3 nn = new Vec3(n.getX(), n.getY(), n.getZ());
+        Vec3 out = v.subtract(nn.scale(2 * v.dot(nn))).scale(ArrowKind.RICOCHET_KEEP);
+        Vec3 at = r.getLocation().add(nn.scale(0.06));
+        setPos(at.x, at.y, at.z);
+        setDeltaMovement(out);
+        bounces--;
+        hasImpulse = true;
+        if (level() instanceof ServerLevel sl) {
+            sl.playSound(null, at.x, at.y, at.z, ArrowSounds.RICOCHET.get(), SoundSource.PLAYERS, 1.2F, 0.95F + random.nextFloat() * 0.1F);
+            sl.sendParticles(ParticleTypes.CRIT, at.x, at.y, at.z, 10, 0.05, 0.05, 0.05, 0.35);
+            sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 4, 0.05, 0.05, 0.05, 0.1);
+            Vec3 d = out.normalize();
+            for (int i = 1; i <= 6; i++) {
+                sl.sendParticles(new DustParticleOptions(new Vector3f(0.45F, 0.92F, 0.96F), 0.8F), at.x + d.x * i * 0.25, at.y + d.y * i * 0.25, at.z + d.z * i * 0.25,
+                        1, 0, 0, 0, 0);
+            }
+        }
+        bouncedForTest++;
+    }
+
+    public static volatile int bouncedForTest;
+
+    public int bouncesLeft() {
+        return bounces;
+    }
+
+    // ------------------------------------------------------------------ 4.4.0 지뢰
+
+    /**
+     * 맞은 자리에 지뢰를 묻는다: 바닥 (윗면) 이면 그 자리, 벽 · 천장이면 그 아래 4칸 안의 바닥. 바닥이 없으면 묻지 못하고 화살만 사라짐.
+     * 블록은 건드리지 않음 (지뢰는 엔티티). 「철컥」.
+     */
+    private void placeMine(BlockHitResult r) {
+        if (!(level() instanceof ServerLevel sl)) return;
+        Vec3 spot = mineSpot(sl, r);
+        if (spot != null) {
+            ArrowMine m = new ArrowMine(sl, spot, getOwner());
+            sl.addFreshEntity(m);
+            sl.playSound(null, spot.x, spot.y, spot.z, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.PLAYERS, 0.5F, 1.6F);
+            sl.sendParticles(ParticleTypes.POOF, spot.x, spot.y + 0.05, spot.z, 4, 0.15, 0.02, 0.15, 0.01);
+        }
+        discard();
+    }
+
+    /** 지뢰를 묻을 자리 (바닥 위 한가운데가 아닌, 맞은 자리 그대로의 x · z), 없으면 null. */
+    static Vec3 mineSpot(ServerLevel sl, BlockHitResult r) {
+        Vec3 hit = r.getLocation();
+        if (r.getDirection() == Direction.UP) {
+            BlockPos below = r.getBlockPos();
+            if (sl.getBlockState(below).isFaceSturdy(sl, below, Direction.UP) && sl.getBlockState(below.above()).getCollisionShape(sl, below.above()).isEmpty()) {
+                return new Vec3(hit.x, below.getY() + 1.0, hit.z);
+            }
+            return null;
+        }
+        net.minecraft.core.Vec3i n = r.getDirection().getNormal();
+        Vec3 from = hit.add(n.getX() * 0.3, n.getY() * 0.3, n.getZ() * 0.3);
+        BlockPos start = BlockPos.containing(from);
+        for (int dy = 0; dy <= ArrowKind.MINE_FLOOR_SEARCH; dy++) {
+            BlockPos air = start.below(dy), floor = air.below();
+            if (!sl.getBlockState(air).getCollisionShape(sl, air).isEmpty()) return null;
+            if (sl.getBlockState(floor).isFaceSturdy(sl, floor, Direction.UP)) return new Vec3(from.x, floor.getY() + 1.0, from.z);
+        }
+        return null;
     }
 
     private void burstFx(ParticleOptions p, Entity at, int n) {
@@ -362,7 +700,8 @@ public class EffectArrow extends AbstractArrow {
         Entity owner = getOwner();
         if (kind() == ArrowKind.BLAST) {
             sl.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, 2, 0.4, 0.3, 0.4, 0);
-            sl.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.7F, 1.4F);
+            // 4.4.0 (사용자 12-09 17:29 「폭발 화살 효과음의 거리도 늘려줘」): 16칸 → 64칸 (TNT 와 같은 넓이 — 소리 크기 4)
+            sl.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, ArrowKind.BLAST_SOUND_VOLUME, 1.4F);
             DamageSource src = damageSources().explosion(this, owner);
             hurtAround(sl, at, ArrowKind.BLAST_RADIUS, ArrowKind.BLAST_DAMAGE, src, direct, 0, true);
         } else {
@@ -428,6 +767,17 @@ public class EffectArrow extends AbstractArrow {
         tag.putByte("rtshop_kind", entityData.get(KIND));
         tag.putBoolean("rtshop_split", split);
         tag.putBoolean("rtshop_vertical", vertical);
+        tag.putBoolean("rtshop_child", child);
+        tag.putInt("rtshop_bounces", bounces);
+        tag.putByte("rtshop_rocket", entityData.get(ROCKET));
+        tag.putInt("rtshop_rocket_tick", rocketTick);
+        tag.putDouble("rtshop_rocket_v0", rocketV0);
+        tag.putDouble("rtshop_rocket_ign", rocketIgnite);
+        if (rocketDir != null) {
+            tag.putDouble("rtshop_rocket_dx", rocketDir.x);
+            tag.putDouble("rtshop_rocket_dy", rocketDir.y);
+            tag.putDouble("rtshop_rocket_dz", rocketDir.z);
+        }
         if (splitAt >= 0 && from != null) {
             tag.putDouble("rtshop_aim", aimDist);
             tag.putDouble("rtshop_split_at", splitAt);
@@ -443,6 +793,17 @@ public class EffectArrow extends AbstractArrow {
         entityData.set(KIND, tag.getByte("rtshop_kind"));
         split = tag.getBoolean("rtshop_split");
         vertical = tag.getBoolean("rtshop_vertical");
+        child = tag.getBoolean("rtshop_child");
+        bounces = tag.getInt("rtshop_bounces");
+        // 다시 불러온 로켓은 더 타지 않음 (다 탄 것으로 — 세계를 다시 켰을 때 공중에서 갑자기 날아가지 않게)
+        byte rs = tag.getByte("rtshop_rocket");
+        entityData.set(ROCKET, rs == ROCKET_NONE ? ROCKET_NONE : ROCKET_SPENT);
+        if (rs != ROCKET_NONE) setNoGravity(false);
+        rocketTick = tag.getInt("rtshop_rocket_tick");
+        rocketV0 = tag.getDouble("rtshop_rocket_v0");
+        entityData.set(ROCKET_V0, (float) rocketV0);
+        rocketIgnite = tag.getDouble("rtshop_rocket_ign");
+        if (tag.contains("rtshop_rocket_dx")) rocketDir = new Vec3(tag.getDouble("rtshop_rocket_dx"), tag.getDouble("rtshop_rocket_dy"), tag.getDouble("rtshop_rocket_dz"));
         if (tag.contains("rtshop_split_at")) {
             aimDist = tag.getDouble("rtshop_aim");
             splitAt = tag.getDouble("rtshop_split_at");

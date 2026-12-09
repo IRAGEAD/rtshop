@@ -66,5 +66,269 @@
         "volume": 0.5
       }
     ]
+  },
+  "arrow.rocket.flight_low": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_flight_low",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_flight_low"
+      }
+    ]
+  },
+  "arrow.rocket.flight_high": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_flight_high",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_flight_high"
+      }
+    ]
+  },
+  "arrow.rocket.fuse": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_fuse",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_fuse"
+      }
+    ]
+  },
+  "arrow.rocket.ignite": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_ignite",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_ignite"
+      }
+    ]
+  },
+  "arrow.rocket.passby": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_passby",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_passby"
+      }
+    ]
+  },
+  "arrow.rocket.hit_flesh_1": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_hit_flesh_1",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_hit_flesh_1a"
+      },
+      {
+        "name": "rtshop:arrow/rocket_hit_flesh_1b"
+      }
+    ]
+  },
+  "arrow.rocket.hit_flesh_2": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_hit_flesh_2",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_hit_flesh_2a"
+      },
+      {
+        "name": "rtshop:arrow/rocket_hit_flesh_2b"
+      }
+    ]
+  },
+  "arrow.rocket.hit_flesh_3": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_hit_flesh_3",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_hit_flesh_3a"
+      },
+      {
+        "name": "rtshop:arrow/rocket_hit_flesh_3b"
+      }
+    ]
+  },
+  "arrow.rocket.hit_wood_1": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_hit_wood_1",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_hit_wood_1a"
+      },
+      {
+        "name": "rtshop:arrow/rocket_hit_wood_1b"
+      }
+    ]
+  },
+  "arrow.rocket.hit_wood_2": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_hit_wood_2",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_hit_wood_2a"
+      },
+      {
+        "name": "rtshop:arrow/rocket_hit_wood_2b"
+      }
+    ]
+  },
+  "arrow.rocket.hit_wood_3": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_hit_wood_3",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_hit_wood_3a"
+      },
+      {
+        "name": "rtshop:arrow/rocket_hit_wood_3b"
+      }
+    ]
+  },
+  "arrow.rocket.hit_stone_1": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_hit_stone_1",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_hit_stone_1a"
+      },
+      {
+        "name": "rtshop:arrow/rocket_hit_stone_1b"
+      }
+    ]
+  },
+  "arrow.rocket.hit_stone_2": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_hit_stone_2",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_hit_stone_2a"
+      },
+      {
+        "name": "rtshop:arrow/rocket_hit_stone_2b"
+      }
+    ]
+  },
+  "arrow.rocket.hit_stone_3": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_hit_stone_3",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_hit_stone_3a"
+      },
+      {
+        "name": "rtshop:arrow/rocket_hit_stone_3b"
+      }
+    ]
+  },
+  "arrow.rocket.hit_metal_1": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_hit_metal_1",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_hit_metal_1a"
+      },
+      {
+        "name": "rtshop:arrow/rocket_hit_metal_1b"
+      }
+    ]
+  },
+  "arrow.rocket.hit_metal_2": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_hit_metal_2",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_hit_metal_2a"
+      },
+      {
+        "name": "rtshop:arrow/rocket_hit_metal_2b"
+      }
+    ]
+  },
+  "arrow.rocket.hit_metal_3": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_hit_metal_3",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_hit_metal_3a"
+      },
+      {
+        "name": "rtshop:arrow/rocket_hit_metal_3b"
+      }
+    ]
+  },
+  "arrow.rocket.hit_soft_1": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_hit_soft_1",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_hit_soft_1a"
+      },
+      {
+        "name": "rtshop:arrow/rocket_hit_soft_1b"
+      }
+    ]
+  },
+  "arrow.rocket.hit_soft_2": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_hit_soft_2",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_hit_soft_2a"
+      },
+      {
+        "name": "rtshop:arrow/rocket_hit_soft_2b"
+      }
+    ]
+  },
+  "arrow.rocket.hit_soft_3": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_hit_soft_3",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_hit_soft_3a"
+      },
+      {
+        "name": "rtshop:arrow/rocket_hit_soft_3b"
+      }
+    ]
+  },
+  "arrow.rocket.sputter": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_sputter",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_sputter"
+      }
+    ]
+  },
+  "arrow.rocket.fizzle": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_fizzle",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_fizzle"
+      }
+    ]
+  },
+  "arrow.rocket.confirm_1": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_confirm_1",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_confirm_1"
+      }
+    ]
+  },
+  "arrow.rocket.confirm_2": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_confirm_2",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_confirm_2"
+      }
+    ]
+  },
+  "arrow.rocket.confirm_3": {
+    "subtitle": "rtshop.subtitle.arrow_rocket_confirm_3",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/rocket_confirm_3"
+      }
+    ]
+  },
+  "arrow.ricochet.bounce": {
+    "subtitle": "rtshop.subtitle.arrow_ricochet_bounce",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/ricochet_a"
+      },
+      {
+        "name": "rtshop:arrow/ricochet_b"
+      }
+    ]
+  },
+  "arrow.scatter.shot": {
+    "subtitle": "rtshop.subtitle.arrow_scatter_shot",
+    "sounds": [
+      {
+        "name": "rtshop:arrow/scatter_shot"
+      }
+    ]
   }
 }

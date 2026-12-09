@@ -38,8 +38,16 @@ public final class EffectArrows {
 
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, RtShop.MODID);
     public static final RegistryObject<EntityType<EffectArrow>> EFFECT_ARROW = ENTITIES.register("effect_arrow",
-            () -> EntityType.Builder.<EffectArrow>of(EffectArrow::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20)
-                    .build(RtShop.MODID + ":effect_arrow"));
+            () -> EntityType.Builder.<EffectArrow>of(EffectArrow::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(6).updateInterval(20)
+                    .build(RtShop.MODID + ":effect_arrow"));   // 4.4.0: 64 → 96칸 (로켓의 날아가는 소리가 들리는 거리만큼 화면 쪽이 화살을 앎)
+    /** 4.4.0 지뢰 화살이 묻은 지뢰 (바닥의 납작한 엔티티). */
+    public static final RegistryObject<EntityType<ArrowMine>> ARROW_MINE = ENTITIES.register("arrow_mine",
+            () -> EntityType.Builder.<ArrowMine>of(ArrowMine::new, MobCategory.MISC).sized(0.6F, 0.1F).clientTrackingRange(4).updateInterval(20)
+                    .build(RtShop.MODID + ":arrow_mine"));
+    /** 4.4.0 산탄 화살의 한 알. */
+    public static final RegistryObject<EntityType<ScatterPellet>> SCATTER_PELLET = ENTITIES.register("scatter_pellet",
+            () -> EntityType.Builder.<ScatterPellet>of(ScatterPellet::new, MobCategory.MISC).sized(0.2F, 0.2F).clientTrackingRange(4).updateInterval(20)
+                    .build(RtShop.MODID + ":scatter_pellet"));
     /** 4.0.0 최초의 불꽃 (숨은 이야기 「최초의 불꽃」으로 한 사람에 한 발 — FirstFlame). */
     public static final RegistryObject<EntityType<FirstFlameArrow>> FIRST_FLAME_ARROW = ENTITIES.register("first_flame_arrow",
             () -> EntityType.Builder.<FirstFlameArrow>of(FirstFlameArrow::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(2)
