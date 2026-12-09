@@ -52,7 +52,8 @@ public final class FirstFlameFx {
         return TIP_VX / (HAND_TAN * Math.max(0.5, aspect)) - (2 - stage) * TIP_STAGE_DX;
     }
     private static volatile boolean tipRight = true;
-    private static volatile long tipUntil;
+    /** 화살촉의 빛을 마지막으로 정한 틱 (내 플레이어의 tickCount) — 화면이 느려도 (그림 한 장에 0.1초 넘게) 당기는 동안은 그리도록 시계가 아닌 틱으로 셈. */
+    private static volatile int tipTick = -1000;
     public static volatile int tipDrawnForTest, drawSoundsForTest;
     /** 점검용: 1인칭 연출 수 · 마지막 불티 자리 (눈에서). */
     public static volatile int firstPersonFxForTest;
@@ -88,10 +89,11 @@ public final class FirstFlameFx {
 
     /**
      * 4.4.1 「라 · 빛나는 화살촉」: 화살촉 자리에 흰 금빛 둥근 빛 (당긴 만큼 커짐 — 화살촉보다 조금 큰 만큼만), 다 당기면 작은 네 갈래 빛이 깜빡임.
-     * 빛은 더해서 그림 (어두운 곳은 그대로). 당기기를 멈추면 0.12초 안에 사라짐.
+     * 빛은 더해서 그림 (어두운 곳은 그대로). 당기기를 멈추면 곧바로 사라짐.
      */
     static void renderTip(GuiGraphics g, int sw, int sh) {
-        if (Util.getMillis() > tipUntil || sw <= 0 || sh <= 0) return;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || !mc.player.isUsingItem() || mc.player.tickCount < tipTick || mc.player.tickCount - tipTick > 2 || sw <= 0 || sh <= 0) return;
         float pw = Math.max(0F, Math.min(1F, tipPower));
         double aspect = sw / (double) sh;
         float cx = sw / 2F + (tipRight ? 1 : -1) * (float) tipFracX(aspect, tipStage) * sw / 2F, cy = sh / 2F + (float) (TIP_VY / HAND_TAN) * sh / 2F;
@@ -176,7 +178,7 @@ public final class FirstFlameFx {
             lastTipForTest = tip.subtract(p.getEyePosition(1F));
             tipPower = power;
             tipRight = right;
-            tipUntil = Util.getMillis() + 120;
+            tipTick = p.tickCount;
             firstPersonFxForTest++;
         } else {
             // 활 끝 (눈 앞 · 쥔 손 쪽) 에 불티가 모인다 (3인칭)
