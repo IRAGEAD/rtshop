@@ -209,10 +209,10 @@ final class Test430 {
         return z;
     }
 
-    /** 세상에 세운 몹 (둘레 피해를 볼 때). */
+    /** 세상에 세운 몹 (둘레 피해를 볼 때 — 높이 300, 떨어지지 않게). */
     private static Zombie placed(ServerLevel level, double x, double z, List<Entity> spawned) {
         Zombie m = EntityType.ZOMBIE.create(level);
-        m.moveTo(x, Y, z, 0, 0);
+        m.moveTo(x, 300, z, 0, 0);
         m.setNoAi(true);
         m.setNoGravity(true);
         m.setSilent(true);
@@ -697,6 +697,7 @@ final class Test430 {
         int blocks = h1 == null ? -1 : h1[0];
         FakePlayer t2 = player(server, level, "t430_c_t2a", "tank");
         take(t2, "tank", "2a");
+        t2.setHealth(t2.getMaxHealth());   // 가디언의 최대 체력 +2 가 든 뒤에 가득 (첫 판은 체력이 그대로라 「다친 채」로 셈)
         int[] h2 = QuestManager.progressOf(t2, Promotion.questId("tank", "2a"));
         PromoSkills.onShieldBlock(new ShieldBlockEvent(t2, z.damageSources().mobAttack(z), 4F));
         int whole = h2 == null ? -1 : h2[0];
@@ -816,7 +817,10 @@ final class Test430 {
         FakePlayer d = player(server, level, "t430_destroy", "warrior");
         promote(d, "warrior", "2b");
         List<Entity> spawned = new ArrayList<>();
-        Zombie victim = placed(level, X + 3.5, Z + 3.5, spawned), side = placed(level, X + 4.7, Z + 3.5, spawned), away = placed(level, X + 9.5, Z + 3.5, spawned);
+        // 늘 실려 있는 처음 자리의 청크에 세운다 (이 틱에 막 실은 청크의 몹은 아직 둘레 찾기에 「보이지」 않음 — 첫 판)
+        BlockPos sp = level.getSharedSpawnPos();
+        double bx = sp.getX() - 19.5, bz = sp.getZ() - 19.5;
+        Zombie victim = placed(level, bx, bz, spawned), side = placed(level, bx + 1.2, bz, spawned), away = placed(level, bx + 6, bz, spawned);
         int sp0 = PromoSkills.splashesForTest;
         float sideHp = side.getHealth(), awayHp = away.getHealth();
         strike(d, victim, 10F);
