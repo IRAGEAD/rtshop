@@ -359,6 +359,8 @@ public final class Codex {
     /** 마주쳤다. 새로 적었으면 true. */
     public static boolean meet(ServerPlayer p, LivingEntity e) {
         if (!real(p)) return false;
+        // 4.3.1: 직업 시련의 시련관 · 별빛 정령은 도감에 적지 않는다 (시련 방에 들어서자마자 「철 골렘의 모습을 적었습니다」가 위 표시를 가림)
+        if (e.getTags().contains(com.rtshop.growth.TrialRoom.MASTER_TAG) || e.getTags().contains(com.rtshop.growth.TrialRoom.ADD_TAG)) return false;
         String id = id(e.getType());
         if (!mobs().containsKey(id)) return false;
         Rec r = rec(p);
