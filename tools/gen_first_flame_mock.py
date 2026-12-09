@@ -189,12 +189,14 @@ def ring_ground(fx, x, gy, r, pal, rng, rings=(1.0, 0.62), a=0.9):
 
 def brand_phoenix(fx, x, y, rng):
     pal = PALETTE['phoenix']
-    for i in range(40):    # 가슴에 불 깃털 무늬
-        t = i / 40
-        fx.dot(x + math.sin(t * math.pi) * 6 - 3, y - t * 16, grad(pal, 0.2 + t * 0.4), 0.55, 1.6)
-    fx.line(x, y + 2, x, y - 18, (255, 236, 180), 0.5, 1.4)
-    for i in range(50):
-        fx.dot(x + rng.normal(0, 8), y - rng.random() * 30, grad(pal, 0.2 + rng.random() * 0.7), 0.6 + rng.random(), 0.5)
+    for side in (-1, 1):   # 가슴에 불 깃털 무늬 (깃대 + 양쪽 깃)
+        for i in range(60):
+            t = i / 60
+            fx.dot(x + side * math.sin(t * math.pi) * 11, y + 8 - t * 34, grad(pal, 0.15 + t * 0.45), 0.9, 2.4)
+    fx.line(x, y + 10, x, y - 28, (255, 240, 200), 0.8, 2.6)
+    for i in range(140):   # 몸을 타고 오르는 불꽃
+        u = rng.random()
+        fx.dot(x + rng.normal(0, 16), y + 30 - u * 70, grad(pal, 0.1 + u * 0.8), 0.8 + rng.random() * 1.4, 0.55)
 
 
 def return_phoenix(fx, x0, y0, x1, y1, rng):
@@ -252,16 +254,16 @@ def impact_sun(fx, x, gy, rng):
 
 def brand_sun(fx, x, y, rng):
     pal = PALETTE['sun']
-    hy = y - 30   # 머리 위의 작은 해 + 내리쬐는 빛
-    fx.dot(x, hy, (255, 236, 170), 6, 0.9)
-    fx.dot(x, hy, (255, 255, 240), 2, 2.0)
-    for k in range(8):
-        a = k * math.pi / 4
-        fx.line(x + math.cos(a) * 3, hy + math.sin(a) * 3, x + math.cos(a) * 8, hy + math.sin(a) * 8, (255, 220, 140), 0.35, 0.8)
-    for i in range(5):
-        fx.line(x - 6 + i * 3, hy + 6, x - 8 + i * 4, y + 6, (255, 210, 120), 0.6, 0.35)
-    for i in range(40):
-        fx.dot(x + rng.normal(0, 7), y - rng.random() * 24, grad(pal, 0.3 + rng.random() * 0.6), 0.5, 0.6)
+    hy = y - 66   # 머리 위의 작은 해 + 내리쬐는 빛
+    fx.dot(x, hy, (255, 236, 170), 12, 1.0)
+    fx.dot(x, hy, (255, 255, 240), 4, 2.4)
+    for k in range(12):
+        a = k * math.pi / 6
+        fx.line(x + math.cos(a) * 6, hy + math.sin(a) * 6, x + math.cos(a) * 17, hy + math.sin(a) * 17, (255, 220, 140), 0.5, 1.4)
+    for i in range(7):   # 내리쬐는 빛줄기
+        fx.line(x - 9 + i * 3, hy + 10, x - 22 + i * 7.3, y + 40, (255, 214, 130), 1.2, 0.55)
+    for i in range(70):
+        fx.dot(x + rng.normal(0, 14), y + 30 - rng.random() * 60, grad(pal, 0.3 + rng.random() * 0.6), 0.6, 0.9)
 
 
 def return_sun(fx, x0, y0, x1, y1, rng):
@@ -280,10 +282,12 @@ def return_sun(fx, x0, y0, x1, y1, rng):
 def glyph(fx, cx, cy, r, col, a=1.0, seed=0):
     """작은 문양 (원 + 꺾인 선 셋)."""
     g = np.random.default_rng(seed)
-    fx.ellipse(cx, cy, r, r, col, 0.35, a * 1.2, step=0.4)
+    w = max(0.35, r * 0.05)
+    k_ = max(1.0, r / 4.0)
+    fx.ellipse(cx, cy, r, r, col, w, a * 1.2 * k_, step=0.4)
     for k in range(3):
         a0 = g.random() * math.pi * 2
-        fx.line(cx + math.cos(a0) * r * 0.8, cy + math.sin(a0) * r * 0.8, cx + math.cos(a0 + 2.2) * r * 0.3, cy + math.sin(a0 + 2.2) * r * 0.3, col, 0.3, a)
+        fx.line(cx + math.cos(a0) * r * 0.8, cy + math.sin(a0) * r * 0.8, cx + math.cos(a0 + 2.2) * r * 0.3, cy + math.sin(a0 + 2.2) * r * 0.3, col, w, a * k_)
 
 
 def flight_rune(fx, x, y, rng):
@@ -296,18 +300,18 @@ def flight_rune(fx, x, y, rng):
         fx.dot(x - t * 120, y - t * 16 + rng.normal(0, 5), (160, 150, 140), 0.4, 0.5)   # 재
     for k in range(3):     # 둘레를 도는 문양 셋
         a = k * 2.1 + 0.5
-        glyph(fx, x - 6 + math.cos(a) * 12, y + math.sin(a) * 12, 3.2, (255, 210, 120), 1.3, seed=k + 3)
+        glyph(fx, x - 6 + math.cos(a) * 14, y + math.sin(a) * 14, 5.0, (255, 210, 120), 2.6, seed=k + 3)
     arrow_sprite(fx, x, y, 0, 6)
 
 
 def impact_rune(fx, x, gy, rng):
     pal = PALETTE['rune']
     for k, f in enumerate((1.0, 0.8)):   # 땅의 문양 원 (3칸)
-        fx.ellipse(x, gy, 54 * f, 54 * f * 0.24, (255, 190, 100), 0.5, 2.2)
+        fx.ellipse(x, gy, 54 * f, 54 * f * 0.24, (255, 190, 100), 0.8, 6.0)
     for k in range(12):    # 원 둘레의 문양
         a = k * math.pi / 6
         px, py = x + math.cos(a) * 54 * 0.9, gy + math.sin(a) * 54 * 0.9 * 0.24
-        glyph(fx, px, py, 2.2, (255, 200, 120), 1.0, seed=k + 10)
+        glyph(fx, px, py, 3.6, (255, 200, 120), 2.6, seed=k + 10)
     for k in range(6):     # 별꼴 선
         a0, a1 = k * math.pi / 3, k * math.pi / 3 + math.pi * 2 / 3
         fx.line(x + math.cos(a0) * 43, gy + math.sin(a0) * 43 * 0.24, x + math.cos(a1) * 43, gy + math.sin(a1) * 43 * 0.24, (255, 170, 90), 0.4, 1.0)
@@ -320,11 +324,12 @@ def impact_rune(fx, x, gy, rng):
 
 
 def brand_rune(fx, x, y, rng):
-    glyph(fx, x, y - 14, 6, (255, 210, 120), 2.0, seed=31)
-    glyph(fx, x, y - 14, 3, (255, 240, 200), 1.6, seed=32)
+    glyph(fx, x, y + 4, 16, (255, 210, 120), 3.4, seed=31)
+    glyph(fx, x, y + 4, 8, (255, 240, 200), 2.8, seed=32)
+    fx.ellipse(x, y + 4, 21, 21, (255, 170, 90), 0.5, 2.0, step=0.4)
     pal = PALETTE['rune']
-    for i in range(40):
-        fx.dot(x + rng.normal(0, 6), y - rng.random() * 26, grad(pal, 0.2 + rng.random() * 0.7), 0.6, 0.5)
+    for i in range(90):
+        fx.dot(x + rng.normal(0, 14), y + 30 - rng.random() * 64, grad(pal, 0.2 + rng.random() * 0.7), 0.7, 0.6)
 
 
 def return_rune(fx, x0, y0, x1, y1, rng):
