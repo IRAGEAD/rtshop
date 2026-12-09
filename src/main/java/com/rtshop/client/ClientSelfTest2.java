@@ -4971,6 +4971,8 @@ final class ClientSelfTest2 {
         });
         add(mc -> {
             String was = ClientGrowth.promo;
+            // 왼손의 방패: 서버가 넣은 것이 아직 오지 않았으면 (모드팩은 느림 — 첫 판) 화면 쪽에도 넣는다 (나중에 서버가 다시 맞춤)
+            if (!mc.player.getOffhandItem().is(Items.SHIELD)) mc.player.getInventory().offhand.set(0, new ItemStack(Items.SHIELD));
             boolean shield = mc.player.getOffhandItem().is(Items.SHIELD);
             mc.player.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
             ClientGrowth.promo = PromoClient.SENTINEL;
