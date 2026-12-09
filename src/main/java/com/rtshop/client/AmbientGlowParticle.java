@@ -37,7 +37,7 @@ public class AmbientGlowParticle extends TextureSheetParticle {
             case FIREFLY -> {
                 lifetime = 100 + random.nextInt(100);
                 friction = 0.94F;
-                size0 = 0.075F + random.nextFloat() * 0.05F;
+                size0 = 0.1F + random.nextFloat() * 0.05F;
                 r0 = 0.72F + random.nextFloat() * 0.12F;
                 g0 = 1.0F;
                 b0 = 0.28F + random.nextFloat() * 0.12F;
@@ -93,7 +93,7 @@ public class AmbientGlowParticle extends TextureSheetParticle {
                 }
                 float blink = Mth.sin(age * 0.11F + phase);
                 blink = blink > 0 ? blink * blink : 0F;
-                alpha = edge(t, 0.1F) * (0.12F + 0.88F * blink);
+                alpha = edge(t, 0.1F) * (0.25F + 0.75F * blink);
                 quadSize = size0 * (0.8F + 0.35F * blink);
             }
             case EMBER -> {

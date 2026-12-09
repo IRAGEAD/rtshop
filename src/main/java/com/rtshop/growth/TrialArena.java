@@ -682,6 +682,15 @@ public final class TrialArena {
             b.deco(x, 8, z, st(Blocks.AMETHYST_CLUSTER).setValue(BlockStateProperties.FACING, Direction.UP));
             for (Direction d : Direction.Plane.HORIZONTAL) b.deco(x + d.getStepX(), 7, z + d.getStepZ(), st(Blocks.LARGE_AMETHYST_BUD).setValue(BlockStateProperties.FACING, d));
         }
+        // 북쪽 문 뒤의 들어오는 아치 (구리 기둥 둘 · 자수정 머릿돌 · 넋 등불) — 기둥 다섯이 비워 둔 북쪽 자리
+        BlockState cu = st(Blocks.WAXED_OXIDIZED_CUT_COPPER);
+        for (int y = 1; y <= 5; y++) {
+            b.deco(-2, y, -14, cu);
+            b.deco(2, y, -14, cu);
+        }
+        for (int x = -2; x <= 2; x++) b.deco(x, 6, -14, x == 0 ? st(Blocks.AMETHYST_BLOCK) : pol);
+        b.deco(0, 7, -14, st(Blocks.AMETHYST_CLUSTER).setValue(BlockStateProperties.FACING, Direction.UP));
+        b.deco(0, 5, -14, st(Blocks.SOUL_LANTERN).setValue(BlockStateProperties.HANGING, true));
         telescope(b);
     }
 
@@ -726,9 +735,9 @@ public final class TrialArena {
                     Frame f = frame(FURNACES[rnd.nextInt(FURNACES.length)], FURNACE_R);
                     emit(level, c, theme, TrialFx.EMBER.get(), f.x() + f.fwd().getStepX() * 0.62, 1.3 + rnd.nextDouble() * 1.2, f.z() + f.fwd().getStepZ() * 0.62);
                 }
-                if (now % 9 == 0) {
+                if (now % 5 == 0) {
                     double a = rnd.nextDouble() * Math.PI * 2, r = 10 + rnd.nextDouble() * 3;
-                    emit(level, c, theme, TrialFx.EMBER.get(), Math.cos(a) * r, 3 + rnd.nextDouble() * 4, Math.sin(a) * r);
+                    emit(level, c, theme, TrialFx.EMBER.get(), Math.cos(a) * r, 3 + rnd.nextDouble() * 6, Math.sin(a) * r);
                 }
             }
             case FOREST -> {
@@ -742,7 +751,7 @@ public final class TrialArena {
                 }
             }
             case OBSERVATORY -> {
-                if (now % 2 == 0) {
+                {
                     double a = rnd.nextDouble() * Math.PI * 2, r = 10 + rnd.nextDouble() * 26;
                     emit(level, c, theme, TrialFx.TWINKLE.get(), Math.cos(a) * r, 10 + rnd.nextDouble() * 20, Math.sin(a) * r);
                 }

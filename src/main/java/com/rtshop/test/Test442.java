@@ -144,6 +144,7 @@ final class Test442 {
             }
         }
         int crowns = count(r, c, s -> s.is(Blocks.AMETHYST_CLUSTER)), copper = count(r, c, s -> s.is(Blocks.WAXED_OXIDIZED_CUT_COPPER));
+        boolean arch = r.getBlockState(c.offset(0, 6, -14)).is(Blocks.AMETHYST_BLOCK) && r.getBlockState(c.offset(0, 5, -14)).is(Blocks.SOUL_LANTERN);
         boolean lens = r.getBlockState(c.offset(22, 8, 0)).is(Blocks.LIGHT_BLUE_STAINED_GLASS) && r.getBlockState(c.offset(19, 5, 0)).is(Blocks.WAXED_CUT_COPPER);
         int body = 0, windows = 0, railing = 0;
         for (int dx = -15; dx <= 15; dx++) {
@@ -160,12 +161,12 @@ final class Test442 {
         }
         int[] leftBanners = banners(r, c);
         SelfTest.check("4.4.2 Sorcerer → the Star Observatory: the yard stays as it was; a dark stone floor with a glowing constellation (ten sea-lantern stars, light-blue glass "
-                        + "lines lit from below), a balcony railing outside the wall, five oxidised copper pillars crowned with amethyst, a big copper telescope with a lens, "
-                        + "and the tower's body below with glowing blue windows — no banners left",
-                "0/0/0/0".equals(yard) && stars == TrialArena.starCountForTest() && lines == TrialArena.lineCountForTest() && lit == lines && lines > 20 && crowns == 5
-                        && copper == 30 && lens && body >= 500 && windows >= 8 && railing >= 40 && leftBanners[0] == 0,
+                        + "lines lit from below), a balcony railing outside the wall, five oxidised copper pillars crowned with amethyst and an entrance arch behind the north door, "
+                        + "a big copper telescope with a lens, and the tower's body below with glowing blue windows — no banners left",
+                "0/0/0/0".equals(yard) && stars == TrialArena.starCountForTest() && lines == TrialArena.lineCountForTest() && lit == lines && lines > 20 && crowns == 6
+                        && copper == 40 && arch && lens && body >= 500 && windows >= 8 && railing >= 40 && leftBanners[0] == 0,
                 "yard " + yard + " · stars " + stars + "/" + TrialArena.starCountForTest() + " · lines " + lines + "/" + TrialArena.lineCountForTest() + " (lit " + lit + ") · crowns "
-                        + crowns + " · copper " + copper + " · telescope " + lens + " · body " + body + " · windows " + windows + " · railing " + railing
+                        + crowns + " · copper " + copper + " · arch " + arch + " · telescope " + lens + " · body " + body + " · windows " + windows + " · railing " + railing
                         + " · banners left " + leftBanners[0] + " · " + ms);
 
         // ---------------------------------------------------------------- 다시 세우면 같은 모습 · 걸린 시간
