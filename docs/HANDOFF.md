@@ -232,7 +232,10 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   FirstFlameFx.captureItem: 내가 1인칭으로 당기는 활 (getUseItem 과 같은 것) 이면 그 모델의 applyTransform · (−0.5) 뒤 바닐라 활 그림의 화살촉 칸 (TIP_PIXEL — pulling_0/1/2 의 흰 회색 셋의
   가운데) 을 지금 그리기 행렬 (pose → RenderSystem 모델뷰 → 투영) 로 화면 NDC 에 옮겨 잼. 1인칭 맥락 (바닐라 손) 을 3인칭 손 맥락 (에픽 파이트의 1인칭 몸) 보다 먼저, 화면 밖 (|NDC| > 1.3) 은 버림.
   renderTip 은 이 장면에 잰 것을, 불티 (틱) 는 3장면 안에 잰 것을 쓰고, 없으면 예전 바닐라 자리 (TIP_VX · TIP_VY). 시험: 바닐라는 잰 자리가 예전 자리와 0.2 안, 에픽 파이트는 화면 안.
-  결과: (CI 뒤에 적음)
+  결과: run 48411971701 (eae274a) — 서버 1530 · 화면 기본 5 (알려진 것) / 453 · 통합 1558 · 모드팩 서버 1652 · 모드팩 화면 483 · 셰이더 20 모두 통과 → main · v5 배포.
+  에픽 파이트 띠 3 (그 모드 설정의 꽂힌 화살 최대 30 — 모드팩 화면 「440_stuck_bands」). 화살촉 자리: 바닐라 잰 값 NDC (0.441, −0.192) = 화면 (922, 429) — 그림의 금빛 화살촉 (921, 389) 보다 약 40px 아래
+  (4.4.1 의 맞춘 자리 (993, 393) 는 활 손잡이라 70px 오른쪽이었음) · 에픽 파이트 (third_person_right_hand) (0.447, −0.204) = (926, 433) — 화살촉 (약 862, 410) 보다 60px 오른쪽 아래.
+  → 다음 판에서 더 맞춤: 아이템 두께 (앞 · 뒷면 z 7.5 · 8.5 가운데 카메라에 가까운 면) + 점검에 두 활 끝 · 다른 면의 화면 자리를 찍어 화면 그림과 견줌 (작업 트리의 FirstFlameFx 고침 — stash).
 - **(12-09 저녁) 4.4.2 — 직업 시련 공간 넷** (작업 가지 v5-next93, 시험 Test442 · Test430 arena · 화면 「442_<forge|gate|forest|observatory>_<south|north>」). 고르신 것: 넷 모두 시안 「가」
   (docs/design/t5 · tools/gen_trial_space_mock.py, docs/worklist.md 12-09 17:04 · 17:32 — 다시 묻지 마). growth/TrialArena: Theme (FORGE · GATE · FOREST · OBSERVATORY — TrialKind.theme(),
   build 는 기본 메서드). 세우기 = clear (반지름 22.5 · 높이 −14 ~ 18 통을 비움 — 옛 수련장 TrialRoom.build 도 먼저) → 마당 · 둘레 · 벽 (4.3.0 그대로: 반지름 12.5 바닥, 12.5 ~ 13.5 둘레 위 높이 4 의 BARRIER,
