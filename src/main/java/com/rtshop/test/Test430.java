@@ -271,11 +271,12 @@ final class Test430 {
         return Math.sqrt(dx * dx + dz * dz);
     }
 
-    /** 공허의 원형 투기장: 가운데 돌 · 북쪽 끝의 문 · 가장자리의 보이지 않는 벽 · 불화로 얹은 기둥 · 비운 하늘 (가디언은 반지름 9 의 빛나는 고리). */
+    /** 둥근 투기장 (4.4.2 부터 직업마다 다른 공간 — TrialArena.Theme): 꽉 찬 바닥 · 북쪽 끝의 문 · 가장자리의 보이지 않는 벽 · 비운 하늘 (마당 안에 가림막 없음),
+     *  가디언만 반지름 9 의 빛나는 고리 (금빛 등불). */
     private static boolean arena(Level room, BlockPos c, boolean ring) {
-        return room.getBlockState(c).is(Blocks.POLISHED_ANDESITE) && room.getBlockState(c.offset(0, 1, -A)).is(Blocks.SPRUCE_DOOR)
-                && room.getBlockState(c.offset(13, 1, 0)).is(Blocks.BARRIER) && room.getBlockState(c.offset(10, 5, 6)).is(Blocks.CAMPFIRE)
-                && room.getBlockState(c.offset(3, 3, 3)).isAir() && room.getBlockState(c.offset(9, 0, 0)).is(ring ? Blocks.SEA_LANTERN : Blocks.SMOOTH_STONE);
+        return room.getBlockState(c).isCollisionShapeFullBlock(room, c) && room.getBlockState(c.offset(0, 1, -A)).is(net.minecraft.tags.BlockTags.DOORS)
+                && room.getBlockState(c.offset(13, 1, 0)).is(Blocks.BARRIER) && room.getBlockState(c.offset(10, 5, 6)).isAir()
+                && room.getBlockState(c.offset(3, 3, 3)).isAir() && room.getBlockState(c.offset(9, 0, 0)).is(com.rtshop.growth.TrialArena.RING_LAMP) == ring;
     }
 
     private static void face(FakePlayer p, Entity m) {
@@ -349,8 +350,8 @@ final class Test430 {
                 && p.getMainHandItem().is(Items.IRON_AXE) && p.getMainHandItem().getEnchantmentLevel(Enchantments.SHARPNESS) == 2
                 && p.getItemBySlot(EquipmentSlot.CHEST).is(Items.IRON_CHESTPLATE) && count(p, Items.APPLE) == 0 && Math.abs(p.getZ() - (c.getZ() - 6.5)) < 0.01
                 && Math.abs(p.getX() - (c.getX() + 0.5)) < 0.01;
-        SelfTest.check("4.3.0 after Chapter 2 a warrior's card offers the Fighter commission; with its goal met and a Chapter 2 boss material, [Trial Gate] opens the Void Arena "
-                        + "(round stone yard, broken pillars with fire bowls, the door at the north end, invisible walls) against the Raging Giant (200 health) in iron trial gear (Sharpness II axe)",
+        SelfTest.check("4.3.0 after Chapter 2 a warrior's card offers the Fighter commission; with its goal met and a Chapter 2 boss material, [Trial Gate] opens the round arena "
+                        + "(4.4.2: the Giant's Forge — a flat yard with nothing to hide behind, the door at the north end, invisible walls) against the Raging Giant (200 health) in iron trial gear (Sharpness II axe)",
                 "offer".equals(offer) && entered && arena, "card " + offer + " · " + codes + " · entered " + entered + " · arena " + arena
                         + (m == null ? "" : " · master " + m.getType().getDescriptionId() + " " + m.getMaxHealth()) + " · hand " + p.getMainHandItem().getItem());
         if (s == null || m == null) return;
@@ -415,7 +416,7 @@ final class Test430 {
         boolean entered = s != null && m instanceof Vindicator && m.getMaxHealth() == TrialGuardian.HP[0] && m.getMainHandItem().getAttributeModifiers(EquipmentSlot.MAINHAND).isEmpty()
                 && p.getMainHandItem().is(Items.IRON_SWORD) && p.getMainHandItem().getEnchantmentLevel(Enchantments.SHARPNESS) == 1 && p.getOffhandItem().is(Items.SHIELD)
                 && p.getItemBySlot(EquipmentSlot.CHEST).is(Items.IRON_CHESTPLATE);
-        SelfTest.check("4.3.0 Guardian trial: the Void Arena gets a glowing ring (radius 9) on the floor; the Iron Warden (200 health, its axe for show) faces a tank in iron trial gear "
+        SelfTest.check("4.3.0 Guardian trial: the arena (4.4.2: the Gate Courtyard) gets a glowing ring (radius 9, golden lamps) on the floor; the Iron Warden (200 health, its axe for show) faces a tank in iron trial gear "
                         + "with a shield", entered && arena, codes + " · entered " + entered + " · arena " + arena + (m == null ? "" : " · master " + m.getType().getDescriptionId()));
         if (s == null || m == null) return;
 

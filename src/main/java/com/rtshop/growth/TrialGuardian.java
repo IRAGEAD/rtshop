@@ -32,8 +32,8 @@ public final class TrialGuardian implements TrialKind {
     public static final int CHARGING = 3;   // 돌진 중 (IDLE · WIND · DAZED 다음)
 
     @Override
-    public void build(ServerLevel level, BlockPos c) {
-        TrialArena.build(level, c, true);
+    public TrialArena.Theme theme() {
+        return TrialArena.Theme.GATE;
     }
 
     @Override

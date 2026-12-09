@@ -32,8 +32,8 @@ public final class TrialFighter implements TrialKind {
     public static final double REACH = 2.8, SPEED = 0.12;
 
     @Override
-    public void build(ServerLevel level, BlockPos c) {
-        TrialArena.build(level, c, false);
+    public TrialArena.Theme theme() {
+        return TrialArena.Theme.FORGE;
     }
 
     @Override

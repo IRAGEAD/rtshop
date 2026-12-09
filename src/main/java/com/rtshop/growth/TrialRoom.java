@@ -320,6 +320,7 @@ public final class TrialRoom {
 
     /** 옛 수련장: 안쪽 17 × 17 (반지름 8) · 높이 6, 가문비 마루 + 짙은 참나무 테두리 · 기둥, 흰 양털 종이 벽, 사슬에 단 등불, 뒤 벽의 붉은 깃발, 앞 벽의 문. */
     public static int build(ServerLevel level, BlockPos c) {
+        TrialArena.clear(level, c);   // 4.4.2: 다른 시련 (숲 · 대장간 …) 이 쓰던 자리일 수 있다
         int n = 0;
         BlockState air = Blocks.AIR.defaultBlockState(), floor = Blocks.SPRUCE_PLANKS.defaultBlockState(), rim = Blocks.DARK_OAK_PLANKS.defaultBlockState(),
                 post = Blocks.STRIPPED_DARK_OAK_LOG.defaultBlockState(), paper = Blocks.WHITE_WOOL.defaultBlockState(), roof = Blocks.DARK_OAK_PLANKS.defaultBlockState();
@@ -468,6 +469,7 @@ public final class TrialRoom {
         TrialKind kind = kind(s);
         if (kind != null) {
             kind.tick(server, s, p, m, level, now);
+            if (!s.over) TrialArena.ambient(level, center(server, s.slot), kind.theme(), now);   // 4.4.2 하늘 알갱이
             if (!s.over && now % 5 == 0) hud(p, s, level);
             return;
         }

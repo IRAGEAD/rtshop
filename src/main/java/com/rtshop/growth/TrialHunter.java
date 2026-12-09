@@ -37,8 +37,8 @@ public final class TrialHunter implements TrialKind {
     public static final String SHOT_TAG = "rtshop_trial_shot";
 
     @Override
-    public void build(ServerLevel level, BlockPos c) {
-        TrialArena.build(level, c, false);
+    public TrialArena.Theme theme() {
+        return TrialArena.Theme.FOREST;
     }
 
     @Override

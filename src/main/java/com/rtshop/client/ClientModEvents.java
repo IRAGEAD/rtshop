@@ -65,6 +65,14 @@ public final class ClientModEvents {
         event.registerEntityRenderer(com.rtshop.arrow.EffectArrows.SCATTER_PELLET.get(), PelletRenderer::new);   // 4.4.0 산탄 한 알
     }
 
+    /** 4.4.2: 시련 공간의 하늘 알갱이 (반딧불이 · 불티 · 별빛). */
+    @SubscribeEvent
+    public static void onRegisterParticles(net.minecraftforge.client.event.RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(com.rtshop.growth.TrialFx.FIREFLY.get(), s -> new AmbientGlowParticle.Provider(s, AmbientGlowParticle.Kind.FIREFLY));
+        event.registerSpriteSet(com.rtshop.growth.TrialFx.EMBER.get(), s -> new AmbientGlowParticle.Provider(s, AmbientGlowParticle.Kind.EMBER));
+        event.registerSpriteSet(com.rtshop.growth.TrialFx.TWINKLE.get(), s -> new AmbientGlowParticle.Provider(s, AmbientGlowParticle.Kind.TWINKLE));
+    }
+
     /** 4.4.0: 사람 몸에 꽂힌 효과 화살의 색 띠. */
     @SubscribeEvent
     public static void onAddLayers(net.minecraftforge.client.event.EntityRenderersEvent.AddLayers event) {

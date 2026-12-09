@@ -13,10 +13,15 @@ import net.minecraft.world.phys.Vec3;
 /**
  * 4.3.0 직업 시련 하나의 짜임 (파이터 · 가디언 · 헌터 · 소서러 — 블레이드는 TrialRoom 에 그대로).
  * 사용자 12-09 낮 답: L 파이터 「맞으며 몰아치기」 · M 가디언 「밀려나지 않기」 · N 헌터 「드러나는 과녁」 · O 소서러 「보호막 깨기」, 수치 모두 「보통」,
- * 방은 넷 모두 「공허의 원형 투기장」 (TrialArena). 공통: 배운 솜씨를 세 번 해내기 (Session.parries) + 쓰러뜨리기 — 세 번 전에는 시련관 체력이 1 아래로 안 내려감 (TrialRoom).
+ * 방은 넷 모두 「공허의 원형 투기장」 (TrialArena) — 4.4.2 부터 직업마다 다른 공간 (theme). 공통: 배운 솜씨를 세 번 해내기 (Session.parries) + 쓰러뜨리기 — 세 번 전에는 시련관 체력이 1 아래로 안 내려감 (TrialRoom).
  */
 interface TrialKind {
-    void build(ServerLevel level, BlockPos c);
+    /** 4.4.2 시련 공간의 테마 (TrialArena — 파이터 대장간 · 가디언 성문 앞 마당 · 헌터 숲속 빈터 · 소서러 별 관측탑). */
+    TrialArena.Theme theme();
+
+    default void build(ServerLevel level, BlockPos c) {
+        TrialArena.build(level, c, theme());
+    }
 
     default Vec3 start(BlockPos c) {
         return TrialArena.start(c);

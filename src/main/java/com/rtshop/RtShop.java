@@ -33,6 +33,7 @@ public class RtShop {
         ModItems.ITEMS.register(bus);
         com.rtshop.arrow.EffectArrows.register(bus);   // 4.0.0: 효과 화살 (아이템은 ModItems.ITEMS 에, 엔티티 rtshop:effect_arrow)
         com.rtshop.arrow.ArrowSounds.register(bus);   // 4.4.0: 로켓 추진 · 도탄 · 산탄 화살의 소리
+        com.rtshop.growth.TrialFx.register(bus);   // 4.4.2: 시련 공간의 하늘 알갱이 (반딧불이 · 불티 · 별빛)
         com.rtshop.magic.MagicRegistry.register(bus);
         com.rtshop.job.CookPotions.register(bus);   // 3.87: 요리사의 물약 · 효과 · 직업 조합법
         com.rtshop.rules.DeathPenalty.register(bus);   // 3.88: 부활 후유증 · 부활 회복약

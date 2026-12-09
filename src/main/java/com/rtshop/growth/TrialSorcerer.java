@@ -40,8 +40,8 @@ public final class TrialSorcerer implements TrialKind {
     public static final String ADD_TAG = "rtshop_trial_add";
 
     @Override
-    public void build(ServerLevel level, BlockPos c) {
-        TrialArena.build(level, c, false);
+    public TrialArena.Theme theme() {
+        return TrialArena.Theme.OBSERVATORY;
     }
 
     @Override

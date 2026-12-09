@@ -5265,4 +5265,94 @@ final class ClientSelfTest2 {
             waitTicks(3);
         });
     }
+
+    // 4.4.2: 직업마다 어울리는 시련 공간 (사용자 12-09 17:32 — 파이터 「거인의 대장간」 · 가디언 「성문 앞 마당」 · 헌터 「숲속 빈터」 · 소서러 「별 관측탑」) —
+    // 시련에 들어가 화면 표시를 숨기고 남쪽 (시련관 쪽) · 북쪽 (문 쪽) 사진, 하늘 알갱이 (불티 · 반딧불이 · 별빛) 가 화면에 생기는지
+    private static volatile String trial442 = "";
+    private static volatile String[] jobs442Before = {"", ""};
+    private static volatile boolean ch2Before442;
+    private static volatile int glow442Before;
+    private static volatile boolean gui442Before;
+    /** 직업 · 테마 · 화면 알갱이 (AmbientGlowParticle.Kind 의 순번, -1 = 없음). */
+    private static final String[][] TRIALS_442 = {{"warrior", "forge", "1"}, {"tank", "gate", "-1"}, {"archer", "forest", "0"}, {"mage", "observatory", "2"}};
+
+    private static void look442(Minecraft mc, float yaw, float pitch) {
+        mc.player.setYRot(yaw);
+        mc.player.yRotO = yaw;
+        mc.player.setYHeadRot(yaw);
+        mc.player.yHeadRotO = yaw;
+        mc.player.setXRot(pitch);
+        mc.player.xRotO = pitch;
+    }
+
+    static {
+        add(mc -> {
+            mc.setScreen(null);
+            gui442Before = mc.options.hideGui;
+            onServer(mc, sp -> {
+                com.rtshop.job.JobData.Entry e = com.rtshop.job.Jobs.entry(sp);
+                jobs442Before = new String[]{e.combat, e.life};
+                ch2Before442 = com.rtshop.quest.QuestManager.hasFlag(sp, "story_ch2_done");
+                com.rtshop.growth.Promotion.trialAnywhereForTest = true;
+            });
+            waitTicks(5);
+        });
+        for (String[] t : TRIALS_442) {
+            String job = t[0], theme = t[1];
+            int glow = Integer.parseInt(t[2]);
+            add(mc -> {
+                onServer(mc, sp -> {
+                    job410(sp, "combat", job);
+                    clearPromo430(sp);
+                    com.rtshop.quest.QuestManager.setFlag(sp, "story_ch2_done", true);
+                    com.rtshop.growth.Promotion.Result took = com.rtshop.growth.Promotion.take(sp, job, "1");
+                    String id = com.rtshop.growth.Promotion.questId(job, "1");
+                    int[] pg = com.rtshop.quest.QuestManager.progressOf(sp, id);
+                    com.rtshop.quest.QuestDef q = com.rtshop.quest.QuestManager.loaded().quests.get(id);
+                    if (pg != null && q != null) pg[0] = q.objectives.get(0).count;
+                    net.minecraft.world.item.Item mat = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(
+                            new net.minecraft.resources.ResourceLocation(com.rtshop.growth.Promotion.materials(1).get(0)));
+                    sp.getInventory().add(new ItemStack(mat, 1));
+                    com.rtshop.growth.Promotion.Result in = com.rtshop.growth.Promotion.trial(sp, job);
+                    trial442 = took.code() + " / " + in.code();
+                    com.rtshop.growth.TrialRoom.Session s = com.rtshop.growth.TrialRoom.of(sp);
+                    if (s != null) s.phaseEnd = com.rtshop.growth.TrialRoom.nowForTest() + 600;   // 사진을 찍는 동안 큰 행동 없이
+                });
+                glow442Before = glow < 0 ? 0 : AmbientGlowParticle.CREATED[glow];
+                waitTicks(90);
+            });
+            add(mc -> {
+                mc.options.hideGui = true;
+                look442(mc, 0F, -12F);
+                waitTicks(3);
+            });
+            add(mc -> {
+                shot(mc, "442_" + theme + "_south");
+                look442(mc, 180F, -12F);
+                waitTicks(3);
+            });
+            add(mc -> {
+                shot(mc, "442_" + theme + "_north");
+                mc.options.hideGui = gui442Before;
+                String dim = mc.level.dimension().location().toString();
+                int made = glow < 0 ? 0 : AmbientGlowParticle.CREATED[glow] - glow442Before;
+                check("4.4.2 the " + job + "'s trial opens its own space (" + theme + ") in the memory world"
+                                + (glow < 0 ? " (a quiet night watch — no sky glow)" : " and its sky glow appears on screen (" + AmbientGlowParticle.Kind.values()[glow].name().toLowerCase() + ")"),
+                        dim.equals("rtshop:memory") && TrialHud.on() && (glow < 0 || made >= 5), dim + " · hud " + TrialHud.on() + " · glow " + made + " · " + trial442);
+                onServer(mc, sp -> com.rtshop.growth.TrialRoom.leave(sp));
+                waitTicks(40);
+            });
+        }
+        add(mc -> {
+            onServer(mc, sp -> {
+                clearPromo430(sp);
+                com.rtshop.quest.QuestManager.setFlag(sp, "story_ch2_done", ch2Before442);
+                com.rtshop.growth.Promotion.trialAnywhereForTest = false;
+                job410(sp, "combat", jobs442Before[0]);
+                job410(sp, "life", jobs442Before[1]);
+                com.rtshop.growth.Growth.sync(sp);
+            });
+            waitTicks(5);
+        });
+    }
 }
