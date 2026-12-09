@@ -111,7 +111,7 @@ public final class TrialArena {
         }
         // 북쪽 끝의 문 (자리로만 알아봄 — TrialRoom.door)
         Block door = switch (theme) {
-            case FORGE -> Blocks.CRIMSON_DOOR;
+            case FORGE -> Blocks.IRON_DOOR;
             case GATE -> Blocks.DARK_OAK_DOOR;
             case OBSERVATORY -> Blocks.WARPED_DOOR;
             default -> Blocks.SPRUCE_DOOR;
@@ -308,8 +308,8 @@ public final class TrialArena {
             }
             case FOREST -> {
                 // 풀밭 · 사냥꾼이 도는 반지름 10 에 흙길
-                if (trackCell(r)) return st(h < 0.7 ? Blocks.COARSE_DIRT : Blocks.ROOTED_DIRT);
-                return st(h < 0.08 ? Blocks.PODZOL : h < 0.14 ? Blocks.COARSE_DIRT : Blocks.GRASS_BLOCK);
+                if (trackCell(r)) return st(h < 0.6 ? Blocks.COARSE_DIRT : Blocks.ROOTED_DIRT);
+                return st(h < 0.04 ? Blocks.PODZOL : Blocks.GRASS_BLOCK);   // 흙길이 또렷하게 — 마당 안의 흙 얼룩은 적게
             }
             default -> {
                 // 짙은 돌 바닥에 빛나는 별자리 무늬
@@ -743,12 +743,12 @@ public final class TrialArena {
             }
             case OBSERVATORY -> {
                 if (now % 2 == 0) {
-                    double a = rnd.nextDouble() * Math.PI * 2, r = 6 + rnd.nextDouble() * 38;
-                    emit(level, c, theme, TrialFx.TWINKLE.get(), Math.cos(a) * r, 10 + rnd.nextDouble() * 28, Math.sin(a) * r);
+                    double a = rnd.nextDouble() * Math.PI * 2, r = 10 + rnd.nextDouble() * 26;
+                    emit(level, c, theme, TrialFx.TWINKLE.get(), Math.cos(a) * r, 10 + rnd.nextDouble() * 20, Math.sin(a) * r);
                 }
                 if (now % 12 == 0) {
                     int[] s = STARS[rnd.nextInt(STARS.length)];
-                    emit(level, c, theme, TrialFx.TWINKLE.get(), s[0], 1.15, s[1]);
+                    emit(level, c, theme, TrialFx.TWINKLE.get(), s[0], 1.5 + rnd.nextDouble() * 0.4, s[1]);
                 }
                 if (now % 140 == 37) meteor(level, c, rnd);
             }

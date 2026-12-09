@@ -5322,13 +5322,22 @@ final class ClientSelfTest2 {
                 waitTicks(90);
             });
             add(mc -> {
+                // 사진은 들어선 자리에서 (시련관에게 밀려났을 수 있음) — 시련관은 남쪽 끝으로
+                onServer(mc, sp -> {
+                    com.rtshop.growth.TrialRoom.Session s = com.rtshop.growth.TrialRoom.of(sp);
+                    if (s == null) return;
+                    net.minecraft.core.BlockPos c = com.rtshop.growth.TrialRoom.center(sp.server, s.slot);
+                    sp.teleportTo(c.getX() + 0.5, c.getY() + 1, c.getZ() - 6.5);
+                    net.minecraft.world.entity.LivingEntity m = com.rtshop.growth.TrialRoom.masterForTest(sp.server, s);
+                    if (m != null) m.teleportTo(c.getX() + 0.5, c.getY() + 1, c.getZ() + 9.5);
+                });
                 mc.options.hideGui = true;
-                look442(mc, 0F, -12F);
-                waitTicks(3);
+                look442(mc, 0F, -10F);
+                waitTicks(4);
             });
             add(mc -> {
                 shot(mc, "442_" + theme + "_south");
-                look442(mc, 180F, -12F);
+                look442(mc, 180F, -10F);
                 waitTicks(3);
             });
             add(mc -> {
