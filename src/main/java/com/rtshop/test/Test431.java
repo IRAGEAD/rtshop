@@ -191,7 +191,8 @@ final class Test431 {
     private static int run(MinecraftServer server, ServerLevel level, BlockPos c, boolean master, boolean sneak) {
         FakePlayer p = player(server, level, "t431_farmer", "", "farmer");
         Growth.setLevel(p, "farmer", master ? Growth.MAX_LEVEL : Growth.MAX_LEVEL - 1);
-        p.getInventory().add(SeedRules.license(new ItemStack(Items.WHEAT_SEEDS, 16)));
+        p.getInventory().setItem(9, SeedRules.license(new ItemStack(Items.WHEAT_SEEDS, 16)));   // 손은 비워 둔다 (씨앗을 든 채 웅크리면 심기 — 첫 판)
+        p.getInventory().selected = 0;
         p.setShiftKeyDown(sneak);
         BlockPos far = c.offset(2, 0, 0);
         for (int dx = -2; dx <= 2; dx++) {
