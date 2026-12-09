@@ -35,7 +35,6 @@ public final class FirstFlameFx {
     private static boolean wasDrawing, full;
     private static final DustParticleOptions GOLD = new DustParticleOptions(new Vector3f(1.0F, 0.84F, 0.4F), 0.8F);
     /** 4.4.0: 1인칭에서 쓰는 작은 불티 · 화면에서의 자리 (가운데에서 가로 · 세로 몇 할 바깥). */
-    private static final DustParticleOptions GOLD_SMALL = new DustParticleOptions(new Vector3f(1.0F, 0.84F, 0.4F), 0.35F);
     public static final double FP_SIDE = 0.55, FP_DOWN = 0.6;
     /**
      * 4.4.1 「라 · 빛나는 화살촉」: 바닐라 1인칭에서 끝까지 당긴 활의 화살촉 자리 — 눈 기준 (옆 / 앞, 아래 / 앞). 손은 시야 70° 고정으로 그려지므로 (활 당김의 확대와 상관없이)
@@ -161,10 +160,13 @@ public final class FirstFlameFx {
         tmp.translate(-0.5F, -0.5F, -0.5F);
         float pull = p.getTicksUsingItem() / 20F;
         float[] px = TIP_PIXEL[pull >= 0.9F ? 2 : pull >= 0.65F ? 1 : 0];
-        Vector4f v = new Vector4f(px[0] / 16F, 1F - px[1] / 16F, 0.5F, 1F);
-        tmp.last().pose().transform(v);
-        com.mojang.blaze3d.systems.RenderSystem.getModelViewMatrix().transform(v);
-        com.mojang.blaze3d.systems.RenderSystem.getProjectionMatrix().transform(v);
+        // 그리기 행렬 = 투영 × 모델뷰 × 지금 자세 (그림 칸 → 화면)
+        org.joml.Matrix4f m = new org.joml.Matrix4f(com.mojang.blaze3d.systems.RenderSystem.getProjectionMatrix())
+                .mul(com.mojang.blaze3d.systems.RenderSystem.getModelViewMatrix()).mul(tmp.last().pose());
+        // 아이템 그림은 두께 1칸 (앞면 z 8.5 · 뒷면 7.5) — 1인칭 활은 눈 바로 앞이라 두 면이 화면에서 꽤 떨어짐: 카메라에 가까운 (보이는) 면을 씀
+        Vector4f a = m.transform(new Vector4f(px[0] / 16F, 1F - px[1] / 16F, 7.5F / 16F, 1F));
+        Vector4f b = m.transform(new Vector4f(px[0] / 16F, 1F - px[1] / 16F, 8.5F / 16F, 1F));
+        Vector4f v = a.w() > 1.0E-4F && (b.w() <= 1.0E-4F || a.w() < b.w()) ? a : b;
         if (v.w() <= 1.0E-4F) return;
         float x = v.x() / v.w(), y = v.y() / v.w();
         if (!Float.isFinite(x) || !Float.isFinite(y) || Math.abs(x) > 1.3F || Math.abs(y) > 1.3F) return;   // 화면 밖 (그림자 그리기 같은 다른 시점) 은 버림
@@ -173,7 +175,17 @@ public final class FirstFlameFx {
         capFrame = frame;
         capRank = rank;
         capturedForTest++;
-        capturedWhereForTest = ctx.name().toLowerCase() + String.format(" (%.3f, %.3f)", capX, capY);
+        // 점검용: 화면 그림과 견주도록 창 픽셀로 — 화살촉 (보이는 면 / 다른 면) · 두 활 끝 (pulling_2 의 (15.5, 3.5) · (3.5, 15.5))
+        Vector4f o = a == v ? b : a;
+        capturedWhereForTest = ctx.name().toLowerCase() + String.format(" (%.3f, %.3f)", capX, capY) + " px " + winPx(v) + " other face " + winPx(o)
+                + " limbs " + winPx(m.transform(new Vector4f(15.5F / 16F, 1F - 3.5F / 16F, 0.5F, 1F))) + " " + winPx(m.transform(new Vector4f(3.5F / 16F, 1F - 15.5F / 16F, 0.5F, 1F)));
+    }
+
+    private static String winPx(Vector4f c) {
+        if (c.w() <= 1.0E-4F) return "(behind)";
+        Minecraft mc = Minecraft.getInstance();
+        int w = mc.getWindow().getWidth(), h = mc.getWindow().getHeight();
+        return String.format("(%d, %d)", Math.round((c.x() / c.w() + 1F) / 2F * w), Math.round((1F - c.y() / c.w()) / 2F * h));
     }
 
     @SubscribeEvent
@@ -238,7 +250,8 @@ public final class FirstFlameFx {
             int n = power >= 1F ? 2 : (p.tickCount % 2 == 0 ? 1 : 0);
             for (int i = 0; i < n; i++) {
                 double ox = (p.getRandom().nextDouble() - 0.5) * 0.012, oz = (p.getRandom().nextDouble() - 0.5) * 0.012;
-                mc.level.addParticle(GOLD_SMALL, tip.x + ox, tip.y - 0.004, tip.z + oz, ox * 0.2, -0.012 - p.getRandom().nextDouble() * 0.01, oz * 0.2);
+                // 4.4.4: 바닐라 가루 (GOLD_SMALL) 는 만들 때 위로 0.01 씩 떠올라 화살촉 위에 맺혔음 — 아래로 흘러내리는 불티로
+                mc.level.addParticle(com.rtshop.growth.TrialFx.DRIP.get(), tip.x + ox * 0.3, tip.y - 0.003, tip.z + oz * 0.3, ox * 0.02, -0.003, oz * 0.02);
             }
             lastTipForTest = tip.subtract(p.getEyePosition(1F));
             tipPower = power;

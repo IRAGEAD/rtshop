@@ -71,6 +71,7 @@ public final class ClientModEvents {
         event.registerSpriteSet(com.rtshop.growth.TrialFx.FIREFLY.get(), s -> new AmbientGlowParticle.Provider(s, AmbientGlowParticle.Kind.FIREFLY));
         event.registerSpriteSet(com.rtshop.growth.TrialFx.EMBER.get(), s -> new AmbientGlowParticle.Provider(s, AmbientGlowParticle.Kind.EMBER));
         event.registerSpriteSet(com.rtshop.growth.TrialFx.TWINKLE.get(), s -> new AmbientGlowParticle.Provider(s, AmbientGlowParticle.Kind.TWINKLE));
+        event.registerSpriteSet(com.rtshop.growth.TrialFx.DRIP.get(), s -> new AmbientGlowParticle.Provider(s, AmbientGlowParticle.Kind.DRIP));
     }
 
     /** 4.4.0: 사람 몸에 꽂힌 효과 화살의 색 띠. */

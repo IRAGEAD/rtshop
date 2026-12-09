@@ -26,6 +26,8 @@ public final class TrialFx {
     public static final RegistryObject<SimpleParticleType> FIREFLY = PARTICLES.register("firefly", () -> new SimpleParticleType(false));
     public static final RegistryObject<SimpleParticleType> EMBER = PARTICLES.register("ember", () -> new SimpleParticleType(false));
     public static final RegistryObject<SimpleParticleType> TWINKLE = PARTICLES.register("twinkle", () -> new SimpleParticleType(false));
+    /** 4.4.4: 흘러내리는 불티 — 흰 금빛에서 주황으로 식으며 아래로 떨어짐 (최초의 불꽃 1인칭 화살촉). 바닐라 가루 알갱이는 늘 위로 떠서 바꿈. */
+    public static final RegistryObject<SimpleParticleType> DRIP = PARTICLES.register("spark_drip", () -> new SimpleParticleType(false));
 
     public static void register(IEventBus bus) {
         PARTICLES.register(bus);

@@ -18,10 +18,10 @@ import net.minecraft.util.Mth;
  * </ul>
  */
 public class AmbientGlowParticle extends TextureSheetParticle {
-    public enum Kind {FIREFLY, EMBER, TWINKLE}
+    public enum Kind {FIREFLY, EMBER, TWINKLE, DRIP}
 
     /** 점검용: 화면이 만든 알갱이 수 (종류마다). */
-    public static final int[] CREATED = new int[3];
+    public static final int[] CREATED = new int[4];
 
     private final Kind kind;
     private final float phase, size0, r0, g0, b0;
@@ -55,6 +55,18 @@ public class AmbientGlowParticle extends TextureSheetParticle {
                 xd = vx * 0.2 + (random.nextFloat() - 0.5) * 0.03;
                 yd = 0.035 + random.nextFloat() * 0.035 + Math.max(0, vy) * 0.2;
                 zd = vz * 0.2 + (random.nextFloat() - 0.5) * 0.03;
+            }
+            case DRIP -> {
+                // 4.4.4 흘러내리는 불티 (최초의 불꽃 화살촉): 눈 앞 1칸에 뿌리므로 아주 작게, 짧게
+                lifetime = 12 + random.nextInt(10);
+                friction = 0.96F;
+                size0 = 0.006F + random.nextFloat() * 0.006F;
+                r0 = 1.0F;
+                g0 = 0.92F;
+                b0 = 0.62F;
+                xd = vx + (random.nextFloat() - 0.5) * 0.002;
+                yd = Math.min(0, vy) - random.nextFloat() * 0.002;
+                zd = vz + (random.nextFloat() - 0.5) * 0.002;
             }
             default -> {
                 lifetime = 40 + random.nextInt(50);
@@ -104,6 +116,13 @@ public class AmbientGlowParticle extends TextureSheetParticle {
                 setColor(r0, g0 * (1F - 0.65F * t), b0 * (1F - t));
                 alpha = edge(t, 0.08F) * (0.85F + 0.15F * Mth.sin(age * 0.9F + phase));
                 quadSize = size0 * (1F - 0.45F * t);
+            }
+            case DRIP -> {
+                yd -= 0.0016;   // 떨어짐
+                // 흰 금빛 → 주황으로 식음
+                setColor(r0, g0 * (1F - 0.4F * t), b0 * (1F - 0.75F * t));
+                alpha = edge(t, 0.05F);
+                quadSize = size0 * (1F - 0.5F * t);
             }
             default -> {
                 float s = Mth.sin(t * Mth.PI);

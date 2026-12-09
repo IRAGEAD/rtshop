@@ -5042,7 +5042,7 @@ final class ClientSelfTest2 {
     }
     // ------------------------------------------------------------------ 4.4.0 화살의 모습 · 로켓 · 지뢰 · 꽂힌 화살 · 최초의 불꽃 1인칭 당김
 
-    private static volatile int ffFp440, burns440, bands440, tip441, drawSnd441, loops441, sun441, cap443, efBands443;
+    private static volatile int ffFp440, burns440, bands440, tip441, drawSnd441, loops441, sun441, cap443, efBands443, drip444;
     private static volatile net.minecraft.client.CameraType cam440;
 
     private static void hold440(net.minecraft.server.level.ServerPlayer sp, ItemStack main) {
@@ -5114,6 +5114,7 @@ final class ClientSelfTest2 {
             tip441 = FirstFlameFx.tipDrawnForTest;
             drawSnd441 = FirstFlameFx.drawSoundsForTest;
             cap443 = FirstFlameFx.capturedForTest;
+            drip444 = AmbientGlowParticle.CREATED[AmbientGlowParticle.Kind.DRIP.ordinal()];
             mc.options.keyUse.setDown(true);   // 쓰기 단추를 누른 채로 (놓으면 바닐라가 곧바로 쏨)
             mc.gameMode.useItem(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND);
             waitTicks(24);
@@ -5144,7 +5145,8 @@ final class ClientSelfTest2 {
                     (FirstFlameFx.firstPersonFxForTest - ffFp440) + String.format(" · %.1f° off the crosshair", ang) + " · corner " + corner + " · tip drawn "
                             + (FirstFlameFx.tipDrawnForTest - tip441) + " · draw sound " + (FirstFlameFx.drawSoundsForTest - drawSnd441)
                             + " · measured " + (FirstFlameFx.capturedForTest - cap443) + " " + FirstFlameFx.capturedWhereForTest
-                            + String.format(" · vanilla spot (%.3f, %.3f)", right ? calX443 : -calX443, calY443) + (ef443 ? " · epic fight" : ""));
+                            + String.format(" · vanilla spot (%.3f, %.3f)", right ? calX443 : -calX443, calY443) + (ef443 ? " · epic fight" : "")
+                            + " · dripping sparks " + (AmbientGlowParticle.CREATED[AmbientGlowParticle.Kind.DRIP.ordinal()] - drip444));
             shot(mc, "441_first_flame_tip");
             mc.options.keyUse.setDown(false);
             mc.player.stopUsingItem();
