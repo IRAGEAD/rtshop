@@ -38,14 +38,28 @@ public final class RocketClient {
         boolean passed;
         byte last = -1;
         Vec3 prev;
+        /** 이쪽에서 센 틱 (화살 자신의 tickCount 는 그 화살의 틱을 건너뛰면 멈춤). */
+        int age;
     }
 
     private static final Map<EffectArrow, State> STATES = new WeakHashMap<>();
+
+    /**
+     * 4.4.2: 화면 쪽 틱마다 (ProjectileWatch) 이 세상의 로켓을 모두 돌본다 — 화살 자신의 틱에서 부르면, 화면 밖 · 블록 뒤의 개체는 틱을 건너뛰는 모드
+     * (모드팩의 Entity Culling) 가 있을 때 점화 소리 · 꼬리가 시작되지 않았음 (모드팩 화면 시험). 자리는 서버가 매 틱 보내 주므로 그대로 따라감.
+     */
+    static void watch(Minecraft mc) {
+        if (mc.level == null) return;
+        for (net.minecraft.world.entity.Entity e : mc.level.entitiesForRendering()) {
+            if (e instanceof EffectArrow a && a.kind() == ArrowKind.ROCKET && !a.isRemoved()) tick(a);
+        }
+    }
 
     public static void tick(EffectArrow a) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || a.isChild()) return;
         State s = STATES.computeIfAbsent(a, k -> new State());
+        s.age++;
         byte st = a.rocketState();
         Vec3 now = a.position(), prev = s.prev == null ? new Vec3(a.xo, a.yo, a.zo) : s.prev;
         s.prev = now;
@@ -54,7 +68,7 @@ public final class RocketClient {
                 s.fuse = new Loop(a, ArrowSounds.ROCKET_FUSE.get(), 0);
                 mc.getSoundManager().play(s.fuse);
             }
-            if (a.tickCount % 2 == 0) a.level().addParticle(ParticleTypes.SMALL_FLAME, a.getX(), a.getY(), a.getZ(), 0, 0, 0);
+            if (s.age % 2 == 0) a.level().addParticle(ParticleTypes.SMALL_FLAME, a.getX(), a.getY(), a.getZ(), 0, 0, 0);
         }
         if (st == EffectArrow.ROCKET_BURNING && !a.stuck()) {
             if (s.low == null) {
@@ -64,13 +78,13 @@ public final class RocketClient {
                 mc.getSoundManager().play(s.high);
                 burnsForTest++;
             }
-            trail(a, prev, now);
+            if (prev.distanceToSqr(now) > 1e-6) trail(a, prev, now);
             passBy(mc, a, s);
         }
         if (st == EffectArrow.ROCKET_SPENT && s.last == EffectArrow.ROCKET_BURNING && a.stuck()) {
             a.level().addParticle(ParticleTypes.LAVA, a.getX(), a.getY(), a.getZ(), 0, 0, 0);
         }
-        if (a.stuck() && a.tickCount % 3 == 0 && st != EffectArrow.ROCKET_NONE && a.tickCount < 400) {
+        if (a.stuck() && s.age % 3 == 0 && st != EffectArrow.ROCKET_NONE && s.age < 400) {
             a.level().addParticle(ParticleTypes.SMOKE, a.getX(), a.getY(), a.getZ(), 0, 0.02, 0);
         }
         s.last = st;
@@ -92,7 +106,7 @@ public final class RocketClient {
 
     /** 곁 8칸 안을 지나가는 순간 (가장 가까워지기 3틱 전) 「휘익」 한 번 — 쏜 사람 바로 옆에서 막 나갈 때는 빼고. */
     private static void passBy(Minecraft mc, EffectArrow a, State s) {
-        if (s.passed || mc.player == null || a.getOwner() == mc.player && a.tickCount < ArrowKind.ROCKET_IGNITE + 6) return;
+        if (s.passed || mc.player == null || a.getOwner() == mc.player && s.age < ArrowKind.ROCKET_IGNITE + 6) return;
         Vec3 cam = mc.gameRenderer.getMainCamera().getPosition();
         Vec3 v = a.getDeltaMovement();
         double vv = v.lengthSqr();

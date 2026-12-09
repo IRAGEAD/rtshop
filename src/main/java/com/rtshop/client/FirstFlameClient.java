@@ -23,6 +23,14 @@ public final class FirstFlameClient {
     private static final Map<FirstFlameArrow, Loop> LOOPS = new WeakHashMap<>();
     public static volatile int loopsForTest;
 
+    /** 4.4.2: 화면 쪽 틱마다 (ProjectileWatch) — 화살 자신의 틱을 건너뛰는 모드 (Entity Culling) 가 있어도 날아가는 소리가 시작되게. */
+    static void watch(Minecraft mc) {
+        if (mc.level == null) return;
+        for (net.minecraft.world.entity.Entity e : mc.level.entitiesForRendering()) {
+            if (e instanceof FirstFlameArrow a && !a.isRemoved() && !LOOPS.containsKey(a)) tick(a);
+        }
+    }
+
     public static void tick(FirstFlameArrow a) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || a.isRemoved()) return;

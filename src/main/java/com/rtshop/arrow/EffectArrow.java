@@ -217,7 +217,7 @@ public class EffectArrow extends AbstractArrow {
         super.tick();
         if (level().isClientSide) {
             if (kind() == ArrowKind.ROCKET) {
-                net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.rtshop.client.RocketClient.tick(this));
+                // 4.4.2: 로켓의 화면 쪽 (소리 · 꼬리) 은 client/ProjectileWatch 가 화면 틱마다 돌봄 (이 화살의 틱을 건너뛰는 모드가 있어도)
             } else if (!inGround && tickCount % 2 == 0) {
                 trail();
             }
