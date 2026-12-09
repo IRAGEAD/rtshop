@@ -495,14 +495,14 @@ public final class TrialArena {
         }
         int tx = (int) Math.round(cx), tz = (int) Math.round(cz);
         b.deco(tx, 12, tz, st(Blocks.LANTERN));
-        // 가운데 쪽 벽면의 깃발
+        // 가운데 쪽 벽면의 깃발 (성벽 꼭대기 (7) 위 — 그 아래는 성벽과 붙어 있음)
         Direction in = inward(tx, tz);
         int x = tx, z = tz;
         for (int i = 0; i < 5 && Math.hypot(x - cx, z - cz) <= TOWER_SIZE; i++) {
             x += in.getStepX();
             z += in.getStepZ();
         }
-        banner(b, x, 7, z, in);
+        banner(b, x, 9, z, in);
     }
 
     /** 푸른 방패 깃발 (금빛 마름모 · 금빛 테두리) — 뒤 칸이 벽일 때만. */
