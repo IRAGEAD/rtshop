@@ -229,6 +229,35 @@ public final class ClientConfig {
         }
     }
 
+    /**
+     * 4.5.1 (사용자 12-10 16:40 「경매 알림을 작게 해주고, 설정할 수 있게」): 경매 알림 쪽지 (더 높은 입찰 · 낙찰 · 팔림 · 유찰).
+     * 한 줄짜리 작은 쪽지. 자리는 화면 비율 (왼쪽 위 모서리), -1 = 처음 자리 (오른쪽 위). 크기 0 작게 · 1 보통 · 2 크게 (글꼴 크기) · 보이는 초 (3 · 6 · 10 · 20).
+     * 끄면 쪽지 대신 채팅에 한 줄.
+     */
+    public boolean auctionNotesEnabled = true;
+    public double auctionNotesX = -1, auctionNotesY = -1;
+    public int auctionNotesSize = 0;
+    public int auctionNotesSeconds = 6;
+
+    public void resetAuctionNotes() {
+        auctionNotesEnabled = true;
+        auctionNotesX = -1;
+        auctionNotesY = -1;
+        auctionNotesSize = 0;
+        auctionNotesSeconds = 6;
+    }
+
+    public void clampAuctionNotes() {
+        auctionNotesSize = Math.max(0, Math.min(2, auctionNotesSize));
+        if (auctionNotesSeconds != 3 && auctionNotesSeconds != 6 && auctionNotesSeconds != 10 && auctionNotesSeconds != 20) {
+            auctionNotesSeconds = auctionNotesSeconds < 5 ? 3 : auctionNotesSeconds < 8 ? 6 : auctionNotesSeconds < 15 ? 10 : 20;
+        }
+        if (auctionNotesX >= 0 || auctionNotesY >= 0) {
+            auctionNotesX = Math.max(0, Math.min(0.98, auctionNotesX));
+            auctionNotesY = Math.max(0, Math.min(0.98, auctionNotesY));
+        }
+    }
+
     public void resetEnhPanel() {
         enhPanelEnabled = true;
         enhPanelX = -1;
@@ -365,6 +394,11 @@ public final class ClientConfig {
             o.addProperty("arrowHudScale", arrowHudScale);
             o.addProperty("arrowHudAlpha", arrowHudAlpha);
             o.addProperty("arrowSplitVertical", arrowSplitVertical);
+            o.addProperty("auctionNotesEnabled", auctionNotesEnabled);
+            o.addProperty("auctionNotesX", auctionNotesX);
+            o.addProperty("auctionNotesY", auctionNotesY);
+            o.addProperty("auctionNotesSize", auctionNotesSize);
+            o.addProperty("auctionNotesSeconds", auctionNotesSeconds);
             Path p = path();
             Files.createDirectories(p.getParent());
             Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(o), StandardCharsets.UTF_8);
@@ -466,10 +500,16 @@ public final class ClientConfig {
                 if (o.has("arrowHudScale")) c.arrowHudScale = o.get("arrowHudScale").getAsDouble();
                 if (o.has("arrowHudAlpha")) c.arrowHudAlpha = o.get("arrowHudAlpha").getAsInt();
                 if (o.has("arrowSplitVertical")) c.arrowSplitVertical = o.get("arrowSplitVertical").getAsBoolean();
+                if (o.has("auctionNotesEnabled")) c.auctionNotesEnabled = o.get("auctionNotesEnabled").getAsBoolean();
+                if (o.has("auctionNotesX")) c.auctionNotesX = o.get("auctionNotesX").getAsDouble();
+                if (o.has("auctionNotesY")) c.auctionNotesY = o.get("auctionNotesY").getAsDouble();
+                if (o.has("auctionNotesSize")) c.auctionNotesSize = o.get("auctionNotesSize").getAsInt();
+                if (o.has("auctionNotesSeconds")) c.auctionNotesSeconds = o.get("auctionNotesSeconds").getAsInt();
+                c.clampAuctionNotes();
                 c.clampArrow();
                 c.clamp();
                 c.clampQuest();
-                if (!o.has("questHudEnabled") || orbMoved || !o.has("measuredMobPortraits") || !o.has("bgmVolume") || !o.has("arrowHudEnabled")) {   // 4.0.0: 화살 표시   // 3.79: 새 설정을 파일에 적어 둔다 (3.88: 배경 음악)
+                if (!o.has("questHudEnabled") || orbMoved || !o.has("measuredMobPortraits") || !o.has("bgmVolume") || !o.has("arrowHudEnabled") || !o.has("auctionNotesEnabled")) {   // 4.5.1: 경매 알림   // 4.0.0: 화살 표시   // 3.79: 새 설정을 파일에 적어 둔다 (3.88: 배경 음악)
                     c.save();
                 }
             } else {

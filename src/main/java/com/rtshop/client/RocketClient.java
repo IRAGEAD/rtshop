@@ -58,9 +58,15 @@ public final class RocketClient {
     public static void tick(EffectArrow a) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || a.isChild()) return;
-        State s = STATES.computeIfAbsent(a, k -> new State());
+        State s = STATES.get(a);
+        if (s == null) {
+            s = new State();
+            STATES.put(a, s);
+            seenForTest++;   // 4.5.1 점검: 화면이 본 로켓 수
+        }
         s.age++;
         byte st = a.rocketState();
+        if (st == EffectArrow.ROCKET_ARMED && s.last != EffectArrow.ROCKET_ARMED) armedSeenForTest++;
         Vec3 now = a.position(), prev = s.prev == null ? new Vec3(a.xo, a.yo, a.zo) : s.prev;
         s.prev = now;
         if (st == EffectArrow.ROCKET_ARMED && !a.stuck()) {
@@ -124,6 +130,8 @@ public final class RocketClient {
     public static volatile int passedForTest;
     /** 점검용: 화면 쪽에서 타오르기 시작한 로켓 수 (날아가는 소리 고리를 튼 수). */
     public static volatile int burnsForTest;
+    /** 점검용 (4.5.1): 화면이 본 로켓 수 · 심지가 붙은 것을 본 수. */
+    public static volatile int seenForTest, armedSeenForTest;
 
     /** 화살을 따라 움직이는 소리 (0 심지 · 1 느릴 때 · 2 빠를 때 · 3 곁을 지날 때). */
     static final class Loop extends AbstractTickableSoundInstance {

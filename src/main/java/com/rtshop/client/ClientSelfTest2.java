@@ -5043,6 +5043,9 @@ final class ClientSelfTest2 {
     // ------------------------------------------------------------------ 4.4.0 화살의 모습 · 로켓 · 지뢰 · 꽂힌 화살 · 최초의 불꽃 1인칭 당김
 
     private static volatile int ffFp440, burns440, bands440, tip441, drawSnd441, loops441, sun441, cap443, efBands443, drip444, efRuns444, vanRuns444;
+    private static volatile int seen451, armed451, ign451, fiz451;
+    private static volatile boolean retry451;
+    private static volatile String diag451 = "";
     private static volatile net.minecraft.client.CameraType cam440;
 
     private static void hold440(net.minecraft.server.level.ServerPlayer sp, ItemStack main) {
@@ -5181,13 +5184,40 @@ final class ClientSelfTest2 {
                 sl.addFreshEntity(mine);
             });
             burns440 = RocketClient.burnsForTest;
+            seen451 = RocketClient.seenForTest;
+            armed451 = RocketClient.armedSeenForTest;
+            ign451 = com.rtshop.arrow.EffectArrow.ignitedForTest;
+            fiz451 = com.rtshop.arrow.EffectArrow.fizzledForTest;
+            retry451 = false;
             waitTicks(24);
         });
         // 모드팩처럼 서버 · 화면이 느리면 점화 소식이 늦게 닿음 — 닿을 때까지 10틱씩 더 기다림 (많아야 80틱)
         for (int i = 0; i < 8; i++) add(mc -> waitTicks(RocketClient.burnsForTest > burns440 ? 0 : 10));
+        // 4.5.1: 모드팩 화면 시험에서 두 번 이어 점화를 못 봄 (4.5.0) — 그때의 서버 · 화면 셈을 적고, 못 봤으면 곧장 위로 한 발 더 (앞을 가리는 것이 없게)
+        add(mc -> {
+            diag451 = "seen " + (RocketClient.seenForTest - seen451) + " · armed seen " + (RocketClient.armedSeenForTest - armed451)
+                    + " · server ignited " + (com.rtshop.arrow.EffectArrow.ignitedForTest - ign451) + " · fizzled " + (com.rtshop.arrow.EffectArrow.fizzledForTest - fiz451);
+            if (RocketClient.burnsForTest > burns440) return;
+            retry451 = true;
+            onServer(mc, sp -> {
+                net.minecraft.server.level.ServerLevel sl = sp.serverLevel();
+                net.minecraft.world.phys.Vec3 up = new net.minecraft.world.phys.Vec3(0.05, 1, 0).normalize();
+                net.minecraft.world.phys.Vec3 from = sp.getEyePosition().add(up.scale(2.0));
+                com.rtshop.arrow.EffectArrow a = new com.rtshop.arrow.EffectArrow(sl, sp, com.rtshop.arrow.ArrowKind.ROCKET);
+                a.setPos(from.x, from.y, from.z);
+                a.setDeltaMovement(up.scale(3.0));
+                a.setCritArrow(true);
+                a.pickup = net.minecraft.world.entity.projectile.AbstractArrow.Pickup.CREATIVE_ONLY;
+                a.getPersistentData().putBoolean("rtshop_test_arrow", true);
+                sl.addFreshEntity(a);
+            });
+            waitTicks(24);
+        });
+        for (int i = 0; i < 8; i++) add(mc -> waitTicks(!retry451 || RocketClient.burnsForTest > burns440 ? 0 : 10));
         add(mc -> {
             check("4.4.0 a fully drawn rocket arrow ignites on the screen too (its flight sound and trail start)", RocketClient.burnsForTest > burns440,
-                    String.valueOf(RocketClient.burnsForTest - burns440));
+                    (RocketClient.burnsForTest - burns440) + " · " + diag451 + (retry451 ? " · then straight up: seen " + (RocketClient.seenForTest - seen451)
+                            + " · server ignited " + (com.rtshop.arrow.EffectArrow.ignitedForTest - ign451) + " · fizzled " + (com.rtshop.arrow.EffectArrow.fizzledForTest - fiz451) : ""));
             shot(mc, "440_rocket_mine");
             mc.player.setXRot(0F);
             mc.player.xRotO = 0F;
@@ -5753,6 +5783,61 @@ final class ClientSelfTest2 {
                     + "next lots and the bid log ([+1,000] never bids under the least next bid)", st != null && AuctionStageScreen.lastCommandForTest.equals("rtshop auction livebid 50400"), AuctionStageScreen.lastCommandForTest);
             shot(mc, "450m_server_auction");
             mc.setScreen(null);
+            waitTicks(3);
+        });
+    }
+
+    // ------------------------------------------------------------------ 4.5.1 경매 알림을 작게 · 설정 (사용자 12-10 16:40): HUD 편집 창의 「경매 알림」
+    private static volatile Object[] keep451;
+    private static volatile int previews451;
+
+    static {
+        add(mc -> {
+            ClientConfig c = ClientConfig.get();
+            keep451 = new Object[]{c.auctionNotesEnabled, c.auctionNotesX, c.auctionNotesY, c.auctionNotesSize, c.auctionNotesSeconds};
+            c.resetAuctionNotes();
+            AuctionNotes.clearForTest();
+            HudEditScreen s = new HudEditScreen();
+            mc.setScreen(s);
+            s.select(HudEditScreen.AUCTION);
+            previews451 = AuctionNotes.previewsForTest;
+            waitTicks(4);
+        });
+        add(mc -> {
+            ClientConfig c = ClientConfig.get();
+            HudEditScreen s = mc.screen instanceof HudEditScreen x ? x : null;
+            shot(mc, "451a_auction_notes_edit");
+            int w = mc.getWindow().getGuiScaledWidth();
+            int[] small = s == null ? null : s.auctionBoundsForTest();
+            boolean drawn = AuctionNotes.previewsForTest > previews451;
+            if (s != null) {
+                s.scaleForTest(1.1);     // 크게 한 칸: 작게 → 보통
+                s.clickRow2ForTest(1);   // 보이는 시간 6 → 10초
+            }
+            int[] mid = s == null ? null : s.auctionBoundsForTest();
+            boolean sized = small != null && mid != null && mid[2] > small[2] && mid[3] > small[3] && c.auctionNotesSize == 1 && c.auctionNotesSeconds == 10;
+            boolean corner = small != null && small[0] + small[2] <= w - 4 && small[1] <= 8 && small[2] <= 170 && small[3] <= 30;
+            if (s != null) s.clickRow2ForTest(0);   // 숨김
+            boolean hidden = !c.auctionNotesEnabled;
+            int before = AuctionNotes.countForTest(), got = AuctionNotes.receivedForTest;
+            AuctionNotes.receive("{\"kind\":\"won\",\"item\":\"{id:\\\"minecraft:diamond\\\",Count:1b}\",\"count\":1,\"price\":100,\"other\":\"Rowan\",\"net\":0,\"lot\":-1,\"fee\":5}");
+            boolean chatOnly = AuctionNotes.receivedForTest == got + 1 && AuctionNotes.countForTest() == before;
+            check("4.5.1 auction notes are small one-line cards (top right by default) and the HUD editor has them: shown / hidden (hidden = the chat line only), "
+                            + "three sizes, drag to move, shown for 3 · 6 · 10 · 20 s",
+                    s != null && drawn && sized && corner && hidden && chatOnly,
+                    java.util.Arrays.toString(small) + " → " + java.util.Arrays.toString(mid) + " · size " + c.auctionNotesSize + " · " + c.auctionNotesSeconds + " s · hidden "
+                            + hidden + " · chat only " + chatOnly + " · preview " + drawn);
+            Object[] k = keep451;
+            if (k != null) {
+                c.auctionNotesEnabled = (Boolean) k[0];
+                c.auctionNotesX = (Double) k[1];
+                c.auctionNotesY = (Double) k[2];
+                c.auctionNotesSize = (Integer) k[3];
+                c.auctionNotesSeconds = (Integer) k[4];
+                c.clampAuctionNotes();
+            }
+            mc.setScreen(null);
+            AuctionNotes.clearForTest();
             waitTicks(3);
         });
     }

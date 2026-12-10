@@ -3093,5 +3093,19 @@
   "rtshop.auction.stage_custom": "직접",
   "rtshop.auction.stage_next": "다음: %s",
   "rtshop.auction.stage_log": "입찰 기록: %s",
-  "rtshop.ambush.failed_stop": "운영자가 이번 습격을 멈췄습니다 (보상 없음)."
+  "rtshop.ambush.failed_stop": "운영자가 이번 습격을 멈췄습니다 (보상 없음).",
+  "rtshop.hud.name_auction": "경매 알림",
+  "rtshop.hud.auction_seconds": "보이는 시간: %s초",
+  "rtshop.hud.auction_size": "크기: %s",
+  "rtshop.hud.auction_size.0": "작게",
+  "rtshop.hud.auction_size.1": "보통",
+  "rtshop.hud.auction_size.2": "크게",
+  "rtshop.auction.note_head_outbid": "밀림",
+  "rtshop.auction.note_head_won": "낙찰!",
+  "rtshop.auction.note_head_sold": "팔림",
+  "rtshop.auction.note_head_expired": "유찰",
+  "rtshop.auction.note_line_outbid": "%1$s · %2$s G (%3$s)",
+  "rtshop.auction.note_line_won": "%1$s · %2$s G",
+  "rtshop.auction.note_line_sold": "%1$s · %4$s G 받음 (수수료 %3$s%%)",
+  "rtshop.auction.note_line_expired": "%1$s · 낙찰함으로 돌아옴"
 }

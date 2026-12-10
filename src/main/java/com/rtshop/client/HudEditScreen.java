@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * HUD 를 끌어서 옮기고 크기를 바꾸는 화면 (Gold 표시, 퀘스트 HUD, PvP 표시, 4.0.0 화살 표시). 닫을 때 자동 저장된다.
+ * HUD 를 끌어서 옮기고 크기를 바꾸는 화면 (Gold 표시, 퀘스트 HUD, PvP 표시, 4.0.0 화살 표시, 4.5.1 경매 알림). 닫을 때 자동 저장된다.
  * 원하는 HUD 를 눌러 고른 뒤 끌거나 아래 버튼·마우스 휠·방향키로 조절한다.
  */
 public class HudEditScreen extends Screen {
@@ -18,6 +18,8 @@ public class HudEditScreen extends Screen {
     public static final int PVP = 2;
     /** 4.0.0: 지금 쏠 화살 표시 (크기 · 평소 진하기 · 숨기기, 글꼴 · 언어 줄은 없음). */
     public static final int ARROW = 3;
+    /** 4.5.1: 경매 알림 쪽지 (보임 · 크기 셋 · 자리 · 보이는 시간). */
+    public static final int AUCTION = 4;
 
     private int selected = GOLD;
     private boolean dragging = false;
@@ -64,6 +66,9 @@ public class HudEditScreen extends Screen {
         if (selected == ARROW) {   // 보임 · 평소 진하기 · 화살 조작 키 (키 설정 화면)
             return new int[][]{{this.width / 2 - 166, 104}, {this.width / 2 - 58, 116}, {this.width / 2 + 62, 104}};
         }
+        if (selected == AUCTION) {   // 보임 · 보이는 시간 · 크기
+            return new int[][]{{this.width / 2 - 170, 104}, {this.width / 2 - 62, 124}, {this.width / 2 + 66, 104}};
+        }
         if (selected != QUEST) {
             return new int[][]{{this.width / 2 - 60, 120}};
         }
@@ -78,7 +83,7 @@ public class HudEditScreen extends Screen {
 
     /** 세 번째 줄 버튼들 {x, w} : 글꼴, 글자 크기, (퀘스트·PvP HUD) 언어. */
     private int[][] row3() {
-        if (selected == ARROW) {
+        if (selected == ARROW || selected == AUCTION) {
             return new int[0][];
         }
         if (selected == GOLD) {
@@ -253,8 +258,13 @@ public class HudEditScreen extends Screen {
         return ArrowHud.bounds(this.width, this.height);
     }
 
+    private int[] auctionBounds() {
+        return AuctionNotes.previewBounds(this.width, this.height);
+    }
+
     private static String nameKey(int which) {
         if (which == ARROW) return "rtshop.hud.name_arrow";
+        if (which == AUCTION) return "rtshop.hud.name_auction";
         return which == GOLD ? "rtshop.hud.name_gold" : which == PVP ? "rtshop.hud.name_pvp" : "rtshop.hud.name_quest";
     }
 
@@ -280,6 +290,12 @@ public class HudEditScreen extends Screen {
         ArrowHud.drawPreview(g, ab);
         if (!cfg.arrowHudEnabled) {
             g.fill(ab[0], ab[1], ab[0] + ab[2], ab[1] + ab[3], 0x99000000);
+        }
+        int[] nb = auctionBounds();
+        frame(g, nb, selected == AUCTION, Ui.inside(mx, my, nb[0], nb[1], nb[2], nb[3]), cfg.auctionNotesEnabled);
+        AuctionNotes.drawPreview(g, nb);
+        if (!cfg.auctionNotesEnabled) {
+            hiddenMark(g, nb);
         }
         if (!cfg.hudEnabled) {
             hiddenMark(g, gb);
@@ -327,6 +343,13 @@ public class HudEditScreen extends Screen {
 
     private String row2Label(int i) {
         ClientConfig cfg = ClientConfig.get();
+        if (selected == AUCTION) {
+            return switch (i) {
+                case 0 -> Component.translatable(cfg.auctionNotesEnabled ? "rtshop.hud.shown" : "rtshop.hud.hidden").getString();
+                case 1 -> Component.translatable("rtshop.hud.auction_seconds", cfg.auctionNotesSeconds).getString();
+                default -> Component.translatable("rtshop.hud.auction_size", Component.translatable("rtshop.hud.auction_size." + cfg.auctionNotesSize)).getString();
+            };
+        }
         if (selected == ARROW) {
             if (i == 2) return Component.translatable("rtshop.hud.arrow_keys").getString();
             return i == 0 ? Component.translatable(cfg.arrowHudEnabled ? "rtshop.hud.shown" : "rtshop.hud.hidden").getString()
@@ -358,6 +381,11 @@ public class HudEditScreen extends Screen {
     /** 고른 HUD 의 크기를 바꾼다 (퀘스트 HUD 는 글자와 너비를 함께). */
     private void scale(double factor) {
         ClientConfig cfg = ClientConfig.get();
+        if (selected == AUCTION) {   // 4.5.1: 크기 셋 (작게 · 보통 · 크게) — 글꼴이 GUI 배율마다 따로라 늘이지 않고 한 칸씩
+            cfg.auctionNotesSize += factor > 1 ? 1 : -1;
+            cfg.clampAuctionNotes();
+            return;
+        }
         if (selected == ARROW) {
             int[] b = arrowBounds();
             double mx = b[0] + b[2] / 2.0, my = b[1] + b[3] / 2.0;
@@ -423,6 +451,8 @@ public class HudEditScreen extends Screen {
                 cfg.resetHud();
             } else if (selected == ARROW) {
                 cfg.resetArrowHud();
+            } else if (selected == AUCTION) {
+                cfg.resetAuctionNotes();
             } else if (selected == PVP) {
                 cfg.resetPvpHud();
             } else {
@@ -467,6 +497,15 @@ public class HudEditScreen extends Screen {
                 return true;
             }
         }
+        // 4.5.1: 맨 나중에 그린 경매 알림부터 (오른쪽 위에서 다른 표시와 겹칠 수 있음)
+        int[] nb = auctionBounds();
+        if (Ui.inside(mx, my, nb[0], nb[1], nb[2], nb[3])) {
+            select(AUCTION);
+            dragging = true;
+            grabX = mx - nb[0];
+            grabY = my - nb[1];
+            return true;
+        }
         // 위에 그려진 퀘스트 HUD 부터 확인
         int[] qb = questBounds();
         int[] gb = goldBounds();
@@ -505,6 +544,13 @@ public class HudEditScreen extends Screen {
 
     private void row2Click(int i) {
         ClientConfig cfg = ClientConfig.get();
+        if (selected == AUCTION) {
+            if (i == 0) cfg.auctionNotesEnabled = !cfg.auctionNotesEnabled;
+            else if (i == 1) cfg.auctionNotesSeconds = cfg.auctionNotesSeconds == 3 ? 6 : cfg.auctionNotesSeconds == 6 ? 10 : cfg.auctionNotesSeconds == 10 ? 20 : 3;
+            else cfg.auctionNotesSize = (cfg.auctionNotesSize + 1) % 3;
+            cfg.clampAuctionNotes();
+            return;
+        }
         if (selected == ARROW) {
             if (i == 0) cfg.arrowHudEnabled = !cfg.arrowHudEnabled;
             else if (i == 1) cfg.arrowHudAlpha = cfg.arrowHudAlpha == 40 ? 70 : cfg.arrowHudAlpha == 70 ? 100 : 40;
@@ -576,6 +622,10 @@ public class HudEditScreen extends Screen {
                 cfg.arrowHudX = Math.max(0, nx);
                 cfg.arrowHudY = Math.max(0, ny);
                 cfg.clampArrow();
+            } else if (selected == AUCTION) {
+                cfg.auctionNotesX = Math.max(0, nx);
+                cfg.auctionNotesY = Math.max(0, ny);
+                cfg.clampAuctionNotes();
             } else {
                 cfg.hudX = nx;
                 cfg.hudY = ny;
@@ -609,6 +659,19 @@ public class HudEditScreen extends Screen {
         double sy = 1.0 / Math.max(1, this.height);
         boolean q = selected == QUEST;
         boolean pv = selected == PVP;
+        if (selected == AUCTION && key >= 262 && key <= 265) {
+            if (cfg.auctionNotesX < 0 || cfg.auctionNotesY < 0) {   // 처음 자리에서 처음 움직이면 지금 자리를 비율로 적어 둔다
+                int[] nb = auctionBounds();
+                cfg.auctionNotesX = nb[0] / (double) Math.max(1, this.width);
+                cfg.auctionNotesY = nb[1] / (double) Math.max(1, this.height);
+            }
+            if (key == 263) cfg.auctionNotesX -= sx;
+            else if (key == 262) cfg.auctionNotesX += sx;
+            else if (key == 265) cfg.auctionNotesY -= sy;
+            else cfg.auctionNotesY += sy;
+            cfg.clampAuctionNotes();
+            return true;
+        }
         if (selected == ARROW && key >= 262 && key <= 265) {
             if (cfg.arrowHudX < 0 || cfg.arrowHudY < 0) {   // 처음 자리에서 처음 움직이면 지금 자리를 비율로 적어 둔다
                 int[] ab = arrowBounds();
@@ -635,8 +698,8 @@ public class HudEditScreen extends Screen {
             case 264 -> { // 아래
                 if (q) cfg.questHudY += sy; else if (pv) cfg.pvpHudY += sy; else cfg.hudY += sy;
             }
-            case 258 -> { // Tab: 다음 HUD 고르기 (Gold → 퀘스트 → PvP → 화살)
-                select(selected == GOLD ? QUEST : selected == QUEST ? PVP : selected == PVP ? ARROW : GOLD);
+            case 258 -> { // Tab: 다음 HUD 고르기 (Gold → 퀘스트 → PvP → 화살 → 경매 알림)
+                select(selected == GOLD ? QUEST : selected == QUEST ? PVP : selected == PVP ? ARROW : selected == ARROW ? AUCTION : GOLD);
                 return true;
             }
             default -> {
@@ -668,6 +731,16 @@ public class HudEditScreen extends Screen {
 
     public void clickRow2ForTest(int i) {
         row2Click(i);
+    }
+
+    /** 점검용: 고른 HUD 의 크기를 바꾼다 (작게 · 크게 단추와 같음). */
+    public void scaleForTest(double factor) {
+        scale(factor);
+    }
+
+    /** 점검용: 경매 알림의 편집 자리 {x, y, w, h}. */
+    public int[] auctionBoundsForTest() {
+        return auctionBounds();
     }
 
     public void clickRow3ForTest(int i) {
