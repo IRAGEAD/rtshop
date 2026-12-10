@@ -411,9 +411,11 @@ final class Test400Arrows {
         SelfTest.check("4.0.0 smoke arrow: a smoke cloud blinds those inside and mobs lose their target (one outside stays clear)",
                 zombie.hasEffect(MobEffects.BLINDNESS) && zombie.getTarget() == null && !bait.hasEffect(MobEffects.BLINDNESS),
                 zombie.hasEffect(MobEffects.BLINDNESS) + " · target " + zombie.getTarget() + " · outside " + bait.hasEffect(MobEffects.BLINDNESS));
-        // 화살비 (4.4.0): 0.1초 뒤부터 1.5초 동안 스물네 발이 한 발씩 다른 때에, 반경 4.5 안으로 (피해 40%, 줍지 못함, 화살비 그림)
+        // 화살비 (4.4.0 · 4.5.2): 0.1초 뒤부터 1.5초 동안 한 발씩 다른 때에 — 앞의 몇 발은 맞은 곳 (맞힌 몹) 둘레 1칸, 나머지는 반경 안으로,
+        // 한 발마다 8 ~ 22° 비스듬히 (화살비마다 바람 방향 하나 — 떨어질 자리는 그대로), 한 발 피해 VOLLEY_DAMAGE, 줍지 못함, 화살비 그림
         LivingEntity r1 = target(level, EntityType.PIG, X, Y, Z + 75, spawned);
         com.rtshop.arrow.ArrowClouds.rainedForTest = 0;
+        com.rtshop.arrow.ArrowClouds.AIMS_FOR_TEST.clear();
         shoot(level, p, ArrowKind.VOLLEY, mid(r1));
         com.rtshop.arrow.ArrowClouds.tickForTest(level.getServer(), ArrowKind.VOLLEY_DELAY - 1);
         int early = com.rtshop.arrow.ArrowClouds.rainedForTest;
@@ -422,24 +424,41 @@ final class Test400Arrows {
         java.util.Map<java.util.UUID, AbstractArrow> seen = new java.util.HashMap<>();
         int half = -1;
         for (int t = 0; t < ArrowKind.VOLLEY_WINDOW + 1; t++) {
-            for (AbstractArrow ar : level.getEntitiesOfClass(AbstractArrow.class, new AABB(X - 7, Y - 2, Z + 68, X + 7, Y + 16, Z + 82),
+            for (AbstractArrow ar : level.getEntitiesOfClass(AbstractArrow.class, new AABB(X - 14, Y - 2, Z + 61, X + 14, Y + 18, Z + 89),
                     a -> a.getPersistentData().getBoolean(com.rtshop.arrow.ArrowClouds.VOLLEY_CHILD))) seen.putIfAbsent(ar.getUUID(), ar);
             if (t == ArrowKind.VOLLEY_WINDOW / 2) half = com.rtshop.arrow.ArrowClouds.rainedForTest;
             com.rtshop.arrow.ArrowClouds.tickForTest(level.getServer(), 1);
         }
         boolean rainOk = !seen.isEmpty();
-        double far = 0;
+        int tilted = 0;
         for (AbstractArrow ar : seen.values()) {
             rainOk &= Math.abs(ar.getBaseDamage() - 2.0 * ArrowKind.VOLLEY_DAMAGE) < 1e-6 && ar.pickup == AbstractArrow.Pickup.CREATIVE_ONLY
                     && ar.getDeltaMovement().y < -1.0 && ar instanceof EffectArrow ea && ea.kind() == ArrowKind.VOLLEY && ea.isChild();
-            far = Math.max(far, Math.sqrt(Math.pow(ar.getX() - r1.getX(), 2) + Math.pow(ar.getZ() - r1.getZ(), 2)));
+            if (ar.getDeltaMovement().horizontalDistance() > 0.2) tilted++;
         }
-        SelfTest.check("4.4.0 volley arrow: from 0.1 s after it hits, twenty-four arrows fall one by one over 1.5 s (not all at once) within 4.5 blocks of the spot "
-                        + "(40% damage each, can't be picked up, drawn as volley arrows)",
+        // 떨군 자리: 맞은 곳 몇 발은 맞힌 돼지 둘레 1칸, 나머지는 반경 안 · 가운데도 빠지지 않음, 바깥은 비스듬히
+        double far = 0, focusFar = 0, near = 99;
+        int focus = 0, slant = 0;
+        java.util.List<double[]> aims = new java.util.ArrayList<>(com.rtshop.arrow.ArrowClouds.AIMS_FOR_TEST);
+        for (double[] a : aims) {
+            double d = Math.sqrt(Math.pow(a[0] - a[4], 2) + Math.pow(a[1] - a[5], 2));
+            if (a[2] > 0) {
+                focus++;
+                focusFar = Math.max(focusFar, d);
+                near = Math.min(near, Math.sqrt(Math.pow(a[0] - r1.getX(), 2) + Math.pow(a[1] - r1.getZ(), 2)));
+            } else far = Math.max(far, d);
+            if (a[3] >= ArrowKind.VOLLEY_TILT_MIN - 0.01 && a[3] <= ArrowKind.VOLLEY_TILT_MAX + 0.01) slant++;
+        }
+        SelfTest.check("4.4.0 / 4.5.2 volley arrow: from 0.1 s after it hits, its arrows fall one by one over 1.5 s (not all at once); the first few fall on the spot "
+                        + "it hit (here on the pig it hit, within 1 block) and the rest within the radius, each slanting 8-22° (one wind per volley) "
+                        + "(damage share each, can't be picked up, drawn as volley arrows)",
                 early == 0 && first >= 1 && first < ArrowKind.VOLLEY_COUNT && half > first && half < ArrowKind.VOLLEY_COUNT
-                        && com.rtshop.arrow.ArrowClouds.rainedForTest == ArrowKind.VOLLEY_COUNT && rainOk && far <= ArrowKind.VOLLEY_RADIUS + 0.3,
+                        && com.rtshop.arrow.ArrowClouds.rainedForTest == ArrowKind.VOLLEY_COUNT && rainOk && aims.size() == ArrowKind.VOLLEY_COUNT
+                        && focus == ArrowKind.VOLLEY_FOCUS && focusFar <= ArrowKind.VOLLEY_FOCUS_RADIUS + 0.01 && near <= ArrowKind.VOLLEY_FOCUS_RADIUS + 0.3
+                        && far <= ArrowKind.VOLLEY_RADIUS + 0.01 && slant >= ArrowKind.VOLLEY_COUNT * 3 / 4 && tilted >= seen.size() / 2,
                 early + " early · " + first + " first · " + half + " half · " + com.rtshop.arrow.ArrowClouds.rainedForTest + " all · seen " + seen.size() + " · " + rainOk
-                        + " · far " + String.format(java.util.Locale.ROOT, "%.2f", far));
+                        + " · focus " + focus + String.format(java.util.Locale.ROOT, " within %.2f (pig %.2f)", focusFar, near)
+                        + String.format(java.util.Locale.ROOT, " · far %.2f", far) + " · slanted " + slant + " · tilted in flight " + tilted + "/" + seen.size());
         for (AbstractArrow ar : seen.values()) ar.discard();
     }
 }

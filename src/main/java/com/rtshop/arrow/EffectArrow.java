@@ -51,6 +51,8 @@ public class EffectArrow extends AbstractArrow {
     private static final EntityDataAccessor<Byte> ROCKET = SynchedEntityData.defineId(EffectArrow.class, EntityDataSerializers.BYTE);
     /** 4.4.0 로켓 추진: 쏜 빠르기 (칸/틱) — 화면 쪽이 지금 빠르기와 견줘 「얼마나 빨라졌나」 를 셈. */
     private static final EntityDataAccessor<Float> ROCKET_V0 = SynchedEntityData.defineId(EffectArrow.class, EntityDataSerializers.FLOAT);
+    /** 4.5.2 도탄: 남은 튕김 수를 화면 쪽에도 (화면 쪽 화살도 같은 자리에서 튕겨 벽에 박혀 보이지 않게). */
+    private static final EntityDataAccessor<Byte> BOUNCES = SynchedEntityData.defineId(EffectArrow.class, EntityDataSerializers.BYTE);
     public static final byte ROCKET_NONE = 0, ROCKET_ARMED = 1, ROCKET_BURNING = 2, ROCKET_SPENT = 3;
     /** 분열을 했는가 · 폭발/번개가 터졌는가 (한 번만). */
     private boolean split, burst;
@@ -129,7 +131,7 @@ public class EffectArrow extends AbstractArrow {
         entityData.set(KIND, (byte) k.ordinal());
         if (k == ArrowKind.FIRE) setSecondsOnFire(100);   // 불붙은 화살 (바닐라: 맞은 것을 5초 동안 태움, 물 · 비에서 꺼짐)
         if (k == ArrowKind.PIERCE) setPierceLevel(ArrowKind.PIERCE_LEVEL);
-        if (k == ArrowKind.RICOCHET) bounces = ArrowKind.RICOCHET_BOUNCES;
+        if (k == ArrowKind.RICOCHET) setBounces(ArrowKind.RICOCHET_BOUNCES);
     }
 
     /** 4.4.0: 분열 곁 화살 · 화살비 한 발 (그 화살의 그림, 효과 없음 · 줍지 못함). */
@@ -138,7 +140,7 @@ public class EffectArrow extends AbstractArrow {
         a.child = true;
         a.split = true;
         a.burst = true;
-        a.bounces = 0;
+        a.setBounces(0);
         a.setSecondsOnFire(0);
         a.clearFire();
         a.setPierceLevel((byte) 0);
@@ -197,6 +199,19 @@ public class EffectArrow extends AbstractArrow {
         entityData.define(KIND, (byte) 0);
         entityData.define(ROCKET, ROCKET_NONE);
         entityData.define(ROCKET_V0, 0F);
+        entityData.define(BOUNCES, (byte) 0);
+    }
+
+    /** 4.5.2: 남은 튕김 수 (서버 = 이 칸 · 보내는 값 둘 다). */
+    private void setBounces(int n) {
+        bounces = n;
+        entityData.set(BOUNCES, (byte) Math.max(0, Math.min(127, n)));
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (BOUNCES.equals(key) && level().isClientSide) localBounces = entityData.get(BOUNCES);   // 서버가 센 것이 맞음
     }
 
     public ArrowKind kind() {
@@ -212,9 +227,15 @@ public class EffectArrow extends AbstractArrow {
 
     @Override
     public void tick() {
+        if (pendingBounce != null) {   // 4.5.2 도탄: 튕긴 다음 틱부터 튕긴 쪽으로 (바닐라가 막힘 · 맞음을 살피며 움직임)
+            setDeltaMovement(pendingBounce);
+            pendingBounce = null;
+            hasImpulse = true;
+        }
         if (!level().isClientSide && kind() == ArrowKind.ROCKET && !child) rocketBefore();
         if (isRemoved()) return;
         super.tick();
+        if (!level().isClientSide && pendingBounce != null) hasImpulse = false;   // 4.5.2: 튕긴 틱의 잠깐 멈춘 빠르기는 보내지 않음 (다음 틱에 튕긴 빠르기를 보냄)
         if (level().isClientSide) {
             if (kind() == ArrowKind.ROCKET) {
                 // 4.4.2: 로켓의 화면 쪽 (소리 · 꼬리) 은 client/ProjectileWatch 가 화면 틱마다 돌봄 (이 화살의 틱을 건너뛰는 모드가 있어도)
@@ -502,6 +523,7 @@ public class EffectArrow extends AbstractArrow {
         if (k == ArrowKind.BLAST || k == ArrowKind.STORM) {
             impact(mid, target);
         } else if (k == ArrowKind.VENOM || k == ArrowKind.SMOKE || k == ArrowKind.VOLLEY) {
+            lingerOn = target;   // 4.5.2 화살비: 맞힌 몹을 따라 그 몹 위에도 떨어짐
             linger(target.position().add(0, 0.1, 0));
         } else if (k == ArrowKind.DOUSE) {
             douse(mid);
@@ -516,10 +538,13 @@ public class EffectArrow extends AbstractArrow {
     }
 
     /** 독구름 · 연막 · 화살비: 꽂힌 자리에 남는 효과를 맡기고 화살은 사라진다 (한 번만). */
+    /** 4.5.2: 맞힌 몹 (화살비가 그 몹을 따라 떨어짐) — 블록에 꽂혔으면 null. */
+    private Entity lingerOn;
+
     private void linger(Vec3 at) {
         if (burst || !(level() instanceof ServerLevel sl)) return;
         burst = true;
-        ArrowClouds.add(sl, at, kind(), getOwner(), getBaseDamage());
+        ArrowClouds.add(sl, at, kind(), getOwner(), getBaseDamage(), lingerOn);
         if (kind() == ArrowKind.SMOKE) sl.playSound(null, at.x, at.y, at.z, SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.8F, 0.7F);
         if (kind() == ArrowKind.VENOM) sl.playSound(null, at.x, at.y, at.z, SoundEvents.SLIME_SQUISH, SoundSource.PLAYERS, 0.8F, 0.6F);
         lastImpactForTest = at;
@@ -583,8 +608,8 @@ public class EffectArrow extends AbstractArrow {
     @Override
     protected void onHitBlock(BlockHitResult r) {
         ArrowKind k = kind();
-        if (!level().isClientSide && !child && k == ArrowKind.RICOCHET && bounces > 0 && getDeltaMovement().length() > ArrowKind.RICOCHET_MIN_SPEED) {
-            ricochet(r);
+        if (!child && k == ArrowKind.RICOCHET && bouncesLeft() > 0 && getDeltaMovement().length() > ArrowKind.RICOCHET_MIN_SPEED) {
+            ricochet(r);   // 4.5.2: 화면 쪽도 같은 자리에서 튕김 (전에는 화면 쪽만 벽에 박혀 멈춘 것처럼 보였음)
             return;
         }
         byte rocket = k == ArrowKind.ROCKET ? entityData.get(ROCKET) : ROCKET_NONE;
@@ -625,8 +650,16 @@ public class EffectArrow extends AbstractArrow {
         Vec3 out = v.subtract(nn.scale(2 * v.dot(nn))).scale(ArrowKind.RICOCHET_KEEP);
         Vec3 at = r.getLocation().add(nn.scale(0.06));
         setPos(at.x, at.y, at.z);
-        setDeltaMovement(out);
-        bounces--;
+        // 4.5.2: 이번 틱의 남은 움직임은 바닐라가 막힘 · 맞음을 살피지 않고 한 틱을 통째로 옮겨서, 튕긴 바로 앞의 몹을 지나치거나 구석에서 벽 속으로 들어갔음 →
+        // 이번 틱은 튕긴 자리에 (방향만 그쪽으로) 두고, 다음 틱에 튕긴 빠르기로 (tick 의 pendingBounce).
+        pendingBounce = out;
+        setDeltaMovement(out.lengthSqr() > 1e-8 ? out.normalize().scale(1.0E-3) : out);
+        bounced = true;
+        if (level().isClientSide) {
+            localBounces = bouncesLeft() - 1;
+            return;
+        }
+        setBounces(bounces - 1);
         hasImpulse = true;
         if (level() instanceof ServerLevel sl) {
             sl.playSound(null, at.x, at.y, at.z, ArrowSounds.RICOCHET.get(), SoundSource.PLAYERS, 1.2F, 0.95F + random.nextFloat() * 0.1F);
@@ -644,7 +677,32 @@ public class EffectArrow extends AbstractArrow {
     public static volatile int bouncedForTest;
 
     public int bouncesLeft() {
+        if (level().isClientSide) return localBounces >= 0 ? localBounces : entityData.get(BOUNCES);
         return bounces;
+    }
+
+    /** 점검용 (4.5.2): 다음 틱에 실을 튕긴 빠르기 (없으면 null) · 맞힐 수 있는가. */
+    public Vec3 pendingBounceForTest() {
+        return pendingBounce;
+    }
+
+    public boolean canHitForTest(Entity e) {
+        return canHitEntity(e);
+    }
+
+    /** 4.5.2: 튕긴 다음 틱에 실을 빠르기 · 화면 쪽이 센 남은 튕김 (-1 = 서버가 보낸 값) · 한 번이라도 튕겼는가. */
+    private Vec3 pendingBounce;
+    private int localBounces = -1;
+    private boolean bounced;
+
+    /** 4.5.2: 튕긴 도탄 화살은 쏜 사람 · 파티원 · 그들의 펫을 맞히지 않음 (되돌아와 나를 맞히는 일 없이). */
+    @Override
+    protected boolean canHitEntity(Entity e) {
+        if (bounced && !child && kind() == ArrowKind.RICOCHET) {
+            if (e == getOwner()) return false;
+            if (level() instanceof ServerLevel sl && e instanceof LivingEntity le && spared(sl, le, getOwner())) return false;
+        }
+        return super.canHitEntity(e);
     }
 
     // ------------------------------------------------------------------ 4.4.0 지뢰
@@ -786,6 +844,7 @@ public class EffectArrow extends AbstractArrow {
         tag.putBoolean("rtshop_vertical", vertical);
         tag.putBoolean("rtshop_child", child);
         tag.putInt("rtshop_bounces", bounces);
+        tag.putBoolean("rtshop_bounced", bounced);
         tag.putByte("rtshop_rocket", entityData.get(ROCKET));
         tag.putInt("rtshop_rocket_tick", rocketTick);
         tag.putDouble("rtshop_rocket_v0", rocketV0);
@@ -811,7 +870,8 @@ public class EffectArrow extends AbstractArrow {
         split = tag.getBoolean("rtshop_split");
         vertical = tag.getBoolean("rtshop_vertical");
         child = tag.getBoolean("rtshop_child");
-        bounces = tag.getInt("rtshop_bounces");
+        setBounces(tag.getInt("rtshop_bounces"));
+        bounced = tag.getBoolean("rtshop_bounced");
         // 다시 불러온 로켓은 더 타지 않음 (다 탄 것으로 — 세계를 다시 켰을 때 공중에서 갑자기 날아가지 않게)
         byte rs = tag.getByte("rtshop_rocket");
         entityData.set(ROCKET, rs == ROCKET_NONE ? ROCKET_NONE : ROCKET_SPENT);

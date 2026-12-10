@@ -157,7 +157,7 @@ final class Test412 {
         }
         SelfTest.check("4.1.2 split side arrows and volley arrows ignore a mob's short invulnerability after a hit (both land right after a normal arrow, a weak normal arrow is still "
                         + "blocked), and on bosses they deal half",
-                mobOk && bossOk && ArrowKind.VOLLEY_DAMAGE == 0.4 && ArrowKind.MULTI_BOSS_MUL == 0.5,
+                mobOk && bossOk && ArrowKind.VOLLEY_DAMAGE == 0.55 && ArrowKind.MULTI_BOSS_MUL == 0.5,
                 "mob −" + (500 - h1) + " −" + (h1 - h2) + " (" + sideHit + ") −" + (h2 - h3) + " (" + rainHit + ") plain " + plainHit + " · " + bossWhy);
     }
 

@@ -100,9 +100,15 @@ public enum ArrowKind {
     /** 화살비 (4.4.0 사용자 12-09 17:32 「개수와 범위를 훨씬 늘리고 떨어지는 타이밍을 각각 다르게 · 가격 조정」 → 17:36 「24발 · 반경 4.5 · 1.5초 · 85 G 에서
      *  떨어지기 시작하는 시간만 줄여줘」): 꽂히고 0.1초 뒤부터 1.5초에 걸쳐 스물네 발이 한 발씩 다른 때에, 반경 4.5 안의 고르게 흩어진 자리로 10 ~ 13칸 위에서 떨어짐.
      *  (4.0.0 ~ 4.3.x: 0.5초 뒤 여섯 발 · 반경 2.2 · 한꺼번에.) 넓이에 견준 빽빽함은 예전과 비슷 (여섯 / 반경 2.2 ≈ 0.40, 스물넷 / 반경 4.5 ≈ 0.38 발/칸²). */
-    public static final int VOLLEY_DELAY = 2, VOLLEY_COUNT = 24, VOLLEY_WINDOW = 30;
+    public static final int VOLLEY_DELAY = 2, VOLLEY_COUNT = 40, VOLLEY_WINDOW = 30;
     /** 4.1.2 (사용자 12-09 「화살비 한 발의 피해가 너무 약해지지 않도록」): 한 발 50% → 40% (몹의 무적을 무시 — 보스에게는 20%). */
-    public static final double VOLLEY_RADIUS = 4.5, VOLLEY_HEIGHT = 10.0, VOLLEY_HEIGHT_JITTER = 3.0, VOLLEY_DAMAGE = 0.4;
+    public static final double VOLLEY_RADIUS = 4.0, VOLLEY_HEIGHT = 10.0, VOLLEY_HEIGHT_JITTER = 3.0, VOLLEY_DAMAGE = 0.55;
+    /**
+     * 4.5.2 (사용자 12-10 17:41 「화살이 맞은 곳에도 떨어지게 · 떨어지는 각도도 랜덤하게 · 너무 약한 것 같아」): 앞의 몇 발은 맞은 곳 (맞힌 몹이면 그 몹) 둘레
+     * 반경 1칸으로 — 전에는 가운데 0.6칸에 한 발도 안 떨어져 맞힌 몹이 거의 안 맞았음. 한 발마다 8 ~ 22° 비스듬히 (화살비마다 바람 방향 하나, 방향 ±25°).
+     */
+    public static final int VOLLEY_FOCUS = 6;
+    public static final double VOLLEY_FOCUS_RADIUS = 1.0, VOLLEY_TILT_MIN = 8.0, VOLLEY_TILT_MAX = 22.0, VOLLEY_WIND_SPREAD = 25.0;
 
     // ---- 4.4.0 로켓 추진 화살 (12-09 답: 세기 「보통」 · 「가속을 너무 빠르게 하진 말고, 최대 속도를 4배로」 · 소리 ㄱ-3 · 맞을 때 「나 · 더 날카롭게」 · 들리는 거리 「보통」 · 값 80 G)
     /** 끝까지 당겨 쏜 것 (치명 화살 — 쇠뇌는 언제나) 만 점화: 쏘고 0.5초 뒤 점화 → 1.5초에 걸쳐 쏜 빠르기의 4배까지 → 점화 뒤 3초 동안 일직선 (쏜 순간부터 중력 없음), 그 뒤 보통 화살. */

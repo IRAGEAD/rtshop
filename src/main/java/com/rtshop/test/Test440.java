@@ -521,8 +521,10 @@ final class Test440 {
             a.tick();
             ticks++;
             if (EffectArrow.bouncedForTest == bb + 1 && ratio < 0) {
-                ratio = a.getDeltaMovement().length() / vb.length();
-                back = a.getDeltaMovement().x < 0;
+                // 4.5.2: 튕긴 틱은 그 자리에 머물고 (방향만), 다음 틱에 튕긴 빠르기로 — 실을 빠르기로 잰다
+                Vec3 out = a.pendingBounceForTest() != null ? a.pendingBounceForTest() : a.getDeltaMovement();
+                ratio = out.length() / vb.length();
+                back = out.x < 0;
             }
         }
         boolean ok = EffectArrow.bouncedForTest == b0 + 2 && a.stuck() && a.bouncesLeft() == 0 && ratio > 0.80 && ratio < 0.88 && back
@@ -530,6 +532,36 @@ final class Test440 {
         SelfTest.check("4.4.0 ricochet arrow: bounces off walls twice (mirrored, keeping 85 % of its speed each time), then sticks like an arrow",
                 ok, "bounces " + (EffectArrow.bouncedForTest - b0) + " · stuck " + a.stuck() + " · left " + a.bouncesLeft() + String.format(" · speed × %.3f", ratio)
                         + " · back " + back + " · ticks " + ticks);
+
+        // 4.5.2 (사용자 12-10 17:49 「도탄 화살의 판정도 이상한 것 같아」): 튕긴 바로 앞 (첫 틱 거리 안) 의 몹도 맞음 — 전에는 튕긴 틱의 남은 움직임을
+        // 바닐라가 맞음 · 막힘을 살피지 않고 옮겨 지나쳤음. 비스듬히 벽에 맞혀, 들어오는 길에는 없고 튕겨 나가는 길 1칸 앞에 선 좀비
+        net.minecraft.world.entity.monster.Zombie z = new net.minecraft.world.entity.monster.Zombie(level);
+        z.moveTo(r0.getX() + 2.0, r0.getY(), r0.getZ() + 2.25, 0, 0);
+        z.setNoAi(true);
+        z.setSilent(true);
+        level.addFreshEntity(z);
+        spawned.add(z);
+        float hp0 = z.getHealth();
+        EffectArrow b = new EffectArrow(level, p, ArrowKind.RICOCHET);
+        b.setPos(r0.getX() + 0.5, r0.getY() + 0.6, r0.getZ() + 0.5);
+        b.setDeltaMovement(new Vec3(2.0, 0, 1.0));
+        b.setNoGravity(true);
+        b.setCritArrow(false);
+        level.addFreshEntity(b);
+        spawned.add(b);
+        int bounceTick = -1, hitTick = -1;
+        for (int i = 0; i < 12 && !b.isRemoved() && !b.stuck(); i++) {
+            int bb = EffectArrow.bouncedForTest;
+            b.tick();
+            if (EffectArrow.bouncedForTest > bb && bounceTick < 0) bounceTick = i;
+            if (z.getHealth() < hp0 && hitTick < 0) hitTick = i;
+        }
+        // 튕긴 도탄은 쏜 사람을 맞히지 않음 (되돌아와도) · 튕기기 전에는 바닐라 그대로
+        boolean spareOwner = !b.canHitForTest(p);
+        SelfTest.check("4.5.2 ricochet arrow: a mob standing right on the path out of a bounce is hit (the move after a bounce is checked like any other), "
+                        + "and a bounced ricochet never hits its shooter",
+                bounceTick >= 0 && hitTick > bounceTick && hitTick <= bounceTick + 2 && z.getHealth() < hp0 && spareOwner,
+                "bounce at tick " + bounceTick + " · hit at tick " + hitTick + " · zombie " + hp0 + " → " + z.getHealth() + " · spares owner " + spareOwner);
     }
 
     // ------------------------------------------------------------------ 산탄
