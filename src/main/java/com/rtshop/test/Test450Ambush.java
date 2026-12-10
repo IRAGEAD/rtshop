@@ -261,7 +261,7 @@ final class Test450Ambush {
         long ga = Economy.wallet(a) - walletA, gb = Economy.wallet(b) - walletB;
         int ca = chests(a), cb = chests(b);
         long pool = Ambush.pool(c, 2, 1);
-        boolean cleared = level.getEntitiesOfClass(Entity.class, new AABB(X - 60, Y - 20, Z - 60, X + 60, Y + 20, Z + 60), e -> e.getTags().contains(Ambush.TAG)).isEmpty();
+        boolean cleared = level.getEntitiesOfClass(Entity.class, new AABB(X - 60, Y - 20, Z - 60, X + 60, Y + 20, Z + 60), e -> e.isAlive() && e.getTags().contains(Ambush.TAG)).isEmpty();   // 쓰러진 몹은 죽는 모습(1초) 뒤에 사라짐
         String sent = Ambush.lastSentForTest;
         SelfTest.check("4.5.0 bringing down the captain wins: the pot (2 fighters in ch.1 = 4,200 G) is split by contribution (the captain's slayer first), "
                         + "1st gets 2 spoils chests and 2nd 1, the horde vanishes and both get the podium",
@@ -305,7 +305,7 @@ final class Test450Ambush {
         List<LivingEntity> w1 = mobs(level, ev, 1);
         if (!w1.isEmpty()) w1.get(0).hurt(a.damageSources().playerAttack(a), 1000F);
         Ambush.tickForTest(server, ev.firstWaveAt + c.timeLimitSeconds * 20L + 20);
-        boolean cleared = level.getEntitiesOfClass(Entity.class, new AABB(X - 60, Y - 20, Z - 60, X + 60, Y + 20, Z + 60), e -> e.getTags().contains(Ambush.TAG)).isEmpty();
+        boolean cleared = level.getEntitiesOfClass(Entity.class, new AABB(X - 60, Y - 20, Z - 60, X + 60, Y + 20, Z + 60), e -> e.isAlive() && e.getTags().contains(Ambush.TAG)).isEmpty();   // 쓰러진 몹은 죽는 모습(1초) 뒤에 사라짐
         SelfTest.check("4.5.0 if the captain is not down within 6 minutes the horde scatters: no reward and no other penalty",
                 Ambush.lastForTest == ev && ev.phase == Ambush.Phase.FAILED && "time".equals(ev.endReason) && Economy.wallet(a) == wallet && chests(a) == 0
                         && Ambush.current() == null && cleared && Ambush.lastSentForTest.contains("\"won\":false"),
@@ -335,7 +335,10 @@ final class Test450Ambush {
         }
         // [합류]: 마을 밖의 사람은 마을로 한 번 (바로), 이미 마을에 있는 사람은 그대로
         String j1 = Ambush.join(far).getString(), j2 = Ambush.join(far).getString(), j3 = Ambush.join(a).getString();
-        boolean came = Ambush.nearTown(far, c.townRadius);
+        // 가짜 플레이어는 순간이동을 받지 않으므로 (귀환권 시험과 같이) 보낼 자리로 본다 — 옮기는 것은 귀환권과 같은 TownSpawn.send
+        TownSpawn.Arrival to = TownSpawn.townPoint(server);
+        boolean came = j1.equals(net.minecraft.network.chat.Component.translatable("rtshop.ambush.joined_town").getString()) && ev.teleported.contains(far.getUUID())
+                && to != null && Math.abs(to.x() - (X + 0.5)) < 0.01 && Math.abs(to.z() - (Z + 0.5)) < 0.01;
         far.moveTo(X + 3000.5, Y + 1, Z + 0.5, 0, 0);
         long now = ev.warnUntil + (20 - ev.warnUntil % 20) % 20;
         Ambush.tickForTest(server, now);
@@ -361,7 +364,7 @@ final class Test450Ambush {
                         + "far away straight to town once, and standing by the bell while the horde presses on counts as guarding; no field ambush starts inside town",
                 noField && w1.size() == 8 && gate && came && !j1.equals(j2) && j3.equals(net.minecraft.network.chat.Component.translatable("rtshop.ambush.already_town").getString())
                         && Math.abs(bell - c.bellPerSecond) < 0.01,
-                "noField " + noField + " · " + w1.size() + " mobs · gate " + gate + " · came " + came + " · bell +" + bell + " · " + j1 + " / " + j2);
+                "noField " + noField + " · " + w1.size() + " mobs · gate " + gate + " · came " + came + " · bell +" + bell + " · " + j1 + " / " + j2 + " / " + j3);
         Ambush.stop(server);
         boolean stopped = Ambush.current() == null && "stop".equals(ev.endReason);
 
