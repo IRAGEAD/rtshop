@@ -425,7 +425,7 @@ p = q("story_1_23a", ch(C1, 17, N1), "이름을 적어 주세요", ARCH,
           NIC + "(컵을 들여다본다. 얼굴이 또렷하다.) …보인다. 나 보여. 하하, 나 생각보다 잘생겼네.",
           NIC + "{name}. 고마워. …다음엔 내가 네 이름 적어 줄게. 글씨는 못 쓰지만.",
           "▷ (웃는다.)",
-      ])], gold=1500, requires=[p], flags=["ch1_nico_named"],
+      ]) | {"last": True}], gold=1500, requires=[p], flags=["ch1_nico_named"],
       sceneDone=names("베스탈리아 연대기 · 다시 적은 이름", "니코, 바다 건너 소금 곶\n빵을 나눠 주는 사람. 친구를 따라온 사람."))
 
 

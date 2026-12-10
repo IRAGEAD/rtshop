@@ -134,7 +134,7 @@ final class Test460 {
     }
 
     /** 한국어가 섞인 모든 글이 영어 표에 있는가. */
-    private static void englishOf(JsonElement e, String where, List<String> missing) {
+    static void englishOf(JsonElement e, String where, List<String> missing) {
         if (e == null) return;
         if (e.isJsonObject()) {
             for (Map.Entry<String, JsonElement> en : e.getAsJsonObject().entrySet()) {

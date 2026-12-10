@@ -531,7 +531,7 @@ p = q("story_2_24", ch(C2, 24, N2), "불에 비춰 본 편지", ARCH,
           ISA + "대장님. 조각가의 수도원에서 본 여덟 개의 돌이요. 마당에 선 건 본이었죠. 여덟째 본은 면이 비어 있었고요. '여덟 번째 돌은 아직 이름을 기다린다'고 했어요. 그런데 진짜 여덟째 돌이 어디로 갔는지는 어디에도 안 적혀 있었어요.",
           ROR + "…굴 밑에 있다는 거냐. 그 돌이.",
           ISA + "모르겠어요. 그래서 가 봐야 해요. 이번엔 적을 말을 찾아서요.",
-      ])], gold=5000, requires=[p], flags=["clue_kael_letter"],
+      ]) | {"last": True}], gold=5000, requires=[p], flags=["clue_kael_letter"],
       companion=roran("mowziesmobs:umvuthana_grove"))
 
 # ---- 8막: 첫 굴로 (Qliphoth Awakening: 케세드). 원정이 처음 사람을 잃은 자리로 돌아가 원정을 끝낸다.

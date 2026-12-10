@@ -1006,6 +1006,72 @@ public final class QuestManager {
         return n > 0;
     }
 
+    /** 4.7.0 (5단계 이야기 · 3장): 다른 퀘스트에 합쳐져 없어진 3장 퀘스트 12개 (docs/story_s5_ch3_plan.md). */
+    public static final List<String> S7_MERGED = List.of("story_3_02", "story_3_05", "story_3_09", "story_3_16", "story_3_18", "story_3_24", "story_3_26", "story_3_27",
+            "story_3_31", "story_3_33b", "story_3_34", "story_3_37");
+    /** 4.7.0: 목표가 바뀐 3장 퀘스트의 옛 목표 (종류|대상|모드 — 그때의 story.json). 하던 진행은 같은 목표끼리 옮기고, 새 목표는 0 부터. */
+    public static final Map<String, List<String>> S7_OLD = Map.ofEntries(
+            Map.entry("story_3_01", List.of("TALK|shop_fisher|")),
+            Map.entry("story_3_04", List.of("TALK|shop_blacksmith|", "TALK|shop_restaurant|", "TALK|quest_guide|")),
+            Map.entry("story_3_08", List.of("STRUCTURE|aquamirae:shelter|aquamirae", "INSPECT|c3_wall1@aquamirae:shelter|aquamirae", "INSPECT|c3_wall2@aquamirae:shelter|aquamirae", "INSPECT|c3_wall3@aquamirae:shelter|aquamirae", "KILL|aquamirae:tortured_soul|aquamirae", "STRUCTURE|minecraft:igloo|!aquamirae", "KILL|minecraft:stray|!aquamirae")),
+            Map.entry("story_3_11", List.of("KILL|aquamirae:tortured_soul|aquamirae", "KILL|minecraft:drowned|!aquamirae")),
+            Map.entry("story_3_15", List.of("TALK|shop_fisher|")),
+            Map.entry("story_3_17", List.of("STRUCTURE|block_factorys_bosses:kraken_ship|block_factorys_bosses", "INSPECT|c3_deck@block_factorys_bosses:kraken_ship|block_factorys_bosses", "KILL|block_factorys_bosses:pirate_rook|block_factorys_bosses", "KILL|minecraft:pillager|!block_factorys_bosses")),
+            Map.entry("story_3_23", List.of("TALK|shop_fisher|", "TALK|attendance|")),
+            Map.entry("story_3_25", List.of("STRUCTURE|fdbosses:malkuth_arena|fdbosses", "INSPECT|c3_anchor@fdbosses:malkuth_arena|fdbosses", "INSPECT|c3_petitions@fdbosses:malkuth_arena|fdbosses", "INSPECT|c3_braziers@fdbosses:malkuth_arena|fdbosses", "STRUCTURE|minecraft:monument|!fdbosses", "INSPECT|c3_petitions_f@minecraft:monument|!fdbosses")),
+            Map.entry("story_3_29", List.of("INSPECT|c3_thaw|")),
+            Map.entry("story_3_30", List.of("STRUCTURE|aquamirae:ship|aquamirae", "INSPECT|c3_code@aquamirae:ship|aquamirae", "INSPECT|c3_roster@aquamirae:ship|aquamirae", "STRUCTURE|#minecraft:shipwreck|!aquamirae", "INSPECT|c3_code_f@#minecraft:shipwreck|!aquamirae")),
+            Map.entry("story_3_33a", List.of("STRUCTURE|fdbosses:geburah_arena|fdbosses", "INSPECT|c3_court1@fdbosses:geburah_arena|fdbosses", "INSPECT|c3_court2@fdbosses:geburah_arena|fdbosses", "INSPECT|c3_court3@fdbosses:geburah_arena|fdbosses", "KILL|minecraft:shulker|!fdbosses")),
+            Map.entry("story_3_36", List.of("STRUCTURE|aquamirae:ship|aquamirae", "INSPECT|c3_orb@aquamirae:ship|aquamirae", "INSPECT|c3_blueprint@aquamirae:ship|aquamirae", "INSPECT|c3_order@aquamirae:ship|aquamirae", "DELIVER|minecraft:amethyst_shard|!aquamirae")),
+            Map.entry("story_3_39", List.of("INSPECT|c3_docklamp|")));
+
+    /**
+     * 4.7.0 (5단계: 3장을 주인공 중심으로 다시 씀 — 42 → 30 퀘스트). 한 번만 (story_v15 표식).
+     * - 합쳐져 없어진 퀘스트를 하던 중이면 내려놓는다 (모두 뒤의 걸음을 앞 퀘스트에 합쳤으니, 앞 퀘스트는 이미 끝냈고 다음 퀘스트를 받으면 된다).
+     * - 하던 3장 퀘스트의 진행 칸은 같은 목표끼리 옮긴다 (S7_OLD). 새 목표는 0 부터.
+     * - 합쳐진 뒤 퀘스트가 주던 길잡이 · 표식은 앞 퀘스트를 이미 끝낸 사람에게 건넨다: 말쿠트의 눈 (3_24 → 3_23) · 게부라의 눈 (3_27 → 3_25) ·
+     *   「거울을 만든 손」 표식 (3_37 → 3_36). 없으면 섬 · 성채로 가는 길을 잃는다.
+     * - 끝낸 3장은 그대로 (식탁에서 한 말 — 3_30 의 새 선택 — 은 「고르지 않음」 으로 남는다).
+     */
+    public static boolean migrateStory15(ServerPlayer p) {
+        QuestData.Progress pr = prog(p);
+        if (pr.flags.contains("story_v15")) return false;
+        int n = 0;
+        for (String id : S7_MERGED) if (pr.active.remove(id) != null) n++;
+        for (Map.Entry<String, int[]> e : pr.active.entrySet()) {
+            QuestDef q = loaded.quests.get(e.getKey());
+            if (q == null || !q.id.startsWith("story_3_")) continue;
+            int[] old = e.getValue();
+            List<String> was = S7_OLD.get(q.id);
+            if (was == null) {
+                if (old.length != q.objectives.size()) {
+                    e.setValue(java.util.Arrays.copyOf(old, q.objectives.size()));
+                    n++;
+                }
+                continue;
+            }
+            List<String> oldKeys = new ArrayList<>();
+            for (String k : was) {
+                String[] parts = k.split("\\|", -1);
+                if (parts.length >= 3 && QuestDef.modOk(parts[2])) oldKeys.add(parts[0] + "|" + parts[1]);
+            }
+            int[] fresh = new int[q.objectives.size()];
+            for (int j = 0; j < q.objectives.size(); j++) {
+                QuestDef.Objective ob = q.objectives.get(j);
+                int i = oldKeys.indexOf(ob.type.name() + "|" + ob.target);
+                if (i >= 0 && i < old.length) fresh[j] = old[i];
+            }
+            e.setValue(fresh);
+            n++;
+        }
+        if (pr.completed.contains("story_3_23") && !pr.completed.contains("story_3_24") && !pr.completed.contains("story_3_25")) n += giveOnce(p, "fdbosses:eye_of_malkuth");
+        if (pr.completed.contains("story_3_25") && !pr.completed.contains("story_3_27") && !pr.completed.contains("story_3_33a")) n += giveOnce(p, "fdbosses:eye_of_geburah");
+        if (pr.completed.contains("story_3_36") && !pr.completed.contains("story_3_37") && pr.flags.add("clue_mirror_maker")) n++;
+        pr.flags.add("story_v15");
+        QuestData.get(p.server).dirty();
+        return n > 0;
+    }
+
     /** 이 아이템을 count 개 건넨다 (가방이 차면 발밑에). 건넸으면 1. */
     private static int giveStack(ServerPlayer p, String itemId, int count) {
         net.minecraft.world.item.Item item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation(itemId));
@@ -1230,6 +1296,7 @@ public final class QuestManager {
             migrateStory12(p);
             migrateStory13(p);
             migrateStory14(p);
+            migrateStory15(p);
         }
     }
 
@@ -1939,6 +2006,24 @@ public final class QuestManager {
         }
     }
 
+    /**
+     * 4.7.0: 그 사람에게 보낼 장면 — "byFlag": {"표식": {바꿀 칸들}} 이 있으면 그 사람이 가진 첫 표식의 칸으로 덮어쓴다 (고른 것에 따라 달라지는 한마디).
+     * 표식이 하나도 없으면 원래 장면 그대로. "byFlag" 자체는 보내지 않는다.
+     */
+    public static com.google.gson.JsonObject sceneFor(ServerPlayer p, com.google.gson.JsonObject o) {
+        com.google.gson.JsonObject c = o.deepCopy();
+        if (c.has("byFlag") && c.get("byFlag").isJsonObject()) {
+            com.google.gson.JsonObject by = c.getAsJsonObject("byFlag");
+            c.remove("byFlag");
+            for (Map.Entry<String, com.google.gson.JsonElement> e : by.entrySet()) {
+                if (!hasFlag(p, e.getKey()) || !e.getValue().isJsonObject()) continue;
+                for (Map.Entry<String, com.google.gson.JsonElement> f : e.getValue().getAsJsonObject().entrySet()) c.add(f.getKey(), f.getValue().deepCopy());
+                break;
+            }
+        }
+        return c;
+    }
+
     /** 이야기 연출을 보낸다. "party": true 면 가까운 파티원에게도. */
     public static void scene(ServerPlayer p, com.google.gson.JsonObject o) {
         if (o == null) return;
@@ -1946,7 +2031,7 @@ public final class QuestManager {
             queueDream(p, o); // 꿈 장면: 다음에 침대에서 잠들 때 보여 준다
             return;
         }
-        com.google.gson.JsonObject c = o.deepCopy();
+        com.google.gson.JsonObject c = sceneFor(p, o);
         if (!c.has("closeScreen")) c.addProperty("closeScreen", true);
         com.rtshop.story.BossIntros.send(p, c);
         if (o.has("party") && o.get("party").getAsBoolean()) {
@@ -2084,7 +2169,7 @@ public final class QuestManager {
         if (!q.giver.equals(npcKey) && !q.turnInNpc().equals(npcKey)) return false;
         for (int i = 0; i < q.objectives.size() && i < pg.length; i++) {
             QuestDef.Objective ob = q.objectives.get(i);
-            if (ob.type == QuestDef.Type.TALK && ob.target.equals(npcKey) && pg[i] < ob.count) return true;
+            if (ob.type == QuestDef.Type.TALK && ob.target.equals(npcKey) && pg[i] < ob.count && talkReady(q, pg, i)) return true;
         }
         return false;
     }
@@ -2180,7 +2265,7 @@ public final class QuestManager {
         boolean touched = false, scene = false;
         for (int i = 0; i < q.objectives.size() && i < pg.length; i++) {
             QuestDef.Objective ob = q.objectives.get(i);
-            if (ob.type != QuestDef.Type.TALK || !ob.target.equals(npc) || pg[i] >= ob.count) continue;
+            if (ob.type != QuestDef.Type.TALK || !ob.target.equals(npc) || pg[i] >= ob.count || !talkReady(q, pg, i)) continue;
             if (ob.lines == null || ob.lines.size() == 0) {
                 pg[i] = ob.count;
                 touched = true;
@@ -2213,6 +2298,20 @@ public final class QuestManager {
         return false;
     }
 
+    /**
+     * 4.7.0: 이 대화 목표를 지금 할 수 있는가. 끝 장면 ("last") 이면 앞의 목표를 다 끝낸 뒤에야 — 내는 물건 (DELIVER) 은 가방에서 바로 세므로 기다리지 않는다.
+     * 끝 장면이 아닌 대화는 언제나 (예전 그대로).
+     */
+    public static boolean talkReady(QuestDef q, int[] pg, int i) {
+        if (q == null || pg == null || i < 0 || i >= q.objectives.size()) return false;
+        if (!q.objectives.get(i).last) return true;
+        for (int j = 0; j < i && j < pg.length; j++) {
+            QuestDef.Objective o = q.objectives.get(j);
+            if (o.type != QuestDef.Type.DELIVER && pg[j] < o.count) return false;
+        }
+        return true;
+    }
+
     /** 멀리서의 대화: 그 사람이 주거나 받는 퀘스트에서, 그 사람과의 대화 목표만 채운다 (다른 사람과의 대화는 찾아가서). */
     public static void onTalkOwn(ServerPlayer p, String npcKey, boolean sceneDone) {
         String before = nowTalking;
@@ -2234,7 +2333,7 @@ public final class QuestManager {
             boolean touched = false;
             for (int i = 0; i < q.objectives.size() && i < pg.length; i++) {
                 QuestDef.Objective ob = q.objectives.get(i);
-                if (ob.type == QuestDef.Type.TALK && ob.target.equals(npcKey) && pg[i] < ob.count
+                if (ob.type == QuestDef.Type.TALK && ob.target.equals(npcKey) && pg[i] < ob.count && talkReady(q, pg, i)
                         && (sceneDone || ob.lines == null || ob.lines.size() == 0)) {
                     pg[i] = ob.count;
                     touched = true;
@@ -2276,7 +2375,7 @@ public final class QuestManager {
             boolean touched = false;
             for (int i = 0; i < q.objectives.size() && i < pg.length; i++) {
                 QuestDef.Objective ob = q.objectives.get(i);
-                if (ob.type == QuestDef.Type.TALK && ob.target.equals(npcKey) && pg[i] < ob.count
+                if (ob.type == QuestDef.Type.TALK && ob.target.equals(npcKey) && pg[i] < ob.count && talkReady(q, pg, i)
                         && (sceneDone || ob.lines == null || ob.lines.size() == 0)) {
                     pg[i] = ob.count;
                     touched = true;
@@ -2941,7 +3040,7 @@ public final class QuestManager {
             if (!ready) {
                 for (int i = 0; i < q.objectives.size(); i++) {
                     QuestDef.Objective ob = q.objectives.get(i);
-                    if (ob.type == QuestDef.Type.TALK && (i >= e.getValue().length || e.getValue()[i] < Math.max(1, ob.count))) {
+                    if (ob.type == QuestDef.Type.TALK && (i >= e.getValue().length || e.getValue()[i] < Math.max(1, ob.count)) && talkReady(q, e.getValue(), i)) {
                         goTo = ob.target;
                         break;
                     }

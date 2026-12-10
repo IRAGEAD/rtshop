@@ -5310,6 +5310,37 @@ final class ClientSelfTest2 {
             waitTicks(12);
         });
         for (int i = 0; i < 6; i++) add(mc -> waitTicks(FirstFlameRenderer.sunDrawnForTest > sun441 && FirstFlameClient.loopsForTest > loops441 ? 0 : 10));
+        // 4.7.0: 모드팩의 세계에서는 앞쪽 하늘에 나무 · 구조물이 있어 날자마자 막혀 손으로 돌아갈 때가 있음 (모드팩 화면 시험에서 두 번) —
+        //        그때는 위를 올려다보고, 지나갈 길이 비어 있는 높이를 찾아 한 번 더 날린다
+        add(mc -> {
+            if (FirstFlameRenderer.sunDrawnForTest > sun441 && FirstFlameClient.loopsForTest > loops441) return;
+            mc.player.setXRot(-65F);
+            mc.player.xRotO = -65F;
+            final net.minecraft.world.phys.Vec3 look = mc.player.getViewVector(1F);
+            onServer(mc, sp -> {
+                net.minecraft.server.level.ServerLevel sl = sp.serverLevel();
+                net.minecraft.world.phys.Vec3 flat = new net.minecraft.world.phys.Vec3(look.x, 0, look.z).normalize();
+                net.minecraft.world.phys.Vec3 right = new net.minecraft.world.phys.Vec3(-flat.z, 0, flat.x);
+                net.minecraft.world.phys.Vec3 base = sp.getEyePosition().add(look.scale(8)).add(right.scale(-3));
+                net.minecraft.world.phys.Vec3 from = base.add(0, 24, 0);
+                for (int dy = 0; dy <= 24; dy += 2) {
+                    boolean clear = true;
+                    for (int k = 0; k <= 8 && clear; k++) clear = sl.getBlockState(net.minecraft.core.BlockPos.containing(base.add(0, dy, 0).add(right.scale(k)))).isAir();
+                    if (clear) {
+                        from = base.add(0, dy, 0);
+                        break;
+                    }
+                }
+                com.rtshop.arrow.FirstFlameArrow a = new com.rtshop.arrow.FirstFlameArrow(sl, sp, "test-441b");
+                a.setPos(from.x, from.y, from.z);
+                a.setDeltaMovement(right.scale(0.25));
+                a.setNoGravity(true);
+                a.getPersistentData().putBoolean("rtshop_test_arrow", true);
+                sl.addFreshEntity(a);
+            });
+            waitTicks(12);
+        });
+        for (int i = 0; i < 6; i++) add(mc -> waitTicks(FirstFlameRenderer.sunDrawnForTest > sun441 && FirstFlameClient.loopsForTest > loops441 ? 0 : 10));
         add(mc -> {
             check("4.4.1 a flying First Flame is drawn wrapped in a small sun with golden sparks spiralling around it, and its roaring flight sound follows it",
                     FirstFlameClient.loopsForTest > loops441 && FirstFlameRenderer.sunDrawnForTest > sun441,

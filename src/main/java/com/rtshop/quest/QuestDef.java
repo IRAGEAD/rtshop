@@ -93,6 +93,11 @@ public final class QuestDef {
         /** INSPECT: 이 흔적(ID)을 먼저 끝내야 나타난다 (발자국·잉크 점처럼 하나씩 이어지는 흔적). */
         public String after = "";
         /**
+         * 4.7.0 TALK: 끝 장면 — 앞의 목표 (내는 물건 빼고) 를 다 끝낸 뒤에야 이 대화가 열린다. 받자마자 · 멀리서 먼저 열려
+         * 다녀온 뒤의 이야기를 미리 듣게 되는 것을 막는다 (예: 3장 은신처를 다녀와 로란에게 듣는 말).
+         */
+        public boolean last;
+        /**
          * 3.87 KILL: 이 무기로 잡아야 센다. 무기 종류 ID (sword · axe · bow · crossbow · staff · dagger · spear · blunt · fist …, 직업 설정의 무기 종류),
          * magic (주문 피해), ranged (화살 · 투사체), shield (방패를 든 채). 쉼표로 여럿 = 그 가운데 하나. "" = 아무것으로나.
          */
@@ -303,6 +308,7 @@ public final class QuestDef {
             putText(jo, "use", ob.use);
             if (!ob.use.isEmpty() && ob.useCount != 1) jo.addProperty("useCount", ob.useCount);
             putText(jo, "after", ob.after);
+            if (ob.last) jo.addProperty("last", true);
             putText(jo, "with", ob.with);
             objs.add(jo);
         }
@@ -390,6 +396,7 @@ public final class QuestDef {
                 ob.use = str(jo, "use", "").trim();
                 ob.useCount = Math.max(1, jo.has("useCount") ? jo.get("useCount").getAsInt() : 1);
                 ob.after = str(jo, "after", "").trim();
+                ob.last = jo.has("last") && jo.get("last").isJsonPrimitive() && jo.get("last").getAsBoolean();
                 ob.with = str(jo, "with", "").trim().toLowerCase(java.util.Locale.ROOT);
                 if (ob.type == Type.KILL && ob.with.isEmpty()) {
                     int cut = ob.target.indexOf('@');

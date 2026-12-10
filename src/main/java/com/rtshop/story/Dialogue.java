@@ -287,7 +287,7 @@ public final class Dialogue {
             for (int i = 0; i < q.objectives.size(); i++) {
                 QuestDef.Objective ob = q.objectives.get(i);
                 if (ob.type == QuestDef.Type.TALK && ob.target.equals(npcKey) && ob.lines != null && ob.lines.size() > 0
-                        && pg != null && i < pg.length && pg[i] < ob.count) {
+                        && pg != null && i < pg.length && pg[i] < ob.count && QuestManager.talkReady(q, pg, i)) {
                     return texts(p, ob.lines);
                 }
             }
@@ -358,7 +358,7 @@ public final class Dialogue {
             for (int i = 0; i < q.objectives.size(); i++) {
                 QuestDef.Objective ob = q.objectives.get(i);
                 if (ob.type == QuestDef.Type.TALK && ob.target.equals(npcKey) && ob.lines != null && ob.lines.size() > 0
-                        && pg != null && i < pg.length && pg[i] < ob.count) {
+                        && pg != null && i < pg.length && pg[i] < ob.count && QuestManager.talkReady(q, pg, i)) {
                     return texts(p, ob.lines);
                 }
             }

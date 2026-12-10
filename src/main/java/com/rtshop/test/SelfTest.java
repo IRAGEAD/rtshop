@@ -1947,6 +1947,11 @@ public final class SelfTest {
         } catch (Throwable t) {
             crash("4.6.0", t);
         }
+        try {
+            Test470.run(server, level);
+        } catch (Throwable t) {
+            crash("4.7.0", t);
+        }
         com.rtshop.farm.Farmland.exemptForTest = false;
         com.rtshop.land.PlotManager.oldRulesForTest = false;
         try {
@@ -5993,7 +5998,7 @@ public final class SelfTest {
                         && king.objectives.size() == 1 && king.objectives.get(0).target.equals(fd ? "fdbosses:malkuth" : "minecraft:elder_guardian")
                         && king.order < l.quests.get("story_2_25").order && l.quests.get("story_3_28").objectives.stream().noneMatch(o -> o.type == QuestDef.Type.KILL)
                         && scale3.objectives.size() == 1 && scale3.objectives.get(0).target.equals(fd ? "fdbosses:geburah" : "minecraft:shulker")
-                        && capt.order < scale3.order && scale3.order < l.quests.get("story_3_29").order && l.quests.get("story_3_29").order < l.quests.get("story_3_34").order
+                        && capt.order < scale3.order && scale3.order < l.quests.get("story_3_29").order && l.quests.get("story_3_29").order < l.quests.get("story_3_35").order   // 4.7.0: 「내리는 법」(3_34) 은 「녹는 소리」 에 합쳐짐
                         && scale3.rewardFlags.contains("ch3_gift_withdrawn") && l.quests.get("story_3_23").requires.contains("story_2_24m")
                         && capt.order < orb.order
                         && orb.rewardFlags.contains("clue_two_cloaks") && l.quests.get("story_3_33").rewardFlags.contains("clue_hidden_page")
@@ -6010,11 +6015,11 @@ public final class SelfTest {
                 stone == null ? "null" : stone.toJson());
         QuestManager.reset(a);
         for (String f : List.of("story_v4", "story_v5")) QuestManager.setFlag(a, f, true);
-        QuestManager.forceComplete(a, "story_3_05");
+        QuestManager.forceComplete(a, "story_3_06");   // 4.7.0: 옛 3_05 는 3_04 에 합쳐짐
         QuestManager.setFlag(a, "seal_maze_mother", true);
         QuestManager.setFlag(a, "story_v6", false);
         QuestManager.migrateStory6(a);
-        boolean mid3 = !QuestManager.isCompleted(a, "story_3_05") && !QuestManager.hasFlag(a, "seal_maze_mother") && QuestManager.hasFlag(a, "story_v6");
+        boolean mid3 = !QuestManager.isCompleted(a, "story_3_06") && !QuestManager.hasFlag(a, "seal_maze_mother") && QuestManager.hasFlag(a, "story_v6");
         QuestManager.reset(a);
         for (String f : List.of("story_ch3_done", "ch3_released")) QuestManager.setFlag(a, f, true);
         QuestManager.setFlag(a, "story_v6", false);
@@ -6082,7 +6087,7 @@ public final class SelfTest {
                 && QuestManager.isCompleted(a, "story_3_22") && QuestManager.isCompleted(a, "story_2_26");
         QuestManager.reset(a);
         for (String f : v10) QuestManager.setFlag(a, f, true);
-        for (String id : List.of("story_3_28", "story_3_33", "story_3_34")) QuestManager.forceComplete(a, id);
+        for (String id : List.of("story_3_28", "story_3_33", "story_3_35")) QuestManager.forceComplete(a, id);   // 4.7.0: 3_34 는 3_29 에 합쳐짐
         QuestManager.migrateStory11(a);
         boolean s1past = QuestManager.isCompleted(a, "story_3_33a") && QuestManager.isCompleted(a, "story_3_33c") && QuestManager.hasFlag(a, "ch3_gift_withdrawn")
                 && QuestManager.hasFlag(a, "clue_scale_open") && QuestManager.isCompleted(a, "story_2_24m");

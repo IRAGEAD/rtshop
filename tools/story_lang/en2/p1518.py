@@ -1,0 +1,7 @@
+# 4.7.0 원장의 넷째 편지 (3장 · 다시 던지는 그물) — source2.json 1518 ~ 1520, 같은 순서
+START = 1518
+EN = [
+"Fourth Letter · The Little Boat",
+"To {name}. And to Nico too.\n\nYou asked me to tell the story of the little boat again. This time I won't leave anything out.\n\nThat night the storm circled the sea off the orphanage for three days. At dawn on the fourth day, a little boat washed up beneath the lighthouse.\n\n…the storm went once around the little boat that carried you. As if handing it over.\n\nInside the boat was you, wrapped in a blanket. You didn't even cry. You were looking the way the storm was going.\n\nEver since, on nights when the storm goes once around the lighthouse, everyone on this shore thinks of you.\n\nMake sure you eat properly. The two of you, together.",
+"To {name}. And to Nico too.\n\nNico tells me you talk about storms a lot these days. Then I suppose I can tell you now.\n\nThat night the storm circled the sea off the orphanage for three days. At dawn on the fourth day, a little boat washed up beneath the lighthouse.\n\n…the storm went once around the little boat that carried you. As if handing it over.\n\nInside the boat was you, wrapped in a blanket. You didn't even cry. You were looking the way the storm was going.\n\nEver since, on nights when the storm goes once around the lighthouse, everyone on this shore thinks of you.\n\nMake sure you eat properly. The two of you, together.",
+]

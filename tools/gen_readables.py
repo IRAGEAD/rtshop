@@ -12,7 +12,7 @@ STORY = json.load(open(os.path.join(ROOT, 'quests', 'story.json'), encoding='utf
 BY = {q['id']: q for q in STORY['quests']}
 FLAT = json.dumps(STORY, ensure_ascii=False).replace('\\"', '"').replace('\\n', '\n')
 
-VERSION = 2   # 4.5.0: 원장의 편지 · 나무 패 (5단계 이야기)
+VERSION = 3   # 4.5.0: 원장의 편지 · 나무 패 (5단계 이야기) · 4.7.0: 넷째 편지 (3장)
 
 
 def Q(text):
@@ -120,6 +120,10 @@ ITEMS["rtshop:chronicle_last_page"] = {
 Q("조사대원 한 사람 한 사람의 이름으로 적었어요. 열일곱 척에 타고 온 전부요.")
 
 # ---------------------------------------------------------------- 4.5.0 (5단계 이야기): 원장의 편지 · 나무 패
+_BOAT = ("그날 밤 폭풍은 고아원 앞바다를 사흘 동안 돌았단다. 나흘째 새벽, 작은 배 하나가 등대 밑으로 밀려왔지.\n\n"
+         + Q("…네가 실려 온 작은 배 둘레를 폭풍이 한 바퀴 돌고 갔단다. 건네주듯이.")
+         + "\n\n배 안에는 담요에 싸인 네가 있었다. 울지도 않더구나. 폭풍이 가는 쪽을 보고 있었다.\n\n"
+           "그 뒤로 이 바닷가에서는 폭풍이 등대를 한 바퀴 돌고 가는 밤이면 다들 네 생각을 한단다.\n\n밥은 꼭 챙겨 먹어라. 둘이 같이.")
 ITEMS["rtshop:matron_letter"] = {
     "title": "원장의 편지", "sub": "소금 곶 고아원에서",
     "pages": [
@@ -128,6 +132,11 @@ ITEMS["rtshop:matron_letter"] = {
         page("니코의 편지 끝에 보탠 한 줄.\n\n" + Q("「여기 사람들은 이름을 적어 줘요. 저도 적혔어요. 니코도요.」"), head="답장에 보탠 한 줄", by="{name}", flags=["ch1_letter_named"]),
         page("니코의 편지 끝에 보탠 한 줄.\n\n" + Q("「폭풍이 또 배를 보고 갔어요. 원장님, 그 작은 배 얘기 다시 해 주세요.」"), head="답장에 보탠 한 줄", by="{name}", flags=["ch1_letter_boat"]),
         page("니코의 편지 끝에 보탠 한 줄.\n\n" + Q("「니코가 여기서 잊힐 뻔했어요. 제가 지켰어요. 걱정 마세요.」"), head="답장에 보탠 한 줄", by="{name}", flags=["ch1_letter_nico"]),
+        # 4.7.0 (3장 · 다시 던지는 그물): 니코가 건넨 넷째 편지 — 1장에서 「그 작은 배 얘기 다시 해 주세요」 를 보탰으면 그 물음에 답하는 첫머리
+        page("{name}에게. 니코에게도.\n\n네가 그 작은 배 얘기를 다시 해 달라고 했지. 이번엔 하나도 빠뜨리지 않으마.\n\n" + _BOAT, head="넷째 편지 · 그 작은 배", by="마르타",
+             quests=["story_3_38"], flags=["ch1_letter_boat"]),
+        page("{name}에게. 니코에게도.\n\n니코가 그러더구나. 네가 요즘 폭풍 얘기를 자주 한다고. 그럼 이제는 말해도 되겠지.\n\n" + _BOAT, head="넷째 편지 · 그 작은 배", by="마르타",
+             quests=["story_3_38"], notFlags=["ch1_letter_boat"]),
     ],
     "empty": "아직 읽을 편지가 없다."}
 ITEMS["rtshop:wooden_token"] = {

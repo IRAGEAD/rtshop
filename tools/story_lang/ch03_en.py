@@ -205,3 +205,65 @@ EN.update({
 })
 _sub("story_3_30", 1, "Now it isn't the king's power holding it but the captain alone.", "The king is asleep, the gift hangs on the scale, and the captain holds the ship alone.")
 _sub("story_3_33", 3, "It'll take me days to get them apart.", "It'll take me days to get them apart. …And one more thing. The captain said 'all hands ashore', and the ice is still as it was. Oscar went to look at dawn. The lights are still under the ice. Even the captain's order doesn't free them. Because the scale isn't closed. Bring the rubbing. We're going to the void.")
+
+# ---- 4.7.0 (5단계 이야기 · 3장을 주인공 중심으로 다시 씀): 합친 퀘스트 12 는 빠지고, 합친 쪽 · 새로 쓴 쪽의 받을 때 · 진행 · 끝낼 때를 다시 옮김
+#      (합친 쪽의 끝낼 때는 합쳐진 뒤 퀘스트의 것을 그대로 — 아래 _take 가 지우기 전에 옮겨 둔다)
+def _take(qid, idx):
+    return EN[qid][idx]
+
+
+EN.update({
+"story_3_01": (EN["story_3_01"][0], EN["story_3_01"][1],
+ "Hear out Oscar the fisherman, then catch 4 raw cod and 2 raw salmon through a hole in the ice and bring them to Oscar.",
+ _take("story_3_02", 3)),
+"story_3_04": (EN["story_3_04"][0], EN["story_3_04"][1],
+ "Hear about that night from Bram the smith, Lorenzo the restaurant owner and Morris the guide, check it against Haru the town clerk's record, then bring 6 iron ingots and 4 leather to Bram the smith.",
+ _take("story_3_05", 3)),
+"story_3_08": (EN["story_3_08"][0], EN["story_3_08"][1],
+ "In the ice maze's shelter, read the writing on the walls in order and lay to rest 3 tortured souls blocking the way, then hand the name tags you find to Oscar the fisherman so he can read the names.",
+ _take("story_3_09", 3)),
+"story_3_11": (EN["story_3_11"][0],
+ EN["story_3_11"][1].replace("Please hurry. He needs someone to tell him that.",
+                             "Toward the shelter, they say. He took a lamp. It leaks oil, so it will leave marks on the ice. When you find him, bring him out with you. Don't tell him to walk out on his own. That maze is where the people walking out were made to stop."),
+ "Near the ice maze's shelter, follow the drips from Oscar's lamp, lay to rest 3 tortured souls holding him, and lead Oscar out of the maze. (40 blocks from where you find him)",
+ "(Oscar sits at the end of the pier, catching his breath. Ice is caked on the soles of his overshoes.) " + EN["story_3_11"][3].replace("(Oscar is sitting slumped on the ice.) ", "")
+ + " And you. You walked me out. Fifteen years ago none of those people made it out like that. …Next time I'll go as far as the door. Only that far."),
+"story_3_15": (EN["story_3_15"][0], EN["story_3_15"][1],
+ "Hear out Oscar the fisherman, then read the shipwreck record from thirty years ago with Archivist Isabel.",
+ _take("story_3_16", 3)),
+"story_3_17": (EN["story_3_17"][0], EN["story_3_17"][1],
+ "Find the pirate ship trapped in the ice, examine its deck with Oscar and defeat the 2 remaining pirates, then examine the drawing Cornelia made with Archivist Isabel.",
+ _take("story_3_18", 3)),
+"story_3_23": (EN["story_3_23"][0], EN["story_3_23"][1],
+ "Hear the tale of the king under the sea from Oscar the fisherman, ask Haru the town clerk to show you the old ledger, then bring 4 honeycomb and 4 leather to Bram the smith.",
+ _take("story_3_24", 3)),
+"story_3_25": (EN["story_3_25"][0],
+ EN["story_3_25"][1] + " And the archivist girl pressed paper into my hands. Take a rubbing of the captain's line on the wall of petitions, she said. All the way to 'Price: not taken' at the end. Underwater the charcoal hardly takes, so bring plenty.",
+ "Find the sunken citadel in the deep sea again and, with Oscar, examine the anchor on the gate, the last lines on the wall and the blue brazier in order, take a rubbing of the captain's line on the wall of petitions (3 paper), then hear about the scale from Captain Roran and Archivist Isabel.",
+ _take("story_3_26", 3).replace("One, take a rubbing of the captain's line from the wall.", "One, the captain's line is rubbed. The archivist wrapped it in oilcloth.")),
+"story_3_29": (EN["story_3_29"][0], EN["story_3_29"][1],
+ "On the ice, hold up a lamp with Oscar and listen to the sound of the sea thawing, then take Oscar's lamp and gather the sailors at the shelter and on the ghost ship.",
+ _take("story_3_34", 3)),
+"story_3_30": (EN["story_3_30"][0],
+ EN["story_3_30"][1] + " And the archivist asked one more thing. Sit in the guest's seat at the captain's table. By sailors' law, when a guest sits at the table the captain must listen, she says. Don't sit down empty-handed. Bring bread from the land. Three loaves.",
+ "Find the ghost ship and, with Oscar, examine the sailing code on the mast and the crew roster, then place 3 bread at the guest's seat at the captain's table, sit, and bring the captain news of the Morning Star.",
+ _take("story_3_31", 3)),
+"story_3_33a": (EN["story_3_33a"][0], EN["story_3_33a"][1],
+ "Find the Island of the Scale in the Void and examine the courts in order with Isabel, then hear from Captain Roran how to fight before the scale and bring 8 iron ingots and 2 golden apples. (Throw the Eye of Geburah and it will show you the way.)",
+ _take("story_3_33b", 3)),
+"story_3_36": (EN["story_3_36"][0], EN["story_3_36"][1],
+ "In the captain's cabin of the ghost ship, examine what is hidden under the floorboards, then hear from Archivist Isabel what the apprentice archivist Mia read out.",
+ _take("story_3_37", 3)),
+"story_3_39": (EN["story_3_39"][0],
+ EN["story_3_39"][1].replace("Meanwhile I'll take the captain's map to the Elder. The one with seven eyes marked on it. The Elder will know what it is. …That he'll know frightens me a little, these days.",
+                             "And one more favor. Please take the captain's map to the Elder. The one with seven eyes marked on it. I ought to go myself, but… lately, standing before the Elder, I don't know what to say. The Elder will know what it is. …That he'll know frightens me a little."),
+ "Hang a new lamp on the dock (1 lantern) and deliver the captain's map to Elder Erwin.",
+ "It's hung? I saw it too. You can see it from the archive window. And I saw the twentieth boat's name. 'Scarf.' …I shouldn't have laughed but I did. It's a good name. What did the Elder say? …'Come back tomorrow.' I see. You've been in the Elder's room now. His is the only room in the Order with a view of the sea, and he sits with his back to the window. I only noticed that today. After fifteen years of going in and out. You'll have noticed the first time you went in."),
+})
+_sub("story_3_07", 3, "There. Eat while it's hot. As for the taste…", "There. Eat while it's hot. Nico tasted it. Three times. (Nico nods, ladle in hand, soup at the corner of his mouth.) As for the taste…")
+_sub("story_3_19", 3, "She's afloat. Named, too.", "She's afloat. Named, too. By your hand.")
+_sub("story_3_38", 3, "And one thing I want to ask you. The captain's logbook says the storm looked into the ship. One person at a time. I went inside it once myself, when I was young. We'll talk about it another time. When my heart has settled a little more.",
+     "Keep that letter safe. The old saying goes that what a storm hands over, the storm comes back one day to look at. I'm not trying to frighten you. It comes to look, that's all. To see how you've grown.")
+for _k in ("story_3_02", "story_3_05", "story_3_09", "story_3_16", "story_3_18", "story_3_24", "story_3_26", "story_3_27", "story_3_31", "story_3_33b", "story_3_34",
+           "story_3_37"):
+    del EN[_k]
