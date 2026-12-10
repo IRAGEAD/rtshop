@@ -161,7 +161,7 @@ public final class AuctionNotes {
                 g.pose().pushPose();
                 g.pose().translate(x + 4, y + (ch - icon) / 2F, 0);
                 g.pose().scale(sc, sc, 1);
-                g.renderItem(n.item, 0, 0);
+                AuctionScreen.icon(g, font, n.item, 0, 0);   // 4.5.2: 모르는 보스의 재료는 물음표
                 g.pose().popPose();
                 tx = x + 4 + icon + 3;
             }

@@ -165,7 +165,7 @@ public final class Auction {
         if (start >= c.announceFrom) {
             for (ServerPlayer o : online(p.server)) {
                 if (o == p) continue;
-                Notice.send(o, tag().append(Component.translatable(buyout > 0 ? "rtshop.auction.posted_buyout" : "rtshop.auction.posted", l.sellerName, l.stack.getHoverName(),
+                Notice.send(o, tag().append(Component.translatable(buyout > 0 ? "rtshop.auction.posted_buyout" : "rtshop.auction.posted", l.sellerName, AuctionSpoil.name(o, l.stack, l.seller),
                         l.stack.getCount(), String.format("%,d", start), String.format("%,d", buyout)).withStyle(ChatFormatting.WHITE)).append(" ").append(link("rtshop.auction.view", "/rtshop auction open lot " + l.id)));
             }
         }
@@ -207,9 +207,9 @@ public final class Auction {
         if (extended) {
             for (UUID who : new UUID[]{l.seller, prev}) {
                 ServerPlayer o = player(p.server, who);
-                if (o != null) Notice.send(o, tag().append(Component.translatable("rtshop.auction.extended", l.stack.getHoverName(), c.snipeSeconds / 60).withStyle(ChatFormatting.YELLOW)));
+                if (o != null) Notice.send(o, tag().append(Component.translatable("rtshop.auction.extended", AuctionSpoil.name(o, l.stack, l.seller), c.snipeSeconds / 60).withStyle(ChatFormatting.YELLOW)));
             }
-            Notice.send(p, tag().append(Component.translatable("rtshop.auction.extended", l.stack.getHoverName(), c.snipeSeconds / 60).withStyle(ChatFormatting.YELLOW)));
+            Notice.send(p, tag().append(Component.translatable("rtshop.auction.extended", AuctionSpoil.name(p, l.stack, l.seller), c.snipeSeconds / 60).withStyle(ChatFormatting.YELLOW)));
         }
         p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 0.6F, 1.4F);
         return null;
@@ -362,9 +362,12 @@ public final class Auction {
             return;
         }
         notesForTest++;
+        // 4.5.2: 판 사람에게 가는 알림 (팔림 · 유찰) 은 늘 진짜로, 산 사람 · 밀린 사람에게는 모르는 보스의 재료를 「???」 로
+        UUID own = "sold".equals(kind) || "expired".equals(kind) ? who : null;
+        Component name = AuctionSpoil.name(p, item, own);
         JsonObject o = new JsonObject();
         o.addProperty("kind", kind);
-        o.addProperty("item", item.save(new CompoundTag()).toString());
+        o.addProperty("item", AuctionSpoil.view(p, item, own).save(new CompoundTag()).toString());
         o.addProperty("count", item.getCount());
         o.addProperty("price", price);
         o.addProperty("other", other);
@@ -376,13 +379,13 @@ public final class Auction {
         MutableComponent line = tag();
         String num = String.format("%,d", price);
         switch (kind) {
-            case "outbid" -> line.append(Component.translatable("rtshop.auction.note_outbid", item.getHoverName(), num, other).withStyle(ChatFormatting.WHITE))
+            case "outbid" -> line.append(Component.translatable("rtshop.auction.note_outbid", name, num, other).withStyle(ChatFormatting.WHITE))
                     .append(" ").append(link("rtshop.auction.rebid", "/rtshop auction open lot " + lot));
-            case "won" -> line.append(Component.translatable("rtshop.auction.note_won", item.getHoverName(), num).withStyle(ChatFormatting.WHITE))
+            case "won" -> line.append(Component.translatable("rtshop.auction.note_won", name, num).withStyle(ChatFormatting.WHITE))
                     .append(" ").append(link("rtshop.auction.box", "/rtshop auction open box"));
-            case "sold" -> line.append(Component.translatable("rtshop.auction.note_sold", item.getHoverName(), num, String.format("%,d", net)).withStyle(ChatFormatting.WHITE))
+            case "sold" -> line.append(Component.translatable("rtshop.auction.note_sold", name, num, String.format("%,d", net)).withStyle(ChatFormatting.WHITE))
                     .append(" ").append(link("rtshop.auction.box", "/rtshop auction open box"));
-            default -> line.append(Component.translatable("rtshop.auction.note_expired", item.getHoverName()).withStyle(ChatFormatting.WHITE))
+            default -> line.append(Component.translatable("rtshop.auction.note_expired", name).withStyle(ChatFormatting.WHITE))
                     .append(" ").append(link("rtshop.auction.box", "/rtshop auction open box"));
         }
         Notice.send(p, line);
@@ -428,7 +431,7 @@ public final class Auction {
         for (AuctionData.Lot l : lots) {
             JsonObject x = new JsonObject();
             x.addProperty("id", l.id);
-            x.addProperty("item", l.stack.save(new CompoundTag()).toString());
+            x.addProperty("item", AuctionSpoil.view(p, l.stack, l.seller).save(new CompoundTag()).toString());   // 4.5.2: 모르는 보스의 재료는 물음표
             x.addProperty("seller", l.sellerName);
             x.addProperty("mine", p.getUUID().equals(l.seller));
             x.addProperty("top", p.getUUID().equals(l.bidder));
@@ -453,8 +456,9 @@ public final class Auction {
                 JsonObject x = new JsonObject();
                 x.addProperty("i", i);
                 x.addProperty("kind", b.kind);
-                if (!b.stack.isEmpty()) x.addProperty("item", b.stack.save(new CompoundTag()).toString());
-                if (!b.ref.isEmpty()) x.addProperty("ref", b.ref.save(new CompoundTag()).toString());
+                UUID own = "won".equals(b.kind) || "server".equals(b.kind) ? null : p.getUUID();   // 유찰 · 거둠 · 팔림 = 내 물건이었으니 진짜로
+                if (!b.stack.isEmpty()) x.addProperty("item", AuctionSpoil.view(p, b.stack, own).save(new CompoundTag()).toString());
+                if (!b.ref.isEmpty()) x.addProperty("ref", AuctionSpoil.view(p, b.ref, own).save(new CompoundTag()).toString());
                 x.addProperty("gold", b.gold);
                 x.addProperty("price", b.price);
                 x.addProperty("at", b.at);

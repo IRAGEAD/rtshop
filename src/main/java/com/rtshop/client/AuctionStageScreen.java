@@ -121,7 +121,7 @@ public class AuctionStageScreen extends Screen {
         g.pose().pushPose();
         g.pose().translate(cx - 16, fy + 62, 0);
         g.pose().scale(2F, 2F, 1F);
-        g.renderItem(s, 0, 0);
+        AuctionScreen.icon(g, font, s, 0, 0);   // 4.5.2: 모르는 보스의 재료는 물음표
         g.renderItemDecorations(font, s, 0, 0);
         g.pose().popPose();
         CleanFont.drawCentered(g, font, s.getHoverName().getString() + (s.getCount() > 1 ? " ×" + s.getCount() : ""), cx, fy + 130, 0xFFF5ECDC, CleanFont.Size.BODY, true, 0);

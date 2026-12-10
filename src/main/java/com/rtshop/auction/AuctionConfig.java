@@ -40,6 +40,11 @@ public final class AuctionConfig {
     public long minStart = 10, maxStart = 1_000_000_000L;
     /** 새로 올린 물건을 모두에게 알리는 시작가 (이 이상). 0 = 모두. */
     public long announceFrom = 0;
+    /**
+     * 4.5.2 (사용자 12-10 20:51 「가 · 가려 보이기」): 보스 재료 (습격 상자와 같은 장별 표의 모드 물건) 는 그 보스를 싸워 봤거나 잡은 적이 없는 사람에게
+     * 「??? 알 수 없는 보스의 재료」 로 보인다 (경매장 · 서버 경매 · 알림 모두). false = 모두에게 진짜로.
+     */
+    public boolean hideUnknownBossItems = true;
     // ---- 서버 경매 (주 1회)
     public boolean serverAuction = true;
     /** 요일 (1 월 ~ 7 일, 6 = 토요일) · 시 · 분, 시간대. */
@@ -161,6 +166,7 @@ public final class AuctionConfig {
         minStart = (long) Math.max(1, num(o, "minStart", minStart));
         maxStart = (long) Math.max(minStart, num(o, "maxStart", maxStart));
         announceFrom = (long) Math.max(0, num(o, "announceFrom", announceFrom));
+        if (o.has("hideUnknownBossItems")) hideUnknownBossItems = o.get("hideUnknownBossItems").getAsBoolean();
         if (o.has("serverAuction")) serverAuction = o.get("serverAuction").getAsBoolean();
         serverDay = (int) Math.max(1, Math.min(7, num(o, "serverDay", serverDay)));
         serverHour = (int) Math.max(0, Math.min(23, num(o, "serverHour", serverHour)));
@@ -185,6 +191,7 @@ public final class AuctionConfig {
         o.addProperty("_help", "경매 (4.5.0). 은행원에게 말을 걸어 [경매장] 또는 /rtshop auction. listingFeePct · minListingFee = 등록 수수료 (시작가의 %, 적어도 G — 유찰돼도 돌려주지 않음), "
                 + "saleFeePct = 팔린 값의 수수료 (판 사람이 냄), maxListings = 한 사람이 한꺼번에 올리는 수, durations = 고르는 기간 (시간), buyoutMinMul = 즉시 구매가의 하한 (시작가의 배), "
                 + "raisePct · minRaise = 다음 입찰을 올려야 하는 폭, snipeSeconds · maxExtendSeconds = 마감 직전 입찰의 늘림 (몰래 마지막 1초 입찰 막기). "
+                + "hideUnknownBossItems = 보스 재료를 그 보스를 싸워 봤거나 잡은 적이 없는 사람에게 「??? 알 수 없는 보스의 재료」 로 보이기 (스포 방지, 올린 사람 본인은 늘 진짜로). "
                 + "serverAuction = 주 1회 서버 경매 (serverDay 1 월 ~ 7 일 · serverHour · serverMinute · zone), serverLots 개 · 한 물건 serverLotSeconds 초 "
                 + "(마지막 serverResetSeconds 초 안의 입찰은 그 초로 되돌림), pool = 나올 수 있는 것 (이 게임에 없는 아이템은 건너뜀, start = 시작가). 서버 경매에 낸 돈은 사라진다.");
         o.addProperty("enabled", enabled);
@@ -203,6 +210,7 @@ public final class AuctionConfig {
         o.addProperty("minStart", minStart);
         o.addProperty("maxStart", maxStart);
         o.addProperty("announceFrom", announceFrom);
+        o.addProperty("hideUnknownBossItems", hideUnknownBossItems);
         o.addProperty("serverAuction", serverAuction);
         o.addProperty("serverDay", serverDay);
         o.addProperty("serverHour", serverHour);

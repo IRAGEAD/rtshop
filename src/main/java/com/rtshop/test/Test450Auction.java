@@ -48,6 +48,7 @@ final class Test450Auction {
             numbers();
             flow(server, s, a, b, away);
             serverAuction(server, a, b);
+            spoilers(server, s, a);
             JsonObject talk = com.rtshop.story.Dialogue.buildForTest(a, "bank");
             SelfTest.check("4.5.0 the banker offers [Auction house] (also /rtshop auction)", talk != null && talk.has("auction") && talk.get("auction").getAsBoolean(), talk);
         } finally {
@@ -233,6 +234,76 @@ final class Test450Auction {
         SelfTest.check("4.5.0 the auction window gets each lot's item, seller, price, buyout, bids, end time, next bid and kind, plus the claim box and wallet",
                 v.has("lots") && v.getAsJsonArray("lots").size() >= 1 && v.getAsJsonArray("lots").get(0).getAsJsonObject().has("next") && v.has("box") && v.has("wallet")
                         && v.getAsJsonObject("cfg").get("max").getAsInt() == 5, v.getAsJsonArray("lots").size() + " lots");
+    }
+
+    /** 4.5.2 (사용자 12-10 20:51 「가 · 가려 보이기」): 보스 재료는 그 보스를 싸워 봤거나 잡은 적이 없는 사람에게 「???」. */
+    private static void spoilers(MinecraftServer server, FakePlayer s, FakePlayer a) {
+        String dragon = "block_factorys_bosses:infernal_dragon";
+        boolean logic = com.rtshop.auction.AuctionSpoil.hiddenId("block_factorys_bosses:dragon_bone", x -> false)
+                && !com.rtshop.auction.AuctionSpoil.hiddenId("block_factorys_bosses:dragon_bone", x -> x.equals(dragon))
+                && com.rtshop.auction.AuctionSpoil.hiddenId("fdbosses:lightning_core", x -> x.equals(dragon))
+                && !com.rtshop.auction.AuctionSpoil.hiddenId("cataclysm:essence_of_the_storm", x -> x.equals("cataclysm:scylla"))
+                && !com.rtshop.auction.AuctionSpoil.hiddenId("minecraft:nether_star", x -> false)
+                && !com.rtshop.auction.AuctionSpoil.hiddenId("minecraft:diamond", x -> false)
+                && !com.rtshop.auction.AuctionSpoil.hiddenId("rtshop:gacha_ticket_high", x -> false);
+        StringBuilder detail = new StringBuilder("rules ").append(logic);
+        boolean live = true;
+        net.minecraft.world.item.Item bone = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("block_factorys_bosses:dragon_bone"));
+        if (bone != null && bone != Items.AIR) {
+            com.rtshop.story.Codex.Rec ra = com.rtshop.story.Codex.rec(a);
+            boolean hadMet = ra.met.remove(dragon);
+            Integer hadKill = ra.kills.remove(dragon);
+            AuctionData d = AuctionData.get(server);
+            AuctionData.Lot l = new AuctionData.Lot();
+            l.id = d.nextId++;
+            l.seller = s.getUUID();
+            l.sellerName = s.getGameProfile().getName();
+            l.stack = new ItemStack(bone, 2);
+            l.start = 100;
+            l.listedAt = Auction.now();
+            l.ends = l.listedAt + 3_600_000L;
+            d.lots.put(l.id, l);
+            AuctionConfig keep = AuctionConfig.get();
+            try {
+                boolean raid = com.rtshop.raid.Raid.bossKills(a, dragon) > 0;
+                String seen = lotItem(Auction.view(a, "all", 0), l.id), own = lotItem(Auction.view(s, "all", 0), l.id);
+                Component name = com.rtshop.auction.AuctionSpoil.name(a, l.stack, l.seller);
+                AuctionConfig off = AuctionConfig.fresh();
+                off.hideUnknownBossItems = false;
+                AuctionConfig.setForTest(off);
+                String plain = lotItem(Auction.view(a, "all", 0), l.id);
+                AuctionConfig.setForTest(keep);
+                ra.met.add(dragon);
+                String known = lotItem(Auction.view(a, "all", 0), l.id);
+                live = raid || (seen.contains(com.rtshop.auction.AuctionSpoil.TAG) && seen.contains("minecraft:paper") && !seen.contains("dragon_bone") && seen.contains("Count:2b")
+                        && name.getString().startsWith("???") && own.contains("dragon_bone") && !own.contains(com.rtshop.auction.AuctionSpoil.TAG)
+                        && plain.contains("dragon_bone") && known.contains("dragon_bone") && !known.contains(com.rtshop.auction.AuctionSpoil.TAG));
+                detail.append(" · unknown ").append(seen.length() > 90 ? seen.substring(0, 90) : seen).append(" · seller ").append(own.contains("dragon_bone"))
+                        .append(" · setting off ").append(plain.contains("dragon_bone")).append(" · after meeting ").append(known.contains("dragon_bone"))
+                        .append(raid ? " (this fake player has raid kills — skipped)" : "");
+            } finally {
+                AuctionConfig.setForTest(keep);
+                d.lots.remove(l.id);
+                ra.met.remove(dragon);
+                if (hadMet) ra.met.add(dragon);
+                if (hadKill != null) ra.kills.put(dragon, hadKill);
+                d.setDirty();
+            }
+        } else {
+            detail.append(" (no Bosses'Rise here — a live lot is checked in the modpack)");
+        }
+        SelfTest.check("4.5.2 boss materials in the auction house show as '??? An unknown boss's material' (a question-mark paper, count kept) to those who have not "
+                        + "fought or beaten that boss; the seller always sees the real item, meeting the boss reveals it, vanilla items (nether star) are never hidden, "
+                        + "and auction.json's hideUnknownBossItems turns it off",
+                logic && live, detail);
+    }
+
+    private static String lotItem(JsonObject view, long id) {
+        for (com.google.gson.JsonElement e : view.getAsJsonArray("lots")) {
+            JsonObject x = e.getAsJsonObject();
+            if (x.get("id").getAsLong() == id) return x.get("item").getAsString();
+        }
+        return "";
     }
 
     private static void serverAuction(MinecraftServer server, FakePlayer a, FakePlayer b) {

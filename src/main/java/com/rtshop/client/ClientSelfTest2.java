@@ -5790,6 +5790,41 @@ final class ClientSelfTest2 {
         });
     }
 
+    // ------------------------------------------------------------------ 4.5.2 경매의 보스 재료 가려 보이기 (사용자 12-10 20:51 「가」)
+    private static volatile int masked452;
+
+    static {
+        add(mc -> {
+            mc.setScreen(null);
+            masked452 = AuctionScreen.maskedDrawnForTest;
+            // 서버가 모르는 보스의 재료를 보내는 꼴 그대로: 표를 단 종이 (개수는 그대로)
+            net.minecraft.world.item.ItemStack paper = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.PAPER, 2);
+            paper.setHoverName(net.minecraft.network.chat.Component.literal("??? 알 수 없는 보스의 재료"));
+            paper.getOrCreateTag().putBoolean(com.rtshop.auction.AuctionSpoil.TAG, true);
+            com.google.gson.JsonObject v = auctionView450();
+            com.google.gson.JsonObject m = com.google.gson.JsonParser.parseString(lot450(8, "minecraft:paper", 2, "Rowan", false, 8000, 0, 0, 0, 3600_000L, "material")).getAsJsonObject();
+            m.addProperty("item", paper.save(new net.minecraft.nbt.CompoundTag()).toString());
+            v.getAsJsonArray("lots").add(m);
+            AuctionScreen.receive(v.toString());
+            waitTicks(4);
+        });
+        add(mc -> {
+            AuctionScreen s = mc.screen instanceof AuctionScreen x ? x : null;
+            if (s != null) s.selectForTest(8);
+            waitTicks(2);
+        });
+        // 모드팩처럼 화면이 느리면 몇 틱 동안 한 장도 안 그려질 수 있음 — 물음표가 몇 번 그려질 때까지 10틱씩 (많아야 60틱)
+        for (int i = 0; i < 6; i++) add(mc -> waitTicks(AuctionScreen.maskedDrawnForTest > masked452 + 2 ? 0 : 10));
+        add(mc -> {
+            int drawn = AuctionScreen.maskedDrawnForTest - masked452;
+            check("4.5.2 a boss material the player has not fought or beaten comes as '??? An unknown boss's material' and is drawn as a question mark "
+                    + "in the auction list and in its bid panel (never the real icon)", mc.screen instanceof AuctionScreen && drawn >= 2, drawn + " question marks drawn");
+            shot(mc, "452a_auction_masked");
+            mc.setScreen(null);
+            waitTicks(2);
+        });
+    }
+
     // ------------------------------------------------------------------ 4.5.1 경매 알림을 작게 · 설정 (사용자 12-10 16:40): HUD 편집 창의 「경매 알림」
     private static volatile Object[] keep451;
     private static volatile int previews451;

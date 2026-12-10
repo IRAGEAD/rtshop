@@ -40,6 +40,26 @@ public class AuctionScreen extends Screen {
     private int refreshTicks;
     /** 점검용 */
     public static volatile int opensForTest, rendersForTest;
+    /** 점검용: 물음표로 그린 수 (모르는 보스의 재료). */
+    public static volatile int maskedDrawnForTest;
+
+    /**
+     * 4.5.2 (사용자 12-10 20:51 「가 · 가려 보이기」): 서버가 모르는 보스의 재료를 표 (AuctionSpoil.TAG) 를 단 종이로 보내면, 아이콘 대신 물음표 칸을 그린다.
+     * 경매장 · 서버 경매 화면 · 알림 쪽지가 함께 쓴다.
+     */
+    public static void icon(GuiGraphics g, net.minecraft.client.gui.Font font, ItemStack s, int x, int y) {
+        if (!com.rtshop.auction.AuctionSpoil.masked(s)) {
+            g.renderItem(s, x, y);
+            return;
+        }
+        maskedDrawnForTest++;
+        g.fill(x + 1, y + 1, x + 15, y + 15, 0xFF2C2038);
+        g.fill(x + 1, y + 1, x + 15, y + 2, 0xFF9A7AC8);
+        g.fill(x + 1, y + 14, x + 15, y + 15, 0xFF5A4478);
+        g.fill(x + 1, y + 1, x + 2, y + 15, 0xFF9A7AC8);
+        g.fill(x + 14, y + 1, x + 15, y + 15, 0xFF5A4478);
+        g.drawString(font, "?", x + 8 - font.width("?") / 2, y + 4, 0xFFF0E0FF, true);
+    }
     public static volatile String lastCommandForTest = "";
 
     public AuctionScreen(JsonObject o) {
@@ -263,7 +283,7 @@ public class AuctionScreen extends Screen {
         g.fill(x, y, x + listW, y + ROW, on ? 0xFF6A4A22 : hov ? 0xFF3E2E1C : 0xFF2A2016);
         if (on) frame(g, x, y, listW, ROW, 0xFFE8C060);
         ItemStack s = stack(l.get("item").getAsString());
-        g.renderItem(s, x + 4, y + 5);
+        icon(g, font, s, x + 4, y + 5);
         String name = s.getHoverName().getString() + (s.getCount() > 1 ? " ×" + s.getCount() : "");
         CleanFont.draw(g, font, Ui.clip(font, name, Math.round(listW * 0.52F) - 30), x + 24, y + 3, 0xFFF5ECDC, CleanFont.Size.BODY, true, 0);
         String seller = l.get("mine").getAsBoolean() ? tr("rtshop.auction.me") : l.get("seller").getAsString();
@@ -281,7 +301,7 @@ public class AuctionScreen extends Screen {
         g.fill(x, y, x + listW, y + ROW, 0xFF2A2016);
         String kind = b.get("kind").getAsString();
         ItemStack s = b.has("item") ? stack(b.get("item").getAsString()) : b.has("ref") ? stack(b.get("ref").getAsString()) : ItemStack.EMPTY;
-        if (!s.isEmpty()) g.renderItem(s, x + 4, y + 5);
+        if (!s.isEmpty()) icon(g, font, s, x + 4, y + 5);
         String name = s.isEmpty() ? "" : s.getHoverName().getString() + (s.getCount() > 1 ? " ×" + s.getCount() : "");
         String head = tr("rtshop.auction.box_" + kind);
         CleanFont.draw(g, font, Ui.clip(font, head + " — " + name, listW - 100), x + 24, y + 3, 0xFFF5ECDC, CleanFont.Size.BODY, true, 0);
@@ -321,7 +341,7 @@ public class AuctionScreen extends Screen {
             g.pose().pushPose();
             g.pose().translate(x + w / 2F - 16, y + 8, 0);
             g.pose().scale(2F, 2F, 1F);
-            g.renderItem(s, 0, 0);
+            icon(g, font, s, 0, 0);
             g.renderItemDecorations(font, s, 0, 0);
             g.pose().popPose();
             CleanFont.drawCentered(g, font, Ui.clip(font, s.getHoverName().getString(), w - 8), x + w / 2F, y + 46, 0xFFF5ECDC, CleanFont.Size.BODY, true, 0);
