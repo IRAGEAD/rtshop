@@ -1628,6 +1628,8 @@ final class ClientSelfTest2 {
             });
             waitTicks(14);
         });
+        // 4.6.0: 모드팩에서 서버가 밀리면 다시 든 무기의 특수기 칸이 14틱 안에 되살아나지 않을 때가 있음 — 되살릴 때까지 10틱씩 더 (많아야 80틱)
+        for (int i = 0; i < 8; i++) add(mc -> waitTicks(gaugeItem == null || com.rtshop.compat.EfStacks.restoredDataForTest > gaugeBefore ? 0 : 10));
         add(mc -> {
             if (gaugeItem == null) return;
             onServer(mc, sp -> {
@@ -4513,6 +4515,15 @@ final class ClientSelfTest2 {
     // 4.0.0: 최초의 불꽃 — 맞은 자리의 불기둥 · 고리 · 화면 가장자리 금빛, 표시의 금빛 테 (재사용 대기)
     private static volatile int flamePig = -1;
     private static volatile int flameFlashBefore;
+
+    /** 4.6.0: 최초의 불꽃이 맞고 (돼지가 다침) 화면 가장자리가 번쩍이고 가방으로 돌아왔는가. */
+    private static boolean flameSettled(Minecraft mc) {
+        if (FirstFlameFx.flashesForTest <= flameFlashBefore || mc.player == null || mc.level == null) return false;
+        net.minecraft.world.entity.Entity pig = mc.level.getEntity(flamePig);
+        if (!(pig instanceof net.minecraft.world.entity.LivingEntity le) || le.getHealth() >= le.getMaxHealth()) return false;
+        for (int i = 0; i < mc.player.getInventory().getContainerSize(); i++) if (com.rtshop.arrow.FirstFlame.is(mc.player.getInventory().getItem(i))) return true;
+        return false;
+    }
     private static volatile boolean flameGiven;
 
     static {
@@ -4559,6 +4570,8 @@ final class ClientSelfTest2 {
             shot(mc, "400_first_flame_impact");
             waitTicks(2);
         });
+        // 4.6.0: 모드팩 화면 시험에서 서버가 밀리면 9틱 안에 맞지 않음 — 맞고 번쩍이고 가방으로 돌아올 때까지 10틱씩 더 (많아야 80틱)
+        for (int i = 0; i < 8; i++) add(mc -> waitTicks(flameSettled(mc) ? 0 : 10));
         add(mc -> {
             boolean flashed = FirstFlameFx.flashesForTest > flameFlashBefore;
             net.minecraft.world.entity.Entity pig = mc.level.getEntity(flamePig);
@@ -4620,6 +4633,8 @@ final class ClientSelfTest2 {
             });
             waitTicks(15);
         });
+        // 4.6.0: 모드팩에서 화면이 늦게 열릴 때가 있음 — 열릴 때까지 10틱씩 더 (많아야 80틱)
+        for (int i = 0; i < 8; i++) add(mc -> waitTicks(SkillTreeScreen.current() != null ? 0 : 10));
         add(mc -> {
             SkillTreeScreen s = SkillTreeScreen.current();
             boolean ok = s != null && "swordsman".equals(s.jobForTest()) && s.pointsForTest() == 2 && s.takenForTest("swordsman", "a2")
@@ -5629,6 +5644,8 @@ final class ClientSelfTest2 {
             AmbushResultScreen.open(r);
             waitTicks(6);
         });
+        // 4.6.0: 느린 화면에서는 6틱 안에 한 번도 그리지 못할 때가 있음 — 시상대의 모습 · 얼굴이 그려질 때까지 10틱씩 더 (많아야 80틱)
+        for (int i = 0; i < 8; i++) add(mc -> waitTicks(AmbushResultScreen.figuresForTest + AmbushResultScreen.facesForTest > 0 ? 0 : 10));
         add(mc -> {
             check("4.5.0 the result is a podium: 1st in the middle, 2nd left, 3rd right (their figure, or their face when not nearby), share · Gold · chests, "
                             + "the rest in rows below", mc.screen instanceof AmbushResultScreen s && s.rowsForTest() == 6

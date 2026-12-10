@@ -66,6 +66,13 @@ public final class ClientSelfTest {
     private static int panelTries = 0, grandTries = 0;
     private static boolean questOfferStage = false;
     static int wait = 0;
+    /**
+     * 4.6.0: 기다림이 시작될 때의 내장 서버 틱 · 바란 틱 수 · 더 기다린 틱. 모드팩 전체에서는 지형 생성으로 내장 서버가 몇 초씩 밀려,
+     * 화면 쪽 틱만 세면 서버 쪽 일 (화살의 점화 · 맞음 · 무기 바꿈) 이 덜 돈 채로 확인하게 된다 — 서버 틱도 그만큼 돌 때까지 더 기다린다.
+     */
+    private static int waitFrom = -1, waitNeed, waitExtra;
+    /** 점검용: 서버가 밀려 더 기다린 횟수. */
+    static volatile int serverWaitsForTest;
     private static boolean barrierPosted;
     private static volatile boolean barrierDone = true;
     private static long barrierAt;
@@ -157,8 +164,23 @@ public final class ClientSelfTest {
             mc.setScreen(null);
         }
         if (wait > 0) {
+            IntegratedServer ws = mc.getSingleplayerServer();
+            if (waitFrom < 0 && ws != null) {
+                waitFrom = ws.getTickCount();
+                waitNeed = wait;
+            }
             wait--;
             return;
+        }
+        // 4.6.0: 기다린 틱의 3/4 만큼 서버 틱도 돌았는가 (많아야 20초 더). 멈춤 화면 (서버도 멈춤) 에서는 더 기다리지 않는다.
+        if (waitFrom >= 0) {
+            IntegratedServer ws = mc.getSingleplayerServer();
+            if (ws != null && !mc.isPaused() && ws.getTickCount() - waitFrom < waitNeed * 3 / 4 && waitExtra < 400) {
+                if (waitExtra++ == 0) serverWaitsForTest++;
+                return;
+            }
+            waitFrom = -1;
+            waitExtra = 0;
         }
         // 다음 단계 전에 내장 서버가 밀린 일을 마쳤는지 확인한다 (모드팩 전체에서는 지형 생성으로 서버가 수십 초 멈출 때가 있다)
         if (ClientDhTest.ENABLED) {   // 전용 서버에 들어가 있다: 기다릴 내장 서버가 없다
