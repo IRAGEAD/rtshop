@@ -98,7 +98,7 @@ public final class ServerAuction {
         return out;
     }
 
-    static Component names(List<Integer> idx) {
+    static Component names(List<Integer> idx, ServerPlayer viewer) {
         AuctionConfig c = AuctionConfig.get();
         MutableComponent out = Component.empty();
         for (int k = 0; k < idx.size(); k++) {
@@ -106,7 +106,7 @@ public final class ServerAuction {
             Item it = item(p.item);
             if (it == null) continue;
             if (k > 0) out.append(" · ");
-            out.append(new ItemStack(it).getHoverName());
+            out.append(AuctionSpoil.name(viewer, new ItemStack(it), null));   // 4.5.2: 모르는 보스의 재료는 「???」
             if (p.count > 1) out.append(" ×" + p.count);
         }
         return out;
@@ -153,7 +153,7 @@ public final class ServerAuction {
         announcedForTest++;
         long mins = Math.max(1, Math.round(untilMs / 60_000.0));
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-            Notice.send(p, Auction.tag().append(Component.translatable("rtshop.auction.server_soon", mins, names(planned)).withStyle(ChatFormatting.WHITE)));
+            Notice.send(p, Auction.tag().append(Component.translatable("rtshop.auction.server_soon", mins, names(planned, p)).withStyle(ChatFormatting.WHITE)));
         }
     }
 
@@ -180,7 +180,7 @@ public final class ServerAuction {
         startedForTest++;
         RtShop.LOGGER.info("[rtshop] 서버 경매를 엽니다: {}개", l.items.size());
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-            Notice.send(p, Auction.tag().append(Component.translatable("rtshop.auction.server_start", names(idx)).withStyle(ChatFormatting.WHITE))
+            Notice.send(p, Auction.tag().append(Component.translatable("rtshop.auction.server_start", names(idx, p)).withStyle(ChatFormatting.WHITE))
                     .append(" ").append(Auction.link("rtshop.auction.join_live", "/rtshop auction live")));
         }
         next(server);
@@ -226,7 +226,7 @@ public final class ServerAuction {
             Auction.note(server, l.bidder, "won", it, l.price, Component.translatable("rtshop.auction.server").getString(), 0, -1);
             for (UUID w : l.watchers) {
                 ServerPlayer p = Auction.player(server, w);
-                if (p != null) Notice.send(p, Auction.tag().append(Component.translatable("rtshop.auction.server_sold", it.getHoverName(), l.bidderName,
+                if (p != null) Notice.send(p, Auction.tag().append(Component.translatable("rtshop.auction.server_sold", AuctionSpoil.name(p, it, null), l.bidderName,
                         String.format("%,d", l.price)).withStyle(ChatFormatting.GOLD)));
             }
             RtShop.LOGGER.info("[rtshop] 서버 경매 낙찰: {} x{} → {} · {} G (사라짐)", ForgeRegistries.ITEMS.getKey(it.getItem()), it.getCount(), l.bidderName, l.price);
@@ -234,7 +234,7 @@ public final class ServerAuction {
             unsoldForTest++;
             for (UUID w : l.watchers) {
                 ServerPlayer p = Auction.player(server, w);
-                if (p != null) Notice.send(p, Auction.tag().append(Component.translatable("rtshop.auction.server_unsold", it.getHoverName()).withStyle(ChatFormatting.GRAY)));
+                if (p != null) Notice.send(p, Auction.tag().append(Component.translatable("rtshop.auction.server_unsold", AuctionSpoil.name(p, it, null)).withStyle(ChatFormatting.GRAY)));
             }
         }
         next(server);
@@ -311,7 +311,7 @@ public final class ServerAuction {
         o.addProperty("on", true);
         o.addProperty("idx", l.idx + 1);
         o.addProperty("total", l.items.size());
-        o.addProperty("item", l.items.get(l.idx).save(new CompoundTag()).toString());
+        o.addProperty("item", AuctionSpoil.view(p, l.items.get(l.idx), null).save(new CompoundTag()).toString());   // 4.5.2: 모르는 보스의 재료는 물음표
         o.addProperty("start", l.starts.get(l.idx));
         o.addProperty("price", l.price);
         o.addProperty("top", l.bidderName);
@@ -321,7 +321,7 @@ public final class ServerAuction {
         o.addProperty("min", min());
         o.addProperty("wallet", Economy.wallet(p));
         JsonArray next = new JsonArray();
-        for (int i = l.idx + 1; i < l.items.size(); i++) next.add(l.items.get(i).save(new CompoundTag()).toString());
+        for (int i = l.idx + 1; i < l.items.size(); i++) next.add(AuctionSpoil.view(p, l.items.get(i), null).save(new CompoundTag()).toString());
         o.add("next", next);
         JsonArray log = new JsonArray();
         for (String[] e : l.log) {

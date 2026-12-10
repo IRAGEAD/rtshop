@@ -358,6 +358,7 @@ NPC 를 없애려면 크리에이티브 모드에서 `/kill @e[type=villager,dis
 - **낙찰함**: 낙찰품 · 유찰품 · 내린 물건 · 판 돈 (팔린 값에서 수수료 5% 를 뺀 것) 이 들어갑니다. 가방이 차 있어도 잃지 않고, 들어오면 바로 받습니다. 없는 동안 생긴 일 (낙찰 · 판매 · 밀려난 입찰 · 유찰) 은 다음 접속 때 한 장으로 알려 줍니다.
 - **알림 쪽지 (4.5.1)**: 밀림 · 낙찰 · 팔림 · 유찰이 오른쪽 위에 한 줄짜리 작은 쪽지로 잠깐 뜨고 (채팅에도 한 줄, 채팅 창을 열면 쪽지의 [다시 입찰] · [낙찰함] 을 누를 수 있음), `/rtshop hud` 의 **「경매 알림」** 에서 사람마다 보임/숨김 (숨기면 채팅 줄만) · 크기 (작게 · 보통 · 크게) · 자리 (끌기) · 보이는 시간 (3 · 6 · 10 · 20초) 을 바꿉니다. 경매 NPC 는 따로 없고 은행원이 맡습니다.
 - **올릴 수 없는 것**: 이야기 · 퀘스트 물건, 빌린 장비, 최초의 불꽃, Gold 수표, 안에 무언가 든 상자.
+- **보스 재료 가려 보이기 (4.5.2)**: 장마다의 보스 재료 (드래곤 뼈 · 번개 핵 · 위더라이트 블록 · 폭풍의 정수 같은 모드 보스의 것 — 습격 상자와 같은 표) 는 그 보스를 싸워 봤거나 (가까이에서 마주침) 잡은 적이 없는 사람에게 **「??? 알 수 없는 보스의 재료」** (물음표) 로 보입니다 — 목록 · 상세 · 낙찰함 · 알림 쪽지 · 채팅 알림 · 서버 경매 화면 · 예고 모두. 올린 사람 본인에게는 늘 진짜로 보이고, 낙찰받아 꺼내면 진짜 물건이 들어옵니다. 네더의 별처럼 원래 마인크래프트에 있는 물건은 가리지 않습니다. 끄려면 `auction.json` 의 `hideUnknownBossItems`.
 - **서버 경매**: 매주 **토요일 밤 9시** (Asia/Seoul) 에 서버가 귀한 것 다섯을 하나씩 내놓습니다 (한 물건 30초, 입찰이 오면 10초로 다시). 내놓는 것은 `pool` 12가지 가운데 무작위 다섯이고, 1시간 · 10분 전에 알림 · 채팅의 [참가] 또는 `/rtshop auction live`.
   여기서 낸 돈은 누구에게도 가지 않고 사라집니다 (서버의 Gold 를 줄이는 곳). 물건 · 시작가는 `auction.json` 의 `pool`, OP 는 `/rtshop auction server` 로 바로 열 수 있습니다.
 
@@ -587,7 +588,7 @@ NPC 를 없애려면 크리에이티브 모드에서 `/kill @e[type=villager,dis
 | `bomd.json` | Bosses of Mass Destruction (3.90): 리치는 이야기에서만 · 나머지 보스 · 영혼의 별 · 영원한 밤 |
 | `player_wipe.json` | 플레이어 데이터 초기화 (3.89): 더 옮길 것 `extraPaths` · Diorama 새 지도 `dioramaNewMap` |
 | `ambush.json` | 기습 습격 (4.5): 켜기 `enabled` · 다음까지 분 `minMinutes`(90) ~ `maxMinutes`(210) · 마을 습격 몫 `townChance`(0.5) · 제한 시간 `timeLimitSeconds`(360) · 한 사람 판돈 `poolPerPlayer`(3,000) · 장 배율 `chapterMul` · 대장 체력 `captainHp` · 사람마다 `captainHpPerExtra` · 몹 세기 `mobHealthMul` · `mobDamageMul` · 기여 무게 · 상자 수 `chests` · 상자 확률 · 마을 반지름 `townRadius` |
-| `auction.json` | 경매장 (4.5): 등록 수수료 `listingFeePct`(1) · `minListingFee`(50) · 판매 수수료 `saleFeePct`(5) · 한 사람 `maxListings`(5) · 기간 `durations` · 즉시 구매 하한 `buyoutMinMul`(1.2) · 올려 부르기 `raisePct` · `minRaise` · 마감 연장 `snipeSeconds` · `maxExtendSeconds` · 서버 경매 요일 · 시각 · 시간대 · 수 · 초 · 내놓을 것 `pool` |
+| `auction.json` | 경매장 (4.5): 등록 수수료 `listingFeePct`(1) · `minListingFee`(50) · 판매 수수료 `saleFeePct`(5) · 한 사람 `maxListings`(5) · 기간 `durations` · 즉시 구매 하한 `buyoutMinMul`(1.2) · 올려 부르기 `raisePct` · `minRaise` · 마감 연장 `snipeSeconds` · `maxExtendSeconds` · 서버 경매 요일 · 시각 · 시간대 · 수 · 초 · 내놓을 것 `pool` · 모르는 보스의 재료 가리기 `hideUnknownBossItems`(true, 4.5.2) |
 | `petitions.json` | 민원 (3.71): 글자 수 `maxLength`(20~1000) · 처리 전 건수 `maxOpen` · 다음 접수까지 초 `cooldownSeconds` · 남겨 두는 종결 건수 `keepClosed` · 시청 서기 곁으로 치는 거리 `clerkRange` · 운영자 알림 `notifyOps` (`/rtshop report reload`) |
 
 수정 후 `/rtshop reload` 로 적용합니다. `farming.json` 은 클라이언트에도 같은 내용을 넣어야 아이템 설명이 맞게 나옵니다.

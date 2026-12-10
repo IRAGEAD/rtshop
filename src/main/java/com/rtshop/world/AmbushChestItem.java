@@ -67,6 +67,14 @@ public class AmbushChestItem extends Item {
             {{"cataclysm:netherite_monstrosity"}, {"cataclysm:ancient_remnant"}, {"cataclysm:the_harbinger"}, {"cataclysm:ender_guardian"}, {"cataclysm:maledictus"}},
             {{"cataclysm:ignis"}, {"cataclysm:scylla"}}};
 
+    /** 4.5.2 (사용자 12-10 20:51 「가 · 가려 보이기」): 이 아이템이 장별 보스 재료 표에 있으면 그 보스들 (없으면 null) — 경매의 스포 가림 (AuctionSpoil) 이 쓴다. */
+    public static String[] bossesOf(String itemId) {
+        for (int ch = 0; ch < BOSS.length; ch++) {
+            for (int i = 0; i < BOSS[ch].length; i++) if (BOSS[ch][i].equals(itemId)) return BOSS_OF[ch][i];
+        }
+        return null;
+    }
+
     /** 이 사람이 이 보스를 마주쳤거나 쓰러뜨렸는가 (도감 · 레이드 처치 기록). */
     public static boolean knows(ServerPlayer p, String bossId) {
         try {
