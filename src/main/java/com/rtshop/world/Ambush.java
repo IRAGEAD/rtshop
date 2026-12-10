@@ -839,10 +839,16 @@ public final class Ambush {
         if (won && !rows.isEmpty()) {
             msg = Component.translatable("rtshop.ambush.won", rows.get(0).name(), Math.round(100 * rows.get(0).score() / Math.max(1e-9, sum)), String.format("%,d", pool));
         } else {
-            msg = Component.translatable(won ? "rtshop.ambush.won_none" : "time".equals(ev.endReason) ? "rtshop.ambush.failed_time" : "rtshop.ambush.failed_gone");
+            msg = Component.translatable(won ? "rtshop.ambush.won_none" : "time".equals(ev.endReason) ? "rtshop.ambush.failed_time"
+                    : "stop".equals(ev.endReason) ? "rtshop.ambush.failed_stop" : "rtshop.ambush.failed_gone");
         }
-        for (ServerPlayer p : online(server)) Notice.send(p, Component.literal("[").append(Component.translatable("rtshop.ambush.tag")).append("] ")
-                .withStyle(ChatFormatting.DARK_RED).append(msg.copy().withStyle(won ? ChatFormatting.GOLD : ChatFormatting.GRAY)));
+        for (ServerPlayer p : online(server)) {
+            MutableComponent line = Component.literal("[").append(Component.translatable("rtshop.ambush.tag")).append("] ")
+                    .withStyle(ChatFormatting.DARK_RED).append(msg.copy().withStyle(won ? ChatFormatting.GOLD : ChatFormatting.GRAY));
+            // 4.5.1: 결과 창 (시상대) 을 받은 사람에게는 채팅으로만 — 화면 위 알림이 창 제목을 가리지 않게
+            if (told.contains(p)) p.sendSystemMessage(line);
+            else Notice.send(p, line);
+        }
         RtShop.LOGGER.info("[rtshop] 기습 습격 끝: {} {} · 판돈 {} · {}명", won ? "막음" : "실패", ev.endReason, pool, rows.size());
     }
 

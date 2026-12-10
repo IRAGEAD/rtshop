@@ -5415,7 +5415,9 @@ final class ClientSelfTest2 {
     }
 
     // ------------------------------------------------------------------ 4.5.0 5단계 이야기 (사용자 12-10 13:21 「추천대로」): 기억 고르기 · 이어지는 장면 · 창 앞의 시든 사람
-    private static volatile int wrong450, chained450;
+    private static volatile int wrong450, chained450, options450;
+    private static volatile boolean reacted450;
+    private static volatile String reply450 = "";
     private static volatile boolean ch106Before450, shown450;
     private static volatile long time450 = -1;
     private static volatile float[] look450;
@@ -5436,22 +5438,31 @@ final class ClientSelfTest2 {
         add(mc -> {
             DialogueScreen d = mc.screen instanceof DialogueScreen x ? x : null;
             if (d != null) d.skipForTest();
-            int options = d == null ? -1 : d.replyCountForTest();
+            options450 = d == null ? -1 : d.replyCountForTest();
+            waitTicks(4);   // 4.5.1: 고르기 화면이 그려진 뒤에 찍음
+        });
+        add(mc -> {
+            DialogueScreen d = mc.screen instanceof DialogueScreen x ? x : null;
             shot(mc, "450a_memory_choice");
             boolean picked = d != null && d.replyingForTest() && d.replyWrongForTest();
-            check("4.5.0 a memory question offers its answers as choices to click (three here, two of them false)", options == 3 && picked, options + " " + picked);
+            check("4.5.0 a memory question offers its answers as choices to click (three here, two of them false)", options450 == 3 && picked, options450 + " " + picked);
             waitTicks(4);
         });
         add(mc -> {
             DialogueScreen d = mc.screen instanceof DialogueScreen x ? x : null;
             String[] cur = d == null ? null : d.currentLineForTest();
-            boolean reacted = cur != null && cur[0].equals("니코") && cur[1].startsWith("그건 네 얘기");
+            reacted450 = cur != null && cur[0].equals("니코") && cur[1].startsWith("그건 네 얘기");
+            reply450 = cur == null ? "null" : cur[0] + ": " + cur[1];
             if (d != null) d.skipForTest();
-            int left = d == null ? -1 : d.replyCountForTest();
+            options450 = d == null ? -1 : d.replyCountForTest();
+            waitTicks(4);   // 니코의 말이 다 나오고 남은 둘을 고르는 화면
+        });
+        add(mc -> {
+            DialogueScreen d = mc.screen instanceof DialogueScreen x ? x : null;
             shot(mc, "450b_memory_wrong");
             check("4.5.0 picking a false memory: the person it is about answers back (Nico here), then the same question comes again without that answer",
-                    DialogueScreen.wrongRepliesForTest == wrong450 + 1 && reacted && d != null && d.replyingForTest() && left == 2,
-                    (cur == null ? "null" : cur[0] + ": " + cur[1]) + " · left " + left);
+                    DialogueScreen.wrongRepliesForTest == wrong450 + 1 && reacted450 && d != null && d.replyingForTest() && options450 == 2,
+                    reply450 + " · left " + options450);
             if (d != null) d.replyForTest();
             waitTicks(4);
         });

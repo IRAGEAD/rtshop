@@ -91,7 +91,8 @@ public final class AmbushHud {
         }
         rendersForTest++;
         Font font = mc.font;
-        int bw = Math.min(330, Math.round(w * 0.56F)), bx = (w - bw) / 2, y = 5;
+        // 4.5.1: 바닐라 보스 줄 너비쯤 — 오른쪽 위 지도 (다른 모드) 와 겹치지 않게
+        int bw = Math.min(200, Math.round(w * 0.42F)), bx = (w - bw) / 2, y = 5;
         boolean bar = b("bar"), card = b("card"), warn = "warn".equals(s("phase", "wave"));
         long secs = (long) n("secs");
         if (bar) {

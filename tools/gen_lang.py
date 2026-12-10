@@ -2819,6 +2819,7 @@ NEW = {
  "rtshop.ambush.won_none": ('잿빛 무리를 막았습니다.', 'The ashen horde is beaten.'),
  "rtshop.ambush.failed_time": ('시간 안에 대장을 쓰러뜨리지 못해 잿빛 무리가 흩어졌습니다 (보상 없음).', 'The captain was not brought down in time and the horde scattered (no reward).'),
  "rtshop.ambush.failed_gone": ('지키는 사람이 없어 잿빛 무리가 흩어졌습니다.', 'With no one left to fight, the ashen horde scattered.'),
+ "rtshop.ambush.failed_stop": ('운영자가 이번 습격을 멈췄습니다 (보상 없음).', 'An operator stopped this raid (no reward).'),
  "rtshop.ambush.cancel_town": ('마을 앞까지 왔던 잿빛 무리가 돌아갔습니다 (마을에 지키는 사람이 없었음).', 'The ashen horde turned back at the gate (no one was in town).'),
  "rtshop.ambush.cancel_field": ('잿빛 무리가 길을 잃고 흩어졌습니다.', 'The ashen horde lost its way and scattered.'),
  "rtshop.ambush.join": ('합류', 'Join'),

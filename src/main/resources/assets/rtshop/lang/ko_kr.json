@@ -3092,5 +3092,6 @@
   "rtshop.auction.count3": "하나 · 둘 · 셋",
   "rtshop.auction.stage_custom": "직접",
   "rtshop.auction.stage_next": "다음: %s",
-  "rtshop.auction.stage_log": "입찰 기록: %s"
+  "rtshop.auction.stage_log": "입찰 기록: %s",
+  "rtshop.ambush.failed_stop": "운영자가 이번 습격을 멈췄습니다 (보상 없음)."
 }

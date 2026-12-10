@@ -76,6 +76,17 @@ public final class AuctionNotes {
         Font font = mc.font;
         int cw = Math.min(220, w / 2 - 10), x = w - cw - 6, y = 6;
         boolean chat = mc.screen instanceof ChatScreen;
+        // 4.5.1: 오른쪽의 다른 표시 (Gold · PvP 상자 — 아이템 그림을 깊이 있게 그림) 에 가리지 않게 위로 띄움
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 400);
+        try {
+            drawCards(g, font, x, y, cw, chat);
+        } finally {
+            g.pose().popPose();
+        }
+    }
+
+    private static void drawCards(GuiGraphics g, Font font, int x, int y, int cw, boolean chat) {
         for (int i = 0; i < NOTES.size(); i++) {
             Note n = NOTES.get(i);
             int ch = 30;

@@ -3092,5 +3092,6 @@
   "rtshop.auction.count3": "Going · going · gone",
   "rtshop.auction.stage_custom": "Custom",
   "rtshop.auction.stage_next": "Next: %s",
-  "rtshop.auction.stage_log": "Bids: %s"
+  "rtshop.auction.stage_log": "Bids: %s",
+  "rtshop.ambush.failed_stop": "An operator stopped this raid (no reward)."
 }
