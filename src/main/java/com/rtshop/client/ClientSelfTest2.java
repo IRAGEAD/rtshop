@@ -5193,7 +5193,8 @@ final class ClientSelfTest2 {
         });
         // 모드팩처럼 서버 · 화면이 느리면 점화 소식이 늦게 닿음 — 닿을 때까지 10틱씩 더 기다림 (많아야 80틱)
         for (int i = 0; i < 8; i++) add(mc -> waitTicks(RocketClient.burnsForTest > burns440 ? 0 : 10));
-        // 4.5.1: 모드팩 화면 시험에서 두 번 이어 점화를 못 봄 (4.5.0) — 그때의 서버 · 화면 셈을 적고, 못 봤으면 곧장 위로 한 발 더 (앞을 가리는 것이 없게)
+        // 4.5.1: 모드팩 화면 시험에서 세 번 이어 점화를 못 봄 (4.5.0 · 4.5.1 다듬기) — 시험 세계는 보이는 거리 2 청크라, 30° 위로 쏜 로켓이 점화 (10틱 · 약 28칸 앞)
+        // 전에 내가 보는 청크 밖으로 나가면 화면이 그 화살을 놓침 (서 있는 자리 · 방향에 따라). 그때의 서버 · 화면 셈을 적고, 못 봤으면 곧장 위로 한 발 더 (청크 밖으로 안 나감)
         add(mc -> {
             diag451 = "seen " + (RocketClient.seenForTest - seen451) + " · armed seen " + (RocketClient.armedSeenForTest - armed451)
                     + " · server ignited " + (com.rtshop.arrow.EffectArrow.ignitedForTest - ign451) + " · fizzled " + (com.rtshop.arrow.EffectArrow.fizzledForTest - fiz451);
@@ -5597,6 +5598,8 @@ final class ClientSelfTest2 {
             AmbushHud.showForTest(o);
             waitTicks(4);
         });
+        // 4.5.1: 모드팩처럼 화면이 느리면 몇 틱 동안 한 장도 안 그려질 수 있음 (4.5.0 모드팩 시험에서 한 번) — 두 장 그려질 때까지 10틱씩 (많아야 60틱)
+        for (int i = 0; i < 6; i++) add(mc -> waitTicks(AmbushHud.rendersForTest > hud450 + 1 ? 0 : 10));
         add(mc -> {
             int[] btn = AmbushHud.joinButtonForTest();
             check("4.5.0 the ambush shows as a boss bar at the top (the horde's strength · wave · time left · my share and rank · 1st), with the alert card "
@@ -5803,6 +5806,7 @@ final class ClientSelfTest2 {
             previews451 = AuctionNotes.previewsForTest;
             waitTicks(4);
         });
+        for (int i = 0; i < 6; i++) add(mc -> waitTicks(AuctionNotes.previewsForTest > previews451 + 1 ? 0 : 10));
         add(mc -> {
             ClientConfig c = ClientConfig.get();
             HudEditScreen s = mc.screen instanceof HudEditScreen x ? x : null;
