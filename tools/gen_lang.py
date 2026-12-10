@@ -2877,7 +2877,7 @@ NEW = {
  "rtshop.ambush.result.none": ('이번에는 함께 싸운 사람이 없습니다.', 'No one fought this time.'),
  "item.rtshop.ambush_chest": ('습격 전리품 상자', 'Ambush Spoils Chest'),
  "item.rtshop.ambush_chest.chapter": ('%s의 기습 습격에서 얻음', 'From an ambush in %s'),
- "item.rtshop.ambush_chest.tip": ('중급 뽑기권 %1$s%% · 보석 둘 %2$s%% · 그 장 보스 재료 %3$s%% · 강화 보호권 %4$s%% · 고급 뽑기권 %5$s%%', 'Mid ticket %1$s%% · two gems %2$s%% · that chapter\'s boss material %3$s%% · enhance guard %4$s%% · high ticket %5$s%%'),
+ "item.rtshop.ambush_chest.tip": ('중급 뽑기권 %1$s%% · 보석 둘 %2$s%% · 보스 재료 %3$s%% (싸워 봤거나 잡은 보스의 것만) · 손상 방지권 %4$s%% · 고급 뽑기권 %5$s%%', 'Mid ticket %1$s%% · two gems %2$s%% · a boss material %3$s%% (only from bosses you have fought or beaten) · damage guard %4$s%% · high ticket %5$s%%'),
  "item.rtshop.ambush_chest.use": ('우클릭으로 엽니다', 'Right-click to open'),
  "item.rtshop.ambush_chest.opened": ('습격 전리품 상자에서: %s', 'From the ambush spoils chest: %s'),
 

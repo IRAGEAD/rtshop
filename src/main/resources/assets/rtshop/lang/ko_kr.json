@@ -2968,7 +2968,7 @@
   "rtshop.ambush.result.none": "이번에는 함께 싸운 사람이 없습니다.",
   "item.rtshop.ambush_chest": "습격 전리품 상자",
   "item.rtshop.ambush_chest.chapter": "%s의 기습 습격에서 얻음",
-  "item.rtshop.ambush_chest.tip": "중급 뽑기권 %1$s%% · 보석 둘 %2$s%% · 그 장 보스 재료 %3$s%% · 강화 보호권 %4$s%% · 고급 뽑기권 %5$s%%",
+  "item.rtshop.ambush_chest.tip": "중급 뽑기권 %1$s%% · 보석 둘 %2$s%% · 보스 재료 %3$s%% (싸워 봤거나 잡은 보스의 것만) · 손상 방지권 %4$s%% · 고급 뽑기권 %5$s%%",
   "item.rtshop.ambush_chest.use": "우클릭으로 엽니다",
   "item.rtshop.ambush_chest.opened": "습격 전리품 상자에서: %s",
   "rtshop.talk.auction": "경매장",

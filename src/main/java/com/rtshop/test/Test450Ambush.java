@@ -141,6 +141,14 @@ final class Test450Ambush {
         SelfTest.check("4.5.0 the ambush spoils chest draws one: mid ticket 40% · two gems (common + fine) 30% · that chapter's boss material 20% · "
                         + "enhance guard 8% · high ticket 2% (ticket kind at random)",
                 bands && items, midId + " · " + id(gems) + " · " + bossId + " · " + id(guard) + " · " + highId);
+        // 4.5.2 (사용자 12-10 20:24 「스포 방지」): 보스 재료는 여는 사람이 싸워 봤거나 잡은 보스의 것만 — 그 장에 없으면 앞 장, 하나도 없으면 보석 둘
+        List<ItemStack> k1 = AmbushChestItem.roll(1, 0.8, r, b -> b.equals("minecraft:wither")),
+                k2 = AmbushChestItem.roll(2, 0.8, r, b -> b.equals("minecraft:wither")), none = AmbushChestItem.roll(1, 0.8, r, b -> false);
+        String k2Want = AmbushChestItem.chapterModsPresent(2) ? "minecraft:nether_star" : "minecraft:diamond_block";   // 2장 보스 모드가 없으면 예전처럼 대신 쓰는 것
+        SelfTest.check("4.5.2 a spoils chest's boss material only comes from a boss its opener has met or beaten (the chapter's own first, then earlier chapters; "
+                        + "knowing none gives two gems instead)",
+                id(k1).equals("minecraft:nether_star") && id(k2).equals(k2Want) && none.size() == 2,
+                id(k1) + " · ch.2 knowing only the Wither " + id(k2) + " (want " + k2Want + ") · knowing none " + id(none));
     }
 
     private static String id(List<ItemStack> l) {

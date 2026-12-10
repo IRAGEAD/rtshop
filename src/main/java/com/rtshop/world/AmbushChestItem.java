@@ -24,7 +24,8 @@ import java.util.List;
 
 /**
  * 4.5.0 습격 전리품 상자 (기습 습격 1 ~ 3위, 「나 · 보통」): 우클릭으로 열면 하나를 뽑는다 —
- * 중급 뽑기권 40% · 보석 둘 (흔한 · 고운) 30% · 그 장 보스 재료 하나 20% · 강화 보호권 8% · 고급 뽑기권 2% (ambush.json 의 chest).
+ * 중급 뽑기권 40% · 보석 둘 (흔한 · 고운) 30% · 그 장 보스 재료 하나 20% (4.5.2: 여는 사람이 싸워 봤거나 잡은 보스의 것만 — 없으면 앞 장, 그래도 없으면 보석 둘) ·
+ * 강화 보호권 8% · 고급 뽑기권 2% (ambush.json 의 chest).
  * 뽑기권의 갈래 (무기 · 동료 · 장신구) 는 무작위. 장은 NBT rtshop_chapter (그 습격의 장).
  */
 public class AmbushChestItem extends Item {
@@ -54,6 +55,53 @@ public class AmbushChestItem extends Item {
             {"cataclysm:monstrous_horn", "cataclysm:ancient_metal_block", "cataclysm:witherite_block", "cataclysm:gauntlet_of_guard", "cataclysm:cursium_ingot"},
             {"cataclysm:ignitium_ingot", "cataclysm:essence_of_the_storm"}};
     static final String[] FALLBACK = {"minecraft:nether_star", "minecraft:diamond_block", "minecraft:diamond_block", "minecraft:netherite_ingot", "minecraft:netherite_ingot"};
+    /**
+     * 4.5.2 (사용자 12-10 20:24 「스포 방지를 위해 이미 전투해 봤거나 처치한 적이 있는 보스의 것만」): 재료마다 그 보스 (BOSS 와 같은 자리, 장비 의뢰의 글과 같음).
+     * 상자를 여는 사람이 그 보스를 마주쳤거나 (도감 — 가까이에서 보면 적힘) 쓰러뜨린 (도감 · 레이드 처치 기록) 것만 나옴. 그 장에 없으면 그 앞 장, 하나도 없으면 보석 둘.
+     */
+    static final String[][][] BOSS_OF = {
+            {{"minecraft:wither"}, {"minecraft:warden", "ydtwo:twisted_warden"}, {"minecraft:ender_dragon"}},
+            {{"block_factorys_bosses:underworld_knight"}, {"block_factorys_bosses:sandworm"}, {"mowziesmobs:frostmaw"}, {"block_factorys_bosses:yeti"},
+                    {"block_factorys_bosses:infernal_dragon"}},
+            {{"aquamirae:maze_mother"}, {"fdbosses:chesed"}, {"block_factorys_bosses:kraken"}, {"fdbosses:malkuth"}, {"aquamirae:captain_cornelia"}, {"fdbosses:geburah"}},
+            {{"cataclysm:netherite_monstrosity"}, {"cataclysm:ancient_remnant"}, {"cataclysm:the_harbinger"}, {"cataclysm:ender_guardian"}, {"cataclysm:maledictus"}},
+            {{"cataclysm:ignis"}, {"cataclysm:scylla"}}};
+
+    /** 이 사람이 이 보스를 마주쳤거나 쓰러뜨렸는가 (도감 · 레이드 처치 기록). */
+    public static boolean knows(ServerPlayer p, String bossId) {
+        try {
+            if (com.rtshop.story.Codex.state(com.rtshop.story.Codex.rec(p), bossId) > 0) return true;
+        } catch (Throwable ignored) {
+        }
+        try {
+            return com.rtshop.raid.Raid.bossKills(p, bossId) > 0;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    /** 그 장의 보스 재료가 이 게임에 하나라도 있는가 (모드가 들어 있는가). */
+    public static boolean chapterModsPresent(int chapter) {
+        int ch = Math.max(1, Math.min(5, chapter));
+        for (String id : BOSS[ch - 1]) if (item(id) != null) return true;
+        return false;
+    }
+
+    /** 보스 재료 하나: 그 장부터 앞 장으로, 이 게임에 있고 아는 보스의 것 가운데. 없으면 빈 것. */
+    static ItemStack bossMaterial(int chapter, java.util.function.Predicate<String> known, RandomSource r) {
+        for (int ch = Math.max(1, Math.min(5, chapter)); ch >= 1; ch--) {
+            List<Item> have = new ArrayList<>();
+            for (int i = 0; i < BOSS[ch - 1].length; i++) {
+                Item it = item(BOSS[ch - 1][i]);
+                if (it == null) continue;
+                boolean ok = false;
+                for (String b : BOSS_OF[ch - 1][i]) ok |= known.test(b);
+                if (ok) have.add(it);
+            }
+            if (!have.isEmpty()) return new ItemStack(have.get(r.nextInt(have.size())));
+        }
+        return ItemStack.EMPTY;
+    }
 
     static Item item(String id) {
         ResourceLocation rl = ResourceLocation.tryParse(id);
@@ -101,17 +149,30 @@ public class AmbushChestItem extends Item {
         return 0;
     }
 
-    /** 상자 하나에서 나오는 것. */
+    /** 상자 하나에서 나오는 것 (보스를 가리지 않음 — 점검용). */
     public static List<ItemStack> roll(int chapter, double x, RandomSource r) {
+        return roll(chapter, x, r, b -> true);
+    }
+
+    /** 상자 하나에서 나오는 것. known = 여는 사람이 아는 보스 (4.5.2). */
+    public static List<ItemStack> roll(int chapter, double x, RandomSource r, java.util.function.Predicate<String> known) {
         AmbushConfig c = AmbushConfig.get();
         List<ItemStack> out = new ArrayList<>();
         int ch = Math.max(1, Math.min(5, chapter));
-        switch (band(c, x)) {
+        int band = band(c, x);
+        ItemStack boss = band == 2 ? bossMaterial(ch, known, r) : ItemStack.EMPTY;
+        if (band == 2 && boss.isEmpty()) {
+            boolean anyMod = false;
+            for (String id : BOSS[ch - 1]) anyMod |= item(id) != null;
+            if (!anyMod) boss = pick(BOSS[ch - 1], FALLBACK[ch - 1], r);   // 그 장의 보스 모드가 없음 — 예전처럼 대신 쓰는 것
+            if (boss.isEmpty()) band = 1;   // 아는 보스가 없음 — 스포 없이 보석 둘로
+        }
+        switch (band) {
             case 1 -> {
                 out.add(gem("gem_common", "minecraft:emerald", r));
                 out.add(gem("gem_fine", "minecraft:diamond", r));
             }
-            case 2 -> out.add(pick(BOSS[ch - 1], FALLBACK[ch - 1], r));
+            case 2 -> out.add(boss);
             case 3 -> out.add(new ItemStack(ModItems.GUARD_DAMAGE.get()));
             case 4 -> out.add(ticket(2, r));
             default -> out.add(ticket(1, r));
@@ -142,7 +203,7 @@ public class AmbushChestItem extends Item {
 
     /** 하나를 연다 (가방이 차면 발밑에). */
     public static List<ItemStack> open(ServerPlayer sp, ItemStack stack) {
-        List<ItemStack> got = roll(chapter(stack), sp.getRandom().nextDouble(), sp.getRandom());
+        List<ItemStack> got = roll(chapter(stack), sp.getRandom().nextDouble(), sp.getRandom(), b -> knows(sp, b));
         if (!sp.getAbilities().instabuild) stack.shrink(1);
         net.minecraft.network.chat.MutableComponent list = Component.empty();
         for (int i = 0; i < got.size(); i++) {

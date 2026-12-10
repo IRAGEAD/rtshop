@@ -2968,7 +2968,7 @@
   "rtshop.ambush.result.none": "No one fought this time.",
   "item.rtshop.ambush_chest": "Ambush Spoils Chest",
   "item.rtshop.ambush_chest.chapter": "From an ambush in %s",
-  "item.rtshop.ambush_chest.tip": "Mid ticket %1$s%% · two gems %2$s%% · that chapter's boss material %3$s%% · enhance guard %4$s%% · high ticket %5$s%%",
+  "item.rtshop.ambush_chest.tip": "Mid ticket %1$s%% · two gems %2$s%% · a boss material %3$s%% (only from bosses you have fought or beaten) · damage guard %4$s%% · high ticket %5$s%%",
   "item.rtshop.ambush_chest.use": "Right-click to open",
   "item.rtshop.ambush_chest.opened": "From the ambush spoils chest: %s",
   "rtshop.talk.auction": "Auction house",
