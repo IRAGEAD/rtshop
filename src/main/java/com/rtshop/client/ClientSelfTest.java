@@ -1806,7 +1806,8 @@ public final class ClientSelfTest {
             case 48 -> {
                 shot(mc, "27_qedit_goal_popup");
                 if (mc.screen instanceof QuestEditScreen s) {
-                    int kinds = com.rtshop.quest.QuestDef.Type.values().length;   // 3.87: 해 보는 목표가 더해져 10 → 18
+                    // 3.87: 해 보는 목표가 더해져 10 → 18 · 4.5.0: 호위 (ESCORT) 는 이야기 자료에서만 쓰고 편집기 목록에는 없음
+                    int kinds = (int) java.util.Arrays.stream(com.rtshop.quest.QuestDef.Type.values()).filter(t -> t != com.rtshop.quest.QuestDef.Type.ESCORT).count();
                     check("goal types open as a popup list with all " + kinds + " choices", s.popupForTest() != null && s.popupForTest().sizeForTest() == kinds,
                             s.popupForTest() == null ? "none" : s.popupForTest().sizeForTest());
                     if (s.popupForTest() != null) {
