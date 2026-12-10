@@ -113,7 +113,7 @@ exec(open(os.path.join(os.path.dirname(__file__), 'story_first_flame.py'), encod
 
 # 4판으로 다시 쓴 장: 「장 이름 (i/n)」 번호를 실제 순서대로 다시 매긴다 (퀘스트를 끼워 넣거나 빼도 ID 는 그대로 두려고)
 for _prefix in ("story_0_", "story_1_", "story_2_", "story_3_", "story_4_", "story_5_"):
-    _qs = [x for x in Q if x["id"].startswith(_prefix)]
+    _qs = [x for x in Q if x["id"].startswith(_prefix) and "곁이야기" not in x["chain"]]   # 4.5.0: 곁이야기 (침묵의 날) 는 번호 밖
     for _i, _x in enumerate(_qs):
         _x["chain"] = re.sub(r"\(\d+/\d+\)$", "(%d/%d)" % (_i + 1, len(_qs)), _x["chain"])
 

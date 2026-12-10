@@ -33,7 +33,7 @@ final class Test399 {
     static final List<String> CH2 = List.of("commission_ch2_1", "commission_ch2_2", "commission_ch2_3", "commission_ch2_4", "commission_ch2_5");
     static final List<String> CH3 = List.of("commission_ch3_1", "commission_ch3_2", "commission_ch3_3", "commission_ch3_4", "commission_ch3_5", "commission_ch3_6");
     static final Map<String, String> AFTER = Map.ofEntries(Map.entry("commission_ch1_1", "story_1_20"), Map.entry("commission_ch1_2", "story_1_33"),
-            Map.entry("commission_ch1_3", "story_1_38"), Map.entry("commission_ch2_1", "story_2_06a"), Map.entry("commission_ch2_2", "story_2_09a"),
+            Map.entry("commission_ch1_3", "story_1_37"), Map.entry("commission_ch2_1", "story_2_06a"), Map.entry("commission_ch2_2", "story_2_09a"),
             Map.entry("commission_ch2_3", "story_2_11"), Map.entry("commission_ch2_4", "story_2_12"), Map.entry("commission_ch2_5", "story_2_18a"),
             Map.entry("commission_ch3_1", "story_3_07"), Map.entry("commission_ch3_2", "story_2_24c"), Map.entry("commission_ch3_3", "story_3_17"),
             Map.entry("commission_ch3_4", "story_2_24j"), Map.entry("commission_ch3_5", "story_3_30"), Map.entry("commission_ch3_6", "story_3_33a"));

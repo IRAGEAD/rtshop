@@ -2899,5 +2899,14 @@
   "rtshop.subtitle.first_flame_flight": "최초의 불꽃이 타오르며 날아감",
   "rtshop.subtitle.first_flame_impact": "작은 해가 터짐",
   "rtshop.subtitle.first_flame_brand": "낙인이 끓어오름",
-  "rtshop.subtitle.first_flame_return": "불티가 손에 돌아옴"
+  "rtshop.subtitle.first_flame_return": "불티가 손에 돌아옴",
+  "item.rtshop.wooden_token": "나무 패",
+  "item.rtshop.wooden_token.desc1": "바다 건너 고아원 원장이 목에 걸어 준 작은 나무 패.",
+  "item.rtshop.wooden_token.desc2": "낚싯바늘과 물결이 엇갈린 무늬가 새겨져 있다.",
+  "item.rtshop.wooden_token.guide": "퀘스트에 내는 물건이 아니니 늘 지니고 다니세요. 무엇인지는 아직 아무도 모릅니다.",
+  "item.rtshop.matron_letter": "원장의 편지",
+  "item.rtshop.matron_letter.desc1": "소금 곶 고아원의 원장 마르타가 니코와 당신에게 보낸 편지 묶음.",
+  "item.rtshop.matron_letter.desc2": "손에 들고 우클릭하면 읽는다. 이야기가 나아가면 편지가 늘어난다.",
+  "item.rtshop.matron_letter.guide": "퀘스트에 내는 물건이 아니니, 편지가 늘 때마다 꺼내 읽어 보세요.",
+  "rtshop.quest.obj.escort": "데려가기: %s"
 }

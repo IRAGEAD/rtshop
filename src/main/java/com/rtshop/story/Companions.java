@@ -93,6 +93,9 @@ public final class Companions {
         if (p instanceof net.minecraftforge.common.util.FakePlayer) c.testOwner = p;
         c.questId = q.id;
         c.npcId = npcId;
+        c.escort = openEscort(p, q) != null;   // 4.5.0 호위: 데려가는 동안에는 주인 곁으로 순간이동하지 않음
+        c.homeX = at.getX() + 0.5;
+        c.homeZ = at.getZ() + 0.5;
         c.setLook(com.rtshop.npc.NpcLooks.lookOf(com.rtshop.npc.NpcLooks.personKey(npcId)));   // 3.75 (W-2): 나타나는 순간부터 그 인물의 모습
         c.style = str(def, "style", "melee");
         c.setVillagerData(new VillagerData(VillagerType.PLAINS, ShopServer.profession(n.profession), 5));
@@ -311,10 +314,95 @@ public final class Companions {
                 && now - c.lastFight > CALM_MS && now - c.lastSaid > CALM_MS;
     }
 
+    // ------------------------------------------------------------------ 4.5.0 호위 · 구출 (의견 45)
+
+    /** companion.after (흔적 ID) 를 이미 끝냈는가 (없으면 true). */
+    static boolean afterDone(ServerPlayer p, QuestDef q) {
+        String after = str(q.companion, "after", "");
+        if (after.isEmpty()) return true;
+        int[] pg = QuestManager.progressOf(p, q.id);
+        if (pg == null) return false;
+        for (int i = 0; i < q.objectives.size() && i < pg.length; i++) {
+            QuestDef.Objective ob = q.objectives.get(i);
+            String id = ob.target.contains("@") ? ob.target.substring(0, ob.target.indexOf('@')) : ob.target;
+            if (ob.type == QuestDef.Type.INSPECT && id.equals(after)) return pg[i] >= ob.count;
+        }
+        return true;
+    }
+
+    /** 이 퀘스트에서 아직 채우지 않은 호위 목표 (없으면 null). */
+    static QuestDef.Objective openEscort(ServerPlayer p, QuestDef q) {
+        int[] pg = QuestManager.progressOf(p, q.id);
+        for (int i = 0; i < q.objectives.size(); i++) {
+            QuestDef.Objective ob = q.objectives.get(i);
+            if (ob.type == QuestDef.Type.ESCORT && (pg == null || i >= pg.length || pg[i] < ob.count)) return ob;
+        }
+        return null;
+    }
+
+    /** 점검용: 데려가기를 끝낸 수 · 처음 자리로 돌아간 수. */
+    public static volatile int escortsArrivedForTest, escortsFailedForTest;
+
+    /** 호위 목표를 채웠나: 동행이 쓰러지지 않고 주인 곁 (16칸) 에 있는 채로 목적지에 닿았다. */
+    public static boolean escortArrived(ServerPlayer p, QuestDef q, QuestDef.Objective ob) {
+        CompanionEntity c = of(p, q.id);
+        if (c == null || c.downed > 0 || c.level() != p.level() || c.distanceToSqr(p) > 16 * 16) return false;
+        String t = ob.target == null ? "" : ob.target.trim();
+        boolean ok;
+        if (t.equals("town")) {
+            com.rtshop.rules.TownSpawn.Arrival a = com.rtshop.rules.TownSpawn.townPoint(p.server);
+            double r = com.rtshop.rules.TownSpawn.get().townRange;
+            ok = a != null && c.level().dimension() == a.level().dimension() && (c.getX() - a.x()) * (c.getX() - a.x()) + (c.getZ() - a.z()) * (c.getZ() - a.z()) <= r * r;
+        } else if (t.startsWith("far:")) {
+            double n;
+            try {
+                n = Double.parseDouble(t.substring(4).trim());
+            } catch (NumberFormatException e) {
+                n = 48;
+            }
+            ok = (c.getX() - c.homeX) * (c.getX() - c.homeX) + (c.getZ() - c.homeZ) * (c.getZ() - c.homeZ) >= n * n;
+        } else {
+            ok = QuestManager.atStructure(p, t) && c.distanceToSqr(p) <= 8 * 8;
+        }
+        if (ok) {
+            escortsArrivedForTest++;
+            c.escort = false;
+        }
+        return ok;
+    }
+
+    /**
+     * 호위가 끊겼다 (쓰러졌거나 너무 멀리 떨어졌다): 동행은 처음 자리 (at) 로 돌아가고, 주인은 다시 데리러 가야 한다 (벌은 없음).
+     * 한마디는 동행 말 묶음의 "lost" (없으면 "low").
+     */
+    static void escortFail(CompanionEntity c, boolean fell) {
+        ServerPlayer o = c.owner();
+        escortsFailedForTest++;
+        if (o != null) {
+            JsonObject ls = lines(c.questId);
+            String key = ls != null && ls.has("lost") ? "lost" : "low";
+            if (ls != null && ls.has(key) && ls.get(key).isJsonArray() && ls.getAsJsonArray(key).size() > 0) speak(c, o, ls.getAsJsonArray(key).get(0));
+            QuestDef q = QuestManager.loaded().quests.get(c.questId);
+            QuestManager.NpcDef n = QuestManager.loaded().npcs.get(c.npcId);
+            String who = n == null ? "" : StoryText.t(o, n.name);
+            com.rtshop.notice.Notice.send(o, Component.literal(fell
+                    ? StoryText.pick(o, who + " 이(가) 쓰러져 처음 자리로 돌아갔습니다. 다시 데리러 가세요.", who + " fell and went back to where you found them. Go and fetch them again.")
+                    : StoryText.pick(o, who + " 을(를) 두고 너무 멀리 갔습니다. 처음 자리로 돌아갔으니 다시 데리러 가세요.", "You went too far ahead of " + who + ". They went back — go and fetch them again.")));
+            if (q != null) forget(o, c.questId);
+        }
+        leave(c, o);
+    }
+
+    /** 점검용: 매초 하는 일을 한 번 (가짜 플레이어는 틱이 돌지 않음). */
+    public static void updateForTest(ServerPlayer p) {
+        update(p);
+    }
+
     /** 매초: 불러낼 동행이 있는지, 일이 끝났는지, 주인이 위태로운지·오래 서 있는지. */
     static void update(ServerPlayer p) {
         for (QuestDef q : QuestManager.activeQuests(p)) {
             if (q.companion == null || of(p, q.id) != null) continue;
+            if (!afterDone(p, q)) continue;   // 4.5.0: 갇힌 사람 · 치료할 사람은 그 흔적을 끝낸 뒤에 나타난다 (companion.after = 흔적 ID)
             if (!QuestManager.atStructure(p, str(q.companion, "at", ""))) continue;
             if (com.rtshop.story.VoidGuard.guarded(p.serverLevel())) continue; // 기억의 문 안에는 따라 들어가지 않는다
             // 같은 사람이 이미 가까이에 서 있으면(다른 플레이어의 동행) 새로 부르지 않고 그 일행이 된다

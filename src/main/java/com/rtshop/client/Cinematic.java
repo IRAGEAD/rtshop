@@ -26,6 +26,8 @@ public final class Cinematic {
     }
 
     private static JsonObject cur;
+    /** 점검용: 이어진 장면 ("then") 을 튼 수. */
+    public static int chainedForTest;
     private static long startAt;
     /** 점검용: 0 이상이면 이 시각(초)으로 고정. */
     public static float timeForTest = -1;
@@ -82,6 +84,12 @@ public final class Cinematic {
         return active() && cur.has("closeScreen") && cur.get("closeScreen").getAsBoolean();
     }
 
+    /** 점검용: 도는 연출을 끝낸다 (이어지는 장면 없이). */
+    public static void stopForTest() {
+        cur = null;
+        BossCam.stop();
+    }
+
     public static String kindForTest() {
         return cur == null ? "" : str("kind", "");
     }
@@ -133,6 +141,13 @@ public final class Cinematic {
 
     public static void render(GuiGraphics g, int sw, int sh) {
         Minecraft mc = Minecraft.getInstance();
+        // 4.5.0 (5단계 이야기): 장면 뒤에 이어지는 장면 ("then") — 장 제목 뒤의 갑판 장면처럼
+        if (cur != null && !active() && cur.has("then") && cur.get("then").isJsonObject()) {
+            JsonObject next = cur.getAsJsonObject("then").deepCopy();
+            if (!next.has("closeScreen") && cur.has("closeScreen")) next.add("closeScreen", cur.get("closeScreen"));   // 이어진 장면 동안에도 창이 덮지 않게
+            chainedForTest++;
+            play(next.toString());
+        }
         if (!active() || mc.options.hideGui) {
             return;
         }

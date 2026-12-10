@@ -383,6 +383,8 @@ public class QuestScreen extends Screen {
                 return o.text().isEmpty() ? o.target() : o.text();
             case DIMENSION:
                 return HudLang.tr(lang, "rtshop.quest.obj.dimension", o.text().isEmpty() ? o.target() : o.text());
+            case ESCORT:
+                return HudLang.tr(lang, "rtshop.quest.obj.escort", o.text().isEmpty() ? o.target() : o.text());
             default:
                 return HudLang.tr(lang, "rtshop.quest.obj.pay");
         }

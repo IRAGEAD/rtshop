@@ -5413,4 +5413,117 @@ final class ClientSelfTest2 {
             waitTicks(5);
         });
     }
+
+    // ------------------------------------------------------------------ 4.5.0 5단계 이야기 (사용자 12-10 13:21 「추천대로」): 기억 고르기 · 이어지는 장면 · 창 앞의 시든 사람
+    private static volatile int wrong450, chained450;
+    private static volatile boolean ch106Before450, shown450;
+    private static volatile long time450 = -1;
+    private static volatile float[] look450;
+
+    static {
+        add(mc -> {
+            mc.setScreen(null);
+            DialogueScreen.autoMainForTest = false;
+            wrong450 = DialogueScreen.wrongRepliesForTest;
+            com.google.gson.JsonObject o = com.google.gson.JsonParser.parseString("{\"npc\":\"quest_order_archivist\",\"entity\":-1,\"name\":\"기록관 이사벨\","
+                    + "\"mode\":\"scene\",\"greet\":\"\",\"topics\":[],\"lines\":[\"기록관 이사벨: 둘째. 니코 씨는 어디서 왔어요?\","
+                    + "\"▷ ✗폭풍 속에서 작은 배에 실려 온 아이⇒니코: 그건 네 얘기잖아. 나는 문 앞. 배는 너. ‖ 소금 곶 고아원 문 앞에 놓여 있던 아이 ‖ "
+                    + "✗베스탈리아에서 태어나 바다를 건너간 아이⇒기록관 이사벨: (펜이 멈춘다. 한참.) …아니에요. 잉크가 안 붙어요.\","
+                    + "\"기록관 이사벨: …붙었어요. (잉크가 종이에 스며든다.)\",\"▷ (웃는다.)\"]}").getAsJsonObject();
+            DialogueScreen.open(o);
+            waitTicks(10);
+        });
+        add(mc -> {
+            DialogueScreen d = mc.screen instanceof DialogueScreen x ? x : null;
+            if (d != null) d.skipForTest();
+            int options = d == null ? -1 : d.replyCountForTest();
+            shot(mc, "450a_memory_choice");
+            boolean picked = d != null && d.replyingForTest() && d.replyWrongForTest();
+            check("4.5.0 a memory question offers its answers as choices to click (three here, two of them false)", options == 3 && picked, options + " " + picked);
+            waitTicks(4);
+        });
+        add(mc -> {
+            DialogueScreen d = mc.screen instanceof DialogueScreen x ? x : null;
+            String[] cur = d == null ? null : d.currentLineForTest();
+            boolean reacted = cur != null && cur[0].equals("니코") && cur[1].startsWith("그건 네 얘기");
+            if (d != null) d.skipForTest();
+            int left = d == null ? -1 : d.replyCountForTest();
+            shot(mc, "450b_memory_wrong");
+            check("4.5.0 picking a false memory: the person it is about answers back (Nico here), then the same question comes again without that answer",
+                    DialogueScreen.wrongRepliesForTest == wrong450 + 1 && reacted && d != null && d.replyingForTest() && left == 2,
+                    (cur == null ? "null" : cur[0] + ": " + cur[1]) + " · left " + left);
+            if (d != null) d.replyForTest();
+            waitTicks(4);
+        });
+        add(mc -> {
+            DialogueScreen d = mc.screen instanceof DialogueScreen x ? x : null;
+            String[] cur = d == null ? null : d.currentLineForTest();
+            check("4.5.0 the true memory moves the scene on", cur != null && cur[1].startsWith("…붙었어요"), cur == null ? mc.screen : cur[1]);
+            if (d != null) {
+                d.skipForTest();
+                d.replyForTest();
+            }
+            waitTicks(4);
+        });
+        add(mc -> {
+            check("4.5.0 the memory scene ends after its last reply", !(mc.screen instanceof DialogueScreen), mc.screen);
+            mc.setScreen(null);
+            DialogueScreen.autoMainForTest = true;
+            // 이어지는 장면: 서장 제목 뒤에 「폭풍의 눈」 갑판 장면 (창은 둘 다 끝날 때까지 기다림)
+            chained450 = Cinematic.chainedForTest;
+            Cinematic.timeForTest = -1;
+            Cinematic.play("{\"kind\":\"title\",\"chapter\":\"서장\",\"title\":\"폭풍 뒤의 부두\",\"subtitle\":\"폭풍 조사대, 베스탈리아에 닿다\",\"color\":\"E8C878\","
+                    + "\"seconds\":0.6,\"closeScreen\":true,\"then\":{\"kind\":\"vision\",\"speaker\":\"폭풍의 눈 · 조사대 배 위에서\",\"color\":\"8FB8D8\",\"seconds\":30,"
+                    + "\"text\":\"갑판이 크게 기운다. 폭풍의 눈이 배를 한 바퀴 돈다. 들여다보듯이, 천천히.\\n난간에 매달린 니코가 소리친다. \\\"Dev! 저기 봐, 폭풍이 우리를 보고 있어!\\\"\\n"
+                    + "돛줄을 감아쥔 레아는 대답하지 않는다. 폭풍이 아니라 당신을 보고 있다.\\n목에 건 나무 패가… 잠깐, 따뜻하다.\"}}");
+            waitTicks(40);
+        });
+        add(mc -> {
+            check("4.5.0 a scene chains into the next one (the prologue title, then the deck in the eye of the storm), and windows keep waiting through both",
+                    Cinematic.chainedForTest == chained450 + 1 && "vision".equals(Cinematic.kindForTest()) && Cinematic.holdsScreens(),
+                    Cinematic.chainedForTest - chained450 + " " + Cinematic.kindForTest());
+            shot(mc, "450c_storm_eye");
+            Cinematic.stopForTest();
+            waitTicks(2);
+        });
+        // 창 앞의 시든 사람: 밤, 마을 — 서 있는 모습을 한 장 (자리를 못 찾으면 건너뜀)
+        add(mc -> {
+            look450 = null;
+            shown450 = false;
+            onServer(mc, sp -> {
+                ch106Before450 = com.rtshop.quest.QuestManager.isCompleted(sp, "story_1_06");
+                time450 = sp.serverLevel().getDayTime();
+                sp.serverLevel().setDayTime(18000);
+                com.rtshop.quest.QuestManager.forceComplete(sp, "story_1_06");
+                com.rtshop.story.WindowFigure.clearForTest(sp);
+                shown450 = com.rtshop.story.WindowFigure.show(sp);
+                net.minecraft.world.entity.Entity e = com.rtshop.story.WindowFigure.liveForTest(sp);
+                if (e != null) {
+                    double dx = e.getX() - sp.getX(), dz = e.getZ() - sp.getZ(), dy = e.getY() + 1.4 - sp.getEyeY();
+                    float yaw = (float) (Math.atan2(dz, dx) * 180 / Math.PI) - 90F;
+                    float pitch = (float) (-Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)) * 180 / Math.PI);
+                    look450 = new float[]{yaw, pitch};
+                }
+                sp.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 400, 0, false, false));
+            });
+            waitTicks(10);
+        });
+        add(mc -> {
+            float[] l = look450;
+            if (l != null) look442(mc, l[0], l[1]);
+            waitTicks(8);
+        });
+        add(mc -> {
+            if (look450 != null) shot(mc, "450d_window_figure");
+            check("4.5.0 (picture) at night in town the withered figure stands by the lodging window, facing you (skipped when no ground was found)",
+                    !shown450 || look450 != null, shown450 + " " + java.util.Arrays.toString(look450));
+            onServer(mc, sp -> {
+                com.rtshop.story.WindowFigure.clearForTest(sp);
+                if (time450 >= 0) sp.serverLevel().setDayTime(time450);
+                if (!ch106Before450) com.rtshop.quest.QuestManager.progressOf(sp).completed.remove("story_1_06");
+                sp.removeEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION);
+            });
+            waitTicks(4);
+        });
+    }
 }

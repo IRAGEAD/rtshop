@@ -141,6 +141,58 @@ public class DialogueScreen extends Screen {
         TalkHistory.add(npc, "▷ " + me, text);
     }
 
+    // ------------------------------------------------------------------ 4.5.0 (5단계 이야기): 기억 고르기
+    // 대답 줄 ("▷ 가 ‖ 나 ‖ 다") 에서 "✗" 로 시작하는 것은 틀린 대답. "⇒" 뒤는 그때 상대가 하는 말 ("니코: 그건…").
+    // 틀린 것을 고르면 그 대답은 빠지고, 상대의 말이 나온 뒤 같은 물음에서 다시 고른다 (서버는 장면을 끝까지 본 것만 안다).
+    private static final String WRONG = "✗", SAYS = "⇒";
+    /** 점검용: 틀린 대답을 고른 수. */
+    public static int wrongRepliesForTest;
+
+    private static String replyLabel(String raw) {
+        String t = raw.startsWith(WRONG) ? raw.substring(WRONG.length()) : raw;
+        int at = t.indexOf(SAYS);
+        return (at >= 0 ? t.substring(0, at) : t).trim();
+    }
+
+    private boolean wrongReply(String raw) {
+        if (replyAt < 0 || replyAt >= lines.size()) return false;
+        List<String> keep = new ArrayList<>();
+        for (String r : lines.get(replyAt)[1].split(" ‖ ")) if (!r.trim().equals(raw)) keep.add(r.trim());
+        if (keep.isEmpty()) return false;
+        wrongRepliesForTest++;
+        lines.set(replyAt, new String[]{REPLY, String.join(" ‖ ", keep)});
+        String says = raw.contains(SAYS) ? raw.substring(raw.indexOf(SAYS) + SAYS.length()).trim() : "";
+        if (says.isEmpty()) return true;   // 말 없이 다시 고름
+        lines.add(replyAt, split(says));
+        index = replyAt;
+        replyAt = -1;
+        choosing = false;
+        shown = 0;
+        logCurrent();
+        return true;
+    }
+
+    /** 점검용: 지금 고를 수 있는 대답의 수 (대답을 기다리지 않으면 0). */
+    public int replyCountForTest() {
+        int n = 0;
+        if (replyAt >= 0) for (String[] c : choices()) if (c[0].equals("reply")) n++;
+        return n;
+    }
+
+    /** 점검용: 지금 보이는 줄 {말하는 사람, 대사}. */
+    public String[] currentLineForTest() {
+        return cur().clone();
+    }
+
+    /** 점검용: 지금 대답 가운데 틀린 것 (없으면 null) 을 고른다. */
+    public boolean replyWrongForTest() {
+        for (String[] c : choices()) if (c[0].equals("reply") && c[1].startsWith(WRONG)) {
+            choose(c);
+            return true;
+        }
+        return false;
+    }
+
     /** "이름: 대사" → {이름, 대사}. 이름이 없으면 이 NPC. */
     private String[] split(String s) {
         if (s.startsWith("▷")) return new String[]{REPLY, s.substring(1).trim()};
@@ -257,7 +309,7 @@ public class DialogueScreen extends Screen {
     private List<String[]> choices() {
         List<String[]> out = new ArrayList<>();
         if (replyAt >= 0 && replyAt < lines.size()) {
-            for (String r : lines.get(replyAt)[1].split(" ‖ ")) out.add(new String[]{"reply", "", r.trim()});
+            for (String r : lines.get(replyAt)[1].split(" ‖ ")) out.add(new String[]{"reply", r.trim(), replyLabel(r.trim())});
             return out;
         }
         if (data.has("main")) out.add(new String[]{"main", "", tl(data.get("main").getAsString())});
@@ -289,6 +341,7 @@ public class DialogueScreen extends Screen {
         if (!c[0].equals("history") && !c[0].equals("bye")) logMine(c[2].replace("✦ ", "").replace("▷ ", ""));
         switch (c[0]) {
             case "reply" -> {
+                if (c[1].startsWith(WRONG) && wrongReply(c[1])) return;   // 4.5.0 기억 고르기: 틀린 대답은 답하는 말 뒤에 다시 고름
                 int next = replyAt + 1;
                 replyAt = -1;
                 choosing = false;
@@ -723,7 +776,7 @@ public class DialogueScreen extends Screen {
     }
 
     public void replyForTest() {
-        for (String[] c : choices()) if (c[0].equals("reply")) {
+        for (String[] c : choices()) if (c[0].equals("reply") && !c[1].startsWith(WRONG)) {   // 4.5.0: 맞는 대답을 고름
             choose(c);
             return;
         }

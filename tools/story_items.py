@@ -137,9 +137,33 @@ def weapon_manual():
     return im
 
 
+def wooden_token():
+    """4.5.0: 목에 건 나무 패 — 끈 · 둥근 나무 패 · 낚싯바늘과 물결이 엇갈린 새김."""
+    im = img(); d = ImageDraw.Draw(im)
+    d.line([(4, 1), (8, 5)], fill=(196, 176, 134, 255)); d.line([(12, 1), (8, 5)], fill=(196, 176, 134, 255))    # 끈
+    d.ellipse([3, 4, 13, 14], fill=(160, 112, 66, 255), outline=(70, 44, 22, 255))
+    d.ellipse([5, 6, 11, 12], outline=(132, 90, 50, 255))
+    d.line([(10, 7), (10, 10)], fill=(66, 40, 20, 255)); d.point([(9, 11), (8, 11), (7, 10)], fill=(66, 40, 20, 255))   # 낚싯바늘
+    d.point([(5, 9), (6, 8), (7, 9), (8, 8), (9, 9), (10, 8)], fill=(90, 120, 150, 255))                            # 물결
+    d.point((6, 5), fill=(206, 160, 104, 255))
+    return im
+
+
+def matron_letter():
+    """4.5.0: 원장의 편지 — 접힌 편지 · 붉은 봉랍 · 묶은 끈."""
+    im = img(); d = ImageDraw.Draw(im)
+    d.rectangle([2, 4, 13, 12], fill=(236, 226, 200, 255), outline=(120, 100, 70, 255))
+    d.line([(2, 4), (7, 8), (13, 4)], fill=(190, 172, 140, 255))
+    d.ellipse([6, 7, 9, 10], fill=(170, 40, 40, 255), outline=(110, 20, 20, 255))
+    d.line([(2, 10), (13, 10)], fill=(150, 60, 50, 255))
+    d.rectangle([3, 2, 12, 3], fill=(220, 210, 184, 255), outline=(140, 120, 90, 255))   # 뒤에 겹친 한 장
+    return im
+
+
 if __name__ == '__main__':
     for n, f in [('mother_journal', journal), ('grey_coin', coin), ('old_expedition_map', old_map), ('expedition_tag', tag),
                  ('broken_sun_mask', mask), ('crew_name_tag', name_tag), ('frozen_logbook', frozen_log), ('survey_compass', compass),
-                 ('grey_ash', ash), ('memory_shard', memory), ('chronicle_last_page', last_page), ('weapon_manual', weapon_manual)]:
+                 ('grey_ash', ash), ('memory_shard', memory), ('chronicle_last_page', last_page), ('weapon_manual', weapon_manual),
+                 ('wooden_token', wooden_token), ('matron_letter', matron_letter)]:
         save(n, f())
     print('ok')

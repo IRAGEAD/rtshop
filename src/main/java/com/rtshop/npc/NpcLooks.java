@@ -49,7 +49,8 @@ public final class NpcLooks {
     /** 만들어 둔 모습 전부 (모습 파일의 이름). */
     public static final List<String> ALL = List.of("erwin", "isabel", "roran", "felix", "bram", "oscar", "haru", "morris", "lucky",
             "m_farmer", "m_food", "m_fish", "m_gear", "m_general", "m_land", "m_bank", "m_ticket", "m_raid",
-            "leon", "bron", "garen", "lia", "elis", "garret", "theo", "adel", "raid_guide", "albert", "lorenzo", "eli", "erwin_bare");
+            "leon", "bron", "garen", "lia", "elis", "garret", "theo", "adel", "raid_guide", "albert", "lorenzo", "eli", "erwin_bare",
+            "nico", "lea");   // 4.5.0 (5단계 이야기): 같은 배로 온 친구 니코 · 라이벌 레아
     /** 3.77: 이야기에 따라 바뀌는 모습 (본래 모습 → {표식, 바뀐 모습}) — 배신 뒤 장갑을 벗은 장로 (맨손, 손등에 식은 획). */
     private static final Map<String, String[]> STORY_VARIANTS = Map.of("erwin", new String[]{"erwin_betrayal", "erwin_bare"});
     public static final String RAID_GUIDE_KEY = "raid_guide";
@@ -69,7 +70,7 @@ public final class NpcLooks {
                 {"quest_order_elder", "erwin"}, {"quest_order_archivist", "isabel"}, {"quest_order_captain", "roran"}, {"quest_felix", "felix"},
                 {"quest_bram", "bram"}, {"quest_oscar", "oscar"}, {"quest_guide", "morris"}, {"quest_bounty", "garret"}, {"quest_ranks", "theo"},
                 {"quest_titles", "adel"}, {"quest_sword_master", "leon"}, {"quest_war_chief", "bron"}, {"quest_shield_keeper", "garen"},
-                {"quest_hunter", "lia"}, {"quest_archmage", "elis"},
+                {"quest_hunter", "lia"}, {"quest_archmage", "elis"}, {"quest_nico", "nico"}, {"quest_lea", "lea"},
                 {"attendance", "haru"}, {"gacha", "lucky"}, {"bank", "m_bank"}, {"job", "albert"}, {RAID_GUIDE_KEY, "raid_guide"},
                 {"shop_farmer", "m_farmer"}, {"shop_food", "m_food"}, {"shop_restaurant", "lorenzo"}, {"shop_fisher", "oscar"},
                 {"shop_blacksmith*", "bram"}, {"shop_general*", "m_general"}, {"shop_land", "m_land"}, {"shop_castle_plots", "m_land"},
@@ -207,14 +208,36 @@ public final class NpcLooks {
         java.util.LinkedHashSet<String> keys = new java.util.LinkedHashSet<>();
         for (String k : n.looks.keySet()) if (!k.endsWith("*")) keys.add(k);
         for (String id : QuestManager.loaded().npcs.keySet()) keys.add("quest_" + id);
+        Map<String, String> alias = new LinkedHashMap<>();
         for (String k : keys) {
             String look = lookForKey(p, k);
             if (look.isEmpty()) continue;
             String name = QuestManager.npcName(k);
             if (name == null || name.isEmpty() || name.equals(k)) continue;
-            out.putIfAbsent(com.rtshop.story.StoryText.t(p, name), look);
+            String shown = com.rtshop.story.StoryText.t(p, name);
+            out.putIfAbsent(shown, look);
             out.putIfAbsent(name, look);
+            for (String a : aliases(shown)) alias.putIfAbsent(a, look);
+            for (String a : aliases(name)) alias.putIfAbsent(a, look);
         }
+        for (Map.Entry<String, String> e : alias.entrySet()) out.putIfAbsent(e.getKey(), e.getValue());   // 온 이름이 먼저
+        return out;
+    }
+
+    /**
+     * 4.5.0: 대사 앞의 짧은 이름도 그 사람으로 — "조사대원 니코" 는 "니코: …", "수도회 장로 에르윈" 은 "장로 에르윈: …",
+     * "Elder Erwin of the Order" 는 "Elder Erwin: …" (마지막 낱말 · 마지막 두 낱말 · 처음 두 낱말).
+     */
+    static List<String> aliases(String name) {
+        String[] w = name.trim().split(" ");
+        List<String> out = new java.util.ArrayList<>();
+        if (w.length < 2) return out;
+        out.add(w[w.length - 1]);
+        if (w.length >= 3) {
+            out.add(w[w.length - 2] + " " + w[w.length - 1]);
+            out.add(w[0] + " " + w[1]);
+        }
+        out.removeIf(a -> a.length() < 2 || a.equals(name));
         return out;
     }
 

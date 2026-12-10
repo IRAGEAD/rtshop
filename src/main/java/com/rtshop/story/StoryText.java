@@ -90,9 +90,15 @@ public final class StoryText {
     public static String t(ServerPlayer p, String s) {
         if (s == null || s.isEmpty()) return s;
         Map<String, String> t = table(langOf(p));
-        if (t == null) return s;
-        String r = t.get(s);
-        return r == null ? s : r;
+        String r = t == null ? null : t.get(s);
+        return name(p, r == null ? s : r);
+    }
+
+    /** 4.5.0 (5단계 이야기): 글 속의 자리표 {name} 을 그 플레이어의 이름으로 (에르윈이 명부에 적는 이름 · 편지 · 니코가 부를 때). 번역 표는 자리표째로 찾는다. */
+    public static final String NAME = "{name}";
+
+    public static String name(ServerPlayer p, String s) {
+        return s == null || p == null || s.indexOf(NAME) < 0 ? s : s.replace(NAME, p.getGameProfile().getName());
     }
 
     /** 이 플레이어가 한국어가 아닌 언어(영어 표)로 보는가. */
@@ -144,25 +150,27 @@ public final class StoryText {
 
     /** JSON 안의 모든 문자열 값을 그 플레이어의 스토리 언어로 (키·식별자 같은 번역 없는 값은 그대로). */
     public static JsonElement json(ServerPlayer p, JsonElement e) {
+        if (e == null) return e;
         Map<String, String> t = table(langOf(p));
-        if (t == null || e == null) return e;
-        return walk(t, e);
+        boolean named = p != null && e.toString().contains(NAME);
+        if (t == null && !named) return e;
+        return walk(t, e, named ? p : null);
     }
 
-    private static JsonElement walk(Map<String, String> t, JsonElement e) {
+    private static JsonElement walk(Map<String, String> t, JsonElement e, ServerPlayer named) {
         if (e.isJsonObject()) {
             JsonObject o = new JsonObject();
-            for (Map.Entry<String, JsonElement> en : e.getAsJsonObject().entrySet()) o.add(en.getKey(), walk(t, en.getValue()));
+            for (Map.Entry<String, JsonElement> en : e.getAsJsonObject().entrySet()) o.add(en.getKey(), walk(t, en.getValue(), named));
             return o;
         }
         if (e.isJsonArray()) {
             JsonArray a = new JsonArray();
-            for (JsonElement x : e.getAsJsonArray()) a.add(walk(t, x));
+            for (JsonElement x : e.getAsJsonArray()) a.add(walk(t, x, named));
             return a;
         }
         if (e.isJsonPrimitive() && e.getAsJsonPrimitive().isString()) {
-            String r = t.get(e.getAsString());
-            return r == null ? e : new JsonPrimitive(r);
+            String s = e.getAsString(), r = t == null ? null : t.get(s), out = name(named, r == null ? s : r);
+            return out.equals(s) ? e : new JsonPrimitive(out);
         }
         return e;
     }

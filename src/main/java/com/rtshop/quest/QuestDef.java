@@ -50,7 +50,13 @@ public final class QuestDef {
         /** 주문을 쓴다 (Iron's Spells · RPG 시리즈). target: 주문 ID 또는 "*". */
         CAST,
         /** 방패를 든 채 몬스터의 공격을 받아 낸다 (막은 피해 · 받은 피해, 반 칸 = 1). target: "*". */
-        ENDURE;
+        ENDURE,
+        /**
+         * 4.5.0 (5단계 이야기 · 의견 45 「호위 · 구출」): 퀘스트의 동행 (companion) 을 데리고 목적지까지 간다 — 동행이 쓰러지지 않고 곁에 있는 채로 닿아야 한다.
+         * target: "town" (마을 안) · "far:칸" (동행이 나타난 자리에서 그만큼 떨어지면 — 위험한 곳을 빠져나오기) · 구조물 ID · #태그 (그 안).
+         * 동행이 쓰러지거나 멀리 떨어지면 처음 자리 (동행의 at) 로 돌아가 다시 데리러 가야 한다 (벌은 없음). 구출 = 갇힌 사람을 찾는 INSPECT + 이 목표.
+         */
+        ESCORT;
 
         static Type parse(String s) {
             for (Type t : values()) {

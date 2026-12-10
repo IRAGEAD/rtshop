@@ -46,7 +46,8 @@ public class QuestEditScreen extends Screen {
     private static final int MAX_CHOICES = 3;
     private static final String[] PROFESSIONS = {"librarian", "farmer", "fisherman", "weaponsmith", "armorer", "toolsmith",
             "cleric", "cartographer", "butcher", "shepherd", "mason", "fletcher", "leatherworker"};
-    private static final QuestDef.Type[] TYPES = QuestDef.Type.values();
+    /** 4.5.0: 호위 (ESCORT) 는 퀘스트의 동행 (JSON 의 companion) 이 있어야 하므로 편집 화면에서는 고르지 않는다. */
+    private static final QuestDef.Type[] TYPES = java.util.Arrays.stream(QuestDef.Type.values()).filter(t -> t != QuestDef.Type.ESCORT).toArray(QuestDef.Type[]::new);
 
     // ------------------------------------------------------------------ 편집 중인 내용
 

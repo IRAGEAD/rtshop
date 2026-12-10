@@ -60,8 +60,16 @@ public class CompanionEntity extends PathfinderMob implements VillagerDataHolder
     String questId = "";
     String npcId = "";
     String style = "melee";
-    private int downed;
+    int downed;
     private int boltCooldown;
+    /** 4.5.0 호위: 데려가는 중 (쓰러지거나 너무 떨어지면 처음 자리로) · 나타난 자리 (호위 목표 far:칸 의 기준). */
+    boolean escort;
+    double homeX, homeZ;
+
+    /** 점검용: 데려가는 중인가. */
+    public boolean escortForTest() {
+        return escort;
+    }
     /** 점검용 동행(forTest): 퀘스트가 없어도 돌아가지 않는다. */
     boolean testStay;
     public long lastSaid, lastFight, lastLow;
@@ -231,6 +239,12 @@ public class CompanionEntity extends PathfinderMob implements VillagerDataHolder
             return false;
         }
         if (getHealth() - amount <= 1F) {
+            if (escort) {   // 4.5.0 호위: 데려가던 사람이 쓰러지면 처음 자리로 돌아간다
+                setHealth(1F);
+                playSound(SoundEvents.VILLAGER_HURT, 1F, 0.8F);
+                Companions.escortFail(this, true);
+                return true;
+            }
             setHealth(1F);
             downed = DOWN_TICKS;
             entityData.set(DOWNED, true);
@@ -274,7 +288,11 @@ public class CompanionEntity extends PathfinderMob implements VillagerDataHolder
                 o = owner();
             }
             double d = distanceToSqr(o);
-            if (d > 28 * 28) {
+            if (escort && d > 48 * 48) {   // 4.5.0 호위: 데려가는 사람을 두고 너무 멀리 가면 처음 자리로
+                Companions.escortFail(this, false);
+                return;
+            }
+            if (d > 28 * 28 && !escort) {
                 teleportTo(o.getX() + (random.nextDouble() - 0.5) * 3, o.getY(), o.getZ() + (random.nextDouble() - 0.5) * 3);
                 getNavigation().stop();
             }

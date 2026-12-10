@@ -871,6 +871,65 @@ public final class QuestManager {
         return n > 0;
     }
 
+    /** 4.5.0 (5단계 이야기): 다른 퀘스트에 합쳐져 없어진 서장 · 1장 퀘스트 (식당 · 회색 금화 · 찢긴 지도 · 등불 · 세 이름 · 메아리 · 모자란 하나). */
+    static final List<String> S5_MERGED = List.of("story_1_05", "story_1_09", "story_1_12", "story_1_15", "story_1_22", "story_1_32", "story_1_38");
+    /** 4.5.0: 목표의 앞자리가 바뀐 퀘스트 (하던 진행은 맞지 않으므로 처음부터). 나머지는 목표가 뒤에 붙기만 해서 하던 진행을 그대로 둔다. */
+    static final List<String> S5_REWRITTEN = List.of("story_1_03", "story_1_17");
+
+    /**
+     * 4.5.0 (5단계: 서장 · 1장을 주인공 중심으로 다시 씀). 한 번만 (story_v13 표식).
+     * - 합쳐져 없어진 퀘스트를 하던 중이면 내려놓는다 (앞 퀘스트는 이미 끝냈으니 다음 퀘스트를 받으면 된다).
+     * - 하던 서장 · 1장 퀘스트의 진행 칸 수를 새 목표 수에 맞춘다 (뒤에 붙은 목표는 0 부터). 앞자리가 바뀐 퀘스트는 처음부터.
+     * - 새로 끼운 「이름을 적어 주세요」(story_1_23a) 를 이미 지나온 사람은 끝낸 것으로.
+     * - 서장을 끝낸 사람에게 나무 패를, 1장 「마지막에 남는 사람」을 끝낸 사람에게 원장의 편지를 (가방에 없으면) 건넨다.
+     */
+    public static boolean migrateStory13(ServerPlayer p) {
+        QuestData.Progress pr = prog(p);
+        if (pr.flags.contains("story_v13")) return false;
+        int n = 0;
+        for (String id : S5_MERGED) if (pr.active.remove(id) != null) n++;
+        for (Map.Entry<String, int[]> e : pr.active.entrySet()) {
+            QuestDef q = loaded.quests.get(e.getKey());
+            if (q == null || !(q.id.startsWith("story_0_") || q.id.startsWith("story_1_"))) continue;
+            int[] old = e.getValue();
+            if (S5_REWRITTEN.contains(q.id)) {
+                e.setValue(new int[q.objectives.size()]);
+                n++;
+            } else if (old.length != q.objectives.size()) {
+                e.setValue(java.util.Arrays.copyOf(old, q.objectives.size()));
+                n++;
+            }
+        }
+        QuestDef nico = loaded.quests.get("story_1_23a");
+        if (nico != null && !pr.completed.contains(nico.id) && !pr.active.containsKey(nico.id)) {
+            boolean past = pr.flags.contains("story_ch1_done");
+            for (QuestDef q : loaded.quests.values()) {
+                if (past) break;
+                if (q.id.startsWith("story_1_") && q.order > nico.order && !q.id.equals("story_1_35") && (pr.completed.contains(q.id) || pr.active.containsKey(q.id))) past = true;
+            }
+            if (past) {
+                pr.completed.add(nico.id);
+                pr.flags.addAll(nico.rewardFlags);
+                n++;
+            }
+        }
+        if (pr.completed.contains("story_0_01")) n += giveOnce(p, "rtshop:wooden_token");
+        if (pr.completed.contains("story_1_04")) n += giveOnce(p, "rtshop:matron_letter");
+        pr.flags.add("story_v13");
+        QuestData.get(p.server).dirty();
+        return n > 0;
+    }
+
+    /** 가방에 없으면 하나 건넨다 (가방이 차면 발밑에). 건넸으면 1. */
+    private static int giveOnce(ServerPlayer p, String itemId) {
+        net.minecraft.world.item.Item item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation(itemId));
+        if (item == null || item == net.minecraft.world.item.Items.AIR) return 0;
+        if (p.getInventory().contains(new net.minecraft.world.item.ItemStack(item))) return 0;
+        net.minecraft.world.item.ItemStack st = new net.minecraft.world.item.ItemStack(item);
+        if (!p.getInventory().add(st)) p.drop(st, false);
+        return 1;
+    }
+
     private static int s1Pass(QuestData.Progress pr, List<String> ids) {
         int n = 0;
         for (String id : ids) {
@@ -1074,6 +1133,7 @@ public final class QuestManager {
             migrateStory10(p);
             migrateStory11(p);
             migrateStory12(p);
+            migrateStory13(p);
         }
     }
 
@@ -2348,6 +2408,7 @@ public final class QuestManager {
     /** 지금 이 구조물(ID, #태그, "모드:*") 안이나 곁에 있는가. */
     public static boolean atStructure(ServerPlayer p, String target) {
         if (target == null || target.isBlank()) return true;
+        if (target.trim().equals("town")) return com.rtshop.rules.TownSpawn.inTown(p);   // 4.5.0: 마을 안 (식당 구석의 니코 같은 흔적)
         if (target.startsWith("dim:")) return p.level().dimension().location().toString().equals(target.substring(4).trim()); // 그 차원에 들어서면
         if (target.startsWith("biome:")) {   // 3.63: 그 생물 군계 안에 있으면 (구조물이 없는 곳의 흔적: 어두운 숲 등)
             ResourceLocation biome = ResourceLocation.tryParse(target.substring(6).trim());
@@ -2451,6 +2512,13 @@ public final class QuestManager {
             boolean touched = false;
             for (int i = 0; i < q.objectives.size() && i < pg.length; i++) {
                 QuestDef.Objective ob = q.objectives.get(i);
+                if (ob.type == QuestDef.Type.ESCORT) {   // 4.5.0 호위: 동행이 쓰러지지 않고 곁에 있는 채로 목적지에 닿았나
+                    if (pg[i] < ob.count && com.rtshop.story.Companions.escortArrived(p, q, ob)) {
+                        pg[i] = ob.count;
+                        touched = true;
+                    }
+                    continue;
+                }
                 if (pg[i] < ob.count && ob.type != QuestDef.Type.VISIT && reached(p, ob, dim)) {
                     pg[i] = ob.count;
                     touched = true;

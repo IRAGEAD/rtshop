@@ -2899,5 +2899,14 @@
   "rtshop.subtitle.first_flame_flight": "The First Flame roars past",
   "rtshop.subtitle.first_flame_impact": "A small sun bursts",
   "rtshop.subtitle.first_flame_brand": "The brand flares",
-  "rtshop.subtitle.first_flame_return": "The spark returns to hand"
+  "rtshop.subtitle.first_flame_return": "The spark returns to hand",
+  "item.rtshop.wooden_token": "Wooden Token",
+  "item.rtshop.wooden_token.desc1": "A small wooden token the orphanage matron across the sea hung around your neck.",
+  "item.rtshop.wooden_token.desc2": "Carved with a fish hook crossed by a wave.",
+  "item.rtshop.wooden_token.guide": "No quest takes this; keep it with you. Nobody knows yet what it is.",
+  "item.rtshop.matron_letter": "The Matron's Letters",
+  "item.rtshop.matron_letter.desc1": "Letters from Martha, matron of the Salt Cape orphanage, to Nico and you.",
+  "item.rtshop.matron_letter.desc2": "Right-click to read. More letters arrive as the story goes on.",
+  "item.rtshop.matron_letter.guide": "No quest takes this; take it out and read it whenever a new letter arrives.",
+  "rtshop.quest.obj.escort": "Escort: %s"
 }

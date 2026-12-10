@@ -228,7 +228,7 @@ HIDDEN_SCYLLA = 'hidden_scylla_5'
 SEAL_AFTER = {'commission_ch4_1': 'story_4_04', 'commission_ch4_2': 'story_4_08', 'commission_ch4_3': 'story_4_13',
               'commission_ch4_4': 'story_4_22', 'commission_ch4_5': 'story_4_25', 'commission_ch5_1': 'story_5_03',
               # 3.99.0: 1장 보스는 결계가 없다 — 이야기에서 그 보스 퀘스트 바로 앞 걸음 뒤에 (그 퀘스트와 함께 받을 수 있게)
-              'commission_ch1_1': 'story_1_20', 'commission_ch1_2': 'story_1_33', 'commission_ch1_3': 'story_1_38',
+              'commission_ch1_1': 'story_1_20', 'commission_ch1_2': 'story_1_33', 'commission_ch1_3': 'story_1_37',
               'commission_ch2_1': 'story_2_06a', 'commission_ch2_2': 'story_2_09a', 'commission_ch2_3': 'story_2_11',
               'commission_ch2_4': 'story_2_12', 'commission_ch2_5': 'story_2_18a',
               'commission_ch3_1': 'story_3_07', 'commission_ch3_2': 'story_2_24c', 'commission_ch3_3': 'story_3_17',

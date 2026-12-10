@@ -1927,6 +1927,11 @@ public final class SelfTest {
         } catch (Throwable t) {
             crash("4.4.2", t);
         }
+        try {
+            Test450.run(server, level);
+        } catch (Throwable t) {
+            crash("4.5.0", t);
+        }
         com.rtshop.farm.Farmland.exemptForTest = false;
         com.rtshop.land.PlotManager.oldRulesForTest = false;
         try {
@@ -5933,10 +5938,10 @@ public final class SelfTest {
         // 이주: 1장 도중이던 사람은 1장의 처음부터 (서장은 끝낸 것으로), 1장을 끝낸 사람은 새 1장도 끝낸 것으로
         QuestManager.reset(a);
         QuestManager.setFlag(a, "order_apprentice", true);
-        QuestManager.forceComplete(a, "story_1_05");
+        QuestManager.forceComplete(a, "story_1_06");   // 4.5.0: 옛 1_05 (식당) 는 1_04 에 합쳐짐
         QuestManager.setFlag(a, "story_v4", false);
         QuestManager.migrateStory4(a);
-        boolean mid = !QuestManager.isCompleted(a, "story_1_05") && QuestManager.isCompleted(a, "story_0_02b") && QuestManager.hasFlag(a, "story_v4");
+        boolean mid = !QuestManager.isCompleted(a, "story_1_06") && QuestManager.isCompleted(a, "story_0_02b") && QuestManager.hasFlag(a, "story_v4");
         QuestManager.reset(a);
         QuestManager.setFlag(a, "order_apprentice", true);
         QuestManager.setFlag(a, "story_ch1_done", true);
@@ -6832,7 +6837,7 @@ public final class SelfTest {
             // 모드 없이도 시험할 수 있게 이글루를 잠깐 단계적 건축물로 넣는다 (1장 10번 퀘스트가 이글루로 보낸다)
             com.rtshop.story.StagedStructures.get().structures.put("minecraft:igloo", "");
             com.rtshop.story.StagedStructures.recompute(server);
-            for (String id : List.of("story_0_01", "story_0_02", "story_0_02b", "story_0_03", "story_1_01", "story_1_02", "story_1_03", "story_1_04", "story_1_05", "story_1_06", "story_1_07", "story_1_08", "story_1_09"))
+            for (String id : List.of("story_0_01", "story_0_02", "story_0_02b", "story_0_03", "story_1_01", "story_1_02", "story_1_03", "story_1_04", "story_1_06", "story_1_07", "story_1_08"))
                 QuestManager.forceComplete(a, id);
             boolean took = com.rtshop.story.StagedStructures.isLocked("minecraft:igloo");
             boolean took3 = QuestManager.accept(a, "story_1_10", "quest_order_archivist");
