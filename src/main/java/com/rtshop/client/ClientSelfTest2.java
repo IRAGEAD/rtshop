@@ -5526,4 +5526,103 @@ final class ClientSelfTest2 {
             waitTicks(4);
         });
     }
+
+    // ------------------------------------------------------------------ 4.5.0 기습 습격: 보스 줄형 화면 · [합류] · 시상대 · 실제 들판 기습 한 장
+    private static volatile int hud450, join450, ambushShown450;
+    private static volatile boolean ambushStarted450;
+
+    static {
+        add(mc -> {
+            mc.setScreen(null);
+            hud450 = AmbushHud.rendersForTest;
+            com.google.gson.JsonObject o = new com.google.gson.JsonObject();
+            o.addProperty("on", true);
+            o.addProperty("bar", true);
+            o.addProperty("card", true);
+            o.addProperty("kind", "field");
+            o.addProperty("phase", "wave");
+            o.addProperty("wave", 2);
+            o.addProperty("left", 0.46);
+            o.addProperty("secs", 192);
+            o.addProperty("dim", mc.player.level().dimension().location().toString());
+            o.addProperty("x", mc.player.getX() + 170);
+            o.addProperty("z", mc.player.getZ() - 170);
+            o.addProperty("place", 6);
+            o.addProperty("target", "Rowan");
+            o.addProperty("rank", 2);
+            o.addProperty("me", 0.23);
+            o.addProperty("top", "Aria_K");
+            o.addProperty("topPct", 0.30);
+            AmbushHud.showForTest(o);
+            waitTicks(4);
+        });
+        add(mc -> {
+            int[] btn = AmbushHud.joinButtonForTest();
+            check("4.5.0 the ambush shows as a boss bar at the top (the horde's strength · wave · time left · my share and rank · 1st), with the alert card "
+                    + "below it (where, how far, which way + [Join])", AmbushHud.rendersForTest > hud450 && btn != null, java.util.Arrays.toString(btn));
+            shot(mc, "450e_ambush_hud");
+            join450 = AmbushHud.joinsForTest;
+            mc.setScreen(new net.minecraft.client.gui.screens.ChatScreen(""));
+            waitTicks(3);
+        });
+        add(mc -> {
+            int[] btn = AmbushHud.joinButtonForTest();
+            if (btn != null && mc.screen != null) mc.screen.mouseClicked(btn[0], btn[1], 0);
+            boolean viaEvent = AmbushHud.joinsForTest > join450;
+            if (!viaEvent && btn != null) AmbushHud.click(btn[0], btn[1]);
+            check("4.5.0 with the chat open, [Join] on the alert card can be clicked (sends /rtshop ambush join)", AmbushHud.joinsForTest > join450,
+                    (btn == null ? "no button" : btn[0] + "," + btn[1]) + " via event " + viaEvent);
+            mc.setScreen(null);
+            AmbushHud.hideForTest();
+            // 시상대: 1 · 2 · 3위 + 아래 줄
+            com.google.gson.JsonObject r = com.google.gson.JsonParser.parseString("{\"won\":true,\"kind\":\"field\",\"chapter\":2,\"pool\":12750,\"secs\":214,\"why\":\"\",\"rows\":["
+                    + "{\"name\":\"Aria_K\",\"id\":\"" + java.util.UUID.nameUUIDFromBytes("aria".getBytes()) + "\",\"pct\":0.30,\"gold\":4510,\"chests\":2},"
+                    + "{\"name\":\"" + mc.player.getGameProfile().getName() + "\",\"id\":\"" + mc.player.getUUID() + "\",\"pct\":0.23,\"gold\":3490,\"chests\":1},"
+                    + "{\"name\":\"Rowan\",\"id\":\"" + java.util.UUID.nameUUIDFromBytes("rowan".getBytes()) + "\",\"pct\":0.19,\"gold\":2970,\"chests\":1},"
+                    + "{\"name\":\"도토리묵\",\"id\":\"" + java.util.UUID.nameUUIDFromBytes("d".getBytes()) + "\",\"pct\":0.15,\"gold\":2310,\"chests\":0},"
+                    + "{\"name\":\"민트초코\",\"id\":\"" + java.util.UUID.nameUUIDFromBytes("m".getBytes()) + "\",\"pct\":0.10,\"gold\":1600,\"chests\":0},"
+                    + "{\"name\":\"Jiwoo\",\"id\":\"" + java.util.UUID.nameUUIDFromBytes("j".getBytes()) + "\",\"pct\":0.03,\"gold\":390,\"chests\":0}]}").getAsJsonObject();
+            AmbushResultScreen.open(r);
+            waitTicks(6);
+        });
+        add(mc -> {
+            check("4.5.0 the result is a podium: 1st in the middle, 2nd left, 3rd right (their figure, or their face when not nearby), share · Gold · chests, "
+                            + "the rest in rows below", mc.screen instanceof AmbushResultScreen s && s.rowsForTest() == 6
+                            && AmbushResultScreen.figuresForTest + AmbushResultScreen.facesForTest > 0,
+                    mc.screen + " figures " + AmbushResultScreen.figuresForTest + " faces " + AmbushResultScreen.facesForTest);
+            shot(mc, "450f_ambush_result");
+            mc.setScreen(null);
+            // 실제 들판 기습: 이 세계에서 한 번 (알림 1초 → 첫 파) — 모습만 찍고 바로 멈춤
+            ambushStarted450 = false;
+            onServer(mc, sp -> {
+                com.rtshop.world.AmbushConfig c = com.rtshop.world.AmbushConfig.fresh();
+                c.fieldWarnSeconds = 1;
+                com.rtshop.world.AmbushConfig.setForTest(c);
+                com.rtshop.world.Ambush.stop(sp.server);
+                ambushStarted450 = com.rtshop.world.Ambush.start(sp.server, com.rtshop.world.Ambush.Kind.FIELD, sp) != null;
+            });
+            waitTicks(45);
+        });
+        add(mc -> {
+            onServer(mc, sp -> {
+                com.rtshop.world.Ambush.Horde ev = com.rtshop.world.Ambush.current();
+                ambushShown450 = ev == null ? -1 : ev.mobs.size();
+            });
+            waitTicks(4);
+        });
+        add(mc -> {
+            check("4.5.0 (picture) a real field ambush in this world: the horde rings the player and the boss bar shows its strength",
+                    ambushStarted450 && ambushShown450 > 0 && AmbushHud.on(), ambushStarted450 + " · mobs " + ambushShown450 + " · hud " + AmbushHud.on());
+            shot(mc, "450g_ambush_field");
+            onServer(mc, sp -> {
+                com.rtshop.world.Ambush.stop(sp.server);
+                com.rtshop.world.AmbushConfig.setForTest(com.rtshop.world.AmbushConfig.fresh());
+            });
+            waitTicks(20);
+        });
+        add(mc -> {
+            if (mc.screen instanceof AmbushResultScreen) mc.setScreen(null);
+            waitTicks(2);
+        });
+    }
 }

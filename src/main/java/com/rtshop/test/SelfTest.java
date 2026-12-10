@@ -1932,6 +1932,11 @@ public final class SelfTest {
         } catch (Throwable t) {
             crash("4.5.0", t);
         }
+        try {
+            Test450Ambush.run(server, level);
+        } catch (Throwable t) {
+            crash("4.5.0 ambush", t);
+        }
         com.rtshop.farm.Farmland.exemptForTest = false;
         com.rtshop.land.PlotManager.oldRulesForTest = false;
         try {
@@ -5953,7 +5958,7 @@ public final class SelfTest {
         check("chapter 2 is rewritten (Roran walks along, those who wait: Helvar, Sirok, Ashlord; Skor; Kael's letter; the roster is written) and the antidote replaces milk",
                 skor != null && rest != null && letter != null && l.quests.containsKey("story_2_26") && !l.quests.containsKey("story_2_21")
                         && l.quests.containsKey("story_2_09b") && l.quests.containsKey("story_2_18b")
-                        && l.quests.get("story_1_17").objectives.stream().anyMatch(o -> o.target.equals("rtshop:antidote"))
+                        && l.quests.get("story_1_17").objectives.stream().anyMatch(o -> o.target.equals("rtshop:antidote") || o.use.equals("rtshop:antidote"))   // 4.5.0: 갇힌 레아에게 먹임
                         && l.quests.get("story_2_02").companion != null && l.quests.get("story_2_25").rewardFlags.contains("ch2_roster_written")
                         && l.quests.get("story_3_01").requires.contains("story_2_26"), skor == null ? "null" : skor.toJson());
         QuestManager.reset(a);

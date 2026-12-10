@@ -158,7 +158,7 @@ public final class WindowFigure {
         int[] tune = live.tune();
         if (tune[0] >= 0) {   // 가락을 흘리는 중 (6틱마다 한 음, tune[1] = 흘린 틱) — 다 흘리면 흩어짐
             if (tune[0] < TUNE.length && tune[1]++ % 6 == 0) {
-                live.level().playSound(null, e.getX(), e.getY() + 1.5, e.getZ(), SoundEvents.NOTE_BLOCK_HARP.get(), SoundSource.AMBIENT, 0.35F, TUNE[tune[0]]);
+                live.level().playSound(null, e.getX(), e.getY() + 1.5, e.getZ(), SoundEvents.NOTE_BLOCK_HARP.value(), SoundSource.AMBIENT, 0.35F, TUNE[tune[0]]);
                 tune[0]++;
             }
             if (tune[0] >= TUNE.length) vanish(p, live, e);

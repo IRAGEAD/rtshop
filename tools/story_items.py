@@ -160,10 +160,24 @@ def matron_letter():
     return im
 
 
+def ambush_chest():
+    """4.5.0: 습격 전리품 상자 — 나무 상자 · 잿빛 쇠띠 · 금빛 자물쇠 · 붉은 천 (잿빛 무리의 깃발 조각)."""
+    im = img(); d = ImageDraw.Draw(im)
+    d.rectangle([1, 6, 14, 14], fill=(120, 78, 40, 255), outline=O)                  # 몸통
+    d.rectangle([1, 3, 14, 6], fill=(146, 96, 50, 255), outline=O)                   # 뚜껑
+    d.line([(2, 4), (13, 4)], fill=(170, 116, 64, 255))
+    d.line([(4, 3), (4, 14)], fill=(96, 98, 104, 255)); d.line([(11, 3), (11, 14)], fill=(96, 98, 104, 255))   # 잿빛 쇠띠
+    d.line([(2, 10), (13, 10)], fill=(98, 62, 30, 255))
+    d.rectangle([6, 6, 9, 9], fill=(232, 184, 74, 255), outline=(120, 84, 20, 255))  # 자물쇠
+    d.point((7, 8), fill=(60, 40, 10, 255))
+    d.polygon([(12, 7), (15, 7), (15, 12), (13, 11)], fill=(160, 36, 30, 255))      # 붉은 천 조각
+    return im
+
+
 if __name__ == '__main__':
     for n, f in [('mother_journal', journal), ('grey_coin', coin), ('old_expedition_map', old_map), ('expedition_tag', tag),
                  ('broken_sun_mask', mask), ('crew_name_tag', name_tag), ('frozen_logbook', frozen_log), ('survey_compass', compass),
                  ('grey_ash', ash), ('memory_shard', memory), ('chronicle_last_page', last_page), ('weapon_manual', weapon_manual),
-                 ('wooden_token', wooden_token), ('matron_letter', matron_letter)]:
+                 ('wooden_token', wooden_token), ('matron_letter', matron_letter), ('ambush_chest', ambush_chest)]:
         save(n, f())
     print('ok')

@@ -46,7 +46,7 @@ public final class IncomeStats extends SavedData {
 
     /** 출처 (표의 열 순서). */
     public static final String[] SOURCES = {"sell_fish", "sell_farm", "sell_mined", "sell_food", "sell_other", "pshop", "quest", "bounty", "title",
-            "attendance", "raid", "abyss"};
+            "attendance", "raid", "abyss", "ambush", "auction"};   // 4.5.0 기습 습격 · 경매
     /** 시간을 세는 간격(틱)과, 움직이지 않으면 잠수로 보는 시간(ms). */
     static final int SAMPLE_TICKS = 1200;
     static final long IDLE_MS = 5 * 60 * 1000L;
@@ -266,7 +266,7 @@ public final class IncomeStats extends SavedData {
     }
 
     private static final String[] SOURCE_NAMES = {"물고기 판매", "농산물 판매", "광물 판매", "요리 · 음식 판매", "그 밖의 판매", "플레이어 상점", "퀘스트", "현상금", "칭호",
-            "출석", "레이드", "심연"};
+            "출석", "레이드", "심연", "기습 습격", "경매"};
 
     /** 자세한 표 (income.txt) 와 CSV (income.csv) 를 쓰고 txt 경로를 돌려준다. */
     public Path export() throws java.io.IOException {

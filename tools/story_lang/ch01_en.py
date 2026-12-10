@@ -59,7 +59,7 @@ EN = {
 "story_1_14": ("The Burning Sky",
  "Beacon light. You'll need blaze rods, then. They are in Hell: the sunken kingdom of Caldera, the place people call Hell. Roran told you to dress for snow? Ha, he has never been. It is hot. Very. It is your first crossing, so I will go with you. Open the gate, step through, and look at the sky.",
  "Open a hellgate, enter Hell and examine its sky, bring 3 blaze rods, then light her mother's lamp together with Isabel the archivist.",
- "'The three ends from which no one returns.' The burning fortress, the city where sound vanishes, the end of the void. She hid the pages where whoever hunts them couldn't follow. Mother walked all three ends. I'll walk them too. Only reading… I'm done with that."),
+ "'The three ends from which no one returns.' The burning fortress, the city where sound vanishes, the end of the void. She hid the pages where whoever hunts them couldn't follow. Mother walked all three ends. I'll walk them too. Only reading… I'm done with that. …Get to bed early tonight. The Elder says that sky stays with you a while, even with your eyes shut."),
 "story_1_16": ("Three Orders",
  "The first end is the fortress in Hell. Felix knows the way. The journal says: 'The fortress is not a castle but a dike. Read the three order slabs and you will know what the Black Star is.' I can't go this time, the Elder forbade it. Tell me everything you read.",
  "Find a hell fortress and examine the three order slabs.",

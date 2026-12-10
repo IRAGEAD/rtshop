@@ -81,6 +81,10 @@ public final class StoryClient {
             } catch (Exception e) {
                 com.rtshop.util.Safe.report("SkillTreeScreen.receive", e);
             }
+        } else if (kind == StoryPacket.AMBUSH) {
+            AmbushHud.receive(json);   // 4.5.0 기습 습격: 위의 줄 · 쪽지
+        } else if (kind == StoryPacket.AMBUSH_RESULT) {
+            AmbushResultScreen.receive(json);   // 4.5.0 기습 습격: 시상대
         } else if (kind == StoryPacket.FLAME) {
             try {
                 FirstFlameFx.flash(Float.parseFloat(json));   // 4.0.0: 최초의 불꽃이 맞은 자리 둘레 — 화면 가장자리에 금빛
