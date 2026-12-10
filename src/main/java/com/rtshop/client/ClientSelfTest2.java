@@ -5042,7 +5042,7 @@ final class ClientSelfTest2 {
     }
     // ------------------------------------------------------------------ 4.4.0 화살의 모습 · 로켓 · 지뢰 · 꽂힌 화살 · 최초의 불꽃 1인칭 당김
 
-    private static volatile int ffFp440, burns440, bands440, tip441, drawSnd441, loops441, sun441, cap443, efBands443, drip444;
+    private static volatile int ffFp440, burns440, bands440, tip441, drawSnd441, loops441, sun441, cap443, efBands443, drip444, efRuns444, vanRuns444;
     private static volatile net.minecraft.client.CameraType cam440;
 
     private static void hold440(net.minecraft.server.level.ServerPlayer sp, ItemStack main) {
@@ -5205,8 +5205,12 @@ final class ClientSelfTest2 {
             });
             bands440 = ArrowLooks.bandsForTest;
             efBands443 = ArrowLooks.efBandsForTest;
+            efRuns444 = ArrowLooks.efLayerRunsForTest;
+            vanRuns444 = ArrowLooks.vanillaLayerRunsForTest;
             waitTicks(8);
         });
+        // 모드팩처럼 화면이 느리면 (그림 한 장에 0.2초 넘게) 8틱 안에 띠를 그린 그림이 한 장도 없을 수 있음 (4.4.3 시험은 한 장 · 4.4.4 는 0장) — 그릴 때까지 10틱씩 (많아야 60틱 더)
+        for (int i = 0; i < 6; i++) add(mc -> waitTicks(ArrowLooks.bandsForTest > bands440 ? 0 : 10));
         add(mc -> {
             int[] k = ArrowLooks.stuckForTest(mc.player.getId());
             // 4.4.3 (사용자 12-10 06:25 「진행」): 에픽 파이트가 사람 몸을 그리면 꽂힌 화살도 그 모델의 뼈대를 따라 그 모드가 그림 — 그 화살마다 같은 색 띠를 두름.
@@ -5219,7 +5223,9 @@ final class ClientSelfTest2 {
                             : "4.4.0 arrows stuck in a player wear a band in their effect arrow's color (here rocket · mine · scatter, seen from the front)",
                     k != null && k.length == 3 && (ef440 ? !efShows443 || efDrawn443 > 0 : drawn440),
                     (k == null ? "none" : java.util.Arrays.toString(k)) + " · drawn " + (ArrowLooks.bandsForTest - bands440)
-                            + (ef440 ? " · epic fight bands " + efDrawn443 + " · its max stuck arrows " + efMax443 + " · arrows " + mc.player.getArrowCount() : ""));
+                            + (ef440 ? " · epic fight bands " + efDrawn443 + " · its max stuck arrows " + efMax443 + " · arrows " + mc.player.getArrowCount() : "")
+                            + " · layer runs: epic fight " + (ArrowLooks.efLayerRunsForTest - efRuns444) + " · vanilla " + (ArrowLooks.vanillaLayerRunsForTest - vanRuns444)
+                            + " · camera " + mc.options.getCameraType());
             shot(mc, "440_stuck_bands");
             mc.options.setCameraType(cam440 == null ? net.minecraft.client.CameraType.FIRST_PERSON : cam440);
             onServer(mc, sp -> {

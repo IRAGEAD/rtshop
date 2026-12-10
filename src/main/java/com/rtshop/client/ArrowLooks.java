@@ -94,6 +94,7 @@ public final class ArrowLooks {
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer player, float limbSwing, float limbSwingAmount,
                            float partialTick, float age, float headYaw, float headPitch) {
+            vanillaLayerRunsForTest++;
             int n = player.getArrowCount();
             int[] kinds = STUCK.get(player.getId());
             if (n <= 0 || kinds == null) return;
@@ -150,11 +151,12 @@ public final class ArrowLooks {
     // ------------------------------------------------------------------ 4.4.3 에픽 파이트가 몸을 그릴 때
 
     private static int efIndex, efEntity = Integer.MIN_VALUE;
-    /** 점검용: 에픽 파이트의 꽂힌 화살에 두른 띠 수. */
-    public static volatile int efBandsForTest;
+    /** 점검용: 에픽 파이트의 꽂힌 화살에 두른 띠 수 · 에픽 파이트가 꽂힌 화살 층을 그린 횟수 · 바닐라 띠 층이 불린 횟수 (화살이 없어도). */
+    public static volatile int efBandsForTest, efLayerRunsForTest, vanillaLayerRunsForTest;
 
     /** 한 사람의 꽂힌 화살을 그리기 시작함 (mixin EfStuckResetMixin). */
     public static void efReset() {
+        efLayerRunsForTest++;
         efIndex = 0;
         efEntity = Integer.MIN_VALUE;
     }
