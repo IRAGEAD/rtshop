@@ -55,6 +55,32 @@ public final class Cinematic {
             SoundEvent ev = ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse(s));
             if (ev != null) mc.getSoundManager().play(SimpleSoundInstance.forUI(ev, 1.0F, 0.9F));
         }
+        tune = com.rtshop.story.Tunes.of(str("tune", ""));
+        tuneIdx = 0;
+    }
+
+    // ------------------------------------------------------------------ 4.6.0 장면의 가락 ("tune": 이름, "tuneAt": 시작 초 — 그 사람의 화면에서만 울린다)
+    private static float[] tune;
+    private static int tuneIdx;
+    /** 점검용: 장면 가락으로 울린 음의 수. */
+    public static volatile int tuneNotesForTest;
+
+    /** 매 그림마다: 때가 된 음을 울린다 (하프, 0.3초마다 한 음). */
+    static void tuneTick() {
+        if (tune == null || cur == null) return;
+        float start = cur.has("tuneAt") ? cur.get("tuneAt").getAsFloat() : 3.0F;
+        float t = time();
+        while (tune != null && tuneIdx < tune.length && t >= start + tuneIdx * com.rtshop.story.Tunes.STEP_SECONDS) {
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_HARP.value(), tune[tuneIdx], 0.45F));
+            tuneIdx++;
+            tuneNotesForTest++;
+        }
+        if (tune != null && tuneIdx >= tune.length) tune = null;
+    }
+
+    /** 점검용: 지금 장면의 가락을 그 시각까지 울린다. */
+    public static void tuneTickForTest() {
+        tuneTick();
     }
 
     public static boolean active() {
@@ -148,6 +174,7 @@ public final class Cinematic {
             chainedForTest++;
             play(next.toString());
         }
+        if (active()) tuneTick();   // 4.6.0: 화면을 숨겨도 가락은 울린다
         if (!active() || mc.options.hideGui) {
             return;
         }

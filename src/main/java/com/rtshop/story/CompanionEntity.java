@@ -65,6 +65,13 @@ public class CompanionEntity extends PathfinderMob implements VillagerDataHolder
     /** 4.5.0 호위: 데려가는 중 (쓰러지거나 너무 떨어지면 처음 자리로) · 나타난 자리 (호위 목표 far:칸 의 기준). */
     boolean escort;
     double homeX, homeZ;
+    /** 4.6.0: 함께 데려가는 둘 — 첫째 (leader, LIVE 에 있음) 와 둘째 (partner, 첫째를 따라 삶). */
+    CompanionEntity leader, partner;
+
+    /** 점검용: 둘째 사람인가 · 그 첫째. */
+    public CompanionEntity leaderForTest() {
+        return leader;
+    }
 
     /** 점검용: 데려가는 중인가. */
     public boolean escortForTest() {
@@ -106,7 +113,16 @@ public class CompanionEntity extends PathfinderMob implements VillagerDataHolder
 
     @Override
     protected void registerGoals() {
-        goalSelector.addGoal(0, new FloatGoal(this));
+        // 4.6.0: 주인이 물속에 있으면 떠오르지 않고 따라 내려간다 (물에서도 숨을 쉰다 — canBreatheUnderwater). 물 위에 있으면 예전처럼 떠서 따라간다.
+        goalSelector.addGoal(0, new FloatGoal(this) {
+            @Override
+            public boolean canUse() {
+                if (!super.canUse()) return false;
+                if (isInLava() || level().isClientSide) return true;
+                ServerPlayer o = owner();
+                return o == null || !o.isUnderWater();
+            }
+        });
         goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, true) {
             @Override
             public boolean canUse() {
@@ -198,6 +214,12 @@ public class CompanionEntity extends PathfinderMob implements VillagerDataHolder
         return false;
     }
 
+    /** 4.6.0: 이야기의 동행은 물속에서 숨이 막혀 쓰러지지 않는다 (가라앉은 성채 · 바닷가의 길). */
+    @Override
+    public boolean canBreatheUnderwater() {
+        return true;
+    }
+
     @Override
     public boolean removeWhenFarAway(double d) {
         return false;
@@ -239,7 +261,7 @@ public class CompanionEntity extends PathfinderMob implements VillagerDataHolder
             return false;
         }
         if (getHealth() - amount <= 1F) {
-            if (escort) {   // 4.5.0 호위: 데려가던 사람이 쓰러지면 처음 자리로 돌아간다
+            if (escort) {   // 4.5.0 호위: 데려가던 사람이 쓰러지면 처음 자리로 돌아간다 (4.6.0: 둘째 사람이 쓰러져도 둘 다)
                 setHealth(1F);
                 playSound(SoundEvents.VILLAGER_HURT, 1F, 0.8F);
                 Companions.escortFail(this, true);
@@ -276,7 +298,30 @@ public class CompanionEntity extends PathfinderMob implements VillagerDataHolder
             }
             return;
         }
-        if (tickCount % 20 == 3) {
+        if (tickCount % 20 == 3 && leader != null) {   // 4.6.0: 둘째 사람은 첫째를 따라 산다 (주인 · 퀘스트 · 호위를 이어받고, 첫째가 떠나면 함께 떠남)
+            if (!leader.isAlive() || leader.isRemoved()) {
+                ((ServerLevel) level()).sendParticles(ParticleTypes.POOF, getX(), getY() + 1, getZ(), 10, 0.3, 0.5, 0.3, 0.01);
+                discard();
+                return;
+            }
+            ownerId = leader.ownerId;
+            testOwner = leader.testOwner;
+            questId = leader.questId;
+            escort = leader.escort;
+            ServerPlayer o = owner();
+            if (o == null || o.level() != level()) return;
+            double d = distanceToSqr(o);
+            if (escort && d > 48 * 48) {
+                Companions.escortFail(leader, false);
+                return;
+            }
+            if (d > 28 * 28 && !escort) {
+                teleportTo(o.getX() + (random.nextDouble() - 0.5) * 3, o.getY(), o.getZ() + (random.nextDouble() - 0.5) * 3);
+                getNavigation().stop();
+            }
+            if (tickCount % 40 == 3 && getHealth() < getMaxHealth()) heal(2F);
+            pickTarget(o);
+        } else if (tickCount % 20 == 3) {
             ServerPlayer o = owner();
             // 떠난 일행은 빼고, 앞장선 사람이 떠났으면 남은 일행이 이어받는다 (아무도 없으면 돌아간다)
             Companions.pruneGuests(this);

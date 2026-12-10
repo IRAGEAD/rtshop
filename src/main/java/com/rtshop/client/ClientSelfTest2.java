@@ -5845,4 +5845,36 @@ final class ClientSelfTest2 {
             waitTicks(3);
         });
     }
+
+    // ------------------------------------------------------------------ 4.6.0 2장 다시 쓰기: 심연의 기억 장면 끝에 울리는 창가 그림자의 가락 (그 사람의 화면에서만)
+    static {
+        add(mc -> {
+            Cinematic.stopForTest();
+            int n0 = Cinematic.tuneNotesForTest;
+            Cinematic.timeForTest = 0F;
+            Cinematic.play("{\"kind\":\"vision\",\"text\":\"t\",\"seconds\":8.5,\"tune\":\"window\",\"tuneAt\":3.6}");
+            Cinematic.tuneTickForTest();
+            int early = Cinematic.tuneNotesForTest - n0;    // 3.6초 전에는 조용히
+            Cinematic.timeForTest = 3.7F;
+            Cinematic.tuneTickForTest();
+            int first = Cinematic.tuneNotesForTest - n0;    // 첫 음
+            Cinematic.timeForTest = 6.0F;
+            Cinematic.tuneTickForTest();
+            int all = Cinematic.tuneNotesForTest - n0;      // 여섯 음 모두 (0.3초마다)
+            Cinematic.timeForTest = 7.5F;
+            Cinematic.tuneTickForTest();
+            int after = Cinematic.tuneNotesForTest - n0;    // 한 번만
+            Cinematic.play("{\"kind\":\"vision\",\"text\":\"t\",\"seconds\":4}");
+            Cinematic.timeForTest = 3.9F;
+            Cinematic.tuneTickForTest();
+            int plain = Cinematic.tuneNotesForTest - n0;    // 가락이 없는 장면은 그대로
+            Cinematic.stopForTest();
+            Cinematic.timeForTest = -1;
+            int len = com.rtshop.story.Tunes.WINDOW.length;
+            check("4.6.0 the Abyss's memory ends on the window figure's tune: six harp notes, one every 0.3 s from the scene's 'tuneAt' second, played once "
+                            + "and only on that player's screen; scenes without a tune stay silent",
+                    early == 0 && first == 1 && all == len && after == len && plain == len && len == 6,
+                    early + "/" + first + "/" + all + "/" + after + "/" + plain + " of " + len);
+        });
+    }
 }

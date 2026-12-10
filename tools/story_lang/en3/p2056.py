@@ -1,0 +1,221 @@
+# 4.6.0 2장 다시 쓰기 (니코 · 레아 · 심연의 기억 · 눈보라 속의 구출 · 두 선택 · 장로의 손 · 퀘스트마다 요약) — source3.json 2056 ~ 2233, 같은 순서
+START = 2056
+EN = [
+# story_2_01 스무 해 전의 지도
+"(Across the table where the map is spread, Nico sits with his chin in his hand. He followed from the dining hall, bread still in hand.)",
+"Nico: Twelve of you? Then I'll count too. (He touches the names on the map one by one.) Roran, Kael, Thomas, Sena… twelve! Right?",
+"Roran doesn't answer. He counts again from the start. One finger to each name. Nico, without being asked, starts over too.",
+"Captain Roran: …Twelve.",
+"Nico: Oh, you counted twice. I counted twice too. So we're both right, aren't we?",
+"Captain Roran: (He shuts the logbook.) You're right. …I always count twice. Pay it no mind.",
+"Nico: Then if you need a fire lit on the way, call me. I'm good at fires. I lit them every day at the orphanage.",
+"Captain Roran: …Tie your shoelaces first. They're undone.",
+"Roran spread out the map of the twelve on the expedition twenty years ago. When Nico counted along, Roran counted the names over from the start. This time Roran goes himself to gather the name tags.",
+# story_2_02
+"The first page of the logbook still holds the twelve's playful lines. Thomas's and Sena's tags came out of the same grottol's belly. They didn't get lost; one went back to look for the other.",
+# story_2_03 녹슨 문
+"The Fallen Back Plate",
+"A rusted piece of iron lies on the floor by the doorpost. A back plate from a suit of armour. Bigger than a palm.",
+"It's light when you lift it. Thin. The piece of front plate rolling beside it is a finger thick. The same armour.",
+"A crest is stamped inside the back plate. A single flame and a single sword. Below it, letters half buried in rust.",
+"Captain Roran: …Take it. Show it to Bram. He's the one who reads iron.",
+"Bram Reads the Armour",
+"Bram the Smith: A piece of the rusted knight's armour? Let's see. …This isn't my family's work. Far older. Flame Knights' make.",
+"Bram the Smith: See this crest? A single flame and a single sword. The knight-commander's own men. Worn by a squire or an aide.",
+"Something's lying by the doorpost. A piece of armour. We'll show it to Bram.",
+"I've seen the doorway. This time with my eyes open. Take that piece of iron to Bram.",
+"Before the rusted knight's chamber you found Bren's tag, the youngest. The fallen back plate was forged thin on purpose. Horus, the sentinel who left his back open, trusting his lord to return through the door behind him.",
+# story_2_05
+"Inside the Memory Gate you put Horus the wrought knight to rest. As he fell he looked back for the first time, but there was no one at the door.",
+# story_2_06 나선의 심연 1층
+"What the Spiral Abyss Showed · The Road Out, Twenty Years Ago",
+"The north road out of town. Twelve people shoulder their packs.\nThe young captain counts heads. Once. \"Twelve. Move.\"\nAt the back, his second laughs. \"Only once? Very captainly.\"",
+"What the Spiral Abyss Showed · The Last Night",
+"You cleared the first floor of the Spiral Abyss and became a full member of the Order. The Abyss showed the day the expedition left, when Roran counted heads only once, and the last night, when Kael held a letter up to the fire.",
+# story_2_06a 빈 줄의 주인
+"Bram Joins the Sword",
+"Bram the Smith: That ledger. 'Sword of Vice-Captain Helvar, repair. Payment when his lord returns.' The line kept me up all night, so I went through the storeroom. It's there. The sword he left. A thousand years at the bottom of my family's storeroom. In two pieces.",
+"Bram the Smith: Not broken. Snapped on purpose. You can tell by the edge. Do you know what it means when a knight snaps his own sword? He's taking back an oath. Not from his lord. From what that blade would be made to do.",
+"Read it. He stood against them alone. That kind lasts longest. Go on. Bram is waiting on that sword.",
+"By the door of the Underworld Arena you read Vice-Captain Helvar's petition. He alone opposed the oath by which three captains gave their heads. Bram joined the snapped sword he had kept for a thousand years.",
+# story_2_06b 저승의 기사 헬바르
+"The Joined Sword",
+"In the middle of the arena, before the three empty stands, you hold out the joined sword. No scabbard, hilt first.",
+"From the dark within comes the scrape of iron. A knight in scorched armour walks out. He looks at the sword. At the join.",
+"The knight takes the sword. For a long while he runs his fingertips along the join. Then he steps back and raises it upright. A salute before a duel.",
+"Captain Roran: …He took it. He means to fight you with a proper blade. That's courtesy. Don't step aside.",
+"Hold out the sword",
+"(The smithy. Roran leans against the doorpost. Archivist Isabel has come with the Chronicle in her arms.)",
+"Captain Roran: When it was held out to him, he stopped fighting. Took it and looked at the join a long while. Then he came at us again. With a proper blade. …As he fell he drove that sword into the floor and stepped aside. After looking at the three empty stands.",
+"Captain Roran: He knew. That the three heads were already gone. He stood there anyway until someone came and told him it was over.",
+"Now hold out the sword. Hilt first. Whether he takes it or not.",
+"He stepped aside. He was waiting for someone to tell him it was over. …Go on out. I'll stay a little longer.",
+"In the roster and the empty stands you saw how Helvar stood for a thousand years. When you held out the joined sword he fought you with his own and stepped aside as he fell. Bram struck out the thousand-year-old line of credit.",
+# story_2_07
+"On every tree in the dark wood were arrows Marco carved with a knife. He wasn't lured away; he marked his way for the comrades behind him.",
+# story_2_08 카엘의 낙서
+"Someone is crouched before the pillar at the entrance. Lea, a surveyor from your ship. She presses paper to the pillar and rubs it with charcoal. She's taking a rubbing of the scribble.",
+"Lea: …You again. Running an errand for the captain this time?",
+"▷ What are you doing here?",
+"Lea: (The hand holding the charcoal stops for a moment.) My grandfather walked this road too, they say. He was a courier for the Order.",
+"Lea folds the rubbing into her coat and stands. She says nothing more. A nod to Roran, and she is out through the vines first.",
+"Captain Roran: (He looks the way Lea went.) …A courier. In those days couriers carried only what was sealed. Not asking what you carried was the job.",
+"Someone's at the entrance. …The one who came over on your ship.",
+"Lea had reached the jungle temple first. My grandfather walked this road too, she said, he was a courier for the Order, and left without another word. Kael's three scribbles were a joke, a reckoning, and words meant for Roran.",
+# story_2_09
+"You made Ines's dagger from naga fangs. Ines didn't charge in recklessly; she shot until her arrows ran out and held until her comrades got clear.",
+# story_2_09a 꺼진 길
+"The tunnel wall is straight. Not a collapsed burrow. A dressed passage. Look at the wall.",
+"On the stone by a desert village well you read three hundred years of the sunken road's calendar. There was even a line Kael left for the village in passing. Beneath the sunken road ran the canal of Sirok, the beast digging a waterway to the king's garden.",
+# story_2_09s2
+"The desert pyramid was the king's water store. In the wall paintings the king promised to wait in the garden and left, and the villagers poured water for the beast in his place, generation after generation.",
+# story_2_09b
+"When you poured water into the canal at the nest's mouth, Sirok came up and drank it first. Where it was put to rest a single stream of water rose. The first water in the channel it had dug for a thousand years.",
+# story_2_10 모닥불
+"Nico: (Pausing mid-bite on his mutton) I can't whistle either. (He tries. Only wind comes out.) …See?",
+"Someone comes and sits at the edge of the firelight. Lea. Nobody called her. Nico hands her a fistful of berries without a word. Lea takes them.",
+"Lea: …You're going to the snowfields, I hear. I've business in the north too. Not that I'm coming with you.",
+"Captain Roran: Ines had no fear. No, she had it, she just never showed it. (He glances at Lea once.) Jonah never talked, and Fei did the talking for both of them.",
+"Nico: Then tonight I'll hide. (He pretends to hide behind Lea. She shoves him off with an elbow.)",
+"Roran doesn't laugh. But he counts. The faces round the fire, one by one. Then once more from the start.",
+"Captain Roran: …Five. That's five.",
+"A campfire before the snowfields. Roran told stories of the members he never put in the log, and Isabel wrote them down. Nico sat by the fire, and so did Lea, uninvited. Roran counted the five of them twice.",
+# story_2_11 얼음의 심장
+"Captain Roran: Not a corpse thief, then. Something that tells the frozen dead from the freezing. It takes the dead and brings back the living. …Now I'm curious what it is.",
+"Look under that ice. Something shows. A drawing. …A child's hand.",
+"Not wolves after all. We've seen the giant too. Go see the Elder. I'll think about that deep den in the snow.",
+"On the wall of the hunters' igloo you read the 'corpse thief' story to the end. It was a white thing that took the dead and brought the living back. The frost giant sleeps holding its crystal, on top of a drawing by the children of the Frost Kingdom.",
+# story_2_12 세워진 사람들
+"Captain Roran: Standing for twenty years. Not lying down. …I should be angry and I'm not. Someone stood them up so they wouldn't be covered. I need to see what did it.",
+"The innermost wall. Something's scratched on it. A man's hand, and a big claw.",
+"Deep in a snowfield den, among the dead stood in rows, were Danilo, Jonah and Fei. The beast Skor had been holding the Frost Kingdom's funeral, 'the standing forest', alone for a thousand years.",
+# story_2_13
+"You put Skor, undertaker of the snowfields, to rest. To the very end it stood guard in front of the three it had stood up. Roran took only their tags and left the three standing where they were.",
+# story_2_14 눈보라 속의 대장
+"Footprints in the Snow",
+"The snowfield before the hideout. The blizzard is erasing the footprints. Some are still left. Two sets.",
+"One is slow. Beside each step, a round hole. The mark of a cane.",
+"The other ran over it. Small feet. There's even the drag mark of an undone shoelace. Nico.",
+"The footprints lead not to the den but down the slope. Looking for shelter from the wind.",
+"The snowfield before the igloo. The blizzard is erasing the footprints. Two sets. One with a cane's marks beside it, one of small feet running over it.",
+"The footprints lead down the slope. Looking for shelter from the wind.",
+"Two in the Blizzard",
+"Two people sit huddled in the lee of a rock. Roran stares toward the den, his cane driven into the snow. Nico has unwound his own scarf and wrapped it round Roran's leg. Nico's lips are blue.",
+"Nico: {name}! Over here! The captain won't get up. He says it's not that his leg's frozen. He says he just won't.",
+"Captain Roran: …Twenty years ago I couldn't light a fire here either. My hands were frozen. (He opens the hand that holds the ember. It shakes.)",
+"You set down the campfire and light it. The blizzard presses down on the flames but can't put them out. Red light comes into three faces.",
+"Captain Roran: …There's a fire. (He watches it a long while.) Because you're here.",
+"Nico: Captain, get up. I can't carry you on my own. I really tried. With two of us we can.",
+"Set down the campfire",
+"Roran and Nico sit huddled in the lee of a rock. Nico has unwound his own scarf and wrapped it round Roran's leg.",
+"Nico: {name}! Over here! The captain won't get up.",
+"You set down the campfire and light it. Red light comes into three faces.",
+"Captain Roran: …There's a fire. Because you're here.",
+"Roran and Nico — out of the blizzard (48 blocks from where you found them)",
+"…I'll get up. Nico, lend me your shoulder. Head count. Three. Move.",
+"(He plants his cane in the snow.) The leg's fine. You walk on stubbornness.",
+"Eyes front. I'll count the footprints.",
+"…Go on ahead. No. We go together.",
+"…You got too far ahead. I'll go back to the lee of the rock. I'll keep the fire there.",
+"The wind's dropping. From here it's downhill. …Head count. Three.",
+"{name}, you take the right. I'll take the left. Captain in the middle. Up on three — one, two, three!",
+"Ugh, it's cold. It's fine, it's fine. Walking makes it less cold.",
+"{name}! Where'd you go? …We'll be behind the rock with the captain! Come back!",
+"We made it! …I won't go up alone again. I mean it.",
+"Roran sank down before the den where he lost three, and Nico, who went after him, was caught in the blizzard too. You followed the footprints, found them both, lit a campfire, and led the two of them out of the blizzard.",
+# story_2_15
+"Inside the Memory Gate you put the giant that holds the ice to rest and received its crystal. The Elder knew Kael had never come to the snowfields.",
+# story_2_16 여덟 개의 돌
+"Captain Roran: …I'm not going up. It isn't the leg. Twenty years ago I lost two on that mountain. Hayun and Otto. They fell from the sculptor's pillars. I told them 'go up'. I only watched from below.",
+"Captain Roran: Hayun looked at me as she fell. Not an accusing look. That's worse. If I stand there again I'll send someone up again.",
+"(Isabel lays a hand on Roran's shoulder.)",
+"Archivist Isabel: You aren't sending us up, Captain. We're climbing.",
+"Captain Roran: …All right. Then this time I hold the rope at the bottom. Not just watch. If you fall, I catch you.",
+"Roran didn't climb the mountain where he lost Hayun and Otto; this time, he said, he would hold the rope from below. The patterns of the seal stones in the mountaintop monastery's yard were not seven but eight. Only the eighth has no name.",
+# story_2_18
+"You passed the trial of Tongbi the sculptor. The eighth stone's name wasn't erased; it was forgotten before it could be carved. Beneath the pillar lay Hayun's and Otto's tags, one on top of the other.",
+# story_2_18a 발톱으로 쓴 이름
+"Captain Roran: Nights when the southern sky is red. The red sky we saw the night we went into the void. It knows where its master is. By the smell of the fire. It can't go. Because he said 'wait'.",
+"In a niche on the lower floor, stone slabs are stacked. The watch log. The writing grows clumsier as it goes.",
+"In the dragon's tower you saw Knight-Commander Arden's banners and a saddle kept clean for a thousand years. By the guards' log, the dragon hasn't eaten apples since its master left; it only watches the southern sky. Today, for the first time, an apple bore a tooth mark.",
+# story_2_18b 재가 될 때까지
+"(The Elder's study. Roran, leaning on his cane, speaks first without sitting down.)",
+"Captain Roran: Through the whole fight it never once breathed fire toward the saddle. Even when we hid behind it. At the end it fell across the saddle. Covered it with a wing. Held its breath so as not to burn it.",
+"Elder Erwin: …Sit. Tell me from the start. The banners, the saddle, and the basket by the window. I have never been to that tower. I know it only from books. So I want to hear it as you saw it.",
+"Took down the master's banner from the wall and laid it over the sleeping dragon.",
+"Filled the basket by the window with fresh apples.",
+"Ashlord never breathed fire toward the saddle through the whole fight, and fell asleep covering it with a wing. The Elder began to say the dragon liked green apples, and stopped. You chose one thing you did before leaving the tower.",
+# story_2_19
+"Inside the Memory Gate you put the beast that howls at the moon to rest. It had carried Kael's scarf in its mouth for twenty years. The scarf smelled of southern sun.",
+# story_2_20
+"The sun tribe carves the faces of their dead into masks and wears them so they won't be forgotten. The priest who half lifted his mask had a scar on his left cheek. It was Kael.",
+# story_2_22
+"Roran told what happened on the last night twenty years ago. You chose whether to tell Kael that he now knows it was a rescue and not a betrayal, or to let him keep the lie he kept for twenty years.",
+# story_2_23
+"Inside the Memory Gate you put the Sun Bird to rest. The mask broke, and Kael, burned by twenty years of sun, looked at Roran and smiled. 'Did you count three times?' And then: 'It wasn't the captain who froze the sea.'",
+# story_2_24 불에 비춰 본 편지
+"The Letter's Folded Corner",
+"Archivist Isabel: Surveyor, I noticed it while slipping the letter into the Chronicle. The bottom corner is folded over once more. Glued down. Kael didn't glue it. It was like that when the Elder sent it.",
+"(Lea is standing in the archive doorway. She came to return a borrowed atlas and stopped short.)",
+"Archivist Isabel: I'll open it. …There's one more line. \"Do not touch what lies beneath the first cave. It is no seal. Do not count; pass it by.\"",
+"Inside the corner, where the glue has dried, a fingernail-sized blob of wax is pressed. Not the Elder's seal. A mounted knight, and beneath it a wing.",
+"Lea sets the atlas down on the desk. She looks at the wax. Looks a long time. Then leaves without a word. Leaving the atlas behind.",
+"Archivist Isabel: …Lea? (The door closes.) She gets like that sometimes.",
+"(He folds the letter into his coat.) …I've read it. The anger can wait. Let's go to the archivist.",
+"You found the Elder's letter Kael buried under the pillar of masks. Held to the fire, a line appeared: 'count how many of them fall'. In the folded corner: 'do not touch what lies beneath the first cave', and a knight's wax seal. Only Lea looked at that seal for long.",
+# story_2_24b
+"In the monastery workshop you took a rubbing of the eighth plinth. Instead of a name, a single word, 'Chesed' (mercy), and 'Cast it away. Deep.' stamped with seven seals. The sculptor secretly wrote down where it was cast: the northern lode, beneath the first cave.",
+# story_2_24c 첫 굴로
+"(Roran sits with his back against the cave wall, two helmets in his lap.)",
+"Captain Roran: …Fused together. They stood back to back. Shielding each other. I didn't see that either. That hum from further in, you hear it. It hummed twenty years ago too. I took it for the ringing in my own ears.",
+"Bram the Smith: Roran told me. A stone that throws lightning underground. Felix drew the inner cave. Crystal pillars rising, the thing in the middle, polished slabs set in the walls. To a smith's eye that's no battlefield. It's a furnace. A furnace that holds lightning. And a furnace can be worked. Give me the axes. I'll regrind the edges to the angle that breaks crystal. No charge.",
+"Under the first cave you saw lightning scars running up from below, Thomas's and Sena's helmets fused back to back, and the eighth stone inside a humming vein. Bram set the axe edges and told you the order of the fight.",
+# story_2_24e 인원 확인
+"(The cave mouth. Roran sets twelve stones round the fire. Seats. Nico comes down the slope with an armful of firewood.)",
+"Captain Roran: This is the spot, twenty years ago. Twelve of us sat round like this. Hand me the tags.",
+"Roran sets the tags on the stones one by one. Thomas, Sena, Bren, Marco, Ines, Danilo, Jonah, Fei, Hayun, Otto. Ten.",
+"One stone is left. Roran takes out the clumsy mask to set it there, and stops. In that moment Nico plops down on it.",
+"Nico: This one's empty. Can I sit here?",
+"Captain Roran: …That's Kael's place. (He looks a long while.) Sit. He always carried the firewood from there too.",
+"Roran counts. Ten tags on the stones, Nico, you, and his own chest. His fingers fold twelve times. Once. He doesn't count again.",
+"Nico: Huh? You only counted once.",
+"Captain Roran: Yes. …Once is enough. Today.",
+"Captain Roran: The archivist asked me once. Why I always count heads twice before we go out. I said it was Kael's fault. That was a lie.",
+"Captain Roran: Kael saw me counting twice and hid one on purpose. So I'd laugh on the third count. …Thanks to him I laughed a few times.",
+"Captain Roran: I say nothing. Not yet. Kael spent twenty years keeping me alive. I won't throw that away in one day's anger. Instead I'll count where that man said 'do not count; pass it by', and touch what he said not to touch. That's my answer.",
+"The campfire at the cave mouth where the expedition sat twenty years ago. Ten tags, and Nico in Kael's seat. For the first time Roran counted only once. Counting twice had been his punishment for going down that day without counting.",
+# story_2_24f
+"Beneath the lode you put Chesed, the stone that was given no name, to rest. When the dark blue fell away only a white stone was left, its space for a name empty. You set Thomas's and Sena's helmets down before it.",
+# story_2_24g 포개진 명패
+"(Roran turns the notebook over and opens it. From the back cover. He looks at the first page and shuts it again.)",
+"Captain Roran: …The writing's upside down. That's Hayun. She had a habit of writing while hanging off something high.",
+"Archivist Isabel: It's there, Surveyor. There are pages written from the back. What came after the snowfield is in them. Please read them with us. If the captain reads it alone he'll read it wrong again, he says. His own words.",
+"On the backs of Hayun's and Otto's tags, the two from the mountain, new lines were scratched over the old. They were alive. The upside-down pages at the back of the notebook told how they found their captain in the snow, hauled him on a sled to the shore, and went down to ask the king under the sea.",
+# story_2_24i
+"Bram mended the brass helmet his father made and handed over the stone eye Roran left with him twenty years ago. The Eye of Malkuth, which only ever rolls one way in water.",
+# story_2_24j
+"At the threshold of the sunken citadel lay two brass helmets, taken off. On the wall of petitions was Hayun's and Otto's request, 'let our captain reach home', and the two stood frozen before the throne, still standing after twenty years.",
+# story_2_24k 맞서는 청
+"(You lay one more line beside the braziers) \"Let me know where my name came from.\"",
+"(You lay one more line beside the braziers) \"Let Nico never be forgotten again.\"",
+"(You take your hand away) You ask for nothing.",
+"You planned the duel with Malkuth: fire only the cannon of the side you're weak to, and never leave the arena. When fire and ice were laid on the two braziers, Roran's request was carved into the wall and the king rose. The wall takes anyone's request.",
+# story_2_24m
+"You won the duel with Malkuth, the Giving King. The king put out the red fire with his own hand, and Hayun and Otto, saying 'Captain, did you make it home?', rose as light. The blue fire remained, for the one who asked for it never came.",
+# story_2_25 열두 개의 이름
+"The Fire in the Town Square",
+"(The town square. A big fire. Bram the Smith has split the wood, and Felix the Mapmaker has come with a map rolled in his fist. Oscar the Fisher grills fish. Nico passes the plates. Lea acted as if she wouldn't come, and came.)",
+"Bram the Smith: (He lifts a tag and looks at the rust.) I could recut them… but better to leave them as they are. The rust is the road those people walked too.",
+"Felix the Mapmaker: (He unrolls the map. Beside the eleven red marks he has written something small.) Not where they fell, but where they walked. I've redrawn it so. Lines are more honest than memory.",
+"Oscar the Fisher: The fish are burnt. Eat. …Many faces from across the sea at this fire tonight.",
+"Nico: Captain, how many times did you count today?",
+"Captain Roran: …Once.",
+"Lea: (At the edge of the firelight, looking at no one) …Congratulations, Captain.",
+"That's all Lea says. But she sits there until the fire burns low.",
+"Archivist Isabel: (She opens the Chronicle on her knees and takes up her quill.) Captain. Give me the roster now.",
+"Everyone gathered at the fire in the town square. When Roran took the ten tags and went to burn the roster, Isabel caught his hand. The names of the twelve from twenty years ago were written into the Chronicle.",
+# story_2_26 녹슨 맹세
+"As he settles the glove you see his fingertip. The tip of his right forefinger is scorched. Ink has soaked into the scorched place. The same colour as the ink that bled your name in the roll on the day of your oath.",
+"▷ (You say nothing.)",
+"You reported the end of the expedition to the Elder. Kael's place had been erased by the Elder before the expedition ever left. The scorched ink on his glove tip was the same colour as the ink that blurred the name in the roll. The ice of the northern sea began to creep toward the town.",
+]

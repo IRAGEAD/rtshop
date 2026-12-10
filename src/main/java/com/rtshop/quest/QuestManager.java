@@ -920,6 +920,101 @@ public final class QuestManager {
         return n > 0;
     }
 
+    /** 4.6.0 (5단계 이야기 · 2장): 다른 퀘스트에 합쳐져 없어진 2장 퀘스트 14개 (docs/story_s5_ch2_plan.md). */
+    public static final List<String> S6_MERGED = List.of("story_2_04", "story_2_06h1", "story_2_06h2", "story_2_06h3", "story_2_09s1", "story_2_12k1", "story_2_12k2",
+            "story_2_17", "story_2_18d1", "story_2_18d2", "story_2_24a", "story_2_24d", "story_2_24h", "story_2_24l");
+    /** 4.6.0: 목표가 바뀐 2장 퀘스트의 옛 목표 (종류|대상|모드 — 그때의 story.json). 하던 진행은 같은 목표끼리 옮기고, 새 목표는 0 부터. */
+    public static final Map<String, List<String>> S6_OLD = Map.ofEntries(
+            Map.entry("story_2_03", List.of("STRUCTURE|mowziesmobs:wrought_chamber|mowziesmobs", "INSPECT|c2_door@mowziesmobs:wrought_chamber|mowziesmobs", "INSPECT|c2_bren@mowziesmobs:wrought_chamber|mowziesmobs", "KILL|minecraft:skeleton|!mowziesmobs")),
+            Map.entry("story_2_06a", List.of("STRUCTURE|block_factorys_bosses:underworld_arena|block_factorys_bosses", "INSPECT|c2_petition@block_factorys_bosses:underworld_arena|block_factorys_bosses", "KILL|block_factorys_bosses:soul_knight_wither_skeleton|block_factorys_bosses", "KILL|minecraft:wither_skeleton|!block_factorys_bosses")),
+            Map.entry("story_2_06b", List.of("KILL|block_factorys_bosses:underworld_knight|block_factorys_bosses", "KILL|minecraft:wither_skeleton|!block_factorys_bosses")),
+            Map.entry("story_2_08", List.of("STRUCTURE|minecraft:jungle_pyramid|", "INSPECT|c2_kael1@minecraft:jungle_pyramid|", "INSPECT|c2_kael2@minecraft:jungle_pyramid|", "INSPECT|c2_kael3@minecraft:jungle_pyramid|", "KILL|mowziesmobs:foliaath|mowziesmobs")),
+            Map.entry("story_2_09a", List.of("STRUCTURE|block_factorys_bosses:sandworm_nest|block_factorys_bosses", "INSPECT|c2_canal@block_factorys_bosses:sandworm_nest|block_factorys_bosses", "STRUCTURE|minecraft:desert_pyramid|!block_factorys_bosses", "KILL|minecraft:husk|!block_factorys_bosses")),
+            Map.entry("story_2_11", List.of("STRUCTURE|mowziesmobs:frostmaw_spawn|mowziesmobs", "STRUCTURE|minecraft:igloo|!mowziesmobs", "INSPECT|c2_kids@mowziesmobs:frostmaw_spawn|mowziesmobs")),
+            Map.entry("story_2_12", List.of("STRUCTURE|block_factorys_bosses:yeti_hideout|block_factorys_bosses", "INSPECT|c2_rows@block_factorys_bosses:yeti_hideout|block_factorys_bosses", "KILL|block_factorys_bosses:frozen_skeleton|block_factorys_bosses", "KILL|minecraft:stray|!block_factorys_bosses")),
+            Map.entry("story_2_14", List.of("DELIVER|minecraft:campfire|", "DELIVER|minecraft:cooked_beef|")),
+            Map.entry("story_2_16", List.of("STRUCTURE|mowziesmobs:monastery|mowziesmobs", "STRUCTURE|minecraft:pillager_outpost|!mowziesmobs", "INSPECT|c2_stones@mowziesmobs:monastery|mowziesmobs")),
+            Map.entry("story_2_18a", List.of("STRUCTURE|block_factorys_bosses:dragon_tower|block_factorys_bosses", "INSPECT|c2_banner@block_factorys_bosses:dragon_tower|block_factorys_bosses", "INSPECT|c2_saddle@block_factorys_bosses:dragon_tower|block_factorys_bosses", "KILL|block_factorys_bosses:dragon_guard_sword|block_factorys_bosses", "KILL|minecraft:blaze|!block_factorys_bosses")),
+            Map.entry("story_2_18b", List.of("KILL|block_factorys_bosses:infernal_dragon|block_factorys_bosses", "KILL|minecraft:ravager|!block_factorys_bosses")),
+            Map.entry("story_2_24", List.of("INSPECT|c2_letter@mowziesmobs:umvuthana_grove|mowziesmobs", "INSPECT|c2_letter_f@minecraft:village_savanna|!mowziesmobs")),
+            Map.entry("story_2_24c", List.of("STRUCTURE|fdbosses:chesed_arena|fdbosses", "INSPECT|c2_scorch@fdbosses:chesed_arena|fdbosses", "INSPECT|c2_helms@fdbosses:chesed_arena|fdbosses", "INSPECT|c2_vein@fdbosses:chesed_arena|fdbosses", "STRUCTURE|minecraft:ancient_city|!fdbosses", "INSPECT|c2_vein_f@minecraft:ancient_city|!fdbosses")),
+            Map.entry("story_2_24g", List.of("TALK|quest_order_archivist|")),
+            Map.entry("story_2_24k", List.of("TALK|quest_order_captain|")),
+            Map.entry("story_2_25", List.of("DELIVER|rtshop:expedition_tag|")));
+    /** 4.6.0: 앞에 있던 퀘스트를 합친 것 — 그 앞 퀘스트를 이미 끝낸 사람이 이 퀘스트를 하던 중이면, 거기서 온 목표는 끝낸 것으로 (대화 · 흔적 · 처치). */
+    static final Map<String, String> S6_FROM = Map.of("story_2_06a", "story_2_06h1", "story_2_06b", "story_2_06h2", "story_2_09a", "story_2_09s1");
+    static final Map<String, List<String>> S6_FROM_KEYS = Map.of(
+            "story_2_06h1", List.of("DELIVER|minecraft:gold_ingot|", "DELIVER|minecraft:blaze_rod|", "TALK|shop_blacksmith|"),
+            "story_2_06h2", List.of("INSPECT|c2_roster@block_factorys_bosses:underworld_arena|block_factorys_bosses", "INSPECT|c2_stands@block_factorys_bosses:underworld_arena|block_factorys_bosses", "KILL|minecraft:blaze|!block_factorys_bosses"),
+            "story_2_09s1", List.of("STRUCTURE|minecraft:village_desert|", "INSPECT|c2_well@minecraft:village_desert|"));
+
+    /**
+     * 4.6.0 (5단계: 2장을 주인공 중심으로 다시 씀 — 53 → 39 퀘스트). 한 번만 (story_v14 표식).
+     * - 합쳐져 없어진 퀘스트를 하던 중이면 내려놓는다 (앞 퀘스트는 이미 끝냈으니 다음 퀘스트를 받으면 된다).
+     * - 하던 2장 퀘스트의 진행 칸은 같은 목표끼리 옮긴다 (S6_OLD — 옛 목표 가운데 이 서버의 모드로 살아 있던 것의 차례가 옛 진행 칸의 차례). 새 목표는 0 부터.
+     * - 앞 퀘스트를 합친 퀘스트 (2_06a ← 2_06h1 · 2_06b ← 2_06h2 · 2_09a ← 2_09s1) 를 하던 사람은 그 앞 퀘스트에서 온 목표를 끝낸 것으로,
+     *   2_06h1 에서 이미 브람에게 낸 금 4 · 블레이즈 막대 2 는 합친 2_06a 가 다시 받으므로 돌려준다.
+     * - 끝낸 2장은 그대로 (새 선택 — 애쉬로드 뒤 · 말쿠트의 청 — 은 「고르지 않음」 으로 남는다).
+     */
+    public static boolean migrateStory14(ServerPlayer p) {
+        QuestData.Progress pr = prog(p);
+        if (pr.flags.contains("story_v14")) return false;
+        int n = 0;
+        for (String id : S6_MERGED) if (pr.active.remove(id) != null) n++;
+        for (Map.Entry<String, int[]> e : pr.active.entrySet()) {
+            QuestDef q = loaded.quests.get(e.getKey());
+            if (q == null || !q.id.startsWith("story_2_")) continue;
+            int[] old = e.getValue();
+            List<String> was = S6_OLD.get(q.id);
+            if (was == null) {
+                if (old.length != q.objectives.size()) {
+                    e.setValue(java.util.Arrays.copyOf(old, q.objectives.size()));
+                    n++;
+                }
+                continue;
+            }
+            List<String> oldKeys = new ArrayList<>();
+            for (String k : was) {
+                String[] parts = k.split("\\|", -1);
+                if (parts.length >= 3 && QuestDef.modOk(parts[2])) oldKeys.add(parts[0] + "|" + parts[1]);
+            }
+            String from = S6_FROM.get(q.id);
+            java.util.Set<String> carried = new java.util.HashSet<>();
+            if (from != null && pr.completed.contains(from)) {
+                for (String k : S6_FROM_KEYS.get(from)) {
+                    String[] parts = k.split("\\|", -1);
+                    carried.add(parts[0] + "|" + parts[1]);
+                }
+            }
+            int[] fresh = new int[q.objectives.size()];
+            for (int j = 0; j < q.objectives.size(); j++) {
+                QuestDef.Objective ob = q.objectives.get(j);
+                String key = ob.type.name() + "|" + ob.target;
+                int i = oldKeys.indexOf(key);
+                if (i >= 0 && i < old.length) fresh[j] = old[i];
+                if (carried.contains(key) && ob.type != QuestDef.Type.DELIVER) fresh[j] = Math.max(fresh[j], ob.count);
+            }
+            e.setValue(fresh);
+            n++;
+        }
+        if (pr.completed.contains("story_2_06h1") && pr.active.containsKey("story_2_06a")) {
+            n += giveStack(p, "minecraft:gold_ingot", 4);
+            n += giveStack(p, "minecraft:blaze_rod", 2);
+        }
+        pr.flags.add("story_v14");
+        QuestData.get(p.server).dirty();
+        return n > 0;
+    }
+
+    /** 이 아이템을 count 개 건넨다 (가방이 차면 발밑에). 건넸으면 1. */
+    private static int giveStack(ServerPlayer p, String itemId, int count) {
+        net.minecraft.world.item.Item item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation(itemId));
+        if (item == null || item == net.minecraft.world.item.Items.AIR || count <= 0) return 0;
+        net.minecraft.world.item.ItemStack st = new net.minecraft.world.item.ItemStack(item, count);
+        if (!p.getInventory().add(st)) p.drop(st, false);
+        return 1;
+    }
+
     /** 가방에 없으면 하나 건넨다 (가방이 차면 발밑에). 건넸으면 1. */
     private static int giveOnce(ServerPlayer p, String itemId) {
         net.minecraft.world.item.Item item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation(itemId));
@@ -1134,6 +1229,7 @@ public final class QuestManager {
             migrateStory11(p);
             migrateStory12(p);
             migrateStory13(p);
+            migrateStory14(p);
         }
     }
 

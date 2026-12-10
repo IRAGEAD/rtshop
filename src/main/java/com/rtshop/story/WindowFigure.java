@@ -47,7 +47,7 @@ public final class WindowFigure {
     public static final String REST_FLAG = "window_rest";
     private static final int LIFE_TICKS = 90 * 20;
     /** 가락: 하프 음 높이 (가사 없는 짧은 가락 — 니코 말로는 「원장님도 모르는 노래」). */
-    private static final float[] TUNE = {0.84F, 0.94F, 1.06F, 0.94F, 0.79F, 0.84F};
+    private static final float[] TUNE = Tunes.WINDOW;   // 4.6.0: 2장 심연의 기억 장면도 같은 가락을 쓴다 (Tunes)
 
     private record Live(UUID entity, ServerLevel level, long born, int[] tune) {
     }

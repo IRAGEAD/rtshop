@@ -105,7 +105,59 @@ public final class Companions {
         level.sendParticles(ParticleTypes.POOF, c.getX(), c.getY() + 1, c.getZ(), 10, 0.3, 0.5, 0.3, 0.01);
         LIVE.computeIfAbsent(p.getUUID(), k -> new HashMap<>()).put(q.id, c);
         say(c, "arrive");
+        spawnPartner(p, q, c);
         return c;
+    }
+
+    /** 점검용: 둘째 사람을 불러낸 수. */
+    public static volatile int partnersForTest;
+
+    /**
+     * 4.6.0 (2장 「눈보라 속의 대장」 — 로란과 니코를 함께 데리고 나오기): companion.with = {npc, style, lines} 이 있으면 둘째 사람을 첫째 곁에 세운다.
+     * 둘째는 LIVE 에 넣지 않고 (of() 는 늘 첫째), 첫째를 따라 산다: 주인 · 퀘스트 · 호위를 첫째에게서 이어받고, 첫째가 떠나면 함께 떠난다.
+     * 호위 중에 둘째가 쓰러지거나 너무 떨어져도 둘 다 처음 자리로 (Companions.escortFail(첫째)). 말은 with.lines 로 (말 기록 열쇠는 "w:" 를 붙여 첫째와 따로).
+     */
+    static CompanionEntity spawnPartner(ServerPlayer p, QuestDef q, CompanionEntity lead) {
+        JsonObject w = q.companion != null && q.companion.has("with") && q.companion.get("with").isJsonObject() ? q.companion.getAsJsonObject("with") : null;
+        if (w == null || lead == null) return null;
+        String npcId = str(w, "npc", "");
+        QuestManager.NpcDef n = QuestManager.loaded().npcs.get(npcId);
+        if (n == null) return null;
+        ServerLevel level = p.serverLevel();
+        CompanionEntity c = TYPE.get().create(level);
+        if (c == null) return null;
+        Vec3 side = Vec3.directionFromRotation(0, p.getYRot() + 90).scale(1.4);
+        BlockPos at = BlockPos.containing(lead.getX() + side.x, lead.getY(), lead.getZ() + side.z);
+        if (!level.getBlockState(at).getCollisionShape(level, at).isEmpty() || !level.getBlockState(at.above()).getCollisionShape(level, at.above()).isEmpty()) {
+            at = lead.blockPosition();
+        }
+        c.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot(), 0);
+        c.ownerId = lead.ownerId;
+        c.testOwner = lead.testOwner;
+        c.questId = q.id;
+        c.npcId = npcId;
+        c.escort = lead.escort;
+        c.homeX = lead.homeX;
+        c.homeZ = lead.homeZ;
+        c.leader = lead;
+        lead.partner = c;
+        c.setLook(com.rtshop.npc.NpcLooks.lookOf(com.rtshop.npc.NpcLooks.personKey(npcId)));
+        c.style = str(w, "style", "none");
+        c.setVillagerData(new VillagerData(VillagerType.PLAINS, ShopServer.profession(n.profession), 5));
+        c.setCustomName(Component.literal(StoryText.t(p, n.name)));
+        c.setCustomNameVisible(true);
+        level.addFreshEntity(c);
+        level.sendParticles(ParticleTypes.POOF, c.getX(), c.getY() + 1, c.getZ(), 10, 0.3, 0.5, 0.3, 0.01);
+        partnersForTest++;
+        say(c, "arrive");
+        return c;
+    }
+
+    /** 4.6.0: 이 퀘스트에서 함께 데려가는 둘째 사람 (없으면 null). */
+    public static CompanionEntity partnerOf(ServerPlayer p, String questId) {
+        CompanionEntity c = of(p, questId);
+        CompanionEntity w = c == null ? null : c.partner;
+        return w != null && w.isAlive() && !w.isRemoved() ? w : null;
     }
 
     /** 같은 NPC 의 동행이 이 사람 가까이(같은 세계, 40칸 안)에 이미 서 있으면 그 동행. */
@@ -176,6 +228,11 @@ public final class Companions {
             if (m != null) m.remove(e.getValue(), c);
         }
         c.guests.clear();
+        CompanionEntity w = c.partner;
+        if (w != null && w.isAlive() && !w.isRemoved()) {   // 4.6.0: 둘째 사람도 함께 떠난다
+            if (w.level() instanceof ServerLevel sl) sl.sendParticles(ParticleTypes.POOF, w.getX(), w.getY() + 1, w.getZ(), 10, 0.3, 0.5, 0.3, 0.01);
+            w.discard();
+        }
         c.discard();
     }
 
@@ -199,6 +256,11 @@ public final class Companions {
         return saidStore(p, false).getCompound(questId).getBoolean(key);
     }
 
+    /** 4.6.0: 둘째 사람의 말은 기록 열쇠에 "w:" 를 붙여 첫째의 말과 따로 센다. */
+    private static String kp(CompanionEntity c) {
+        return c != null && c.leader != null ? "w:" : "";
+    }
+
     private static void mark(ServerPlayer p, String questId, String key) {
         net.minecraft.nbt.CompoundTag st = saidStore(p, true);
         net.minecraft.nbt.CompoundTag qd = st.getCompound(questId);
@@ -216,6 +278,14 @@ public final class Companions {
         return q == null || q.companion == null || !q.companion.has("lines") ? null : q.companion.getAsJsonObject("lines");
     }
 
+    /** 이 동행이 하는 말 묶음 (둘째 사람이면 companion.with.lines). */
+    private static JsonObject lines(CompanionEntity c, String questId) {
+        if (c == null || c.leader == null) return lines(questId);
+        QuestDef q = QuestManager.loaded().quests.get(questId);
+        JsonObject w = q == null || q.companion == null || !q.companion.has("with") || !q.companion.get("with").isJsonObject() ? null : q.companion.getAsJsonObject("with");
+        return w == null || !w.has("lines") || !w.get("lines").isJsonObject() ? null : w.getAsJsonObject("lines");
+    }
+
     private static void speak(CompanionEntity c, ServerPlayer o, com.google.gson.JsonElement line) {
         c.lastSaid = System.currentTimeMillis();
         String text = StoryText.t(o, Loc.pick(o, line));
@@ -225,12 +295,12 @@ public final class Companions {
 
     /** 줄 묶음에서 이 사람에게 아직 안 한 첫 줄을 한다. once 가 아니면 다 한 뒤 처음부터 돌되, 방금 한 줄은 잇달아 하지 않는다. */
     private static boolean sayNext(CompanionEntity c, ServerPlayer o, String questId, String when, boolean once) {
-        JsonObject ls = lines(questId);
+        JsonObject ls = lines(c, questId);
         if (ls == null || !ls.has(when) || !ls.get(when).isJsonArray()) return false;
         JsonArray pool = ls.getAsJsonArray(when);
         if (pool.size() == 0) return false;
         for (int i = 0; i < pool.size(); i++) {
-            String key = when + i;
+            String key = kp(c) + when + i;
             if (!said(o, questId, key)) {
                 mark(o, questId, key);
                 speak(c, o, pool.get(i));
@@ -253,10 +323,10 @@ public final class Companions {
         long now = System.currentTimeMillis();
         switch (when) {
             case "arrive", "done" -> {
-                if (said(o, questId, when)) return false;
-                JsonObject ls = lines(questId);
+                if (said(o, questId, kp(c) + when)) return false;
+                JsonObject ls = lines(c, questId);
                 if (ls == null || !ls.has(when) || !ls.get(when).isJsonArray() || ls.getAsJsonArray(when).size() == 0) return false;
-                mark(o, questId, when);
+                mark(o, questId, kp(c) + when);
                 speak(c, o, ls.getAsJsonArray(when).get(0));
                 return true;
             }
@@ -322,12 +392,26 @@ public final class Companions {
         if (after.isEmpty()) return true;
         int[] pg = QuestManager.progressOf(p, q.id);
         if (pg == null) return false;
+        // 4.6.0: "a|b" = 그 가운데 하나 (모드가 없어 대신 가는 자리의 흔적) — 이 서버에 남은 흔적 가운데 하나라도 끝냈으면
+        java.util.List<String> ids = new java.util.ArrayList<>();
+        for (String a : after.split("\\|")) if (!a.isBlank()) ids.add(a.trim());
+        boolean any = false;
         for (int i = 0; i < q.objectives.size() && i < pg.length; i++) {
             QuestDef.Objective ob = q.objectives.get(i);
             String id = ob.target.contains("@") ? ob.target.substring(0, ob.target.indexOf('@')) : ob.target;
-            if (ob.type == QuestDef.Type.INSPECT && id.equals(after)) return pg[i] >= ob.count;
+            if (ob.type == QuestDef.Type.INSPECT && ids.contains(id)) {
+                if (pg[i] >= ob.count) return true;
+                any = true;
+            }
         }
-        return true;
+        return !any;
+    }
+
+    /** 4.6.0: 동행이 나타나는 자리 — "a|b" 는 그 가운데 한 곳 (모드가 없을 때 대신 가는 자리). 비어 있으면 어디서나. */
+    public static boolean atAny(ServerPlayer p, String at) {
+        if (at == null || at.isBlank()) return true;
+        for (String a : at.split("\\|")) if (!a.isBlank() && QuestManager.atStructure(p, a.trim())) return true;
+        return false;
     }
 
     /** 이 퀘스트에서 아직 채우지 않은 호위 목표 (없으면 null). */
@@ -342,11 +426,15 @@ public final class Companions {
 
     /** 점검용: 데려가기를 끝낸 수 · 처음 자리로 돌아간 수. */
     public static volatile int escortsArrivedForTest, escortsFailedForTest;
+    /** 점검용: 마지막으로 처음 자리로 돌아갈 때 알림에 이름이 쓰인 사람 (NPC ID). */
+    public static volatile String lastFailWhoForTest;
 
     /** 호위 목표를 채웠나: 동행이 쓰러지지 않고 주인 곁 (16칸) 에 있는 채로 목적지에 닿았다. */
     public static boolean escortArrived(ServerPlayer p, QuestDef q, QuestDef.Objective ob) {
         CompanionEntity c = of(p, q.id);
         if (c == null || c.downed > 0 || c.level() != p.level() || c.distanceToSqr(p) > 16 * 16) return false;
+        CompanionEntity w = c.partner;   // 4.6.0: 둘을 데려가면 둘째도 곁에 있어야
+        if (w != null && w.isAlive() && !w.isRemoved() && (w.downed > 0 || w.level() != p.level() || w.distanceToSqr(p) > 16 * 16)) return false;
         String t = ob.target == null ? "" : ob.target.trim();
         boolean ok;
         if (t.equals("town")) {
@@ -367,6 +455,7 @@ public final class Companions {
         if (ok) {
             escortsArrivedForTest++;
             c.escort = false;
+            if (w != null) w.escort = false;
         }
         return ok;
     }
@@ -376,15 +465,28 @@ public final class Companions {
      * 한마디는 동행 말 묶음의 "lost" (없으면 "low").
      */
     static void escortFail(CompanionEntity c, boolean fell) {
+        escortFail(c, fell, c.npcId);
+    }
+
+    /** who = 쓰러지거나 뒤처진 사람의 NPC ID (알림에 그 이름을 쓴다 — 둘째 사람이면 둘째의 이름). */
+    private static void escortFail(CompanionEntity c, boolean fell, String whoId) {
+        if (c.leader != null && c.leader.isAlive() && !c.leader.isRemoved()) {   // 4.6.0: 둘째 사람이 쓰러지거나 떨어져도 둘 다 처음 자리로
+            escortFail(c.leader, fell, whoId);
+            return;
+        }
         ServerPlayer o = c.owner();
         escortsFailedForTest++;
         if (o != null) {
             JsonObject ls = lines(c.questId);
             String key = ls != null && ls.has("lost") ? "lost" : "low";
             if (ls != null && ls.has(key) && ls.get(key).isJsonArray() && ls.getAsJsonArray(key).size() > 0) speak(c, o, ls.getAsJsonArray(key).get(0));
+            CompanionEntity w = c.partner;
+            JsonObject wl = w == null ? null : lines(w, c.questId);
+            if (wl != null && wl.has("lost") && wl.get("lost").isJsonArray() && wl.getAsJsonArray("lost").size() > 0) speak(w, o, wl.getAsJsonArray("lost").get(0));
             QuestDef q = QuestManager.loaded().quests.get(c.questId);
-            QuestManager.NpcDef n = QuestManager.loaded().npcs.get(c.npcId);
+            QuestManager.NpcDef n = QuestManager.loaded().npcs.get(whoId == null ? c.npcId : whoId);
             String who = n == null ? "" : StoryText.t(o, n.name);
+            lastFailWhoForTest = whoId;
             com.rtshop.notice.Notice.send(o, Component.literal(fell
                     ? StoryText.pick(o, who + " 이(가) 쓰러져 처음 자리로 돌아갔습니다. 다시 데리러 가세요.", who + " fell and went back to where you found them. Go and fetch them again.")
                     : StoryText.pick(o, who + " 을(를) 두고 너무 멀리 갔습니다. 처음 자리로 돌아갔으니 다시 데리러 가세요.", "You went too far ahead of " + who + ". They went back — go and fetch them again.")));
@@ -403,7 +505,7 @@ public final class Companions {
         for (QuestDef q : QuestManager.activeQuests(p)) {
             if (q.companion == null || of(p, q.id) != null) continue;
             if (!afterDone(p, q)) continue;   // 4.5.0: 갇힌 사람 · 치료할 사람은 그 흔적을 끝낸 뒤에 나타난다 (companion.after = 흔적 ID)
-            if (!QuestManager.atStructure(p, str(q.companion, "at", ""))) continue;
+            if (!atAny(p, str(q.companion, "at", ""))) continue;
             if (com.rtshop.story.VoidGuard.guarded(p.serverLevel())) continue; // 기억의 문 안에는 따라 들어가지 않는다
             // 같은 사람이 이미 가까이에 서 있으면(다른 플레이어의 동행) 새로 부르지 않고 그 일행이 된다
             CompanionEntity there = nearby(p, str(q.companion, "npc", ""));
@@ -427,6 +529,8 @@ public final class Companions {
                 say(c, "low");
             } else if (QuestManager.objectivesDone(p, quest)) {
                 if (now - c.lastSaid >= SAY_GAP_MS) sayTo(c, p, quest, "done");
+                CompanionEntity w = c.partner;   // 4.6.0: 둘째 사람의 작별 한마디는 첫째가 말하고 몇 초 뒤에
+                if (w != null && w.isAlive() && !w.isRemoved() && now - c.lastSaid >= 3000 && now - w.lastSaid >= SAY_GAP_MS) sayTo(w, p, quest, "done");
             } else if (now - st[0] > IDLE_FIRST_MS && now - st[3] > IDLE_GAP_MS && calm(p, c, now)) {
                 if (now - c.lastSaid >= SAY_GAP_MS && sayTo(c, p, quest, "idle")) st[3] = now;
                 st[0] = now;
