@@ -5941,7 +5941,7 @@ public final class SelfTest {
         check("the rewritten prologue and chapter 1 are installed (lesson at the practice gate, Isabel walks along, the orb after the chapter) and Helvar waits in chapter 2",
                 lesson != null && helvar != null && walk != null && l.quests.containsKey("story_1_41") && walk.companion != null
                         && lesson.objectives.stream().anyMatch(o -> o.type == QuestDef.Type.INSPECT)
-                        && helvar.objectives.size() == 1 && helvar.objectives.get(0).type == QuestDef.Type.KILL
+                        && helvar.objectives.stream().anyMatch(o -> o.type == QuestDef.Type.KILL)   // 4.6.0: 헬바르의 투기장 셋을 한 퀘스트로 합쳐 목표가 늘었다
                         && l.npcs.containsKey("felix") && l.npcs.containsKey("bram"),
                 helvar == null ? "null" : helvar.toJson());
         java.util.Set<String> ids = new java.util.HashSet<>();

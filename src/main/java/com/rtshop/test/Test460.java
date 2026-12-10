@@ -241,6 +241,21 @@ final class Test460 {
                 ok, "elder " + elder + " · isabel " + isa.size() + " " + isa.contains("ch2_plea_nico") + " · roran " + ror.contains("ch2_blizzard") + "/" + ror.contains("ch2_once")
                         + " · bram " + bram.contains("old_knight") + " · after betrayal " + elderAfter.contains("ch2_banner"));
         QuestManager.reset(p);
+
+        // 고침: 1장 「어머니의 목소리」 뒤 부두에 나가 앉은 이사벨은 곁이야기 「침묵의 날」 을 하지 않아도 「빈 서가」 뒤에는 책상으로 돌아온다
+        // (4.5.0 에서 「침묵의 날」 이 곁이야기가 된 뒤로, 하지 않은 사람에게는 계속 자리를 비워 다음 의뢰 「엘레나의 열나흘」 을 받을 수 없었음)
+        QuestManager.forceCompleteChain(p, "story_1_34");
+        boolean away = com.rtshop.story.Dialogue.absentText(p, "quest_order_archivist") != null;
+        QuestManager.forceCompleteChain(p, "story_1_36");
+        boolean back = com.rtshop.story.Dialogue.absentText(p, "quest_order_archivist") == null && !topics(p, "quest_order_archivist").isEmpty();
+        QuestManager.reset(p);
+        QuestManager.forceCompleteChain(p, "story_1_34");
+        QuestManager.forceComplete(p, "story_1_35");
+        boolean sideToo = com.rtshop.story.Dialogue.absentText(p, "quest_order_archivist") == null;
+        SelfTest.check("4.6.0 (fix) Isabel, who goes to sit on the docks after 'A Mother's Voice', is back at her desk after 'The Empty Shelves' even if the side story "
+                        + "'A Day of Silence' was skipped (since 4.5.0 she stayed away until that side story was done, so 'Elena's Fourteen Days' could not be taken from her)",
+                away && back && sideToo, away + "/" + back + "/" + sideToo);
+        QuestManager.reset(p);
     }
 
     // ------------------------------------------------------------------ 둘을 함께 데려가기 (companion.with) · "a|b" 자리 · 물속
