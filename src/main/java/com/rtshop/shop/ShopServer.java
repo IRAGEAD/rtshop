@@ -654,6 +654,8 @@ public final class ShopServer {
         com.rtshop.story.WildSpawns.reload();
         com.rtshop.story.StoryArena.reload();
         com.rtshop.story.Examine.reload();
+        com.rtshop.world.AmbushConfig.reload();     // 4.5.0: 기습 습격
+        com.rtshop.auction.AuctionConfig.reload();  // 4.5.0: 경매장
         for (ServerPlayer sp : ctx.getSource().getServer().getPlayerList().getPlayers()) {
             com.rtshop.story.Examine.sync(sp);
             com.rtshop.story.BossIntros.sendLore(sp);
