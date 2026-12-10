@@ -85,6 +85,12 @@ public final class StoryClient {
             AmbushHud.receive(json);   // 4.5.0 기습 습격: 위의 줄 · 쪽지
         } else if (kind == StoryPacket.AMBUSH_RESULT) {
             AmbushResultScreen.receive(json);   // 4.5.0 기습 습격: 시상대
+        } else if (kind == StoryPacket.AUCTION) {
+            AuctionScreen.receive(json);   // 4.5.0 경매장 (목록형)
+        } else if (kind == StoryPacket.AUCTION_NOTE) {
+            AuctionNotes.receive(json);   // 4.5.0 경매 알림 쪽지
+        } else if (kind == StoryPacket.AUCTION_LIVE) {
+            AuctionStageScreen.receive(json);   // 4.5.0 서버 경매 (경매대형)
         } else if (kind == StoryPacket.FLAME) {
             try {
                 FirstFlameFx.flash(Float.parseFloat(json));   // 4.0.0: 최초의 불꽃이 맞은 자리 둘레 — 화면 가장자리에 금빛

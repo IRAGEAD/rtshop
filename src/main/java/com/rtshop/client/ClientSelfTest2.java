@@ -5625,4 +5625,124 @@ final class ClientSelfTest2 {
             waitTicks(2);
         });
     }
+
+    // ------------------------------------------------------------------ 4.5.0 경매: 목록형 경매장 · 입찰 판 · 올리기 · 낙찰함 · 알림 쪽지 · 서버 경매 (경매대형)
+    private static String lot450(long id, String item, int count, String seller, boolean mine, long start, long buyout, long price, int bids, long endsIn, String cat) {
+        com.google.gson.JsonObject o = new com.google.gson.JsonObject();
+        o.addProperty("id", id);
+        o.addProperty("item", "{id:\"" + item + "\",Count:" + count + "b}");
+        o.addProperty("seller", seller);
+        o.addProperty("mine", mine);
+        o.addProperty("top", false);
+        o.addProperty("start", start);
+        o.addProperty("buyout", buyout);
+        o.addProperty("price", price);
+        o.addProperty("bids", bids);
+        o.addProperty("bidder", bids > 0 ? "Rowan" : "");
+        o.addProperty("ends", 1_000_000_000_000L + endsIn);
+        o.addProperty("next", price > 0 ? price + Math.max(10, (long) Math.ceil(price * 0.05)) : start);
+        o.addProperty("cat", cat);
+        return o.toString();
+    }
+
+    private static com.google.gson.JsonObject auctionView450() {
+        String lots = String.join(",",
+                lot450(1, "minecraft:diamond_sword", 1, "Rowan", false, 150000, 240000, 182000, 6, 2 * 3600_000L + 600_000L, "weapon"),
+                lot450(2, "rtshop:enhance_guard_damage", 1, "도토리묵", false, 9000, 0, 12600, 9, 24 * 60_000L, "material"),
+                lot450(3, "minecraft:diamond", 8, "Jiwoo", false, 8000, 14000, 9800, 2, 5 * 3600_000L, "material"),
+                lot450(4, "rtshop:gacha_ticket_high", 1, "Aria_K", false, 30000, 0, 41000, 14, 100_000L, "material"),
+                lot450(5, "minecraft:netherite_ingot", 2, "민트초코", false, 50000, 90000, 66000, 3, 18 * 3600_000L, "material"),
+                lot450(6, "minecraft:netherite_helmet", 1, "나", true, 30000, 0, 38000, 1, 3 * 3600_000L, "armor"),
+                lot450(7, "minecraft:nether_star", 1, "Rowan", false, 20000, 30000, 25500, 5, 40 * 60_000L, "material"));
+        String box = "{\"i\":0,\"kind\":\"won\",\"item\":\"{id:\\\"rtshop:gacha_ticket_high\\\",Count:1b}\",\"gold\":0,\"price\":41500,\"at\":0},"
+                + "{\"i\":1,\"kind\":\"sold\",\"ref\":\"{id:\\\"minecraft:diamond\\\",Count:8b}\",\"gold\":13300,\"price\":14000,\"at\":0},"
+                + "{\"i\":2,\"kind\":\"expired\",\"item\":\"{id:\\\"minecraft:netherite_helmet\\\",Count:1b}\",\"gold\":0,\"price\":0,\"at\":0}";
+        return com.google.gson.JsonParser.parseString("{\"tab\":\"all\",\"focus\":0,\"wallet\":58200,\"now\":1000000000000,"
+                + "\"cfg\":{\"feePct\":1,\"minFee\":50,\"salePct\":5,\"max\":5,\"durations\":[1,6,24],\"buyoutMul\":1.2,\"raisePct\":5,\"minRaise\":10,\"snipe\":120,\"minStart\":10},"
+                + "\"lots\":[" + lots + "],\"mineCount\":1,\"box\":[" + box + "]}").getAsJsonObject();
+    }
+
+    private static volatile int notes450;
+
+    static {
+        add(mc -> {
+            mc.setScreen(null);
+            AuctionScreen.receive(auctionView450().toString());
+            waitTicks(4);
+        });
+        add(mc -> {
+            AuctionScreen s = mc.screen instanceof AuctionScreen x ? x : null;
+            int all = s == null ? -1 : s.rowsForTest();
+            if (s != null) s.tabForTest("weapon");
+            int weapons = s == null ? -1 : s.rowsForTest();
+            if (s != null) s.tabForTest("mine");
+            int mine = s == null ? -1 : s.rowsForTest();
+            if (s != null) s.tabForTest("box");
+            int box = s == null ? -1 : s.rowsForTest();
+            if (s != null) s.tabForTest("all");
+            check("4.5.0 the auction house is a list (item · seller · price · buyout · time left · bids) with tabs all · weapons · armor · materials · my lots · claim box",
+                    s != null && all == 7 && weapons == 1 && mine == 1 && box == 3, all + "/" + weapons + "/" + mine + "/" + box);
+            shot(mc, "450h_auction_list");
+            if (s != null) s.selectForTest(2);
+            waitTicks(3);
+        });
+        add(mc -> {
+            AuctionScreen s = mc.screen instanceof AuctionScreen x ? x : null;
+            check("4.5.0 picking a lot opens its bid panel with the least next bid filled in (current + 5%)", s != null && "13230".equals(s.bidValueForTest()),
+                    s == null ? mc.screen : s.bidValueForTest());
+            shot(mc, "450i_auction_bid");
+            if (s != null) s.postingForTest(9);
+            waitTicks(3);
+        });
+        add(mc -> {
+            shot(mc, "450j_auction_post");
+            AuctionScreen s = mc.screen instanceof AuctionScreen x ? x : null;
+            if (s != null) s.tabForTest("box");
+            waitTicks(3);
+        });
+        add(mc -> {
+            shot(mc, "450k_auction_box");
+            mc.setScreen(null);
+            AuctionNotes.clearForTest();
+            notes450 = AuctionNotes.receivedForTest;
+            String[] kinds = {"outbid", "won", "sold", "expired"};
+            String[] items = {"rtshop:enhance_guard_damage", "rtshop:gacha_ticket_high", "minecraft:diamond", "minecraft:netherite_helmet"};
+            long[] prices = {13300, 41500, 14000, 0};
+            for (int i = 3; i >= 0; i--) {
+                com.google.gson.JsonObject n = new com.google.gson.JsonObject();
+                n.addProperty("kind", kinds[i]);
+                n.addProperty("item", "{id:\"" + items[i] + "\",Count:" + (i == 2 ? 8 : 1) + "b}");
+                n.addProperty("count", i == 2 ? 8 : 1);
+                n.addProperty("price", prices[i]);
+                n.addProperty("other", "Rowan");
+                n.addProperty("net", i == 2 ? 13300 : 0);
+                n.addProperty("lot", i == 0 ? 2 : -1);
+                n.addProperty("fee", 5);
+                AuctionNotes.receive(n.toString());
+            }
+            AuctionNotes.frozenForTest = true;
+            waitTicks(4);
+        });
+        add(mc -> {
+            check("4.5.0 auction notes: outbid ([Bid again]) · won ([Claim box]) · sold (after the fee) · unsold — cards at the top right",
+                    AuctionNotes.receivedForTest == notes450 + 4 && AuctionNotes.countForTest() == 4, AuctionNotes.countForTest());
+            shot(mc, "450l_auction_notes");
+            AuctionNotes.clearForTest();
+            com.google.gson.JsonObject live = com.google.gson.JsonParser.parseString("{\"on\":true,\"idx\":3,\"total\":5,\"item\":\"{id:\\\"minecraft:nether_star\\\",Count:1b}\","
+                    + "\"start\":10000,\"price\":48000,\"top\":\"Rowan\",\"topMe\":false,\"left\":18.0,\"lotSecs\":30,\"min\":50400,\"wallet\":58200,"
+                    + "\"next\":[\"{id:\\\"minecraft:netherite_ingot\\\",Count:2b}\",\"{id:\\\"rtshop:gacha_ticket_high\\\",Count:1b}\"],"
+                    + "\"log\":[[\"Rowan\",48000],[\"Aria_K\",47000],[\"" + mc.player.getGameProfile().getName() + "\",45000]]}").getAsJsonObject();
+            AuctionStageScreen.receive(live.toString());
+            waitTicks(4);
+        });
+        add(mc -> {
+            AuctionStageScreen st = mc.screen instanceof AuctionStageScreen x ? x : null;
+            if (st != null) st.plusForTest();
+            check("4.5.0 the server auction stage: curtain, auctioneer, the lot on its stand, price and top bidder, the countdown ring, [+1,000] [+5,000] [Custom], "
+                    + "next lots and the bid log ([+1,000] never bids under the least next bid)", st != null && AuctionStageScreen.lastCommandForTest.equals("rtshop auction livebid 50400"), AuctionStageScreen.lastCommandForTest);
+            shot(mc, "450m_server_auction");
+            mc.setScreen(null);
+            waitTicks(3);
+        });
+    }
 }

@@ -208,7 +208,7 @@ public final class AmbushHud {
     }
 
     private static void onClientTick$safe(net.minecraftforge.event.TickEvent.ClientTickEvent event) {
-        if (event.phase == net.minecraftforge.event.TickEvent.Phase.END) AmbushResultScreen.tick();
+        if (event.phase == net.minecraftforge.event.TickEvent.Phase.END) AmbushResultScreen.tickPending();
     }
 
     /** 점검용: [합류] 단추의 가운데 (없으면 null). */

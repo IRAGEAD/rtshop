@@ -62,7 +62,7 @@ public class AmbushResultScreen extends Screen {
     }
 
     /** 다른 창이 닫힌 뒤 (ClientEvents 의 틱에서). */
-    public static void tick() {
+    public static void tickPending() {
         Minecraft mc = Minecraft.getInstance();
         if (pending != null && mc.screen == null && mc.player != null) {
             JsonObject o = pending;
