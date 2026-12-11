@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-12-11 — 4.9.2: 니코 · 레아 새 모습 (「새로 추천해줘」 — 추천안 1 · 1 로 먼저 만듦, 고르시기 기다림) / 4.9.1 배포: 종장 · 4장의 빠진 곳 채움 / 4.9.0: 종장 다시 씀)
+# 이어받기 안내 (2026-12-12 — 4.9.2: 니코 · 레아 새 모습 (니코 2 조사대 막내 · 레아 1 전령 기사의 외투) / 4.9.1 배포: 종장 · 4장의 빠진 곳 채움 / 4.9.0: 종장 다시 씀)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -227,7 +227,7 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   니코 1 소금 곶의 외출복 (세일러 깃 · 원장님이 단 이름표 · 빵) · 2 조사대 막내 (셈 매듭 끈 · 분필 셈 줄) · 3 덧댄 더플코트 (편지 다발) · 4 누빈 조끼 (끈 달린 장갑).
   레아 1 전령 기사의 외투 (문장을 떼어 낸 자리 · 등의 봉한 편지통) · 2 유적 조사원 (도기 조각 주머니) · 3 수석의 예복 (감춘 문장 · 기사단 명부) · 4 먼저 와 있는 사람 (두건 어깨 망토).
   모두 이사벨 같은 큰 눈 (npc_mock.face2) · 걸을 때 다리가 움직임 (예전 레아는 긴 외투라 멈춤) · 턱선까지 내려온 머리와 두건은 g.head = 1 로 머리와 함께 돔.
-  **추천 1 · 1 로 먼저 만듦** (npc_mock.nico() → nico2_a · lea() → lea2_a, gen_npc_looks.py 로 nico 282 · lea 287 네모). 새 소품 함수 (sailor · nametag · cord · tube · ghost_badge · netbag · capelet · strap_r) 는
+  추천 1 · 1 로 먼저 만들었다가 **12-12 01:02 「니코는 2로 변경해줘」** → 니코 2 · 레아 1 (레아는 말씀이 없어 추천 그대로) (npc_mock.nico() → nico2_b · lea() → lea2_a, gen_npc_looks.py 로 nico 267 · lea 287 네모). 새 소품 함수 (sailor · nametag · cord · tube · ghost_badge · netbag · capelet · strap_r) 는
   gen_npc_looks.py 의 BODY_FN · SRC_FN · STATIC 에 적음 (팔 · 머리로 잘못 갈리지 않게). 고르신 것이 다르면 nico() · lea() 만 바꿔 다시 뽑고 Test492 의 숫자 조건은 그대로 통함.
   **시험**: Test492 (서버 — 부위별 네모 수 · 다리 · 모습 이름) · ClientSelfTest2 끝 (클라이언트가 읽은 모습의 부위).
   **모드팩 화면 시험의 로켓 점화 (4.4.0 a fully drawn rocket arrow ignites on the screen too)** 가 cd504e5b 에서 두 번 이어 걸림 (run 48755109752 · 48770201316 — 다른 것은 모두 통과).

@@ -7,8 +7,8 @@ import net.minecraft.server.level.ServerLevel;
 import java.io.InputStream;
 
 /**
- * 4.9.2 자체 점검 — 12-11 저녁 「니코와 레아의 모습은 새로 추천해줘」 (tools/mock/npc_mock_s5_v2.py 의 새 시안 1 · 1):
- * 니코 = 소금 곶의 외출복 (세일러 깃 · 이름표 · 빵), 레아 = 전령 기사의 외투 (문장을 뗀 자리 · 등의 봉한 편지통).
+ * 4.9.2 자체 점검 — 12-11 저녁 「니코와 레아의 모습은 새로 추천해줘」 → 12-12 01:02 「니코는 2로 변경해줘」 (tools/mock/npc_mock_s5_v2.py 의 새 시안):
+ * 니코 = 2 조사대 막내 (조사대 상의 · 붉은 완장 · 분필 셈 줄 · 셈 매듭 끈), 레아 = 1 전령 기사의 외투 (문장을 뗀 자리 · 등의 봉한 편지통).
  * 둘 다 걸을 때 다리가 따로 움직이고 (예전 레아는 긴 외투라 다리가 멈춤), 머리카락은 머리와 함께 돌며, 네모 수가 알맞다.
  */
 final class Test492 {
@@ -16,7 +16,7 @@ final class Test492 {
     }
 
     static void run(MinecraftServer server, ServerLevel level) {
-        SelfTest.section("4.9.2 (12-11 evening 'recommend new looks for Nico and Lea' — new look 1 for each)");
+        SelfTest.section("4.9.2 (12-11 evening 'recommend new looks for Nico and Lea' — Nico look 2 (12-12 01:02), Lea look 1)");
         int[] nico = parts("nico"), lea = parts("lea");
         int nq = NpcLooks.quadsOf("nico"), lq = NpcLooks.quadsOf("lea");
         boolean tex = has("/assets/rtshop/textures/npc_looks/nico.png") && has("/assets/rtshop/textures/npc_looks/lea.png");
