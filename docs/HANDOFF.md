@@ -240,6 +240,9 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   **진행도 옮기기** QuestManager.migrateStory17 (story_v17): 합친 퀘스트를 받아 둔 것은 내려놓음, 바뀐 퀘스트는 목표 열쇠로 옮김 (S9_OLD), 옛 5_09 를 끝내고 5_10 을 하던 사람은 이사벨과 읽기를 끝낸 것으로,
   5_08 을 끝냈으면 5_08a 도 끝낸 것으로. 곶의 막 넷 (S9_OPEN) 은 종장을 끝낸 사람에게도 열어 둠 (migrateStory · migrateStory8 도 건너뜀) — 창 앞의 사람은 5_11d 에서 쉼.
   **시험** Test490. 영어 = tools/story_lang/ch05_en.py 의 4.9.0 절 (예전 영어의 "in the prologue" 도 걷어 냄) · en3/p2573.py · en2/p1532.py.
+  **CI**: 첫 판 48722805239 는 Test490 의 같은 이름 변수로 빌드가 멈춤 (고침 — 로컬 javac 확인은 -Xmaxerrs 를 크게 두고 바뀐 파일의 오류만 볼 것, 기본 100 개에서 끊겨 놓쳤음).
+  run 48724085118 (85549b3c) 모두 통과: server 1616 ALL PASS · base client 5 (알려진 것) / 470 · integration 1644 · modpack server 1738 · modpack client 500 · shader 20.
+  **배포는 사용자가 넷을 고른 뒤** — 「추천대로」 면 이 판 그대로 (docs 만 덧붙여) v5-next103 · main · v5 에 올리고 jar 와 요약을 보냄. 다르면 그 부분만 고쳐 같은 4.9.0 으로.
 - **(12-11) 4.8.0 — 5단계 이야기 · 4장 「일곱 봉인」 다시 씀 (준비 — 배포는 사용자가 고른 뒤에만)** (작업 가지 v5-next102. 12-11 08:5x 줄거리 안 docs/story_s5_ch4_plan.md 을 보냄 —
   고를 것 넷 ① 줄이는 정도 ② 주인공의 출신 ③ 레아와 할아버지 ④ 장갑을 벗을 때. 기다리는 동안 추천안 (① 가 36 · ② 가 · ③ 가 · ④ 가) 으로 만듦. 다른 것을 고르면 그 부분만 고쳐 같은 4.8.0 으로).
   **글**: tools/story_ch04.py 를 하나로 다시 짬 (story_ch04x.py 지움 — 만든 틀은 세션의 /tmp/ch4, 남기지 않음). 51 → 36, 합친 15 = QuestManager.S8_MERGED (합쳐 들어간 곳까지 적은 표 — mergedInto)
