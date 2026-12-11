@@ -301,3 +301,6 @@ for _k in ("story_4_01a", "story_4_01b", "story_4_02a", "story_4_04a", "story_4_
     del EN[_k]
 assert "dialect'. It's quiet because it's listening to an ending" in EN["story_4_18"][3] and "Get me to the machine room" in EN["story_4_13"][1]
 assert "Bring her out" in EN["story_4_09"][1] and "gloved hand" in EN["story_4_09"][3]
+# 4_23d 에 그날 밤의 꿈이 생겼다 — 끝낼 때의 말에 잠을 권하는 한마디
+EN["story_4_23d"] = EN["story_4_23d"][:3] + (EN["story_4_23d"][3].replace("I promise. (The Elder rises", "I promise. Turn in early tonight. Keep that page by your pillow. (The Elder rises"),)
+assert "Turn in early tonight" in EN["story_4_23d"][3]
