@@ -27,7 +27,8 @@ LOOKS = ['erwin', 'isabel', 'roran', 'felix', 'bram', 'oscar', 'haru', 'morris',
          'albert', 'lorenzo', 'eli', 'erwin_bare', 'nico', 'lea',   # 4.5.0: 같은 배로 온 친구 니코 · 라이벌 레아
          'window_mother']   # 4.9.0: 종장 6막의 동행 — 창 앞의 사람 (곶 끝 집의 아라)
 HEAD_FN = ['face', 'hair', 'beard', 'glasses', 'hat_brim', 'hood', 'furhat', 'toque', 'wizhat', 'beret', 'bandana', 'circlet', 'cap', 'quill']
-BODY_FN = ['pack', 'pauldron', 'scarf', 'hood_down', 'mantle', 'cloak', 'staff', 'held']
+BODY_FN = ['pack', 'pauldron', 'scarf', 'hood_down', 'mantle', 'cloak', 'staff', 'held',
+           'sailor', 'nametag', 'cord', 'tube', 'ghost_badge', 'netbag', 'capelet', 'strap_r']   # 4.9.2: 니코 · 레아 새 시안의 소품 (몸에 붙음)
 
 # 부위 적기: 머리 함수 안에서 놓인 칸은 머리, 몸 함수 안은 몸, 그 밖의 낱 상자는 자리로 정한다 (목 위 · 머리 둘레 안이면 머리)
 _orig_box = m.Fig.box
@@ -56,9 +57,11 @@ def _box_src(s, x0, y0, z0, x1, y1, z1, col, n=5):
             for z in range(round(z0 * U), round(z1 * U)):
                 if (x, y, z) in s.v: s.src[(x, y, z)] = tag
 m.Fig.box = _box_src
-SRC_FN = ['human', 'coat', 'held', 'skirt', 'apron', 'cloak', 'mantle', 'pack', 'pauldron', 'staff', 'scarf', 'strap', 'plate', 'belt', 'pouch', 'satchel', 'hood_down', 'buttons']
+SRC_FN = ['human', 'coat', 'held', 'skirt', 'apron', 'cloak', 'mantle', 'pack', 'pauldron', 'staff', 'scarf', 'strap', 'plate', 'belt', 'pouch', 'satchel', 'hood_down', 'buttons',
+          'sailor', 'nametag', 'cord', 'tube', 'ghost_badge', 'netbag', 'capelet', 'strap_r']
 # 몸에 붙어 움직이지 않는 것 (팔다리 자리에 있어도 몸)
-STATIC = {'skirt', 'apron', 'cloak', 'mantle', 'pack', 'pauldron', 'staff', 'scarf', 'strap', 'plate', 'belt', 'pouch', 'satchel', 'hood_down', 'buttons'}
+STATIC = {'skirt', 'apron', 'cloak', 'mantle', 'pack', 'pauldron', 'staff', 'scarf', 'strap', 'plate', 'belt', 'pouch', 'satchel', 'hood_down', 'buttons',
+          'sailor', 'nametag', 'cord', 'tube', 'ghost_badge', 'netbag', 'capelet', 'strap_r'}
 def _tag(name):
     fn = getattr(m, name)
     def w(g, *a, **k):

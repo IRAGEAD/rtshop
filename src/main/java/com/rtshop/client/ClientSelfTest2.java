@@ -5999,4 +5999,17 @@ final class ClientSelfTest2 {
                             + " restored " + off + "/" + restored + " " + rain0 + ">" + rain1 + " " + thunder0 + ">" + thunder1 + " plain " + plain);
         });
     }
+
+    // ------------------------------------------------------------------ 4.9.2 니코 · 레아 새 모습 (12-11 저녁 「새로 추천해줘」 — 새 시안 1 · 1)
+    static {
+        add(mc -> {
+            int[] nico = NpcLookClient.partsForTest("nico"), lea = NpcLookClient.partsForTest("lea");
+            int nq = NpcLookClient.quadsForTest("nico"), lq = NpcLookClient.quadsForTest("lea");
+            check("4.9.2 Nico and Lea load their new looks on the client: head, both arms and both legs are their own parts (both walk with moving legs now), "
+                            + "and each stays under 400 pieces",
+                    nico.length == 6 && lea.length == 6 && nico[1] > 30 && lea[1] > 30 && nico[2] > 0 && nico[3] > 0 && lea[2] > 0 && lea[3] > 0
+                            && nico[4] > 0 && nico[5] > 0 && lea[4] > 0 && lea[5] > 0 && nq > 150 && nq < 400 && lq > 150 && lq < 400,
+                    "nico " + java.util.Arrays.toString(nico) + "=" + nq + " lea " + java.util.Arrays.toString(lea) + "=" + lq);
+        });
+    }
 }
