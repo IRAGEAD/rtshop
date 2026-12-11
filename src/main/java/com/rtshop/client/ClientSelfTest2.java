@@ -5061,6 +5061,8 @@ final class ClientSelfTest2 {
     private static volatile int seen451, armed451, ign451, fiz451;
     private static volatile boolean retry451;
     private static volatile String diag451 = "";
+    private static volatile int retries492;
+    private static volatile String clearWay492 = "-";
     private static volatile net.minecraft.client.CameraType cam440;
 
     private static void hold440(net.minecraft.server.level.ServerPlayer sp, ItemStack main) {
@@ -5204,52 +5206,63 @@ final class ClientSelfTest2 {
             ign451 = com.rtshop.arrow.EffectArrow.ignitedForTest;
             fiz451 = com.rtshop.arrow.EffectArrow.fizzledForTest;
             retry451 = false;
+            retries492 = 0;
             waitTicks(24);
         });
         // 모드팩처럼 서버 · 화면이 느리면 점화 소식이 늦게 닿음 — 닿을 때까지 10틱씩 더 기다림 (많아야 80틱)
         for (int i = 0; i < 8; i++) add(mc -> waitTicks(RocketClient.burnsForTest > burns440 ? 0 : 10));
         // 4.5.1: 모드팩 화면 시험에서 세 번 이어 점화를 못 봄 (4.5.0 · 4.5.1 다듬기) — 시험 세계는 보이는 거리 2 청크라, 30° 위로 쏜 로켓이 점화 (10틱 · 약 28칸 앞)
         // 전에 내가 보는 청크 밖으로 나가면 화면이 그 화살을 놓침 (서 있는 자리 · 방향에 따라). 그때의 서버 · 화면 셈을 적고, 못 봤으면 곧장 위로 한 발 더 (청크 밖으로 안 나감)
-        add(mc -> {
-            diag451 = "seen " + (RocketClient.seenForTest - seen451) + " · armed seen " + (RocketClient.armedSeenForTest - armed451)
-                    + " · server ignited " + (com.rtshop.arrow.EffectArrow.ignitedForTest - ign451) + " · fizzled " + (com.rtshop.arrow.EffectArrow.fizzledForTest - fiz451);
-            if (RocketClient.burnsForTest > burns440) return;
-            retry451 = true;
-            final net.minecraft.world.phys.Vec3 view492 = mc.player.getViewVector(1F);
-            onServer(mc, sp -> {
-                net.minecraft.server.level.ServerLevel sl = sp.serverLevel();
-                // 4.9.2: 모드팩 화면 시험에서 4.9.2 판에 두 번 이어 걸림 (cd504e5b — 첫째: 서버가 두 발 모두 점화 못 함 = 점화 (10틱) 전에 막힌 곳에 꽂힘,
-                // 둘째: 서버는 30° 로켓을 점화했으나 느린 화면이 불붙은 순간을 보기 전에 멀어져 꺼짐 · 곧장 위로 쏜 것은 점화 못 함). 로켓 코드는 그대로.
-                // → 다시 쏘는 한 발은 막히지 않은 쪽 (지금 보는 쪽 → 곧장 위 → 비스듬히 넷, 40칸을 미리 살핌) 으로, 느리게 (점화가 약 14칸 앞 — 느린 화면도 봄)
-                net.minecraft.world.phys.Vec3 eye = sp.getEyePosition(), up = null;
-                for (net.minecraft.world.phys.Vec3 d : List.of(view492, new net.minecraft.world.phys.Vec3(0.05, 1, 0), new net.minecraft.world.phys.Vec3(0.5, 1, 0),
-                        new net.minecraft.world.phys.Vec3(-0.5, 1, 0), new net.minecraft.world.phys.Vec3(0, 1, 0.5), new net.minecraft.world.phys.Vec3(0, 1, -0.5))) {
-                    net.minecraft.world.phys.Vec3 u = d.normalize();
-                    net.minecraft.world.phys.HitResult hit = sl.clip(new net.minecraft.world.level.ClipContext(eye.add(u.scale(2.0)), eye.add(u.scale(42.0)),
-                            net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, sp));
-                    if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS) {
-                        up = u;
-                        break;
+        // 4.9.2: 그래도 모드팩 화면 시험에서 걸림 (cd504e5b 두 번 · e3f443c8 한 번 — 로켓 코드는 그대로). 점검 수로 보면 ① 곧장 위가 막혀 점화 (10틱) 전에 꽂힘
+        // ② 보이는 거리 2 청크에서는 화면이 개체를 가로 16칸 안에서만 받음 — 비스듬히 날면 점화 전후에 금세 벗어남 ③ 느린 화면이 몇 초씩 멈추면 불붙은 짧은 때를 놓침.
+        // → 다시 쏘는 한 발은 가로로 거의 움직이지 않는 쪽 (곧장 위 → 아주 조금 비스듬히 넷 · 42칸이 막히지 않은 쪽) 으로 느리게 (0.8 — 약 10칸 위에서 점화, 3초 동안 타며 내 머리 위에 머묾),
+        //   그래도 못 봤으면 두 번까지 더 쏨.
+        for (int k = 0; k < 3; k++) {
+            final int round = k;
+            add(mc -> {
+                if (round == 0) diag451 = "seen " + (RocketClient.seenForTest - seen451) + " · armed seen " + (RocketClient.armedSeenForTest - armed451)
+                        + " · server ignited " + (com.rtshop.arrow.EffectArrow.ignitedForTest - ign451) + " · fizzled " + (com.rtshop.arrow.EffectArrow.fizzledForTest - fiz451);
+                if (RocketClient.burnsForTest > burns440) return;
+                retry451 = true;
+                retries492++;
+                onServer(mc, sp -> {
+                    net.minecraft.server.level.ServerLevel sl = sp.serverLevel();
+                    net.minecraft.world.phys.Vec3 eye = sp.getEyePosition(), up = null;
+                    for (net.minecraft.world.phys.Vec3 d : List.of(new net.minecraft.world.phys.Vec3(0, 1, 0), new net.minecraft.world.phys.Vec3(0.12, 1, 0),
+                            new net.minecraft.world.phys.Vec3(-0.12, 1, 0), new net.minecraft.world.phys.Vec3(0, 1, 0.12), new net.minecraft.world.phys.Vec3(0, 1, -0.12))) {
+                        net.minecraft.world.phys.Vec3 u = d.normalize();
+                        net.minecraft.world.phys.HitResult hit = sl.clip(new net.minecraft.world.level.ClipContext(eye.add(u.scale(1.5)), eye.add(u.scale(42.0)),
+                                net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, sp));
+                        if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS) {
+                            up = u;
+                            break;
+                        }
                     }
-                }
-                if (up == null) up = new net.minecraft.world.phys.Vec3(0.05, 1, 0).normalize();
-                net.minecraft.world.phys.Vec3 from = eye.add(up.scale(2.0));
-                com.rtshop.arrow.EffectArrow a = new com.rtshop.arrow.EffectArrow(sl, sp, com.rtshop.arrow.ArrowKind.ROCKET);
-                a.setPos(from.x, from.y, from.z);
-                a.setDeltaMovement(up.scale(1.2));
-                a.setCritArrow(true);
-                a.pickup = net.minecraft.world.entity.projectile.AbstractArrow.Pickup.CREATIVE_ONLY;
-                a.getPersistentData().putBoolean("rtshop_test_arrow", true);
-                sl.addFreshEntity(a);
+                    if (up == null) up = new net.minecraft.world.phys.Vec3(0, 1, 0);
+                    clearWay492 = up.y > 0.999 ? "up" : "slant";
+                    net.minecraft.world.phys.Vec3 from = eye.add(up.scale(1.5));
+                    com.rtshop.arrow.EffectArrow a = new com.rtshop.arrow.EffectArrow(sl, sp, com.rtshop.arrow.ArrowKind.ROCKET);
+                    a.setPos(from.x, from.y, from.z);
+                    a.setDeltaMovement(up.scale(0.8));
+                    a.setCritArrow(true);
+                    a.pickup = net.minecraft.world.entity.projectile.AbstractArrow.Pickup.CREATIVE_ONLY;
+                    a.getPersistentData().putBoolean("rtshop_test_arrow", true);
+                    sl.addFreshEntity(a);
+                });
+                waitTicks(24);
             });
-            waitTicks(24);
-        });
-        for (int i = 0; i < 16; i++) add(mc -> waitTicks(!retry451 || RocketClient.burnsForTest > burns440 ? 0 : 10));
+            for (int i = 0; i < 8; i++) add(mc -> waitTicks(!retry451 || RocketClient.burnsForTest > burns440 ? 0 : 10));
+        }
         add(mc -> {
             check("4.4.0 a fully drawn rocket arrow ignites on the screen too (its flight sound and trail start)", RocketClient.burnsForTest > burns440,
-                    (RocketClient.burnsForTest - burns440) + " · " + diag451 + (retry451 ? " · then again (clear way, slow): seen " + (RocketClient.seenForTest - seen451)
+                    (RocketClient.burnsForTest - burns440) + " · " + diag451 + (retry451 ? " · then again ×" + retries492 + " (" + clearWay492 + ", slow): seen " + (RocketClient.seenForTest - seen451)
                             + " · server ignited " + (com.rtshop.arrow.EffectArrow.ignitedForTest - ign451) + " · fizzled " + (com.rtshop.arrow.EffectArrow.fizzledForTest - fiz451) : ""));
             shot(mc, "440_rocket_mine");
+            onServer(mc, sp -> {   // 4.9.2: 위로 쏜 시험 로켓이 다 탄 뒤 떨어져 사람을 맞히지 않게 (머리 위 높이까지 찾아 치움 — 지뢰는 둠)
+                for (com.rtshop.arrow.EffectArrow e : sp.serverLevel().getEntitiesOfClass(com.rtshop.arrow.EffectArrow.class,
+                        sp.getBoundingBox().inflate(48).expandTowards(0, 420, 0),
+                        x -> x.kind() == com.rtshop.arrow.ArrowKind.ROCKET && x.getPersistentData().getBoolean("rtshop_test_arrow"))) e.discard();
+            });
             mc.player.setXRot(0F);
             mc.player.xRotO = 0F;
             // ⑤ 사람 몸에 꽂힌 효과 화살마다 그 화살 색 띠 (3인칭 앞에서)
