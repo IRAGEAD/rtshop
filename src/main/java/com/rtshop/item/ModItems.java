@@ -128,6 +128,8 @@ public final class ModItems {
     /** 4.5.0 (5단계 이야기): 주인공이 목에 건 나무 패 (낚싯바늘과 물결 무늬) · 소금 곶 고아원 원장의 편지 묶음 (읽을거리). */
     public static final RegistryObject<Item> WOODEN_TOKEN = story("wooden_token", 1, net.minecraft.world.item.Rarity.UNCOMMON, false, 2);
     public static final RegistryObject<Item> MATRON_LETTER = story("matron_letter", 1, net.minecraft.world.item.Rarity.UNCOMMON, false, 2);
+    /** 4.8.0 (5단계 이야기 · 4장): 다리 끝에서 장로가 건넨 곶의 마을 명부의 끝 장 — 「갓난아이 하나. 곶 끝 집.」 (읽을거리). */
+    public static final RegistryObject<Item> NAMELESS_LIST = story("nameless_list", 1, net.minecraft.world.item.Rarity.RARE, false, 2);
     /** 4.5.0 습격 전리품 상자 (기습 습격 1 ~ 3위 — world/AmbushChestItem). */
     public static final RegistryObject<Item> AMBUSH_CHEST = ITEMS.register("ambush_chest",
             () -> new com.rtshop.world.AmbushChestItem(new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.RARE)));

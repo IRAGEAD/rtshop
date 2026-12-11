@@ -171,7 +171,8 @@ final class Test460 {
         List<String> oldKeys = new ArrayList<>();
         for (String k : QuestManager.S6_OLD.get("story_2_06a")) {
             String[] parts = k.split("\\|", -1);
-            if (QuestDef.modOk(parts[2])) oldKeys.add(parts[0] + "|" + parts[1]);
+            // 4.8.0: 조사 목표는 「id@구조물」 에서 id 만 (QuestManager.objectiveKey) — 이미 본 흔적은 본 채로 남는다
+            if (QuestDef.modOk(parts[2])) oldKeys.add(parts[0] + "|" + (parts[0].equals("INSPECT") && parts[1].indexOf('@') > 0 ? parts[1].substring(0, parts[1].indexOf('@')) : parts[1]));
         }
         int[] old = new int[oldKeys.size()];
         java.util.Arrays.fill(old, 1);

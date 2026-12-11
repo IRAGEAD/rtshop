@@ -3107,5 +3107,9 @@
   "rtshop.auction.note_line_outbid": "%1$s · %2$s G (%3$s)",
   "rtshop.auction.note_line_won": "%1$s · %2$s G",
   "rtshop.auction.note_line_sold": "%1$s · you get %4$s G (%3$s%% fee)",
-  "rtshop.auction.note_line_expired": "%1$s · back to your claim box"
+  "rtshop.auction.note_line_expired": "%1$s · back to your claim box",
+  "item.rtshop.nameless_list": "The Last Page of the Nameless Roll",
+  "item.rtshop.nameless_list.desc1": "The last page torn from the cape village's roll. Every name has burned out of the paper, letter-shaped.",
+  "item.rtshop.nameless_list.desc2": "The last line: 'One infant. The house at the cape's end.' A fish hook and a wave in the margin.",
+  "item.rtshop.nameless_list.guide": "No quest takes this; keep it with you. The empty line is still empty."
 }

@@ -160,6 +160,20 @@ def matron_letter():
     return im
 
 
+def nameless_list():
+    """4.8.0: 이름 없는 명단의 끝 장 — 그을린 가장자리 · 이름 자리마다 탄 구멍 · 맨 끝 줄 여백의 낚싯바늘과 물결."""
+    im = img(); d = ImageDraw.Draw(im)
+    d.polygon([(2, 2), (13, 1), (14, 12), (11, 14), (3, 14)], fill=(232, 220, 190, 255), outline=(110, 84, 50, 255))   # 찢긴 종이
+    d.line([(11, 14), (14, 12)], fill=(60, 40, 24, 255)); d.point([(12, 13), (13, 12), (13, 11)], fill=(90, 60, 34, 255))  # 그을린 귀퉁이
+    for y in (4, 7, 10):
+        d.line([(4, y), (11, y)], fill=(176, 160, 128, 255))                       # 줄
+        d.rectangle([5, y - 1, 8, y], fill=(70, 50, 34, 255))                       # 탄 이름 자리
+        d.point((10, y - 1), fill=(120, 100, 80, 255))                              # 여백의 집안 표시
+    d.point([(10, 12), (10, 11)], fill=(60, 40, 24, 255)); d.point((9, 12), fill=(60, 40, 24, 255))   # 맨 끝 줄: 낚싯바늘
+    d.point([(4, 12), (5, 11), (6, 12), (7, 11)], fill=(90, 120, 150, 255))                         # 물결
+    return im
+
+
 def ambush_chest():
     """4.5.0: 습격 전리품 상자 — 나무 상자 · 잿빛 쇠띠 · 금빛 자물쇠 · 붉은 천 (잿빛 무리의 깃발 조각)."""
     im = img(); d = ImageDraw.Draw(im)
@@ -178,6 +192,7 @@ if __name__ == '__main__':
     for n, f in [('mother_journal', journal), ('grey_coin', coin), ('old_expedition_map', old_map), ('expedition_tag', tag),
                  ('broken_sun_mask', mask), ('crew_name_tag', name_tag), ('frozen_logbook', frozen_log), ('survey_compass', compass),
                  ('grey_ash', ash), ('memory_shard', memory), ('chronicle_last_page', last_page), ('weapon_manual', weapon_manual),
-                 ('wooden_token', wooden_token), ('matron_letter', matron_letter), ('ambush_chest', ambush_chest)]:
+                 ('wooden_token', wooden_token), ('matron_letter', matron_letter), ('ambush_chest', ambush_chest),
+                 ('nameless_list', nameless_list)]:
         save(n, f())
     print('ok')

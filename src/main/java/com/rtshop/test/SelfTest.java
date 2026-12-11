@@ -1952,6 +1952,11 @@ public final class SelfTest {
         } catch (Throwable t) {
             crash("4.7.0", t);
         }
+        try {
+            Test480.run(server, level);
+        } catch (Throwable t) {
+            crash("4.8.0", t);
+        }
         com.rtshop.farm.Farmland.exemptForTest = false;
         com.rtshop.land.PlotManager.oldRulesForTest = false;
         try {
@@ -6061,13 +6066,14 @@ public final class SelfTest {
         QuestManager.forceComplete(a, "story_4_02");
         QuestManager.forceComplete(a, "story_4_14");
         QuestManager.migrateStory10(a);
-        boolean filled = QuestManager.isCompleted(a, "story_4_01a") && QuestManager.isCompleted(a, "story_4_05a") && QuestManager.isCompleted(a, "story_4_13a")
-                && QuestManager.hasFlag(a, "clue_211th") && !QuestManager.isCompleted(a, "story_4_14a") && !QuestManager.isCompleted(a, "story_4_17a") && QuestManager.hasFlag(a, "story_v10");
-        QuestDef scale = l.quests.get("story_4_23a"), pegs = l.quests.get("story_4_02a");   // 3.91: 저울의 섬은 4장에서 '읽으러' 간다 (싸움은 3장 끝)
+        // 4.8.0: 덧붙인 걸음들은 앞 퀘스트에 합쳐졌다 (4_01a → 4_01, 4_02a → 4_02, 4_13a → 4_13 …) — 끼워 넣은 걸음 (4_05a · 4_10a · 4_14a) 은 남음
+        boolean filled = QuestManager.isCompleted(a, "story_4_05a") && QuestManager.isCompleted(a, "story_4_10a") && QuestManager.isCompleted(a, "story_4_13")
+                && QuestManager.hasFlag(a, "clue_211th") && !QuestManager.isCompleted(a, "story_4_14a") && !QuestManager.isCompleted(a, "story_4_17") && QuestManager.hasFlag(a, "story_v10");
+        QuestDef scale = l.quests.get("story_4_23a"), pegs = l.quests.get("story_4_02");   // 3.91: 저울의 섬은 4장에서 '읽으러' 간다 (싸움은 3장 끝)
         boolean ch4more = scale != null && !l.quests.containsKey("story_4_23c") && scale.objectives.stream().noneMatch(o -> o.type == QuestDef.Type.KILL && o.target.equals("fdbosses:geburah"))
                 && scale.rewardFlags.contains("ch4_court_closed") && l.quests.get("story_4_23d").requires.contains("story_4_23a") && pegs != null && pegs.companion != null && l.quests.get("story_4_24").requires.contains("story_4_23e")
-                && l.quests.get("story_4_28").requires.contains("story_4_27a") && l.quests.get("story_4_03").requires.contains("story_4_02a")
-                && l.quests.values().stream().filter(x -> x.id.startsWith("story_4_")).count() >= 48
+                && l.quests.get("story_4_28").requires.contains("story_4_27") && l.quests.get("story_4_03").requires.contains("story_4_02")
+                && l.quests.values().stream().filter(x -> x.id.startsWith("story_4_")).count() == 36
                 && l.quests.values().stream().filter(x -> x.companion != null).noneMatch(x -> x.companion.toString().contains("\".\""));
         check("chapter 4 has its added steps (pegs, canal, drawers, song, the court of the scale, the cells) and steps slipped in behind a player count as walked",
                 filled && ch4more, filled + "/" + ch4more);

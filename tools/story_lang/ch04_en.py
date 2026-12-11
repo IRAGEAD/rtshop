@@ -225,3 +225,79 @@ EN["story_4_23a"] = ("The Island of the Scale",
 _sub("story_4_23", 3, "The Island of the Scale is not far. It was built apart from the citadel, so that judgment would not look at the kings' faces. If you want the answer, go.",
      "The Island of the Scale is a place you know. The court where you closed the captain's trial. It was built apart from the citadel, so that judgment would not look at the kings' faces. You could not read the foot of the wall then, I hear. Now that the scale has stopped, it will read. If you want the answer, go.")
 _sub("story_4_23d", 1, "…You closed it. I heard it from here. The pans settling. Isabel asked me", "…You read it. The foot of the wall. Isabel asked me")
+
+# ---- 4.8.0 (5단계 이야기 · 4장을 주인공 중심으로 다시 씀): 합친 퀘스트 15 는 빠지고, 합친 쪽 · 새로 쓴 쪽의 받을 때 · 진행 · 끝낼 때를 다시 옮김
+#      (합친 쪽의 끝낼 때는 합쳐진 뒤 퀘스트의 것을 그대로 — 아래 _take 가 지우기 전에 옮겨 둔다)
+def _take(qid, idx):
+    return EN[qid][idx]
+
+
+EN.update({
+"story_4_01": (EN["story_4_01"][0], EN["story_4_01"][1],
+ "Hear Elder Erwin out, lay the two maps over each other with Isabel in the archive, then look at Bram the smith's ledger and bring him 16 coal and 4 iron ingots.",
+ _take("story_4_01b", 3)),
+"story_4_02": (EN["story_4_02"][0], EN["story_4_02"][1],
+ "Find the Soul Forge in hell, examine the door with Bram and put 2 ignited revenants to rest, then hang the hammers left where they fell back on their pegs. (Three rows)",
+ _take("story_4_02a", 3)),
+"story_4_04": (EN["story_4_04"][0], EN["story_4_04"][1],
+ "Examine the order sheet under the anvil in the Soul Forge and put 2 ignited berserkers to rest, then knock on the inner door, hear the answer, and tell Elder Erwin.",
+ _take("story_4_04a", 3)),
+"story_4_06": (EN["story_4_06"][0], EN["story_4_06"][1],
+ "Examine the portraits of the past Elders with Archivist Isabel, then ask Morris the guide and Haru the town clerk about the 'far branch'.",
+ _take("story_4_06a", 3)),
+"story_4_07": (EN["story_4_07"][0], EN["story_4_07"][1],
+ "Find the Cursed Pyramid in the desert, examine the dry basin and the fallen garden keeper with Isabel and put 4 koboletons to rest, then clear the sand from the three canal markers and join the broken canal.",
+ _take("story_4_07a", 3)),
+"story_4_09": (EN["story_4_09"][0],
+ EN["story_4_09"][1].replace("…Hurry. That child doesn't know how to fight with a pen.",
+                             "…Hurry. That child doesn't know how to fight with a pen. When you find her, don't leave her to walk alone. Bring her out. The sand is still running."),
+ "In the Cursed Pyramid, follow Isabel's voice to where she is trapped, put the kobolediator in the way to rest, then lead Isabel out of the pyramid. (40 blocks from where you find her)",
+ "(Outside the pyramid, in the shade of a dune. Isabel brushes off the sand and laughs. Her hands are shaking.) "
+ + EN["story_4_09"][3].replace("(Isabel brushes off the sand and laughs. Her hands are shaking.) ", "")
+ + " …The Elder was waiting outside the pyramid. When he saw me, he brushed the sand out of my hair with his gloved hand. Like when I was seven."),
+"story_4_10a": (EN["story_4_10a"][0], EN["story_4_10a"][1],
+ "Examine the king's seat in the Cursed Pyramid's garden and pour water into the dry fountain, then come back to the village and plant the garden's seed in Morris the guide's plot. (1 water bucket)",
+ _take("story_4_10b", 3)),
+"story_4_12": (EN["story_4_12"][0], EN["story_4_12"][1],
+ "Find the Ancient Factory, examine the great clock with Erwin and stop 3 watchers, then go through the drawers of questions in order.",
+ _take("story_4_12a", 3)),
+"story_4_13": (EN["story_4_13"][0],
+ EN["story_4_13"][1].replace("You strike it from behind while it does. …An old man playing bait. What next.",
+                             "Get me to the machine room. Strike it from behind after that. …An old man playing bait. What next."),
+ "Bring a clock and 8 redstone dust and pull the stake from the great clock, then guard Erwin as the Prowler hunts him and get him to the machine room (40 blocks from the stake), and gather the answers spilled on the floor in three places.",
+ _take("story_4_13a", 3)),
+"story_4_14a": (EN["story_4_14a"][0], EN["story_4_14a"][1],
+ "Read the Harbinger's printout with Archivist Isabel, then hear Captain Roran out.",
+ _take("story_4_15", 3)),
+"story_4_15": ("The Jar Without an Owner",
+ "Surveyor, Lea has borrowed the archive workbench. Three days now. She's piecing shards together. She says she has been gathering them ever since those first trail ruins. A whole sack. She's run out of glue, and if you have slime balls she'd like two. She asked me with the face of someone who hates nothing more than asking me. …Nico's already there. Watching, he says.",
+ "Take 2 slime balls to the archive workbench and fix the last shard onto the jar Lea has pieced together.",
+ "Lea shut the door behind her. She left the jar. …Surveyor. The village on the mural. The one I wrote 'Who lived here?' under when I was six. The Elder told me not to wipe it off. Asking is an archivist's work, he said. The answer was here. It's you. (Her hand with the pen has stopped.) May I write it down? I won't, not yet. Not until you say I may."),
+"story_4_17": (EN["story_4_17"][0], EN["story_4_17"][1],
+ "Find the Sunken City, examine the stone of the song with Oscar and fight off 4 deeplings, then look round the priests' rooms in order.",
+ _take("story_4_17a", 3)),
+"story_4_18": (EN["story_4_18"][0], EN["story_4_18"][1],
+ "Fight off 2 deepling brutes and 2 deepling warlocks in the Sunken City, then carry the song on from the three sound stones in turn.",
+ _take("story_4_18a", 3).replace("The priest says our singing is a 'dialect'. It's quiet because it's listening to something strange.",
+                                  "The priest says your singing is a 'dialect'. It's quiet because it's listening to an ending it has never heard.")),
+"story_4_21": (EN["story_4_21"][0], EN["story_4_21"][1],
+ "Find the Ruined Citadel in the End, examine the seven thrones with Erwin and fight off 4 endermapteras, then break the wax seals in Belas's niche in order.",
+ _take("story_4_21a", 3)),
+"story_4_23a": (EN["story_4_23a"][0], EN["story_4_23a"][1],
+ "Find the Island of the Scale in the void again and hear Lea read out the stone of charges, then examine the foot of the wall of judgments and the stilled scale with Isabel. (Throwing the Eye of Geburah shows the way.)",
+ EN["story_4_23a"][3]),
+"story_4_24": (EN["story_4_24"][0], EN["story_4_24"][1],
+ "Find the Frosted Prison, examine the cells and put 4 draugr and 1 elite draugr to rest, then melt the ice of three cells with torches. (3 torches)",
+ _take("story_4_24a", 3)),
+"story_4_25": (EN["story_4_25"][0], EN["story_4_25"][1],
+ "Put the crowned draugr and the aptrgangr of the Frosted Prison to rest, then set the crown upright before the tomb door.",
+ _take("story_4_25a", 3)),
+"story_4_28": (EN["story_4_28"][0], _take("story_4_27a", 1),
+ "Count what you have gathered with Captain Roran and Archivist Isabel, then go to Elder Erwin with Isabel.",
+ EN["story_4_28"][3]),
+})
+for _k in ("story_4_01a", "story_4_01b", "story_4_02a", "story_4_04a", "story_4_06a", "story_4_07a", "story_4_10b", "story_4_12a", "story_4_13a",
+           "story_4_17a", "story_4_18a", "story_4_21a", "story_4_24a", "story_4_25a", "story_4_27a"):
+    del EN[_k]
+assert "dialect'. It's quiet because it's listening to an ending" in EN["story_4_18"][3] and "Get me to the machine room" in EN["story_4_13"][1]
+assert "Bring her out" in EN["story_4_09"][1] and "gloved hand" in EN["story_4_09"][3]

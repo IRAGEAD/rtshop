@@ -151,7 +151,7 @@ public final class StockConfig {
         c.news.add(new News("story_3_38", "fish", 0.08, "얼어붙은 바다가 풀렸다 — 다시 던지는 그물", "The frozen sea has thawed — nets go out again"));
         c.news.add(new News("story_4_02", "survey", -0.05, "첫 봉인이 깨어났다", "The first seal has woken"));
         c.news.add(new News("story_4_05", "smith", 0.05, "식은 화로에 다시 불이 들어왔다", "The cold forge burns again"));
-        c.news.add(new News("story_4_10b", "farm", 0.05, "문 안의 정원에서 씨앗 한 알을 가져왔다", "A seed from the garden behind the gate"));
+        c.news.add(new News("story_4_10a", "farm", 0.05, "문 안의 정원에서 씨앗 한 알을 가져왔다", "A seed from the garden behind the gate"));
         c.news.add(new News("story_5_08", "survey", 0.08, "화염의 군주가 쓰러졌다", "The Flame Lord has fallen"));
         c.news.add(new News("story_5_08", "land", 0.04, "화염의 군주가 쓰러져 땅값이 오른다", "With the Flame Lord gone, land is in demand"));
         c.news.add(new News("story_5_12", "fish", 0.03, "폭풍이 그친 부두", "The storm has passed over the pier"));
@@ -326,6 +326,7 @@ public final class StockConfig {
                 JsonObject n = e.getAsJsonObject();
                 News x = new News();
                 x.quest = n.has("quest") ? n.get("quest").getAsString() : "";
+                x.quest = com.rtshop.quest.QuestManager.mergedInto(x.quest);   // 4.8.0: 합쳐져 없어진 4장 퀘스트 (4_10b → 4_10a)
                 x.union = n.has("union") ? n.get("union").getAsString() : "";
                 x.change = n.has("change") ? clamp(n.get("change").getAsDouble(), -0.5, 0.5) : 0;
                 x.text = n.has("text") ? n.get("text").getAsString() : "";

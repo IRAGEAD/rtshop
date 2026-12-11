@@ -248,7 +248,8 @@ final class Test470 {
         List<String> keys = new ArrayList<>();
         for (String k : QuestManager.S7_OLD.get(qid)) {
             String[] parts = k.split("\\|", -1);
-            if (QuestDef.modOk(parts[2])) keys.add(parts[0] + "|" + parts[1]);
+            // 4.8.0: 조사 목표는 「id@구조물」 에서 id 만 (QuestManager.objectiveKey) — 이미 본 흔적은 본 채로 남는다
+            if (QuestDef.modOk(parts[2])) keys.add(parts[0] + "|" + (parts[0].equals("INSPECT") && parts[1].indexOf('@') > 0 ? parts[1].substring(0, parts[1].indexOf('@')) : parts[1]));
         }
         return keys;
     }

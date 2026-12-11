@@ -976,20 +976,20 @@ public final class QuestManager {
             List<String> oldKeys = new ArrayList<>();
             for (String k : was) {
                 String[] parts = k.split("\\|", -1);
-                if (parts.length >= 3 && QuestDef.modOk(parts[2])) oldKeys.add(parts[0] + "|" + parts[1]);
+                if (parts.length >= 3 && QuestDef.modOk(parts[2])) oldKeys.add(objectiveKey(parts[0], parts[1]));   // 4.8.0: 조사 목표는 id 만
             }
             String from = S6_FROM.get(q.id);
             java.util.Set<String> carried = new java.util.HashSet<>();
             if (from != null && pr.completed.contains(from)) {
                 for (String k : S6_FROM_KEYS.get(from)) {
                     String[] parts = k.split("\\|", -1);
-                    carried.add(parts[0] + "|" + parts[1]);
+                    carried.add(objectiveKey(parts[0], parts[1]));
                 }
             }
             int[] fresh = new int[q.objectives.size()];
             for (int j = 0; j < q.objectives.size(); j++) {
                 QuestDef.Objective ob = q.objectives.get(j);
-                String key = ob.type.name() + "|" + ob.target;
+                String key = objectiveKey(ob.type.name(), ob.target);
                 int i = oldKeys.indexOf(key);
                 if (i >= 0 && i < old.length) fresh[j] = old[i];
                 if (carried.contains(key) && ob.type != QuestDef.Type.DELIVER) fresh[j] = Math.max(fresh[j], ob.count);
@@ -1050,24 +1050,124 @@ public final class QuestManager {
                 }
                 continue;
             }
-            List<String> oldKeys = new ArrayList<>();
-            for (String k : was) {
-                String[] parts = k.split("\\|", -1);
-                if (parts.length >= 3 && QuestDef.modOk(parts[2])) oldKeys.add(parts[0] + "|" + parts[1]);
-            }
-            int[] fresh = new int[q.objectives.size()];
-            for (int j = 0; j < q.objectives.size(); j++) {
-                QuestDef.Objective ob = q.objectives.get(j);
-                int i = oldKeys.indexOf(ob.type.name() + "|" + ob.target);
-                if (i >= 0 && i < old.length) fresh[j] = old[i];
-            }
-            e.setValue(fresh);
+            e.setValue(remapProgress(q, old, was));   // 4.8.0: 조사 목표 (id@구조물) 도 맞춘다 — 전에는 @ 뒤까지 비교해서 본 흔적이 다시 나왔다
             n++;
         }
         if (pr.completed.contains("story_3_23") && !pr.completed.contains("story_3_24") && !pr.completed.contains("story_3_25")) n += giveOnce(p, "fdbosses:eye_of_malkuth");
         if (pr.completed.contains("story_3_25") && !pr.completed.contains("story_3_27") && !pr.completed.contains("story_3_33a")) n += giveOnce(p, "fdbosses:eye_of_geburah");
         if (pr.completed.contains("story_3_36") && !pr.completed.contains("story_3_37") && pr.flags.add("clue_mirror_maker")) n++;
         pr.flags.add("story_v15");
+        QuestData.get(p.server).dirty();
+        return n > 0;
+    }
+
+    /** 4.8.0 (5단계 이야기 · 4장): 다른 퀘스트에 합쳐져 없어진 4장 퀘스트 15개 (docs/story_s5_ch4_plan.md) → 합쳐 들어간 퀘스트. */
+    public static final Map<String, String> S8_MERGED = Map.ofEntries(
+            Map.entry("story_4_01a", "story_4_01"), Map.entry("story_4_01b", "story_4_01"), Map.entry("story_4_02a", "story_4_02"),
+            Map.entry("story_4_04a", "story_4_04"), Map.entry("story_4_06a", "story_4_06"), Map.entry("story_4_07a", "story_4_07"),
+            Map.entry("story_4_10b", "story_4_10a"), Map.entry("story_4_12a", "story_4_12"), Map.entry("story_4_13a", "story_4_13"),
+            Map.entry("story_4_17a", "story_4_17"), Map.entry("story_4_18a", "story_4_18"), Map.entry("story_4_21a", "story_4_21"),
+            Map.entry("story_4_24a", "story_4_24"), Map.entry("story_4_25a", "story_4_25"), Map.entry("story_4_27a", "story_4_28"));
+    /** 4.8.0: 목표가 바뀐 4장 퀘스트의 옛 목표 (종류|대상|모드 — 그때의 story.json). 하던 진행은 같은 목표끼리 옮기고, 새 목표는 0 부터. */
+    public static final Map<String, List<String>> S8_OLD = Map.ofEntries(
+            Map.entry("story_4_01", List.of("TALK|quest_order_elder|")),
+            Map.entry("story_4_02", List.of("STRUCTURE|cataclysm:soul_black_smith|cataclysm", "INSPECT|c4_bar@cataclysm:soul_black_smith|cataclysm", "KILL|cataclysm:ignited_revenant|cataclysm", "DIMENSION|minecraft:the_nether|", "KILL|minecraft:wither_skeleton|!cataclysm")),
+            Map.entry("story_4_04", List.of("STRUCTURE|cataclysm:soul_black_smith|cataclysm", "INSPECT|c4_order@cataclysm:soul_black_smith|cataclysm", "KILL|cataclysm:ignited_berserker|cataclysm", "KILL|minecraft:blaze|!cataclysm")),
+            Map.entry("story_4_06", List.of("INSPECT|c4_portraits|")),
+            Map.entry("story_4_07", List.of("STRUCTURE|cataclysm:cursed_pyramid|cataclysm", "INSPECT|c4_basin@cataclysm:cursed_pyramid|cataclysm", "KILL|cataclysm:koboleton|cataclysm", "STRUCTURE|minecraft:desert_pyramid|!cataclysm", "KILL|minecraft:husk|!cataclysm", "INSPECT|c4_yoke@cataclysm:cursed_pyramid|cataclysm")),
+            Map.entry("story_4_09", List.of("KILL|cataclysm:kobolediator|cataclysm", "KILL|minecraft:husk|!cataclysm")),
+            Map.entry("story_4_10a", List.of("INSPECT|c4_king@cataclysm:cursed_pyramid|cataclysm", "INSPECT|c4_fount@cataclysm:cursed_pyramid|cataclysm", "DELIVER|minecraft:water_bucket|!cataclysm")),
+            Map.entry("story_4_12", List.of("STRUCTURE|cataclysm:ancient_factory|cataclysm", "INSPECT|c4_clock@cataclysm:ancient_factory|cataclysm", "KILL|cataclysm:the_watcher|cataclysm", "STRUCTURE|minecraft:ancient_city|!cataclysm", "KILL|minecraft:iron_golem|!cataclysm")),
+            Map.entry("story_4_13", List.of("DELIVER|minecraft:clock|", "DELIVER|minecraft:redstone|", "INSPECT|c4_stake@cataclysm:ancient_factory|cataclysm", "KILL|cataclysm:the_prowler|cataclysm", "KILL|minecraft:iron_golem|!cataclysm")),
+            Map.entry("story_4_14a", List.of("TALK|quest_order_archivist|")),
+            Map.entry("story_4_15", List.of("TALK|quest_order_captain|")),
+            Map.entry("story_4_17", List.of("STRUCTURE|cataclysm:sunken_city|cataclysm", "INSPECT|c4_hymn@cataclysm:sunken_city|cataclysm", "KILL|cataclysm:deepling|cataclysm", "STRUCTURE|minecraft:monument|!cataclysm", "KILL|minecraft:guardian|!cataclysm")),
+            Map.entry("story_4_18", List.of("KILL|cataclysm:deepling_brute|cataclysm", "KILL|cataclysm:deepling_warlock|cataclysm", "KILL|minecraft:elder_guardian|!cataclysm")),
+            Map.entry("story_4_21", List.of("DIMENSION|minecraft:the_end|", "STRUCTURE|cataclysm:ruined_citadel|cataclysm", "INSPECT|c4_seven@cataclysm:ruined_citadel|cataclysm", "KILL|cataclysm:endermaptera|cataclysm", "KILL|minecraft:enderman|!cataclysm")),
+            Map.entry("story_4_23a", List.of("STRUCTURE|fdbosses:geburah_arena|fdbosses", "INSPECT|c4_court2@fdbosses:geburah_arena|fdbosses", "INSPECT|c4_court3@fdbosses:geburah_arena|fdbosses", "KILL|minecraft:shulker|!fdbosses")),
+            Map.entry("story_4_24", List.of("STRUCTURE|cataclysm:frosted_prison|cataclysm", "INSPECT|c4_cell@cataclysm:frosted_prison|cataclysm", "KILL|cataclysm:draugr|cataclysm", "KILL|cataclysm:elite_draugr|cataclysm", "STRUCTURE|minecraft:igloo|!cataclysm", "KILL|minecraft:stray|!cataclysm")),
+            Map.entry("story_4_25", List.of("KILL|cataclysm:royal_draugr|cataclysm", "KILL|cataclysm:aptrgangr|cataclysm", "KILL|minecraft:stray|!cataclysm")),
+            Map.entry("story_4_28", List.of("TALK|quest_order_elder|")));
+
+    /** 4.8.0: 합쳐져 없어진 퀘스트 ID 는 합쳐 들어간 퀘스트 ID 로 (설정에 남은 옛 ID — 조합 소식 등). 없어지지 않은 ID 는 그대로. */
+    public static String mergedInto(String id) {
+        return id == null ? null : S8_MERGED.getOrDefault(id, id);
+    }
+
+    /** 목표 열쇠 「종류|대상」 — 조사 목표의 대상은 「id@구조물」 에서 id 만 (QuestDef 가 읽을 때 @ 뒤를 떼어 at 에 넣는다). */
+    static String objectiveKey(String type, String target) {
+        String t = target == null ? "" : target.trim();
+        if ("INSPECT".equals(type) && t.indexOf('@') > 0) t = t.substring(0, t.indexOf('@')).trim();
+        return type + "|" + t;
+    }
+
+    /** 하던 진행 칸을 같은 목표끼리 옮긴다 (old = 그때의 목표 「종류|대상|모드」). 새 목표는 0 부터. */
+    static int[] remapProgress(QuestDef q, int[] old, List<String> was) {
+        List<String> oldKeys = new ArrayList<>();
+        for (String k : was) {
+            String[] parts = k.split("\\|", -1);
+            if (parts.length >= 3 && QuestDef.modOk(parts[2])) oldKeys.add(objectiveKey(parts[0], parts[1]));
+        }
+        int[] fresh = new int[q.objectives.size()];
+        for (int j = 0; j < q.objectives.size(); j++) {
+            QuestDef.Objective ob = q.objectives.get(j);
+            int i = oldKeys.indexOf(objectiveKey(ob.type.name(), ob.target));
+            if (i >= 0 && i < old.length) fresh[j] = old[i];
+        }
+        return fresh;
+    }
+
+    /**
+     * 4.8.0 (5단계: 4장을 주인공 중심으로 다시 씀 — 51 → 36 퀘스트). 한 번만 (story_v16 표식).
+     * - 합쳐져 없어진 퀘스트를 하던 중이면 내려놓는다 (뒤의 걸음을 앞 퀘스트에 합쳤으니 앞 퀘스트는 이미 끝냈고 다음 퀘스트를 받으면 된다).
+     *   4_27a 만은 뒤 퀘스트 (4_28 장갑 아래) 의 앞머리가 되었다: 4_27a 를 끝내고 4_28 을 하던 사람은 앞머리의 두 대화 (로란 · 이사벨) 를 끝낸 것으로.
+     * - 하던 4장 퀘스트의 진행 칸은 같은 목표끼리 옮긴다 (S8_OLD — 4.7.0 과 달리 조사 목표도 맞춘다). 새 목표 (구출 · 호위 · 레아의 돌판 · 항아리) 는 0 부터.
+     *   4_15 는 ID 는 그대로 두고 내용이 바뀌었다 (로란의 이야기 → 「주인 없는 항아리」). 로란의 이야기는 4_14a 의 끝 장면이 되었다.
+     * - 합쳐진 뒤 퀘스트가 주던 표식은 앞 퀘스트를 이미 끝낸 사람에게: clue_211th (4_13a → 4_13) · clue_asked_scale (4_21a → 4_21).
+     * - 이미 지나온 새 장면의 표식과 물건: 4_15 를 끝냈으면 ch4_jar_mark (+ ch4_jar_missed — 항아리 이야기는 이사벨이 들려준다),
+     *   4_23a 를 끝냈으면 clue_cape_tablet, 4_23d 를 끝냈으면 ch4_nameless_list 와 「이름 없는 명단의 끝 장」.
+     * - 끝낸 4장은 그대로 (저울의 섬에서 레아에게 한 말 — 4_23a 의 새 선택 — 은 「고르지 않음」 으로 남는다).
+     */
+    public static boolean migrateStory16(ServerPlayer p) {
+        QuestData.Progress pr = prog(p);
+        if (pr.flags.contains("story_v16")) return false;
+        int n = 0;
+        boolean counted = pr.completed.contains("story_4_27a");
+        for (String id : S8_MERGED.keySet()) if (pr.active.remove(id) != null) n++;
+        for (Map.Entry<String, int[]> e : pr.active.entrySet()) {
+            QuestDef q = loaded.quests.get(e.getKey());
+            if (q == null || !q.id.startsWith("story_4_")) continue;
+            int[] old = e.getValue();
+            List<String> was = S8_OLD.get(q.id);
+            if (was == null) {
+                if (old.length != q.objectives.size()) {
+                    e.setValue(java.util.Arrays.copyOf(old, q.objectives.size()));
+                    n++;
+                }
+                continue;
+            }
+            int[] fresh = remapProgress(q, old, was);
+            if (q.id.equals("story_4_28") && counted) {
+                for (int j = 0; j < q.objectives.size(); j++) {
+                    QuestDef.Objective ob = q.objectives.get(j);
+                    if (ob.type == QuestDef.Type.TALK && !ob.target.equals("quest_order_elder")) fresh[j] = Math.max(fresh[j], ob.count);
+                }
+            }
+            e.setValue(fresh);
+            n++;
+        }
+        if (pr.completed.contains("story_4_13") && !pr.completed.contains("story_4_13a") && pr.flags.add("clue_211th")) n++;
+        if (pr.completed.contains("story_4_21") && !pr.completed.contains("story_4_21a") && pr.flags.add("clue_asked_scale")) n++;
+        if (pr.completed.contains("story_4_15")) {
+            if (pr.flags.add("ch4_jar_mark")) n++;
+            pr.flags.add("ch4_jar_missed");
+        }
+        if (pr.completed.contains("story_4_23a") && pr.flags.add("clue_cape_tablet")) n++;
+        if (pr.completed.contains("story_4_23d")) {
+            if (pr.flags.add("ch4_nameless_list")) n++;
+            n += giveOnce(p, "rtshop:nameless_list");
+        }
+        pr.flags.add("story_v16");
         QuestData.get(p.server).dirty();
         return n > 0;
     }
@@ -1297,6 +1397,7 @@ public final class QuestManager {
             migrateStory13(p);
             migrateStory14(p);
             migrateStory15(p);
+            migrateStory16(p);
         }
     }
 

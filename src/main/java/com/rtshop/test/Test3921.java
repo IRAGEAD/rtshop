@@ -336,7 +336,7 @@ final class Test3921 {
             QuestManager.forceCompleteChain(a, "story_1_16");
             boolean took = QuestManager.accept(a, "story_1_17", QuestManager.loaded().quests.get("story_1_17").giver);
             boolean led = took && QuestManager.questLeadsTo(a, "minecraft:fortress") && !QuestManager.questLeadsTo(a, "minecraft:stronghold");
-            // 모드팩에서: 4_02a 를 받은 사람은 영혼 대장간(네더라이트 괴수의 자리)에서 밀려나지 않는다 — 표식은 아직 없고, 싸울 수도 없다
+            // 모드팩에서: 4_03 (식은 화로 — 4.8.0 전에는 4_02a 망치걸이) 를 받은 사람은 영혼 대장간(네더라이트 괴수의 자리)에서 밀려나지 않는다 — 표식은 아직 없고, 싸울 수도 없다
             String detail = before + " " + took + " " + led;
             boolean ch4 = true;
             StorySeals.Seal mon = StorySeals.get().seals.get("netherite_monstrosity");
@@ -344,12 +344,12 @@ final class Test3921 {
                 QuestManager.reset(a);
                 com.rtshop.party.Party.clearForTest(a.server);
                 QuestManager.forceCompleteChain(a, "story_4_02");
-                boolean took4 = QuestManager.accept(a, "story_4_02a", QuestManager.loaded().quests.get("story_4_02a").giver);
+                boolean took4 = QuestManager.accept(a, "story_4_03", QuestManager.loaded().quests.get("story_4_03").giver);
                 ch4 = took4 && StorySeals.ledTo(a, mon) && !StorySeals.passes(a, mon) && !StorySeals.ledTo(a, StorySeals.get().seals.get("ignis"));
                 detail += " ch4 " + took4 + "/" + ch4;
             }
             QuestManager.reset(a);
-            check("3.92.1 R-1 a walk that only has things to do at a sealed place (no 'go there' goal, flag not yet given — chapter 4's 4_02a and the like) still counts as leading there, so the seal does not push the player out",
+            check("3.92.1 R-1 a walk that only has things to do at a sealed place (no 'go there' goal, flag not yet given — chapter 4's 4_03 and the like) still counts as leading there, so the seal does not push the player out",
                     before && led && ch4, detail);
         } finally {
             StorySeals.forceActiveForTest = force;
