@@ -50,7 +50,8 @@ public final class NpcLooks {
     public static final List<String> ALL = List.of("erwin", "isabel", "roran", "felix", "bram", "oscar", "haru", "morris", "lucky",
             "m_farmer", "m_food", "m_fish", "m_gear", "m_general", "m_land", "m_bank", "m_ticket", "m_raid",
             "leon", "bron", "garen", "lia", "elis", "garret", "theo", "adel", "raid_guide", "albert", "lorenzo", "eli", "erwin_bare",
-            "nico", "lea");   // 4.5.0 (5단계 이야기): 같은 배로 온 친구 니코 · 라이벌 레아
+            "nico", "lea",   // 4.5.0 (5단계 이야기): 같은 배로 온 친구 니코 · 라이벌 레아
+            "window_mother");   // 4.9.0 (종장): 곶의 밤에 함께 걷는 창 앞의 사람 (곶 끝 집의 아라 — 동행으로만)
     /** 3.77: 이야기에 따라 바뀌는 모습 (본래 모습 → {표식, 바뀐 모습}) — 배신 뒤 장갑을 벗은 장로 (맨손, 손등에 식은 획). */
     private static final Map<String, String[]> STORY_VARIANTS = Map.of("erwin", new String[]{"erwin_betrayal", "erwin_bare"});
     public static final String RAID_GUIDE_KEY = "raid_guide";
@@ -64,13 +65,16 @@ public final class NpcLooks {
     /** 사람마다 이미 알려 준 "엔티티 번호 → 모습". */
     private static final Map<UUID, Map<Integer, String>> SENT = new HashMap<>();
 
+    /** 4.9.0: 기본 모습 표 (설정 파일에 줄이 없는 이야기 인물의 모습을 찾을 때). */
+    private static final Map<String, String> DEFAULT_KEYS = defaults().looks;
+
     public static NpcLooks defaults() {
         NpcLooks n = new NpcLooks();
         String[][] d = {
                 {"quest_order_elder", "erwin"}, {"quest_order_archivist", "isabel"}, {"quest_order_captain", "roran"}, {"quest_felix", "felix"},
                 {"quest_bram", "bram"}, {"quest_oscar", "oscar"}, {"quest_guide", "morris"}, {"quest_bounty", "garret"}, {"quest_ranks", "theo"},
                 {"quest_titles", "adel"}, {"quest_sword_master", "leon"}, {"quest_war_chief", "bron"}, {"quest_shield_keeper", "garen"},
-                {"quest_hunter", "lia"}, {"quest_archmage", "elis"}, {"quest_nico", "nico"}, {"quest_lea", "lea"},
+                {"quest_hunter", "lia"}, {"quest_archmage", "elis"}, {"quest_nico", "nico"}, {"quest_lea", "lea"}, {"quest_window_mother", "window_mother"},
                 {"attendance", "haru"}, {"gacha", "lucky"}, {"bank", "m_bank"}, {"job", "albert"}, {RAID_GUIDE_KEY, "raid_guide"},
                 {"shop_farmer", "m_farmer"}, {"shop_food", "m_food"}, {"shop_restaurant", "lorenzo"}, {"shop_fisher", "oscar"},
                 {"shop_blacksmith*", "bram"}, {"shop_general*", "m_general"}, {"shop_land", "m_land"}, {"shop_castle_plots", "m_land"},
@@ -142,6 +146,10 @@ public final class NpcLooks {
         if (key == null || !n.enabled) return "";
         String exact = n.looks.get(key);
         if (exact != null) return ALL.contains(exact) ? exact : "";
+        // 4.9.0: 설정 파일이 만들어진 뒤에 생긴 이야기 인물 (니코 · 레아 · 창 앞의 사람) 은 파일에 줄이 없다 — 줄이 아예 없으면 기본 모습으로
+        //   (운영자가 주민 모습으로 바꾸려면 "" 로 적는다 — 그 줄은 위에서 그대로 따른다)
+        String dflt = DEFAULT_KEYS.get(key);
+        if (dflt != null && key.startsWith("quest_")) return ALL.contains(dflt) ? dflt : "";
         String best = "";
         int len = -1;
         for (Map.Entry<String, String> e : n.looks.entrySet()) {

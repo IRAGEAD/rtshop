@@ -655,7 +655,7 @@ public final class QuestManager {
             if (!pr.flags.contains(r[0])) continue;
             for (QuestDef q : loaded.quests.values()) {
                 for (int i = 1; i < r.length; i++) {
-                    if (q.id.startsWith(r[i]) && !pr.completed.contains(q.id)) {
+                    if (q.id.startsWith(r[i]) && !pr.completed.contains(q.id) && !S9_OPEN.contains(q.id)) {   // 4.9.0: 곶의 막은 열어 둔다
                         pr.completed.add(q.id);
                         pr.active.remove(q.id);
                         pr.flags.addAll(q.rewardFlags);
@@ -1091,7 +1091,9 @@ public final class QuestManager {
 
     /** 4.8.0: 합쳐져 없어진 퀘스트 ID 는 합쳐 들어간 퀘스트 ID 로 (설정에 남은 옛 ID — 조합 소식 등). 없어지지 않은 ID 는 그대로. */
     public static String mergedInto(String id) {
-        return id == null ? null : S8_MERGED.getOrDefault(id, id);
+        if (id == null) return null;
+        String m = S8_MERGED.getOrDefault(id, id);
+        return S9_MERGED.getOrDefault(m, m);   // 4.9.0: 종장에서 합쳐진 셋
     }
 
     /** 목표 열쇠 「종류|대상」 — 조사 목표의 대상은 「id@구조물」 에서 id 만 (QuestDef 가 읽을 때 @ 뒤를 떼어 at 에 넣는다). */
@@ -1172,6 +1174,66 @@ public final class QuestManager {
         return n > 0;
     }
 
+    /** 4.9.0 (5단계 이야기 · 종장): 다른 퀘스트에 합쳐져 없어진 종장 퀘스트 셋 (docs/story_s5_ch5_plan.md) → 합쳐 들어간 퀘스트. */
+    public static final Map<String, String> S9_MERGED = Map.of(
+            "story_5_05", "story_5_04", "story_5_07", "story_5_06", "story_5_09", "story_5_10");
+    /** 4.9.0: 목표가 바뀐 종장 퀘스트의 옛 목표 (종류|대상|모드 — 4.8.0 의 story.json). */
+    public static final Map<String, List<String>> S9_OLD = Map.ofEntries(
+            Map.entry("story_5_04", List.of("DIMENSION|minecraft:the_nether|", "INSPECT|c5_dot1@dim:minecraft:the_nether|", "INSPECT|c5_dot2@minecraft:fortress|",
+                    "KILL|cataclysm:ignited_revenant|cataclysm", "KILL|minecraft:wither_skeleton|!cataclysm")),
+            Map.entry("story_5_06", List.of("STRUCTURE|cataclysm:burning_arena|cataclysm", "STRUCTURE|minecraft:fortress|!cataclysm", "DELIVER|rtshop:frost_heart|")),
+            Map.entry("story_5_10", List.of("TALK|quest_order_elder|")));
+    /**
+     * 4.9.0: 종장 6막 「돌아온 곶」 — 종장을 이미 끝낸 사람에게도 끝낸 것으로 치지 않고 열어 두는 퀘스트 (창 앞의 어머니가 쉬려면 지나야 한다).
+     * 예전 판의 종장을 끝낸 사람을 옮기는 일 (migrateStory · migrateStory8) 도 이 넷은 건너뛴다.
+     */
+    public static final java.util.Set<String> S9_OPEN = java.util.Set.of("story_5_11a", "story_5_11b", "story_5_11c", "story_5_11d");
+
+    /**
+     * 4.9.0 (5단계: 종장을 주인공 중심으로 다시 씀 — 12 → 14 퀘스트). 한 번만 (story_v17 표식).
+     * - 합쳐져 없어진 퀘스트 (5_05 → 5_04 · 5_07 → 5_06 · 5_09 → 5_10) 를 하던 중이면 내려놓는다. 앞 퀘스트를 끝냈으니 다음 퀘스트를 받으면 된다.
+     *   5_09 (아르덴의 말) 만은 뒤 퀘스트 (5_10 셋째 줄) 의 앞머리가 되었다: 5_09 를 끝내고 5_10 을 하던 사람은 앞머리의 대화 (이사벨) 를 끝낸 것으로.
+     * - 하던 종장 퀘스트의 진행 칸은 같은 목표끼리 옮긴다 (S9_OLD). 새 목표 (방벽 밑의 재 · 결계에 대는 결정 · 광전사) 는 0 부터.
+     * - 새 구출 (5_08a 불 밖으로) 은 이그니스 (5_08) 를 이미 끝낸 사람에게 끝낸 것으로.
+     * - 곶의 막 넷 (S9_OPEN) 은 종장을 끝낸 사람에게도 열어 둔다 (끝낸 것으로 치지 않음).
+     */
+    public static boolean migrateStory17(ServerPlayer p) {
+        QuestData.Progress pr = prog(p);
+        if (pr.flags.contains("story_v17")) return false;
+        int n = 0;
+        boolean read509 = pr.completed.contains("story_5_09");
+        for (String id : S9_MERGED.keySet()) if (pr.active.remove(id) != null) n++;
+        for (Map.Entry<String, int[]> e : pr.active.entrySet()) {
+            QuestDef q = loaded.quests.get(e.getKey());
+            if (q == null || !q.id.startsWith("story_5_")) continue;
+            int[] old = e.getValue();
+            List<String> was = S9_OLD.get(q.id);
+            if (was == null) {
+                if (old.length != q.objectives.size()) {
+                    e.setValue(java.util.Arrays.copyOf(old, q.objectives.size()));
+                    n++;
+                }
+                continue;
+            }
+            int[] fresh = remapProgress(q, old, was);
+            if (q.id.equals("story_5_10") && read509) {
+                for (int j = 0; j < q.objectives.size(); j++) {
+                    QuestDef.Objective ob = q.objectives.get(j);
+                    if (ob.type == QuestDef.Type.TALK && ob.target.equals("quest_order_archivist")) fresh[j] = Math.max(fresh[j], ob.count);
+                }
+            }
+            e.setValue(fresh);
+            n++;
+        }
+        if (pr.completed.contains("story_5_08") && loaded.quests.containsKey("story_5_08a") && pr.completed.add("story_5_08a")) {
+            pr.active.remove("story_5_08a");
+            n++;
+        }
+        pr.flags.add("story_v17");
+        QuestData.get(p.server).dirty();
+        return n > 0;
+    }
+
     /** 이 아이템을 count 개 건넨다 (가방이 차면 발밑에). 건넸으면 1. */
     private static int giveStack(ServerPlayer p, String itemId, int count) {
         net.minecraft.world.item.Item item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation(itemId));
@@ -1248,7 +1310,7 @@ public final class QuestManager {
             for (String f : List.of("seal_ignis", "ignis_raid_story", "third_line_found", "fin_forgave", "fin_erased", "clue_gate_design", "clue_orel_chose")) pr.flags.remove(f);
         } else {
             for (QuestDef q : loaded.quests.values()) {
-                if (q.id.startsWith("story_5_") && !pr.completed.contains(q.id)) {
+                if (q.id.startsWith("story_5_") && !pr.completed.contains(q.id) && !S9_OPEN.contains(q.id)) {   // 4.9.0: 곶의 막은 열어 둔다
                     pr.completed.add(q.id);
                     pr.active.remove(q.id);
                     pr.flags.addAll(q.rewardFlags);
@@ -1398,6 +1460,7 @@ public final class QuestManager {
             migrateStory14(p);
             migrateStory15(p);
             migrateStory16(p);
+            migrateStory17(p);
         }
     }
 
@@ -2707,8 +2770,13 @@ public final class QuestManager {
         if (target.trim().equals("town")) return com.rtshop.rules.TownSpawn.inTown(p);   // 4.5.0: 마을 안 (식당 구석의 니코 같은 흔적)
         if (target.startsWith("dim:")) return p.level().dimension().location().toString().equals(target.substring(4).trim()); // 그 차원에 들어서면
         if (target.startsWith("biome:")) {   // 3.63: 그 생물 군계 안에 있으면 (구조물이 없는 곳의 흔적: 어두운 숲 등)
-            ResourceLocation biome = ResourceLocation.tryParse(target.substring(6).trim());
-            return biome != null && p.level().getBiome(p.blockPosition()).is(biome);
+            // 4.9.0: 쉼표로 여럿 = 그 가운데 하나 (종장의 곶: 돌 해안, 멀면 바닷가)
+            net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> here = p.level().getBiome(p.blockPosition());
+            for (String b : target.substring(6).split(",")) {
+                ResourceLocation biome = ResourceLocation.tryParse(b.trim());
+                if (biome != null && !b.isBlank() && here.is(biome)) return true;
+            }
+            return false;
         }
         QuestDef.Objective ob = new QuestDef.Objective();
         ob.type = QuestDef.Type.STRUCTURE;

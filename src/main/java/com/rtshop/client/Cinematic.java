@@ -57,6 +57,74 @@ public final class Cinematic {
         }
         tune = com.rtshop.story.Tunes.of(str("tune", ""));
         tuneIdx = 0;
+        weatherStart();
+    }
+
+    // ------------------------------------------------------------------ 4.9.0 장면의 날씨 ("weather": "storm_eye" — 그 사람의 화면에서만, 서버 날씨는 그대로)
+    /** 지금 장면이 바꿔 둔 날씨 (끝나면 처음 값으로 돌려놓는다). */
+    private static boolean weatherOn;
+    private static float savedRain, savedThunder;
+    private static int flashIdx;
+    /** 점검용: 폭풍의 눈 장면이 번개를 친 수 · 날씨를 돌려놓은 수. */
+    public static volatile int stormFlashesForTest, weatherRestoredForTest;
+    /** 폭풍이 몰려오는 동안 번개가 치는 때 (초). */
+    private static final float[] FLASH_AT = {0.9F, 2.3F, 3.6F, 4.4F};
+
+    private static void weatherStart() {
+        weatherStop();
+        if (!"storm_eye".equals(str("weather", ""))) return;
+        net.minecraft.client.multiplayer.ClientLevel lv = Minecraft.getInstance().level;
+        if (lv == null) return;
+        savedRain = lv.getRainLevel(1F);
+        savedThunder = lv.getThunderLevel(1F);
+        weatherOn = true;
+        flashIdx = 0;
+    }
+
+    /** 바꿔 둔 날씨를 처음 값으로 (장면이 끝났거나 다른 장면이 시작될 때). */
+    private static void weatherStop() {
+        if (!weatherOn) return;
+        weatherOn = false;
+        net.minecraft.client.multiplayer.ClientLevel lv = Minecraft.getInstance().level;
+        if (lv != null) {
+            lv.setRainLevel(savedRain);
+            lv.setThunderLevel(savedThunder);
+        }
+        weatherRestoredForTest++;
+    }
+
+    /**
+     * 매 그림마다: 폭풍의 눈 — 처음 45% 동안 비 · 천둥이 몰려오고 번개가 몇 번 친다. 그다음 1.5초 동안 잦아들어 눈 안은 고요하다 (별이 보이는 맑은 하늘).
+     * 끝나면 처음 날씨로 돌려놓는다.
+     */
+    static void weatherTick() {
+        if (!weatherOn) return;
+        net.minecraft.client.multiplayer.ClientLevel lv = Minecraft.getInstance().level;
+        if (lv == null || cur == null || !active()) {
+            weatherStop();
+            return;
+        }
+        float t = time(), eye = duration() * 0.45F;
+        float k = t < eye ? Math.min(1F, t / 1.2F) : Math.max(0F, 1F - (t - eye) / 1.5F);
+        lv.setRainLevel(Math.max(savedRain * (t < eye ? 1F : 0F), k));
+        lv.setThunderLevel(Math.max(savedThunder * (t < eye ? 1F : 0F), k));
+        while (flashIdx < FLASH_AT.length && t >= FLASH_AT[flashIdx]) {
+            if (FLASH_AT[flashIdx] < eye) {
+                lv.setSkyFlashTime(2);
+                stormFlashesForTest++;
+            }
+            flashIdx++;
+        }
+    }
+
+    /** 점검용: 지금 장면의 날씨를 그 시각까지 맞춘다. */
+    public static void weatherTickForTest() {
+        weatherTick();
+    }
+
+    /** 점검용: 장면이 바꿔 둔 날씨가 아직 살아 있는가. */
+    public static boolean weatherOnForTest() {
+        return weatherOn;
     }
 
     // ------------------------------------------------------------------ 4.6.0 장면의 가락 ("tune": 이름, "tuneAt": 시작 초 — 그 사람의 화면에서만 울린다)
@@ -114,6 +182,7 @@ public final class Cinematic {
     public static void stopForTest() {
         cur = null;
         BossCam.stop();
+        weatherStop();
     }
 
     public static String kindForTest() {
@@ -175,6 +244,7 @@ public final class Cinematic {
             play(next.toString());
         }
         if (active()) tuneTick();   // 4.6.0: 화면을 숨겨도 가락은 울린다
+        weatherTick();   // 4.9.0: 폭풍의 눈 (끝났으면 날씨를 돌려놓는다)
         if (!active() || mc.options.hideGui) {
             return;
         }

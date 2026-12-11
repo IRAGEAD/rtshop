@@ -130,6 +130,8 @@ public final class ModItems {
     public static final RegistryObject<Item> MATRON_LETTER = story("matron_letter", 1, net.minecraft.world.item.Rarity.UNCOMMON, false, 2);
     /** 4.8.0 (5단계 이야기 · 4장): 다리 끝에서 장로가 건넨 곶의 마을 명부의 끝 장 — 「갓난아이 하나. 곶 끝 집.」 (읽을거리). */
     public static final RegistryObject<Item> NAMELESS_LIST = story("nameless_list", 1, net.minecraft.world.item.Rarity.RARE, false, 2);
+    /** 4.9.0 (5단계 이야기 · 종장): 레아의 할아버지 게르트가 평생 봉한 채 지닌 편지 — 곶 끝 집의 아라가 「이 아이를 맞는 이에게」 쓴 것 (읽을거리, 이사벨이 옮겨 적은 것). */
+    public static final RegistryObject<Item> MOTHERS_LETTER = story("mothers_letter", 1, net.minecraft.world.item.Rarity.EPIC, false, 2);
     /** 4.5.0 습격 전리품 상자 (기습 습격 1 ~ 3위 — world/AmbushChestItem). */
     public static final RegistryObject<Item> AMBUSH_CHEST = ITEMS.register("ambush_chest",
             () -> new com.rtshop.world.AmbushChestItem(new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.RARE)));

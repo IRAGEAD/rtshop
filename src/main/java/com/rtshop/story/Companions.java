@@ -407,6 +407,12 @@ public final class Companions {
         return !any;
     }
 
+    /** 4.9.0 (종장 · 창 앞의 사람): companion.night = true 면 밤 (해 질 녘 ~ 동틀 녘, WindowFigure.nightTime) 에만 나타난다. 이미 나온 동행은 날이 밝아도 그대로. */
+    public static boolean nightOnly(QuestDef q) {
+        return q != null && q.companion != null && q.companion.has("night") && q.companion.get("night").isJsonPrimitive()
+                && q.companion.get("night").getAsBoolean();
+    }
+
     /** 4.6.0: 동행이 나타나는 자리 — "a|b" 는 그 가운데 한 곳 (모드가 없을 때 대신 가는 자리). 비어 있으면 어디서나. */
     public static boolean atAny(ServerPlayer p, String at) {
         if (at == null || at.isBlank()) return true;
@@ -506,6 +512,7 @@ public final class Companions {
             if (q.companion == null || of(p, q.id) != null) continue;
             if (!afterDone(p, q)) continue;   // 4.5.0: 갇힌 사람 · 치료할 사람은 그 흔적을 끝낸 뒤에 나타난다 (companion.after = 흔적 ID)
             if (!atAny(p, str(q.companion, "at", ""))) continue;
+            if (nightOnly(q) && !WindowFigure.nightTime(p.serverLevel())) continue;   // 4.9.0: 밤에만 나타나는 사람 (곶의 창 앞의 사람)
             if (com.rtshop.story.VoidGuard.guarded(p.serverLevel())) continue; // 기억의 문 안에는 따라 들어가지 않는다
             // 같은 사람이 이미 가까이에 서 있으면(다른 플레이어의 동행) 새로 부르지 않고 그 일행이 된다
             CompanionEntity there = nearby(p, str(q.companion, "npc", ""));

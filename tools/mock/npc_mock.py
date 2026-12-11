@@ -645,6 +645,45 @@ def lea():
     """라이벌 레아 — 고르신 시안."""
     return lea_a()
 
+# ---------------------------------------------------------------- 4.9.0 (종장 · 돌아온 곶): 창 앞의 사람 (곶 끝 집의 아라) — 6막의 동행
+def hollow_eyes(g, c, y=27):
+    """시든 얼굴: 흰자 없이 움푹한 눈 · 가는 입."""
+    g.box(-3, y, 3.5, -1, y + 1, 4.05, c, 0); g.box(1, y, 3.5, 3, y + 1, 4.05, c, 0)
+    g.box(-1.5, y - 2.2, 3.5, 1.5, y - 1.8, 4.05, sh(c, 1.3), 0)
+
+
+def mother_a():
+    """가 · 창 앞의 모습 그대로: 1장부터 창 앞에 서던 그 모습 (푸르스름한 시든 얼굴 · 바랜 회록색 웃옷 · 잿빛 바지 · 낡은 장화)."""
+    SK = (92, 132, 78)
+    g = new(); human(g, SK, (94, 98, 80), (74, 70, 64), (60, 50, 40), eye=(30, 40, 28))
+    hollow_eyes(g, (26, 36, 24)); hair(g, (60, 84, 52), 'short', 1)
+    g.box(-4.6, 12, -2.6, 4.6, 13, 2.6, (80, 84, 68))                                        # 해진 단
+    return g
+
+
+def mother_b():
+    """나 · 곶의 어부 아낙: 바랜 쪽빛 긴 옷 · 머릿수건 · 낡은 앞치마 (낚싯바늘과 물결 수) · 풀어 내린 긴 머리 · 시든 잿빛 얼굴."""
+    SK = (158, 168, 150); DRESS = (78, 88, 112); HAIR = (58, 60, 58)
+    g = new(); human(g, SK, DRESS, DRESS, (70, 58, 46), eye=(40, 46, 44))
+    skirt(g, DRESS, low=1, top=13); apron(g, (186, 176, 150), low=4, top=21)
+    g.box(-1.6, 9, 2.7, -.6, 11, 2.9, (70, 50, 30), 0); g.box(.2, 9.5, 2.7, 1.8, 10, 2.9, (90, 120, 150), 0)   # 앞치마의 낚싯바늘과 물결
+    hollow_eyes(g, (36, 42, 40)); hair(g, HAIR, 'long', 1); bandana(g, (150, 140, 120))
+    return g
+
+
+def mother_c():
+    """다 · 바랜 그림자: 나와 같은 차림을 잿빛 · 물빛으로만 (빛바랜 사진처럼 — 이름이 없는 사람)."""
+    SK = (178, 184, 188); DRESS = (118, 126, 138); HAIR = (94, 98, 106)
+    g = new(); human(g, SK, DRESS, DRESS, (96, 98, 104), eye=(64, 70, 80))
+    skirt(g, DRESS, low=1, top=13); apron(g, (192, 196, 200), low=4, top=21)
+    hollow_eyes(g, (62, 68, 78)); hair(g, HAIR, 'long', 1); bandana(g, (162, 166, 172))
+    return g
+
+
+def window_mother():
+    """창 앞의 사람 (곶 끝 집의 아라) — 고르신 시안 (4.9.0 기본: 나)."""
+    return mother_b()
+
 # ── 종이에 늘어놓기 ────────────────────────────────────────────────────
 CJK = '/usr/share/fonts/opentype/noto/NotoSansCJK-%s.ttc'
 def font(sz, bold=False): return ImageFont.truetype(CJK % ('Bold' if bold else 'Regular'), sz, index=1)

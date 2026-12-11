@@ -1,5 +1,5 @@
 {
- "version": 27,
+ "version": 28,
  "_help": "NPC 대화. npcs 의 키는 NPC 키(shop_상점ID, quest_NPCID, bank, job, attendance, gacha). greet: 인사 (조건이 맞는 것 중 마지막), chatter: 일상 이야기 (무작위 한 마디), topics: 이야기 주제 (need: flags·notFlags·quests·items 조건, 3.75 부터 met: 그 NPC 와 이야기한 뒤 · heard: terms 의 낱말을 들은 뒤). 문장은 \"이름: 대사\" 로 말하는 사람을 바꿀 수 있고, {\"ko\": \"...\", \"en\": \"...\"} 로 두 언어를 적을 수 있습니다. 직접 고쳤다면 \"edited\": true 로 두세요 (모드 업데이트 때 덮어쓰지 않습니다). absent: 이야기 속에서 그 사람이 자리를 비운 때 [{\"text\", \"need\"}] — 조건이 맞는 동안 그 사람의 화면에서 NPC 를 그리지 않고, 말을 걸면 그 글만 보인다 (\"stay\": true 면 보이되 그 한 마디만).",
  "edited": false,
  "terms": {
@@ -53,7 +53,7 @@
      },
      "need": {
       "quests": [
-       "story_5_09"
+       "story_5_08a"
       ],
       "notFlags": [
        "story_done"
@@ -358,6 +358,52 @@
        "erwin_betrayal"
       ]
      }
+    },
+    {
+     "id": "ch5_sea",
+     "title": {
+      "ko": "바다",
+      "en": "The sea"
+     },
+     "lines": [
+      {
+       "ko": "부두에서 바다를 봤네. 처음으로. 곶 쪽을. …눈이 부시더군. 천 년 동안 등지고 앉았던 게 무색하게.",
+       "en": "I looked at the sea from the pier. For the first time. Toward the cape. …It dazzled me. As if a thousand years of sitting with my back to it had been for nothing."
+      },
+      {
+       "ko": "그 여자 이름이 아라였다지. 적혀 있다니 됐네. 내가 할 말은 그것뿐일세. 다른 말은 할 자격이 없네.",
+       "en": "Her name was Ara, I hear. It is written down; that is enough. That is all I have to say. I have no right to say more."
+      }
+     ],
+     "need": {
+      "flags": [
+       "fin_forgave",
+       "ch5_cape_named"
+      ]
+     }
+    },
+    {
+     "id": "ch5_door",
+     "title": {
+      "ko": "문틈으로",
+      "en": "Through the door"
+     },
+     "lines": [
+      {
+       "ko": "(문틈으로) …마지막 장을 들었네. 물마루. 열두 집. 그 줄에서 숨을 쉴 수가 없었네.",
+       "en": "(Through the gap in the door) …I heard the last page. Mulmaru. Twelve houses. I could not breathe at that line."
+      },
+      {
+       "ko": "내 이름을 적지 않은 건 자네가 옳았네. 그 자리에 그 이름들이 있어야 했네.",
+       "en": "You were right not to write my name. Those names belonged in that place."
+      }
+     ],
+     "need": {
+      "flags": [
+       "fin_erased",
+       "ch5_cape_named"
+      ]
+     }
     }
    ],
    "hints": [
@@ -378,7 +424,7 @@
        "erwin_betrayal"
       ],
       "notQuests": [
-       "story_5_09"
+       "story_5_08a"
       ],
       "notFlags": [
        "story_done"
@@ -1344,6 +1390,94 @@
        "story_4_15"
       ]
      }
+    },
+    {
+     "id": "ch5_cape",
+     "title": {
+      "ko": "물마루",
+      "en": "Mulmaru"
+     },
+     "lines": [
+      {
+       "ko": "물마루. 곶의 말로 파도 꼭대기래요. 레아 씨가 알려 줬어요. 할아버지 명부 맨 뒷장에 곶의 말이 몇 개 적혀 있었대요.",
+       "en": "Mulmaru. In the cape's tongue it means the crest of a wave. Lea told me. A few words of the cape were written on the last page of her grandfather's roll."
+      },
+      {
+       "ko": "어머니 잉크는 다 썼어요. 아깝지 않아요. 마지막 한 방울까지 이름을 적었으니까요.",
+       "en": "My mother's ink is all used up. I don't mind. Every last drop went into names."
+      }
+     ],
+     "need": {
+      "flags": [
+       "ch5_cape_named"
+      ]
+     }
+    },
+    {
+     "id": "ch5_name_first",
+     "title": {
+      "ko": "너울",
+      "en": "Neoul"
+     },
+     "lines": [
+      {
+       "ko": "너울. 먼바다의 큰 물결이래요. 저는 아직 조사대원님이라고 불러요. 그 이름은… 불러도 될 때 알려 주세요. 그때부터 부를게요.",
+       "en": "Neoul. The great swell of the open sea, she said. I still call you Investigator. That name… tell me when I may use it. I'll start then."
+      },
+      {
+       "ko": "니코 씨는 벌써 부르더라고요. 세 번에 한 번쯤. 틀린 척하면서요.",
+       "en": "Nico already uses it. About one time in three. Pretending it's a slip."
+      }
+     ],
+     "need": {
+      "flags": [
+       "fin_name_first"
+      ]
+     }
+    },
+    {
+     "id": "ch5_name_given",
+     "title": {
+      "ko": "지금 이름",
+      "en": "The name you kept"
+     },
+     "lines": [
+      {
+       "ko": "명단에 지금 이름으로 적었죠. 원장님이 지어 주신 이름. 여기서 적어 준 이름. 조사대원님이 고른 거예요. 저는 그게 좋아요.",
+       "en": "You had the line written with the name you have now. The one the matron gave you. The one people here wrote down. You chose it. I like that."
+      },
+      {
+       "ko": "어머니의 편지에 적힌 이름은 편지에 그대로 있어요. 잃어버린 게 아니라, 거기 두기로 한 거예요.",
+       "en": "The name in your mother's letter is still in the letter. You didn't lose it. You chose to leave it there."
+      }
+     ],
+     "need": {
+      "flags": [
+       "fin_name_given"
+      ]
+     }
+    },
+    {
+     "id": "ch5_name_both",
+     "title": {
+      "ko": "두 이름",
+      "en": "Two names"
+     },
+     "lines": [
+      {
+       "ko": "너울. 지금은 {name}. 니코 씨가 그 사이에 쉼표를 찍을지 마침표를 찍을지 한참 고민했어요.",
+       "en": "Neoul. Now {name}. Nico agonised a long time over whether to put a comma or a full stop between them."
+      },
+      {
+       "ko": "결국 마침표로 했어요. 둘 다 끝까지 쓴 이름이라서요.",
+       "en": "In the end he went with a full stop. Because both are names written all the way to the end."
+      }
+     ],
+     "need": {
+      "flags": [
+       "fin_name_both"
+      ]
+     }
     }
    ],
    "hints": [
@@ -1802,6 +1936,28 @@
        "story_4_23a"
       ]
      }
+    },
+    {
+     "id": "ch5_count",
+     "title": {
+      "ko": "전원",
+      "en": "All present"
+     },
+     "lines": [
+      {
+       "ko": "전원. 스무 해 걸렸다. 다음에도 이 말을 할 거다. 그러니까 다치지 마라.",
+       "en": "All present. It took twenty years. I mean to say it again next time. So don't get hurt."
+      },
+      {
+       "ko": "니코 녀석이 이제 나보다 빨리 센다. …부두 끝에 하나 더 센 날이 있었지. 나는 못 봤다. 그래도 그 녀석이 셌으면 맞는 거다.",
+       "en": "That Nico counts faster than me now. …There was the day he counted one more at the end of the pier. I didn't see it. But if he counted it, it's right."
+      }
+     ],
+     "need": {
+      "quests": [
+       "story_5_12"
+      ]
+     }
     }
    ],
    "hints": [
@@ -2211,6 +2367,28 @@
       ],
       "quests": [
        "story_3_32"
+      ]
+     }
+    },
+    {
+     "id": "ch5_window",
+     "title": {
+      "ko": "창가의 노래",
+      "en": "The song at the window"
+     },
+     "lines": [
+      {
+       "ko": "어부 집 여자들은 창가에서 노래를 하오. 배가 들어올 때까지. 곶 사람들은 끝을 올렸다지. 그래야 배가 길을 안다고.",
+       "en": "Fishermen's wives sing at the window. Until the boats come in. Cape folk raised the last note, they say. So the boats would know the way."
+      },
+      {
+       "ko": "당신 어머니가 스무 해 동안 창 앞에 서 있었던 거요. 배가 들어올 때까지. …들어왔소. 늦었어도.",
+       "en": "Your mother stood at that window twenty years. Until the boat came in. …It came in. Late, but it came."
+      }
+     ],
+     "need": {
+      "flags": [
+       "ch5_cape_named"
       ]
      }
     }

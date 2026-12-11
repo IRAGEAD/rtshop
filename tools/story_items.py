@@ -174,6 +174,21 @@ def nameless_list():
     return im
 
 
+def mothers_letter():
+    """4.9.0: 봉한 편지 — 스무 해 묵어 누렇게 바랜 접힌 편지 · 반쯤 떼어 낸 잿빛 봉랍 (기사의 날개 봉인) · 모서리의 낚싯바늘과 물결."""
+    im = img(); d = ImageDraw.Draw(im)
+    d.rectangle([1, 5, 14, 13], fill=(214, 196, 150, 255), outline=(112, 90, 56, 255))      # 바랜 종이
+    d.line([(1, 5), (7, 9), (14, 5)], fill=(176, 154, 110, 255))                              # 접힌 금
+    d.line([(2, 12), (13, 12)], fill=(196, 176, 130, 255))
+    d.ellipse([6, 8, 10, 12], fill=(120, 126, 118, 255), outline=(70, 74, 68, 255))           # 잿빛 봉랍
+    d.line([(7, 9), (9, 11)], fill=(64, 66, 60, 255))                                         # 떼어 낸 금
+    d.point([(8, 9), (9, 9)], fill=(160, 166, 156, 255))                                      # 날개 봉인 자국
+    d.point([(3, 7), (3, 8)], fill=(70, 50, 30, 255)); d.point((2, 8), fill=(70, 50, 30, 255))   # 낚싯바늘
+    d.point([(11, 7), (12, 6), (13, 7)], fill=(90, 120, 150, 255))                            # 물결
+    d.line([(4, 3), (11, 3)], fill=(150, 130, 96, 255)); d.line([(4, 3), (4, 5)], fill=(150, 130, 96, 255))   # 묶었던 끈 자국
+    return im
+
+
 def ambush_chest():
     """4.5.0: 습격 전리품 상자 — 나무 상자 · 잿빛 쇠띠 · 금빛 자물쇠 · 붉은 천 (잿빛 무리의 깃발 조각)."""
     im = img(); d = ImageDraw.Draw(im)
@@ -193,6 +208,6 @@ if __name__ == '__main__':
                  ('broken_sun_mask', mask), ('crew_name_tag', name_tag), ('frozen_logbook', frozen_log), ('survey_compass', compass),
                  ('grey_ash', ash), ('memory_shard', memory), ('chronicle_last_page', last_page), ('weapon_manual', weapon_manual),
                  ('wooden_token', wooden_token), ('matron_letter', matron_letter), ('ambush_chest', ambush_chest),
-                 ('nameless_list', nameless_list)]:
+                 ('nameless_list', nameless_list), ('mothers_letter', mothers_letter)]:
         save(n, f())
     print('ok')

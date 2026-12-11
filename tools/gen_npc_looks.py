@@ -24,7 +24,8 @@ TEX = os.path.join(here, '..', 'src', 'main', 'resources', 'assets', 'rtshop', '
 LOOKS = ['erwin', 'isabel', 'roran', 'felix', 'bram', 'oscar', 'haru', 'morris', 'lucky',
          'm_farmer', 'm_food', 'm_fish', 'm_gear', 'm_general', 'm_land', 'm_bank', 'm_ticket', 'm_raid',
          'leon', 'bron', 'garen', 'lia', 'elis', 'garret', 'theo', 'adel', 'raid_guide',
-         'albert', 'lorenzo', 'eli', 'erwin_bare', 'nico', 'lea']   # 4.5.0: 같은 배로 온 친구 니코 · 라이벌 레아
+         'albert', 'lorenzo', 'eli', 'erwin_bare', 'nico', 'lea',   # 4.5.0: 같은 배로 온 친구 니코 · 라이벌 레아
+         'window_mother']   # 4.9.0: 종장 6막의 동행 — 창 앞의 사람 (곶 끝 집의 아라)
 HEAD_FN = ['face', 'hair', 'beard', 'glasses', 'hat_brim', 'hood', 'furhat', 'toque', 'wizhat', 'beret', 'bandana', 'circlet', 'cap', 'quill']
 BODY_FN = ['pack', 'pauldron', 'scarf', 'hood_down', 'mantle', 'cloak', 'staff', 'held']
 

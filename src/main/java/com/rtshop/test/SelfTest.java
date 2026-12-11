@@ -1036,7 +1036,7 @@ public final class SelfTest {
         QuestManager.reset(a);
         QuestManager.setFlag(a, "erwin_betrayal", true);
         boolean erwGone = com.rtshop.npc.NpcLooks.ABSENT.equals(com.rtshop.npc.NpcLooks.lookFor(a, erw)) && com.rtshop.story.Dialogue.buildForTest(a, "quest_order_elder").has("absent");
-        QuestManager.forceComplete(a, "story_5_09");
+        QuestManager.forceComplete(a, "story_5_08a");   // 4.9.0: 5_09 (아르덴의 말) 는 5_10 에 합쳐짐 — 장로는 이사벨을 데리고 나온 뒤 (5_08a) 자리에 돌아온다
         com.google.gson.JsonObject seated = com.rtshop.story.Dialogue.buildForTest(a, "quest_order_elder");
         String bare = com.rtshop.npc.NpcLooks.lookFor(a, erw);
         QuestManager.reset(a);
@@ -1046,9 +1046,9 @@ public final class SelfTest {
         check("3.77 while Isabel is taken (after Roran's 'The Last Ember' until Ignis sleeps) and while the Elder is gone, they are not drawn for that player and their place shows only an empty desk — no topics, no quests, even when crouching; they come back after",
                 "isabel".equals(isaBefore) && com.rtshop.npc.NpcLooks.ABSENT.equals(isaGone) && gone.has("absent") && gone.getAsJsonArray("topics").size() == 0
                         && !gone.has("questNpc") && claimsShift && "isabel".equals(isaBack) && backTalk && erwGone && !seated.has("absent")
-                        && !"quest_order_archivist".equals(QuestManager.loaded().quests.get("story_5_07").giver),
+                        && !"quest_order_archivist".equals(QuestManager.loaded().quests.get("story_5_06").giver),
                 isaBefore + " " + isaGone + " " + gone + " shift " + claimsShift + " back " + isaBack + " " + backTalk + " erwin " + erwGone + " seated " + seated.get("greet")
-                        + " 5_07 " + QuestManager.loaded().quests.get("story_5_07").giver);
+                        + " 5_06 " + QuestManager.loaded().quests.get("story_5_06").giver);
         // 인사는 「조건이 맞는 것 중 마지막」: 배신 뒤의 이사벨 인사가 1장 끝의 인사에 가려져 있었다
         QuestManager.setFlag(a, "story_ch1_done", true);
         QuestManager.setFlag(a, "erwin_betrayal", true);
@@ -1062,11 +1062,11 @@ public final class SelfTest {
                         && (eDone.contains("발소리") || eDone.toLowerCase(java.util.Locale.ROOT).contains("footstep")), gBetray + " / " + gDone + " / " + eDone);
         // 끝말을 하는 사람에게 보고한다 · 갇히거나 끌려간 사람에게 퀘스트를 받지 않는다
         java.util.function.Function<String, QuestDef> qd = id -> QuestManager.loaded().quests.get(id);
-        check("3.77 you report to whoever speaks the closing words, and no quest is handed out by someone who is trapped or taken (4_09 · 5_07 relayed; 2_14 · 3_11 reported where it happened)",
+        check("3.77 you report to whoever speaks the closing words, and no quest is handed out by someone who is trapped or taken (4_09 · 5_06 (4.9.0: the palm, merged) relayed; 2_14 · 3_11 reported where it happened)",
                 "quest_order_elder".equals(qd.apply("story_4_09").giver) && "quest_order_archivist".equals(qd.apply("story_4_09").turnInNpc())
-                        && "quest_order_captain".equals(qd.apply("story_5_07").giver) && "quest_order_captain".equals(qd.apply("story_5_07").turnInNpc())
+                        && "quest_order_captain".equals(qd.apply("story_5_06").giver) && "quest_order_captain".equals(qd.apply("story_5_06").turnInNpc())
                         && "quest_order_captain".equals(qd.apply("story_2_14").turnInNpc()) && "shop_fisher".equals(qd.apply("story_3_11").turnInNpc()),
-                qd.apply("story_4_09").giver + ">" + qd.apply("story_4_09").turnInNpc() + " " + qd.apply("story_5_07").giver + " " + qd.apply("story_2_14").turnInNpc() + " " + qd.apply("story_3_11").turnInNpc());
+                qd.apply("story_4_09").giver + ">" + qd.apply("story_4_09").turnInNpc() + " " + qd.apply("story_5_06").giver + " " + qd.apply("story_2_14").turnInNpc() + " " + qd.apply("story_3_11").turnInNpc());
         check("3.77 the way chosen at Morris's first question (life / combat) is picked up by Albert the Job Guide",
                 life.contains("path_life") && !life.contains("path_combat") && combat.contains("path_combat") && !combat.contains("path_life")
                         && !none.contains("path_life") && !none.contains("path_combat"), life + " / " + combat + " / " + none);
@@ -1956,6 +1956,11 @@ public final class SelfTest {
             Test480.run(server, level);
         } catch (Throwable t) {
             crash("4.8.0", t);
+        }
+        try {
+            Test490.run(server, level);
+        } catch (Throwable t) {
+            crash("4.9.0", t);
         }
         com.rtshop.farm.Farmland.exemptForTest = false;
         com.rtshop.land.PlotManager.oldRulesForTest = false;
@@ -6103,7 +6108,7 @@ public final class SelfTest {
         check("3.91: the giving king closes chapter 2 and the scale closes chapter 3 — players who came the old way keep what they walked (fought the king: the citadel steps count; not yet: the citadel is walked again after chapter 2's end; past the lantern: the court counts), and the boss lore follows",
                 s1fought && s1not && s1past && s1m != null && s1g != null && s1m.lore.stream().anyMatch(x -> x.contains("집에 닿게")) && s1g.lore.stream().noneMatch(x -> x.contains("한 이름과 세상")),
                 s1fought + "/" + s1not + "/" + s1past);
-        QuestDef ash = l.quests.get("story_5_11"), palm = l.quests.get("story_5_07");
+        QuestDef ash = l.quests.get("story_5_11"), palm = l.quests.get("story_5_06");   // 4.9.0: 손바닥에 적은 이름은 「꺼지지 않는 문」 에 합쳐짐
         boolean ill = net.minecraftforge.fml.ModList.get().isLoaded("illusioner");
         check("the finale is rewritten (the empty room, ink dots, a name on a palm, the third line, one line of ash) and the mirror story ends with the name",
                 ash != null && palm != null && l.quests.containsKey("story_5_12") && !l.quests.containsKey("story_5_13") && ash.choices.size() == 2
