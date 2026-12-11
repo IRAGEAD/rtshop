@@ -375,12 +375,12 @@ final class Test490 {
         pr = QuestManager.progressOf(p);
         for (String f : List.of("story_v4", "story_v5", "story_v6", "story_v7", "story_done")) pr.flags.add(f);
         QuestManager.migrateStory8(p);
-        boolean old = pr.completed.contains("story_5_12") && !pr.completed.contains("story_5_11a") && !pr.completed.contains("story_5_11d")
+        boolean ancient = pr.completed.contains("story_5_12") && !pr.completed.contains("story_5_11a") && !pr.completed.contains("story_5_11d")
                 && !QuestManager.hasFlag(p, com.rtshop.story.WindowFigure.REST_FLAG);
         SelfTest.check("4.9.0 moving an old save onto the rewritten finale (once): a merged quest in hand is put down and the new rescue counts as done after Ignis; "
                         + "Arden's words already read count inside 'The Erased Third Line'; progress in 'Ink Dots' moves goal by goal (the ash is new); a finished "
                         + "finale stays finished but the cape is left open (the one at the window rests only after the empty line), even for very old saves",
-                a && b && c && e && old, a + "/" + b + " " + java.util.Arrays.toString(t) + "/" + c + " " + java.util.Arrays.toString(d) + "/" + e + "/" + old);
+                a && b && c && e && ancient, a + "/" + b + " " + java.util.Arrays.toString(t) + "/" + c + " " + java.util.Arrays.toString(d) + "/" + e + "/" + ancient);
         QuestManager.reset(p);
     }
 }
