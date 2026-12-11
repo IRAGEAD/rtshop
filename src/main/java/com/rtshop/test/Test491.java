@@ -97,16 +97,19 @@ final class Test491 {
         boolean cape = fire != null && text(fire).contains("담요") && text(fireNone).contains("처음 와 봐") && speaker(fire).equals("조사대원 레아");
         boolean window = eye != null && text(eye).contains("그날 끈 등불을, 오늘은 켜서 걸었다") && text(eyeOpen).contains("그날처럼 창을 열어 두었다");
         boolean lea = quietEnd != null && text(then(quietEnd)).contains("그날 저울 앞에서 못 한 말을, 당신이 그제야 한다") && text(then(then(quietEnd))).contains("하나 더");
+        JsonObject steps = scene(p, "story_4_29", true, "ch4_lea_absolve"), stepsNone = scene(p, "story_4_29", true);
+        boolean lamp = steps != null && text(then(steps)).contains("등불이 다시 켜질 때까지") && then(stepsNone) == null && "window".equals(steps.get("tune").getAsString());
         QuestDef six = QuestManager.loaded().quests.get("hidden_scylla_6");
         boolean scylla = six == null;   // 숨은 이야기가 없는 서버면 건너뜀
         if (six != null) {
             JsonObject sw = scene(p, "hidden_scylla_6", true, "ch5_cape_named"), sn = scene(p, "hidden_scylla_6", true);
             scylla = sw != null && text(then(sw)).contains("마지막 마중") && text(then(sw)).contains("등대 앞에") && then(sn) == null && noBranch(sw);
         }
-        SelfTest.check("4.9.1 what the plan promised comes back where it said: Lea by the fire on the cape (chapter 4's answer), the eye of the storm in chapter 1's "
+        SelfTest.check("4.9.1 what the plans promised comes back where they said: Lea by the fire on the cape (chapter 4's answer), the eye of the storm in chapter 1's "
                         + "own words (the window left open / the lamp put out, now lit), the hero finally saying what was left unsaid at the scale when Lea stays at "
-                        + "the cape, and the admiral's last welcome at the end of the hidden Scylla story for those who went to the cape",
-                cape && window && lea && scylla, cape + "/" + window + "/" + lea + "/" + scylla);
+                        + "the cape, the admiral's last welcome at the end of the hidden Scylla story for those who went to the cape, and Lea on the archive steps "
+                        + "when the lamp goes out (chapter 4's own plan)",
+                cape && window && lea && scylla && lamp, cape + "/" + window + "/" + lea + "/" + scylla + "/" + lamp);
     }
 
     // ------------------------------------------------------------------ 레아 · 니코 · 하루의 대화
@@ -140,7 +143,7 @@ final class Test491 {
     private static void english() {
         Map<String, QuestDef> qs = QuestManager.loaded().quests;
         List<String> missing = new ArrayList<>();
-        for (QuestDef q : qs.values()) if (q.id.startsWith("story_5_") || q.id.equals("hidden_scylla_6")) Test460.englishOf(q.toJson(), q.id, missing);
+        for (QuestDef q : qs.values()) if (q.id.startsWith("story_5_") || q.id.equals("hidden_scylla_6") || q.id.equals("story_4_29")) Test460.englishOf(q.toJson(), q.id, missing);
         SelfTest.check("4.9.1 the English story table covers the new lines too (the finale and the end of the hidden Scylla story)",
                 missing.isEmpty(), missing.size() + " missing " + (missing.size() > 4 ? missing.subList(0, 4) : missing));
     }
