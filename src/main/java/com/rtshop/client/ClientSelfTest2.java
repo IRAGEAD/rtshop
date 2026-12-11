@@ -5215,13 +5215,28 @@ final class ClientSelfTest2 {
                     + " · server ignited " + (com.rtshop.arrow.EffectArrow.ignitedForTest - ign451) + " · fizzled " + (com.rtshop.arrow.EffectArrow.fizzledForTest - fiz451);
             if (RocketClient.burnsForTest > burns440) return;
             retry451 = true;
+            final net.minecraft.world.phys.Vec3 view492 = mc.player.getViewVector(1F);
             onServer(mc, sp -> {
                 net.minecraft.server.level.ServerLevel sl = sp.serverLevel();
-                net.minecraft.world.phys.Vec3 up = new net.minecraft.world.phys.Vec3(0.05, 1, 0).normalize();
-                net.minecraft.world.phys.Vec3 from = sp.getEyePosition().add(up.scale(2.0));
+                // 4.9.2: 모드팩 화면 시험에서 4.9.2 판에 두 번 이어 걸림 (cd504e5b — 첫째: 서버가 두 발 모두 점화 못 함 = 점화 (10틱) 전에 막힌 곳에 꽂힘,
+                // 둘째: 서버는 30° 로켓을 점화했으나 느린 화면이 불붙은 순간을 보기 전에 멀어져 꺼짐 · 곧장 위로 쏜 것은 점화 못 함). 로켓 코드는 그대로.
+                // → 다시 쏘는 한 발은 막히지 않은 쪽 (지금 보는 쪽 → 곧장 위 → 비스듬히 넷, 40칸을 미리 살핌) 으로, 느리게 (점화가 약 14칸 앞 — 느린 화면도 봄)
+                net.minecraft.world.phys.Vec3 eye = sp.getEyePosition(), up = null;
+                for (net.minecraft.world.phys.Vec3 d : List.of(view492, new net.minecraft.world.phys.Vec3(0.05, 1, 0), new net.minecraft.world.phys.Vec3(0.5, 1, 0),
+                        new net.minecraft.world.phys.Vec3(-0.5, 1, 0), new net.minecraft.world.phys.Vec3(0, 1, 0.5), new net.minecraft.world.phys.Vec3(0, 1, -0.5))) {
+                    net.minecraft.world.phys.Vec3 u = d.normalize();
+                    net.minecraft.world.phys.HitResult hit = sl.clip(new net.minecraft.world.level.ClipContext(eye.add(u.scale(2.0)), eye.add(u.scale(42.0)),
+                            net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, sp));
+                    if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS) {
+                        up = u;
+                        break;
+                    }
+                }
+                if (up == null) up = new net.minecraft.world.phys.Vec3(0.05, 1, 0).normalize();
+                net.minecraft.world.phys.Vec3 from = eye.add(up.scale(2.0));
                 com.rtshop.arrow.EffectArrow a = new com.rtshop.arrow.EffectArrow(sl, sp, com.rtshop.arrow.ArrowKind.ROCKET);
                 a.setPos(from.x, from.y, from.z);
-                a.setDeltaMovement(up.scale(3.0));
+                a.setDeltaMovement(up.scale(1.2));
                 a.setCritArrow(true);
                 a.pickup = net.minecraft.world.entity.projectile.AbstractArrow.Pickup.CREATIVE_ONLY;
                 a.getPersistentData().putBoolean("rtshop_test_arrow", true);
@@ -5229,10 +5244,10 @@ final class ClientSelfTest2 {
             });
             waitTicks(24);
         });
-        for (int i = 0; i < 8; i++) add(mc -> waitTicks(!retry451 || RocketClient.burnsForTest > burns440 ? 0 : 10));
+        for (int i = 0; i < 16; i++) add(mc -> waitTicks(!retry451 || RocketClient.burnsForTest > burns440 ? 0 : 10));
         add(mc -> {
             check("4.4.0 a fully drawn rocket arrow ignites on the screen too (its flight sound and trail start)", RocketClient.burnsForTest > burns440,
-                    (RocketClient.burnsForTest - burns440) + " · " + diag451 + (retry451 ? " · then straight up: seen " + (RocketClient.seenForTest - seen451)
+                    (RocketClient.burnsForTest - burns440) + " · " + diag451 + (retry451 ? " · then again (clear way, slow): seen " + (RocketClient.seenForTest - seen451)
                             + " · server ignited " + (com.rtshop.arrow.EffectArrow.ignitedForTest - ign451) + " · fizzled " + (com.rtshop.arrow.EffectArrow.fizzledForTest - fiz451) : ""));
             shot(mc, "440_rocket_mine");
             mc.player.setXRot(0F);
