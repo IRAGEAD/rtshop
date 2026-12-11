@@ -4525,6 +4525,27 @@ final class ClientSelfTest2 {
         return false;
     }
     private static volatile boolean flameGiven;
+    /** 4.9.2: 모드팩 화면 시험에서 내 둘레의 개체가 한동안 한 틱도 돌지 않은 판이 있었음 (쏜 로켓 넷이 서버에서 심지조차 붙지 않음 · 최초의 불꽃이 날아가지 않음 —
+     *  화면은 그 화살들을 받았으니 서버는 살아 있었음). 화살 시험 동안 내 둘레 3×3 청크를 붙잡아 (forced) 개체가 늘 돌게 하고, 끝나면 놓는다 (원래 붙잡혀 있던 청크는 그대로). */
+    private static final List<long[]> HELD492 = new ArrayList<>();
+    private static net.minecraft.server.level.ServerLevel heldLevel492;
+    static void holdChunks492(net.minecraft.server.level.ServerPlayer sp) {
+        net.minecraft.server.level.ServerLevel sl = sp.serverLevel();
+        if (heldLevel492 != null && heldLevel492 != sl) releaseChunks492();
+        heldLevel492 = sl;
+        net.minecraft.world.level.ChunkPos c = sp.chunkPosition();
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                int x = c.x + dx, z = c.z + dz;
+                if (!sl.getForcedChunks().contains(net.minecraft.world.level.ChunkPos.asLong(x, z)) && sl.setChunkForced(x, z, true)) HELD492.add(new long[]{x, z});
+            }
+        }
+    }
+    static void releaseChunks492() {
+        if (heldLevel492 != null) for (long[] xz : HELD492) heldLevel492.setChunkForced((int) xz[0], (int) xz[1], false);
+        HELD492.clear();
+        heldLevel492 = null;
+    }
 
     static {
         add(mc -> {
@@ -4539,6 +4560,7 @@ final class ClientSelfTest2 {
                 sp.connection.send(new net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket(0));
                 com.rtshop.quest.QuestManager.setFlag(sp, com.rtshop.arrow.FirstFlame.FLAG, true);
                 flameGiven = com.rtshop.arrow.FirstFlame.check(sp);
+                holdChunks492(sp);
                 com.rtshop.arrow.ArrowPick.set(sp, com.rtshop.arrow.FirstFlame.ITEM_ID);
                 net.minecraft.world.phys.Vec3 look = sp.getLookAngle();
                 net.minecraft.world.phys.Vec3 flat = new net.minecraft.world.phys.Vec3(look.x, 0, look.z).normalize();
@@ -4592,6 +4614,7 @@ final class ClientSelfTest2 {
                 for (net.minecraft.world.entity.Entity e : sp.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Entity.class, sp.getBoundingBox().inflate(16),
                         x -> x.getPersistentData().getBoolean("rtshop_test_arrow"))) e.discard();
                 sp.getCooldowns().removeCooldown(com.rtshop.arrow.EffectArrows.FIRST_FLAME.get());
+                releaseChunks492();
                 com.rtshop.quest.QuestManager.setFlag(sp, com.rtshop.arrow.FirstFlame.FLAG, false);
                 com.rtshop.arrow.FirstFlame.resetForTest(sp);
                 com.rtshop.arrow.ArrowPick.set(sp, "");
@@ -5181,6 +5204,7 @@ final class ClientSelfTest2 {
                 com.rtshop.arrow.FirstFlame.resetForTest(sp);
                 com.rtshop.arrow.ArrowPick.set(sp, "");
                 hold440(sp, ItemStack.EMPTY);
+                holdChunks492(sp);
                 // ④ 끝까지 당겨 쏜 로켓이 앞으로 날아감 · 앞 땅에 내 지뢰
                 net.minecraft.server.level.ServerLevel sl = sp.serverLevel();
                 net.minecraft.world.phys.Vec3 eyeLook = sp.getLookAngle();
@@ -5262,6 +5286,7 @@ final class ClientSelfTest2 {
                 for (com.rtshop.arrow.EffectArrow e : sp.serverLevel().getEntitiesOfClass(com.rtshop.arrow.EffectArrow.class,
                         sp.getBoundingBox().inflate(48).expandTowards(0, 420, 0),
                         x -> x.kind() == com.rtshop.arrow.ArrowKind.ROCKET && x.getPersistentData().getBoolean("rtshop_test_arrow"))) e.discard();
+                releaseChunks492();
             });
             mc.player.setXRot(0F);
             mc.player.xRotO = 0F;
