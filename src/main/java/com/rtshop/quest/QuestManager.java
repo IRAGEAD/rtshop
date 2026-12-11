@@ -2175,6 +2175,14 @@ public final class QuestManager {
      * 표식이 하나도 없으면 원래 장면 그대로. "byFlag" 자체는 보내지 않는다.
      */
     public static com.google.gson.JsonObject sceneFor(ServerPlayer p, com.google.gson.JsonObject o) {
+        return sceneFor(p, o, 0);
+    }
+
+    /**
+     * 4.9.1: 이어지는 장면 ("then") 도 저마다 byFlag 로 갈린다 — 한 장면 묶음 안에서 서로 다른 선택 (예: 부두의 오스카는 3장 식탁의 말, 이어지는 장로는 천 년 묵은 재의 한 줄) 을
+     * 따로 돌려줄 수 있게. 위에서 갈린 결과가 새 "then" 을 가져오면 그것도 그 사람에 맞춰 다시 가른다. 너무 깊은 사슬 (8 단 넘음) 은 그대로 둔다.
+     */
+    private static com.google.gson.JsonObject sceneFor(ServerPlayer p, com.google.gson.JsonObject o, int depth) {
         com.google.gson.JsonObject c = o.deepCopy();
         if (c.has("byFlag") && c.get("byFlag").isJsonObject()) {
             com.google.gson.JsonObject by = c.getAsJsonObject("byFlag");
@@ -2185,6 +2193,7 @@ public final class QuestManager {
                 break;
             }
         }
+        if (depth < 8 && c.has("then") && c.get("then").isJsonObject()) c.add("then", sceneFor(p, c.getAsJsonObject("then"), depth + 1));
         return c;
     }
 

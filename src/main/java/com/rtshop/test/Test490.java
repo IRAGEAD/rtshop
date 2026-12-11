@@ -170,7 +170,9 @@ final class Test490 {
                 && byFlag(qs.get("story_5_03") == null ? null : qs.get("story_5_03").sceneDone, "ch4_lea_absolve", "ch4_lea_quiet", "ch4_lea_together")
                 && byFlag(q10 == null ? null : q10.sceneDone, "ch4_feigned", "ch4_refused")
                 && byFlag(qs.get("story_5_11") == null ? null : qs.get("story_5_11").sceneDone, "fin_erased")
-                && byFlag(last == null ? null : last.sceneAccept, "fin_forgave") && byFlag(last == null ? null : last.sceneDone, "ch4_lea_absolve", "ch4_lea_quiet", "ch4_lea_together");
+                && byFlag(last == null ? null : last.sceneAccept, "ch3_table_star", "ch3_table_feet", "ch3_table_bread")   // 4.9.1: 부두의 오스카 (3장 식탁) 에 이어
+                && byFlag(then(last == null ? null : last.sceneAccept), "fin_forgave")                                            //        장로 (천 년 묵은 재의 한 줄)
+                && byFlag(last == null ? null : last.sceneDone, "ch4_lea_absolve", "ch4_lea_quiet", "ch4_lea_together");
         SelfTest.check("4.9.0 earlier choices come back: what the hero told Lea (lamp, line-up, the dock), the answer beneath the glove (the third line), the line "
                         + "of ash (written on the Chronicle, the Elder at the dock), chapter 1's window (the eye of the storm) and chapter 2's plea (the sealed letter)",
                 back, String.valueOf(back));
@@ -205,7 +207,7 @@ final class Test490 {
                 && !both.has("byFlag") && then(both) != null && text(then(both)).contains("끝음을 올리는구나")
                 && text(leaNone).contains("떠나려다 말았어") && text(leaTogether).contains("물마루") && pier != null && text(pier).contains("하나 더")
                 && "window_full".equals(pier.get("tune").getAsString())
-                && text(eyeNone).contains("시들지 않은 얼굴") && text(eyeOpen).contains("창을 열어 두던") && "storm_eye".equals(eyeOpen.get("weather").getAsString());
+                && text(eyeNone).contains("시들지 않은 얼굴") && text(eyeOpen).contains("창을 열어 두었다") && "storm_eye".equals(eyeOpen.get("weather").getAsString());
         SelfTest.check("4.9.0 the empty line reads the chosen name (Neoul / the current name / both), Ara's last words follow it; Lea's farewell at the dock follows "
                         + "what the hero told her (together → 'Mulmaru'), then Nico counts one more at the end of the pier; the eye of the storm recalls chapter 1's window",
                 ok, text(first) + " / " + text(both) + " / " + text(leaNone) + " / " + text(leaTogether) + " / " + text(eyeOpen));

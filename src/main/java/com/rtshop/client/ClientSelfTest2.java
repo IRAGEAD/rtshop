@@ -5960,4 +5960,43 @@ final class ClientSelfTest2 {
                     early + "/" + first + "/" + all + "/" + after + "/" + plain + " of " + len);
         });
     }
+
+    // ------------------------------------------------------------------ 4.9.0 · 4.9.1 종장 「마중」: 폭풍의 눈 (그 사람의 화면에서만 비 · 천둥 → 고요, 끝나면 날씨를 돌려놓음) · 끝음을 올린 가락 (일곱 음)
+    static {
+        add(mc -> {
+            Cinematic.stopForTest();
+            net.minecraft.client.multiplayer.ClientLevel lv = mc.level;
+            float rain0 = lv == null ? -1F : lv.getRainLevel(1F), thunder0 = lv == null ? -1F : lv.getThunderLevel(1F);
+            int f0 = Cinematic.stormFlashesForTest, r0 = Cinematic.weatherRestoredForTest, n0 = Cinematic.tuneNotesForTest;
+            Cinematic.timeForTest = 0F;
+            Cinematic.play("{\"kind\":\"vision\",\"text\":\"t\",\"seconds\":13,\"weather\":\"storm_eye\",\"tune\":\"window_full\",\"tuneAt\":7.5}");
+            boolean on = Cinematic.weatherOnForTest();
+            Cinematic.timeForTest = 2.5F;
+            Cinematic.weatherTickForTest();
+            float stormRain = lv == null ? -1F : lv.getRainLevel(1F), stormThunder = lv == null ? -1F : lv.getThunderLevel(1F);
+            int early = Cinematic.stormFlashesForTest - f0;            // 몰려오는 동안 번개 (0.9 · 2.3 초)
+            Cinematic.timeForTest = 13F * 0.45F + 1.6F;
+            Cinematic.weatherTickForTest();
+            float eyeRain = lv == null ? -1F : lv.getRainLevel(1F), eyeThunder = lv == null ? -1F : lv.getThunderLevel(1F);
+            int flashes = Cinematic.stormFlashesForTest - f0;          // 눈 안에서는 더 치지 않음 (넷 모두 눈 앞)
+            Cinematic.timeForTest = 10F;
+            Cinematic.tuneTickForTest();
+            int notes = Cinematic.tuneNotesForTest - n0;               // 일곱 음 모두
+            Cinematic.timeForTest = 13.5F;
+            Cinematic.weatherTickForTest();                            // 장면이 끝나면 날씨를 돌려놓는다
+            boolean off = !Cinematic.weatherOnForTest();
+            float rain1 = lv == null ? -2F : lv.getRainLevel(1F), thunder1 = lv == null ? -2F : lv.getThunderLevel(1F);
+            int restored = Cinematic.weatherRestoredForTest - r0;
+            Cinematic.play("{\"kind\":\"vision\",\"text\":\"t\",\"seconds\":4}");
+            boolean plain = !Cinematic.weatherOnForTest();             // 날씨가 없는 장면은 그대로
+            Cinematic.stopForTest();
+            Cinematic.timeForTest = -1;
+            check("4.9.0 the eye of the storm on the cape: rain and thunder roll in on that player's screen only, the sky flashes, then it falls calm inside the eye; "
+                            + "when the scene ends the weather is put back exactly; the tune plays its six notes and the raised seventh",
+                    lv != null && on && stormRain > 0.9F && stormThunder > 0.9F && early >= 1 && eyeRain < 0.05F && eyeThunder < 0.05F && flashes == 4
+                            && notes == 7 && off && restored >= 1 && Math.abs(rain1 - rain0) < 0.001F && Math.abs(thunder1 - thunder0) < 0.001F && plain,
+                    on + " storm " + stormRain + "/" + stormThunder + " flash " + early + "/" + flashes + " eye " + eyeRain + "/" + eyeThunder + " notes " + notes
+                            + " restored " + off + "/" + restored + " " + rain0 + ">" + rain1 + " " + thunder0 + ">" + thunder1 + " plain " + plain);
+        });
+    }
 }
