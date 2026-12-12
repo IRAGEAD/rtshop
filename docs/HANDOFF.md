@@ -229,7 +229,7 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   같은 날 모드팩 18 (RT1_-_2_18.zip, 170 모드) 을 받아 CI 모드팩 목록을 18 로 (새 모드 8 · 판 바뀜 32, 서버에서 Cinematic Cookery · FWA 제외, pack_extra 비움).
   **니코 크래시 원인** (사용자 게임 latest.log): Epic Fight 의 우클릭 처리 (ControlEngine.interactionEvent) 가 게임 쪽 Mob.interact 를 직접 부름 → Villager.mobInteract → getOffers 가
   게임 쪽에서 거래 목록을 만듦 (updateTrades) → 5레벨 어부의 「마을 종류별 보트」 (VillagerTrades$EmeraldsForVillagerTypeItem) 에 걸린
-  fabric-object-builder-api-v1 11.1.3 (어떤 모드의 jar-in-jar — BCLib: Before Dawn 20.0.19 로 보임) 의 믹스인 TradeOffersTypeAwareBuyForOneEmeraldFactoryMixin 이
+  fabric-object-builder-api-v1 11.1.3 (**Accessories** accessories-neoforge-1.0.0-beta.48 의 jar-in-jar — Distant Horizons 3.4.1 도 11.1.5 를 품음, CI 의 villager-trade-mixins.txt; 모드팩 18 전부터 있었고 서버에도 있음 — CI 모드팩 서버 로그에도 같은 Injection error) 의 믹스인 TradeOffersTypeAwareBuyForOneEmeraldFactoryMixin 이
   LVT 가 맞지 않아 InjectionError. RT Shop NPC 는 모두 5레벨이고 어부 직업은 니코 · 수산물 상인 (fisher.json) · 오스카 · 창 앞의 사람.
   **막은 것**: (1) mixin/VillagerOffersMixin — 게임 쪽의 모든 주민 · 서버의 RT Shop NPC (NpcGuard.isNpc) 는 getOffers 가 빈 목록 (만들지 않음, 저장할 때도)
   (2) rules/VillagerSafety — VillagerTradesEvent (HIGHEST) 에서 EmeraldsForVillagerTypeItem 을 같은 내용의 TypeItemTrade 로 바꿈 (진짜 마스터 어부도 서버를 끄지 않게)
@@ -241,6 +241,10 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   ViewportEvent.ComputeCameraAngles 에서 실제 카메라 자리를 봐 0.75칸 넘게 어긋나거나 블록 속이면 3프레임 안에 끄고 이번 상호작용 동안 그 NPC 는 카메라 없이 (창이 모두 닫히고 1초 뒤 풀림).
   카메라를 쥔 채 그 NPC 의 창 (은행 · 상점 등 — mc.screen 이 무엇이든 열려 있으면) 동안 유지, 창이 모두 닫히면 돌아옴. TalkStage 는 대화 도중 카메라가 꺼지면 초상으로.
   BossCam 도 자리가 블록 속이면 보스 쪽으로 당기고, 눈으로 돌아오는 길이 블록 속이면 바로 눈으로.
+  **첫 시험 (run 48937821169) 에서 찾은 것**: 「얼굴 앞 유리면 카메라 없이」 가 기본 게임 · 모드팩 · Photon 셋 다 실패 — 카메라의 길을 ClipContext.Block.VISUAL 로 봐서
+  유리 · 판유리 (보이는 모양이 빈 블록) 를 그냥 지나가, 카메라가 유리 너머에서 유리를 사이에 두고 얼굴을 봄 (하늘빛은 아니었음). → 카메라의 길 (벽 앞까지 · 얼굴이 보이는가 ·
+  옮겨 가는 길 · 돌아오는 길) 을 TalkCam.hit 로 — 「블록 속」 (solidAt) 과 같은 모양 (보이는 모양, 비면 부딪는 모양) 으로 BlockGetter.traverseBlocks. 옮겨 가는 · 돌아오는
+  도중의 자리가 블록에 0.1칸 안이면 그 사이 프레임을 건너뜀 (카메라가 유리를 지나는 동안의 하늘빛 프레임). lastRefusalForTest 는 start 마다 비움 (지난 까닭이 남아 헷갈렸음).
   **시험**: Test494 (서버 — RT Shop 어부 NPC 는 상호작용 · 저장 때 거래를 만들지 않음 · 진짜 마스터 어부의 보트 거래가 같은 내용으로 생김 · 오류 내는 거래 틀은 건너뜀) ·
   ClientCamTest (게임 쪽에서 5레벨 어부를 직접 상호작용해도 꺼지지 않음 · 창이 열린 동안 카메라 유지 · 다른 것이 카메라를 옮기면 끔 · 얼굴 앞 유리면 카메라 없이).
   **기다리는 것**: 「바뀐 이야기 알려 주기」 (14:22) 는 알려 주는 방식을 그림 시안으로 고른 뒤 다음 판. 「대화 ui 도 전에 비해 이상해진 것 같아」 는 사용자의 설명을 기다림

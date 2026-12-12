@@ -5,10 +5,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent;
@@ -34,6 +32,9 @@ import net.minecraftforge.fml.common.Mod;
  * <li>그린 뒤의 실제 카메라 자리를 본다 (ViewportEvent): 다른 모드가 카메라를 옮겼거나(0.75칸 넘게) 블록 속이면 3프레임 안에 끄고 초상으로,
  *     그 사람과의 이번 상호작용 동안은 다시 켜지 않는다.</li>
  * <li>대화에서 그 NPC 의 창(은행 · 상점 · 직업 · 퀘스트 등)으로 넘어가도 카메라는 그대로 — 창이 모두 닫힌 뒤에 돌아온다.</li>
+ * <li>카메라의 길(벽 앞까지 · 얼굴이 보이는가 · 옮겨 가는 길 · 돌아오는 길)은 「블록 속」 과 같은 모양으로 본다 — 보이는 모양, 없으면 부딪는 모양.
+ *     유리 · 판유리는 보이는 모양이 비어 있어 예전 방식(VISUAL)으로는 그냥 지나가, 카메라가 창구 유리 너머 · 유리 속으로 들어갈 수 있었다.
+ *     옮겨 가는 · 돌아오는 도중의 자리가 블록에 닿으면 그 사이 프레임은 건너뛴다 (모드팩 시험에서 찾음).</li>
  * </ul>
  */
 @Mod.EventBusSubscriber(modid = RtShop.MODID, value = Dist.CLIENT)
@@ -90,6 +91,7 @@ public final class TalkCam {
         if (mc.level == null || mc.player == null || entityId < 0 || BossCam.active() || Cinematic.active()) return false;
         Entity npc = mc.level.getEntity(entityId);
         if (npc == null || !npc.isAlive() || npc == mc.player || npc.distanceTo(mc.player) > MAX_DISTANCE) return false;
+        lastRefusalForTest = "";
         if (entityId == deniedNpc) {
             lastRefusalForTest = "denied (camera was moved or buried earlier in this interaction)";
             return false;
@@ -232,11 +234,30 @@ public final class TalkCam {
         return false;
     }
 
-    /** a 에서 b 까지 블록이 가리지 않는가 (보이는 모양 기준, 물은 무시). */
+    /** a 에서 b 까지 블록이 가리지 않는가 (「블록 속」 과 같은 모양 — 유리 · 판유리도 가린다, 물은 무시). */
     private static boolean clear(Minecraft mc, Vec3 a, Vec3 b) {
         if (a.distanceToSqr(b) < 1.0E-6) return true;
-        BlockHitResult hit = mc.level.clip(new ClipContext(a, b, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, cam != null ? cam : mc.player));
-        return hit.getType() == HitResult.Type.MISS;
+        return hit(mc.level, a, b) == null;
+    }
+
+    /** 점검용: 카메라가 a 에서 b 로 지나갈 수 있는가. */
+    public static boolean clearForTest(Vec3 a, Vec3 b) {
+        Minecraft mc = Minecraft.getInstance();
+        return mc.level != null && clear(mc, a, b);
+    }
+
+    /**
+     * 4.9.4: a 에서 b 로 가는 길에 처음 닿는 블록 (없으면 null). 모양은 solidAt 과 같다 — 보이는 모양, 비어 있으면 부딪는 모양.
+     * ClipContext.Block.VISUAL 은 유리 · 판유리 (보이는 모양이 빈 블록) 를 그냥 지나간다.
+     */
+    private static BlockHitResult hit(net.minecraft.world.level.Level lv, Vec3 a, Vec3 b) {
+        return net.minecraft.world.level.BlockGetter.traverseBlocks(a, b, lv, (level, bp) -> {
+            net.minecraft.world.level.block.state.BlockState st = level.getBlockState(bp);
+            if (st.isAir()) return null;
+            net.minecraft.world.phys.shapes.VoxelShape shape = st.getVisualShape(level, bp, net.minecraft.world.phys.shapes.CollisionContext.empty());
+            if (shape.isEmpty()) shape = st.getCollisionShape(level, bp);
+            return shape.isEmpty() ? null : shape.clip(a, b, bp);
+        }, level -> null);
     }
 
     /** 그 자리로 카메라를 옮긴다 (t = 시작한 뒤 지난 몫). 쓸 수 없는 자리 · NPC 가 없으면 false. */
@@ -263,6 +284,20 @@ public final class TalkCam {
             p = lerp(back, home, r);
             yaw = backYaw + Mth.wrapDegrees(mc.player.getYRot() - backYaw) * r;
             pitch = Mth.lerp(r, backPitch, mc.player.getXRot());
+            // 4.9.4: 돌아오는 도중의 자리가 블록에 닿으면 남은 프레임은 건너뛰고 바로 눈으로 (false → 부른 쪽이 stop)
+            if (r < 1F && inside(mc.level, p, 0.1)) {
+                cutsForTest++;
+                return false;
+            }
+        } else if (k < 1F && inside(mc.level, p, 0.1)) {
+            // 4.9.4: 옮겨 가는 도중의 자리가 블록에 닿으면 그 사이 프레임은 건너뛰고 바로 그 자리로
+            from = pos;
+            fromYaw = aim[0];
+            fromPitch = aim[1];
+            p = pos;
+            yaw = aim[0];
+            pitch = aim[1];
+            cutsForTest++;
         }
         cam.put(p.x, p.y, p.z, yaw, pitch);
         last = p;
@@ -272,10 +307,10 @@ public final class TalkCam {
         return true;
     }
 
-    /** 벽이 가리면 벽 앞까지만. */
+    /** 벽이 가리면 벽 앞까지만 (유리 · 판유리도 벽). */
     private static Vec3 clip(Minecraft mc, Vec3 look, Vec3 pos, Vec3 eye, Vec3 to) {
-        BlockHitResult hit = mc.level.clip(new ClipContext(look, pos, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, cam));
-        if (hit.getType() == HitResult.Type.MISS) return pos;
+        BlockHitResult hit = hit(mc.level, look, pos);
+        if (hit == null) return pos;
         Vec3 back = look.subtract(hit.getLocation());
         double len = back.length();
         return len > 0.6 ? hit.getLocation().add(back.scale(0.35 / len)) : eye.add(to.scale(0.9));

@@ -298,7 +298,14 @@ final class ClientCamTest {
             FlashWatch.stop();
             boolean noCam = !TalkCam.active() && mc.getCameraEntity() == mc.player && mc.screen instanceof DialogueScreen ds && ds.stageModeForTest() != TalkStage.CAMERA;
             check("4.9.4 " + tag + ": with glass right in front of the NPC's face (a bank counter) the talk uses no camera, so nothing is buried in a block",
-                    noCam && noFlash(tag + "_glass"), "noCam=" + noCam + " · " + TalkCam.lastRefusalForTest + " · " + FlashWatch.text(tag + "_glass"));
+                    noCam && noFlash(tag + "_glass"), "noCam=" + noCam + " active=" + TalkCam.active() + " · " + TalkCam.lastRefusalForTest + " · " + FlashWatch.text(tag + "_glass"));
+            // 4.9.4: 카메라의 길은 유리 · 판유리도 막힌 것으로 본다 (예전 VISUAL 방식은 유리를 그냥 지나가 카메라가 유리 너머 · 유리 속으로 갔다)
+            boolean through = room != null && TalkCam.clearForTest(new Vec3(room.getX() + 0.5, room.getY() + 1.5, room.getZ() - 2.4),
+                    new Vec3(room.getX() + 0.5, room.getY() + 1.5, room.getZ() + 0.5));
+            boolean open = room != null && TalkCam.clearForTest(new Vec3(room.getX() + 1.5, room.getY() + 1.5, room.getZ() - 2.4),
+                    new Vec3(room.getX() + 1.5, room.getY() + 1.5, room.getZ() + 0.5));
+            check("4.9.4 " + tag + ": the talk camera's path counts glass as a wall (it never goes through or into a pane), while the open air beside it is clear",
+                    !through && open, "through glass=" + through + " beside=" + open);
             shot(mc, "158_" + tag + "_glass");
             mc.setScreen(null);
             onServer(mc, sp -> {
