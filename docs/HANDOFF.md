@@ -235,7 +235,10 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   **점검 결과 (run 48987997475, 모드팩)**: 거래 — 직업 20 (바닐라 13 + 크루피어 · 수도사 · 무기상 · 마법사 상인 · 궁수 장인 · 보석상 · 요리사) · 틀 532, 4.9.7 이 빼는 것: jewelry 17 · rogues 14 ·
   paladins 10 · wizards 9 · farm_and_charm 7 · kaleidoscope_cookery 6 · archers 5 · irons_spellbooks 4 (떠돌이: 고대 지식 조각 · 이동 지팡이) · supplementaries 4 · quark 1 (고대의 책) · roulettecasino 1 (크루피어 고용 카드).
   건축물 — 설계도 3311 · 물건이 놓인 것 468 · 전리품 표 보관함 3253, 막을 물건이 놓인 곳 1530 (대부분 IDAS 의 미리 채운 통 · 상자 · 자루의 Create 물건 · 인챈트 북 · 인챈트 장비, BetterNether 갑옷 거치대,
-  Iron's 의 갑옷 거치대 · 저주받은 거치대의 플랑베르주, 책 더미의 인챈트 북 …) — 몹 · 소환기 · 장치 칸을 뺀 실제 정리 수는 다음 run 의 structure_items.txt.
+  Iron's 의 갑옷 거치대 · 저주받은 거치대의 플랑베르주, 책 더미의 인챈트 북 …) → 진짜 물건 칸만 셈한 run 48993648887: 새 땅에서 지우는 곳 1200 · 그대로 두는 곳 330 (몹 · 소환기 · 장치).
+  **배포**: run 48993648887 (f9519739) 모두 통과 (기본 서버 1644 · 기본 게임 화면은 알려진 5개만 · 모드팩 서버 1767 · 게임 화면 516 · 셰이더 30, WunderLib 20.0.2 · BCLib 20.0.20) → main · v5.
+  거래에서 함께 빠진 해가 적은 모드 물건 (농부의 farm_and_charm 작물 · 요리사의 주방 도구 · 레시피 · Supplementaries 장식 재료 · 크루피어 고용 카드) 은 사용자에게 물었고, 답이 없어 뺀 채로 배포 —
+  남기라고 하면 item_policy.json 에 거래만 허용하는 목록을 더해 (예: tradeAllow) 그 물건만 남긴다.
   Test497: 규칙 · 상자/액자/거치대 정리 · 디스크 땅 그대로 + 모드팩 전체의 모든 직업 · 떠돌이 상인 거래 (export/trades.txt) · 모든 건축물 설계도 안의 물건 (export/structure_items.txt) 점검 목록 (로그에도 찍음).
   같은 판에 CI pack_files.json: WunderLib 20.0.2 (10241548) · BCLib 20.0.20 (10241586) — 사용자 21:56 「wunderlib과 bclib을 업데이트 했어」.
 - **(12-12 저녁) 4.9.6 — 사용자 20:16 「대화 연출에서 photon 셰이더를 키면 이렇게 돼」 (수산물 상인 대화 카메라, 화면 가운데 통째로 남색) + 「셰이더와 충돌하는 연출이 많은 것 같은데, 문제가 절대 발생하지 않게」 ·
