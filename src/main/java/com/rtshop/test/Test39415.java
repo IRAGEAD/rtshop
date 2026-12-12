@@ -119,10 +119,15 @@ final class Test39415 {
             return;
         }
         // 성능 값을 매긴 것: 사는 값 = 성능 값 × 모드 배수, 팔 때 20%
-        int n = 0, bad = 0;
+        int n = 0, bad = 0, decided = 0;
         StringBuilder why = new StringBuilder();
         for (java.util.Map.Entry<String, Integer> e : l.perfPrices.entrySet()) {
             ShopLoader.Price p = l.prices.get(e.getKey());
+            // 4.9.6: 상점 파일에서 값을 정한 장비 (특수 능력 장비 — "exact") 는 성능 값 대신 그 값에 판다 (Test496Prices 가 본다)
+            if (p != null && p.exactPrice > 0) {
+                decided++;
+                continue;
+            }
             n++;
             if (p == null || !p.perfPriced) {
                 if (bad++ < 5) why.append(e.getKey()).append(" not marked; ");
@@ -135,7 +140,8 @@ final class Test39415 {
             if (!ok && bad++ < 5) why.append(e.getKey()).append(' ').append(p.price).append(" vs ").append(expect).append(" sell ").append(p.sellUnit).append("; ");
         }
         SelfTest.check("3.94.15 GP-2 every weapon, armour piece and bow that players cannot craft is priced by its performance tier (× the mod's factor, e.g. Weapons of Miracles ×5) "
-                + "and sells back for 20% of its price (or what it smelts into, if more)", bad == 0, n + " priced · " + why);
+                + "and sells back for 20% of its price (or what it smelts into, if more) — gear whose price the shop file decides (4.9.6 special-ability gear) is checked apart",
+                bad == 0, n + " priced · " + decided + " decided · " + why);
         // 만들 수 있는 바닐라 장비는 그대로 (재료 값)
         String[] open = {"minecraft:iron_sword", "minecraft:diamond_sword", "minecraft:iron_chestplate", "minecraft:bow", "minecraft:crossbow"};
         StringBuilder touched = new StringBuilder();

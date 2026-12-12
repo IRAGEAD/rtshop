@@ -246,6 +246,7 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   **exact 고침 (첫 시험 run 48975821808 의 모드팩 서버 3 실패)**: 성능 값 매기기 · 장비 값 올리기가 exactPrice 상품을 건너뛰어 매입가가 「올리기 전 값의 50%」 로 남고 적은 값까지 깎여 산 값 그대로 되팔렸음
   (Arsenal 망치 셋 · 영원한 밤의 낫 — 「사서 되팔면 50% 까지」 실패), 성능 값 목록에서도 빠져 Test39415 · 39416 실패. → 두 단계가 exactPrice 상품도 자동대로 셈하고 (사는 값은 맨 끝에서 덮음),
   맨 끝에서 성능 값 장비는 매입가 ≤ 적은 값 × gearSellRatio (20%) — 올린 것은 자동 매입가 그대로, 내린 셋 (Jabberwocky · 철 · 다이아 대검) 은 새 값의 20%. 편집기에서 값을 고친 성능 값 장비도 같은 규칙.
+  run 48981385024 (3a48fd9b): 모드팩 서버 1 실패 — Test39415 「만들 수 없는 장비는 성능 값 × 모드 배수, 팔 때 20%」 가 exact 품목 (값을 정한 것) 도 보아서 → exact 품목은 빼고 셈 (Test496Prices 가 봄).
   앞 run 48973439878 (fb69d24b, 값 없이) 의 모드팩 서버 2 실패 (4.0.0 밭: 내 구획에 씨앗이 안 심김) 는 다음 run 에서 다시 나지 않음 → 흔들림.
   제안 · 까닭: docs/prices/special_496/proposal.md (reprice.py · reprice.json, 바탕은 ci-fullpack-screenshots 의 export/blacksmith.txt). Test496Prices (조각 덧붙이기 · 설치된 품목의 값 · 시험 아이템 없음),
   Test39416 의 철 대검은 정한 값 15,000.
