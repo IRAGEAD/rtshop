@@ -13,7 +13,7 @@ import java.util.TreeSet;
  * (CI 가 「[rtshop-audit]」 줄을 모아 logs/mixin-audit.txt 로).
  * <p>
  * 첫 시험에서 Mixin 의 audit() 는 서버에서 처음 걸린 클래스 하나에서 멈췄다 (MixinTransformerError, 어느 클래스인지 남기지 않음) —
- * 그래서 설정마다의 대상 (IMixinConfig.getTargets) 을 하나씩 따로 불러 (초기화는 하지 않음 — 믹스인은 불러올 때 붙는다)
+ * 그래서 설정마다의 대상 (IMixinConfig.getTargets — 처리된 설정은 변환기의 MixinProcessor.configs 에서) 을 하나씩 따로 불러 (초기화는 하지 않음 — 믹스인은 불러올 때 붙는다)
  * 걸린 클래스와 까닭을 모두 남긴다. 이 판에 없는 클래스 (서버의 게임 화면 쪽 클래스 등) 는 세기만 한다.
  */
 public final class MixinAudit {
@@ -40,16 +40,22 @@ public final class MixinAudit {
     private static void run(String side) {
         TreeSet<String> targets = new TreeSet<>();
         java.util.Map<String, String> owner = new java.util.HashMap<>();
-        for (org.spongepowered.asm.mixin.transformer.Config c : org.spongepowered.asm.mixin.Mixins.getConfigs()) {
+        List<org.spongepowered.asm.mixin.extensibility.IMixinConfig> configs = configs(side);
+        if (configs.isEmpty()) {
+            // 처리된 설정을 읽지 못하면 예전처럼 Mixin 의 audit() (첫 오류에서 멈출 수 있다)
+            RtShop.LOGGER.warn("[rtshop-audit] {}: could not read the processed mixin configs — falling back to MixinEnvironment.audit()", side);
+            org.spongepowered.asm.mixin.MixinEnvironment.getCurrentEnvironment().audit();
+            return;
+        }
+        for (org.spongepowered.asm.mixin.extensibility.IMixinConfig cfg : configs) {
             try {
-                org.spongepowered.asm.mixin.extensibility.IMixinConfig cfg = c.getConfig();
                 for (String t : cfg.getTargets()) {
                     String name = t.replace('/', '.');
                     targets.add(name);
                     owner.merge(name, cfg.getName(), (a, b) -> a.contains(b) ? a : a + ", " + b);
                 }
             } catch (Throwable t) {
-                RtShop.LOGGER.warn("[rtshop-audit] {}: could not read the targets of {}: {}", side, c.getName(), t.toString());
+                RtShop.LOGGER.warn("[rtshop-audit] {}: could not read the targets of {}: {}", side, cfg.getName(), t.toString());
             }
         }
         org.spongepowered.asm.service.IClassProvider classes = org.spongepowered.asm.service.MixinService.getService().getClassProvider();
@@ -71,6 +77,46 @@ public final class MixinAudit {
         absentForTest = absent;
         RtShop.LOGGER.info("[rtshop-audit] {}: {} targets, {} broken, {} not in this game (other side or a mod that is not here)",
                 side, targets.size(), brokenForTest.size(), absent);
+    }
+
+    /**
+     * 처리가 끝난 믹스인 설정들. Mixins.getConfigs() 는 아직 처리하지 않은 설정만 돌려준다 (처리하면 빠진다) — 그래서
+     * 지금 쓰는 변환기 (MixinTransformer) 의 processor (MixinProcessor) 의 configs 를 리플렉션으로 읽는다 (CI 점검에서만 부름).
+     */
+    @SuppressWarnings("unchecked")
+    private static List<org.spongepowered.asm.mixin.extensibility.IMixinConfig> configs(String side) {
+        List<org.spongepowered.asm.mixin.extensibility.IMixinConfig> out = new ArrayList<>();
+        try {
+            Object transformer = org.spongepowered.asm.mixin.MixinEnvironment.getCurrentEnvironment().getActiveTransformer();
+            Object processor = field(transformer, "processor");
+            for (String name : new String[]{"configs", "pendingConfigs"}) {
+                Object list = field(processor, name);
+                if (list instanceof java.util.Collection<?> c) {
+                    for (Object o : c) {
+                        if (o instanceof org.spongepowered.asm.mixin.extensibility.IMixinConfig cfg && !out.contains(cfg)) out.add(cfg);
+                    }
+                }
+            }
+            RtShop.LOGGER.info("[rtshop-audit] {}: {} mixin configs (transformer {})", side, out.size(), transformer == null ? "null" : transformer.getClass().getName());
+        } catch (Throwable t) {
+            RtShop.LOGGER.warn("[rtshop-audit] {}: reading the mixin configs failed: {}", side, t.toString());
+            causes(side, t);
+        }
+        return out;
+    }
+
+    private static Object field(Object o, String name) throws ReflectiveOperationException {
+        if (o == null) throw new NoSuchFieldException(name + " (null)");
+        for (Class<?> c = o.getClass(); c != null; c = c.getSuperclass()) {
+            try {
+                java.lang.reflect.Field f = c.getDeclaredField(name);
+                f.setAccessible(true);
+                return f.get(o);
+            } catch (NoSuchFieldException ignored) {
+                // 위 클래스에서 찾는다
+            }
+        }
+        throw new NoSuchFieldException(name + " in " + o.getClass().getName());
     }
 
     private static void causes(String side, Throwable t) {
