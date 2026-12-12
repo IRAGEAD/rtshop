@@ -370,10 +370,10 @@ public final class NpcLookClient {
         return new float[]{yaw, pitch};
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
     /** 4.9.3: 투명한 몸 위에 그리는 모습 (창밖의 사람 — WindowFigure 의 갑옷 거치대). */
     public static final java.util.Set<String> GHOST_LOOKS = java.util.Set.of("window_mother");
 
+    @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onRender(RenderLivingEvent.Pre<?, ?> event) {
         try {
             onRender$safe(event);
