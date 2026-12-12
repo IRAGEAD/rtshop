@@ -2905,7 +2905,7 @@
   "item.rtshop.wooden_token.desc2": "낚싯바늘과 물결이 엇갈린 무늬가 새겨져 있다.",
   "item.rtshop.wooden_token.guide": "퀘스트에 내는 물건이 아니니 늘 지니고 다니세요. 쪽을 넘기면 무늬의 뜻이 적혀 있습니다.",
   "item.rtshop.matron_letter": "원장의 편지",
-  "item.rtshop.matron_letter.desc1": "소금 곶 고아원의 원장 마르타가 니코와 당신에게 보낸 편지 묶음.",
+  "item.rtshop.matron_letter.desc1": "소금 곶 고아원의 원장 바바라가 니코와 당신에게 보낸 편지 묶음.",
   "item.rtshop.matron_letter.desc2": "손에 들고 우클릭하면 읽는다. 이야기가 나아가면 편지가 늘어난다.",
   "item.rtshop.matron_letter.guide": "퀘스트에 내는 물건이 아니니, 편지가 늘 때마다 꺼내 읽어 보세요.",
   "rtshop.quest.obj.escort": "데려가기: %s",
@@ -3113,7 +3113,7 @@
   "item.rtshop.nameless_list.desc2": "맨 끝 줄: 「갓난아이 하나. 곶 끝 집.」 여백에 낚싯바늘과 물결.",
   "item.rtshop.nameless_list.guide": "퀘스트에 내는 물건이 아니니 늘 지니고 다니세요. 빈 줄을 채울 날이 옵니다.",
   "item.rtshop.mothers_letter": "봉한 편지",
-  "item.rtshop.mothers_letter.desc1": "레아의 할아버지가 스무 해 동안 뜯지 않고 지닌 편지. 받는 이: 「이 아이를 맞는 이에게」.",
+  "item.rtshop.mothers_letter.desc1": "힐데의 할아버지가 스무 해 동안 뜯지 않고 지닌 편지. 받는 이: 「이 아이를 맞는 이에게」.",
   "item.rtshop.mothers_letter.desc2": "폭풍의 눈 안에서 열었다. 기록관 이사벨이 재의 잉크로 옮겨 적은 것.",
   "item.rtshop.mothers_letter.guide": "퀘스트에 내는 물건이 아니니, 이야기의 기념으로 간직하세요. 손에 들고 우클릭하면 읽습니다."
 }

@@ -251,7 +251,7 @@ EN.update({
 "story_2_10": ("The Campfire",
  "Today we rest. We fill our bellies before the snowfields. Bring cooked mutton and sweet berries. The supper they liked best on the march. …I'll tell you about them while we eat. The things I never put in the log. Call the archivist too. She'll have things to write. Nico will come without being called. He only has to smell the smoke.",
  "Bring 4 cooked mutton and 6 sweet berries, and listen to Roran by the campfire.",
- "(Isabel wrote until the back of her hand was black.) …Strange. For twenty years I remembered them as a number. Eleven. Now I've said it they're people. Thomas couldn't whistle. That's written down somewhere now. …Five at the fire tonight. That Lea girl too. Never answered a thing. But she sat there to the end."),
+ "(Isabel wrote until the back of her hand was black.) …Strange. For twenty years I remembered them as a number. Eleven. Now I've said it they're people. Thomas couldn't whistle. That's written down somewhere now. …Five at the fire tonight. That Hilde girl too. Never answered a thing. But she sat there to the end."),
 "story_2_11": ("Heart of Ice",
  "I hear Roran is going to the northern snowfields himself. On that leg. …There's no stopping him. As it happens I have a request. A frost giant sleeps there holding a crystal of cold. To face fire we need a cold that can put fire to sleep. First find where the giant sleeps. Roran says he'll stop at the hunters' igloo on the way. There's a wall there he stopped reading halfway, twenty years ago.",
  "Examine what the hunters wrote on the wall of an igloo in the snowfields, then find where the frost giant sleeps and examine what shows under the ice.",

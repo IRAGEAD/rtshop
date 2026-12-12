@@ -1,5 +1,5 @@
 {
- "version": 29,
+ "version": 30,
  "_help": "NPC 대화. npcs 의 키는 NPC 키(shop_상점ID, quest_NPCID, bank, job, attendance, gacha). greet: 인사 (조건이 맞는 것 중 마지막), chatter: 일상 이야기 (무작위 한 마디), topics: 이야기 주제 (need: flags·notFlags·quests·items 조건, 3.75 부터 met: 그 NPC 와 이야기한 뒤 · heard: terms 의 낱말을 들은 뒤). 문장은 \"이름: 대사\" 로 말하는 사람을 바꿀 수 있고, {\"ko\": \"...\", \"en\": \"...\"} 로 두 언어를 적을 수 있습니다. 직접 고쳤다면 \"edited\": true 로 두세요 (모드 업데이트 때 덮어쓰지 않습니다). absent: 이야기 속에서 그 사람이 자리를 비운 때 [{\"text\", \"need\"}] — 조건이 맞는 동안 그 사람의 화면에서 NPC 를 그리지 않고, 말을 걸면 그 글만 보인다 (\"stay\": true 면 보이되 그 한 마디만).",
  "edited": false,
  "terms": {
@@ -371,8 +371,8 @@
        "en": "I looked at the sea from the pier. For the first time. Toward the cape. …It dazzled me. As if a thousand years of sitting with my back to it had been for nothing."
       },
       {
-       "ko": "그 여자 이름이 아라였다지. 적혀 있다니 됐네. 내가 할 말은 그것뿐일세. 다른 말은 할 자격이 없네.",
-       "en": "Her name was Ara, I hear. It is written down; that is enough. That is all I have to say. I have no right to say more."
+       "ko": "그 여자 이름이 나래였다지. 적혀 있다니 됐네. 내가 할 말은 그것뿐일세. 다른 말은 할 자격이 없네.",
+       "en": "Her name was Narae, I hear. It is written down; that is enough. That is all I have to say. I have no right to say more."
       }
      ],
      "need": {
@@ -390,8 +390,8 @@
      },
      "lines": [
       {
-       "ko": "(문틈으로) …마지막 장을 들었네. 물마루. 열두 집. 그 줄에서 숨을 쉴 수가 없었네.",
-       "en": "(Through the gap in the door) …I heard the last page. Mulmaru. Twelve houses. I could not breathe at that line."
+       "ko": "(문틈으로) …마지막 장을 들었네. 물보라. 열두 집. 그 줄에서 숨을 쉴 수가 없었네.",
+       "en": "(Through the gap in the door) …I heard the last page. Mulbora. Twelve houses. I could not breathe at that line."
       },
       {
        "ko": "내 이름을 적지 않은 건 자네가 옳았네. 그 자리에 그 이름들이 있어야 했네.",
@@ -1365,13 +1365,13 @@
     {
      "id": "ch4_jar_retold",
      "title": {
-      "ko": "레아의 항아리",
-      "en": "Lea's jar"
+      "ko": "힐데의 항아리",
+      "en": "Hilde's jar"
      },
      "lines": [
       {
-       "ko": "레아 씨가 기록고 작업대에 항아리를 하나 두고 갔어요. 처음 그 흔적 유적에서부터 모아 온 도기 조각으로 맞춘 거래요.",
-       "en": "Lea left a jar on the archive workbench. She pieced it together from shards she had been gathering ever since those first trail ruins."
+       "ko": "힐데 씨가 기록고 작업대에 항아리를 하나 두고 갔어요. 처음 그 흔적 유적에서부터 모아 온 도기 조각으로 맞춘 거래요.",
+       "en": "Hilde left a jar on the archive workbench. She pieced it together from shards she had been gathering ever since those first trail ruins."
       },
       {
        "ko": "항아리의 표시는 읽고 돌아서면 다 잊혀요. 그런데 조사대원님 나무 패를 대 보니까, 하나가 안 잊혔어요. 낚싯바늘과 물결. 「곶 끝 집」.",
@@ -1394,13 +1394,13 @@
     {
      "id": "ch5_cape",
      "title": {
-      "ko": "물마루",
-      "en": "Mulmaru"
+      "ko": "물보라",
+      "en": "Mulbora"
      },
      "lines": [
       {
-       "ko": "물마루. 곶의 말로 파도 꼭대기래요. 레아 씨가 알려 줬어요. 할아버지 명부 맨 뒷장에 곶의 말이 몇 개 적혀 있었대요.",
-       "en": "Mulmaru. In the cape's tongue it means the crest of a wave. Lea told me. A few words of the cape were written on the last page of her grandfather's roll."
+       "ko": "물보라. 곶의 말로 바위에 부서지는 파도 물방울이래요. 힐데 씨가 알려 줬어요. 할아버지 명부 맨 뒷장에 곶의 말이 몇 개 적혀 있었대요.",
+       "en": "Mulbora. In the cape's tongue it means the spray of a wave breaking on the rocks. Hilde told me. A few words of the cape were written on the last page of her grandfather's roll."
       },
       {
        "ko": "어머니 잉크는 다 썼어요. 아깝지 않아요. 마지막 한 방울까지 이름을 적었으니까요.",
@@ -1416,13 +1416,13 @@
     {
      "id": "ch5_name_first",
      "title": {
-      "ko": "너울",
-      "en": "Neoul"
+      "ko": "도담",
+      "en": "Dodam"
      },
      "lines": [
       {
-       "ko": "너울. 먼바다의 큰 물결이래요. 저는 아직 조사대원님이라고 불러요. 그 이름은… 불러도 될 때 알려 주세요. 그때부터 부를게요.",
-       "en": "Neoul. The great swell of the open sea, she said. I still call you Investigator. That name… tell me when I may use it. I'll start then."
+       "ko": "도담. 곶의 말로 탈 없이 잘 자라라는 뜻이래요. 저는 아직 조사대원님이라고 불러요. 그 이름은… 불러도 될 때 알려 주세요. 그때부터 부를게요.",
+       "en": "Dodam. In the cape's tongue it means 'grow up safe and sound', she said. I still call you Investigator. That name… tell me when I may use it. I'll start then."
       },
       {
        "ko": "니코 씨는 벌써 부르더라고요. 세 번에 한 번쯤. 틀린 척하면서요.",
@@ -1465,8 +1465,8 @@
      },
      "lines": [
       {
-       "ko": "너울. 지금은 {name}. 니코 씨가 그 사이에 쉼표를 찍을지 마침표를 찍을지 한참 고민했어요.",
-       "en": "Neoul. Now {name}. Nico agonised a long time over whether to put a comma or a full stop between them."
+       "ko": "도담. 지금은 {name}. 니코 씨가 그 사이에 쉼표를 찍을지 마침표를 찍을지 한참 고민했어요.",
+       "en": "Dodam. Now {name}. Nico agonised a long time over whether to put a comma or a full stop between them."
       },
       {
        "ko": "결국 마침표로 했어요. 둘 다 끝까지 쓴 이름이라서요.",
@@ -1865,13 +1865,13 @@
     {
      "id": "ch4_lea_absolve",
      "title": {
-      "ko": "레아",
-      "en": "Lea"
+      "ko": "힐데",
+      "en": "Hilde"
      },
      "lines": [
       {
-       "ko": "레아가 훈련장에서 할아버지 칼을 닦더라. 처음 봤다, 그걸 꺼내는 건.",
-       "en": "Lea was polishing her grandfather's sword at the training ground. First time I've seen her take it out."
+       "ko": "힐데가 훈련장에서 할아버지 칼을 닦더라. 처음 봤다, 그걸 꺼내는 건.",
+       "en": "Hilde was polishing her grandfather's sword at the training ground. First time I've seen her take it out."
       },
       {
        "ko": "네가 뭐라고 했는지는 묻지 않겠다. 칼을 꺼낼 만한 말이었겠지.",
@@ -1890,13 +1890,13 @@
     {
      "id": "ch4_lea_quiet",
      "title": {
-      "ko": "레아",
-      "en": "Lea"
+      "ko": "힐데",
+      "en": "Hilde"
      },
      "lines": [
       {
-       "ko": "레아가 요즘 말이 더 줄었다. 그런데 아침마다 네 방 쪽을 한 번 본다. 세는 거다. 나처럼.",
-       "en": "Lea talks even less these days. But every morning she looks once toward your room. She's counting. Like I do."
+       "ko": "힐데가 요즘 말이 더 줄었다. 그런데 아침마다 네 방 쪽을 한 번 본다. 세는 거다. 나처럼.",
+       "en": "Hilde talks even less these days. But every morning she looks once toward your room. She's counting. Like I do."
       },
       {
        "ko": "말 안 한 게 잘한 거다. 할 말이 생기면 그때 해라. 둘 다.",
@@ -1915,13 +1915,13 @@
     {
      "id": "ch4_lea_together",
      "title": {
-      "ko": "레아",
-      "en": "Lea"
+      "ko": "힐데",
+      "en": "Hilde"
      },
      "lines": [
       {
-       "ko": "레아가 명부를 들고 시청 서기한테 갔다. 곶의 이름이 남은 데가 있냐고. 하루가 장부를 다 꺼냈다더라.",
-       "en": "Lea took her roll to the town clerk. Asked if any name from the cape is left anywhere. Haru pulled out every ledger he has, I hear."
+       "ko": "힐데가 명부를 들고 시청 서기한테 갔다. 곶의 이름이 남은 데가 있냐고. 하루가 장부를 다 꺼냈다더라.",
+       "en": "Hilde took her roll to the town clerk. Asked if any name from the cape is left anywhere. Haru pulled out every ledger he has, I hear."
       },
       {
        "ko": "둘이 밤새 대조했다. 아직 하나도 못 찾았다. 그래도 둘 다 내일도 한다더라.",
@@ -1962,13 +1962,13 @@
     {
      "id": "ch5_lea_absolve",
      "title": {
-      "ko": "레아",
-      "en": "Lea"
+      "ko": "힐데",
+      "en": "Hilde"
      },
      "lines": [
       {
-       "ko": "레아가 떠났다. 다음 원정지로. 먼저 가서 길을 본다더라. 명단에는 이름을 그대로 뒀다. 돌아올 때 세려고.",
-       "en": "Lea's gone. To the next expedition ground. Going ahead to scout the way, she says. I left her name on the list. So I can count her when she's back."
+       "ko": "힐데가 떠났다. 다음 원정지로. 먼저 가서 길을 본다더라. 명단에는 이름을 그대로 뒀다. 돌아올 때 세려고.",
+       "en": "Hilde's gone. To the next expedition ground. Going ahead to scout the way, she says. I left her name on the list. So I can count her when she's back."
       },
       {
        "ko": "할아버지 명부는 두고 갔다. 「전함」 칸이 채워진 채로. 이제 그건 짐이 아니라더라.",
@@ -1987,13 +1987,13 @@
     {
      "id": "ch5_lea_quiet",
      "title": {
-      "ko": "레아",
-      "en": "Lea"
+      "ko": "힐데",
+      "en": "Hilde"
      },
      "lines": [
       {
-       "ko": "레아가 곶에 남았다. 열두 집 자리에 돌을 세운다더라. 하루가 돌 나를 수레를 빌려줬다.",
-       "en": "Lea stayed at the cape. Setting a stone on each of the twelve house sites, she says. Haru lent her a cart to haul the stones."
+       "ko": "힐데가 곶에 남았다. 열두 집 자리에 돌을 세운다더라. 하루가 돌 나를 수레를 빌려줬다.",
+       "en": "Hilde stayed at the cape. Setting a stone on each of the twelve house sites, she says. Haru lent her a cart to haul the stones."
       },
       {
        "ko": "가끔 다녀와라. 말 안 해도 된다. 그 애는 세는 걸로 안다.",
@@ -2012,13 +2012,13 @@
     {
      "id": "ch5_lea_together",
      "title": {
-      "ko": "레아",
-      "en": "Lea"
+      "ko": "힐데",
+      "en": "Hilde"
      },
      "lines": [
       {
-       "ko": "레아가 훈련장에서 신입들 줄을 세우더라. 네 옆자리는 비워 두고.",
-       "en": "Lea's lining up the new recruits at the training ground. Leaving the spot next to you empty."
+       "ko": "힐데가 훈련장에서 신입들 줄을 세우더라. 네 옆자리는 비워 두고.",
+       "en": "Hilde's lining up the new recruits at the training ground. Leaving the spot next to you empty."
       },
       {
        "ko": "다음 원정 명단 맨 위에 둘 다 적었다. 지우지 마라.",

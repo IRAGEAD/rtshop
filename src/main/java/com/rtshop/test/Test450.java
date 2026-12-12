@@ -150,7 +150,7 @@ final class Test450 {
                         + "that is spoken before asking again (Nico's three questions offer 6 false memories)",
                 bad.isEmpty() && nicoWrong == 6 && wrong >= 6, replies + " reply lines · " + wrong + " false · Nico " + nicoWrong + " · " + bad);
 
-        // 영어판: 서장 · 1장의 모든 글 (대사 · 장면 · 대답 · 동행의 말) 과 니코 · 레아의 인사
+        // 영어판: 서장 · 1장의 모든 글 (대사 · 장면 · 대답 · 동행의 말) 과 니코 · 힐데의 인사
         List<String> missing = new ArrayList<>();
         for (QuestDef q : qs.values()) {
             if (!q.id.startsWith("story_0_") && !q.id.startsWith("story_1_")) continue;
@@ -224,11 +224,11 @@ final class Test450 {
                         && plain.equals("기록관 이사벨"),
                 ko + " | " + en + " | " + (deck.length() > 60 ? deck.substring(0, 60) : deck));
         Map<String, String> who = new HashMap<>();
-        for (String[] l : com.rtshop.npc.NpcLooks.speakerLooks(p, List.of("니코: 밥 먹었어?", "레아: …또 너야.", "장로 에르윈: 수업 전에 하나 묻지.", "기록관 이사벨: 첫째.")))
+        for (String[] l : com.rtshop.npc.NpcLooks.speakerLooks(p, List.of("니코: 밥 먹었어?", "힐데: …또 너야.", "장로 에르윈: 수업 전에 하나 묻지.", "기록관 이사벨: 첫째.")))
             who.put(l[0], l[1]);
-        SelfTest.check("4.5.0 short speaker names in story lines find their person's look (\"니코: …\" → Nico, \"레아: …\" → Lea, \"장로 에르윈: …\" → the Elder), "
+        SelfTest.check("4.5.0 short speaker names in story lines find their person's look (\"니코: …\" → Nico, \"힐데: …\" → Lea, \"장로 에르윈: …\" → the Elder), "
                         + "full names still first",
-                "nico".equals(who.get("니코")) && "lea".equals(who.get("레아")) && "erwin".equals(who.get("장로 에르윈")) && "isabel".equals(who.get("기록관 이사벨")), who);
+                "nico".equals(who.get("니코")) && "lea".equals(who.get("힐데")) && "erwin".equals(who.get("장로 에르윈")) && "isabel".equals(who.get("기록관 이사벨")), who);
     }
 
     // ------------------------------------------------------------------ 진행도 옮기기 (story_v13)
@@ -254,7 +254,7 @@ final class Test450 {
                 did && !again && merged && grown && notYet && tokens == 1 && letters == 1 && QuestManager.hasFlag(p, "story_v13"),
                 did + "/" + again + " · merged " + merged + " · igloo " + java.util.Arrays.toString(igloo) + " · token " + tokens + " letter " + letters);
 
-        // 나: 앞자리가 바뀐 퀘스트 (요새의 해독제 → 레아 구출) 는 처음부터, 나무 패를 이미 가진 사람에게 둘째를 주지 않음
+        // 나: 앞자리가 바뀐 퀘스트 (요새의 해독제 → 힐데 구출) 는 처음부터, 나무 패를 이미 가진 사람에게 둘째를 주지 않음
         QuestManager.reset(p);
         p.getInventory().clearContent();
         p.getInventory().add(new ItemStack(token));

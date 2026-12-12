@@ -5551,6 +5551,7 @@ final class ClientSelfTest2 {
     private static volatile boolean ch106Before450, shown450;
     private static volatile long time450 = -1;
     private static volatile float[] look450;
+    private static volatile int figureId493 = -1;   // 4.9.3: 창밖의 사람 (갑옷 거치대) 의 엔티티 번호
 
     static {
         add(mc -> {
@@ -5616,7 +5617,7 @@ final class ClientSelfTest2 {
             Cinematic.play("{\"kind\":\"title\",\"chapter\":\"서장\",\"title\":\"폭풍 뒤의 부두\",\"subtitle\":\"폭풍 조사대, 베스탈리아에 닿다\",\"color\":\"E8C878\","
                     + "\"seconds\":0.6,\"closeScreen\":true,\"then\":{\"kind\":\"vision\",\"speaker\":\"폭풍의 눈 · 조사대 배 위에서\",\"color\":\"8FB8D8\",\"seconds\":30,"
                     + "\"text\":\"갑판이 크게 기운다. 폭풍의 눈이 배를 한 바퀴 돈다. 들여다보듯이, 천천히.\\n난간에 매달린 니코가 소리친다. \\\"Dev! 저기 봐, 폭풍이 우리를 보고 있어!\\\"\\n"
-                    + "돛줄을 감아쥔 레아는 대답하지 않는다. 폭풍이 아니라 당신을 보고 있다.\\n목에 건 나무 패가… 잠깐, 따뜻하다.\"}}");
+                    + "돛줄을 감아쥔 힐데는 대답하지 않는다. 폭풍이 아니라 당신을 보고 있다.\\n목에 건 나무 패가… 잠깐, 따뜻하다.\"}}");
             waitTicks(40);
         });
         add(mc -> {
@@ -5631,6 +5632,7 @@ final class ClientSelfTest2 {
         add(mc -> {
             look450 = null;
             shown450 = false;
+            figureId493 = -1;
             onServer(mc, sp -> {
                 ch106Before450 = com.rtshop.quest.QuestManager.isCompleted(sp, "story_1_06");
                 time450 = sp.serverLevel().getDayTime();
@@ -5639,6 +5641,7 @@ final class ClientSelfTest2 {
                 com.rtshop.story.WindowFigure.clearForTest(sp);
                 shown450 = com.rtshop.story.WindowFigure.show(sp);
                 net.minecraft.world.entity.Entity e = com.rtshop.story.WindowFigure.liveForTest(sp);
+                figureId493 = e == null ? -1 : e.getId();
                 if (e != null) {
                     double dx = e.getX() - sp.getX(), dz = e.getZ() - sp.getZ(), dy = e.getY() + 1.4 - sp.getEyeY();
                     float yaw = (float) (Math.atan2(dz, dx) * 180 / Math.PI) - 90F;
@@ -5658,6 +5661,11 @@ final class ClientSelfTest2 {
             if (look450 != null) shot(mc, "450d_window_figure");
             check("4.5.0 (picture) at night in town the withered figure stands by the lodging window, facing you (skipped when no ground was found)",
                     !shown450 || look450 != null, shown450 + " " + java.util.Arrays.toString(look450));
+            String figLook = figureId493 < 0 ? null : NpcLookClient.lookOfForTest(figureId493);
+            int[] figParts = NpcLookClient.partsForTest("window_mother");
+            check("4.9.3 the figure at the window now wears the window person's own look (the mother from the finale, not a zombie head), drawn over the invisible stand",
+                    !shown450 || ("window_mother".equals(figLook) && figParts.length == 6 && figParts[1] > 30 && NpcLookClient.GHOST_LOOKS.contains("window_mother")),
+                    shown450 + " · " + figLook + " · " + java.util.Arrays.toString(figParts));
             onServer(mc, sp -> {
                 com.rtshop.story.WindowFigure.clearForTest(sp);
                 if (time450 >= 0) sp.serverLevel().setDayTime(time450);
@@ -6053,7 +6061,7 @@ final class ClientSelfTest2 {
         });
     }
 
-    // ------------------------------------------------------------------ 4.9.2 니코 · 레아 새 모습 (12-11 저녁 「새로 추천해줘」 → 니코 2 조사대 막내 · 레아 1 전령 기사의 외투)
+    // ------------------------------------------------------------------ 4.9.2 니코 · 힐데 새 모습 (12-11 저녁 「새로 추천해줘」 → 니코 2 조사대 막내 · 힐데 1 전령 기사의 외투)
     static {
         add(mc -> {
             int[] nico = NpcLookClient.partsForTest("nico"), lea = NpcLookClient.partsForTest("lea");

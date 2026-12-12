@@ -136,10 +136,23 @@ public final class NpcNames {
         return null;
     }
 
+    /** 4.9.3: 이야기 인물의 기본 이름을 바꾼 것 (옛 기본 이름 → 새 이름). 세워 둔 이야기 NPC 의 머리 위 이름이 옛 기본 이름 그대로일 때만 바꾼다
+     *  (서버 주인이 직접 붙인 이름은 그대로). 12-12 「레아의 이름도 리아와 너무 겹치는 느낌이 있어서 변경해줘」. */
+    public static final java.util.Map<String, String> RENAMED_STORY_NPC = java.util.Map.of("조사대원 레아", "조사대원 힐데");
+
     /** 서 있는 NPC 의 이름을 설정대로 맞춘다 (바뀌었을 때만). */
     public static void refresh(Entity e) {
         String[] kr = keyAndRole(e);
-        if (kr == null || kr[1] == null) return;
+        if (kr == null) {
+            Component cur = e.getCustomName();
+            String want = cur == null ? null : RENAMED_STORY_NPC.get(cur.getString());
+            if (want != null && e.getTags().stream().anyMatch(t -> t.startsWith(com.rtshop.quest.QuestManager.QUEST_TAG_PREFIX))) {
+                e.setCustomName(Component.literal(want));
+                e.setCustomNameVisible(true);
+            }
+            return;
+        }
+        if (kr[1] == null) return;
         String want = display(kr[0], kr[1]);
         Component cur = e.getCustomName();
         if (cur == null || !cur.getString().equals(want)) {

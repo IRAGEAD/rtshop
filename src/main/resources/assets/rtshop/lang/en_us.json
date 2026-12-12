@@ -2905,7 +2905,7 @@
   "item.rtshop.wooden_token.desc2": "Carved with a fish hook crossed by a wave.",
   "item.rtshop.wooden_token.guide": "No quest takes this; keep it with you. Turn the pages to read what the mark means.",
   "item.rtshop.matron_letter": "The Matron's Letters",
-  "item.rtshop.matron_letter.desc1": "Letters from Martha, matron of the Salt Cape orphanage, to Nico and you.",
+  "item.rtshop.matron_letter.desc1": "Letters from Barbara, matron of the Salt Cape orphanage, to Nico and you.",
   "item.rtshop.matron_letter.desc2": "Right-click to read. More letters arrive as the story goes on.",
   "item.rtshop.matron_letter.guide": "No quest takes this; take it out and read it whenever a new letter arrives.",
   "rtshop.quest.obj.escort": "Escort: %s",
@@ -3113,7 +3113,7 @@
   "item.rtshop.nameless_list.desc2": "The last line: 'One infant. The house at the cape's end.' A fish hook and a wave in the margin.",
   "item.rtshop.nameless_list.guide": "No quest takes this; keep it with you. The day will come to fill the empty line.",
   "item.rtshop.mothers_letter": "The Sealed Letter",
-  "item.rtshop.mothers_letter.desc1": "A letter Lea's grandfather carried unopened for twenty years. Addressed: 'To whoever receives this child.'",
+  "item.rtshop.mothers_letter.desc1": "A letter Hilde's grandfather carried unopened for twenty years. Addressed: 'To whoever receives this child.'",
   "item.rtshop.mothers_letter.desc2": "Opened in the eye of the storm. Copied out by Isabel the Archivist in ash ink.",
   "item.rtshop.mothers_letter.guide": "No quest takes this; keep it as a memento of the story. Right-click to read it."
 }

@@ -371,6 +371,9 @@ public final class NpcLookClient {
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
+    /** 4.9.3: 투명한 몸 위에 그리는 모습 (창밖의 사람 — WindowFigure 의 갑옷 거치대). */
+    public static final java.util.Set<String> GHOST_LOOKS = java.util.Set.of("window_mother");
+
     public static void onRender(RenderLivingEvent.Pre<?, ?> event) {
         try {
             onRender$safe(event);
@@ -391,7 +394,8 @@ public final class NpcLookClient {
             absentSkippedForTest++;
             return;
         }
-        if (look == null || e.isInvisible() || !ClientConfig.get().npcLooks) return;
+        // 4.9.3: 창밖의 사람 (투명한 갑옷 거치대 — 몸이 보이지 않게 투명) 은 투명해도 그 사람 모습을 그린다
+        if (look == null || (e.isInvisible() && !GHOST_LOOKS.contains(look)) || !ClientConfig.get().npcLooks) return;
         Model m = model(look);
         if (m == null) return;
         event.setCanceled(true);

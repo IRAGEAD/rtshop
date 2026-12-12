@@ -24,8 +24,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * 4.8.0 자체 점검 — 5단계 이야기 · 4장 「일곱 봉인」 을 주인공 중심으로 다시 씀 (docs/story_s5_ch4_plan.md — 추천안: 36 퀘스트 · 세 걸음 · 레아의 돌판 · 「곶에 간 편지」).
- * 자료 (합친 15 · 36 퀘스트 · 줄기 · 요약 · 받는 사람 · 끝 장면 · 구출 · 호위 · 항아리 · 레아의 선택 · 앞 장의 선택이 돌아오는 장면 · 영어판),
+ * 4.8.0 자체 점검 — 5단계 이야기 · 4장 「일곱 봉인」 을 주인공 중심으로 다시 씀 (docs/story_s5_ch4_plan.md — 추천안: 36 퀘스트 · 세 걸음 · 힐데의 돌판 · 「곶에 간 편지」).
+ * 자료 (합친 15 · 36 퀘스트 · 줄기 · 요약 · 받는 사람 · 끝 장면 · 구출 · 호위 · 항아리 · 힐데의 선택 · 앞 장의 선택이 돌아오는 장면 · 영어판),
  * 고른 것에 따라 달라지는 장면 (byFlag), 이름 없는 명단의 끝 장 (아이템 · 읽을거리) · 나무 패의 둘째 쪽, 돌아오는 대화, 진행도 옮기기 (story_v16).
  */
 final class Test480 {
@@ -151,7 +151,7 @@ final class Test480 {
                         + "without Cataclysm), the Elder's escort from the clock (only with Cataclysm, after the stake is pulled), and Lea's jar in town (two slime balls)",
                 rescueOk && escortOk && jarOk, rescueOk + "/" + escortOk + "/" + jarOk);
 
-        // 레아의 돌판 (◆ 셋) · 이름 없는 명단 · 앞 장의 선택이 돌아오는 장면
+        // 힐데의 돌판 (◆ 셋) · 이름 없는 명단 · 앞 장의 선택이 돌아오는 장면
         QuestDef scale = qs.get("story_4_23a"), bridge = qs.get("story_4_23d");
         boolean tablet = find(scale, QuestDef.Type.INSPECT, QuestDef.modOk("fdbosses") ? "c4_tablet" : "c4_tablet_f") != null;
         boolean lea = scale != null && scale.choices.size() == 3 && scale.choices.get(0).flags.contains("ch4_lea_absolve")
@@ -194,7 +194,7 @@ final class Test480 {
         JsonObject quiet = QuestManager.sceneFor(p, scale.sceneDone), dark = QuestManager.sceneFor(p, sea.sceneDone);
         boolean ok = !none.has("byFlag") && scale.sceneDone.get("text").getAsString().equals(none.get("text").getAsString())
                 && together.get("text").getAsString().contains("같이 갚을게") && quiet.get("text").getAsString().contains("나도야")
-                && "조사대원 레아".equals(together.get("speaker").getAsString()) && !together.has("byFlag")
+                && "조사대원 힐데".equals(together.get("speaker").getAsString()) && !together.has("byFlag")
                 && seaNone.get("text").getAsString().contains("흥얼거리던") && open.get("text").getAsString().contains("창을 열어 두던")
                 && dark.get("text").getAsString().contains("등불을 끄던");
         SelfTest.check("4.8.0 Lea's answer on the Scale Island follows what the hero said (together → 'we'll repay it together', quiet → 'me too'), and the eight "
@@ -334,7 +334,7 @@ final class Test480 {
         boolean gotRoll = roll != null && p.getInventory().contains(new ItemStack(roll));
         boolean marks = QuestManager.hasFlag(p, "ch4_jar_mark") && QuestManager.hasFlag(p, "ch4_jar_missed") && QuestManager.hasFlag(p, "clue_cape_tablet")
                 && QuestManager.hasFlag(p, "ch4_nameless_list") && QuestManager.hasFlag(p, "clue_211th") && QuestManager.hasFlag(p, "clue_asked_scale");
-        // 라: 4장을 끝낸 사람은 그대로 (레아에게 한 말은 고르지 않은 채로)
+        // 라: 4장을 끝낸 사람은 그대로 (힐데에게 한 말은 고르지 않은 채로)
         QuestManager.reset(p);
         pr = QuestManager.progressOf(p);
         pr.flags.add("story_ch4_done");

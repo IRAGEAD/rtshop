@@ -261,12 +261,27 @@ public final class NpcLooks {
     /** 이 사람에게 이 엔티티를 어떤 모습으로 보일지: 자리를 비웠으면 ABSENT (동행은 그 자리에 있는 그 사람이므로 제외). */
     public static String lookFor(ServerPlayer p, Entity e) {
         if (e instanceof com.rtshop.story.CompanionEntity c) return lookOf(personKey(c.npcId()));
+        // 4.9.3: 마을 창밖에 서는 시든 사람 (WindowFigure — 투명한 갑옷 거치대) 도 종장의 그 사람 모습으로 (모습을 끈 화면에는 예전처럼 좀비 머리 · 가죽 옷)
+        if (e.getTags().contains(com.rtshop.story.WindowFigure.TAG)) return lookOf(personKey(com.rtshop.story.WindowFigure.PERSON));
         String key = keyOf(e);
         if (key != null && com.rtshop.story.Dialogue.hiddenFor(p, key)) return ABSENT;
         String look = lookOf(key);
         String[] v = STORY_VARIANTS.get(look);
         if (v != null && QuestManager.hasFlag(p, v[0])) return v[1];
         return look;
+    }
+
+    /** 4.9.3: 막 나타난 엔티티의 모습을 1초 동기화를 기다리지 않고 곧장 보낸다 (창밖의 사람이 첫 순간에 좀비 머리로 보이지 않게). */
+    public static void pushNow(ServerPlayer p, Entity e) {
+        if (p == null || e == null || p instanceof FakePlayer || p.connection == null || !get().enabled) return;
+        String look = lookFor(p, e);
+        if (look == null || look.isEmpty()) return;
+        SENT.computeIfAbsent(p.getUUID(), u -> new HashMap<>()).put(e.getId(), look);
+        JsonObject add = new JsonObject();
+        add.addProperty(Integer.toString(e.getId()), look);
+        JsonObject o = new JsonObject();
+        o.add("looks", add);
+        ShopNet.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new StoryPacket(StoryPacket.NPC_LOOKS, o.toString()));
     }
 
     /** 엔티티의 NPC 열쇠 (레이드 안내인 포함). NPC 가 아니면 null. */

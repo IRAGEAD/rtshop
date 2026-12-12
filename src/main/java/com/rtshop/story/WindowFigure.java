@@ -35,6 +35,7 @@ import java.util.UUID;
  * 1장 「나는 모른다」 (story_1_06) 를 끝낸 사람이 밤에 마을 안에 있으면, 가끔 (하룻밤에 한 번까지) 12 ~ 16칸 떨어진 곳에 시든 사람의 모습 하나가 서서 이쪽을 본다.
  * 해치지 않는다. 다가가면 (6칸) 그 가락 (가사 없는) 이 아주 작게 들리고 연기처럼 흩어진다. 90초가 지나거나 날이 밝아도 사라진다.
  * 몸은 투명한 갑옷 거치대에 좀비 머리와 바랜 가죽 옷 — 마을의 철 골렘 · 몹이 노리지 않게. 뒤의 장 (종장) 에서 이름을 찾아 줄 사람 (docs/story_s5_plan.md 5절).
+ * 4.9.3: 화면에는 그 위에 종장의 그 사람 모습 (npc_looks window_mother — NpcLooks.lookFor) 을 입힌다. 모습을 끈 화면에는 예전처럼 좀비 머리 · 가죽 옷.
  */
 @Mod.EventBusSubscriber(modid = RtShop.MODID)
 public final class WindowFigure {
@@ -42,6 +43,8 @@ public final class WindowFigure {
     }
 
     public static final String TAG = "rtshop_window_figure";
+    /** 4.9.3: 창밖의 사람이 입는 모습의 인물 (npc_looks 열쇠 quest_window_mother — 종장의 밤길 동행과 같은 사람). */
+    public static final String PERSON = "window_mother";
     private static final String NIGHT = "rtshop_window_night";
     /** 다 끝난 뒤 (뒤의 장에서 이름을 찾아 주면) 더는 오지 않게 하는 표식. */
     public static final String REST_FLAG = "window_rest";
@@ -132,6 +135,7 @@ public final class WindowFigure {
             s.setItemSlot(EquipmentSlot.LEGS, dyed(Items.LEATHER_LEGGINGS, 0x4A4640));
             s.setItemSlot(EquipmentSlot.FEET, dyed(Items.LEATHER_BOOTS, 0x3C3228));
             level.addFreshEntity(s);
+            com.rtshop.npc.NpcLooks.pushNow(p, s);   // 4.9.3: 첫 순간부터 그 사람 모습으로 (모습을 끈 화면에는 좀비 머리 · 가죽 옷)
             level.sendParticles(ParticleTypes.ASH, fx, y + 1, fz, 12, 0.3, 0.6, 0.3, 0.01);
             LIVE.put(p.getUUID(), new Live(s.getUUID(), level, level.getGameTime(), new int[]{-1, 0}));
             pers(p).putLong(NIGHT, night(level));

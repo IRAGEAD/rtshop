@@ -23,7 +23,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * 4.9.0 자체 점검 — 5단계 이야기 · 종장 「연대기의 마지막 장」 을 주인공 중심으로 다시 씀 (docs/story_s5_ch5_plan.md — 추천안: 14 퀘스트 · 봉한 편지 · 너울 · 쉬는 어머니).
+ * 4.9.0 자체 점검 — 5단계 이야기 · 종장 「연대기의 마지막 장」 을 주인공 중심으로 다시 씀 (docs/story_s5_ch5_plan.md — 추천안: 14 퀘스트 · 봉한 편지 · 도담 · 쉬는 어머니).
  * 자료 (합친 셋 · 14 퀘스트 · 줄기 · 요약 · 장의 Gold · 합친 자리의 걸음 · 구출 · 곶의 막 넷 · 호위 · 폭풍의 눈 · 빈 줄의 선택 · 앞 장의 선택이 돌아오는 장면 · 영어판),
  * 고른 것에 따라 달라지는 장면 (byFlag), 봉한 편지 (아이템 · 읽을거리) · 채운 줄 · 나무 패 셋째 쪽 · 다섯째 편지, 돌아오는 대화, 새 장치 (밤에만 나타나는 동행 ·
  * 생물 군계 여럿 · 끝음을 올린 가락 · 창 앞의 사람의 모습), 진행도 옮기기 (story_v17).
@@ -157,7 +157,7 @@ final class Test490 {
                 && line.choices.get(0).flags.contains("fin_name_first") && line.choices.get(1).flags.contains("fin_name_given") && line.choices.get(2).flags.contains("fin_name_both")
                 && line.choices.get(1).text.contains("{name}") && line.rewardFlags.contains(com.rtshop.story.WindowFigure.REST_FLAG) && line.rewardFlags.contains("ch5_cape_named")
                 && line.rewardItems.stream().anyMatch(i -> "rtshop:mothers_letter".equals(i.item)) && byFlag(line.sceneAccept, "ch2_plea_name", "ch2_plea_nico", "ch2_plea_none")
-                && byFlag(line.sceneDone, "fin_name_given", "fin_name_both") && then(line.sceneDone) != null && "아라".equals(then(line.sceneDone).get("speaker").getAsString());
+                && byFlag(line.sceneDone, "fin_name_given", "fin_name_both") && then(line.sceneDone) != null && "나래".equals(then(line.sceneDone).get("speaker").getAsString());
         boolean openSet = true;
         for (String id : CAPE_ACT) openSet &= QuestManager.S9_OPEN.contains(id) && qs.containsKey(id);
         SelfTest.check("4.9.0 the cape: four steps on a stony shore (Lea waiting, Gert's knock, Nico counting twelve houses, the window frame and twenty marks of a "
@@ -203,9 +203,9 @@ final class Test490 {
         QuestManager.setFlag(p, "fin_name_given", true);
         JsonObject given = QuestManager.sceneFor(p, line.sceneDone);
         JsonObject leaNone = then(dockNone), leaTogether = then(dockTogether), pier = then(leaTogether);
-        boolean ok = text(first).contains("갓난아이 하나 · 너울\n") && text(both).contains("너울. 지금은 {name}.") && text(given).contains("갓난아이 하나 · {name}")
+        boolean ok = text(first).contains("갓난아이 하나 · 도담\n") && text(both).contains("도담. 지금은 {name}.") && text(given).contains("갓난아이 하나 · {name}")
                 && !both.has("byFlag") && then(both) != null && text(then(both)).contains("끝음을 올리는구나")
-                && text(leaNone).contains("떠나려다 말았어") && text(leaTogether).contains("물마루") && pier != null && text(pier).contains("하나 더")
+                && text(leaNone).contains("떠나려다 말았어") && text(leaTogether).contains("물보라") && pier != null && text(pier).contains("하나 더")
                 && "window_full".equals(pier.get("tune").getAsString())
                 && text(eyeNone).contains("시들지 않은 얼굴") && text(eyeOpen).contains("창을 열어 두었다") && "storm_eye".equals(eyeOpen.get("weather").getAsString());
         SelfTest.check("4.9.0 the empty line reads the chosen name (Neoul / the current name / both), Ara's last words follow it; Lea's farewell at the dock follows "
@@ -232,13 +232,13 @@ final class Test490 {
         QuestManager.forceComplete(p, "story_5_11d");
         QuestManager.setFlag(p, "fin_name_both", true);
         String after = pages(p, "rtshop:mothers_letter"), roll = pages(p, "rtshop:nameless_list"), token = pages(p, "rtshop:wooden_token");
-        boolean read = !before.contains("너울") && after.contains("이 아이를 맞는 이에게") && after.contains("끝을 올리면 배가 돌아온다고요") && after.contains("「전함」")
-                && !rollBefore.contains("너울. 지금은") && roll.contains("너울. 지금은") && !tokenBefore.contains("아라의 아이") && token.contains("물마루 곶, 끝 집 아라의 아이");
+        boolean read = !before.contains("도담") && after.contains("이 아이를 맞는 이에게") && after.contains("끝을 올리면 배가 돌아온다고요") && after.contains("「전함」")
+                && !rollBefore.contains("도담. 지금은") && roll.contains("도담. 지금은") && !tokenBefore.contains("나래의 아이") && token.contains("물보라 곶, 끝 집 나래의 아이");
         QuestManager.forceComplete(p, "story_5_12");
         QuestManager.setFlag(p, "ch1_letter_boat", true);
         String letters = pages(p, "rtshop:matron_letter"), last = pages(p, "rtshop:chronicle_last_page");
-        boolean nico = letters.contains("그 작은 배 얘기") && letters.contains("이름이 둘이 됐어요") && !letters.contains("이제 너울이래요") && letters.contains("다녀왔어요. 다녀올게요.")
-                && last.contains("물마루 곶, 열두 집");
+        boolean nico = letters.contains("그 작은 배 얘기") && letters.contains("이름이 둘이 됐어요") && !letters.contains("이제 도담이래요") && letters.contains("다녀왔어요. 다녀올게요.")
+                && last.contains("물보라 곶, 열두 집");
         SelfTest.check("4.9.0 the sealed letter is an item to keep (Ara's letter, the back page of twelve houses, where the original went); the nameless roll gains its "
                         + "filled line with the chosen name, the wooden token its last page, the Chronicle's last page the cape, and Nico's fifth letter to the matron "
                         + "answers the line added at the end of chapter 1",

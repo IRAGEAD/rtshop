@@ -18,8 +18,8 @@ import java.util.UUID;
 
 /**
  * 4.9.1 자체 점검 — 12-11 16:44 「모든 작업이 완벽하게 완료되었는지 확인해줘」 에서 찾은 종장의 빠진 곳 (docs/story_s5_ch5_plan.md 와 맞춤):
- * 이어지는 장면 ("then") 도 저마다 byFlag 로 갈림 (QuestManager.sceneFor) · 곶과 빈 줄에서 레아에게 한 말 · 계단의 장로 (장갑 아래의 대답) · 부두의 오스카 (3장 식탁) ·
- * 폭풍의 눈의 창 문구 · 곶에 남는 레아 · 스킬라 숨은 이야기 끝의 마지막 마중 · 레아 · 니코 · 하루의 대화 · 영어판.
+ * 이어지는 장면 ("then") 도 저마다 byFlag 로 갈림 (QuestManager.sceneFor) · 곶과 빈 줄에서 힐데에게 한 말 · 계단의 장로 (장갑 아래의 대답) · 부두의 오스카 (3장 식탁) ·
+ * 폭풍의 눈의 창 문구 · 곶에 남는 힐데 · 스킬라 숨은 이야기 끝의 마지막 마중 · 힐데 · 니코 · 하루의 대화 · 영어판.
  */
 final class Test491 {
     private Test491() {
@@ -94,7 +94,7 @@ final class Test491 {
         JsonObject fire = scene(p, "story_5_11a", true, "ch4_lea_quiet"), fireNone = scene(p, "story_5_11a", true),
                 eye = scene(p, "story_5_11c", true, "ch1_window_dark"), eyeOpen = scene(p, "story_5_11c", true, "ch1_window_open"),
                 quietEnd = scene(p, "story_5_12", true, "ch4_lea_quiet");
-        boolean cape = fire != null && text(fire).contains("담요") && text(fireNone).contains("처음 와 봐") && speaker(fire).equals("조사대원 레아");
+        boolean cape = fire != null && text(fire).contains("담요") && text(fireNone).contains("처음 와 봐") && speaker(fire).equals("조사대원 힐데");
         boolean window = eye != null && text(eye).contains("그날 끈 등불을, 오늘은 켜서 걸었다") && text(eyeOpen).contains("그날처럼 창을 열어 두었다");
         boolean lea = quietEnd != null && text(then(quietEnd)).contains("그날 저울 앞에서 못 한 말을, 당신이 그제야 한다") && text(then(then(quietEnd))).contains("하나 더");
         JsonObject steps = scene(p, "story_4_29", true, "ch4_lea_absolve"), stepsNone = scene(p, "story_4_29", true);
@@ -112,7 +112,7 @@ final class Test491 {
                 cape && window && lea && scylla && lamp, cape + "/" + window + "/" + lea + "/" + scylla + "/" + lamp);
     }
 
-    // ------------------------------------------------------------------ 레아 · 니코 · 하루의 대화
+    // ------------------------------------------------------------------ 힐데 · 니코 · 하루의 대화
 
     private static List<String> topics(FakePlayer p, String npc) {
         List<String> out = new ArrayList<>();
