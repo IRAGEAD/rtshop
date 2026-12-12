@@ -1,0 +1,319 @@
+== CMCommonConfig: sections and defaults
+287:    public static class EnderGuardian {
+288:        public static double healthMultiplier = 1.0;
+289:        public static double attackMultiplier = 1.0;
+290:        public static double damageCap = 22.0;
+291:        public static double dpsCap = 13.0;
+292:        public static int dpsLimitTime = 20;
+293:        public static double rangeCap = 12.0;
+294:        public static double natureHeal = 25.0;
+295:        public static boolean respawner = true;
+296:        public static boolean ignoreMobGriefing = true;
+297:        public static double GravityPunchHpdamage = 0.05;
+298:        public static double TeleportAttackHpdamage = 0.05;
+299:        public static double KnockbackHpdamage = 0.06;
+300:        public static double UppercutHpdamage = 0.1;
+301:        public static double RocketPunchHpdamage = 0.1;
+302:        public static double AreaAttackHpdamage = 0.08;
+303:        public static int BlockBreakingX = 15;
+304:        public static int BlockBreakingY = 2;
+305:        public static int BlockBreakingZ = 15;
+306:        public static double VoidRuneDamage = 9.0;
+307:        public static boolean SeparatePhaseMusic = true;
+310:    public static class EnderGolem {
+311:        public static double healthMultiplier = 1.0;
+312:        public static double attackMultiplier = 1.0;
+313:        public static double damageCap = 999999.0;
+314:        public static double dpsCap = 999999.0;
+315:        public static int dpsLimitTime = 20;
+316:        public static double rangeCap = 8.0;
+317:        public static double natureHeal = 25.0;
+318:        public static boolean ignoreMobGriefing = false;
+319:        public static double VoidRuneDamage = 7.0;
+322:    public static class NetheriteMonstrosity {
+323:        public static double healthMultiplier = 1.0;
+324:        public static double attackMultiplier = 1.0;
+325:        public static double damageCap = 25.0;
+326:        public static double dpsCap = 20.0;
+327:        public static int dpsLimitTime = 20;
+328:        public static double rangeCap = 18.0;
+329:        public static double natureHeal = 25.0;
+330:        public static boolean respawner = true;
+331:        public static boolean ignoreMobGriefing = true;
+332:        public static int Lavabombmagazine = 3;
+333:        public static int Lavabombamount = 3;
+334:        public static int LavabombDuration = 350;
+335:        public static int LavabombRandomDuration = 150;
+336:        public static boolean BodyCollided = true;
+337:        public static double SmashHpdamage = 0.08;
+338:        public static double FlameJetDamage = 7.0;
+339:        public static double FlareBombDamage = 10.0;
+342:    public static class NetheriteMinistrosity {
+343:        public static double healthMultiplier = 1.0;
+344:        public static double attackMultiplier = 1.0;
+347:    public static class Ignis {
+348:        public static double healthMultiplier = 1.0;
+349:        public static double attackMultiplier = 1.0;
+350:        public static double damageCap = 20.0;
+351:        public static double dpsCap = 14.0;
+352:        public static int dpsLimitTime = 20;
+353:        public static double rangeCap = 15.0;
+354:        public static double natureHeal = 25.0;
+355:        public static boolean ignoreMobGriefing = true;
+356:        public static double HealingMultiplier = 1.0;
+357:        public static boolean SeparatePhaseMusic = true;
+360:    public static class IgnitedRevenant {
+361:        public static double healthMultiplier = 1.0;
+362:        public static double attackMultiplier = 1.0;
+363:        public static double AshenbreathDamage = 4.0;
+364:        public static double BlazingBoneDamage = 5.0;
+367:    public static class Harbinger {
+368:        public static double healthMultiplier = 1.0;
+369:        public static double attackMultiplier = 1.0;
+370:        public static double damageCap = 22.0;
+371:        public static double dpsCap = 14.0;
+372:        public static int dpsLimitTime = 20;
+373:        public static double rangeCap = 35.0;
+374:        public static double natureHeal = 25.0;
+375:        public static boolean respawner = true;
+376:        public static boolean ignoreMobGriefing = true;
+377:        public static double AutoHeal = 2.0;
+378:        public static double LifeSteal = 5.0;
+379:        public static double WitherMissiledamage = 8.0;
+380:        public static double Laserdamage = 5.0;
+381:        public static double DeathLaserdamage = 5.0;
+382:        public static double DeathLaserHpdamage = 0.05;
+383:        public static double ChargeHpDamage = 0.06;
+386:    public static class Prowler {
+387:        public static double healthMultiplier = 1.0;
+388:        public static double attackMultiplier = 1.0;
+389:        public static double rangeCap = 15.0;
+390:        public static double HomingMissiledamage = 5.0;
+391:        public static double DeathLaserdamage = 5.0;
+392:        public static double DeathLaserHpdamage = 0.05;
+395:    public static class Leviathan {
+396:        public static double healthMultiplier = 1.0;
+397:        public static double attackMultiplier = 1.0;
+398:        public static double damageCap = 20.0;
+399:        public static double dpsCap = 15.0;
+400:        public static int dpsLimitTime = 20;
+401:        public static double rangeCap = 38.0;
+402:        public static double natureHeal = 25.0;
+403:        public static boolean ignoreMobGriefing = true;
+404:        public static double BiteHpDamage = 0.1;
+405:        public static double RushHpDamage = 0.05;
+406:        public static double TailSwingHpDamage = 0.06;
+407:        public static double TentacleHpDamage = 0.06;
+408:        public static double DimensionalRiftDamage = 10.0;
+409:        public static double AbyssBlastDamage = 10.0;
+410:        public static double AbyssBlastHpDamage = 0.1;
+411:        public static double AbyssOrbdamage = 4.0;
+412:        public static boolean ImmuneOutofWater = true;
+413:        public static boolean SeparatePhaseMusic = true;
+416:    public static class BabyLeviathan {
+417:        public static double healthMultiplier = 1.0;
+418:        public static double attackMultiplier = 1.0;
+421:    public static class AmethystCrab {
+422:        public static double healthMultiplier = 1.0;
+423:        public static double attackMultiplier = 1.0;
+424:        public static double EarthQuakeDamage = 5.0;
+425:        public static double AmethystClusterDamage = 12.0;
+428:    public static class AncientRemnant {
+429:        public static double healthMultiplier = 1.0;
+430:        public static double attackMultiplier = 1.0;
+431:        public static double damageCap = 21.0;
+432:        public static double dpsCap = 14.0;
+433:        public static int dpsLimitTime = 20;
+434:        public static double rangeCap = 14.0;
+435:        public static double natureHeal = 25.0;
+436:        public static boolean respawner = true;
+437:        public static boolean ignoreMobGriefing = true;
+438:        public static double ChargeHpDamage = 0.1;
+439:        public static double HpDamage = 0.05;
+440:        public static double StompHpDamage = 0.03;
+441:        public static double EarthQuakeDamage = 11.0;
+442:        public static double AncientDesertSteledamage = 11.0;
+445:    public static class ModernRemnant {
+446:        public static double healthMultiplier = 1.0;
+447:        public static double attackMultiplier = 1.0;
+450:    public static class Koboleton {
+451:        public static double CauseKoboletontoDropItemInHandPercent = 5.0;
+454:    public static class Kobolediator {
+455:        public static double healthMultiplier = 1.0;
+456:        public static double attackMultiplier = 1.0;
+457:        public static boolean ignoreMobGriefing = false;
+460:    public static class Wadjet {
+461:        public static double healthMultiplier = 1.0;
+462:        public static double attackMultiplier = 1.0;
+463:        public static double Sandstorm_damage = 6.0;
+464:        public static double AncientDesertSteledamage = 11.0;
+467:    public static class Scylla {
+468:        public static double healthMultiplier = 1.0;
+469:        public static double attackMultiplier = 1.0;
+470:        public static double damageCap = 21.0;
+471:        public static double dpsCap = 13.0;
+472:        public static int dpsLimitTime = 20;
+473:        public static double rangeCap = 12.0;
+474:        public static double natureHeal = 25.0;
+475:        public static boolean respawner = true;
+476:        public static boolean ignoreMobGriefing = true;
+477:        public static double SpearDamage = 14.0;
+478:        public static double LightningStormDamage = 10.0;
+479:        public static double LightningAreaDamage = 4.0;
+480:        public static double SnakeDamage = 16.0;
+481:        public static double AnchorDamage = 16.0;
+482:        public static boolean WeatherChange = true;
+483:        public static double HpDamage = 0.05;
+484:        public static double SpinHpDamage = 0.07;
+485:        public static double StormHpDamage = 0.04;
+488:    public static class Clawdian {
+489:        public static double healthMultiplier = 1.0;
+490:        public static double attackMultiplier = 1.0;
+491:        public static double damageCap = 21.0;
+492:        public static double dpsCap = 12.0;
+493:        public static int dpsLimitTime = 20;
+494:        public static double rangeCap = 12.0;
+495:        public static double natureHeal = 25.0;
+496:        public static boolean ignoreMobGriefing = false;
+499:    public static class Maledictus {
+500:        public static double healthMultiplier = 1.0;
+501:        public static double attackMultiplier = 1.0;
+502:        public static double damageCap = 20.0;
+503:        public static double dpsCap = 13.0;
+504:        public static int dpsLimitTime = 20;
+505:        public static double rangeCap = 14.0;
+506:        public static double natureHeal = 25.0;
+507:        public static boolean ignoreMobGriefing = true;
+508:        public static double PhantomHalberdDamage = 11.0;
+509:        public static double HpDamage = 0.05;
+510:        public static double ShockWaveHpDamage = 0.03;
+511:        public static double AOEHpDamage = 0.15;
+512:        public static double FlyingSmashHpDamage = 0.1;
+513:        public static double SmashHpDamage = 0.08;
+514:        public static double PhantomArrowDamage = 5.0;
+517:    public static class Aptrgangr {
+518:        public static double healthMultiplier = 1.0;
+519:        public static double attackMultiplier = 1.0;
+520:        public static double natureHeal = 25.0;
+521:        public static double AxeBladeDamage = 8.0;
+524:    public static class ETC {
+525:        public static int ReturnHome = 20;
+528:    public static class Spawning {
+529:        public static int DeeplingSpawnWeight = 2;
+530:        public static int DeeplingSpawnRolls = 30;
+531:        public static int DeeplingBruteSpawnWeight = 1;
+532:        public static int DeeplingBruteSpawnRolls = 50;
+533:        public static int DeeplingAnglerSpawnWeight = 2;
+534:        public static int DeeplingAnglerSpawnRolls = 30;
+535:        public static int DeeplingPriestSpawnWeight = 1;
+536:        public static int DeeplingPriestSpawnRolls = 70;
+537:        public static int DeeplingWarlockSpawnWeight = 1;
+538:        public static int DeeplingWarlockSpawnRolls = 70;
+539:        public static int CoralgolemSpawnWeight = 1;
+540:        public static int CoralgolemSpawnRolls = 70;
+541:        public static int AmethystCrabSpawnWeight = 1;
+542:        public static int AmethystCrabSpawnRolls = 20;
+543:        public static int KoboletonSpawnWeight = 15;
+544:        public static int KoboletonSpawnRolls = 1;
+545:        public static int IgnitedBerserkerSpawnWeight = 7;
+546:        public static int IgnitedBerserkerSpawnRolls = 2;
+549:    public static class IgnitiumArmor {
+550:        public static double armorMultiplier = 1.0;
+551:        public static double toughness = 4.0;
+552:        public static double knockbackResistance = 0.15;
+555:    public static class CursiumArmor {
+556:        public static double armorMultiplier = 1.0;
+557:        public static double toughness = 4.0;
+558:        public static double knockbackResistance = 0.05;
+561:    public static class BoneReptileArmor {
+562:        public static double armorMultiplier = 1.0;
+563:        public static double toughness = 2.5;
+564:        public static double knockbackResistance = 0.15;
+567:    public static class BloomStoneArmor {
+568:        public static double armorMultiplier = 1.0;
+569:        public static double toughness = 2.0;
+570:        public static double knockbackResistance = 0.1;
+573:    public static class Incinerator {
+574:        public static double attackDamage = 14.0;
+575:        public static double attackSpeed = 1.4;
+576:        public static int cooldown = 400;
+579:    public static class BulwarkOfTheFlame {
+580:        public static int cooldown = 80;
+583:    public static class GauntletOfGuard {
+584:        public static double attackDamage = 11.0;
+585:        public static double attackSpeed = 1.6;
+588:    public static class GauntletOfBulwark {
+589:        public static double attackDamage = 11.0;
+590:        public static double attackSpeed = 1.6;
+591:        public static int cooldown = 80;
+594:    public static class GauntletOfMaelstrom {
+595:        public static double attackDamage = 11.0;
+596:        public static double attackSpeed = 1.6;
+597:        public static int cooldown = 180;
+600:    public static class InfernalForge {
+601:        public static double attackDamage = 13.0;
+602:        public static double attackSpeed = 1.0;
+603:        public static int cooldown = 80;
+606:    public static class VoidForge {
+607:        public static double attackDamage = 13.0;
+608:        public static double attackSpeed = 1.0;
+609:        public static int cooldown = 100;
+610:        public static double runeDamage = 7.0;
+613:    public static class Brontes {
+614:        public static double attackDamage = 13.0;
+615:        public static double attackSpeed = 1.0;
+616:        public static double stormareadamage = 1.0;
+617:        public static double stormdamage = 10.0;
+620:    public static class MeatShredder {
+621:        public static double attackDamage = 8.5;
+622:        public static double attackSpeed = 1.4;
+625:    public static class Annihilator {
+626:        public static double attackDamage = 8.5;
+627:        public static double attackSpeed = 1.6;
+630:    public static class WASW {
+631:        public static int missileCooldown = 40;
+632:        public static double missileDamage = 16.0;
+633:        public static int howitzerCooldown = 100;
+636:    public static class VASW {
+637:        public static int howitzerCooldown = 160;
+638:        public static double runeDamage = 7.0;
+641:    public static class VoidCore {
+642:        public static int cooldown = 160;
+643:        public static double runeDamage = 7.0;
+646:    public static class SandstormInABottle {
+647:        public static int cooldown = 300;
+650:    public static class SoulRender {
+651:        public static double attackDamage = 15.0;
+652:        public static double attackSpeed = 1.05;
+653:        public static int cooldown = 100;
+654:        public static double phantomHalberdDamage = 12.0;
+657:    public static class Immolator {
+658:        public static double attackDamage = 8.5;
+659:        public static double attackSpeed = 1.6;
+660:        public static int cooldown = 250;
+663:    public static class Ceraunus {
+664:        public static double attackDamage = 16.0;
+665:        public static double attackSpeed = 0.7;
+666:        public static int cooldown = 150;
+667:        public static double waveDamage = 6.0;
+670:    public static class TidalClaws {
+671:        public static double attackDamage = 8.0;
+672:        public static double attackSpeed = 1.6;
+675:    public static class Astrape {
+676:        public static double attackDamage = 10.5;
+677:        public static double attackSpeed = 1.4;
+678:        public static double damage = 11.0;
+679:        public static double areaDamage = 2.0;
+680:        public static int cooldown = 60;
+683:    public static class CursedBow {
+684:        public static double damage = 8.0;
+687:    public static class WrathOfTheDesert {
+688:        public static double damage = 7.5;
+691:    public static class LaserGatling {
+692:        public static double damage = 7.0;
+695:    public static class AncientSpear {
+696:        public static double attackDamage = 9.5;
+697:        public static double attackSpeed = 1.4;
+698:        public static double sandstormdamage = 6.0;
+701:    public static class Blocks {
+702:        public static int CursedTombstoneCooldown = 1;

@@ -1,0 +1,539 @@
+== jar: packcache/fdbosses-3.2-1.20.1.jar
+== mods.toml
+modLoader="javafml" #mandatory
+
+loaderVersion="[47,)" #mandatory
+
+license="All Rights Reserved"
+
+[[mods]] #mandatory
+
+# The modid of the mod
+modId="fdbosses" #mandatory
+
+version="3.2" #mandatory
+
+displayName="Qliphoth Awakening" #mandatory
+
+authors="FINDERFEED" #optional
+
+description='''Adds various bosses with unique mechanics'''
+
+[[mixins]]
+config="fdbosses.mixins.json"
+
+[[accessTransformers]]
+file="META-INF/accesstransformer.cfg"
+
+[[dependencies.fdbosses]] #optional
+    modId="forge" #mandatory
+
+    type="required" #mandatory
+
+    versionRange="[47.1.1,)" #mandatory
+
+    ordering="NONE"
+
+    side="BOTH"
+
+    mandatory = true
+
+[[dependencies.fdbosses]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+    mandatory = true
+
+[[dependencies.fdbosses]]
+    modId="fdlib"
+    type="required"
+    versionRange="[1.0.8,2.0.0)"
+    ord
+== classes
+com/finderfeed/fdbosses/BossClientEvents.class
+com/finderfeed/fdbosses/BossClientModEvents.class
+com/finderfeed/fdbosses/BossClientPackets.class
+com/finderfeed/fdbosses/BossEvents.class
+com/finderfeed/fdbosses/BossMixinHandler.class
+com/finderfeed/fdbosses/BossModEvents.class
+com/finderfeed/fdbosses/BossTargetFinder.class
+com/finderfeed/fdbosses/BossUtil$1.class
+com/finderfeed/fdbosses/BossUtil$StructureTags.class
+com/finderfeed/fdbosses/BossUtil.class
+com/finderfeed/fdbosses/FDBosses.class
+com/finderfeed/fdbosses/FDBossesServerScheduler$DelayedServerAction.class
+com/finderfeed/fdbosses/FDBossesServerScheduler.class
+com/finderfeed/fdbosses/client/BossClientMixinHandle.class
+com/finderfeed/fdbosses/client/BossCommonMixinHandle.class
+com/finderfeed/fdbosses/client/BossParticles$1.class
+com/finderfeed/fdbosses/client/BossParticles$10.class
+com/finderfeed/fdbosses/client/BossParticles$11.class
+com/finderfeed/fdbosses/client/BossParticles$12.class
+com/finderfeed/fdbosses/client/BossParticles$2.class
+com/finderfeed/fdbosses/client/BossParticles$3.class
+com/finderfeed/fdbosses/client/BossParticles$4.class
+com/finderfeed/fdbosses/client/BossParticles$5.class
+com/finderfeed/fdbosses/client/BossParticles$6.class
+com/finderfeed/fdbosses/client/BossParticles$7.class
+com/finderfeed/fdbosses/client/BossParticles$8.class
+com/finderfeed/fdbosses/client/BossParticles$9.class
+com/finderfeed/fdbosses/client/BossParticles.class
+com/finderfeed/fdbosses/client/BossRenderUtil.class
+com/finderfeed/fdbosses/client/boss_codex/BossCodexScreen.class
+com/finderfeed/fdbosses/client/boss_codex/FlashyColoredQuadParticle$1.class
+com/finderfeed/fdbosses/client/boss_codex/FlashyColoredQuadParticle.class
+com/finderfeed/fdbosses/client/boss_codex/FlashyTexturedScreenParticle.class
+com/finderfeed/fdbosses/client/boss_codex/LineBetweenStars.class
+com/finderfeed/fdbosses/client/boss_codex/StarButton.class
+com/finderfeed/fdbosses/client/boss_screen/BaseBossScreen.class
+com/finderfeed/fdbosses/client/boss_screen/ChesedBossScreen$1.class
+com/finderfeed/fdbosses/client/boss_screen/ChesedBossScreen.class
+com/finderfeed/fdbosses/client/boss_screen/GeburahBossScreen$1.class
+com/finderfeed/fdbosses/client/boss_screen/GeburahBossScreen.class
+com/finderfeed/fdbosses/client/boss_screen/MalkuthBossScreen$1.class
+com/finderfeed/fdbosses/client/boss_screen/MalkuthBossScreen.class
+com/finderfeed/fdbosses/client/boss_screen/SubscribersScreen.class
+com/finderfeed/fdbosses/client/boss_screen/screen_definitions/BossInfo.class
+com/finderfeed/fdbosses/client/boss_screen/screen_definitions/BossScreenEntry.class
+com/finderfeed/fdbosses/client/boss_screen/screen_definitions/BossScreenOptions.class
+com/finderfeed/fdbosses/client/boss_screen/screen_definitions/BossScreens.class
+com/finderfeed/fdbosses/client/boss_screen/text_block_processors/BossConfigFloatValueProcessor.class
+com/finderfeed/fdbosses/client/boss_screen/text_block_processors/MobEffectTextProcessor.class
+com/finderfeed/fdbosses/client/boss_screen/util/KilledASefirotException.class
+com/finderfeed/fdbosses/client/boss_screen/util/TimedText.class
+com/finderfeed/fdbosses/client/boss_screen/widget/BossAbilitesWidget.class
+com/finderfeed/fdbosses/client/boss_screen/widget/BossAbilitiesButtonContainer.class
+com/finderfeed/fdbosses/client/boss_screen/widget/BossDetailsWidget.class
+com/finderfeed/fdbosses/client/boss_screen/widget/DidntReadSkillWarningWidget.class
+com/finderfeed/fdbosses/client/boss_screen/widget/FDButtonWithTexture.class
+com/finderfeed/fdbosses/client/boss_screen/widget/FDSkillButton.class
+com/finderfeed/fdbosses/client/boss_screen/widget/QliphothAwakeningSocialsWidget.class
+com/finderfeed/fdbosses/client/boss_screen/widget/SkillInfoWidget.class
+com/finderfeed/fdbosses/client/overlay/ElectrifiedOverlay.class
+com/finderfeed/fdbosses/client/overlay/GeburahSinsOverlay.class
+com/finderfeed/fdbosses/client/overlay/MalkuthWeaknessOverlay.class
+com/finderfeed/fdbosses/client/particles/DecalParticle.class
+com/finderfeed/fdbosses/client/particles/DecalParticleOptions$1.class
+com/finderfeed/fdbosses/client/particles/DecalParticleOptions.class
+com/finderfeed/fdbosses/client/particles/DecalParticleType.class
+com/finderfeed/fdbosses/client/particles/FlameWithStoneParticle$Factory.class
+com/finderfeed/fdbosses/client/particles/FlameWithStoneParticle.class
+com/finderfeed/fdbosses/client/particles/GravityOptionsParticle.class
+com/finderfeed/fdbosses/client/particles/GravityOptionsParticleType.class
+com/finderfeed/fdbosses/client/particles/GravityParticleOptions$1.class
+com/finderfeed/fdbosses/client/particles/GravityParticleOptions.class
+com/finderfeed/fdbosses/client/particles/IceChunkParticle$Factory.class
+com/finderfeed/fdbosses/client/particles/IceChunkParticle.class
+com/finderfeed/fdbosses/client/particles/arc_lightning/ArcLightningOptions$1.class
+com/finderfeed/fdbosses/client/particles/arc_lightning/ArcLightningOptions$Builder.class
+com/finderfeed/fdbosses/client/particles/arc_lightning/ArcLightningOptions.class
+com/finderfeed/fdbosses/client/particles/arc_lightning/ArcLightningParticle$1.class
+com/finderfeed/fdbosses/client/particles/arc_lightning/ArcLightningParticle$Factory.class
+com/finderfeed/fdbosses/client/particles/arc_lightning/ArcLightningParticle.class
+com/finderfeed/fdbosses/client/particles/arc_preparation_particle/ArcAttackPreparationParticle$1.class
+com/finderfeed/fdbosses/client/particles/arc_preparation_particle/ArcAttackPreparationParticle$Factory.class
+com/finderfeed/fdbosses/client/particles/arc_preparation_particle/ArcAttackPreparationParticle.class
+com/finderfeed/fdbosses/client/particles/arc_preparation_particle/ArcAttackPreparationParticleOptions$1.class
+com/finderfeed/fdbosses/client/particles/arc_preparation_particle/ArcAttackPreparationParticleOptions.class
+com/finderfeed/fdbosses/client/particles/chesed_attack_ray/ChesedAttackRayParticle$Factory.class
+com/finderfeed/fdbosses/client/particles/chesed_attack_ray/ChesedAttackRayParticle.class
+com/finderfeed/fdbosses/client/particles/chesed_attack_ray/ChesedRayOptions$1.class
+com/finderfeed/fdbosses/client/particles/chesed_attack_ray/ChesedRayOptions$Builder.class
+com/finderfeed/fdbosses/client/particles/chesed_attack_ray/ChesedRayOptions.class
+com/finderfeed/fdbosses/client/particles/colored_jumping_particles/ColoredJumpingParticle$1.class
+com/finderfeed/fdbosses/client/particles/colored_jumping_particles/ColoredJumpingParticle$Factory.class
+com/finderfeed/fdbosses/client/particles/colored_jumping_particles/ColoredJumpingParticle$Trails.class
+com/finderfeed/fdbosses/client/particles/colored_jumping_particles/ColoredJumpingParticle.class
+com/finderfeed/fdbosses/client/particles/colored_jumping_particles/ColoredJumpingParticleOptions$1.class
+com/finderfeed/fdbosses/client/particles/colored_jumping_particles/ColoredJumpingParticleOptions$Builder.class
+com/finderfeed/fdbosses/client/particles/colored_jumping_particles/ColoredJumpingParticleOptions.class
+com/finderfeed/fdbosses/client/particles/malkuth_slash/MalkuthHorizontalSlashOptions$1.class
+com/finderfeed/fdbosses/client/particles/malkuth_slash/MalkuthHorizontalSlashOptions.class
+com/finderfeed/fdbosses/client/particles/malkuth_slash/MalkuthHorizontalSlashParticle$1.class
+com/finderfeed/fdbosses/client/particles/malkuth_slash/MalkuthHorizontalSlashParticle$2.class
+com/finderfeed/fdbosses/client/particles/malkuth_slash/MalkuthHorizontalSlashParticle$3.class
+com/finderfeed/fdbosses/client/particles/malkuth_slash/MalkuthHorizontalSlashParticle$Factory.class
+com/finderfeed/fdbosses/client/particles/malkuth_slash/MalkuthHorizontalSlashParticle.class
+com/finderfeed/fdbosses/client/particles/particle_processors/ChesedRayCircleParticleProcessor$Type.class
+com/finderfeed/fdbosses/client/particles/particle_processors/ChesedRayCircleParticleProcessor.class
+com/finderfeed/fdbosses/client/particles/rush_particle/RushParticle$1.class
+com/finderfeed/fdbosses/client/particles/rush_particle/RushParticle$Factory.class
+com/finderfeed/fdbosses/client/particles/rush_particle/RushParticle.class
+com/finderfeed/fdbosses/client/particles/rush_particle/RushParticleOptions$1.class
+com/finderfeed/fdbosses/client/particles/rush_particle/RushParticleOptions.class
+com/finderfeed/fdbosses/client/particles/smoke_particle/BigSmokeParticle$Factory.class
+com/finderfeed/fdbosses/client/particles/smoke_particle/BigSmokeParticle.class
+com/finderfeed/fdbosses/client/particles/smoke_particle/BigSmokeParticleOptions$1.class
+com/finderfeed/fdbosses/client/particles/smoke_particle/BigSmokeParticleOptions$Builder.class
+com/finderfeed/fdbosses/client/particles/smoke_particle/BigSmokeParticleOptions.class
+com/finderfeed/fdbosses/client/particles/sonic_particle/SonicParticle$Factory.class
+com/finderfeed/fdbosses/client/particles/sonic_particle/SonicParticle.class
+com/finderfeed/fdbosses/client/particles/sonic_particle/SonicParticleOptions$1.class
+com/finderfeed/fdbosses/client/particles/sonic_particle/SonicParticleOptions$Builder.class
+com/finderfeed/fdbosses/client/particles/sonic_particle/SonicParticleOptions.class
+com/finderfeed/fdbosses/client/particles/square_preparation_particle/RectanglePreparationParticle$1.class
+com/finderfeed/fdbosses/client/particles/square_preparation_particle/RectanglePreparationParticle$Factory.class
+com/finderfeed/fdbosses/client/particles/square_preparation_particle/RectanglePreparationParticle.class
+com/finderfeed/fdbosses/client/particles/square_preparation_particle/RectanglePreparationParticleOptions$1.class
+com/finderfeed/fdbosses/client/particles/square_preparation_particle/RectanglePreparationParticleOptions.class
+com/finderfeed/fdbosses/client/particles/stripe_particle/StripeParticle$1.class
+com/finderfeed/fdbosses/client/particles/stripe_particle/StripeParticle$Factory.class
+com/finderfeed/fdbosses/client/particles/stripe_particle/StripeParticle.class
+com/finderfeed/fdbosses/client/particles/stripe_particle/StripeParticleOptions$1.class
+com/finderfeed/fdbosses/client/particles/stripe_particle/StripeParticleOptions$Builder.class
+com/finderfeed/fdbosses/client/particles/stripe_particle/StripeParticleOptions.class
+com/finderfeed/fdbosses/client/util/BossRenderTypes.class
+com/finderfeed/fdbosses/config/BossClientConfig.class
+com/finderfeed/fdbosses/config/BossConfig.class
+com/finderfeed/fdbosses/config/ChesedConfig.class
+com/finderfeed/fdbosses/config/EffectConfig.class
+com/finderfeed/fdbosses/config/GeburahConfig.class
+com/finderfeed/fdbosses/config/ItemConfig.class
+com/finderfeed/fdbosses/config/MalkuthConfig.class
+com/finderfeed/fdbosses/content/blocks/NoEntitySpawnBlock.class
+com/finderfeed/fdbosses/content/blocks/TrophyBlock.class
+com/finderfeed/fdbosses/content/criterion_triggers/BossKilledCriterionTrigger$Instance.class
+com/finderfeed/fdbosses/content/criterion_triggers/BossKilledCriterionTrigger.class
+com/finderfeed/fdbosses/content/data_components/ItemCoreDataComponent$CoreType.class
+com/finderfeed/fdbosses/content/data_components/ItemCoreDataComponent.class
+com/finderfeed/fdbosses/content/entities/BossDespawner.class
+com/finderfeed/fdbosses/content/entities/BossInitializer.class
+com/finderfeed/fdbosses/content/entities/EyeOfChesedEntity.class
+com/finderfeed/fdbosses/content/entities/EyeOfMalkuthEntity.class
+com/finderfeed/fdbosses/content/entities/FDDespawnable.class
+com/finderfeed/fdbosses/content/entities/IEffectImmune.class
+com/finderfeed/fdbosses/content/entities/base/BossMonsterMob.class
+com/finderfeed/fdbosses/content/entities/base/BossSpawnerContextAssignable.class
+com/finderfeed/fdbosses/content/entities/base/BossSpawnerEntity.class
+com/finderfeed/fdbosses/content/entities/base/BossSpawnerStartFight.class
+com/finderfeed/fdbosses/content/entities/base/ForceDossierClosePacket.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/ChesedBossBar.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/ChesedBossBuddy.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/ChesedBossInitializer.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/ChesedBossSpawner.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/ChesedEntity.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/ChesedFireTrailEntity.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/ChesedRenderer.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/chesed_crystal/ChesedCrystalEntity.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/chesed_mini_ray/ChesedMiniRay.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/chesed_mini_ray/ChesedMiniRayRenderer.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/chesed_monolith/ChesedMonolith.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/chesed_one_shot_vertical_ray/ChesedOneShotVerticalRayEntity.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/chesed_one_shot_vertical_ray/ChesedOneShotVerticalRayRenderer.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/chesed_vertical_ray/ChesedMovingVerticalRay.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/chesed_vertical_ray/ChesedVerticalRayAttackRenderer.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/earthshatter_entity/EarthShatterEntity.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/earthshatter_entity/EarthShatterEntityDataSerializer.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/earthshatter_entity/EarthShatterEntitySpawnPacket.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/earthshatter_entity/EarthShatterRenderer.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/earthshatter_entity/EarthShatterSettings$Builder.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/earthshatter_entity/EarthShatterSettings.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/electric_sphere/ChesedElectricSphereEntity.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/falling_block/ChesedFallingBlock.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/falling_block/ChesedFallingBlockRenderer.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/flying_block_entity/FlyingBlockEntity.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/flying_block_entity/FlyingBlockEntityRenderer.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/kinetic_field/ChesedKineticFieldEntity.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/kinetic_field/ChesedKineticFieldRenderer.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/radial_earthquake/RadialEarthquakeEntity$EarthShatterInstance.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/radial_earthquake/RadialEarthquakeEntity.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/radial_earthquake/RadialEarthquakeRenderer.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/radial_earthquake/SpawnRadialEarthquakeOnRadiusPacket.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/ray_reflector/ChesedRayReflector.class
+com/finderfeed/fdbosses/content/entities/chesed_boss/ray_reflector/RayReflectorRenderer.class
+com/finderfeed/fdbosses/content/entities/chesed_sword_buff/FlyingSwordEntity.class
+com/finderfeed/fdbosses/content/entities/chesed_sword_buff/FlyingSwordRenderer.class
+com/finderfeed/fdbosses/content/entities/geburah/ExplosiveCrystalItem.class
+com/finderfeed/fdbosses/content/entities/geburah/EyeOfGeburah.class
+com/finderfeed/fdbosses/content/entities/geburah/GeburahBossBar.class
+com/finderfeed/fdbosses/content/entities/geburah/GeburahBossBuddy.class
+com/finderfeed/fdbosses/content/entities/geburah/GeburahBossInitializer.class
+com/finderfeed/fdbosses/content/entities/geburah/GeburahBossSpawner.class
+com/finderfeed/fdbosses/content/entities/geburah/GeburahEntity$Events.class
+com/finderfeed/fdbosses/content/entities/geburah/GeburahEntity.class
+com/finderfeed/fdbosses/content/entities/geburah/GeburahLaserAttackPreparator.class
+com/finderfeed/fdbosses/content/entities/geburah/GeburahPrepareAttackPacket.class
+com/finderfeed/fdbosses/content/entities/geburah/GeburahRayController.class
+com/finderfeed/fdbosses/content/entities/geburah/GeburahRenderer.class
+com/finderfeed/fdbosses/content/entities/geburah/GeburahSecondPhaseInitializer.class
+com/finderfeed/fdbosses/content/entities/geburah/GeburahSinnedPacket.class
+com/finderfeed/fdbosses/content/entities/geburah/GeburahStompingController$StompInstance.class
+com/finderfeed/fdbosses/content/entities/geburah/GeburahStompingController.class
+com/finderfeed/fdbosses/content/entities/geburah/GeburahSyncRayVisualsPacket.class
+com/finderfeed/fdbosses/content/entities/geburah/GeburahWeaponsController.class
+com/finderfeed/fdbosses/content/entities/geburah/SinsEntityDataSerializer.class
+com/finderfeed/fdbosses/content/entities/geburah/casts/GeburahCastingCircle.class
+com/finderfeed/fdbosses/content/entities/geburah/casts/GeburahCastingCircleJudgementBird.class
+com/finderfeed/fdbosses/content/entities/geburah/casts/GeburahCastingCircleRenderer.class
+com/finderfeed/fdbosses/content/entities/geburah/casts/GeburahChainTrapCastCircle.class
+com/finderfeed/fdbosses/content/entities/geburah/casts/GeburahRayCastingCircle.class
+com/finderfeed/fdbosses/content/entities/geburah/casts/GeburahSinCrystalCastCircle.class
+com/finderfeed/fdbosses/content/entities/geburah/chain_trap/ChainTrapSummonProjectile.class
+com/finderfeed/fdbosses/content/entities/geburah/chain_trap/GeburahChainTrapEntity.class
+com/finderfeed/fdbosses/content/entities/geburah/chain_trap/GeburahChainTrapRenderer.class
+com/finderfeed/fdbosses/content/entities/geburah/distortion_sphere/DistortionSphereEffect.class
+com/finderfeed/fdbosses/content/entities/geburah/distortion_sphere/DistortionSphereEffectHandler.class
+com/finderfeed/fdbosses/content/entities/geburah/distortion_sphere/StartGeburahDistortionEffectPacket.class
+com/finderfeed/fdbosses/content/entities/geburah/geburah_bell/GeburahBell.class
+com/finderfeed/fdbosses/content/entities/geburah/geburah_bell/GeburahBellRenderer.class
+com/finderfeed/fdbosses/content/entities/geburah/geburah_earthquake/GeburahEarthquake$EarthShatterInstance.class
+com/finderfeed/fdbosses/content/entities/geburah/geburah_earthquake/GeburahEarthquake.class
+com/finderfeed/fdbosses/content/entities/geburah/geburah_earthquake/GeburahEarthquakeRenderer.class
+com/finderfeed/fdbosses/content/entities/geburah/geburah_earthquake/SpawnRadialEarthquakeOnRadiusPacket.class
+com/finderfeed/fdbosses/content/entities/geburah/geburah_explosive_crystal/GeburahSinCrystal.class
+com/finderfeed/fdbosses/content/entities/geburah/geburah_opening_floor/GeburahOpeningFloor.class
+com/finderfeed/fdbosses/content/entities/geburah/geburah_opening_floor/GeburahOpeningFloorRenderer.class
+com/finderfeed/fdbosses/content/entities/geburah/geburah_weapons/GeburahWeaponAttack.class
+com/finderfeed/fdbosses/content/entities/geburah/geburah_weapons/GeburahWeaponAttackController.class
+com/finderfeed/fdbosses/content/entities/geburah/geburah_weapons/instances/GeburahAttackFireDefaultProjectiles.class
+com/finderfeed/fdbosses/content/entities/geburah/geburah_weapons/instances/GeburahLasersAttack.class
+com/finderfeed/fdbosses/content/entities/geburah/geburah_weapons/instances/GeburahRoundAndRoundLaserAttack.class
+com/finderfeed/fdbosses/content/entities/geburah/judgement_ball_projectile/JudgementBallExplosionParticle$1.class
+com/finderfeed/fdbosses/content/entities/geburah/judgement_ball_projectile/JudgementBallExplosionParticle$Factory.class
+com/finderfeed/fdbosses/content/entities/geburah/judgement_ball_projectile/JudgementBallExplosionParticle.class
+com/finderfeed/fdbosses/content/entities/geburah/judgement_ball_projectile/JudgementBallExplosionParticleOptions$1.class
+com/finderfeed/fdbosses/content/entities/geburah/judgement_ball_projectile/JudgementBallExplosionParticleOptions.class
+com/finderfeed/fdbosses/content/entities/geburah/judgement_ball_projectile/JudgementBallProjectile.class
+com/finderfeed/fdbosses/content/entities/geburah/judgement_bird/JudgementBirdEntity$1.class
+com/finderfeed/fdbosses/content/entities/geburah/judgement_bird/JudgementBirdEntity.class
+com/finderfeed/fdbosses/content/entities/geburah/justice_hammer/JusticeHammerAttack.class
+com/finderfeed/fdbosses/content/entities/geburah/justice_hammer/JusticeHammerAttackRenderer.class
+com/finderfeed/fdbosses/content/entities/geburah/particles/geburah_ray/GeburahRayOptions$1.class
+com/finderfeed/fdbosses/content/entities/geburah/particles/geburah_ray/GeburahRayOptions$Builder.class
+== data files
+data/fdbosses/advancements/qliphoth_awakening/chesed.json
+data/fdbosses/advancements/qliphoth_awakening/geburah.json
+data/fdbosses/advancements/qliphoth_awakening/malkuth.json
+data/fdbosses/advancements/qliphoth_awakening/root.json
+data/fdbosses/damage_type/chesed_attack.json
+data/fdbosses/damage_type/chesed_ba_attack.json
+data/fdbosses/damage_type/chesed_earthquake.json
+data/fdbosses/damage_type/chesed_falling_block.json
+data/fdbosses/damage_type/chesed_lor_attack.json
+data/fdbosses/damage_type/chesed_rock_attack.json
+data/fdbosses/damage_type/chesed_roll_attack.json
+data/fdbosses/damage_type/chesed_vertical_ray.json
+data/fdbosses/damage_type/electric_sphere.json
+data/fdbosses/damage_type/geburah_earthquake.json
+data/fdbosses/damage_type/geburah_judgement_ball.json
+data/fdbosses/damage_type/geburah_justice_hammer.json
+data/fdbosses/damage_type/geburah_laser_strike.json
+data/fdbosses/damage_type/geburah_ray_strike.json
+data/fdbosses/damage_type/malkuth_cannons.json
+data/fdbosses/damage_type/malkuth_chainpunch.json
+data/fdbosses/damage_type/malkuth_cowardice.json
+data/fdbosses/damage_type/malkuth_earthshatter.json
+data/fdbosses/damage_type/malkuth_hellshaper.json
+data/fdbosses/damage_type/malkuth_impaling_doom.json
+data/fdbosses/damage_type/malkuth_side_rocks.json
+data/fdbosses/damage_type/malkuth_slashes.json
+data/fdbosses/damage_type/malkuth_tsars_wrath.json
+data/fdbosses/damage_type/sinned_too_much.json
+data/fdbosses/loot_tables/blocks/chesed_trophy.json
+data/fdbosses/loot_tables/blocks/chiseled_justicestone_bricks.json
+data/fdbosses/loot_tables/blocks/geburah_trophy.json
+data/fdbosses/loot_tables/blocks/justicestone_beam.json
+data/fdbosses/loot_tables/blocks/justicestone_bricks.json
+data/fdbosses/loot_tables/blocks/justicestone_bricks_slab.json
+data/fdbosses/loot_tables/blocks/justicestone_column.json
+data/fdbosses/loot_tables/blocks/justicestone_column_wall.json
+data/fdbosses/loot_tables/blocks/justicestone_stairs.json
+data/fdbosses/loot_tables/blocks/justicestone_wall.json
+data/fdbosses/loot_tables/blocks/malkuth_trophy.json
+data/fdbosses/loot_tables/blocks/polished_justicestone.json
+data/fdbosses/loot_tables/blocks/polished_justicestone_slab.json
+data/fdbosses/loot_tables/blocks/polished_justicestone_stairs.json
+data/fdbosses/loot_tables/chest/chesed_dungeon/base_chest.json
+data/fdbosses/loot_tables/chest/malkuth_dungeon/fire_chest.json
+data/fdbosses/loot_tables/chest/malkuth_dungeon/ice_chest.json
+data/fdbosses/loot_tables/entities/chesed.json
+data/fdbosses/loot_tables/entities/fire_malkuth_warrior.json
+data/fdbosses/loot_tables/entities/geburah.json
+data/fdbosses/loot_tables/entities/ice_malkuth_warrior.json
+data/fdbosses/loot_tables/entities/malkuth.json
+data/fdbosses/recipes/chiseled_justicestone_bricks.json
+data/fdbosses/recipes/eye_of_chesed.json
+data/fdbosses/recipes/eye_of_geburah.json
+data/fdbosses/recipes/eye_of_malkuth.json
+data/fdbosses/recipes/item_core.json
+data/fdbosses/recipes/justicestone_beam.json
+data/fdbosses/recipes/justicestone_bricks.json
+data/fdbosses/recipes/justicestone_bricks_slab.json
+data/fdbosses/recipes/justicestone_column.json
+data/fdbosses/recipes/justicestone_column_wall.json
+data/fdbosses/recipes/justicestone_stairs.json
+data/fdbosses/recipes/justicestone_wall.json
+data/fdbosses/recipes/polished_justicestone_slab.json
+data/fdbosses/recipes/polished_justicestone_stairs.json
+data/fdbosses/recipes/qliphothic_codex.json
+data/fdbosses/structures/chesed_arena_dungeon/chesed_arena_entrance.nbt
+data/fdbosses/structures/chesed_arena_dungeon/chesed_dungeon_piece_1.nbt
+data/fdbosses/structures/chesed_arena_dungeon/chesed_dungeon_piece_2.nbt
+data/fdbosses/structures/chesed_arena_dungeon/chesed_dungeon_piece_3.nbt
+data/fdbosses/structures/chesed_arena_dungeon/chesed_dungeon_piece_4.nbt
+data/fdbosses/structures/chesed_arena_dungeon/chesed_dungeon_piece_5.nbt
+data/fdbosses/structures/chesed_arena_dungeon/chesed_dungeon_piece_6.nbt
+data/fdbosses/structures/chesed_arena_dungeon/chesed_dungeon_piece_7.nbt
+data/fdbosses/structures/chesed_arena_dungeon/long_dungeon_entrance_passage.nbt
+data/fdbosses/structures/chesed_arena_dungeon/long_dungeon_passage.nbt
+data/fdbosses/structures/chesed_arena_dungeon/passage_2.nbt
+data/fdbosses/structures/chesed_arena_part_1.nbt
+data/fdbosses/structures/chesed_arena_part_2.nbt
+data/fdbosses/structures/chesed_arena_part_3.nbt
+data/fdbosses/structures/chesed_arena_part_4.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_outer_part_1.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_outer_part_11.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_outer_part_12.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_outer_part_1_two.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_outer_part_2.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_outer_part_21.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_outer_part_22.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_outer_part_2_two.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_outer_part_3.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_outer_part_31.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_outer_part_32.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_outer_part_3_two.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_outer_part_4.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_outer_part_41.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_outer_part_42.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_outer_part_4_two.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_part_1.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_part_1_endstone.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_part_1_up.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_part_2.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_part_2_endstone.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_part_2_up.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_part_3.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_part_3_endstone.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_part_3_up.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_part_4.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_part_4_endstone.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_part_4_up.nbt
+data/fdbosses/structures/geburah_arena/geburah_arena_part_5_endstone.nbt
+data/fdbosses/structures/malkuth_arena/malkuth_arena_part_1.nbt
+data/fdbosses/structures/malkuth_arena/malkuth_arena_part_11.nbt
+data/fdbosses/structures/malkuth_arena/malkuth_arena_part_12.nbt
+data/fdbosses/structures/malkuth_arena/malkuth_arena_part_13.nbt
+data/fdbosses/structures/malkuth_arena/malkuth_arena_part_2.nbt
+data/fdbosses/structures/malkuth_arena/malkuth_arena_part_21.nbt
+data/fdbosses/structures/malkuth_arena/malkuth_arena_part_22.nbt
+data/fdbosses/structures/malkuth_arena/malkuth_arena_part_23.nbt
+data/fdbosses/structures/malkuth_arena/malkuth_arena_part_3.nbt
+data/fdbosses/structures/malkuth_arena/malkuth_arena_part_31.nbt
+data/fdbosses/structures/malkuth_arena/malkuth_arena_part_32.nbt
+== bundled config files
+./META-INF/mods.toml
+== config classes (settings: key · default · comment)
+== attributes
+com/finderfeed/fdbosses/init/BossEntities.java:151:        event.put(GEBURAH_BELL.get(), LivingEntity.m_21183_().m_22268_(Attributes.f_22276_, 2.0).m_22265_());
+com/finderfeed/fdbosses/init/BossEntities.java:152:        event.put(CHESED.get(), Mob.m_21552_().m_22268_(Attributes.f_22276_, 10.0).m_22265_());
+com/finderfeed/fdbosses/init/BossEntities.java:155:        event.put(CHESED_MONOLITH.get(), LivingEntity.m_21183_().m_22268_(Attributes.f_22276_, 50.0).m_22265_());
+com/finderfeed/fdbosses/init/BossEntities.java:156:        event.put(CHESED_CRYSTAL.get(), LivingEntity.m_21183_().m_22268_(Attributes.f_22276_, 20.0).m_22265_());
+com/finderfeed/fdbosses/init/BossEntities.java:157:        event.put(MALKUTH_CHAIN.get(), LivingEntity.m_21183_().m_22268_(Attributes.f_22276_, 20.0).m_22265_());
+com/finderfeed/fdbosses/init/BossEntities.java:158:        event.put(MALKUTH.get(), Mob.m_21552_().m_22268_(Attributes.f_22276_, 20.0).m_22265_());
+com/finderfeed/fdbosses/init/BossEntities.java:159:        event.put(MALKUTH_CANNON.get(), LivingEntity.m_21183_().m_22268_(Attributes.f_22276_, 20.0).m_22265_());
+com/finderfeed/fdbosses/init/BossEntities.java:160:        event.put(GEBURAH.get(), LivingEntity.m_21183_().m_22268_(Attributes.f_22276_, 20.0).m_22265_());
+com/finderfeed/fdbosses/init/BossEntities.java:161:        event.put(JUDGEMENT_BIRD.get(), Mob.m_21552_().m_22268_(Attributes.f_22277_, 32.0).m_22268_(Attributes.f_22279_, (double)0.35f).m_22265_());
+com/finderfeed/fdbosses/init/BossEntities.java:162:        event.put(FIRE_MALKUTH_WARRIOR.get(), Mob.m_21552_().m_22268_(Attributes.f_22276_, 60.0).m_22268_(Attributes.f_22279_, (double)0.23f).m_22268_(Attributes.f_22278_, 1.0).m_22265_());
+com/finderfeed/fdbosses/init/BossEntities.java:163:        event.put(ICE_MALKUTH_WARRIOR.get(), Mob.m_21552_().m_22268_(Attributes.f_22276_, 60.0).m_22268_(Attributes.f_22279_, (double)0.23f).m_22268_(Attributes.f_22278_, 1.0).m_22265_());
+== damage · heal · invulnerability lines (no client classes)
+com/finderfeed/fdbosses/content/items/geburah/DivineGear.java:127:                            target.f_19802_ = 0;
+com/finderfeed/fdbosses/content/items/geburah/DivineGear.java:128:                            target.m_6469_(this.m_9236_().m_269111_().m_269075_(owner), (float)BossConfigs.BOSS_CONFIG.get().itemConfig.divineGearDamage);
+com/finderfeed/fdbosses/content/items/malkuth/MalkuthFistChain.java:247:                            entity.m_6469_(this.m_9236_().m_269111_().m_269075_(owner), damage);
+com/finderfeed/fdbosses/content/projectiles/ChesedBlockProjectile.java:234:            entity2.m_6469_(BossDamageSources.CHESED_BLOCK_ATTACK_SOURCE, this.damage);
+com/finderfeed/fdbosses/content/projectiles/ChesedBlockProjectile.java:235:            entity2.f_19802_ = 0;
+com/finderfeed/fdbosses/content/entities/geburah/geburah_weapons/instances/GeburahLasersAttack.java:64:                target.m_6469_(BossDamageSources.GEBURAH_LASER_STRIKE_SOURCE, damage);
+com/finderfeed/fdbosses/content/entities/geburah/geburah_weapons/instances/GeburahRoundAndRoundLaserAttack.java:126:            if (this.geburah.getSinnedTimes() == 5 && this.geburah.f_19802_ > 0) {
+com/finderfeed/fdbosses/content/entities/geburah/geburah_weapons/instances/GeburahRoundAndRoundLaserAttack.java:131:                if (((List)this.geburah.m_20088_().m_135370_(GeburahEntity.ACTIVE_SINS)).contains(GeburahSins.KILL_ENTITY_SIN.get()) && this.geburah.canBeDamaged && this.geburah.f_1980
+com/finderfeed/fdbosses/content/entities/geburah/geburah_weapons/instances/GeburahRoundAndRoundLaserAttack.java:132:                    this.geburah.f_19802_ = 20;
+com/finderfeed/fdbosses/content/entities/geburah/geburah_weapons/instances/GeburahRoundAndRoundLaserAttack.java:144:                    livingEntity.f_19802_ = 20;
+com/finderfeed/fdbosses/content/entities/geburah/geburah_weapons/instances/GeburahRoundAndRoundLaserAttack.java:147:                livingEntity.m_6469_(BossDamageSources.GEBURAH_LASER_STRIKE_SOURCE, damage);
+com/finderfeed/fdbosses/content/entities/geburah/GeburahRayController.java:117:            living.m_6469_(BossDamageSources.GEBURAH_RAY_STRIKE_SOURCE, damage);
+com/finderfeed/fdbosses/content/entities/geburah/judgement_ball_projectile/JudgementBallProjectile.java:113:                target.m_6469_(BossDamageSources.GEBURAH_JUDGEMENT_BALL_SOURCE, this.damage);
+com/finderfeed/fdbosses/content/entities/geburah/geburah_bell/GeburahBell.java:124:            return super.m_6469_(source, 10.0f);
+com/finderfeed/fdbosses/content/entities/geburah/geburah_bell/GeburahBell.java:127:            return super.m_6469_(source, damage);
+com/finderfeed/fdbosses/content/entities/geburah/casts/GeburahRayCastingCircle.java:86:            entity.m_6469_(BossDamageSources.GEBURAH_LASER_STRIKE_SOURCE, damage);
+com/finderfeed/fdbosses/content/entities/geburah/justice_hammer/JusticeHammerAttack.java:121:            entity.m_6469_(BossDamageSources.GEBURAH_JUSTICE_HAMMER_SOURCE, damage);
+com/finderfeed/fdbosses/content/entities/geburah/GeburahEntity.java:679:                            entity.m_21153_(health * percent);
+com/finderfeed/fdbosses/content/entities/geburah/GeburahEntity.java:681:                        entity.m_6469_(this.m_9236_().m_269111_().m_269264_(), 0.1f);
+com/finderfeed/fdbosses/content/entities/geburah/GeburahEntity.java:1224:        return (src.m_276093_(DamageTypes.f_286979_) || src.m_276093_(DamageTypes.f_268724_)) && super.m_6469_(src, p_21017_);
+com/finderfeed/fdbosses/content/entities/geburah/geburah_earthquake/GeburahEarthquake.java:145:            entity2.m_6469_(BossDamageSources.GEBURAH_EARTHQUAKE_SOURCE, this.damage);
+com/finderfeed/fdbosses/content/entities/chesed_boss/chesed_one_shot_vertical_ray/ChesedOneShotVerticalRayEntity.java:155:            entity.m_6469_(BossDamageSources.CHESED_VERTICAL_RAY_SOURCE, this.getDamage());
+com/finderfeed/fdbosses/content/entities/chesed_boss/electric_sphere/ChesedElectricSphereEntity.java:93:                    this.explode();
+com/finderfeed/fdbosses/content/entities/chesed_boss/electric_sphere/ChesedElectricSphereEntity.java:127:        this.explode();
+com/finderfeed/fdbosses/content/entities/chesed_boss/electric_sphere/ChesedElectricSphereEntity.java:137:            entity.m_6469_(source, this.damage);
+com/finderfeed/fdbosses/content/entities/chesed_boss/electric_sphere/ChesedElectricSphereEntity.java:150:        return super.m_6469_(src, damage);
+com/finderfeed/fdbosses/content/entities/chesed_boss/electric_sphere/ChesedElectricSphereEntity.java:155:        this.explode();
+com/finderfeed/fdbosses/content/entities/chesed_boss/chesed_crystal/ChesedCrystalEntity.java:100:            return super.m_6469_(src, amount * modifier);
+com/finderfeed/fdbosses/content/entities/chesed_boss/chesed_crystal/ChesedCrystalEntity.java:104:            return super.m_6469_(src, amount);
+com/finderfeed/fdbosses/content/entities/chesed_boss/chesed_mini_ray/ChesedMiniRay.java:275:            target.f_19802_ = 0;
+com/finderfeed/fdbosses/content/entities/chesed_boss/chesed_mini_ray/ChesedMiniRay.java:276:            if (target.m_6469_(damageSource, (float)(damage *= (double)dmg))) {
+com/finderfeed/fdbosses/content/entities/chesed_boss/chesed_mini_ray/ChesedMiniRay.java:281:                target.f_19802_ = 0;
+com/finderfeed/fdbosses/content/entities/chesed_boss/chesed_vertical_ray/ChesedMovingVerticalRay.java:131:            entity.m_6469_(BossDamageSources.CHESED_VERTICAL_RAY_SOURCE, this.getDamage());
+com/finderfeed/fdbosses/content/entities/chesed_boss/chesed_vertical_ray/ChesedMovingVerticalRay.java:191:        return super.m_6469_(src, damage);
+com/finderfeed/fdbosses/content/entities/chesed_boss/chesed_monolith/ChesedMonolith.java:110:        return super.m_6469_(src, damage);
+com/finderfeed/fdbosses/content/entities/chesed_boss/chesed_monolith/ChesedMonolith.java:128:                this.m_21153_(this.m_21233_());
+com/finderfeed/fdbosses/content/entities/chesed_boss/falling_block/ChesedFallingBlock.java:118:                    entity.m_6469_(BossDamageSources.CHESED_FALLING_BLOCK_SOURCE, this.damage);
+com/finderfeed/fdbosses/content/entities/chesed_boss/ChesedFireTrailEntity.java:74:            entity.m_6469_(this.m_9236_().m_269111_().m_269425_(), this.damage);
+com/finderfeed/fdbosses/content/entities/chesed_boss/ChesedEntity.java:330:            livingEntity.m_6469_(BossDamageSources.chesedAttack((Entity)this), 2.0f);
+com/finderfeed/fdbosses/content/entities/chesed_boss/ChesedEntity.java:337:        return super.m_6469_(src, damage);
+com/finderfeed/fdbosses/content/entities/chesed_boss/ChesedEntity.java:432:            m.m_21153_(m.m_21233_());
+com/finderfeed/fdbosses/content/entities/chesed_boss/ChesedEntity.java:539:                entity.m_6469_(BossDamageSources.chesedAttack((Entity)this), damage);
+com/finderfeed/fdbosses/content/entities/chesed_boss/ChesedEntity.java:901:                        livingEntity.f_19802_ = 0;
+com/finderfeed/fdbosses/content/entities/chesed_boss/ChesedEntity.java:902:                        float totalHealth = livingEntity.m_21233_() + livingEntity.m_6103_();
+com/finderfeed/fdbosses/content/entities/chesed_boss/ChesedEntity.java:903:                        livingEntity.m_6469_(source, totalHealth * damagePercent);
+com/finderfeed/fdbosses/content/entities/chesed_boss/ChesedEntity.java:1168:            target.m_6469_(source, damage);
+com/finderfeed/fdbosses/content/entities/chesed_boss/ChesedEntity.java:1642:            livingEntity.m_6469_(BossDamageSources.CHESED_ROLL_SOURCE, damage);
+com/finderfeed/fdbosses/content/entities/chesed_boss/radial_earthquake/RadialEarthquakeEntity.java:139:            entity2.m_6469_(BossDamageSources.CHESED_EARTHQUAKE_SOURCE, this.damage);
+com/finderfeed/fdbosses/content/entities/malkuth_boss/MalkuthEntity.java:782:                    e.m_6469_((DamageSource)new MalkuthDamageSource(BossDamageSources.MALKUTH_IMPALING_DOOM_SOURCE, this.earthquakeToSummon, 51), damage * 2.0f);
+com/finderfeed/fdbosses/content/entities/malkuth_boss/MalkuthEntity.java:993:                    e.m_6469_((DamageSource)new MalkuthDamageSource(BossDamageSources.MALKUTH_SLASHES_SOURCE, this.slashAttackType, 33), damage * 2.0f);
+com/finderfeed/fdbosses/content/entities/malkuth_boss/MalkuthEntity.java:1180:                        livingEntity.m_6469_(BossDamageSources.MALKUTH_CHAINPUNCH_SOURCE, damage);
+com/finderfeed/fdbosses/content/entities/malkuth_boss/MalkuthEntity.java:1395:                entity.m_6469_((DamageSource)new MalkuthDamageSource(BossDamageSources.MALKUTH_SLASHES_SOURCE, malkuthAttackType, 33), damage);
+com/finderfeed/fdbosses/content/entities/malkuth_boss/MalkuthEntity.java:1506:                    entity3.f_19802_ = 0;
+com/finderfeed/fdbosses/content/entities/malkuth_boss/MalkuthEntity.java:1511:                    entity3.m_6469_((DamageSource)new MalkuthDamageSource(damageSource, this.giantSwordUltimateStartAttackType, 101), damage);
+com/finderfeed/fdbosses/content/entities/malkuth_boss/MalkuthEntity.java:1514:                    entity3.f_19802_ = 0;
+com/finderfeed/fdbosses/content/entities/malkuth_boss/MalkuthEntity.java:1519:                    entity3.m_6469_((DamageSource)new MalkuthDamageSource(damageSource, MalkuthAttackType.getOpposite(this.giantSwordUltimateStartAttackType), 101), damage);
+com/finderfeed/fdbosses/content/entities/malkuth_boss/MalkuthEntity.java:1584:        return super.m_6469_(src, damage);
+com/finderfeed/fdbosses/content/entities/malkuth_boss/MalkuthEntity.java:1857:                entity.m_6469_(BossDamageSources.MALKUTH_COWARDICE_SOURCE, 9000000.0f);
+com/finderfeed/fdbosses/content/entities/malkuth_boss/malkuth_cannon/MalkuthCannonProjectile.java:111:                this.explode(this.m_20182_());
+com/finderfeed/fdbosses/content/entities/malkuth_boss/malkuth_cannon/MalkuthCannonProjectile.java:151:            this.explode(res.m_82450_());
+com/finderfeed/fdbosses/content/entities/malkuth_boss/malkuth_cannon/MalkuthCannonProjectile.java:158:            this.explode(res.m_82450_());
+com/finderfeed/fdbosses/content/entities/malkuth_boss/malkuth_cannon/MalkuthCannonProjectile.java:177:                target2.m_6469_((DamageSource)new MalkuthDamageSource(BossDamageSources.MALKUTH_CANNONS_SOURCE, this.getMalkuthAttackType(), 100), this.damage);
+com/finderfeed/fdbosses/content/entities/malkuth_boss/malkuth_cannon/MalkuthCannonEntity.java:279:            return super.m_6469_(src, damage);
+com/finderfeed/fdbosses/content/entities/malkuth_boss/malkuth_fireball/MalkuthFireball.java:147:                this.explode();
+com/finderfeed/fdbosses/content/entities/malkuth_boss/malkuth_fireball/MalkuthFireball.java:162:            target.m_6469_((DamageSource)new MalkuthDamageSource(BossDamageSources.MALKUTH_HELLSHAPER_SOURCE, this.getAttackType(), 70), this.damage);
+com/finderfeed/fdbosses/content/entities/malkuth_boss/malkuth_floor/MalkuthFloorEntity.java:93:                target.m_6469_(BossDamageSources.MALKUTH_IMPALING_DOOM_SOURCE, damage);
+com/finderfeed/fdbosses/content/entities/malkuth_boss/malkuth_earthquake/MalkuthEarthquake.java:148:            entity.m_6469_((DamageSource)new MalkuthDamageSource(BossDamageSources.MALKUTH_IMPALING_DOOM_SOURCE, this.getEarthquakeType(), 51), this.damage);
+com/finderfeed/fdbosses/content/entities/malkuth_boss/malkuth_chain/MalkuthChainEntity.java:218:        return super.m_6469_(src, p_21017_);
+com/finderfeed/fdbosses/content/entities/malkuth_boss/malkuth_giant_sword/MalkuthGiantSwordSlash.java:139:                target.m_6469_((DamageSource)new MalkuthDamageSource(this.m_9236_().m_269111_().m_269264_(), this.getAttackType(), 100), this.damage);
+com/finderfeed/fdbosses/content/entities/malkuth_boss/malkuth_boulder/MalkuthBoulderEntity.java:173:            target.m_6469_((DamageSource)new MalkuthDamageSource(BossDamageSources.MALKUTH_SIDE_ROCKS_SOURCE, this.getMalkuthAttackType(), 34), this.damage);
+com/finderfeed/fdbosses/content/entities/malkuth_boss/malkuth_crush/MalkuthCrushAttack.java:147:            target.m_6469_(BossDamageSources.MALKUTH_EARTHSHATTER_SOURCE, this.damage);
+com/finderfeed/fdbosses/content/entities/malkuth_boss/malkuth_warrior/MalkuthWarriorEntity.java:202:                    t.m_6469_((DamageSource)new MalkuthDamageSource(this.m_9236_().m_269111_().m_269264_(), type, 50), damage);
+com/finderfeed/fdbosses/content/entities/malkuth_boss/malkuth_slash/MalkuthSlashProjectile.java:232:                livingEntity.m_6469_((DamageSource)new MalkuthDamageSource(BossDamageSources.MALKUTH_SLASHES_SOURCE, this.getAttackType(), 33), this.getDamage());
+com/finderfeed/fdbosses/BossEvents.java:15: *  net.minecraft.tags.DamageTypeTags
+com/finderfeed/fdbosses/BossEvents.java:84:import net.minecraft.tags.DamageTypeTags;
+com/finderfeed/fdbosses/BossEvents.java:318:            if (source.m_269533_(DamageTypeTags.f_268738_)) {
+com/finderfeed/fdbosses/init/BossDamageSources.java:105:        CHESED_ELECTRIC_SPHERE_SOURCE = new DamageSource((Holder)registry.m_246971_(CHESED_ELECTRIC_SPHERE));
+com/finderfeed/fdbosses/init/BossDamageSources.java:106:        CHESED_FALLING_BLOCK_SOURCE = new DamageSource((Holder)registry.m_246971_(CHESED_FALLING_BLOCK));
+com/finderfeed/fdbosses/init/BossDamageSources.java:107:        CHESED_VERTICAL_RAY_SOURCE = new DamageSource((Holder)registry.m_246971_(CHESED_VERTICAL_RAY));
+com/finderfeed/fdbosses/init/BossDamageSources.java:108:        CHESED_EARTHQUAKE_SOURCE = new DamageSource((Holder)registry.m_246971_(CHESED_EARTHQUAKE));
+com/finderfeed/fdbosses/init/BossDamageSources.java:109:        CHESED_ROLL_SOURCE = new DamageSource((Holder)registry.m_246971_(CHESED_ROLL));
+com/finderfeed/fdbosses/init/BossDamageSources.java:110:        CHESED_BLOCK_ATTACK_SOURCE = new DamageSource((Holder)registry.m_246971_(CHESED_BLOCK_ATTACK));
+com/finderfeed/fdbosses/init/BossDamageSources.java:111:        MALKUTH_COWARDICE_SOURCE = new DamageSource((Holder)registry.m_246971_(MALKUTH_COWARDICE));
+com/finderfeed/fdbosses/init/BossDamageSources.java:112:        MALKUTH_CANNONS_SOURCE = new DamageSource((Holder)registry.m_246971_(MALKUTH_CANNONS));
+com/finderfeed/fdbosses/init/BossDamageSources.java:113:        MALKUTH_CHAINPUNCH_SOURCE = new DamageSource((Holder)registry.m_246971_(MALKUTH_CHAINPUNCH));
+com/finderfeed/fdbosses/init/BossDamageSources.java:114:        MALKUTH_HELLSHAPER_SOURCE = new DamageSource((Holder)registry.m_246971_(MALKUTH_HELLSHAPER));
+com/finderfeed/fdbosses/init/BossDamageSources.java:115:        MALKUTH_IMPALING_DOOM_SOURCE = new DamageSource((Holder)registry.m_246971_(MALKUTH_IMPALING_DOOM));
+com/finderfeed/fdbosses/init/BossDamageSources.java:116:        MALKUTH_SIDE_ROCKS_SOURCE = new DamageSource((Holder)registry.m_246971_(MALKUTH_SIDE_ROCKS));
+com/finderfeed/fdbosses/init/BossDamageSources.java:117:        MALKUTH_SLASHES_SOURCE = new DamageSource((Holder)registry.m_246971_(MALKUTH_SLASHES));
+com/finderfeed/fdbosses/init/BossDamageSources.java:118:        MALKUTH_TSARS_WRATH_SOURCE = new DamageSource((Holder)registry.m_246971_(MALKUTH_TSARS_WRATH));
+com/finderfeed/fdbosses/init/BossDamageSources.java:119:        MALKUTH_EARTHSHATTER_SOURCE = new DamageSource((Holder)registry.m_246971_(MALKUTH_EARTHSHATTER));
+com/finderfeed/fdbosses/init/BossDamageSources.java:120:        GEBURAH_JUDGEMENT_BALL_SOURCE = new DamageSource((Holder)registry.m_246971_(GEBURAH_JUDGEMENT_BALL));
+com/finderfeed/fdbosses/init/BossDamageSources.java:121:        GEBURAH_RAY_STRIKE_SOURCE = new DamageSource((Holder)registry.m_246971_(GEBURAH_RAY_STRIKE));
+com/finderfeed/fdbosses/init/BossDamageSources.java:122:        GEBURAH_LASER_STRIKE_SOURCE = new DamageSource((Holder)registry.m_246971_(GEBURAH_LASER_STRIKE));
+com/finderfeed/fdbosses/init/BossDamageSources.java:123:        GEBURAH_EARTHQUAKE_SOURCE = new DamageSource((Holder)registry.m_246971_(GEBURAH_EARTHQUAKE));
+com/finderfeed/fdbosses/init/BossDamageSources.java:124:        GEBURAH_SINNED_TOO_MUCH_SOURCE = new DamageSource((Holder)registry.m_246971_(GEBURAH_SINNED_TOO_MUCH));
+com/finderfeed/fdbosses/init/BossDamageSources.java:125:        GEBURAH_JUSTICE_HAMMER_SOURCE = new DamageSource((Holder)registry.m_246971_(GEBURAH_JUSTICE_HAMMER));
+com/finderfeed/fdbosses/init/BossDamageSources.java:140:            return new DamageSource(this.damageTypeHolder, attacker);

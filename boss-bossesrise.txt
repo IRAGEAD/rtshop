@@ -1,0 +1,639 @@
+== jar: packcache/block_factorys_bosses-2.1.2-forge-1.20.1.jar
+== mods.toml
+# This is an example mods.toml file. It contains the data relating to the loading mods.
+# There are several mandatory fields (#mandatory), and many more that are optional (#optional).
+# The overall format is standard TOML format, v0.5.0.
+# Note that there are a couple of TOML lists in this file.
+# Find more information on toml format here:  https://github.com/toml-lang/toml
+
+# The name of the mod loader type to load - for regular FML @Mod mods it should be javafml
+modLoader="javafml" #mandatory
+
+# A version range to match for said mod loader - for regular FML @Mod it will be the FML version. This is currently 2.
+loaderVersion="[4,)" #mandatory
+
+# The license for you mod. This is mandatory metadata and allows for easier comprehension of your redistributive properties.
+# Review your options at https://choosealicense.com/. All rights reserved is the default copyright stance, and is thus the
+== classes
+net/unusual/block_factorys_bosses/BossesRise.class
+net/unusual/block_factorys_bosses/block/BigChainBlock.class
+net/unusual/block_factorys_bosses/block/BigOakPlanksBlock.class
+net/unusual/block_factorys_bosses/block/BoneRemainsBlock.class
+net/unusual/block_factorys_bosses/block/BossSpawnerBlock.class
+net/unusual/block_factorys_bosses/block/CandlesBlock$1.class
+net/unusual/block_factorys_bosses/block/CandlesBlock.class
+net/unusual/block_factorys_bosses/block/CannonballBlock.class
+net/unusual/block_factorys_bosses/block/CoinPileBlock.class
+net/unusual/block_factorys_bosses/block/CorpseBlock.class
+net/unusual/block_factorys_bosses/block/DragonBannerBlock$1.class
+net/unusual/block_factorys_bosses/block/DragonBannerBlock.class
+net/unusual/block_factorys_bosses/block/DragonSkullBlock.class
+net/unusual/block_factorys_bosses/block/FancyWallTorchBlock$1.class
+net/unusual/block_factorys_bosses/block/FancyWallTorchBlock.class
+net/unusual/block_factorys_bosses/block/GuardrailBlock.class
+net/unusual/block_factorys_bosses/block/GuardrailDiagonalBlock$1.class
+net/unusual/block_factorys_bosses/block/GuardrailDiagonalBlock.class
+net/unusual/block_factorys_bosses/block/HugeDoorBlock$1.class
+net/unusual/block_factorys_bosses/block/HugeDoorBlock$Part.class
+net/unusual/block_factorys_bosses/block/HugeDoorBlock.class
+net/unusual/block_factorys_bosses/block/IceBlockParticulesBlock.class
+net/unusual/block_factorys_bosses/block/KrakenSpawnerBlock.class
+net/unusual/block_factorys_bosses/block/NetBlock$1.class
+net/unusual/block_factorys_bosses/block/NetBlock$NetType.class
+net/unusual/block_factorys_bosses/block/NetBlock.class
+net/unusual/block_factorys_bosses/block/PlankBlock.class
+net/unusual/block_factorys_bosses/block/PrisonDoorBlock$1.class
+net/unusual/block_factorys_bosses/block/PrisonDoorBlock.class
+net/unusual/block_factorys_bosses/block/RopeRollBlock.class
+net/unusual/block_factorys_bosses/block/ShipLanternBlock.class
+net/unusual/block_factorys_bosses/block/ShipSteeringWheelBlock$1.class
+net/unusual/block_factorys_bosses/block/ShipSteeringWheelBlock.class
+net/unusual/block_factorys_bosses/block/TallCandlesBlock.class
+net/unusual/block_factorys_bosses/block/TallVaseBlock.class
+net/unusual/block_factorys_bosses/block/VaseBlock.class
+net/unusual/block_factorys_bosses/block/abstracts/AbstractDirectionalDoubleBlock.class
+net/unusual/block_factorys_bosses/block/abstracts/AbstractDoubleBlock.class
+net/unusual/block_factorys_bosses/block/abstracts/AbstractStackableBlock.class
+net/unusual/block_factorys_bosses/block/entity/BossSpawnerBlockEntity.class
+net/unusual/block_factorys_bosses/block/entity/DragonBannerBlockEntity.class
+net/unusual/block_factorys_bosses/block/entity/HugeDoorBlockEntity.class
+net/unusual/block_factorys_bosses/block/entity/KrakenSpawnerBlockEntity$1.class
+net/unusual/block_factorys_bosses/block/entity/KrakenSpawnerBlockEntity$PiratePoint.class
+net/unusual/block_factorys_bosses/block/entity/KrakenSpawnerBlockEntity$SpawnerTied.class
+net/unusual/block_factorys_bosses/block/entity/KrakenSpawnerBlockEntity.class
+net/unusual/block_factorys_bosses/block/entity/PlankBlockEntity.class
+net/unusual/block_factorys_bosses/block/entity/RopeRollBlockEntity.class
+net/unusual/block_factorys_bosses/block/entity/UnderworldArenaDoorBlockEntity.class
+net/unusual/block_factorys_bosses/capability/entity/GauntletCap$GauntletCapabilityHandler$1.class
+net/unusual/block_factorys_bosses/capability/entity/GauntletCap$GauntletCapabilityHandler$2.class
+net/unusual/block_factorys_bosses/capability/entity/GauntletCap$GauntletCapabilityHandler.class
+net/unusual/block_factorys_bosses/capability/entity/GauntletCap.class
+net/unusual/block_factorys_bosses/capability/entity/PlayerAnimationCap$PlayerAnimationHandler$1.class
+net/unusual/block_factorys_bosses/capability/entity/PlayerAnimationCap$PlayerAnimationHandler$2.class
+net/unusual/block_factorys_bosses/capability/entity/PlayerAnimationCap$PlayerAnimationHandler$PlayerAnimation.class
+net/unusual/block_factorys_bosses/capability/entity/PlayerAnimationCap$PlayerAnimationHandler$QueuedPlayerAnimation.class
+net/unusual/block_factorys_bosses/capability/entity/PlayerAnimationCap$PlayerAnimationHandler$TimedPlayerAnimation.class
+net/unusual/block_factorys_bosses/capability/entity/PlayerAnimationCap$PlayerAnimationHandler.class
+net/unusual/block_factorys_bosses/capability/entity/PlayerAnimationCap.class
+net/unusual/block_factorys_bosses/capability/entity/PlayerVariablesCap$PlayerVariables$1.class
+net/unusual/block_factorys_bosses/capability/entity/PlayerVariablesCap$PlayerVariables$2.class
+net/unusual/block_factorys_bosses/capability/entity/PlayerVariablesCap$PlayerVariables.class
+net/unusual/block_factorys_bosses/capability/entity/PlayerVariablesCap.class
+net/unusual/block_factorys_bosses/capability/entity/RollCap$1.class
+net/unusual/block_factorys_bosses/capability/entity/RollCap$RollCapHandler$1.class
+net/unusual/block_factorys_bosses/capability/entity/RollCap$RollCapHandler$2.class
+net/unusual/block_factorys_bosses/capability/entity/RollCap$RollCapHandler$RollType.class
+net/unusual/block_factorys_bosses/capability/entity/RollCap$RollCapHandler.class
+net/unusual/block_factorys_bosses/capability/entity/RollCap.class
+net/unusual/block_factorys_bosses/client/AnimationTickHolder.class
+net/unusual/block_factorys_bosses/client/CameraInject.class
+net/unusual/block_factorys_bosses/client/CinematicEntity.class
+net/unusual/block_factorys_bosses/client/ClientParticleHandler.class
+net/unusual/block_factorys_bosses/client/animation/rewardAnimation.class
+net/unusual/block_factorys_bosses/client/animation/sandworm/sandwormBite.class
+net/unusual/block_factorys_bosses/client/animation/sandworm/sandwormDeath.class
+net/unusual/block_factorys_bosses/client/animation/sandworm/sandwormDiveIn.class
+net/unusual/block_factorys_bosses/client/animation/sandworm/sandwormDiveOut.class
+net/unusual/block_factorys_bosses/client/animation/sandworm/sandwormEmerge.class
+net/unusual/block_factorys_bosses/client/animation/sandworm/sandwormIdleSpit.class
+net/unusual/block_factorys_bosses/client/animation/sandworm/sandwormScreech.class
+net/unusual/block_factorys_bosses/client/animation/sandworm/sandwormSpawn.class
+net/unusual/block_factorys_bosses/client/animation/soul_knight_wither_skeletonAnimation.class
+net/unusual/block_factorys_bosses/client/animation/soul_skeletonAnimation.class
+net/unusual/block_factorys_bosses/client/animation/swordAnimation.class
+net/unusual/block_factorys_bosses/client/animation/yeti/yetiAngry.class
+net/unusual/block_factorys_bosses/client/animation/yeti/yetiAnimation.class
+net/unusual/block_factorys_bosses/client/animation/yeti/yetiDeath.class
+net/unusual/block_factorys_bosses/client/animation/yeti/yetiGetHit.class
+net/unusual/block_factorys_bosses/client/animation/yeti/yetiGroundSmash.class
+net/unusual/block_factorys_bosses/client/animation/yeti/yetiHandPunch.class
+net/unusual/block_factorys_bosses/client/animation/yeti/yetiHandSwipe1.class
+net/unusual/block_factorys_bosses/client/animation/yeti/yetiHandSwipe2.class
+net/unusual/block_factorys_bosses/client/animation/yeti/yetiIdle.class
+net/unusual/block_factorys_bosses/client/animation/yeti/yetiLeapInAir.class
+net/unusual/block_factorys_bosses/client/animation/yeti/yetiLeapSmash.class
+net/unusual/block_factorys_bosses/client/animation/yeti/yetiLeapStart.class
+net/unusual/block_factorys_bosses/client/animation/yeti/yetiRun.class
+net/unusual/block_factorys_bosses/client/animation/yeti/yetiSpawn.class
+net/unusual/block_factorys_bosses/client/animation/yeti/yetiThrowIcespike.class
+net/unusual/block_factorys_bosses/client/animation/yeti/yetiThrowSnowball.class
+net/unusual/block_factorys_bosses/client/camera/BossesRiseClientCinematicCamera.class
+net/unusual/block_factorys_bosses/client/camera/CinematicCameraTypes.class
+net/unusual/block_factorys_bosses/client/camera/client/CinematicAnimationController$AnimationEndListener.class
+net/unusual/block_factorys_bosses/client/camera/client/CinematicAnimationController.class
+net/unusual/block_factorys_bosses/client/camera/internal/CameraHandler.class
+net/unusual/block_factorys_bosses/client/camera/renderer/BarsRenderer.class
+net/unusual/block_factorys_bosses/client/camera/renderer/BlackRenderer.class
+net/unusual/block_factorys_bosses/client/camera/renderer/CameraRenderer$1.class
+net/unusual/block_factorys_bosses/client/camera/renderer/CameraRenderer.class
+net/unusual/block_factorys_bosses/client/camera/renderer/FovRenderer.class
+net/unusual/block_factorys_bosses/client/camera/renderer/HideGUIRenderer.class
+net/unusual/block_factorys_bosses/client/camera/renderer/ShakeRenderer.class
+net/unusual/block_factorys_bosses/client/model/BigCageModel.class
+net/unusual/block_factorys_bosses/client/model/BigSkellyCageModel.class
+net/unusual/block_factorys_bosses/client/model/CageModel.class
+net/unusual/block_factorys_bosses/client/model/ModelBigRiftProjectile.class
+net/unusual/block_factorys_bosses/client/model/ModelCrate1.class
+net/unusual/block_factorys_bosses/client/model/ModelCrate2.class
+net/unusual/block_factorys_bosses/client/model/ModelCrate3.class
+net/unusual/block_factorys_bosses/client/model/ModelCrate4.class
+net/unusual/block_factorys_bosses/client/model/ModelCrate5.class
+net/unusual/block_factorys_bosses/client/model/ModelCrate6.class
+net/unusual/block_factorys_bosses/client/model/ModelCrate7.class
+net/unusual/block_factorys_bosses/client/model/ModelCrate8.class
+net/unusual/block_factorys_bosses/client/model/ModelCustomModel.class
+net/unusual/block_factorys_bosses/client/model/ModelDragonBanner.class
+net/unusual/block_factorys_bosses/client/model/ModelRiftProjectile.class
+net/unusual/block_factorys_bosses/client/model/Modelboots.class
+net/unusual/block_factorys_bosses/client/model/Modelchestplate.class
+net/unusual/block_factorys_bosses/client/model/Modeldagger.class
+net/unusual/block_factorys_bosses/client/model/Modelhelmet.class
+net/unusual/block_factorys_bosses/client/model/Modelice_gauntlet.class
+net/unusual/block_factorys_bosses/client/model/Modelicespike_pr.class
+net/unusual/block_factorys_bosses/client/model/Modelknight_arm.class
+net/unusual/block_factorys_bosses/client/model/Modelknight_armor.class
+net/unusual/block_factorys_bosses/client/model/Modelknight_sword.class
+net/unusual/block_factorys_bosses/client/model/Modellarge_sword.class
+net/unusual/block_factorys_bosses/client/model/Modellarge_vfx.class
+net/unusual/block_factorys_bosses/client/model/Modelleggings.class
+net/unusual/block_factorys_bosses/client/model/Modelsoul_knight_wither_skeleton$ModelParts.class
+net/unusual/block_factorys_bosses/client/model/Modelsoul_knight_wither_skeleton.class
+net/unusual/block_factorys_bosses/client/model/Modelsoul_skeleton$ModelParts.class
+net/unusual/block_factorys_bosses/client/model/Modelsoul_skeleton.class
+net/unusual/block_factorys_bosses/client/model/Modelwarrior_sword.class
+net/unusual/block_factorys_bosses/client/model/SkellyCageModel.class
+net/unusual/block_factorys_bosses/client/particle/BRParticleRenderType$1.class
+net/unusual/block_factorys_bosses/client/particle/BRParticleRenderType$2.class
+net/unusual/block_factorys_bosses/client/particle/BRParticleRenderType.class
+net/unusual/block_factorys_bosses/client/particle/BigExplosionParticle$BigExplosionParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/BigExplosionParticle.class
+net/unusual/block_factorys_bosses/client/particle/BigStarParticle$BigStarParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/BigStarParticle.class
+net/unusual/block_factorys_bosses/client/particle/BlackFallingDustParticle$BlackFallingDustParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/BlackFallingDustParticle.class
+net/unusual/block_factorys_bosses/client/particle/BlazingCloudParticle$BlazingCloudParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/BlazingCloudParticle.class
+net/unusual/block_factorys_bosses/client/particle/BlazingDustParticle$BlazingDustParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/BlazingDustParticle.class
+net/unusual/block_factorys_bosses/client/particle/BlazingFlameParticle$BlazingFlameParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/BlazingFlameParticle.class
+net/unusual/block_factorys_bosses/client/particle/DustCloudParticle$DustCloudParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/DustCloudParticle.class
+net/unusual/block_factorys_bosses/client/particle/ExplosionParticle$ExplosionParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/ExplosionParticle.class
+net/unusual/block_factorys_bosses/client/particle/FallingDustParticle$FallingDustParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/FallingDustParticle.class
+net/unusual/block_factorys_bosses/client/particle/FancySmokeParticle$FancySmokeParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/FancySmokeParticle.class
+net/unusual/block_factorys_bosses/client/particle/FireAOEParticle$FireAoeParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/FireAOEParticle.class
+net/unusual/block_factorys_bosses/client/particle/FireCloudParticle$FireCloudParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/FireCloudParticle.class
+net/unusual/block_factorys_bosses/client/particle/FireCloudSmokeParticle$FireCloudSmokeParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/FireCloudSmokeParticle.class
+net/unusual/block_factorys_bosses/client/particle/GlintParticle$GlintParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/GlintParticle.class
+net/unusual/block_factorys_bosses/client/particle/GroundDustParticle$GroundDustParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/GroundDustParticle.class
+net/unusual/block_factorys_bosses/client/particle/InvulWispParticle$InvulWispParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/InvulWispParticle.class
+net/unusual/block_factorys_bosses/client/particle/MagicalDotParticle$MagicalDotParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/MagicalDotParticle.class
+net/unusual/block_factorys_bosses/client/particle/PixelParticle$PixelParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/PixelParticle.class
+net/unusual/block_factorys_bosses/client/particle/PoisonSpitParticle$PoisonSpitParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/PoisonSpitParticle.class
+net/unusual/block_factorys_bosses/client/particle/RedSmokeParticle$RedSmokeParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/RedSmokeParticle.class
+net/unusual/block_factorys_bosses/client/particle/RedSparkParticle$RedSparkParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/RedSparkParticle.class
+net/unusual/block_factorys_bosses/client/particle/RiftParticle$RiftParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/RiftParticle.class
+net/unusual/block_factorys_bosses/client/particle/RingParticle$RingParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/RingParticle.class
+net/unusual/block_factorys_bosses/client/particle/SandRockParticle$Provider.class
+net/unusual/block_factorys_bosses/client/particle/SandRockParticle.class
+net/unusual/block_factorys_bosses/client/particle/SmokeParticle$SmokeParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/SmokeParticle.class
+net/unusual/block_factorys_bosses/client/particle/SnowCloudParticle$SnowCloudParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/SnowCloudParticle.class
+net/unusual/block_factorys_bosses/client/particle/SnowFlakeParticle$SnowFlakeParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/SnowFlakeParticle.class
+net/unusual/block_factorys_bosses/client/particle/SoulCloudParticle$SoulCloudParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/SoulCloudParticle.class
+net/unusual/block_factorys_bosses/client/particle/SoulParticle$SoulParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/SoulParticle.class
+net/unusual/block_factorys_bosses/client/particle/SoulSmokeParticle$SoulSmokeParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/SoulSmokeParticle.class
+net/unusual/block_factorys_bosses/client/particle/StarParticle$StarParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/StarParticle.class
+net/unusual/block_factorys_bosses/client/particle/WeirdSmokeParticle$WeirdSmokeParticleProvider.class
+net/unusual/block_factorys_bosses/client/particle/WeirdSmokeParticle.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/AbstractBedrockParticle$Provider.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/AbstractBedrockParticle.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/BedrockEmitterParticleOptions$1.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/BedrockEmitterParticleOptions.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/BedrockParticle.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/BedrockParticleEffect$BedrockParticleEffectDeserializer.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/BedrockParticleEffect.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/BedrockParticleEffectCache.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/BedrockParticleEmitter.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/appearance/FacingCameraMode$FacingCameraModeRotateXYZ.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/appearance/FacingCameraMode.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/appearance/ParticleAppearanceBillboard.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/appearance/ParticleAppearanceTinting.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/appearance/ParticleUV.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/appearance/ParticleUVFlipbook.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/appearance/ParticleUVFull.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/appearance/ParticleUVMath.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/curve/BezierChainCurve$BezierChainSegment.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/curve/BezierChainCurve$ParsedBezierChainNode.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/curve/BezierChainCurve.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/curve/BezierCurve.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/curve/ColorGradient$ColorNode.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/curve/ColorGradient.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/curve/Curve.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/curve/LinearCurve.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/curve/ParticleCurve.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/event/EmitterLifetimeEvents$TimelineEvent.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/event/EmitterLifetimeEvents.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/event/ParticleEvent.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/event/ParticleEventParticleEffect$ParticleEffectType.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/event/ParticleEventParticleEffect$ParticleEffectTypeEmitter.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/event/ParticleEventParticleEffect$ParticleEffectTypeEmitterBound.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/event/ParticleEventParticleEffect$ParticleEffectTypeEmitterParticle.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/event/ParticleEventParticleEffect$ParticleEffectTypeEmitterParticleWithVelocity.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/event/ParticleEventParticleEffect.class
+net/unusual/block_factorys_bosses/client/particle/bedrock/event/ParticleEventRandomize.class
+== data files
+data/block_factorys_bosses/advancements/die_boss.json
+data/block_factorys_bosses/advancements/kill_all_bosses.json
+data/block_factorys_bosses/advancements/kill_boss_under_minute.json
+data/block_factorys_bosses/advancements/kill_dragon.json
+data/block_factorys_bosses/advancements/kill_kraken.json
+data/block_factorys_bosses/advancements/kill_sandworm.json
+data/block_factorys_bosses/advancements/kill_underworld_knight.json
+data/block_factorys_bosses/advancements/kill_yeti.json
+data/block_factorys_bosses/advancements/no_hit_dragon.json
+data/block_factorys_bosses/advancements/no_hit_kraken.json
+data/block_factorys_bosses/advancements/no_hit_sandworm.json
+data/block_factorys_bosses/advancements/no_hit_underworld_knight.json
+data/block_factorys_bosses/advancements/no_hit_yeti.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/coin_pile.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/lighting/candles_extra.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/lighting/ship_lantern.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/lighting/small_candles.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/lighting/underworld_candles_extra.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/lighting/underworld_small_candles.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/lighting/underworld_wall_torch.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/lighting/wall_torch.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/net.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/plank/plank.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/plank/plank_block.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/plank/sawmill/oak_planks_broken.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/plank/sawmill/oak_planks_cracked.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/plank/sawmill/oak_planks_straight.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/plank/sawmill/oak_planks_variation.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/plank/sawmill/wet_oak_planks_broken.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/plank/sawmill/wet_oak_planks_cracked.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/plank/sawmill/wet_oak_planks_straight.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/plank/sawmill/wet_oak_planks_variation.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/plank/wet_plank_block.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/plank/wet_plank_block_broken.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/plank/wet_plank_block_cracked.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/plank/wet_plank_block_straight.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/plank/wet_plank_block_variation.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/prison_door.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/rope_roll.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/rusty_prison_door.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/ship_rail.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/tall_candles.json
+data/block_factorys_bosses/advancements/recipes/building_blocks/underworld_tall_candles.json
+data/block_factorys_bosses/advancements/recipes/combat/cannonball.json
+data/block_factorys_bosses/advancements/recipes/combat/dragon_bones_boots.json
+data/block_factorys_bosses/advancements/recipes/combat/dragon_bones_chestplate.json
+data/block_factorys_bosses/advancements/recipes/combat/dragon_bones_leggings.json
+data/block_factorys_bosses/advancements/recipes/combat/kraken_trident.json
+data/block_factorys_bosses/advancements/recipes/combat/undying_tentacle.json
+data/block_factorys_bosses/advancements/recipes/misc/big_chain.json
+data/block_factorys_bosses/advancements/recipes/misc/corpse_to_bones.json
+data/block_factorys_bosses/advancements/recipes/misc/remains_to_bones.json
+data/block_factorys_bosses/anim_bosses_rise/entity/kraken_tentacle.animation.json
+data/block_factorys_bosses/anim_bosses_rise/entity/kraken_tentacle_slim.animation.json
+data/block_factorys_bosses/anim_bosses_rise/entity/sandworm.animation.json
+data/block_factorys_bosses/damage_type/cannonball_hit.json
+data/block_factorys_bosses/damage_type/kraken_tentacle_smash.json
+data/block_factorys_bosses/geo/entity/kraken_tentacle.geo.json
+data/block_factorys_bosses/geo/entity/kraken_tentacle_slim.geo.json
+data/block_factorys_bosses/geo/entity/sandworm.geo.json
+data/block_factorys_bosses/loot_tables/blocks/big_chain.json
+data/block_factorys_bosses/loot_tables/blocks/big_oak_planks.json
+data/block_factorys_bosses/loot_tables/blocks/big_oak_planks_broken.json
+data/block_factorys_bosses/loot_tables/blocks/big_oak_planks_cracked.json
+data/block_factorys_bosses/loot_tables/blocks/big_oak_planks_straight.json
+data/block_factorys_bosses/loot_tables/blocks/big_oak_planks_variation.json
+data/block_factorys_bosses/loot_tables/blocks/big_oak_planks_wet.json
+data/block_factorys_bosses/loot_tables/blocks/big_oak_planks_wet_broken.json
+data/block_factorys_bosses/loot_tables/blocks/big_oak_planks_wet_cracked.json
+data/block_factorys_bosses/loot_tables/blocks/big_oak_planks_wet_straight.json
+data/block_factorys_bosses/loot_tables/blocks/big_oak_planks_wet_variation.json
+data/block_factorys_bosses/loot_tables/blocks/bone_remains.json
+data/block_factorys_bosses/loot_tables/blocks/bone_remains_legs.json
+data/block_factorys_bosses/loot_tables/blocks/bone_remains_rib_cage.json
+data/block_factorys_bosses/loot_tables/blocks/boss_spawner.json
+data/block_factorys_bosses/loot_tables/blocks/candles.json
+data/block_factorys_bosses/loot_tables/blocks/cannonball.json
+data/block_factorys_bosses/loot_tables/blocks/coin_pile.json
+data/block_factorys_bosses/loot_tables/blocks/corpse.json
+data/block_factorys_bosses/loot_tables/blocks/dragon_banner.json
+data/block_factorys_bosses/loot_tables/blocks/dragon_skull.json
+data/block_factorys_bosses/loot_tables/blocks/guardrail.json
+data/block_factorys_bosses/loot_tables/blocks/guardrail_diagonal.json
+data/block_factorys_bosses/loot_tables/blocks/ice_block_particules.json
+data/block_factorys_bosses/loot_tables/blocks/kraken_spawner.json
+data/block_factorys_bosses/loot_tables/blocks/net.json
+data/block_factorys_bosses/loot_tables/blocks/plank.json
+data/block_factorys_bosses/loot_tables/blocks/prison_door.json
+data/block_factorys_bosses/loot_tables/blocks/rope_roll.json
+data/block_factorys_bosses/loot_tables/blocks/rusty_prison_door.json
+data/block_factorys_bosses/loot_tables/blocks/ship_lantern.json
+data/block_factorys_bosses/loot_tables/blocks/ship_steering_wheel.json
+data/block_factorys_bosses/loot_tables/blocks/tall_candles.json
+data/block_factorys_bosses/loot_tables/blocks/tall_candles_cross.json
+data/block_factorys_bosses/loot_tables/blocks/tall_vase.json
+data/block_factorys_bosses/loot_tables/blocks/under_world_tall_candle_cross.json
+data/block_factorys_bosses/loot_tables/blocks/underwold_candles.json
+data/block_factorys_bosses/loot_tables/blocks/underwold_wall_torch.json
+data/block_factorys_bosses/loot_tables/blocks/underworld_arena_door.json
+data/block_factorys_bosses/loot_tables/blocks/underworld_tall_candles.json
+data/block_factorys_bosses/loot_tables/blocks/vase.json
+data/block_factorys_bosses/loot_tables/blocks/wall_torch.json
+data/block_factorys_bosses/loot_tables/chests/dragon_tower.json
+data/block_factorys_bosses/loot_tables/chests/dragon_tower_common.json
+data/block_factorys_bosses/loot_tables/chests/underworld_arena_common.json
+data/block_factorys_bosses/loot_tables/chests/underworld_arena_rare.json
+data/block_factorys_bosses/loot_tables/chests/underworld_arena_trash.json
+data/block_factorys_bosses/loot_tables/chests/underworld_arena_vault.json
+data/block_factorys_bosses/loot_tables/entities/dragon_guard_sword.json
+data/block_factorys_bosses/loot_tables/entities/flaming_skeleton_guard_fireball.json
+data/block_factorys_bosses/loot_tables/entities/flaming_skeleton_guard_sword.json
+data/block_factorys_bosses/loot_tables/entities/infernal_dragon.json
+data/block_factorys_bosses/loot_tables/entities/kraken.json
+data/block_factorys_bosses/loot_tables/entities/sandworm.json
+data/block_factorys_bosses/loot_tables/entities/soul_knight_wither_skeleton.json
+data/block_factorys_bosses/loot_tables/entities/soul_skeleton.json
+data/block_factorys_bosses/loot_tables/entities/underworld_knight.json
+data/block_factorys_bosses/loot_tables/entities/yeti.json
+data/block_factorys_bosses/loot_tables/spawners/ancient_trial_key.json
+data/block_factorys_bosses/loot_tables/spawners/underworld_arena/underworld_arena_key.json
+== bundled config files
+./META-INF/mods.toml
+== config classes (settings: key · default · comment)
+######## net/unusual/block_factorys_bosses/configuration/ServerConfiguration.java
+37:        BUILDER.push("Boss Health");
+38:        SANDWORM_HEALTH = BUILDER.comment("Max Health : 1024").define("Sandworm Health", (Object)200.0);
+39:        YETI_HEALTH = BUILDER.define("Yeti Health", (Object)250.0);
+40:        DRAGON_HEALTH = BUILDER.define("Dragon Health", (Object)250.0);
+41:        KNIGHT_HEALTH = BUILDER.define("Knight Health", (Object)280.0);
+42:        KRAKEN_HEALTH = BUILDER.define("Kraken Health", (Object)500.0);
+43:        BUILDER.pop();
+44:        BUILDER.push("Boss Armor");
+45:        SANDWORM_ARMOR = BUILDER.comment("Max Armor : 30").define("Sandworm Armor", (Object)20.0);
+46:        YETI_ARMOR = BUILDER.define("Yeti Armor", (Object)5.0);
+47:        DRAGON_ARMOR = BUILDER.define("Dragon Armor", (Object)25.0);
+48:        KNIGHT_ARMOR = BUILDER.define("Knight Armor", (Object)10.0);
+49:        KRAKEN_ARMOR = BUILDER.define("Kraken Armor", (Object)20.0);
+50:        BUILDER.pop();
+51:        BUILDER.push("Base Boss Damages");
+52:        SANDWORM_ATK = BUILDER.comment("Not all damages sources depends on this variable !").define("Sandworm Damage", (Object)10.0);
+53:        YETI_ATK = BUILDER.define("Yeti Damage", (Object)18.0);
+54:        DRAGON_ATK = BUILDER.define("Dragon Damage", (Object)15.0);
+55:        KNIGHT_ATK = BUILDER.define("Knight Damage", (Object)13.0);
+56:        KRAKEN_ATK = BUILDER.define("Kraken Damage", (Object)10.0);
+57:        BUILDER.pop();
+58:        BUILDER.push("Gameplay Changes");
+59:        CAN_USE_ROLL = BUILDER.define("Can players use the Roll ability", true);
+60:        DEFAULT_ROLL_COUNT = BUILDER.define("How many roll charges does the player have by default?", (Object)2);
+61:        ROLL_COOLDOWN = BUILDER.define("How many ticks does it take for a roll to cooldown? (20 ticks is 1 second)", (Object)40);
+62:        ROLL_COOLDOWN_MORE = BUILDER.define("How many additional ticks should each roll above 1 take to cooldown? (20 ticks is 1 second)", (Object)20);
+63:        BUILDER.pop();
+######## net/unusual/block_factorys_bosses/configuration/ClientConfiguration.java
+42:        BUILDER.push("Boss bars");
+43:        BUILDER.comment("Our mod has the ability to modify how the healthbars of certain bosses appear. Pick the one that suits you most.");
+44:        BUILDER.comment("\"OFF\" : Disable the healthbar from rendering.");
+45:        BUILDER.comment("\"VANILLA\" : All healthbars will appear vanilla.");
+46:        BUILDER.comment("\"SIMPLE\" : Render the healthbar in a simple custom texture.");
+47:        BUILDER.comment("\"FANCY\" : Render the healthbar in a fancy custom texture.");
+48:        BUILDER.comment("Select the \"DEFAULT\" option on a boss to have the setting follow the default one.");
+49:        DEFAULT_BOSSBAR = BUILDER.defineEnum("What kind of healthbar should be used by default?", (Enum)BossHandling.HealthBarDefaultStyle.FANCY);
+50:        WARDEN_BOSSBAR = BUILDER.defineEnum("What kind of healthbar should the Warden use?", (Enum)BossHandling.HealthBarStyle.OFF);
+51:        ENDER_DRAGON_BOSSBAR = BUILDER.defineEnum("What kind of healthbar should the Ender Dragon use?", (Enum)BossHandling.HealthBarStyle.DEFAULT);
+52:        WITHER_BOSSBAR = BUILDER.defineEnum("What kind of healthbar should the Wither use?", (Enum)BossHandling.HealthBarStyle.DEFAULT);
+53:        YETI_BOSSBAR = BUILDER.defineEnum("What kind of healthbar should Skor, The Yeti use?", (Enum)BossHandling.HealthBarStyle.DEFAULT);
+54:        DRAGON_BOSSBAR = BUILDER.defineEnum("What kind of healthbar should Ashlord, The Infernal Dragon use?", (Enum)BossHandling.HealthBarStyle.DEFAULT);
+55:        SANDWORM_BOSSBAR = BUILDER.defineEnum("What kind of healthbar should Sirok, The Sandworm use?", (Enum)BossHandling.HealthBarStyle.DEFAULT);
+56:        KNIGHT_BOSSBAR = BUILDER.defineEnum("What kind of healthbar should Helvar, the Underworld Knight use?", (Enum)BossHandling.HealthBarStyle.DEFAULT);
+57:        KRAKEN_BOSSBAR = BUILDER.defineEnum("What kind of healthbar should Volrak, the Kraken use?", (Enum)BossHandling.HealthBarStyle.DEFAULT);
+58:        BUILDER.pop();
+59:        BUILDER.push("Rolling");
+60:        FIRST_PERSON_ROLL = BUILDER.define("Will the camera rotate when rolling while in first-person view", false);
+61:        ROLL_GUI = BUILDER.define("Will there be a GUI element displaying current roll count", true);
+62:        BUILDER.comment("GUI anchors are preset locations for the rolling GUI visual to appear. Pick the one that suits you most.");
+63:        BUILDER.comment("\"HOTBAR_RIGHT\" : At the immediate right of your hotbar.");
+64:        BUILDER.comment("\"HOTBAR_LEFT\" : At the immediate left of your hotbar.");
+65:        BUILDER.comment("\"TOP_LEFT\" : In the top left corner of your screen.");
+66:        BUILDER.comment("\"TOP_RIGHT\" : In the top right corner of your screen.");
+67:        BUILDER.comment("\"BOTTOM_LEFT\" : In the bottom left corner of your screen.");
+68:        BUILDER.comment("\"BOTTOM_RIGHT\" : In the bottom right corner of your screen.");
+69:        BUILDER.comment("\"SCREEN_CENTER\" : At the exact middle of your screen?");
+70:        ROLL_GUI_OFFSET_ANCHOR = BUILDER.defineEnum("The GUI anchor will be", (Enum)GUIAnchors.HOTBAR_RIGHT);
+71:        BUILDER.comment("You can also additionally offset the GUI element with the use of the X and Y offset values.");
+72:        ROLL_GUI_OFFSET_X = BUILDER.define("Roll GUI element X offset (Bigger number goes right, negative goes left)", (Object)0);
+73:        ROLL_GUI_OFFSET_Y = BUILDER.define("Roll GUI element Y offset (Bigger number goes down, negative goes up)", (Object)0);
+74:        BUILDER.pop();
+== attributes
+net/unusual/block_factorys_bosses/entity/boss/kraken/KrakenEntity.java:985:        return Mob.m_21552_().m_22268_(Attributes.f_22279_, 0.0).m_22268_(Attributes.f_22276_, 500.0).m_22268_(Attributes.f_22284_, 20.0).m_22268_(Attributes.f_22281_, 10.0).m_22268_(Attributes.f_22277_, 96.0);
+net/unusual/block_factorys_bosses/entity/boss/kraken/KrakenTentacleEntity.java:692:        return Mob.m_21552_().m_22268_(Attributes.f_22279_, 0.0).m_22268_(Attributes.f_22276_, 50.0).m_22268_(Attributes.f_22284_, 20.0).m_22268_(Attributes.f_22281_, 10.0).m_22268_(Attributes.f_22277_, 24.0);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/PirateRookEntity.java:249:        builder = builder.m_22268_(Attributes.f_22279_, 0.22);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/PirateRookEntity.java:250:        builder = builder.m_22268_(Attributes.f_22276_, 20.0);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/PirateRookEntity.java:251:        builder = builder.m_22268_(Attributes.f_22284_, 6.0);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/PirateRookEntity.java:252:        builder = builder.m_22268_(Attributes.f_22281_, 5.0);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/PirateRookEntity.java:253:        builder = builder.m_22268_(Attributes.f_22277_, 16.0);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/PirateRookEntity.java:254:        builder = builder.m_22268_(Attributes.f_22278_, 0.1);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/PirateCaptainEntity.java:236:        builder = builder.m_22268_(Attributes.f_22279_, 0.2);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/PirateCaptainEntity.java:237:        builder = builder.m_22268_(Attributes.f_22276_, 40.0);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/PirateCaptainEntity.java:238:        builder = builder.m_22268_(Attributes.f_22284_, 6.0);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/PirateCaptainEntity.java:239:        builder = builder.m_22268_(Attributes.f_22281_, 10.0);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/PirateCaptainEntity.java:240:        builder = builder.m_22268_(Attributes.f_22277_, 16.0);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/PirateCaptainEntity.java:241:        builder = builder.m_22268_(Attributes.f_22278_, 0.2);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/CrossbowPirateEntity.java:214:        builder = builder.m_22268_(Attributes.f_22279_, 0.25);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/CrossbowPirateEntity.java:215:        builder = builder.m_22268_(Attributes.f_22276_, 15.0);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/CrossbowPirateEntity.java:216:        builder = builder.m_22268_(Attributes.f_22284_, 2.0);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/CrossbowPirateEntity.java:217:        builder = builder.m_22268_(Attributes.f_22281_, 9.0);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/CrossbowPirateEntity.java:218:        builder = builder.m_22268_(Attributes.f_22277_, 16.0);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/GhostTentacleEntity.java:206:        builder = builder.m_22268_(Attributes.f_22279_, 0.0);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/GhostTentacleEntity.java:207:        builder = builder.m_22268_(Attributes.f_22276_, 20.0);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/GhostTentacleEntity.java:208:        builder = builder.m_22268_(Attributes.f_22284_, 6.0);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/GhostTentacleEntity.java:209:        builder = builder.m_22268_(Attributes.f_22281_, 5.0);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/GhostTentacleEntity.java:210:        builder = builder.m_22268_(Attributes.f_22277_, 16.0);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/GhostTentacleEntity.java:211:        builder = builder.m_22268_(Attributes.f_22278_, 0.1);
+net/unusual/block_factorys_bosses/entity/boss/knight/UnderworldKnightEntity.java:1420:        return Mob.m_21552_().m_22268_(Attributes.f_22279_, 0.3).m_22268_(Attributes.f_22276_, 250.0).m_22268_(Attributes.f_22284_, 0.0).m_22268_(Attributes.f_22281_, 15.0).m_22268_(Attributes.f_22277_, 64.0).m_22268_(Attributes.f_22278_, 1.0);
+net/unusual/block_factorys_bosses/entity/boss/dragon/boss/InfernalDragonEntity.java:909:        return Mob.m_21552_().m_22268_(Attributes.f_22279_, 0.3).m_22268_(Attributes.f_22276_, 250.0).m_22268_(Attributes.f_22284_, 15.0).m_22268_(Attributes.f_22281_, 14.0).m_22268_(Attributes.f_22277_, 128.0).m_22268_(Attributes.f_22278_, 1.0).m_22268_(Attributes.f_22282_, 0.6).m_22268_(Attributes.f_22280_, 1
+net/unusual/block_factorys_bosses/entity/boss/dragon/guardians/FlamingSkeletonGuardSwordEntity.java:176:        builder = builder.m_22268_(Attributes.f_22279_, 0.2);
+net/unusual/block_factorys_bosses/entity/boss/dragon/guardians/FlamingSkeletonGuardSwordEntity.java:177:        builder = builder.m_22268_(Attributes.f_22276_, 30.0);
+net/unusual/block_factorys_bosses/entity/boss/dragon/guardians/FlamingSkeletonGuardSwordEntity.java:178:        builder = builder.m_22268_(Attributes.f_22284_, 4.0);
+net/unusual/block_factorys_bosses/entity/boss/dragon/guardians/FlamingSkeletonGuardSwordEntity.java:179:        builder = builder.m_22268_(Attributes.f_22281_, 9.0);
+net/unusual/block_factorys_bosses/entity/boss/dragon/guardians/FlamingSkeletonGuardSwordEntity.java:180:        builder = builder.m_22268_(Attributes.f_22277_, 16.0);
+net/unusual/block_factorys_bosses/entity/boss/dragon/guardians/FlamingSkeletonGuardSwordEntity.java:181:        builder = builder.m_22268_(Attributes.f_22278_, 0.1);
+net/unusual/block_factorys_bosses/entity/boss/dragon/guardians/FlamingSkeletonGuardFireballEntity.java:180:        builder = builder.m_22268_(Attributes.f_22279_, 0.2);
+net/unusual/block_factorys_bosses/entity/boss/dragon/guardians/FlamingSkeletonGuardFireballEntity.java:181:        builder = builder.m_22268_(Attributes.f_22276_, 20.0);
+net/unusual/block_factorys_bosses/entity/boss/dragon/guardians/FlamingSkeletonGuardFireballEntity.java:182:        builder = builder.m_22268_(Attributes.f_22284_, 0.0);
+net/unusual/block_factorys_bosses/entity/boss/dragon/guardians/FlamingSkeletonGuardFireballEntity.java:183:        builder = builder.m_22268_(Attributes.f_22281_, 4.0);
+net/unusual/block_factorys_bosses/entity/boss/dragon/guardians/FlamingSkeletonGuardFireballEntity.java:184:        builder = builder.m_22268_(Attributes.f_22277_, 16.0);
+net/unusual/block_factorys_bosses/entity/boss/dragon/guardians/FlamingSkeletonGuardFireballEntity.java:185:        builder = builder.m_22268_(Attributes.f_22278_, 0.1);
+net/unusual/block_factorys_bosses/entity/boss/dragon/guardians/DragonGuardSwordEntity.java:176:        builder = builder.m_22268_(Attributes.f_22279_, 0.25);
+net/unusual/block_factorys_bosses/entity/boss/dragon/guardians/DragonGuardSwordEntity.java:177:        builder = builder.m_22268_(Attributes.f_22276_, 20.0);
+net/unusual/block_factorys_bosses/entity/boss/dragon/guardians/DragonGuardSwordEntity.java:178:        builder = builder.m_22268_(Attributes.f_22284_, 8.0);
+net/unusual/block_factorys_bosses/entity/boss/dragon/guardians/DragonGuardSwordEntity.java:179:        builder = builder.m_22268_(Attributes.f_22281_, 7.0);
+net/unusual/block_factorys_bosses/entity/boss/dragon/guardians/DragonGuardSwordEntity.java:180:        builder = builder.m_22268_(Attributes.f_22277_, 16.0);
+net/unusual/block_factorys_bosses/entity/boss/dragon/guardians/DragonGuardSwordEntity.java:181:        builder = builder.m_22268_(Attributes.f_22278_, 0.1);
+net/unusual/block_factorys_bosses/entity/boss/yeti/YetiEntity.java:1095:        return Mob.m_21552_().m_22268_(Attributes.f_22279_, 0.5).m_22268_(Attributes.f_22276_, 250.0).m_22268_(Attributes.f_22284_, 2.0).m_22268_(Attributes.f_22281_, 18.0).m_22268_(Attributes.f_22277_, 64.0).m_22268_(Attributes.f_22278_, 1.0);
+net/unusual/block_factorys_bosses/entity/boss/sandworm/SandwormEntity.java:938:        return Mob.m_21552_().m_22268_(Attributes.f_22279_, 0.3).m_22268_(Attributes.f_22276_, 150.0).m_22268_(Attributes.f_22284_, 20.0).m_22268_(Attributes.f_22281_, 10.0).m_22268_(Attributes.f_22277_, 96.0);
+net/unusual/block_factorys_bosses/entity/decoration/PileOfBonesEntity.java:191:        builder = builder.m_22268_(Attributes.f_22279_, 0.3);
+net/unusual/block_factorys_bosses/entity/decoration/PileOfBonesEntity.java:192:        builder = builder.m_22268_(Attributes.f_22276_, 10.0);
+net/unusual/block_factorys_bosses/entity/decoration/PileOfBonesEntity.java:193:        builder = builder.m_22268_(Attributes.f_22284_, 0.0);
+net/unusual/block_factorys_bosses/entity/decoration/PileOfBonesEntity.java:194:        builder = builder.m_22268_(Attributes.f_22281_, 3.0);
+net/unusual/block_factorys_bosses/entity/decoration/PileOfBonesEntity.java:195:        builder = builder.m_22268_(Attributes.f_22277_, 16.0);
+net/unusual/block_factorys_bosses/entity/monster/SoulKnightWitherSkeletonEntity.java:179:        builder = builder.m_22268_(Attributes.f_22279_, 0.25);
+net/unusual/block_factorys_bosses/entity/monster/SoulKnightWitherSkeletonEntity.java:180:        builder = builder.m_22268_(Attributes.f_22276_, 30.0);
+net/unusual/block_factorys_bosses/entity/monster/SoulKnightWitherSkeletonEntity.java:181:        builder = builder.m_22268_(Attributes.f_22284_, 6.0);
+net/unusual/block_factorys_bosses/entity/monster/SoulKnightWitherSkeletonEntity.java:182:        builder = builder.m_22268_(Attributes.f_22281_, 8.0);
+net/unusual/block_factorys_bosses/entity/monster/SoulKnightWitherSkeletonEntity.java:183:        builder = builder.m_22268_(Attributes.f_22277_, 16.0);
+net/unusual/block_factorys_bosses/entity/monster/SoulKnightWitherSkeletonEntity.java:184:        builder = builder.m_22268_(Attributes.f_22278_, 0.1);
+net/unusual/block_factorys_bosses/entity/monster/SoulSkeletonEntity.java:182:        builder = builder.m_22268_(Attributes.f_22279_, 0.25);
+net/unusual/block_factorys_bosses/entity/monster/SoulSkeletonEntity.java:183:        builder = builder.m_22268_(Attributes.f_22276_, 20.0);
+net/unusual/block_factorys_bosses/entity/monster/SoulSkeletonEntity.java:184:        builder = builder.m_22268_(Attributes.f_22284_, 4.0);
+net/unusual/block_factorys_bosses/entity/monster/SoulSkeletonEntity.java:185:        builder = builder.m_22268_(Attributes.f_22281_, 6.0);
+net/unusual/block_factorys_bosses/entity/monster/SoulSkeletonEntity.java:186:        builder = builder.m_22268_(Attributes.f_22277_, 16.0);
+net/unusual/block_factorys_bosses/entity/monster/SoulSkeletonEntity.java:187:        builder = builder.m_22268_(Attributes.f_22278_, 0.1);
+== damage · heal · invulnerability lines (no client classes)
+net/unusual/block_factorys_bosses/mixins/server/WardenMixin.java:52:            BossHandling.CommonHandler.getOrCreate((Warden)this).m_142711_(this.m_21223_() / this.m_21233_());
+net/unusual/block_factorys_bosses/data/gen/tag/BossesRiseDamageTypeTagGen.java:7: *  net.minecraft.data.tags.DamageTypeTagsProvider
+net/unusual/block_factorys_bosses/data/gen/tag/BossesRiseDamageTypeTagGen.java:8: *  net.minecraft.tags.DamageTypeTags
+net/unusual/block_factorys_bosses/data/gen/tag/BossesRiseDamageTypeTagGen.java:17:import net.minecraft.data.tags.DamageTypeTagsProvider;
+net/unusual/block_factorys_bosses/data/gen/tag/BossesRiseDamageTypeTagGen.java:18:import net.minecraft.tags.DamageTypeTags;
+net/unusual/block_factorys_bosses/data/gen/tag/BossesRiseDamageTypeTagGen.java:24:extends DamageTypeTagsProvider {
+net/unusual/block_factorys_bosses/data/gen/tag/BossesRiseDamageTypeTagGen.java:30:        this.m_206424_(DamageTypeTags.f_268490_).m_255204_(BossesRiseDamageTypes.KRAKEN_TENTACLE_SMASH);
+net/unusual/block_factorys_bosses/capability/entity/GauntletCap.java:338:                    entity.m_6469_(entity.m_9236_().m_269111_().m_269109_(), 10.0f);
+net/unusual/block_factorys_bosses/entity/BlockAttachedEntity.java:93:        if (this.m_6673_(source)) {
+net/unusual/block_factorys_bosses/entity/boss/kraken/KrakenEntity.java:36: *  net.minecraft.tags.DamageTypeTags
+net/unusual/block_factorys_bosses/entity/boss/kraken/KrakenEntity.java:124:import net.minecraft.tags.DamageTypeTags;
+net/unusual/block_factorys_bosses/entity/boss/kraken/KrakenEntity.java:342:                    progress += tentacleEntity.m_21223_() / tentacleEntity.m_21233_();
+net/unusual/block_factorys_bosses/entity/boss/kraken/KrakenEntity.java:623:        tentacle.m_21153_((float)maxHealth);
+net/unusual/block_factorys_bosses/entity/boss/kraken/KrakenEntity.java:886:        this.m_21153_(((Double)ServerConfiguration.KRAKEN_HEALTH.get()).floatValue());
+net/unusual/block_factorys_bosses/entity/boss/kraken/KrakenEntity.java:893:        } else if (damageSource.m_269533_(DamageTypeTags.f_268524_)) {
+net/unusual/block_factorys_bosses/entity/boss/kraken/KrakenEntity.java:897:        boolean gotDamaged = super.m_6469_(damageSource, amount);
+net/unusual/block_factorys_bosses/entity/boss/kraken/KrakenTentacleEntity.java:507:        target.entity().m_6469_(new DamageSource((Holder)this.m_9236_().m_9598_().m_175515_(Registries.f_268580_).m_246971_(BossesRiseDamageTypes.KRAKEN_TENTACLE_SMASH), (Entity)this, (Entity)this.m_269323_()), (float
+net/unusual/block_factorys_bosses/entity/boss/kraken/KrakenTentacleEntity.java:515:        return this.hurt(this.parts[8], damageSource, amount);
+net/unusual/block_factorys_bosses/entity/boss/kraken/KrakenTentacleEntity.java:527:        return super.m_6469_(damageSource, amount);
+net/unusual/block_factorys_bosses/entity/boss/kraken/KrakenTentacleEntity.java:534:        this.m_21153_(0.0f);
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/PirateRookEntity.java:230:                target.m_6469_(this.m_269291_().m_269333_((LivingEntity)this), (float)this.m_21133_(Attributes.f_22281_));
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/PirateCaptainEntity.java:217:                target.m_6469_(this.m_269291_().m_269333_((LivingEntity)this), (float)this.m_21133_(Attributes.f_22281_));
+net/unusual/block_factorys_bosses/entity/boss/kraken/summons/GhostTentacleEntity.java:191:                target.m_6469_(this.m_269291_().m_269333_((LivingEntity)this), (float)this.m_21133_(Attributes.f_22281_));
+net/unusual/block_factorys_bosses/entity/boss/AbstractStateBossEntity.java:25: *  net.minecraft.tags.DamageTypeTags
+net/unusual/block_factorys_bosses/entity/boss/AbstractStateBossEntity.java:82:import net.minecraft.tags.DamageTypeTags;
+net/unusual/block_factorys_bosses/entity/boss/AbstractStateBossEntity.java:270:        this.bossEvent.m_142711_(this.m_21223_() / this.m_21233_());
+net/unusual/block_factorys_bosses/entity/boss/AbstractStateBossEntity.java:312:        return this.m_21223_() / this.m_21233_();
+net/unusual/block_factorys_bosses/entity/boss/AbstractStateBossEntity.java:330:        if (damageContainer.m_269533_(DamageTypeTags.f_268738_)) {
+net/unusual/block_factorys_bosses/entity/boss/AbstractStateBossEntity.java:337:            this.m_21153_(0.1f);
+net/unusual/block_factorys_bosses/entity/boss/AbstractStateBossEntity.java:447:        if (!target.m_6469_(damageSource, damage)) {
+net/unusual/block_factorys_bosses/entity/boss/AbstractStateBossEntity.java:512:        this.m_6469_(new DamageSource((Holder)this.m_9236_().m_9598_().m_175515_(Registries.f_268580_).m_246971_(DamageTypes.f_268464_), (Entity)this.getSourceEntity()), 999.0f);
+net/unusual/block_factorys_bosses/entity/boss/knight/KnightMarkEntity.java:150:                    living.m_6469_(source, amount);
+net/unusual/block_factorys_bosses/entity/boss/knight/KnightMarkEntity.java:165:        return super.m_6469_(source, amount);
+net/unusual/block_factorys_bosses/entity/boss/knight/UnderworldKnightEntity.java:33: *  net.minecraft.tags.DamageTypeTags
+net/unusual/block_factorys_bosses/entity/boss/knight/UnderworldKnightEntity.java:113:import net.minecraft.tags.DamageTypeTags;
+net/unusual/block_factorys_bosses/entity/boss/knight/UnderworldKnightEntity.java:406:        if (this.isState("dead") || damagesource.m_269533_(DamageTypeTags.f_268738_) && (double)(this.m_21223_() - amount) < 0.0) {
+net/unusual/block_factorys_bosses/entity/boss/knight/UnderworldKnightEntity.java:407:            return super.m_6469_(damagesource, amount);
+net/unusual/block_factorys_bosses/entity/boss/knight/UnderworldKnightEntity.java:412:        boolean bl = flag = fromMark || damagesource.m_269533_(DamageTypeTags.f_268738_);
+net/unusual/block_factorys_bosses/entity/boss/knight/UnderworldKnightEntity.java:435:                return super.m_6469_(damagesource, Math.min(20.0f, amount * 0.1f));
+net/unusual/block_factorys_bosses/entity/boss/knight/UnderworldKnightEntity.java:441:        double ratio = nextHealth / (double)this.m_21233_();
+net/unusual/block_factorys_bosses/entity/boss/knight/UnderworldKnightEntity.java:445:                double threshold = (double)this.m_21233_() * 0.75;
+net/unusual/block_factorys_bosses/entity/boss/knight/UnderworldKnightEntity.java:453:                return super.m_6469_(damagesource, amount);
+net/unusual/block_factorys_bosses/entity/boss/knight/UnderworldKnightEntity.java:459:                    double threshold = (double)this.m_21233_() * 0.5;
+net/unusual/block_factorys_bosses/entity/boss/knight/UnderworldKnightEntity.java:472:                return super.m_6469_(damagesource, amount);
+net/unusual/block_factorys_bosses/entity/boss/knight/UnderworldKnightEntity.java:477:                    double threshold = (double)this.m_21233_() * 0.25;
+net/unusual/block_factorys_bosses/entity/boss/knight/UnderworldKnightEntity.java:485:                    return super.m_6469_(damagesource, amount);
+net/unusual/block_factorys_bosses/entity/boss/knight/UnderworldKnightEntity.java:490:        return super.m_6469_(damagesource, amount);
+net/unusual/block_factorys_bosses/entity/boss/knight/UnderworldKnightEntity.java:1188:                this.m_6469_(this.m_269291_().m_269341_(), 999.0f);
+net/unusual/block_factorys_bosses/entity/boss/knight/UnderworldKnightEntity.java:1205:                this.m_21153_(this.m_21233_());
+net/unusual/block_factorys_bosses/entity/boss/knight/UnderworldKnightEntity.java:1410:        this.m_21153_((float)((Double)ServerConfiguration.KNIGHT_HEALTH.get()).doubleValue());
+net/unusual/block_factorys_bosses/entity/boss/dragon/boss/InfernalDragonEntity.java:24: *  net.minecraft.tags.DamageTypeTags
+net/unusual/block_factorys_bosses/entity/boss/dragon/boss/InfernalDragonEntity.java:98:import net.minecraft.tags.DamageTypeTags;
+net/unusual/block_factorys_bosses/entity/boss/dragon/boss/InfernalDragonEntity.java:354:        this.m_21153_(((Double)ServerConfiguration.DRAGON_HEALTH.get()).floatValue());
+net/unusual/block_factorys_bosses/entity/boss/dragon/boss/InfernalDragonEntity.java:549:                this.m_6469_(this.m_269291_().m_269425_(), 999999.0f);
+net/unusual/block_factorys_bosses/entity/boss/dragon/boss/InfernalDragonEntity.java:748:        if (damagesource.m_269533_(DamageTypeTags.f_268738_)) {
+net/unusual/block_factorys_bosses/entity/boss/dragon/boss/InfernalDragonEntity.java:749:            return super.m_6469_(damagesource, amount);
+net/unusual/block_factorys_bosses/entity/boss/dragon/boss/InfernalDragonEntity.java:766:        return super.m_6469_(damagesource, amount);
+net/unusual/block_factorys_bosses/entity/boss/dragon/boss/InfernalDragonEntity.java:883:        this.m_21153_((float)((Double)ServerConfiguration.DRAGON_HEALTH.get()).doubleValue());
+net/unusual/block_factorys_bosses/entity/boss/dragon/boss/InfernalDragonEntity.java:1252:                        p.m_6469_(this.m_269291_().m_269333_((LivingEntity)this), 4.0f);
+net/unusual/block_factorys_bosses/entity/boss/dragon/boss/InfernalDragonEntity.java:1258:                    p.m_6469_(this.m_269291_().m_269333_((LivingEntity)this), 3.0f);
+net/unusual/block_factorys_bosses/entity/boss/dragon/guardians/FlamingSkeletonGuardSwordEntity.java:142:        return super.m_6469_(damagesource, amount);
+net/unusual/block_factorys_bosses/entity/boss/dragon/guardians/FlamingSkeletonGuardFireballEntity.java:146:        return super.m_6469_(damagesource, amount);
+net/unusual/block_factorys_bosses/entity/boss/dragon/guardians/DragonGuardSwordEntity.java:142:        return super.m_6469_(damagesource, amount);
+net/unusual/block_factorys_bosses/entity/boss/AbstractBossEntity.java:23: *  net.minecraft.tags.DamageTypeTags
+net/unusual/block_factorys_bosses/entity/boss/AbstractBossEntity.java:79:import net.minecraft.tags.DamageTypeTags;
+net/unusual/block_factorys_bosses/entity/boss/AbstractBossEntity.java:265:        this.bossEvent.m_142711_(this.m_21223_() / this.m_21233_());
+net/unusual/block_factorys_bosses/entity/boss/AbstractBossEntity.java:350:        return this.m_21223_() / this.m_21233_();
+net/unusual/block_factorys_bosses/entity/boss/AbstractBossEntity.java:368:        if (damageContainer.m_269533_(DamageTypeTags.f_268738_)) {
+net/unusual/block_factorys_bosses/entity/boss/AbstractBossEntity.java:375:            this.m_21153_(0.1f);
+net/unusual/block_factorys_bosses/entity/boss/AbstractBossEntity.java:480:        if (!target.m_6469_(damageSource, damage)) {
+net/unusual/block_factorys_bosses/entity/boss/yeti/IceSpikeProjectileEntity.java:208:        if (target.m_6469_(damagesource, (float)ceil)) {
+net/unusual/block_factorys_bosses/entity/boss/yeti/IceSpikeClusterEntity.java:355:                    entity.m_6469_(level.m_269111_().m_269109_(), this.damage);
+net/unusual/block_factorys_bosses/entity/boss/yeti/YetiEntity.java:35: *  net.minecraft.tags.DamageTypeTags
+net/unusual/block_factorys_bosses/entity/boss/yeti/YetiEntity.java:127:import net.minecraft.tags.DamageTypeTags;
+net/unusual/block_factorys_bosses/entity/boss/yeti/YetiEntity.java:528:                        entity.f_19802_ = 0;
+net/unusual/block_factorys_bosses/entity/boss/yeti/YetiEntity.java:545:                        entity.f_19802_ = 0;
+net/unusual/block_factorys_bosses/entity/boss/yeti/YetiEntity.java:562:                        entity.f_19802_ = 0;
+net/unusual/block_factorys_bosses/entity/boss/yeti/YetiEntity.java:604:                        entity.f_19802_ = 0;
+net/unusual/block_factorys_bosses/entity/boss/yeti/YetiEntity.java:837:        if (enrageFlag == 0 && !source.m_269533_(DamageTypeTags.f_268738_)) {
+net/unusual/block_factorys_bosses/entity/boss/yeti/YetiEntity.java:840:        if (enrageFlag == 1 && !source.m_269533_(DamageTypeTags.f_268738_)) {
+net/unusual/block_factorys_bosses/entity/boss/yeti/YetiEntity.java:915:            this.m_21153_(0.1f);
+net/unusual/block_factorys_bosses/entity/boss/yeti/YetiEntity.java:918:        if (enrageFlag == 2 && (double)((this.m_21223_() - amount) / this.m_21233_()) <= 0.5) {
+net/unusual/block_factorys_bosses/entity/boss/yeti/YetiEntity.java:927:        } else if ((double)(this.m_21223_() / this.m_21233_()) > 0.2 && (double)((this.m_21223_() - amount) / this.m_21233_()) <= 0.2 && (Integer)this.f_19804_.m_135370_(DATA_HAS_USED_ULTIMATE) == 0) {
+net/unusual/block_factorys_bosses/entity/boss/yeti/YetiEntity.java:931:        return super.m_6469_(source, amount);
+net/unusual/block_factorys_bosses/entity/boss/yeti/YetiEntity.java:977:        this.m_21153_((float)((Double)ServerConfiguration.YETI_HEALTH.get()).doubleValue());
+net/unusual/block_factorys_bosses/entity/boss/yeti/YetiEntity.java:1010:                this.m_6469_(this.m_269291_().m_269425_(), 999.0f);
+net/unusual/block_factorys_bosses/entity/boss/yeti/IceSpikeEntity.java:258:                    entity.m_6469_(level.m_269111_().m_269109_(), this.damage);
+net/unusual/block_factorys_bosses/entity/boss/sandworm/SandwormEntity.java:27: *  net.minecraft.tags.DamageTypeTags
+net/unusual/block_factorys_bosses/entity/boss/sandworm/SandwormEntity.java:112:import net.minecraft.tags.DamageTypeTags;
+net/unusual/block_factorys_bosses/entity/boss/sandworm/SandwormEntity.java:522:        return this.hurt(this.parts[1], damageSource, amount);
+net/unusual/block_factorys_bosses/entity/boss/sandworm/SandwormEntity.java:544:            if (this.isSegmentDamaged(part.getPartIndex()) && !damageSource.m_269014_() && !damageSource.m_269533_(DamageTypeTags.f_268738_)) {
+net/unusual/block_factorys_bosses/entity/boss/sandworm/SandwormEntity.java:552:        return super.m_6469_(damageSource, amount);
+net/unusual/block_factorys_bosses/entity/boss/sandworm/SandwormEntity.java:562:    public boolean m_6673_(DamageSource damageSource) {
+net/unusual/block_factorys_bosses/entity/boss/sandworm/SandwormEntity.java:575:        return super.m_6673_(damageSource);
+net/unusual/block_factorys_bosses/entity/boss/sandworm/SandwormEntity.java:930:        this.m_21153_((float)((Double)ServerConfiguration.SANDWORM_HEALTH.get()).doubleValue());
+net/unusual/block_factorys_bosses/entity/boss/part/AbstractEntityPart.java:69:        return ((AbstractEntityPartParent)this.getParent()).hurt(this, source, amount);
+net/unusual/block_factorys_bosses/entity/decoration/PileOfBonesEntity.java:139:        return super.m_6469_(damagesource, amount);
+net/unusual/block_factorys_bosses/entity/decoration/CageEntity.java:166:        if (this.m_6673_(source)) {
+net/unusual/block_factorys_bosses/entity/decoration/CannonEntity.java:268:            return tentacle.m_6469_(source, amount);
+net/unusual/block_factorys_bosses/entity/decoration/CannonEntity.java:273:        if (this.m_6673_(source)) {
+net/unusual/block_factorys_bosses/entity/decoration/CratePileEntity.java:218:        if (this.m_6673_(source)) {
+net/unusual/block_factorys_bosses/entity/decoration/AnchorEntity.java:181:        if (this.m_6673_(source)) {
+net/unusual/block_factorys_bosses/entity/projectile/RiftProjectileEntity.java:122:        if (owner != entity && entity.m_6469_(damagesource = this.m_269291_().m_269425_(), 2.0f) && (level2 = this.m_9236_()) instanceof ServerLevel) {
+net/unusual/block_factorys_bosses/entity/projectile/SwordWaveEntity.java:203:        if (target.m_6469_(damagesource, (float)ceil)) {
+net/unusual/block_factorys_bosses/entity/projectile/CannonballEntity.java:195:        DamageSource damagesource = new DamageSource((Holder)this.m_9236_().m_9598_().m_175515_(Registries.f_268580_).m_246971_(BossesRiseDamageTypes.CANNONBALL_HIT), (Entity)this, this.m_19749_());
+net/unusual/block_factorys_bosses/entity/projectile/CannonballEntity.java:196:        entity.m_6469_(damagesource, 10.0f);
+net/unusual/block_factorys_bosses/entity/projectile/SoulShockwaveEntity.java:126:                hitEntity.m_6469_(this.m_269291_().m_269093_(null), 4.0f);
+net/unusual/block_factorys_bosses/entity/projectile/ThrownKrakenTridentEntity.java:99:        entity.m_6469_(this.m_269291_().m_269525_((Entity)this, (Entity)(owner == null ? this : owner)), 5.0f);
+net/unusual/block_factorys_bosses/entity/projectile/ThrownCrateEntity.java:190:            entity.m_6469_(damagesource, 2.0f);
+net/unusual/block_factorys_bosses/entity/FireAreaEntity.java:88:                touchingEntity.m_6469_(this.m_269291_().m_269387_(), 1.5f);
+net/unusual/block_factorys_bosses/entity/SandColumnEntity.java:155:            target.m_6469_(this.m_269291_().m_269425_(), 5.0f);
+net/unusual/block_factorys_bosses/entity/SandColumnEntity.java:156:        } else if (!owner.m_7307_((Entity)target) && target.m_6469_(damageSource = this.m_269291_().m_269104_((Entity)this, (Entity)owner), 5.0f)) {
+net/unusual/block_factorys_bosses/entity/monster/SoulKnightWitherSkeletonEntity.java:145:        return super.m_6469_(damagesource, amount);
+net/unusual/block_factorys_bosses/entity/monster/SoulSkeletonEntity.java:143:        return super.m_6469_(damagesource, amount);
+net/unusual/block_factorys_bosses/procedures/SoulKnightWitherSkeletonOnEntityTickUpdateProcedure.java:86:                        entityiterator.m_6469_(entity.m_269291_().m_269333_((LivingEntity)entity), (float)(entity instanceof LivingEntity && (_livingEntity11 = (LivingEntity)entity).m_21204_().m_
+net/unusual/block_factorys_bosses/procedures/UnderworldKnightOnEntityTickUpdateProcedure.java:106:                    boss.forEachNearbyEntity(0.5, new Vec3(new_x, 0.0, new_z), entity -> entity.m_6469_(boss.m_269291_().m_269318_(), 12.0f));
+net/unusual/block_factorys_bosses/procedures/SoulSkeletonOnEntityTickUpdateProcedure.java:80:                        entityiterator.m_6469_(entity.m_269291_().m_269333_((LivingEntity)entity), (float)(entity instanceof LivingEntity && (_livingEntity11 = (LivingEntity)entity).m_21204_().m_22171_(Attri
+net/unusual/block_factorys_bosses/procedures/FlamingSkeletonGuardSwordOnEntityTickUpdateProcedure.java:75:                        entityiterator.m_6469_(entity.m_269291_().m_269333_((LivingEntity)entity), (float)(entity instanceof LivingEntity && (_livingEntity8 = (LivingEntity)entity).m_21204_().m_
+net/unusual/block_factorys_bosses/procedures/AbstractBossOnEntityTickUpdateProcedure.java:97:        boss.m_21153_((float)boss.m_21133_(Attributes.f_22276_));
+net/unusual/block_factorys_bosses/procedures/DragonGuardSwordOnEntityTickUpdateProcedure.java:66:                            entityiterator.m_6469_(entity.m_269291_().m_269333_((LivingEntity)entity), (float)(entity instanceof LivingEntity && (_livingEntity8 = (LivingEntity)entity).m_21204_().m_22171

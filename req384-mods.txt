@@ -1,0 +1,649 @@
+######## spmovesets = /home/runner/work/rtshop/rtshop/
+-- mixin configs
+-- classes naming login / key mappings / screens / boats / give
+-- toml/json5 config specs (strings with speed/give/starter/kit)
+-- items (lang keys)
+unzip:  cannot find or open /home/runner/work/rtshop/rtshop/, /home/runner/work/rtshop/rtshop/.zip or /home/runner/work/rtshop/rtshop/.ZIP.
+######## spiral = /home/runner/work/rtshop/rtshop/packcache/SpiralAbyss-forge-1.20.1-1.0.9.jar
+-- mixin configs
+--- spiral_abyss.common.refmap.json
+{
+  "mappings": {
+    "com/pla/spiral_abyss/mixin/AbyssArchitectureMixin": {
+      "setBlockState": "Lnet/minecraft/world/level/chunk/LevelChunk;m_6978_(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Z)Lnet/minecraft/world/level/block/state/BlockState;"
+    },
+    "com/pla/spiral_abyss/mixin/AbyssClientLightMixin": {
+      "getDataLayerData": "Lnet/minecraft/world/level/lighting/LightEngine;m_8079_(Lnet/minecraft/core/SectionPos;)Lnet/minecraft/world/level/chunk/DataLayer;",
+      "getLightValue": "Lnet/minecraft/world/level/lighting/LightEngine;m_7768_(Lnet/minecraft/core/BlockPos;)I"
+    },
+    "com/pla/spiral_abyss/mixin/AbyssCrystalMixin": {
+      "onDestroyedBy": "Lnet/minecraft/world/entity/boss/enderdragon/EndCrystal;m_31047_(Lnet/minecraft/world/damagesource/DamageSource;)V"
+    },
+    "com/pla/spiral_abyss/mixin/AbyssDragonLandingMixin": {
+      "findNewTarget": "Lnet/minecraft/world/entity/boss/enderdragon/phases/DragonLandingApproachPhase;m_31263_()V"
+    },
+    "com/pla/spiral_abyss/mixin/AbyssDragonMixin": {
+      "Lnet/minecraft/server/level/ServerLevel;getDragonFight()Lnet/minecraft/world/level/dimension/end/EndDragonFight;": "Lnet/minecraft/server/level/ServerLevel;m_8586_()Lnet/minecraft/world/level/dimension/end/EndDragonFight;",
+      "Lnet/minecraft/world/entity/ExperienceOrb;award(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/phys/Vec3;I)V": "Lnet/minecraft/world/entity/ExperienceOrb;m_147082_(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/phys/Vec3;I)V",
+      "aiStep": "Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;m_8107_()V",
+      "checkCrystals": "Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;m_31160_()V",
+      "defineSynchedData": "Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;m_8097_()V",
+      "findClosestNode()I": "Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;m_31155_()I",
+      "kill": "Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;m_6074_()V",
+      "onSyncedDataUpdated": "Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;m_7350_(Lnet/minecraft/network/syncher/EntityDataAccessor;)V",
+      "setDragonFight": "Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;m_287231_(Lnet/minecraft/world/level/dimension/end/EndDragonFight;)V",
+      "setFightOrigin": "Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;m_287266_(Lnet/minecraft/core/BlockPos;)V",
+      "tickDeath": "Lnet/minecraft/world/ent
+--- spiral_abyss.forge.mixins.json
+{
+  "required": true,
+  "package": "com.pla.spiral_abyss.forge.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "ApothBossStatsAccessor",
+    "ChestLootLifetimeMixin",
+    "MonsterPartLootMixin",
+    "IronPlayerCastMixin",
+    "IronSummonOwnerMixin",
+    "QliphothSpawnerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8",
+  "refmap": "spiral_abyss.forge.refmap.json"
+}
+--- spiral_abyss.forge.refmap.json
+{
+  "mappings": {},
+  "data": {}
+}
+--- spiral_abyss.mixins.json
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.pla.spiral_abyss.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "BossProgressMixin",
+    "AbyssHealthAttributeMixin",
+    "EntityDropMixin",
+    "ChestLootMergeMixin",
+    "LivingEntityDropMixin",
+    "AbyssMobTickMixin",
+    "AbyssPlayerInventoryMixin",
+    "AbyssEnvironmentMixin",
+    "AbyssArchitectureMixin",
+    "AbyssWaterMixin",
+    "AbyssWaterBlockMixin",
+    "AbyssDrownedTridentMixin",
+    "AbyssSlimeSplitMixin",
+    "AbyssFallingBlockMixin",
+    "BossDeathBlocksMixin",
+    "BossDeathContainerMixin",
+    "AbyssTeleportCommandMixin",
+    "AbyssDragonMixin",
+    "ServerBossEventMixin",
+    "AbyssDragonLandingMixin",
+    "AbyssDragonPerchMixin",
+    "AbyssDragonTakeoffMixin",
+    "AbyssCrystalMixin"
+  ],
+  "client": [
+    "AbyssClientLightMixin",
+    "PortalEntryCameraMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "spiral_abyss.common.refmap.json"
+}
+-- classes naming login / key mappings / screens / boats / give
+./com/pla/spiral_abyss/client/handler/JournalClientHandler.class
+./com/pla/spiral_abyss/client/overlay/AbyssEncounterOverlay.class
+./com/pla/spiral_abyss/client/platform/AbyssClientEvents$ScreenEvent$KeyPressed$Pre.class
+./com/pla/spiral_abyss/client/platform/AbyssClientEvents$ScreenEvent$Render$Pre.class
+./com/pla/spiral_abyss/client/platform/AbyssClientEvents$ScreenInit.class
+./com/pla/spiral_abyss/client/platform/AbyssClientPlatform.class
+./com/pla/spiral_abyss/client/platform/forge/AbyssClientPlatformImpl.class
+./com/pla/spiral_abyss/client/portal/PortalEntryAnimation$EntryScreen.class
+./com/pla/spiral_abyss/client/portal/PortalEntryAnimation.class
+./com/pla/spiral_abyss/client/screen/AbyssClientConfigScreen.class
+./com/pla/spiral_abyss/client/screen/AbyssHudConfigScreen.class
+./com/pla/spiral_abyss/client/screen/AbyssJournalScreen.class
+./com/pla/spiral_abyss/client/screen/FloorSelectionScreen.class
+./com/pla/spiral_abyss/client/screen/RewardPreviewPanel.class
+./com/pla/spiral_abyss/event/AbyssPlayerLifecycle.class
+./com/pla/spiral_abyss/forge/client/ForgeClientEvents.class
+./com/pla/spiral_abyss/forge/client/handler/ClientModHandler.class
+./com/pla/spiral_abyss/forge/event/ForgeGameplayEvents.class
+./com/pla/spiral_abyss/platform/event/AbyssEvents$PlayerEvent$PlayerLoggedInEvent.class
+./com/pla/spiral_abyss/platform/event/AbyssEvents$PlayerEvent.class
+./com/pla/spiral_abyss/platform/event/AbyssEvents.class
+./com/pla/spiral_abyss/world/BossProgress.class
+-- toml/json5 config specs (strings with speed/give/starter/kit)
+-- items (lang keys)
+  "block.spiral_abyss.spinning_block": "Spinning Block for Key Entity",
+  "block.spiral_abyss.abyss_base_block": "Abyss Base Block",
+  "block.spiral_abyss.abyss_pillar": "Abyss Pillar",
+  "block.spiral_abyss.abyss_rune_1": "Abyss Rune I",
+  "block.spiral_abyss.abyss_rune_2": "Abyss Rune II",
+  "block.spiral_abyss.abyss_rune_3": "Abyss Rune III",
+  "block.spiral_abyss.abyss_rune_4": "Abyss Rune IV",
+  "block.spiral_abyss.abyss_border_middle": "Abyss Border Middle",
+  "block.spiral_abyss.abyss_border_outside": "Abyss Border Outside",
+  "block.spiral_abyss.abyss_gate_vertical": "Abyss Gate Vertical Post",
+  "block.spiral_abyss.abyss_gate_horizontal": "Abyss Gate Horizontal Slab",
+  "block.spiral_abyss.abyss_gate_curve": "Abyss Gate Curve",
+  "block.spiral_abyss.abyss_gate_activate_block": "Abyss Gate Activation Block",
+  "block.spiral_abyss.abyss_portal": "Abyss Portal",
+######## smallships = /home/runner/work/rtshop/rtshop/packcache/smallships-2.0.2-forge-1.20.1.jar
+-- mixin configs
+--- shouldersurfing_plugin.json
+{
+    "entrypoints": [
+        "com.talhanation.smallships.compat.shouldersurfing.ShoulderSurfingCompat"
+    ]
+}
+
+--- smallships-common-refmap.json
+{
+  "mappings": {
+    "com/talhanation/smallships/mixin/client/GuiMixin": {
+      "render": "Lnet/minecraft/client/gui/Gui;m_280421_(Lnet/minecraft/client/gui/GuiGraphics;F)V",
+      "renderCrosshair": "Lnet/minecraft/client/gui/Gui;m_280130_(Lnet/minecraft/client/gui/GuiGraphics;)V"
+    },
+    "com/talhanation/smallships/mixin/client/KeyboardHandlerMixin": {
+      "keyPress": "Lnet/minecraft/client/KeyboardHandler;m_90893_(JIIII)V"
+    },
+    "com/talhanation/smallships/mixin/container/MinecraftMixin": {
+      "Lnet/minecraft/client/Minecraft;screen:Lnet/minecraft/client/gui/screens/Screen;": "Lnet/minecraft/client/Minecraft;f_91080_:Lnet/minecraft/client/gui/screens/Screen;",
+      "Lnet/minecraft/client/gui/screens/Screen;init(Lnet/minecraft/client/Minecraft;II)V": "Lnet/minecraft/client/gui/screens/Screen;m_6575_(Lnet/minecraft/client/Minecraft;II)V",
+      "setScreen(Lnet/minecraft/client/gui/screens/Screen;)V": "Lnet/minecraft/client/Minecraft;m_91152_(Lnet/minecraft/client/gui/screens/Screen;)V"
+    },
+    "com/talhanation/smallships/mixin/container/MouseHandlerAccessor": {
+      "mouseGrabbed": "f_91520_:Z",
+      "xpos": "f_91507_:D",
+      "ypos": "f_91508_:D"
+    },
+    "com/talhanation/smallships/mixin/container/SimpleContainerAccessor": {
+      "items": "f_19147_:Lnet/minecraft/core/NonNullList;"
+    },
+    "com/talhanation/smallships/mixin/controlling/BoatAccessor": {
+      "deltaRotation": "f_38266_:F",
+      "inputDown": "f_38276_:Z",
+      "inputLeft": "f_38273_:Z",
+      "inputRight": "f_38274_:Z",
+      "inputUp": "f_38275_:Z"
+    },
+    "com/talhanation/smallships/mixin/controlling/BoatMixin": {
+      "Lnet/minecraft/world/entity/vehicle/Boat;checkInsideBlocks()V": "Lnet/minecraft/world/entity/vehicle/Boat;m_20101_()V",
+      "Lnet/minecraft/world/entity/vehicle/Boat;controlBoat()V": "Lnet/minecraft/world/entity/vehicle/Boat;m_38396_()V",
+      "Lnet/minecraft/world/entity/vehicle/Boat;tickLerp()V": "Lnet/minecraft/world/entity/vehicle/Boat;m_38391_()V",
+      "clampRotation": "Lnet/minecraft/world/entity/vehicle/Boat;m_38321_(Lnet/minecraft/world/entity/Entity;)V",
+      "tick": "Lnet/minecraft/world/entity/vehicle/Boat;m_8119_()V"
+    },
+    "com/talhanation/smallships/mixin/entity/EntityMixin": {
+      "turn": "Lnet/minecraft/world/entity/Entity;m_19884_(DD)V"
+    },
+    "com/talhanation/smallships/mixin/entity/LivingEntityMixin": {
+      "Lnet/minecraft/world/entity/LivingEntity;dismountTo(DDD)V": "Lnet/minecraft/world/entity/Living
+--- smallships-common-soft.mixins.json
+{
+  "required": false,
+  "package": "com.talhanation.smallships.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "minVersion": "0.8",
+  "client": [],
+  "mixins": [],
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "refmap": "smallships-common-refmap.json"
+}
+--- smallships-common.mixins.json
+{
+  "required": true,
+  "package": "com.talhanation.smallships.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "minVersion": "0.8",
+  "client": [
+    "client.KeyboardHandlerMixin",
+    "render.LivingEntityRendererMixin",
+    "zooming.client.CameraMixin",
+    "zooming.client.MouseHandlerMixin",
+    "client.GuiMixin"
+  ],
+  "mixins": [
+    "container.SimpleContainerAccessor",
+    "controlling.BoatAccessor",
+    "controlling.BoatMixin",
+    "vanillaboat.BoatSpeedMixin",
+    "vanillaboat.BoatRotationMixin",
+    "vanillaboat.BoatTypeAccessor",
+    "vanillaboat.BoatTypeMixin",
+    "entity.EntityMixin",
+    "entity.LivingEntityMixin",
+    "entity.ServerEntityMixin",
+    "zooming.client.EntityRenderDispatcherMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "smallships-common-refmap.json"
+}
+--- smallships-fabric-forge.mixins.json
+{
+  "required": true,
+  "package": "com.talhanation.smallships.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "minVersion": "0.8",
+  "client": [],
+  "mixins": [],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "smallships-common-refmap.json"
+}
+--- smallships.mixins.json
+{
+  "required": true,
+  "package": "com.talhanation.smallships.mixin.forge",
+  "compatibilityLevel": "JAVA_17",
+  "minVersion": "0.8",
+  "client": [],
+  "mixins": [],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "smallships-forge-refmap.json"
+}
+-- classes naming login / key mappings / screens / boats / give
+./com/talhanation/smallships/api/ShipItems.class
+./com/talhanation/smallships/client/ClientInitializer.class
+./com/talhanation/smallships/client/ShipTipHandler.class
+./com/talhanation/smallships/client/cannon/CannonAimHandler.class
+./com/talhanation/smallships/client/cannon/CannonAmmoHandler.class
+./com/talhanation/smallships/client/gui/screens/inventory/DockyardScreen$MaterialList.class
+./com/talhanation/smallships/client/gui/screens/inventory/DockyardScreen$RepairButton.class
+./com/talhanation/smallships/client/gui/screens/inventory/DockyardScreen$WoodDropdown.class
+./com/talhanation/smallships/client/gui/screens/inventory/DockyardScreen.class
+./com/talhanation/smallships/client/option/KeyEvent.class
+./com/talhanation/smallships/client/option/ModGameOptions.class
+./com/talhanation/smallships/client/renderer/entity/BriggRenderer.class
+./com/talhanation/smallships/client/renderer/entity/CaravelRenderer.class
+./com/talhanation/smallships/client/renderer/entity/CogRenderer.class
+./com/talhanation/smallships/client/renderer/entity/DhowRenderer.class
+./com/talhanation/smallships/client/renderer/entity/DrakkarRenderer.class
+./com/talhanation/smallships/client/renderer/entity/GalleonRenderer.class
+./com/talhanation/smallships/client/renderer/entity/GalleyRenderer.class
+./com/talhanation/smallships/client/renderer/entity/ShipRenderer.class
+./com/talhanation/smallships/forge/client/ClientModBus.class
+./com/talhanation/smallships/forge/events/WindEvents.class
+./com/talhanation/smallships/mixin/container/MinecraftMixin.class
+./com/talhanation/smallships/mixin/controlling/BoatAccessor.class
+./com/talhanation/smallships/mixin/controlling/BoatMixin.class
+./com/talhanation/smallships/mixin/vanillaboat/BoatRotationMixin.class
+./com/talhanation/smallships/mixin/vanillaboat/BoatSpeedMixin.class
+./com/talhanation/smallships/mixin/vanillaboat/BoatTypeAccessor.class
+./com/talhanation/smallships/mixin/vanillaboat/BoatTypeMixin.class
+./com/talhanation/smallships/mixin/zooming/client/MouseHandlerMixin.class
+./com/talhanation/smallships/network/packet/ClientboundShipImpactPacket.class
+./com/talhanation/smallships/network/packet/ServerboundDockyardBuildPacket.class
+./com/talhanation/smallships/world/block/DockyardBlockEntity.class
+./com/talhanation/smallships/world/dockyard/DockyardRecipe$Ingredient.class
+./com/talhanation/smallships/world/dockyard/DockyardRecipe.class
+./com/talhanation/smallships/world/dockyard/WaterSpawnFinder.class
+./com/talhanation/smallships/world/entity/cannon/GroundCannonEntity.class
+./com/talhanation/smallships/world/entity/ship/BriggEntity.class
+./com/talhanation/smallships/world/entity/ship/CaravelEntity.class
+./com/talhanation/smallships/world/entity/ship/CogEntity.class
+./com/talhanation/smallships/world/entity/ship/ContainerShip.class
+./com/talhanation/smallships/world/entity/ship/DhowEntity.class
+./com/talhanation/smallships/world/entity/ship/DrakkarEntity.class
+./com/talhanation/smallships/world/entity/ship/GalleonEntity.class
+./com/talhanation/smallships/world/entity/ship/GalleyEntity.class
+./com/talhanation/smallships/world/entity/ship/ModBoatTypes.class
+./com/talhanation/smallships/world/entity/ship/Ship.class
+./com/talhanation/smallships/world/entity/ship/hitbox/ShipPartEntity.class
+./com/talhanation/smallships/world/item/BriggItem.class
+./com/talhanation/smallships/world/item/CaravelItem.class
+./com/talhanation/smallships/world/item/CogItem.class
+./com/talhanation/smallships/world/item/DhowItem.class
+./com/talhanation/smallships/world/item/DrakkarItem.class
+./com/talhanation/smallships/world/item/GalleonItem.class
+./com/talhanation/smallships/world/item/GalleyItem.class
+./com/talhanation/smallships/world/item/ShipItem.class
+./com/talhanation/smallships/world/particles/wood/WoodDebris.class
+./com/talhanation/smallships/world/particles/wood/WoodDebrisParticle$Provider.class
+./com/talhanation/smallships/world/particles/wood/WoodDebrisParticle.class
+./com/talhanation/smallships/world/particles/wood/WoodDebrisParticleOptions.class
+-- toml/json5 config specs (strings with speed/give/starter/kit)
+     25 speed
+     12 maxSpeed
+     11 Speed
+     10 maxRotationSpeed
+     10 getRotSpeed
+      7 vanillaBoatSpeedFactor
+      6 speedMultiplier
+      6 maxReverseSpeed
+      6 getSpeed
+      5 maxSinkSpeed
+      4 shipModSpeedUnit
+      4 getSpeedFactor
+      4 getShotSpeedMultiplier
+      4 cottonSailsSpeed
+      3 waterAnimalFleeSpeed
+      3 toTickSpeed
+      3 shipUpgradeCottonSailsSpeed
+      3 setSpeedMultiplier
+      3 onJoinWorld
+      3 BoatSpeedMixin
+      2 windMaxSpeedInfluence
+      2 toMaxRotSpeed
+      2 setSpeed
+      2 rotationSpeed
+      2 previewSpeed
+      2 getSinkSpeed
+      2 cannonSpeedMultiplier
+      2 MaxSpeed
+      1 wantedSpeed
+      1 tickSpeed
+      1 speedText
+      1 speedPenalty
+      1 setRotSpeed
+      1 max_speed
+      1 maxSpeedInKmH
+      1 kiteshield
+      1 giveBack
+      1 getWaveSpeed
+      1 getBannerWaveSpeed
+      1 fleeSpeed
+-- items (lang keys)
+  "item.smallships.sail": "Sail",
+  "item.smallships.cannon": "Ship Cannon",
+  "item.smallships.cannon_ball": "Cannon Ball",
+  "item.smallships.acacia_cog": "Acacia Cog",
+  "item.smallships.birch_cog": "Birch Cog",
+  "item.smallships.jungle_cog": "Jungle Cog",
+  "item.smallships.spruce_cog": "Spruce Cog",
+  "item.smallships.oak_cog": "Oak Cog",
+  "item.smallships.dark_oak_cog": "Dark Oak Cog",
+  "item.smallships.mangrove_cog": "Mangrove Cog",
+  "item.smallships.cherry_cog": "Cherry Cog",
+  "item.smallships.bamboo_cog": "Bamboo Cog",
+  "item.smallships.warped_cog": "Warped Cog",
+  "item.smallships.crimson_cog": "Crimson Cog",
+  "item.smallships.acacia_galley": "Acacia Galley",
+  "item.smallships.birch_galley": "Birch Galley",
+  "item.smallships.jungle_galley": "Jungle Galley",
+  "item.smallships.spruce_galley": "Spruce Galley",
+  "item.smallships.oak_galley": "Oak Galley",
+  "item.smallships.dark_oak_galley": "Dark Oak Galley",
+  "item.smallships.mangrove_galley": "Mangrove Galley",
+  "item.smallships.cherry_galley": "Cherry Galley",
+  "item.smallships.bamboo_galley": "Bamboo Galley",
+  "item.smallships.warped_galley": "Warped Galley",
+  "item.smallships.crimson_galley": "Crimson Galley",
+  "item.smallships.acacia_war_galley": "Acacia War Galley",
+  "item.smallships.birch_war_galley": "Birch War Galley",
+  "item.smallships.jungle_war_galley": "Jungle War Galley",
+  "item.smallships.spruce_war_galley": "Spruce War Galley",
+  "item.smallships.oak_war_galley": "Oak War Galley",
+  "item.smallships.dark_oak_war_galley": "Dark Oak War Galley",
+  "item.smallships.mangrove_war_galley": "Mangrove War Galley",
+  "item.smallships.cherry_war_galley": "Cherry War Galley",
+  "item.smallships.bamboo_war_galley": "Bamboo War Galley",
+  "item.smallships.acacia_rowboat": "Acacia Rowing Boat",
+  "item.smallships.birch_rowboat": "Birch Rowing Boat",
+  "item.smallships.jungle_rowboat": "Jungle Rowing Boat",
+  "item.smallships.spruce_rowboat": "Spruce Rowing Boat",
+  "item.smallships.oak_rowboat": "Oak Rowing Boat",
+  "item.smallships.dark_oak_rowboat": "Dark Oak Rowing Boat",
+  "item.smallships.mangrove_rowboat": "Mangrove Rowing Boat",
+  "item.smallships.cherry_rowboat": "Cherry Rowing Boat",
+  "item.smallships.bamboo_rowboat": "Bamboo Rowing Boat",
+  "item.smallships.acacia_drakkar": "Acacia Drakkar",
+  "item.smallships.birch_drakkar": "Birch Drakkar",
+  "item.smallships.jungle_drakkar": "Jungle Drakkar",
+  "item.smallships.spruce_drakkar": "Spruce Drakkar",
+  "item.smallships.oak_drakkar": "Oak Drakkar",
+  "item.smallships.dark_oak_drakkar": "Dark Oak Drakkar",
+  "item.smallships.mangrove_drakkar": "Mangrove Drakkar",
+  "item.smallships.cherry_drakkar": "Cherry Drakkar",
+  "item.smallships.bamboo_drakkar": "Bamboo Drakkar",
+  "item.smallships.warped_drakkar": "Warped Drakkar",
+  "item.smallships.crimson_drakkar": "Crimson Drakkar",
+  "item.smallships.oak_dhow": "Oak Dhow",
+  "item.smallships.spruce_dhow": "Spruce Dhow",
+  "item.smallships.birch_dhow": "Birch Dhow",
+  "item.smallships.jungle_dhow": "Jungle Dhow",
+  "item.smallships.acacia_dhow": "Acacia Dhow",
+  "item.smallships.dark_oak_dhow": "Dark Oak Dhow",
+######## roulettecasino = /home/runner/work/rtshop/rtshop/
+-- mixin configs
+-- classes naming login / key mappings / screens / boats / give
+-- toml/json5 config specs (strings with speed/give/starter/kit)
+-- items (lang keys)
+unzip:  cannot find or open /home/runner/work/rtshop/rtshop/, /home/runner/work/rtshop/rtshop/.zip or /home/runner/work/rtshop/rtshop/.ZIP.
+######## spmovesets join handler bytecode
+######## spiral_abyss key + screen classes
+#### ./com/pla/spiral_abyss/client/handler/JournalClientHandler.class
+public final class com.pla.spiral_abyss.client.handler.JournalClientHandler {
+         1: invokespecial #57                 // Method java/lang/Object."<init>":()V
+         0: invokestatic  #68                 // Method net/minecraft/client/Minecraft.m_91087_:()Lnet/minecraft/client/Minecraft;
+        15: invokevirtual #78                 // Method net/minecraft/client/player/LocalPlayer.m_9236_:()Lnet/minecraft/world/level/Level;
+        18: invokevirtual #84                 // Method net/minecraft/world/level/Level.m_46472_:()Lnet/minecraft/resources/ResourceKey;
+        21: getstatic     #90                 // Field com/pla/spiral_abyss/world/AbyssDimension.LEVEL:Lnet/minecraft/resources/ResourceKey;
+        24: invokevirtual #94                 // Method java/lang/Object.equals:(Ljava/lang/Object;)Z
+        31: new           #96                 // class com/pla/spiral_abyss/client/screen/AbyssJournalScreen
+        36: invokespecial #98                 // Method com/pla/spiral_abyss/client/screen/AbyssJournalScreen."<init>":(Lcom/pla/spiral_abyss/network/AbyssNetwork$OpenJournal;)V
+        39: invokevirtual #102                // Method net/minecraft/client/Minecraft.m_91152_:(Lnet/minecraft/client/gui/screens/Screen;)V
+         1: invokevirtual #112                // Method com/pla/spiral_abyss/client/platform/AbyssClientEvents$ScreenInit.getScreen:()Lnet/minecraft/client/gui/screens/Screen;
+         6: instanceof    #114                // class net/minecraft/client/gui/screens/inventory/InventoryScreen
+        13: instanceof    #116                // class net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen
+        26: getstatic     #124                // Field com/pla/spiral_abyss/client/screen/JournalNavigation.MENU_ICON:Lnet/minecraft/resources/ResourceLocation;
+        32: ldc           #126                // String screen.spiral_abyss.floors
+        35: invokedynamic #142,  0            // InvokeDynamic #0:run:()Ljava/lang/Runnable;
+        40: invokestatic  #146                // Method com/pla/spiral_abyss/client/screen/JournalNavigation.icon:(IIIILnet/minecraft/resources/ResourceLocation;ILjava/lang/String;ZLjava/lang/Runnable;)Lnet/minecraft/client/gui/components/Button;
+        46: invokestatic  #150                // Method positionButton:(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/client/gui/components/Button;)V
+        49: getstatic     #152                // Field INVENTORY_BUTTONS:Ljava/util/Map;
+        54: invokeinterface #158,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        62: invokevirtual #162                // Method com/pla/spiral_abyss/client/platform/AbyssClientEvents$ScreenInit.addListener:(Lnet/minecraft/client/gui/components/AbstractWidget;)V
+         0: getstatic     #152                // Field INVENTORY_BUTTONS:Ljava/util/Map;
+         4: invokevirtual #170                // Method com/pla/spiral_abyss/client/platform/AbyssClientEvents$ScreenEvent$Render$Pre.getScreen:()Lnet/minecraft/client/gui/screens/Screen;
+         7: invokeinterface #174,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        12: checkcast     #176                // class net/minecraft/client/gui/components/Button
+        21: invokevirtual #170                // Method com/pla/spiral_abyss/client/platform/AbyssClientEvents$ScreenEvent$Render$Pre.getScreen:()Lnet/minecraft/client/gui/screens/Screen;
+        25: invokestatic  #150                // Method positionButton:(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/client/gui/components/Button;)V
+         1: getstatic     #183                // Field com/pla/spiral_abyss/config/AbyssClientConfig.INVENTORY_BUTTON_X:Lnet/minecraftforge/common/ForgeConfigSpec$IntValue;
+         4: invokevirtual #186                // Method net/minecraftforge/common/ForgeConfigSpec$IntValue.get:()Ljava/lang/Object;
+         7: checkcast     #188                // class java/lang/Integer
+        10: invokevirtual #192                // Method java/lang/Integer.intValue:()I
+        19: invokevirtual #199                // Method net/minecraft/client/gui/components/Button.m_5711_:()I
+        23: invokestatic  #205                // Method java/lang/Math.max:(II)I
+        26: invokestatic  #208                // Method java/lang/Math.min:(II)I
+        29: invokevirtual #212                // Method net/minecraft/client/gui/components/Button.m_252865_:(I)V
+        33: getstatic     #215                // Field com/pla/spiral_abyss/config/AbyssClientConfig.INVENTORY_BUTTON_Y:Lnet/minecraftforge/common/ForgeConfigSpec$IntValue;
+        36: invokevirtual #186                // Method net/minecraftforge/common/ForgeConfigSpec$IntValue.get:()Ljava/lang/Object;
+        39: checkcast     #188                // class java/lang/Integer
+        42: invokevirtual #192                // Method java/lang/Integer.intValue:()I
+        51: invokevirtual #221                // Method net/minecraft/client/gui/components/Button.m_93694_:()I
+        55: invokestatic  #205                // Method java/lang/Math.max:(II)I
+        58: invokestatic  #208                // Method java/lang/Math.min:(II)I
+        61: invokevirtual #224                // Method net/minecraft/client/gui/components/Button.m_253211_:(I)V
+         4: getstatic     #233                // Field com/pla/spiral_abyss/client/platform/AbyssClientEvents$TickEvent$Phase.END:Lcom/pla/spiral_abyss/client/platform/AbyssClientEvents$TickEvent$Phase;
+        11: invokestatic  #68                 // Method net/minecraft/client/Minecraft.m_91087_:()Lnet/minecraft/client/Minecraft;
+        15: getstatic     #235                // Field OPEN:Lnet/minecraft/client/KeyMapping;
+        18: invokevirtual #241                // Method net/minecraft/client/KeyMapping.m_90859_:()Z
+        38: invokestatic  #130                // Method com/pla/spiral_abyss/network/AbyssNetwork.requestJournal:()V
+         0: getstatic     #235                // Field OPEN:Lnet/minecraft/client/KeyMapping;
+         4: invokevirtual #250                // Method com/pla/spiral_abyss/client/platform/AbyssClientEvents$ScreenEvent$KeyPressed$Pre.getKeyCode:()I
+         8: invokevirtual #253                // Method com/pla/spiral_abyss/client/platform/AbyssClientEvents$ScreenEvent$KeyPressed$Pre.getScanCode:()I
+        11: invokevirtual #257                // Method net/minecraft/client/KeyMapping.m_90832_:(II)Z
+        19: invokevirtual #258                // Method com/pla/spiral_abyss/client/platform/AbyssClientEvents$ScreenEvent$KeyPressed$Pre.getScreen:()Lnet/minecraft/client/gui/screens/Screen;
+        24: instanceof    #96                 // class com/pla/spiral_abyss/client/screen/AbyssJournalScreen
+        31: instanceof    #260                // class com/pla/spiral_abyss/client/screen/FloorSelectionScreen
+        37: invokestatic  #68                 // Method net/minecraft/client/Minecraft.m_91087_:()Lnet/minecraft/client/Minecraft;
+        41: invokevirtual #102                // Method net/minecraft/client/Minecraft.m_91152_:(Lnet/minecraft/client/gui/screens/Screen;)V
+        46: invokevirtual #264                // Method com/pla/spiral_abyss/client/platform/AbyssClientEvents$ScreenEvent$KeyPressed$Pre.setCanceled:(Z)V
+        53: instanceof    #114                // class net/minecraft/client/gui/screens/inventory/InventoryScreen
+        60: instanceof    #116                // class net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen
+        66: invokestatic  #130                // Method com/pla/spiral_abyss/network/AbyssNetwork.requestJournal:()V
+        71: invokevirtual #264                // Method com/pla/spiral_abyss/client/platform/AbyssClientEvents$ScreenEvent$KeyPressed$Pre.setCanceled:(Z)V
+         0: new           #268                // class java/util/WeakHashMap
+         4: invokespecial #269                // Method java/util/WeakHashMap."<init>":()V
+         7: putstatic     #152                // Field INVENTORY_BUTTONS:Ljava/util/Map;
+        10: invokestatic  #275                // Method com/pla/spiral_abyss/client/platform/AbyssClientPlatform.journalKey:()Lnet/minecraft/client/KeyMapping;
+        13: putstatic     #235                // Field OPEN:Lnet/minecraft/client/KeyMapping;
+#### ./com/pla/spiral_abyss/client/platform/AbyssClientPlatform.class
+public final class com.pla.spiral_abyss.client.platform.AbyssClientPlatform {
+         1: invokespecial #9                  // Method java/lang/Object."<init>":()V
+         0: invokestatic  #19                 // Method com/pla/spiral_abyss/client/platform/forge/AbyssClientPlatformImpl.journalKey:()Lnet/minecraft/client/KeyMapping;
+#### ./com/pla/spiral_abyss/client/platform/forge/AbyssClientPlatformImpl.class
+public final class com.pla.spiral_abyss.client.platform.forge.AbyssClientPlatformImpl {
+         1: invokespecial #14                 // Method java/lang/Object."<init>":()V
+         0: new           #20                 // class net/minecraft/client/KeyMapping
+         4: ldc           #22                 // String key.spiral_abyss.menu
+         6: getstatic     #28                 // Field net/minecraftforge/client/settings/KeyConflictContext.IN_GAME:Lnet/minecraftforge/client/settings/KeyConflictContext;
+         9: getstatic     #32                 // Field com/mojang/blaze3d/platform/InputConstants$Type.KEYSYM:Lcom/mojang/blaze3d/platform/InputConstants$Type;
+        14: ldc           #34                 // String key.categories.spiral_abyss
+        16: invokespecial #37                 // Method net/minecraft/client/KeyMapping."<init>":(Ljava/lang/String;Lnet/minecraftforge/client/settings/IKeyConflictContext;Lcom/mojang/blaze3d/platform/InputConstants$Type;ILjava/lang/String;)V
+#### ./com/pla/spiral_abyss/forge/client/handler/ClientModHandler.class
+public final class com.pla.spiral_abyss.forge.client.handler.ClientModHandler {
+         1: invokespecial #55                 // Method java/lang/Object."<init>":()V
+         1: invokedynamic #77,  0             // InvokeDynamic #0:run:()Ljava/lang/Runnable;
+         6: invokevirtual #83                 // Method net/minecraftforge/fml/event/lifecycle/FMLClientSetupEvent.enqueueWork:(Ljava/lang/Runnable;)Ljava/util/concurrent/CompletableFuture;
+        10: invokestatic  #89                 // Method net/minecraftforge/fml/ModLoadingContext.get:()Lnet/minecraftforge/fml/ModLoadingContext;
+        13: ldc           #16                 // class net/minecraftforge/client/ConfigScreenHandler$ConfigScreenFactory
+        15: invokedynamic #100,  0            // InvokeDynamic #1:get:()Ljava/util/function/Supplier;
+        20: invokevirtual #104                // Method net/minecraftforge/fml/ModLoadingContext.registerExtensionPoint:(Ljava/lang/Class;Ljava/util/function/Supplier;)V
+         1: getstatic     #113                // Field com/pla/spiral_abyss/client/handler/JournalClientHandler.OPEN:Lnet/minecraft/client/KeyMapping;
+         4: invokevirtual #119                // Method net/minecraftforge/client/event/RegisterKeyMappingsEvent.register:(Lnet/minecraft/client/KeyMapping;)V
+         1: getstatic     #128                // Field com/pla/spiral_abyss/init/EntityInit.KEY_ENTITY:Ldev/architectury/registry/registries/RegistrySupplier;
+         4: invokeinterface #132,  1          // InterfaceMethod dev/architectury/registry/registries/RegistrySupplier.get:()Ljava/lang/Object;
+         9: checkcast     #134                // class net/minecraft/world/entity/EntityType
+        12: invokedynamic #146,  0            // InvokeDynamic #2:m_174009_:()Lnet/minecraft/client/renderer/entity/EntityRendererProvider;
+        17: invokevirtual #150                // Method net/minecraftforge/client/event/EntityRenderersEvent$RegisterRenderers.registerEntityRenderer:(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/client/renderer/entity/EntityRendererProvider;)V
+        21: getstatic     #155                // Field com/pla/spiral_abyss/init/BlockEntityInit.ABYSS_PORTAL:Ldev/architectury/registry/registries/RegistrySupplier;
+        24: invokeinterface #132,  1          // InterfaceMethod dev/architectury/registry/registries/RegistrySupplier.get:()Ljava/lang/Object;
+        29: checkcast     #157                // class net/minecraft/world/level/block/entity/BlockEntityType
+        32: invokedynamic #169,  0            // InvokeDynamic #3:m_173570_:()Lnet/minecraft/client/renderer/blockentity/BlockEntityRendererProvider;
+        37: invokevirtual #173                // Method net/minecraftforge/client/event/EntityRenderersEvent$RegisterRenderers.registerBlockEntityRenderer:(Lnet/minecraft/world/level/block/entity/BlockEntityType;Lnet/minecraft/client/renderer/blockentity/BlockEntityRendererProvider;)V
+        41: getstatic     #176                // Field com/pla/spiral_abyss/init/EntityInit.COPPER_CHEST:Ldev/architectury/registry/registries/RegistrySupplier;
+        44: invokeinterface #132,  1          // InterfaceMethod dev/architectury/registry/registries/RegistrySupplier.get:()Ljava/lang/Object;
+        49: checkcast     #134                // class net/minecraft/world/entity/EntityType
+        52: invokedynamic #184,  0            // InvokeDynamic #4:m_174009_:()Lnet/minecraft/client/renderer/entity/EntityRendererProvider;
+        57: invokevirtual #150                // Method net/minecraftforge/client/event/EntityRenderersEvent$RegisterRenderers.registerEntityRenderer:(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/client/renderer/entity/EntityRendererProvider;)V
+        61: getstatic     #187                // Field com/pla/spiral_abyss/init/EntityInit.IRON_CHEST:Ldev/architectury/registry/registries/RegistrySupplier;
+        64: invokeinterface #132,  1          // InterfaceMethod dev/architectury/registry/registries/RegistrySupplier.get:()Ljava/lang/Object;
+        69: checkcast     #134                // class net/minecraft/world/entity/EntityType
+        72: invokedynamic #192,  0            // InvokeDynamic #5:m_174009_:()Lnet/minecraft/client/renderer/entity/EntityRendererProvider;
+        77: invokevirtual #150                // Method net/minecraftforge/client/event/EntityRenderersEvent$RegisterRenderers.registerEntityRenderer:(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/client/renderer/entity/EntityRendererProvider;)V
+        81: getstatic     #195                // Field com/pla/spiral_abyss/init/EntityInit.GOLDEN_CHEST:Ldev/architectury/registry/registries/RegistrySupplier;
+        84: invokeinterface #132,  1          // InterfaceMethod dev/architectury/registry/registries/RegistrySupplier.get:()Ljava/lang/Object;
+        89: checkcast     #134                // class net/minecraft/world/entity/EntityType
+        92: invokedynamic #200,  0            // InvokeDynamic #6:m_174009_:()Lnet/minecraft/client/renderer/entity/EntityRendererProvider;
+        97: invokevirtual #150                // Method net/minecraftforge/client/event/EntityRenderersEvent$RegisterRenderers.registerEntityRenderer:(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/client/renderer/entity/EntityRendererProvider;)V
+       101: getstatic     #203                // Field com/pla/spiral_abyss/init/EntityInit.CHEST_LOOT:Ldev/architectury/registry/registries/RegistrySupplier;
+       104: invokeinterface #132,  1          // InterfaceMethod dev/architectury/registry/registries/RegistrySupplier.get:()Ljava/lang/Object;
+       109: checkcast     #134                // class net/minecraft/world/entity/EntityType
+       112: invokedynamic #208,  0            // InvokeDynamic #7:m_174009_:()Lnet/minecraft/client/renderer/entity/EntityRendererProvider;
+       117: invokevirtual #150                // Method net/minecraftforge/client/event/EntityRenderersEvent$RegisterRenderers.registerEntityRenderer:(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/client/renderer/entity/EntityRendererProvider;)V
+       121: getstatic     #211                // Field com/pla/spiral_abyss/init/EntityInit.EXPERIENCE_CHEST:Ldev/architectury/registry/registries/RegistrySupplier;
+       124: invokeinterface #132,  1          // InterfaceMethod dev/architectury/registry/registries/RegistrySupplier.get:()Ljava/lang/Object;
+       129: checkcast     #134                // class net/minecraft/world/entity/EntityType
+       132: invokedynamic #216,  0            // InvokeDynamic #8:m_174009_:()Lnet/minecraft/client/renderer/entity/EntityRendererProvider;
+       137: invokevirtual #150                // Method net/minecraftforge/client/event/EntityRenderersEvent$RegisterRenderers.registerEntityRenderer:(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/client/renderer/entity/EntityRendererProvider;)V
+         0: new           #16                 // class net/minecraftforge/client/ConfigScreenHandler$ConfigScreenFactory
+         4: invokedynamic #231,  0            // InvokeDynamic #9:apply:()Ljava/util/function/Function;
+         9: invokespecial #234                // Method net/minecraftforge/client/ConfigScreenHandler$ConfigScreenFactory."<init>":(Ljava/util/function/Function;)V
+         0: getstatic     #239                // Field com/pla/spiral_abyss/init/MenuInit.REWARD_CHEST:Ldev/architectury/registry/registries/RegistrySupplier;
+         3: invokeinterface #132,  1          // InterfaceMethod dev/architectury/registry/registries/RegistrySupplier.get:()Ljava/lang/Object;
+         8: checkcast     #241                // class net/minecraft/world/inventory/MenuType
+        11: invokedynamic #255,  0            // InvokeDynamic #10:m_96214_:()Lnet/minecraft/client/gui/screens/MenuScreens$ScreenConstructor;
+        16: invokestatic  #259                // Method net/minecraft/client/gui/screens/MenuScreens.m_96206_:(Lnet/minecraft/world/inventory/MenuType;Lnet/minecraft/client/gui/screens/MenuScreens$ScreenConstructor;)V
+######## smallships boat mixins
+#### ./com/talhanation/smallships/mixin/controlling/BoatAccessor.class
+#### ./com/talhanation/smallships/mixin/controlling/BoatMixin.class
+public abstract class com.talhanation.smallships.mixin.controlling.BoatMixin {
+         1: invokespecial #12                 // Method java/lang/Object."<init>":()V
+         1: checkcast     #28                 // class net/minecraft/world/entity/vehicle/Boat
+         4: instanceof    #30                 // class com/talhanation/smallships/world/entity/ship/Ship
+        10: invokestatic  #36                 // Method com/talhanation/smallships/config/SyncedServerConfig.cameraFreeLook:()Z
+        17: invokevirtual #41                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfo.cancel:()V
+         1: checkcast     #28                 // class net/minecraft/world/entity/vehicle/Boat
+         6: instanceof    #30                 // class com/talhanation/smallships/world/entity/ship/Ship
+        13: checkcast     #30                 // class com/talhanation/smallships/world/entity/ship/Ship
+        18: invokevirtual #52                 // Method com/talhanation/smallships/world/entity/ship/Ship.controlShip:()V
+         1: checkcast     #28                 // class net/minecraft/world/entity/vehicle/Boat
+         4: instanceof    #30                 // class com/talhanation/smallships/world/entity/ship/Ship
+         1: checkcast     #28                 // class net/minecraft/world/entity/vehicle/Boat
+         6: instanceof    #30                 // class com/talhanation/smallships/world/entity/ship/Ship
+        13: checkcast     #30                 // class com/talhanation/smallships/world/entity/ship/Ship
+        18: invokevirtual #65                 // Method com/talhanation/smallships/world/entity/ship/Ship.getBoardingCandidates:()Ljava/util/List;
+        23: invokeinterface #70,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+        32: checkcast     #28                 // class net/minecraft/world/entity/vehicle/Boat
+        35: invokevirtual #74                 // Method net/minecraft/world/entity/vehicle/Boat.m_20193_:()Lnet/minecraft/world/level/Level;
+        38: getfield      #80                 // Field net/minecraft/world/level/Level.f_46443_:Z
+        45: checkcast     #28                 // class net/minecraft/world/entity/vehicle/Boat
+        48: invokevirtual #84                 // Method net/minecraft/world/entity/vehicle/Boat.m_6688_:()Lnet/minecraft/world/entity/LivingEntity;
+        51: instanceof    #86                 // class net/minecraft/world/entity/player/Player
+        70: invokeinterface #90,  1           // InterfaceMethod java/util/List.size:()I
+        81: invokeinterface #94,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        86: checkcast     #96                 // class net/minecraft/world/entity/Entity
+        94: checkcast     #28                 // class net/minecraft/world/entity/vehicle/Boat
+        97: invokevirtual #100                // Method net/minecraft/world/entity/Entity.m_20363_:(Lnet/minecraft/world/entity/Entity;)Z
+       111: invokevirtual #103                // Method com/talhanation/smallships/world/entity/ship/Ship.m_7310_:(Lnet/minecraft/world/entity/Entity;)Z
+       119: instanceof    #86                 // class net/minecraft/world/entity/player/Player
+       128: checkcast     #28                 // class net/minecraft/world/entity/vehicle/Boat
+       131: invokevirtual #106                // Method net/minecraft/world/entity/Entity.m_20329_:(Lnet/minecraft/world/entity/Entity;)Z
+       139: checkcast     #28                 // class net/minecraft/world/entity/vehicle/Boat
+       144: invokevirtual #110                // Method net/minecraft/world/entity/vehicle/Boat.m_7334_:(Lnet/minecraft/world/entity/Entity;)V
+       154: invokevirtual #41                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfo.cancel:()V
+#### ./com/talhanation/smallships/mixin/vanillaboat/BoatTypeMixin.class
+public abstract class com.talhanation.smallships.mixin.vanillaboat.BoatTypeMixin {
+         1: invokespecial #20                 // Method java/lang/Object."<init>":()V
+         0: getstatic     #33                 // Field smallships$values:[Lnet/minecraft/world/entity/vehicle/Boat$Type;
+         6: new           #35                 // class java/util/ArrayList
+        11: invokestatic  #41                 // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+        14: invokespecial #44                 // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+        19: ldc           #46                 // String SMALLSHIPS_WARPED
+        22: invokeinterface #52,  1           // InterfaceMethod java/util/List.size:()I
+        27: getstatic     #58                 // Field net/minecraft/world/level/block/Blocks.f_50656_:Lnet/minecraft/world/level/block/Block;
+        30: ldc           #60                 // String smallships_warped
+        32: invokestatic  #66                 // InterfaceMethod com/talhanation/smallships/mixin/vanillaboat/BoatTypeAccessor.smallships$create:(Ljava/lang/String;ILnet/minecraft/world/level/block/Block;Ljava/lang/String;)Lnet/minecraft/world/entity/vehicle/Boat$Type;
+        35: invokeinterface #70,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        42: ldc           #72                 // String SMALLSHIPS_CRIMSON
+        45: invokeinterface #52,  1           // InterfaceMethod java/util/List.size:()I
+        50: getstatic     #75                 // Field net/minecraft/world/level/block/Blocks.f_50655_:Lnet/minecraft/world/level/block/Block;
+        53: ldc           #77                 // String smallships_crimson
+        55: invokestatic  #66                 // InterfaceMethod com/talhanation/smallships/mixin/vanillaboat/BoatTypeAccessor.smallships$create:(Ljava/lang/String;ILnet/minecraft/world/level/block/Block;Ljava/lang/String;)Lnet/minecraft/world/entity/vehicle/Boat$Type;
+        58: invokeinterface #70,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        66: anewarray     #10                 // class net/minecraft/world/entity/vehicle/Boat$Type
+        69: invokeinterface #81,  2           // InterfaceMethod java/util/List.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+        74: checkcast     #82                 // class "[Lnet/minecraft/world/entity/vehicle/Boat$Type;"
+        80: getstatic     #33                 // Field smallships$values:[Lnet/minecraft/world/entity/vehicle/Boat$Type;
+        83: getstatic     #33                 // Field smallships$values:[Lnet/minecraft/world/entity/vehicle/Boat$Type;
+        87: invokestatic  #86                 // Method java/util/Arrays.copyOf:([Ljava/lang/Object;I)[Ljava/lang/Object;
+        90: checkcast     #82                 // class "[Lnet/minecraft/world/entity/vehicle/Boat$Type;"
+#### ./com/talhanation/smallships/mixin/vanillaboat/BoatSpeedMixin.class
+public abstract class com.talhanation.smallships.mixin.vanillaboat.BoatSpeedMixin {
+         1: invokespecial #12                 // Method java/lang/Object."<init>":()V
+         2: invokevirtual #29                 // Method smallships$getSpeedFactor:()F
+         2: invokevirtual #29                 // Method smallships$getSpeedFactor:()F
+         1: checkcast     #35                 // class net/minecraft/world/entity/vehicle/Boat
+         4: instanceof    #37                 // class com/talhanation/smallships/world/entity/ship/Ship
+        12: invokestatic  #43                 // Method com/talhanation/smallships/config/SyncedServerConfig.vanillaBoatSlowdownEnable:()Z
+        20: invokestatic  #47                 // Method com/talhanation/smallships/config/SyncedServerConfig.vanillaBoatSpeedFactor:()D
+#### ./com/talhanation/smallships/mixin/vanillaboat/BoatTypeAccessor.class
+         0: new           #23                 // class java/lang/AssertionError
+         4: invokespecial #26                 // Method java/lang/AssertionError."<init>":()V
+#### ./com/talhanation/smallships/mixin/vanillaboat/BoatRotationMixin.class
+public abstract class com.talhanation.smallships.mixin.vanillaboat.BoatRotationMixin {
+         1: invokespecial #12                 // Method java/lang/Object."<init>":()V
+         2: invokevirtual #29                 // Method smallships$getRotationFactor:()F
+         1: checkcast     #33                 // class net/minecraft/world/entity/vehicle/Boat
+         4: instanceof    #35                 // class com/talhanation/smallships/world/entity/ship/Ship
+        12: invokestatic  #41                 // Method com/talhanation/smallships/config/SyncedServerConfig.vanillaBoatSlowdownEnable:()Z
+        20: invokestatic  #45                 // Method com/talhanation/smallships/config/SyncedServerConfig.vanillaBoatSpeedFactor:()D

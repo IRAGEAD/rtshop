@@ -1,0 +1,1494 @@
+== jar packcache/enderdragonplus-1.20.1-forge-0.3.2.jar
+== classes 73
+   com/enderdragonplus/EdpConfig$Skill.class
+   com/enderdragonplus/EdpConfig.class
+   com/enderdragonplus/EnderDragonPlus.class
+   com/enderdragonplus/client/CameraShake.class
+   com/enderdragonplus/client/ClientGameEvents.class
+   com/enderdragonplus/client/ClientModEvents.class
+   com/enderdragonplus/client/ClientVfxHandler.class
+   com/enderdragonplus/client/DragonStageClient.class
+   com/enderdragonplus/client/Draw$1.class
+   com/enderdragonplus/client/Draw$Material.class
+   com/enderdragonplus/client/Draw.class
+   com/enderdragonplus/client/EdpShaders$WorldShader.class
+   com/enderdragonplus/client/EdpShaders.class
+   com/enderdragonplus/client/NoiseTexture.class
+   com/enderdragonplus/client/SceneCopy.class
+   com/enderdragonplus/client/ScreenFx.class
+   com/enderdragonplus/client/ShaderCompat.class
+   com/enderdragonplus/client/TintedVertexConsumer.class
+   com/enderdragonplus/client/VfxInstance.class
+   com/enderdragonplus/client/VfxManager.class
+   com/enderdragonplus/client/vfx/BarrageVfx.class
+   com/enderdragonplus/client/vfx/BlackHoleVfx.class
+   com/enderdragonplus/client/vfx/BreathBeamVfx.class
+   com/enderdragonplus/client/vfx/BreathChargeVfx.class
+   com/enderdragonplus/client/vfx/DecalVfx.class
+   com/enderdragonplus/client/vfx/DiveVfx.class
+   com/enderdragonplus/client/vfx/DragonAuraVfx.class
+   com/enderdragonplus/client/vfx/LanceVfx.class
+   com/enderdragonplus/client/vfx/MeteorShowerVfx.class
+   com/enderdragonplus/client/vfx/NovaVfx.class
+   com/enderdragonplus/client/vfx/RiftDashVfx.class
+   com/enderdragonplus/client/vfx/RingWavesVfx.class
+   com/enderdragonplus/client/vfx/RuptureVfx.class
+   com/enderdragonplus/client/vfx/ShieldVfx.class
+   com/enderdragonplus/client/vfx/ShockwaveVfx.class
+   com/enderdragonplus/client/vfx/StormStrikeVfx.class
+   com/enderdragonplus/dragon/DragonBrain.class
+   com/enderdragonplus/dragon/DragonBrainHolder.class
+   com/enderdragonplus/dragon/DragonPhases.class
+   com/enderdragonplus/dragon/EdpMath.class
+   com/enderdragonplus/dragon/SkillType$1.class
+   com/enderdragonplus/dragon/SkillType.class
+   com/enderdragonplus/dragon/hazard/BarrageHazard.class
+   com/enderdragonplus/dragon/hazard/BlastHazard.class
+   com/enderdragonplus/dragon/hazard/Hazard.class
+   com/enderdragonplus/dragon/hazard/LanceHazard.class
+   com/enderdragonplus/dragon/hazard/MeteorHazard.class
+   com/enderdragonplus/dragon/hazard/RingWaveHazard.class
+   com/enderdragonplus/dragon/hazard/ScorchHazard.class
+   com/enderdragonplus/dragon/phase/BlackHolePhase.class
+   com/enderdragonplus/dragon/phase/CataclysmDivePhase.class
+   com/enderdragonplus/dragon/phase/EnderStormPhase.class
+   com/enderdragonplus/dragon/phase/FinalNovaPhase.class
+   com/enderdragonplus/dragon/phase/MeteorPhase.class
+   com/enderdragonplus/dragon/phase/RiftDashPhase.class
+   com/enderdragonplus/dragon/phase/RingWavesPhase.class
+   com/enderdragonplus/dragon/phase/ScaleBarragePhase.class
+   com/enderdragonplus/dragon/phase/ShieldAscensionPhase.class
+   com/enderdragonplus/dragon/phase/SkillPhase.class
+   com/enderdragonplus/dragon/phase/VoidBreathPhase.class
+   com/enderdragonplus/dragon/phase/VoidLancesPhase.class
+   com/enderdragonplus/dragon/phase/VoidRupturePhase.class
+   com/enderdragonplus/dragon/phase/WingBladesPhase.class
+   com/enderdragonplus/item/EdpItems.class
+   com/enderdragonplus/item/EndingCrystalItem.class
+   com/enderdragonplus/mixin/DragonHoldingPatternPhaseMixin.class
+   com/enderdragonplus/mixin/DragonLootMixin.class
+   com/enderdragonplus/mixin/EndDragonFightMixin.class
+   com/enderdragonplus/mixin/EnderDragonMixin.class
+   com/enderdragonplus/mixin/EnderDragonPhaseInvoker.class
+   com/enderdragonplus/mixin/client/EnderDragonRendererMixin.class
+   com/enderdragonplus/network/EdpNetwork.class
+   com/enderdragonplus/network/VfxPayload.class
+== non-class files
+   META-INF/
+   META-INF/MANIFEST.MF
+   META-INF/mods.toml
+   assets/
+   assets/enderdragonplus/
+   assets/enderdragonplus/lang/
+   assets/enderdragonplus/lang/en_us.json
+   assets/enderdragonplus/lang/zh_cn.json
+   assets/enderdragonplus/models/
+   assets/enderdragonplus/models/item/
+   assets/enderdragonplus/models/item/ending_crystal.json
+   assets/enderdragonplus/shaders/
+   assets/enderdragonplus/shaders/core/
+   assets/enderdragonplus/shaders/core/edp_distort.fsh
+   assets/enderdragonplus/shaders/core/edp_distort.json
+   assets/enderdragonplus/shaders/core/edp_energy.fsh
+   assets/enderdragonplus/shaders/core/edp_energy.json
+   assets/enderdragonplus/shaders/core/edp_ground.fsh
+   assets/enderdragonplus/shaders/core/edp_ground.json
+   assets/enderdragonplus/shaders/core/edp_normal.vsh
+   assets/enderdragonplus/shaders/core/edp_screen.fsh
+   assets/enderdragonplus/shaders/core/edp_screen.json
+   assets/enderdragonplus/shaders/core/edp_screen.vsh
+   assets/enderdragonplus/shaders/core/edp_sphere.fsh
+   assets/enderdragonplus/shaders/core/edp_sphere.json
+   assets/enderdragonplus/shaders/core/edp_tex.vsh
+   assets/enderdragonplus/textures/
+   assets/enderdragonplus/textures/entity/
+   assets/enderdragonplus/textures/entity/dragon_glow_cracks.png
+   assets/enderdragonplus/textures/entity/dragon_glow_veins.png
+   com/
+   com/enderdragonplus/
+   com/enderdragonplus/client/
+   com/enderdragonplus/client/vfx/
+   com/enderdragonplus/dragon/
+   com/enderdragonplus/dragon/hazard/
+   com/enderdragonplus/dragon/phase/
+   com/enderdragonplus/item/
+   com/enderdragonplus/mixin/
+   com/enderdragonplus/mixin/client/
+   com/enderdragonplus/network/
+   data/
+   data/enderdragonplus/
+   data/enderdragonplus/recipes/
+   data/enderdragonplus/recipes/ending_crystal.json
+   enderdragonplus.mixins.json
+   enderdragonplus.refmap.json
+   pack.mcmeta
+-------- com/enderdragonplus/EdpConfig$Skill.class
+   Compiled from "EdpConfig.java"
+   public final class com.enderdragonplus.EdpConfig$Skill {
+     public final net.minecraftforge.common.ForgeConfigSpec$BooleanValue enabled;
+     public final net.minecraftforge.common.ForgeConfigSpec$IntValue cooldown;
+     public final net.minecraftforge.common.ForgeConfigSpec$DoubleValue damage;
+     public final net.minecraftforge.common.ForgeConfigSpec$IntValue weight;
+     com.enderdragonplus.EdpConfig$Skill(net.minecraftforge.common.ForgeConfigSpec$Builder, java.lang.String, java.lang.String, int, double, int);
+   }
+   floats: [] doubles: ['1000.0']
+-------- com/enderdragonplus/EdpConfig.class
+   Compiled from "EdpConfig.java"
+   public final class com.enderdragonplus.EdpConfig {
+     public static final net.minecraftforge.common.ForgeConfigSpec COMMON_SPEC;
+     public static final net.minecraftforge.common.ForgeConfigSpec CLIENT_SPEC;
+     public static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue REQUIRE_SPECIAL_SUMMON;
+     public static final net.minecraftforge.common.ForgeConfigSpec$ConfigValue<java.lang.String> ENHANCED_LOOT_TABLE;
+     public static final net.minecraftforge.common.ForgeConfigSpec$DoubleValue MAX_HEALTH;
+     public static final net.minecraftforge.common.ForgeConfigSpec$DoubleValue ATTACK_DAMAGE;
+     public static final net.minecraftforge.common.ForgeConfigSpec$DoubleValue HEAD_CONTACT_MULTIPLIER;
+     public static final net.minecraftforge.common.ForgeConfigSpec$DoubleValue WING_CONTACT_MULTIPLIER;
+     public static final net.minecraftforge.common.ForgeConfigSpec$DoubleValue KNOCKBACK_MULTIPLIER;
+     public static final net.minecraftforge.common.ForgeConfigSpec$DoubleValue STAGE_TWO_HEALTH;
+     public static final net.minecraftforge.common.ForgeConfigSpec$DoubleValue STAGE_THREE_HEALTH;
+     public static final net.minecraftforge.common.ForgeConfigSpec$IntValue ACTION_INTERVAL;
+     public static final net.minecraftforge.common.ForgeConfigSpec$DoubleValue RAGE_COOLDOWN_MULTIPLIER;
+     public static final net.minecraftforge.common.ForgeConfigSpec$DoubleValue COMBAT_RANGE;
+     public static final com.enderdragonplus.EdpConfig$Skill VOID_BREATH;
+     public static final net.minecraftforge.common.ForgeConfigSpec$DoubleValue BREATH_SCORCH_MULTIPLIER;
+     public static final net.minecraftforge.common.ForgeConfigSpec$DoubleValue BREATH_TRACK_SPEED;
+     public static final com.enderdragonplus.EdpConfig$Skill METEOR;
+     public static final net.minecraftforge.common.ForgeConfigSpec$IntValue METEOR_COUNT;
+     public static final net.minecraftforge.common.ForgeConfigSpec$DoubleValue METEOR_RADIUS;
+     public static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue METEOR_BREAK_BLOCKS;
+     public static final com.enderdragonplus.EdpConfig$Skill RIFT_DASH;
+     public static final net.minecraftforge.common.ForgeConfigSpec$IntValue SHIELD_DURATION;
+     public static final net.minecraftforge.common.ForgeConfigSpec$DoubleValue SHIELD_BURST_MULTIPLIER;
+     public static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue SHIELD_REVIVE_CRYSTALS;
+     public static final net.minecraftforge.common.ForgeConfigSpec$DoubleValue SHIELD_CRYSTAL_EXPLODE_RATIO;
+     public static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue STAGE_HEAL_CAP;
+     public static final com.enderdragonplus.EdpConfig$Skill BLACK_HOLE;
+     public static final net.minecraftforge.common.ForgeConfigSpec$DoubleValue BLACK_HOLE_RADIUS;
+     public static final net.minecraftforge.common.ForgeConfigSpec$DoubleValue BLACK_HOLE_PULL;
+     public static final com.enderdragonplus.EdpConfig$Skill SCALE_BARRAGE;
+     public static final net.minecraftforge.common.ForgeConfigSpec$IntValue BARRAGE_WAVES;
+     public static final net.minecraftforge.common.ForgeConfigSpec$IntValue BARRAGE_PER_WAVE;
+     public static final com.enderdragonplus.EdpConfig$Skill FINAL_NOVA;
+     public static final net.minecraftforge.common.ForgeConfigSpec$IntValue NOVA_CHARGE_TICKS;
+     public static final net.minecraftforge.common.ForgeConfigSpec$IntValue NOVA_SAFE_ZONES;
+     public static final net.minecraftforge.common.ForgeConfigSpec$DoubleValue NOVA_SAFE_RADIUS;
+     public static final com.enderdragonplus.EdpConfig$Skill VOID_RUPTURE;
+     public static final com.enderdragonplus.EdpConfig$Skill WING_BLADES;
+     public static final net.minecraftforge.common.ForgeConfigSpec$IntValue WING_BLADES_PER_VOLLEY;
+     public static final com.enderdragonplus.EdpConfig$Skill ENDER_STORM;
+     public static final net.minecraftforge.common.ForgeConfigSpec$IntValue STORM_STRIKES;
+     public static final com.enderdragonplus.EdpConfig$Skill RING_WAVES;
+     public static final com.enderdragonplus.EdpConfig$Skill VOID_LANCES;
+     public static final net.minecraftforge.common.ForgeConfigSpec$IntValue LANCE_COUNT;
+     public static final com.enderdragonplus.EdpConfig$Skill CATACLYSM_DIVE;
+     public static final net.minecraftforge.common.ForgeConfigSpec$DoubleValue DIVE_RADIUS;
+     public static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue ENABLE_DISTORTION;
+     public static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue OPTIMIZE_HEAVY_EFFECTS;
+     public static final net.minecraftforge.common.ForgeConfigSpec$BooleanValue ENABLE_SCREEN_EFFECTS;
+     public static final net.minecraftforge.common.ForgeConfigSpec$DoubleValue CAMERA_SHAKE;
+     private com.enderdragonplus.EdpConfig();
+     private static boolean lambda$static$0(java.lang.Object);
+     static {};
+   }
+   strings: actionInterval | attackDamage | blackHole | blackHole_pull | blackHole_radius | cameraShake | cataclysmDive | cataclysmDive_radius | combatRange | dragon | enableDistortion | enableScreenEffects | enderStorm | enderStorm_strikes | enhancedLootTable | finalNova | finalNova_chargeTicks | finalNova_safeRadius | finalNova_safeZones | headContactMultiplier | knockbackMultiplier | maxHealth | meteor | meteor_breakBlocks | meteor_count | meteor_radius | minecraft:entities/ender_dragon | optimizeHeavyEffects | rageCooldownMultiplier | requireSpecialSummon | riftDash | ringWaves | scaleBarrage | scaleBarrage_perWave | scaleBarrage_waves | shield_burstMultiplier | shield_crystalExplodeRatio | shield_duration | shield_reviveCrystals | skills | stageHealCap | stageThreeHealth | stageTwoHealth | vfx | voidBreath | voidBreath_scorchMultiplier | voidBreath_trackSpeed | voidLances | voidLances_count | voidRupture | wingBlades | wingBlades_perVolley | wingContactMultiplier | 两次技能之间的最短间隔（tick） | 优化大型技能的几何细分、重叠光层及视野外冲击波和印记；龙鳞弹幕保持原样 / Optimize heavy effects; scale barrage rema | 击退整体倍率，实际击退还会乘以 (1 - 击退抗性) | 吐息落点追踪玩家的速度（格/tick），玩家疾跑约为 0.28 | 启用全屏色差、白闪与暗角 | 启用空间扭曲特效（需要拷贝画面，光影包下可能失效） | 头部撞击伤害倍率 | 安全区半径 | 安全区数量 | 客户端特效 | 弹幕波数 | 强化版末影龙的物品战利品表路径，默认原版空表；不影响经验和龙蛋 / Enhanced dragon item loot table; defaults to t | 技能配置 | 护盾升华时是否复活所有黑曜石柱上的末影水晶 | 护盾升华结束后随机引爆的水晶比例 | 护盾破碎冲击伤害倍率 | 是否需要用终焉水晶特殊召唤才会出现加强版末影龙；false 时所有末影龙都是加强版 | 末影陨星 | 末影雷暴 | 末影雷暴落雷次数 | 末影龙基础属性 | 末影龙基础攻击力，所有技能伤害 = 基础攻击力 × 技能倍率 | 末影龙最大生命值 | 每波弹体数量 | 狂暴阶段的冷却倍率 | 空间裂隙冲刺 | 索敌范围 | 终焉新星 | 终焉新星蓄力时间（tick） | 翅膀拍击伤害倍率 | 翼刃风暴 | 翼刃风暴每轮月刃数量 | 虚空吐息 | 虚空地脉 | 虚空灼痕每次伤害倍率 | 虚空长枪 | 虚空长枪数量 | 裂空环波 | 转阶段护盾持续时间（tick） | 进入第三阶段（狂暴）的血量百分比 | 进入第二阶段后，末影水晶回血不会超过第二阶段血量阈值 | 进入第二阶段的血量百分比 | 镜头震动强度倍率 | 陨星数量 | 陨星是否破坏方块 | 陨星爆炸半径 | 陨灭俯冲 | 陨灭俯冲落地冲击半径 | 黑洞 | 黑洞牵引半径 | 黑洞牵引强度 | 龙鳞弹幕
+   floats: [] doubles: ['0.05', '0.09', '0.15', '0.25', '0.27', '0.35', '0.4', '0.5', '0.6', '0.8', '0.9', '1.2', '1.4', '1.5', '10.0', '100.0', '10000.0', '1000000.0', '1024.0', '128.0', '150.0', '16.0', '2.0', '2.2', '22.0', '3.0', '32.0', '4.0', '4.5', '400.0', '5.0', '9.0']
+-------- com/enderdragonplus/EnderDragonPlus.class
+   Compiled from "EnderDragonPlus.java"
+   public final class com.enderdragonplus.EnderDragonPlus {
+     public static final java.lang.String MODID;
+     public static final org.slf4j.Logger LOGGER;
+     public com.enderdragonplus.EnderDragonPlus();
+     public static net.minecraft.resources.ResourceLocation id(java.lang.String);
+     private void modifyAttributes(net.minecraftforge.event.entity.EntityAttributeModificationEvent);
+     private void onStartTracking(net.minecraftforge.event.entity.player.PlayerEvent$StartTracking);
+     private void onEntityJoin(net.minecraftforge.event.entity.EntityJoinLevelEvent);
+     static {};
+   }
+   strings: enderdragonplus
+   floats: [] doubles: ['10.0']
+   health/phase calls: 4
+      115: invokevirtual #272                // Method net/minecraft/world/entity/boss/enderdragon/EnderDragon.m_21223_:()F
+      119: invokevirtual #275                // Method net/minecraft/world/entity/boss/enderdragon/EnderDragon.m_21233_:()F
+      143: invokevirtual #275                // Method net/minecraft/world/entity/boss/enderdragon/EnderDragon.m_21233_:()F
+      155: invokevirtual #275                // Method net/minecraft/world/entity/boss/enderdragon/EnderDragon.m_21233_:()F
+-------- com/enderdragonplus/client/DragonStageClient.class
+   Compiled from "DragonStageClient.java"
+   public final class com.enderdragonplus.client.DragonStageClient {
+     public static final int COLOR_STAGE_ONE;
+     public static final int COLOR_STAGE_TWO;
+     public static final int COLOR_STAGE_THREE;
+     private static final it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap STAGES;
+     private static final it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap<com.enderdragonplus.client.vfx.DragonAuraVfx> AURAS;
+     private com.enderdragonplus.client.DragonStageClient();
+     public static void set(int, int);
+     public static int stage(int);
+     public static float glow(int);
+     public static float rage(int);
+     public static int color(int);
+     public static void remove(int);
+     public static void clear();
+     static {};
+   }
+-------- com/enderdragonplus/client/vfx/BarrageVfx.class
+   Compiled from "BarrageVfx.java"
+   public final class com.enderdragonplus.client.vfx.BarrageVfx extends com.enderdragonplus.client.VfxInstance {
+     public static final int STYLE_CRESCENT;
+     private static final float CRESCENT_RADIUS;
+     private static final float CRESCENT_ARC;
+     private static final java.util.Map<java.lang.Integer, com.enderdragonplus.client.vfx.BarrageVfx> ACTIVE;
+     private final int id;
+     private final net.minecraft.world.phys.Vec3[] directions;
+     private final net.minecraft.world.phys.Vec3[] velocities;
+     private final net.minecraft.world.phys.Vec3[] crescentPoints;
+     private final float[] crescentWidths;
+     private final float[] crescentAlphas;
+     private final net.minecraft.world.phys.Vec3[] trailPoints;
+     private static final float[] TRAIL_WIDTHS;
+     private static final float[] TRAIL_ALPHAS;
+     private final net.minecraft.world.phys.Vec3[] positions;
+     private final net.minecraft.world.phys.Vec3[] previous;
+     private final boolean[] alive;
+     private final double speed;
+     private final int life;
+     private final int color;
+     private final int style;
+     private int simAge;
+     public com.enderdragonplus.client.vfx.BarrageVfx(int, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3[], double, int, int, int);
+     public static void clearAll();
+     public static void hit(int, int);
+     public boolean tick();
+     protected void onTick();
+     private void crescent(net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3, float, float, int);
+     private void renderCrescents(float);
+     public void render(float);
+     static {};
+   }
+   floats: ['0.15', '0.25', '0.3', '0.32', '0.45', '0.5', '0.55', '0.7', '0.8', '0.85', '0.9', '0.92', '1.0471976', '1.5', '1.6', '1.8', '2.2', '2.4', '2.5'] doubles: ['0.15', '0.5', '1.0E-4', '1.5', '1.6', '3.2', '5.0']
+-------- com/enderdragonplus/client/vfx/DragonAuraVfx.class
+   Compiled from "DragonAuraVfx.java"
+   public final class com.enderdragonplus.client.vfx.DragonAuraVfx extends com.enderdragonplus.client.VfxInstance {
+     private static final int HISTORY;
+     private static final int TAIL;
+     private static final int WING_ONE;
+     private static final int WING_TWO;
+     private final int dragonId;
+     private final java.util.ArrayDeque<net.minecraft.world.phys.Vec3> tailTrail;
+     private final java.util.ArrayDeque<net.minecraft.world.phys.Vec3> wingOneTrail;
+     private final java.util.ArrayDeque<net.minecraft.world.phys.Vec3> wingTwoTrail;
+     private int missing;
+     private float strength;
+     private float rage;
+     public com.enderdragonplus.client.vfx.DragonAuraVfx(int);
+     public boolean finished();
+     public float strength();
+     public float rage();
+     private static net.minecraft.world.phys.Vec3 center(net.minecraft.world.entity.boss.EnderDragonPart, float);
+     private static void push(java.util.ArrayDeque<net.minecraft.world.phys.Vec3>, net.minecraft.world.phys.Vec3);
+     protected void onTick();
+     private static void trail(net.minecraft.world.phys.Vec3, java.util.ArrayDeque<net.minecraft.world.phys.Vec3>, float, float, int);
+     public void render(float);
+   }
+   floats: ['0.01', '0.04', '0.05', '0.2', '0.22', '0.3', '0.35', '0.4', '0.45', '0.55', '0.6', '0.7', '0.8', '1.2', '1.4', '1.6', '1.8', '16.0', '2.4', '2.5', '3.5'] doubles: ['0.5']
+-------- com/enderdragonplus/dragon/DragonBrain.class
+   Compiled from "DragonBrain.java"
+   public final class com.enderdragonplus.dragon.DragonBrain {
+     public static final int COLOR_STAGE_ONE;
+     public static final int COLOR_STAGE_TWO;
+     public static final int COLOR_STAGE_THREE;
+     private static final net.minecraft.world.level.entity.EntityTypeTest<net.minecraft.world.entity.Entity, net.minecraft.world.entity.LivingEntity> VICTIM_TYPE;
+     private final net.minecraft.world.entity.boss.enderdragon.EnderDragon dragon;
+     private final int[] cooldowns;
+     private final java.util.List<com.enderdragonplus.dragon.hazard.Hazard> hazards;
+     private final java.util.List<net.minecraft.world.entity.LivingEntity> firstVictimResult;
+     private final java.util.function.Predicate<net.minecraft.world.entity.LivingEntity> victimFilter;
+     private int globalCooldown;
+     private boolean stageTwoReached;
+     private boolean stageThreeReached;
+     private boolean enhanced;
+     private net.minecraft.world.entity.LivingEntity target;
+     public com.enderdragonplus.dragon.DragonBrain(net.minecraft.world.entity.boss.enderdragon.EnderDragon);
+     public net.minecraft.world.entity.boss.enderdragon.EnderDragon dragon();
+     public net.minecraft.server.level.ServerLevel level();
+     public void tick();
+     public int stage();
+     public com.enderdragonplus.network.VfxPayload stagePayload();
+     public int stageColor();
+     public double cooldownMultiplier();
+     public boolean active();
+     public void markEnhanced();
+     public boolean tryStartSkill(net.minecraft.world.entity.LivingEntity);
+     public void startSkill(com.enderdragonplus.dragon.SkillType, net.minecraft.world.entity.LivingEntity);
+     public net.minecraft.world.entity.LivingEntity validTarget();
+     public net.minecraft.world.entity.LivingEntity pickTarget();
+     public java.util.List<net.minecraft.world.entity.LivingEntity> combatTargets();
+     public java.util.List<net.minecraft.server.level.ServerPlayer> combatPlayers();
+     private double rangeSqr();
+     public double attack();
+     public boolean damage(net.minecraft.world.entity.LivingEntity, double);
+     public static void push(net.minecraft.world.entity.Entity, double, double, double);
+     public static void pull(net.minecraft.world.entity.LivingEntity, net.minecraft.world.phys.Vec3);
+     public void knockFrom(net.minecraft.world.entity.LivingEntity, net.minecraft.world.phys.Vec3, double, double);
+     public java.util.List<net.minecraft.world.entity.LivingEntity> victims(net.minecraft.world.phys.AABB);
+     public net.minecraft.world.entity.LivingEntity firstVictim(net.minecraft.world.phys.AABB);
+     public net.minecraft.world.phys.Vec3 arenaCenter();
+     public double groundY(double, double, double);
+     public net.minecraft.world.phys.Vec3 mouthPos();
+     public net.minecraft.world.phys.Vec3 bodyCenter();
+     public void sendVfx(int, net.minecraft.nbt.CompoundTag);
+     public void playSound(net.minecraft.world.phys.Vec3, net.minecraft.sounds.SoundEvent, float, float);
+     public void addHazard(com.enderdragonplus.dragon.hazard.Hazard);
+     public void save(net.minecraft.nbt.CompoundTag);
+     public void load(net.minecraft.nbt.CompoundTag);
+     private boolean lambda$combatPlayers$2(double, net.minecraft.server.level.ServerPlayer);
+     private boolean lambda$tick$1(net.minecraft.server.level.ServerLevel, com.enderdragonplus.dragon.hazard.Hazard);
+     private boolean lambda$new$0(net.minecraft.world.entity.LivingEntity);
+     static {};
+   }
+   strings: EdpEnhanced | EdpStageThree | EdpStageTwo | stage
+   floats: ['10.0', '6.2831855', '8.0'] doubles: ['0.5', '1.0E-4', '2.0', '320.0']
+   health/phase calls: 14
+      79: invokevirtual #145                // Method net/minecraft/world/entity/boss/enderdragon/EnderDragon.m_31157_:()Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhaseManager;
+      82: invokevirtual #151                // Method net/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhaseManager.m_31415_:()Lnet/minecraft/world/entity/boss/enderdragon/phases/DragonPhaseInstance;
+      87: invokeinterface #157,  1          // InterfaceMethod net/minecraft/world/entity/boss/enderdragon/phases/DragonPhaseInstance.m_7309_:()Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      92: getstatic     #163                // Field net/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase.f_31386_:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      120: invokevirtual #172                // Method net/minecraft/world/entity/boss/enderdragon/EnderDragon.m_21223_:()F
+      127: invokevirtual #175                // Method net/minecraft/world/entity/boss/enderdragon/EnderDragon.m_21233_:()F
+      177: invokevirtual #145                // Method net/minecraft/world/entity/boss/enderdragon/EnderDragon.m_31157_:()Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhaseManager;
+      180: getstatic     #206                // Field com/enderdragonplus/dragon/DragonPhases.SHIELD_ASCENSION:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      183: invokevirtual #210                // Method net/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhaseManager.m_31416_:(Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;)V
+      264: invokeinterface #157,  1          // InterfaceMethod net/minecraft/world/entity/boss/enderdragon/phases/DragonPhaseInstance.m_7309_:()Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      269: getstatic     #244                // Field net/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase.f_31377_:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      63: invokevirtual #145                // Method net/minecraft/world/entity/boss/enderdragon/EnderDragon.m_31157_:()Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhaseManager;
+      67: invokevirtual #367                // Method com/enderdragonplus/dragon/SkillType.phase:()Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      70: invokevirtual #210                // Method net/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhaseManager.m_31416_:(Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;)V
+-------- com/enderdragonplus/dragon/DragonBrainHolder.class
+   Compiled from "DragonBrainHolder.java"
+   public interface com.enderdragonplus.dragon.DragonBrainHolder {
+     public abstract com.enderdragonplus.dragon.DragonBrain edp$getBrain();
+   }
+-------- com/enderdragonplus/dragon/DragonPhases.class
+   Compiled from "DragonPhases.java"
+   public final class com.enderdragonplus.dragon.DragonPhases {
+     public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.VoidBreathPhase> VOID_BREATH;
+     public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.MeteorPhase> METEOR;
+     public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.RiftDashPhase> RIFT_DASH;
+     public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.ShieldAscensionPhase> SHIELD_ASCENSION;
+     public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.BlackHolePhase> BLACK_HOLE;
+     public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.ScaleBarragePhase> SCALE_BARRAGE;
+     public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.FinalNovaPhase> FINAL_NOVA;
+     public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.VoidRupturePhase> VOID_RUPTURE;
+     public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.WingBladesPhase> WING_BLADES;
+     public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.EnderStormPhase> ENDER_STORM;
+     public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.RingWavesPhase> RING_WAVES;
+     public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.VoidLancesPhase> VOID_LANCES;
+     public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.CataclysmDivePhase> CATACLYSM_DIVE;
+     private com.enderdragonplus.dragon.DragonPhases();
+     public static void init();
+     static {};
+   }
+   strings: EdpBlackHole | EdpCataclysmDive | EdpEnderStorm | EdpFinalNova | EdpMeteor | EdpRiftDash | EdpRingWaves | EdpScaleBarrage | EdpShieldAscension | EdpVoidBreath | EdpVoidLances | EdpVoidRupture | EdpWingBlades
+   health/phase calls: 39
+      public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.VoidBreathPhase> VOID_BREATH;
+      public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.MeteorPhase> METEOR;
+      public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.RiftDashPhase> RIFT_DASH;
+      public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.ShieldAscensionPhase> SHIELD_ASCENSION;
+      public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.BlackHolePhase> BLACK_HOLE;
+      public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.ScaleBarragePhase> SCALE_BARRAGE;
+      public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.FinalNovaPhase> FINAL_NOVA;
+      public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.VoidRupturePhase> VOID_RUPTURE;
+      public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.WingBladesPhase> WING_BLADES;
+      public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.EnderStormPhase> ENDER_STORM;
+      public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.RingWavesPhase> RING_WAVES;
+      public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.VoidLancesPhase> VOID_LANCES;
+      public static final net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.CataclysmDivePhase> CATACLYSM_DIVE;
+      4: invokestatic  #50                 // InterfaceMethod com/enderdragonplus/mixin/EnderDragonPhaseInvoker.edp$create:(Ljava/lang/Class;Ljava/lang/String;)Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      7: putstatic     #52                 // Field VOID_BREATH:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      14: invokestatic  #50                 // InterfaceMethod com/enderdragonplus/mixin/EnderDragonPhaseInvoker.edp$create:(Ljava/lang/Class;Ljava/lang/String;)Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      17: putstatic     #58                 // Field METEOR:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      24: invokestatic  #50                 // InterfaceMethod com/enderdragonplus/mixin/EnderDragonPhaseInvoker.edp$create:(Ljava/lang/Class;Ljava/lang/String;)Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      27: putstatic     #64                 // Field RIFT_DASH:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      34: invokestatic  #50                 // InterfaceMethod com/enderdragonplus/mixin/EnderDragonPhaseInvoker.edp$create:(Ljava/lang/Class;Ljava/lang/String;)Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      37: putstatic     #70                 // Field SHIELD_ASCENSION:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      44: invokestatic  #50                 // InterfaceMethod com/enderdragonplus/mixin/EnderDragonPhaseInvoker.edp$create:(Ljava/lang/Class;Ljava/lang/String;)Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      47: putstatic     #76                 // Field BLACK_HOLE:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      54: invokestatic  #50                 // InterfaceMethod com/enderdragonplus/mixin/EnderDragonPhaseInvoker.edp$create:(Ljava/lang/Class;Ljava/lang/String;)Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      57: putstatic     #82                 // Field SCALE_BARRAGE:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      64: invokestatic  #50                 // InterfaceMethod com/enderdragonplus/mixin/EnderDragonPhaseInvoker.edp$create:(Ljava/lang/Class;Ljava/lang/String;)Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      67: putstatic     #88                 // Field FINAL_NOVA:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      74: invokestatic  #50                 // InterfaceMethod com/enderdragonplus/mixin/EnderDragonPhaseInvoker.edp$create:(Ljava/lang/Class;Ljava/lang/String;)Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      77: putstatic     #94                 // Field VOID_RUPTURE:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      84: invokestatic  #50                 // InterfaceMethod com/enderdragonplus/mixin/EnderDragonPhaseInvoker.edp$create:(Ljava/lang/Class;Ljava/lang/String;)Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      87: putstatic     #100                // Field WING_BLADES:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      94: invokestatic  #50                 // InterfaceMethod com/enderdragonplus/mixin/EnderDragonPhaseInvoker.edp$create:(Ljava/lang/Class;Ljava/lang/String;)Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      97: putstatic     #106                // Field ENDER_STORM:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      104: invokestatic  #50                 // InterfaceMethod com/enderdragonplus/mixin/EnderDragonPhaseInvoker.edp$create:(Ljava/lang/Class;Ljava/lang/String;)Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      107: putstatic     #112                // Field RING_WAVES:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      114: invokestatic  #50                 // InterfaceMethod com/enderdragonplus/mixin/EnderDragonPhaseInvoker.edp$create:(Ljava/lang/Class;Ljava/lang/String;)Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      117: putstatic     #118                // Field VOID_LANCES:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      124: invokestatic  #50                 // InterfaceMethod com/enderdragonplus/mixin/EnderDragonPhaseInvoker.edp$create:(Ljava/lang/Class;Ljava/lang/String;)Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      127: putstatic     #124                // Field CATACLYSM_DIVE:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+-------- com/enderdragonplus/dragon/SkillType$1.class
+   Compiled from "SkillType.java"
+   class com.enderdragonplus.dragon.SkillType$1 {
+     static final int[] $SwitchMap$com$enderdragonplus$dragon$SkillType;
+     static {};
+   }
+-------- com/enderdragonplus/dragon/SkillType.class
+   Compiled from "SkillType.java"
+   public final class com.enderdragonplus.dragon.SkillType extends java.lang.Enum<com.enderdragonplus.dragon.SkillType> {
+     public static final com.enderdragonplus.dragon.SkillType VOID_BREATH;
+     public static final com.enderdragonplus.dragon.SkillType METEOR;
+     public static final com.enderdragonplus.dragon.SkillType RIFT_DASH;
+     public static final com.enderdragonplus.dragon.SkillType BLACK_HOLE;
+     public static final com.enderdragonplus.dragon.SkillType SCALE_BARRAGE;
+     public static final com.enderdragonplus.dragon.SkillType FINAL_NOVA;
+     public static final com.enderdragonplus.dragon.SkillType VOID_RUPTURE;
+     public static final com.enderdragonplus.dragon.SkillType WING_BLADES;
+     public static final com.enderdragonplus.dragon.SkillType ENDER_STORM;
+     public static final com.enderdragonplus.dragon.SkillType RING_WAVES;
+     public static final com.enderdragonplus.dragon.SkillType VOID_LANCES;
+     public static final com.enderdragonplus.dragon.SkillType CATACLYSM_DIVE;
+     public final int minStage;
+     private static final com.enderdragonplus.dragon.SkillType[] $VALUES;
+     public static com.enderdragonplus.dragon.SkillType[] values();
+     public static com.enderdragonplus.dragon.SkillType valueOf(java.lang.String);
+     private com.enderdragonplus.dragon.SkillType(int);
+     public com.enderdragonplus.EdpConfig$Skill config();
+     public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<?> phase();
+     private static com.enderdragonplus.dragon.SkillType[] $values();
+     static {};
+   }
+   strings: BLACK_HOLE | CATACLYSM_DIVE | ENDER_STORM | FINAL_NOVA | METEOR | RIFT_DASH | RING_WAVES | SCALE_BARRAGE | VOID_BREATH | VOID_LANCES | VOID_RUPTURE | WING_BLADES
+   health/phase calls: 13
+      public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<?> phase();
+      80: getstatic     #103                // Field com/enderdragonplus/dragon/DragonPhases.VOID_BREATH:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      86: getstatic     #105                // Field com/enderdragonplus/dragon/DragonPhases.METEOR:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      92: getstatic     #107                // Field com/enderdragonplus/dragon/DragonPhases.RIFT_DASH:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      98: getstatic     #109                // Field com/enderdragonplus/dragon/DragonPhases.BLACK_HOLE:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      104: getstatic     #111                // Field com/enderdragonplus/dragon/DragonPhases.SCALE_BARRAGE:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      110: getstatic     #113                // Field com/enderdragonplus/dragon/DragonPhases.FINAL_NOVA:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      116: getstatic     #115                // Field com/enderdragonplus/dragon/DragonPhases.VOID_RUPTURE:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      122: getstatic     #117                // Field com/enderdragonplus/dragon/DragonPhases.WING_BLADES:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      128: getstatic     #119                // Field com/enderdragonplus/dragon/DragonPhases.ENDER_STORM:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      134: getstatic     #121                // Field com/enderdragonplus/dragon/DragonPhases.RING_WAVES:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      140: getstatic     #123                // Field com/enderdragonplus/dragon/DragonPhases.VOID_LANCES:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      146: getstatic     #125                // Field com/enderdragonplus/dragon/DragonPhases.CATACLYSM_DIVE:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+-------- com/enderdragonplus/dragon/hazard/BarrageHazard.class
+   Compiled from "BarrageHazard.java"
+   public final class com.enderdragonplus.dragon.hazard.BarrageHazard extends com.enderdragonplus.dragon.hazard.Hazard {
+     private final int id;
+     private final net.minecraft.world.phys.Vec3[] positions;
+     private final net.minecraft.world.phys.Vec3[] velocities;
+     private final boolean[] alive;
+     private final int life;
+     private final double multiplier;
+     private final double hitRadius;
+     public com.enderdragonplus.dragon.hazard.BarrageHazard(int, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3[], double, int, double);
+     public com.enderdragonplus.dragon.hazard.BarrageHazard(int, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3[], double, int, double, double);
+     public boolean tick(net.minecraft.server.level.ServerLevel, com.enderdragonplus.dragon.DragonBrain);
+   }
+   strings: id | index
+   floats: [] doubles: ['0.6']
+-------- com/enderdragonplus/dragon/phase/BlackHolePhase.class
+   Compiled from "BlackHolePhase.java"
+   public class com.enderdragonplus.dragon.phase.BlackHolePhase extends com.enderdragonplus.dragon.phase.SkillPhase {
+     public static final int FORM_TICKS;
+     public static final int COLLAPSE_TICKS;
+     private net.minecraft.world.phys.Vec3 center;
+     private int activeTicks;
+     private double radius;
+     public com.enderdragonplus.dragon.phase.BlackHolePhase(net.minecraft.world.entity.boss.enderdragon.EnderDragon);
+     protected boolean start();
+     protected void serverTick();
+     public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.BlackHolePhase> m_7309_();
+   }
+   strings: active | collapse | color | form | pos | radius
+   floats: ['0.4', '0.5', '6.0', '8.0'] doubles: ['0.001', '0.35', '0.5', '0.65', '0.7', '1.2', '1.6', '12.0', '2.5', '24.0', '3.0', '7.0', '9.0']
+   health/phase calls: 2
+      public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.BlackHolePhase> m_7309_();
+      0: getstatic     #331                // Field com/enderdragonplus/dragon/DragonPhases.BLACK_HOLE:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+-------- com/enderdragonplus/dragon/phase/CataclysmDivePhase.class
+   Compiled from "CataclysmDivePhase.java"
+   public class com.enderdragonplus.dragon.phase.CataclysmDivePhase extends com.enderdragonplus.dragon.phase.SkillPhase {
+     private static final int LOCK_TICK;
+     private static final int WARN;
+     private static final int DIVE;
+     private static final int END_TICK;
+     private static final double RISE;
+     private net.minecraft.world.entity.LivingEntity target;
+     private net.minecraft.world.phys.Vec3 mark;
+     private net.minecraft.world.phys.Vec3 diveFrom;
+     private boolean impacted;
+     public com.enderdragonplus.dragon.phase.CataclysmDivePhase(net.minecraft.world.entity.boss.enderdragon.EnderDragon);
+     protected boolean start();
+     private net.minecraft.world.phys.Vec3 ground(double, double, double);
+     private void trackTarget();
+     protected void serverTick();
+     private void lockMark();
+     private void impact();
+     public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.CataclysmDivePhase> m_7309_();
+   }
+   strings: color | dive | duration | flash | mark | pos | radius | shake | sphere | warn
+   floats: ['0.5', '0.6', '10.0', '12.0', '2.5', '6.0', '6.2831855', '8.0'] doubles: ['0.5', '0.6', '0.8', '0.9', '1.8', '2.0', '2.5', '20.0', '36.0', '4.0', '5.0']
+   health/phase calls: 2
+      public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.CataclysmDivePhase> m_7309_();
+      0: getstatic     #368                // Field com/enderdragonplus/dragon/DragonPhases.CATACLYSM_DIVE:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+-------- com/enderdragonplus/dragon/phase/EnderStormPhase.class
+   Compiled from "EnderStormPhase.java"
+   public class com.enderdragonplus.dragon.phase.EnderStormPhase extends com.enderdragonplus.dragon.phase.SkillPhase {
+     private static final int FIRST_STRIKE;
+     private static final int INTERVAL;
+     private static final int STRIKE_DELAY;
+     private static final double RADIUS;
+     private int strikes;
+     private int fired;
+     public com.enderdragonplus.dragon.phase.EnderStormPhase(net.minecraft.world.entity.boss.enderdragon.EnderDragon);
+     protected boolean start();
+     protected void serverTick();
+     private void strike(net.minecraft.world.entity.LivingEntity);
+     public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.EnderStormPhase> m_7309_();
+   }
+   strings: color | delay | pos | radius
+   floats: ['0.5', '0.7', '0.8', '1.2', '2.8', '3.0', '4.0', '6.0', '8.0'] doubles: ['0.4', '0.5', '0.6', '12.0', '2.8', '6.0', '8.0']
+   health/phase calls: 2
+      public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.EnderStormPhase> m_7309_();
+      0: getstatic     #277                // Field com/enderdragonplus/dragon/DragonPhases.ENDER_STORM:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+-------- com/enderdragonplus/dragon/phase/FinalNovaPhase.class
+   Compiled from "FinalNovaPhase.java"
+   public class com.enderdragonplus.dragon.phase.FinalNovaPhase extends com.enderdragonplus.dragon.phase.SkillPhase {
+     public static final double BLAST_RADIUS;
+     private static final int TRAVEL_MAX;
+     private final java.util.List<net.minecraft.world.phys.Vec3> safeZones;
+     private net.minecraft.world.phys.Vec3 center;
+     private int chargeStart;
+     private int chargeTicks;
+     private double safeRadius;
+     public com.enderdragonplus.dragon.phase.FinalNovaPhase(net.minecraft.world.entity.boss.enderdragon.EnderDragon);
+     protected boolean start();
+     protected void serverTick();
+     private void beginCharge();
+     private boolean farFromZones(net.minecraft.world.phys.Vec3);
+     private void detonate();
+     private boolean isSafe(net.minecraft.world.entity.LivingEntity);
+     public float m_7584_(net.minecraft.world.damagesource.DamageSource, float);
+     public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.FinalNovaPhase> m_7309_();
+   }
+   strings: blast | center | charge | color | p | safeRadius | zones
+   floats: ['0.03', '0.4', '0.5', '0.6', '10.0', '12.0', '16.0', '6.2831855', '80.0'] doubles: ['-3.0', '0.3', '0.8', '1.4', '10.0', '2.5', '22.0', '28.0', '3.0', '5.0', '60.0', '8.0', '80.0']
+   health/phase calls: 2
+      public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.FinalNovaPhase> m_7309_();
+      0: getstatic     #393                // Field com/enderdragonplus/dragon/DragonPhases.FINAL_NOVA:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+-------- com/enderdragonplus/dragon/phase/MeteorPhase.class
+   Compiled from "MeteorPhase.java"
+   public class com.enderdragonplus.dragon.phase.MeteorPhase extends com.enderdragonplus.dragon.phase.SkillPhase {
+     private static final int CAST_TICK;
+     private static final int FALL_TICKS;
+     public com.enderdragonplus.dragon.phase.MeteorPhase(net.minecraft.world.entity.boss.enderdragon.EnderDragon);
+     protected boolean start();
+     protected void serverTick();
+     private void summon();
+     public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.MeteorPhase> m_7309_();
+   }
+   strings: color | delay | e | fall | meteors | radius | s
+   floats: ['0.6', '1.4', '4.0', '8.0'] doubles: ['0.5', '0.6', '10.0', '14.0', '15.0', '28.0', '42.0']
+   health/phase calls: 2
+      public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.MeteorPhase> m_7309_();
+      0: getstatic     #295                // Field com/enderdragonplus/dragon/DragonPhases.METEOR:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+-------- com/enderdragonplus/dragon/phase/RiftDashPhase.class
+   Compiled from "RiftDashPhase.java"
+   public class com.enderdragonplus.dragon.phase.RiftDashPhase extends com.enderdragonplus.dragon.phase.SkillPhase {
+     public static final int TELEGRAPH_TICKS;
+     public static final int DASH_TICKS;
+     private static final int RECOVER_TICKS;
+     private final it.unimi.dsi.fastutil.ints.IntSet hitIds;
+     private int dashes;
+     private int dashIndex;
+     private int cycleStart;
+     private net.minecraft.world.phys.Vec3 dashFrom;
+     private net.minecraft.world.phys.Vec3 dashTo;
+     public com.enderdragonplus.dragon.phase.RiftDashPhase(net.minecraft.world.entity.boss.enderdragon.EnderDragon);
+     protected boolean start();
+     private boolean planDash(net.minecraft.world.entity.LivingEntity);
+     protected void serverTick();
+     private void hitAlong(net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3);
+     public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.RiftDashPhase> m_7309_();
+   }
+   strings: color | dash | from | telegraph | to
+   floats: ['0.5', '1.6', '20.0', '3.0', '6.0'] doubles: ['-1.0', '0.3', '0.5', '0.6', '1.0E-4', '1.0E-6', '1.5', '1.6', '2.5', '26.0', '28.0', '4.5', '5.0', '8.0']
+   health/phase calls: 2
+      public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.RiftDashPhase> m_7309_();
+      0: getstatic     #346                // Field com/enderdragonplus/dragon/DragonPhases.RIFT_DASH:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+-------- com/enderdragonplus/dragon/phase/RingWavesPhase.class
+   Compiled from "RingWavesPhase.java"
+   public class com.enderdragonplus.dragon.phase.RingWavesPhase extends com.enderdragonplus.dragon.phase.SkillPhase {
+     private static final int MAX_APPROACH;
+     private static final int INTERVAL;
+     private static final double SPEED;
+     private static final double MAX_RADIUS;
+     private net.minecraft.world.phys.Vec3 center;
+     private int count;
+     private int slamTick;
+     public com.enderdragonplus.dragon.phase.RingWavesPhase(net.minecraft.world.entity.boss.enderdragon.EnderDragon);
+     protected boolean start();
+     protected void serverTick();
+     private void slam();
+     public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.RingWavesPhase> m_7309_();
+   }
+   strings: center | color | count | duration | flash | interval | maxRadius | pos | radius | shake | speed | sphere
+   floats: ['0.5', '0.6', '1.6', '10.0', '48.0', '6.0', '8.0'] doubles: ['0.5', '1.6', '10.0', '3.0', '48.0']
+   health/phase calls: 2
+      public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.RingWavesPhase> m_7309_();
+      0: getstatic     #226                // Field com/enderdragonplus/dragon/DragonPhases.RING_WAVES:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+-------- com/enderdragonplus/dragon/phase/ScaleBarragePhase.class
+   Compiled from "ScaleBarragePhase.java"
+   public class com.enderdragonplus.dragon.phase.ScaleBarragePhase extends com.enderdragonplus.dragon.phase.SkillPhase {
+     public static final double SPEED;
+     public static final int LIFE;
+     private static final int FIRST_WAVE;
+     private static final int INTERVAL;
+     private net.minecraft.world.entity.LivingEntity target;
+     private int waves;
+     private int fired;
+     public com.enderdragonplus.dragon.phase.ScaleBarragePhase(net.minecraft.world.entity.boss.enderdragon.EnderDragon);
+     protected boolean start();
+     protected void serverTick();
+     private void fireWave();
+     public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.ScaleBarragePhase> m_7309_();
+   }
+   strings: color | dirs | id | life | origin | speed
+   floats: ['-0.9', '0.2', '0.6', '1.1', '3.1415927', '5.0', '6.0', '6.2831855'] doubles: ['0.5', '0.8', '0.85', '18.0']
+   health/phase calls: 2
+      public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.ScaleBarragePhase> m_7309_();
+      0: getstatic     #318                // Field com/enderdragonplus/dragon/DragonPhases.SCALE_BARRAGE:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+-------- com/enderdragonplus/dragon/phase/ShieldAscensionPhase.class
+   Compiled from "ShieldAscensionPhase.java"
+   public class com.enderdragonplus.dragon.phase.ShieldAscensionPhase extends com.enderdragonplus.dragon.phase.SkillPhase {
+     public static final float SHIELD_RADIUS;
+     private static final int TRAVEL_MAX;
+     private static final double BURST_RADIUS;
+     private final java.util.List<net.minecraft.world.entity.boss.enderdragon.EndCrystal> crystals;
+     private int shieldStart;
+     public com.enderdragonplus.dragon.phase.ShieldAscensionPhase(net.minecraft.world.entity.boss.enderdragon.EnderDragon);
+     protected boolean start();
+     protected void serverTick();
+     private void reviveCrystals();
+     private net.minecraft.world.entity.boss.enderdragon.EndCrystal spawnBetterCrystal(net.minecraft.server.level.ServerLevel, net.minecraft.world.level.levelgen.feature.SpikeFeature$EndSpike);
+     private void explodeCrystals();
+     public void m_7081_();
+     public float m_7584_(net.minecraft.world.damagesource.DamageSource, float);
+     public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.ShieldAscensionPhase> m_7309_();
+   }
+   strings: betterendisland | color | delay | duration | flash | pos | radius | shake | sphere
+   floats: ['0.04', '0.35', '0.5', '0.6', '0.8', '1.6', '10.0', '2.5', '20.0', '3.0', '360.0', '4.0', '8.0', '9.0'] doubles: ['0.5', '0.6', '1.4', '16.0', '2.2', '24.0', '3.0']
+   health/phase calls: 2
+      public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.ShieldAscensionPhase> m_7309_();
+      0: getstatic     #556                // Field com/enderdragonplus/dragon/DragonPhases.SHIELD_ASCENSION:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+-------- com/enderdragonplus/dragon/phase/SkillPhase.class
+   Compiled from "SkillPhase.java"
+   public abstract class com.enderdragonplus.dragon.phase.SkillPhase extends net.minecraft.world.entity.boss.enderdragon.phases.AbstractDragonPhaseInstance {
+     protected int tick;
+     protected net.minecraft.world.phys.Vec3 moveTarget;
+     protected double moveSpeed;
+     protected net.minecraft.world.phys.Vec3 faceDirection;
+     protected float turnRate;
+     private boolean aborted;
+     public com.enderdragonplus.dragon.phase.SkillPhase(net.minecraft.world.entity.boss.enderdragon.EnderDragon);
+     protected com.enderdragonplus.dragon.DragonBrain brain();
+     public final void m_7083_();
+     public final void m_6989_();
+     protected abstract boolean start();
+     protected abstract void serverTick();
+     protected void finish();
+     private void move();
+     protected void faceYaw(net.minecraft.world.phys.Vec3);
+     protected boolean arrived(double);
+     public boolean m_7080_();
+     public net.minecraft.world.phys.Vec3 m_5535_();
+     public float m_7089_();
+   }
+   floats: ['6.0'] doubles: ['0.01', '0.08', '0.12', '1.0E-6', '2.0', '57.2957763671875']
+   health/phase calls: 5
+      30: invokevirtual #76                 // Method net/minecraft/world/entity/boss/enderdragon/EnderDragon.m_31157_:()Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhaseManager;
+      33: invokevirtual #82                 // Method net/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhaseManager.m_31415_:()Lnet/minecraft/world/entity/boss/enderdragon/phases/DragonPhaseInstance;
+      4: invokevirtual #76                 // Method net/minecraft/world/entity/boss/enderdragon/EnderDragon.m_31157_:()Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhaseManager;
+      7: getstatic     #91                 // Field net/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase.f_31377_:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      10: invokevirtual #95                 // Method net/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhaseManager.m_31416_:(Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;)V
+-------- com/enderdragonplus/dragon/phase/VoidBreathPhase.class
+   Compiled from "VoidBreathPhase.java"
+   public class com.enderdragonplus.dragon.phase.VoidBreathPhase extends com.enderdragonplus.dragon.phase.SkillPhase {
+     public static final int CHARGE_TICKS;
+     public static final double BEAM_LENGTH;
+     private static final double START_OFFSET;
+     private net.minecraft.world.entity.LivingEntity target;
+     private net.minecraft.world.phys.Vec3 aim;
+     private int beamTicks;
+     public com.enderdragonplus.dragon.phase.VoidBreathPhase(net.minecraft.world.entity.boss.enderdragon.EnderDragon);
+     protected boolean start();
+     private void stepAim();
+     protected void serverTick();
+     public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.VoidBreathPhase> m_7309_();
+   }
+   strings: aim | color | duration | length
+   floats: ['0.6', '0.7', '5.0', '6.0'] doubles: ['-0.6', '-1.0', '0.5', '0.6', '1.0E-4', '1.2', '1.5', '16.0', '2.0', '2.2', '20.0', '30.0', '6.0', '64.0']
+   health/phase calls: 2
+      public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.VoidBreathPhase> m_7309_();
+      0: getstatic     #390                // Field com/enderdragonplus/dragon/DragonPhases.VOID_BREATH:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+-------- com/enderdragonplus/dragon/phase/VoidLancesPhase.class
+   Compiled from "VoidLancesPhase.java"
+   public class com.enderdragonplus.dragon.phase.VoidLancesPhase extends com.enderdragonplus.dragon.phase.SkillPhase {
+     private static final int FIRST_LANCE;
+     private static final int INTERVAL;
+     private static final int CHARGE;
+     private static final double LENGTH;
+     private static final double RADIUS;
+     private int lances;
+     private int fired;
+     public com.enderdragonplus.dragon.phase.VoidLancesPhase(net.minecraft.world.entity.boss.enderdragon.EnderDragon);
+     protected boolean start();
+     protected void serverTick();
+     private void summon(net.minecraft.world.entity.LivingEntity);
+     public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.VoidLancesPhase> m_7309_();
+   }
+   strings: charge | color | end | origin
+   floats: ['0.9', '1.8', '6.2831855', '8.0'] doubles: ['0.7', '1.4', '16.0', '2.0', '48.0', '5.0', '6.0', '7.0']
+   health/phase calls: 2
+      public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.VoidLancesPhase> m_7309_();
+      0: getstatic     #346                // Field com/enderdragonplus/dragon/DragonPhases.VOID_LANCES:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+-------- com/enderdragonplus/dragon/phase/VoidRupturePhase.class
+   Compiled from "VoidRupturePhase.java"
+   public class com.enderdragonplus.dragon.phase.VoidRupturePhase extends com.enderdragonplus.dragon.phase.SkillPhase {
+     private static final int CAST_TICK;
+     private static final int FIRST_DELAY;
+     private static final double STEP;
+     private static final double MAX_LENGTH;
+     private static final double RADIUS;
+     private int duration;
+     public com.enderdragonplus.dragon.phase.VoidRupturePhase(net.minecraft.world.entity.boss.enderdragon.EnderDragon);
+     protected boolean start();
+     protected void serverTick();
+     private net.minecraft.world.entity.LivingEntity nearest();
+     private void cast();
+     public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.VoidRupturePhase> m_7309_();
+   }
+   strings: color | delay | p | points | radius
+   floats: ['-0.43633232', '0.43633232', '0.6', '0.8', '0.9', '5.0', '6.0', '6.2831855'] doubles: ['0.001', '0.2', '0.7', '0.9', '1.7976931348623157E308', '12.0', '14.0', '2.0', '3.0', '48.0']
+   health/phase calls: 2
+      public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.VoidRupturePhase> m_7309_();
+      0: getstatic     #353                // Field com/enderdragonplus/dragon/DragonPhases.VOID_RUPTURE:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+-------- com/enderdragonplus/dragon/phase/WingBladesPhase.class
+   Compiled from "WingBladesPhase.java"
+   public class com.enderdragonplus.dragon.phase.WingBladesPhase extends com.enderdragonplus.dragon.phase.SkillPhase {
+     public static final double SPEED;
+     public static final int LIFE;
+     private static final int FIRST_VOLLEY;
+     private static final int INTERVAL;
+     private static final float SPREAD;
+     private static final double HIT_RADIUS;
+     private net.minecraft.world.entity.LivingEntity target;
+     private int volleys;
+     private int fired;
+     public com.enderdragonplus.dragon.phase.WingBladesPhase(net.minecraft.world.entity.boss.enderdragon.EnderDragon);
+     protected boolean start();
+     private void updateHover();
+     protected void serverTick();
+     private void fireVolley();
+     public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.WingBladesPhase> m_7309_();
+   }
+   strings: color | dirs | id | life | origin | speed | style
+   floats: ['0.5', '0.5235988', '0.7', '1.2', '6.0', '8.0'] doubles: ['-1.0', '0.5', '0.7', '1.0E-4', '1.2', '1.8', '16.0', '6.0', '8.0']
+   health/phase calls: 2
+      public net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<com.enderdragonplus.dragon.phase.WingBladesPhase> m_7309_();
+      0: getstatic     #340                // Field com/enderdragonplus/dragon/DragonPhases.WING_BLADES:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+-------- com/enderdragonplus/mixin/DragonHoldingPatternPhaseMixin.class
+   Compiled from "DragonHoldingPatternPhaseMixin.java"
+   public abstract class com.enderdragonplus.mixin.DragonHoldingPatternPhaseMixin extends net.minecraft.world.entity.boss.enderdragon.phases.AbstractDragonPhaseInstance {
+     protected com.enderdragonplus.mixin.DragonHoldingPatternPhaseMixin(net.minecraft.world.entity.boss.enderdragon.EnderDragon);
+     private void edp$replaceStrafe(net.minecraft.world.entity.player.Player, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+   }
+-------- com/enderdragonplus/mixin/DragonLootMixin.class
+   Compiled from "DragonLootMixin.java"
+   public abstract class com.enderdragonplus.mixin.DragonLootMixin {
+     public com.enderdragonplus.mixin.DragonLootMixin();
+     private void edp$enhancedLootTable(org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<net.minecraft.resources.ResourceLocation>);
+   }
+-------- com/enderdragonplus/mixin/EndDragonFightMixin.class
+   Compiled from "EndDragonFightMixin.java"
+   public abstract class com.enderdragonplus.mixin.EndDragonFightMixin {
+     private java.util.List<net.minecraft.world.entity.boss.enderdragon.EndCrystal> f_64075_;
+     private boolean edp$pendingEnhanced;
+     public com.enderdragonplus.mixin.EndDragonFightMixin();
+     private void edp$checkCrystals(net.minecraft.world.level.dimension.end.DragonRespawnAnimation, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+     private void edp$clearPending(net.minecraft.world.level.dimension.end.DragonRespawnAnimation, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+     private net.minecraft.world.entity.Entity edp$markDragon(net.minecraft.world.entity.Entity);
+   }
+-------- com/enderdragonplus/mixin/EnderDragonMixin.class
+   Compiled from "EnderDragonMixin.java"
+   public abstract class com.enderdragonplus.mixin.EnderDragonMixin extends net.minecraft.world.entity.Mob implements com.enderdragonplus.dragon.DragonBrainHolder {
+     private com.enderdragonplus.dragon.DragonBrain edp$brain;
+     protected com.enderdragonplus.mixin.EnderDragonMixin(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob>, net.minecraft.world.level.Level);
+     public com.enderdragonplus.dragon.DragonBrain edp$getBrain();
+     private float edp$capCrystalHeal(float);
+     private void edp$tickBrain(org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+     private float edp$headDamage(float);
+     private float edp$wingDamage(float);
+     private void edp$scaledPush(net.minecraft.world.entity.Entity, double, double, double);
+     private void edp$save(net.minecraft.nbt.CompoundTag, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+     private void edp$load(net.minecraft.nbt.CompoundTag, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+   }
+   strings: DragonPhase
+   health/phase calls: 6
+      49: invokevirtual #93                 // Method m_21233_:()F
+      71: invokevirtual #107                // Method m_21223_:()F
+      6: invokevirtual #187                // Method net/minecraft/world/entity/boss/enderdragon/EnderDragon.m_31157_:()Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhaseManager;
+      9: invokevirtual #193                // Method net/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhaseManager.m_31415_:()Lnet/minecraft/world/entity/boss/enderdragon/phases/DragonPhaseInstance;
+      21: getstatic     #203                // Field net/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase.f_31377_:Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;
+      24: invokevirtual #206                // Method net/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase.m_31405_:()I
+-------- com/enderdragonplus/mixin/EnderDragonPhaseInvoker.class
+   Compiled from "EnderDragonPhaseInvoker.java"
+   public interface com.enderdragonplus.mixin.EnderDragonPhaseInvoker {
+     public static <T extends net.minecraft.world.entity.boss.enderdragon.phases.DragonPhaseInstance> net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<T> edp$create(java.lang.Class<T>, java.lang.String);
+   }
+   health/phase calls: 3
+      Compiled from "EnderDragonPhaseInvoker.java"
+      public interface com.enderdragonplus.mixin.EnderDragonPhaseInvoker {
+      public static <T extends net.minecraft.world.entity.boss.enderdragon.phases.DragonPhaseInstance> net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase<T> edp$create(java.lang.Class<T>, java.lang.String);
+-------- com/enderdragonplus/mixin/client/EnderDragonRendererMixin.class
+   Compiled from "EnderDragonRendererMixin.java"
+   public abstract class com.enderdragonplus.mixin.client.EnderDragonRendererMixin {
+     private static final java.lang.String EDP_RENDER;
+     private static final net.minecraft.resources.ResourceLocation EDP_GLOW_CRACKS;
+     private static final net.minecraft.resources.ResourceLocation EDP_GLOW_VEINS;
+     private static final java.lang.String EDP_MODEL_RENDER;
+     private net.minecraft.client.renderer.entity.EnderDragonRenderer$DragonModel f_114183_;
+     private int edp$stage;
+     public com.enderdragonplus.mixin.client.EnderDragonRendererMixin();
+     private void edp$captureStage(net.minecraft.world.entity.boss.enderdragon.EnderDragon, float, float, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource, int, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+     private void edp$tintBody(net.minecraft.client.renderer.entity.EnderDragonRenderer$DragonModel, com.mojang.blaze3d.vertex.PoseStack, com.mojang.blaze3d.vertex.VertexConsumer, int, int, float, float, float, float);
+     private void edp$tintEyes(net.minecraft.client.renderer.entity.EnderDragonRenderer$DragonModel, com.mojang.blaze3d.vertex.PoseStack, com.mojang.blaze3d.vertex.VertexConsumer, int, int, float, float, float, float);
+     private void edp$glowLayer(net.minecraft.world.entity.boss.enderdragon.EnderDragon, float, float, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource, int, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+     private static void edp$renderColor(net.minecraft.client.renderer.entity.EnderDragonRenderer$DragonModel, com.mojang.blaze3d.vertex.PoseStack, com.mojang.blaze3d.vertex.VertexConsumer, int);
+     private static int edp$scale(int, float);
+     static {};
+   }
+   strings: textures/entity/dragon_glow_cracks.png | textures/entity/dragon_glow_veins.png
+   floats: ['0.01', '0.08', '0.15', '0.25', '0.45', '0.55', '0.75', '0.85', '3.1415927'] doubles: []
+== META-INF/mods.toml
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="enderdragonplus"
+version="0.3.2"
+displayName="Ender Dragon Plus"
+authors="hp3081925122"
+description='''为末影龙增加更多技能与特效的增强模组。'''
+
+
+[[dependencies.enderdragonplus]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.enderdragonplus]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.enderdragonplus]]
+modId="hpslib"
+mandatory=true
+versionRange="[0.0.1,)"
+ordering="AFTER"
+side="BOTH"
+
+== assets/enderdragonplus/lang/en_us.json
+{
+  "enderdragonplus.configuration.title": "Ender Dragon Plus Config",
+  "item.enderdragonplus.ending_crystal": "Ending Crystal",
+  "item.enderdragonplus.ending_crystal.desc": "Use it in the respawn ritual around the exit portal to summon the enhanced Ender Dragon",
+  "item.enderdragonplus.ending_crystal.always": "All Ender Dragons are enhanced under the current config"
+}
+== assets/enderdragonplus/lang/zh_cn.json
+{
+  "enderdragonplus.configuration.title": "末影龙增强 配置",
+  "item.enderdragonplus.ending_crystal": "终焉水晶",
+  "item.enderdragonplus.ending_crystal.desc": "放在出口传送门四周参与复活仪式，召唤出加强版末影龙",
+  "item.enderdragonplus.ending_crystal.always": "当前配置下所有末影龙都是加强版"
+}
+== assets/enderdragonplus/models/item/ending_crystal.json
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/end_crystal"
+  }
+}
+== assets/enderdragonplus/shaders/core/edp_distort.json
+{
+  "vertex": "enderdragonplus:edp_normal",
+  "fragment": "enderdragonplus:edp_distort",
+  "samplers": [
+    {
+      "name": "Sampler0"
+    },
+    {
+      "name": "Sampler1"
+    }
+  ],
+  "uniforms": [
+    {
+      "name": "ModelViewMat",
+      "type": "matrix4x4",
+      "count": 16,
+      "values": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "ProjMat",
+      "type": "matrix4x4",
+      "count": 16,
+      "values": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "ColorModulator",
+      "type": "float",
+      "count": 4,
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "ScreenSize",
+      "type": "float",
+      "count": 2,
+      "values": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "GameTime",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "name": "EdpParams",
+      "type": "float",
+      "count": 4,
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "attributes": [
+    "Position",
+    "UV0",
+    "Color",
+    "Normal"
+  ]
+}
+
+== assets/enderdragonplus/shaders/core/edp_energy.json
+{
+  "vertex": "enderdragonplus:edp_tex",
+  "fragment": "enderdragonplus:edp_energy",
+  "samplers": [
+    {
+      "name": "Sampler0"
+    }
+  ],
+  "uniforms": [
+    {
+      "name": "ModelViewMat",
+      "type": "matrix4x4",
+      "count": 16,
+      "values": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "ProjMat",
+      "type": "matrix4x4",
+      "count": 16,
+      "values": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "ColorModulator",
+      "type": "float",
+      "count": 4,
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "GameTime",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "name": "EdpParams",
+      "type": "float",
+      "count": 4,
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "attributes": [
+    "Position",
+    "UV0",
+    "Color"
+  ]
+}
+
+== assets/enderdragonplus/shaders/core/edp_ground.json
+{
+  "vertex": "enderdragonplus:edp_tex",
+  "fragment": "enderdragonplus:edp_ground",
+  "samplers": [
+    {
+      "name": "Sampler0"
+    }
+  ],
+  "uniforms": [
+    {
+      "name": "ModelViewMat",
+      "type": "matrix4x4",
+      "count": 16,
+      "values": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "ProjMat",
+      "type": "matrix4x4",
+      "count": 16,
+      "values": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "ColorModulator",
+      "type": "float",
+      "count": 4,
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "GameTime",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "name": "EdpParams",
+      "type": "float",
+      "count": 4,
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "attributes": [
+    "Position",
+    "UV0",
+    "Color"
+  ]
+}
+
+== assets/enderdragonplus/shaders/core/edp_screen.json
+{
+  "blend": {
+    "func": "add",
+    "srcrgb": "srcalpha",
+    "dstrgb": "1-srcalpha"
+  },
+  "vertex": "enderdragonplus:edp_screen",
+  "fragment": "enderdragonplus:edp_screen",
+  "samplers": [
+    {
+      "name": "Sampler0"
+    }
+  ],
+  "uniforms": [
+    {
+      "name": "ModelViewMat",
+      "type": "matrix4x4",
+      "count": 16,
+      "values": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "ProjMat",
+      "type": "matrix4x4",
+      "count": 16,
+      "values": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "EdpParams",
+      "type": "float",
+      "count": 4,
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "EdpTint",
+      "type": "float",
+      "count": 4,
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "attributes": [
+    "Position",
+    "UV0"
+  ]
+}
+
+== assets/enderdragonplus/shaders/core/edp_sphere.json
+{
+  "vertex": "enderdragonplus:edp_normal",
+  "fragment": "enderdragonplus:edp_sphere",
+  "samplers": [
+    {
+      "name": "Sampler0"
+    }
+  ],
+  "uniforms": [
+    {
+      "name": "ModelViewMat",
+      "type": "matrix4x4",
+      "count": 16,
+      "values": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "ProjMat",
+      "type": "matrix4x4",
+      "count": 16,
+      "values": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "ColorModulator",
+      "type": "float",
+      "count": 4,
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "GameTime",
+      "type": "float",
+      "count": 1,
+      "values": [
+        0.0
+      ]
+    },
+    {
+      "name": "EdpParams",
+      "type": "float",
+      "count": 4,
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "attributes": [
+    "Position",
+    "UV0",
+    "Color",
+    "Normal"
+  ]
+}
+
+== data/enderdragonplus/recipes/ending_crystal.json
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PBP",
+    "SCS",
+    "PNP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:popped_chorus_fruit"
+    },
+    "B": {
+      "item": "minecraft:dragon_breath"
+    },
+    "S": {
+      "item": "minecraft:shulker_shell"
+    },
+    "C": {
+      "item": "minecraft:end_crystal"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "enderdragonplus:ending_crystal"
+  }
+}
+
+== enderdragonplus.mixins.json
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.enderdragonplus.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "EnderDragonPhaseInvoker",
+    "EnderDragonMixin",
+    "DragonLootMixin",
+    "EndDragonFightMixin",
+    "DragonHoldingPatternPhaseMixin"
+  ],
+  "client": [
+    "client.EnderDragonRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "enderdragonplus.refmap.json"
+}
+
+== enderdragonplus.refmap.json
+{
+  "mappings": {
+    "com/enderdragonplus/mixin/DragonLootMixin": {
+      "getLootTable": "Lnet/minecraft/world/entity/Mob;m_5743_()Lnet/minecraft/resources/ResourceLocation;"
+    },
+    "com/enderdragonplus/mixin/DragonHoldingPatternPhaseMixin": {
+      "strafePlayer": "Lnet/minecraft/world/entity/boss/enderdragon/phases/DragonHoldingPatternPhase;m_31236_(Lnet/minecraft/world/entity/player/Player;)V"
+    },
+    "com/enderdragonplus/mixin/EnderDragonMixin": {
+      "aiStep": "Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;m_8107_()V",
+      "addAdditionalSaveData": "Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;m_7380_(Lnet/minecraft/nbt/CompoundTag;)V",
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+      "hurt(Ljava/util/List;)V": "Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;m_31141_(Ljava/util/List;)V",
+      "checkCrystals": "Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;m_31160_()V",
+      "knockBack": "Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;m_31131_(Ljava/util/List;)V",
+      "Lnet/minecraft/world/entity/Entity;push(DDD)V": "Lnet/minecraft/world/entity/Entity;m_5997_(DDD)V",
+      "Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;setHealth(F)V": "Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;m_21153_(F)V",
+      "readAdditionalSaveData": "Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;m_7378_(Lnet/minecraft/nbt/CompoundTag;)V"
+    },
+    "com/enderdragonplus/mixin/EnderDragonPhaseInvoker": {
+      "create": "m_31402_(Ljava/lang/Class;Ljava/lang/String;)Lnet/minecraft/world/entity/boss/enderdragon/phases/EnderDragonPhase;"
+    },
+    "com/enderdragonplus/mixin/client/EnderDragonRendererMixin": {
+      "render(Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V": "Lnet/minecraft/client/renderer/entity/EnderDragonRenderer;m_7392_(Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
+      "Lnet/minecraft/client/renderer/entity/EnderDragonRenderer$DragonModel;renderToBuffer(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;IIFFFF)V": "Lnet/minecraft/client/renderer/entity/EnderDragonRenderer$DragonModel;m_7695_(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;IIFFFF)V"
+    },
+    "com/enderdragonplus/mixin/EndDragonFightMixin": {
+      "createNewDragon": "Lnet/minecraft/world/level/dimension/end/EndDragonFight;m_64110_()Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;",
+      "setRespawnStage": "Lnet/minecraft/world/level/dimension/end/EndDragonFight;m_64087_(Lnet/minecraft/world/level/dimension/end/DragonRespawnAnimation;)V",
+      "Lnet/minecraft/

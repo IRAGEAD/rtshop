@@ -1,0 +1,502 @@
+== jar: packcache/aquamirae-forge-1.20.1-6.4.0.jar
+== mods.toml
+modLoader="javafml"
+loaderVersion="[47,)"
+license="Obscuria Ecosystem (OEL)"
+
+[[mods]]
+    modId="aquamirae"
+    version="6.4.0"
+    displayName="Aquamirae"
+    authors="Obscuria, Pluvia"
+    description='''Ship graveyard with terrible deep sea creatures!'''
+    updateJSONURL="https://raw.githubusercontent.com/ObscuriaLithium/modding/main/versions/aquamirae.json"
+    issueTrackerURL="https://github.com/ObscuriaLithium/aquamirae/issues"
+    logoFile="logo.png"
+
+[[dependencies.aquamirae]]
+    modId="obscure_api"
+    mandatory=true
+    versionRange="[15,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.aquamirae]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.aquamirae]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+== classes
+com/obscuria/aquamirae/Aquamirae$SetBuilder.class
+com/obscuria/aquamirae/Aquamirae.class
+com/obscuria/aquamirae/AquamiraeClient$ForgeEvents.class
+com/obscuria/aquamirae/AquamiraeClient$ModEvents.class
+com/obscuria/aquamirae/AquamiraeClient.class
+com/obscuria/aquamirae/AquamiraeConfig$Client.class
+com/obscuria/aquamirae/AquamiraeConfig$Common.class
+com/obscuria/aquamirae/AquamiraeConfig.class
+com/obscuria/aquamirae/AquamiraeUtils.class
+com/obscuria/aquamirae/client/AquamiraeBossBars.class
+com/obscuria/aquamirae/client/AquamiraeLayers.class
+com/obscuria/aquamirae/client/AquamiraeRenderers$1.class
+com/obscuria/aquamirae/client/AquamiraeRenderers$2.class
+com/obscuria/aquamirae/client/AquamiraeRenderers.class
+com/obscuria/aquamirae/client/models/ModelAbyssalScyphoid.class
+com/obscuria/aquamirae/client/models/ModelAnglerfish.class
+com/obscuria/aquamirae/client/models/ModelCaptainCornelia.class
+com/obscuria/aquamirae/client/models/ModelEel.class
+com/obscuria/aquamirae/client/models/ModelGoldenMoth.class
+com/obscuria/aquamirae/client/models/ModelMaw.class
+com/obscuria/aquamirae/client/models/ModelMazeMother.class
+com/obscuria/aquamirae/client/models/ModelMazeRose.class
+com/obscuria/aquamirae/client/models/ModelPoisonedChakram.class
+com/obscuria/aquamirae/client/models/ModelSpinefish.class
+com/obscuria/aquamirae/client/models/ModelTorturedSoul.class
+com/obscuria/aquamirae/client/models/armor/ModelAbyssalArmor.class
+com/obscuria/aquamirae/client/models/armor/ModelTerribleArmor.class
+com/obscuria/aquamirae/client/models/armor/ModelThreeBoltArmor.class
+com/obscuria/aquamirae/client/particle/ElectricParticle$ElectricParticleProvider.class
+com/obscuria/aquamirae/client/particle/ElectricParticle.class
+com/obscuria/aquamirae/client/particle/GhostParticle$GhostParticleProvider.class
+com/obscuria/aquamirae/client/particle/GhostParticle.class
+com/obscuria/aquamirae/client/particle/GhostShineParticle$GhostShineParticleProvider.class
+com/obscuria/aquamirae/client/particle/GhostShineParticle.class
+com/obscuria/aquamirae/client/particle/ShineParticle$ShineParticleProvider.class
+com/obscuria/aquamirae/client/particle/ShineParticle.class
+com/obscuria/aquamirae/client/renderers/AbyssalScyphoidRenderer.class
+com/obscuria/aquamirae/client/renderers/AnglerfishRenderer.class
+com/obscuria/aquamirae/client/renderers/CaptainCorneliaRenderer.class
+com/obscuria/aquamirae/client/renderers/EelRenderer.class
+com/obscuria/aquamirae/client/renderers/GoldenMothRenderer.class
+com/obscuria/aquamirae/client/renderers/MawRenderer.class
+com/obscuria/aquamirae/client/renderers/MazeMotherRenderer.class
+com/obscuria/aquamirae/client/renderers/MazeRoseRenderer.class
+com/obscuria/aquamirae/client/renderers/PoisonedChakramRenderer.class
+com/obscuria/aquamirae/client/renderers/SpinefishRenderer.class
+com/obscuria/aquamirae/client/renderers/TorturedSoulRenderer.class
+com/obscuria/aquamirae/client/renderers/layers/CaptainCorneliaItemLayer.class
+com/obscuria/aquamirae/client/renderers/layers/MawItemLayer.class
+com/obscuria/aquamirae/client/renderers/layers/OverlayLayer.class
+com/obscuria/aquamirae/client/screen/ConfigScreen.class
+com/obscuria/aquamirae/common/ScrollEffects$Bones.class
+com/obscuria/aquamirae/common/ScrollEffects$MoveSide.class
+com/obscuria/aquamirae/common/ScrollEffects$MoveUp.class
+com/obscuria/aquamirae/common/ScrollEffects.class
+com/obscuria/aquamirae/common/blocks/CollectiblePaintingBlock$1.class
+com/obscuria/aquamirae/common/blocks/CollectiblePaintingBlock.class
+com/obscuria/aquamirae/common/blocks/ElodeaBlock.class
+com/obscuria/aquamirae/common/blocks/FrozenChestBlock.class
+com/obscuria/aquamirae/common/blocks/JarBlock.class
+com/obscuria/aquamirae/common/blocks/LuminescentBubbleBlock.class
+com/obscuria/aquamirae/common/blocks/LuminescentLampBlock.class
+com/obscuria/aquamirae/common/blocks/OxygeliumBlock$Type.class
+com/obscuria/aquamirae/common/blocks/OxygeliumBlock.class
+com/obscuria/aquamirae/common/blocks/WisteriaNiveisBlock.class
+com/obscuria/aquamirae/common/easing/Easing.class
+com/obscuria/aquamirae/common/easing/EasingFunction.class
+com/obscuria/aquamirae/common/easing/EasingInternal.class
+com/obscuria/aquamirae/common/effects/AbyssBlindnessMobEffect$1.class
+com/obscuria/aquamirae/common/effects/AbyssBlindnessMobEffect.class
+com/obscuria/aquamirae/common/effects/ArmorDecreaseMobEffect$1.class
+com/obscuria/aquamirae/common/effects/ArmorDecreaseMobEffect.class
+com/obscuria/aquamirae/common/effects/CrystallizationMobEffect.class
+com/obscuria/aquamirae/common/effects/HealthDecreaseMobEffect$1.class
+com/obscuria/aquamirae/common/effects/HealthDecreaseMobEffect.class
+com/obscuria/aquamirae/common/effects/PoisonImmunityMobEffect.class
+com/obscuria/aquamirae/common/effects/StrongArmorMobEffect.class
+com/obscuria/aquamirae/common/effects/SwimSpeedMobEffect$1.class
+com/obscuria/aquamirae/common/effects/SwimSpeedMobEffect.class
+com/obscuria/aquamirae/common/effects/package-info.class
+com/obscuria/aquamirae/common/entities/AbyssalScyphoid.class
+com/obscuria/aquamirae/common/entities/Anglerfish$1.class
+com/obscuria/aquamirae/common/entities/Anglerfish$2.class
+com/obscuria/aquamirae/common/entities/Anglerfish$3.class
+com/obscuria/aquamirae/common/entities/Anglerfish.class
+com/obscuria/aquamirae/common/entities/CaptainCornelia$1.class
+com/obscuria/aquamirae/common/entities/CaptainCornelia.class
+com/obscuria/aquamirae/common/entities/Eel.class
+com/obscuria/aquamirae/common/entities/GoldenMoth$1.class
+com/obscuria/aquamirae/common/entities/GoldenMoth.class
+com/obscuria/aquamirae/common/entities/Maw.class
+com/obscuria/aquamirae/common/entities/MazeMother$1.class
+com/obscuria/aquamirae/common/entities/MazeMother$2.class
+com/obscuria/aquamirae/common/entities/MazeMother.class
+com/obscuria/aquamirae/common/entities/PillagersPatrol.class
+com/obscuria/aquamirae/common/entities/ShipGraveyardEntity.class
+com/obscuria/aquamirae/common/entities/Spinefish.class
+com/obscuria/aquamirae/common/entities/TorturedSoul$1.class
+com/obscuria/aquamirae/common/entities/TorturedSoul.class
+com/obscuria/aquamirae/common/entities/goals/CustomMeleeAttackGoal.class
+com/obscuria/aquamirae/common/entities/package-info.class
+com/obscuria/aquamirae/common/entities/projectiles/MazeRose.class
+com/obscuria/aquamirae/common/entities/projectiles/PoisonedChakra.class
+com/obscuria/aquamirae/common/items/AquamiraeTiers$1.class
+com/obscuria/aquamirae/common/items/AquamiraeTiers$10.class
+com/obscuria/aquamirae/common/items/AquamiraeTiers$11.class
+com/obscuria/aquamirae/common/items/AquamiraeTiers$12.class
+com/obscuria/aquamirae/common/items/AquamiraeTiers$13.class
+com/obscuria/aquamirae/common/items/AquamiraeTiers$14.class
+com/obscuria/aquamirae/common/items/AquamiraeTiers$15.class
+com/obscuria/aquamirae/common/items/AquamiraeTiers$2.class
+com/obscuria/aquamirae/common/items/AquamiraeTiers$3.class
+com/obscuria/aquamirae/common/items/AquamiraeTiers$4.class
+com/obscuria/aquamirae/common/items/AquamiraeTiers$5.class
+com/obscuria/aquamirae/common/items/AquamiraeTiers$6.class
+com/obscuria/aquamirae/common/items/AquamiraeTiers$7.class
+com/obscuria/aquamirae/common/items/AquamiraeTiers$8.class
+com/obscuria/aquamirae/common/items/AquamiraeTiers$9.class
+com/obscuria/aquamirae/common/items/AquamiraeTiers.class
+com/obscuria/aquamirae/common/items/DeadSeaScrollItem.class
+com/obscuria/aquamirae/common/items/FoodItem.class
+com/obscuria/aquamirae/common/items/Logbook.class
+com/obscuria/aquamirae/common/items/LuminescentBubbleItem.class
+com/obscuria/aquamirae/common/items/OxygeliumItem.class
+com/obscuria/aquamirae/common/items/PiratePouchItem.class
+com/obscuria/aquamirae/common/items/RuneOfTheStormItem.class
+com/obscuria/aquamirae/common/items/SharpBonesItem.class
+com/obscuria/aquamirae/common/items/ShellHornItem$1.class
+com/obscuria/aquamirae/common/items/ShellHornItem.class
+com/obscuria/aquamirae/common/items/ShipGraveyardEchoItem.class
+com/obscuria/aquamirae/common/items/TreasurePouchItem.class
+com/obscuria/aquamirae/common/items/WisteriaNiveisItem.class
+com/obscuria/aquamirae/common/items/armor/AbyssalArmorExtraItem$Tiara$1.class
+com/obscuria/aquamirae/common/items/armor/AbyssalArmorExtraItem$Tiara.class
+com/obscuria/aquamirae/common/items/armor/AbyssalArmorExtraItem.class
+com/obscuria/aquamirae/common/items/armor/AbyssalArmorItem$Boots$1.class
+com/obscuria/aquamirae/common/items/armor/AbyssalArmorItem$Boots.class
+com/obscuria/aquamirae/common/items/armor/AbyssalArmorItem$Brigantine$1.class
+com/obscuria/aquamirae/common/items/armor/AbyssalArmorItem$Brigantine.class
+com/obscuria/aquamirae/common/items/armor/AbyssalArmorItem$Heaume$1.class
+com/obscuria/aquamirae/common/items/armor/AbyssalArmorItem$Heaume.class
+com/obscuria/aquamirae/common/items/armor/AbyssalArmorItem$Leggings$1.class
+com/obscuria/aquamirae/common/items/armor/AbyssalArmorItem$Leggings.class
+com/obscuria/aquamirae/common/items/armor/AbyssalArmorItem.class
+com/obscuria/aquamirae/common/items/armor/TerribleArmorItem$Boots$1.class
+com/obscuria/aquamirae/common/items/armor/TerribleArmorItem$Boots.class
+com/obscuria/aquamirae/common/items/armor/TerribleArmorItem$Chestplate$1.class
+com/obscuria/aquamirae/common/items/armor/TerribleArmorItem$Chestplate.class
+com/obscuria/aquamirae/common/items/armor/TerribleArmorItem$Helmet$1.class
+com/obscuria/aquamirae/common/items/armor/TerribleArmorItem$Helmet.class
+com/obscuria/aquamirae/common/items/armor/TerribleArmorItem$Leggings$1.class
+com/obscuria/aquamirae/common/items/armor/TerribleArmorItem$Leggings.class
+com/obscuria/aquamirae/common/items/armor/TerribleArmorItem.class
+com/obscuria/aquamirae/common/items/armor/ThreeBoltArmorItem$Boots$1.class
+com/obscuria/aquamirae/common/items/armor/ThreeBoltArmorItem$Boots.class
+com/obscuria/aquamirae/common/items/armor/ThreeBoltArmorItem$Chestplate$1.class
+com/obscuria/aquamirae/common/items/armor/ThreeBoltArmorItem$Chestplate.class
+com/obscuria/aquamirae/common/items/armor/ThreeBoltArmorItem$Helmet$1.class
+com/obscuria/aquamirae/common/items/armor/ThreeBoltArmorItem$Helmet.class
+com/obscuria/aquamirae/common/items/armor/ThreeBoltArmorItem$Leggings$1.class
+com/obscuria/aquamirae/common/items/armor/ThreeBoltArmorItem$Leggings.class
+com/obscuria/aquamirae/common/items/armor/ThreeBoltArmorItem.class
+com/obscuria/aquamirae/common/items/weapon/CoralLanceItem.class
+com/obscuria/aquamirae/common/items/weapon/DaggerOfGreedItem.class
+com/obscuria/aquamirae/common/items/weapon/DividerItem.class
+com/obscuria/aquamirae/common/items/weapon/FinCutterItem.class
+com/obscuria/aquamirae/common/items/weapon/MazeRoseItem.class
+com/obscuria/aquamirae/common/items/weapon/PoisonedBladeItem.class
+com/obscuria/aquamirae/common/items/weapon/PoisonedChakraItem.class
+com/obscuria/aquamirae/common/items/weapon/RemnantsSaberItem.class
+com/obscuria/aquamirae/common/items/weapon/SweetLanceItem.class
+com/obscuria/aquamirae/common/items/weapon/TerribleSwordItem.class
+com/obscuria/aquamirae/common/items/weapon/WhisperOfTheAbyssItem.class
+com/obscuria/aquamirae/common/recipes/LongPoisonImmunityBrewingRecipe.class
+com/obscuria/aquamirae/common/recipes/PoisonImmunityBrewingRecipe.class
+com/obscuria/aquamirae/common/recipes/PotionOfTenacityRecipe.class
+com/obscuria/aquamirae/common/recipes/RuneSmithingRecipe$Serializer.class
+com/obscuria/aquamirae/common/recipes/RuneSmithingRecipe.class
+com/obscuria/aquamirae/common/recipes/SpectralPotionRecipe.class
+com/obscuria/aquamirae/common/worldgen/feature/CampFeature.class
+com/obscuria/aquamirae/common/worldgen/feature/CrackedIceFeature.class
+com/obscuria/aquamirae/common/worldgen/feature/MonolithFeature.class
+com/obscuria/aquamirae/common/worldgen/feature/OxygeliumFeature.class
+com/obscuria/aquamirae/common/worldgen/feature/WallsFeature.class
+com/obscuria/aquamirae/common/worldgen/feature/WisteriaFeature.class
+com/obscuria/aquamirae/common/worldgen/feature/WisteriaNiveisFeature.class
+com/obscuria/aquamirae/common/worldgen/feature/config/CampConfiguration.class
+com/obscuria/aquamirae/common/worldgen/feature/config/CrackedIceConfiguration.class
+com/obscuria/aquamirae/common/worldgen/feature/config/MonolithConfiguration.class
+com/obscuria/aquamirae/common/worldgen/feature/config/WallsConfiguration.class
+com/obscuria/aquamirae/common/worldgen/feature/placement/ChunkSampledBiomeFilter.class
+com/obscuria/aquamirae/common/worldgen/noise/FastNoiseLite$1.class
+com/obscuria/aquamirae/common/worldgen/noise/FastNoiseLite$CellularDistanceFunction.class
+com/obscuria/aquamirae/common/worldgen/noise/FastNoiseLite$CellularReturnType.class
+com/obscuria/aquamirae/common/worldgen/noise/FastNoiseLite$DomainWarpType.class
+com/obscuria/aquamirae/common/worldgen/noise/FastNoiseLite$FractalType.class
+com/obscuria/aquamirae/common/worldgen/noise/FastNoiseLite$NoiseType.class
+com/obscuria/aquamirae/common/worldgen/noise/FastNoiseLite$RotationType3D.class
+com/obscuria/aquamirae/common/worldgen/noise/FastNoiseLite$TransformType3D.class
+com/obscuria/aquamirae/common/worldgen/noise/FastNoiseLite$Vector2.class
+com/obscuria/aquamirae/common/worldgen/noise/FastNoiseLite$Vector3.class
+com/obscuria/aquamirae/common/worldgen/noise/FastNoiseLite.class
+com/obscuria/aquamirae/common/worldgen/noise/NoiseLayer.class
+com/obscuria/aquamirae/common/worldgen/noise/PackedNoise$CellularDistanceFunction.class
+com/obscuria/aquamirae/common/worldgen/noise/PackedNoise$CellularReturnType.class
+com/obscuria/aquamirae/common/worldgen/noise/PackedNoise$DomainWarpType.class
+com/obscuria/aquamirae/common/worldgen/noise/PackedNoise$FractalType.class
+com/obscuria/aquamirae/common/worldgen/noise/PackedNoise$NoiseEnum.class
+com/obscuria/aquamirae/common/worldgen/noise/PackedNoise$NoiseTemplate.class
+com/obscuria/aquamirae/common/worldgen/noise/PackedNoise$NoiseType.class
+com/obscuria/aquamirae/common/worldgen/noise/PackedNoise$RotationType3D.class
+com/obscuria/aquamirae/common/worldgen/noise/PackedNoise.class
+com/obscuria/aquamirae/common/worldgen/structure/LogbookProcessor.class
+com/obscuria/aquamirae/common/worldgen/structure/package-info.class
+com/obscuria/aquamirae/compat/JEIAquamiraePlugin$SimpleBrewingRecipe.class
+com/obscuria/aquamirae/compat/JEIAquamiraePlugin.class
+com/obscuria/aquamirae/mixin/MixinBiome.class
+com/obscuria/aquamirae/mixin/MixinStructureTemplate.class
+com/obscuria/aquamirae/mixin/MixinWrittenBookItem.class
+com/obscuria/aquamirae/network/ScrollMessage.class
+com/obscuria/aquamirae/package-info.class
+com/obscuria/aquamirae/registry/AquamiraeBlocks.class
+com/obscuria/aquamirae/registry/AquamiraeCreativeTab.class
+com/obscuria/aquamirae/registry/AquamiraeEntities.class
+com/obscuria/aquamirae/registry/AquamiraeFeatures.class
+com/obscuria/aquamirae/registry/AquamiraeItems.class
+com/obscuria/aquamirae/registry/AquamiraeMobEffects.class
+com/obscuria/aquamirae/registry/AquamiraeParticleTypes.class
+com/obscuria/aquamirae/registry/AquamiraeParticles.class
+com/obscuria/aquamirae/registry/AquamiraePlacementModifiers.class
+com/obscuria/aquamirae/registry/AquamiraePotions.class
+com/obscuria/aquamirae/registry/AquamiraeRecipes.class
+com/obscuria/aquamirae/registry/AquamiraeRegistries$Keys.class
+com/obscuria/aquamirae/registry/AquamiraeRegistries.class
+com/obscuria/aquamirae/registry/AquamiraeSounds.class
+com/obscuria/aquamirae/registry/AquamiraeStructureProcessors.class
+== data files
+data/aquamirae/advancements/adventure/abyssal_armor.json
+data/aquamirae/advancements/adventure/catch_golden_moth.json
+data/aquamirae/advancements/adventure/consume_poseidons_breakfast.json
+data/aquamirae/advancements/adventure/consume_sea_stew.json
+data/aquamirae/advancements/adventure/find_ice_maze.json
+data/aquamirae/advancements/adventure/obtain_anglers_fang.json
+data/aquamirae/advancements/adventure/obtain_dagger_of_greed.json
+data/aquamirae/advancements/adventure/obtain_esca.json
+data/aquamirae/advancements/adventure/obtain_fin.json
+data/aquamirae/advancements/adventure/obtain_frozen_key.json
+data/aquamirae/advancements/adventure/obtain_rune_of_the_storm.json
+data/aquamirae/advancements/adventure/obtain_shell_horn.json
+data/aquamirae/advancements/adventure/root.json
+data/aquamirae/advancements/adventure/terrible_armor.json
+data/aquamirae/advancements/adventure/three_bolt_armor.json
+data/aquamirae/advancements/recipes/abyssal_amethyst.json
+data/aquamirae/advancements/recipes/anglers_fang.json
+data/aquamirae/advancements/recipes/astral_dust.json
+data/aquamirae/advancements/recipes/elodea.json
+data/aquamirae/advancements/recipes/esca.json
+data/aquamirae/advancements/recipes/fin.json
+data/aquamirae/advancements/recipes/oxygelium.json
+data/aquamirae/advancements/recipes/oxygen_tank.json
+data/aquamirae/advancements/recipes/pirate_pouch.json
+data/aquamirae/advancements/recipes/remnants_saber.json
+data/aquamirae/advancements/recipes/sea_stew.json
+data/aquamirae/advancements/recipes/sharp_bones.json
+data/aquamirae/advancements/recipes/ship_graveyard_echo.json
+data/aquamirae/advancements/recipes/spinefish.json
+data/aquamirae/advancements/recipes/three_bolt_helmet.json
+data/aquamirae/advancements/recipes/wisteria_niveis.json
+data/aquamirae/aquamirae/noise/cage.json
+data/aquamirae/aquamirae/noise/cage_spread.json
+data/aquamirae/aquamirae/noise/ice_carver.json
+data/aquamirae/aquamirae/noise/walls.json
+data/aquamirae/damage_type/crystallization.json
+data/aquamirae/forge/biome_modifier/add_spawns.json
+data/aquamirae/forge/biome_modifier/remove_spawns.json
+data/aquamirae/forge/biome_modifier/surface_camp.json
+data/aquamirae/forge/biome_modifier/surface_cracked_ice.json
+data/aquamirae/forge/biome_modifier/surface_walls.json
+data/aquamirae/forge/biome_modifier/surface_wisteria_niveis.json
+data/aquamirae/forge/biome_modifier/underwater_kelp.json
+data/aquamirae/forge/biome_modifier/underwater_oxygelium.json
+data/aquamirae/forge/biome_modifier/underwater_seagrass_short.json
+data/aquamirae/forge/biome_modifier/underwater_seagrass_tall.json
+data/aquamirae/loot_tables/blocks/wisteria_niveis.json
+data/aquamirae/loot_tables/chests/frozen_chest.json
+data/aquamirae/loot_tables/chests/maze_camp_chest.json
+data/aquamirae/loot_tables/chests/maze_common_chest.json
+data/aquamirae/loot_tables/chests/ship_1.json
+data/aquamirae/loot_tables/chests/ship_2.json
+data/aquamirae/loot_tables/entities/abyssal_scyphoid.json
+data/aquamirae/loot_tables/entities/anglerfish.json
+data/aquamirae/loot_tables/entities/captain_cornelia.json
+data/aquamirae/loot_tables/entities/eel.json
+data/aquamirae/loot_tables/entities/golden_moth.json
+data/aquamirae/loot_tables/entities/maw.json
+data/aquamirae/loot_tables/entities/maw_random_item.json
+data/aquamirae/loot_tables/entities/maze_captain.json
+data/aquamirae/loot_tables/entities/maze_mother.json
+data/aquamirae/loot_tables/entities/maze_pillager.json
+data/aquamirae/loot_tables/entities/maze_vindicator.json
+data/aquamirae/loot_tables/entities/spinefish.json
+data/aquamirae/loot_tables/entities/tortured_soul.json
+data/aquamirae/loot_tables/gameplay/treasure_pouch.json
+data/aquamirae/recipes/abyssal_amethyst.json
+data/aquamirae/recipes/abyssal_boots.json
+data/aquamirae/recipes/abyssal_brigantine.json
+data/aquamirae/recipes/abyssal_heaume.json
+data/aquamirae/recipes/abyssal_leggings.json
+data/aquamirae/recipes/abyssal_tiara.json
+data/aquamirae/recipes/bone_meal_from_anglers_fang.json
+data/aquamirae/recipes/bone_meal_from_remnants_saber.json
+data/aquamirae/recipes/bone_meal_from_sharp_bones.json
+data/aquamirae/recipes/cooked_spinefish.json
+data/aquamirae/recipes/cooked_spinefish_from_campfire.json
+data/aquamirae/recipes/cooked_spinefish_from_smoking.json
+data/aquamirae/recipes/cyan_dye_from_elodea.json
+data/aquamirae/recipes/divider.json
+data/aquamirae/recipes/fin_cutter.json
+data/aquamirae/recipes/green_dye_from_wisteria.json
+data/aquamirae/recipes/luminescent_bubble.json
+data/aquamirae/recipes/luminescent_lamp.json
+data/aquamirae/recipes/maze_rose.json
+data/aquamirae/recipes/oxygen_tank.json
+data/aquamirae/recipes/poisoned_blade.json
+data/aquamirae/recipes/poisoned_chakra.json
+data/aquamirae/recipes/poseidons_breakfast.json
+data/aquamirae/recipes/remnants_saber.json
+data/aquamirae/recipes/rune_smithing.json
+data/aquamirae/recipes/sea_casserole.json
+data/aquamirae/recipes/sea_stew.json
+data/aquamirae/recipes/stick_from_oxygelium.json
+data/aquamirae/recipes/terrible_boots.json
+data/aquamirae/recipes/terrible_chestplate.json
+data/aquamirae/recipes/terrible_helmet.json
+data/aquamirae/recipes/terrible_leggings.json
+data/aquamirae/recipes/terrible_sword.json
+data/aquamirae/recipes/three_bolt_boots.json
+data/aquamirae/recipes/three_bolt_leggings.json
+data/aquamirae/recipes/three_bolt_suit.json
+data/aquamirae/recipes/treasure_pouch.json
+data/aquamirae/recipes/whisper_of_the_abyss.json
+data/aquamirae/structures/blank.nbt
+data/aquamirae/structures/camp.nbt
+data/aquamirae/structures/chest.nbt
+data/aquamirae/structures/lore/outpost.nbt
+data/aquamirae/structures/lore/shelter/main.nbt
+data/aquamirae/structures/lore/shelter/tunnel_bottom.nbt
+data/aquamirae/structures/lore/shelter/tunnel_top.nbt
+data/aquamirae/structures/lore/ship.nbt
+data/aquamirae/structures/stone.nbt
+data/aquamirae/structures/surface/arch.nbt
+data/aquamirae/structures/surface/spiral.nbt
+data/aquamirae/structures/tower.nbt
+data/aquamirae/tags/blocks/eel_move.json
+data/aquamirae/tags/blocks/maze_mother_destroy.json
+data/aquamirae/tags/blocks/scroll_destroy.json
+data/aquamirae/tags/entity_types/removeable.json
+== bundled config files
+./META-INF/mods.toml
+== config classes (settings: key · default · comment)
+######## com/obscuria/aquamirae/AquamiraeConfig.java
+140:            BUILDER.push("General");
+141:            notifications = BUILDER.worldRestart().define("chatNotifications", true);
+142:            BUILDER.pop();
+143:            BUILDER.push("Mobs");
+144:            BUILDER.push("GhostOfCaptainCornelia");
+145:            corneliaMovementSpeed = BUILDER.worldRestart().defineInRange("movementSpeed", 0.2, 0.0, 10.0);
+146:            corneliaMaxHealth = BUILDER.worldRestart().defineInRange("maxHealth", 200.0, 1.0, 100000.0);
+147:            corneliaArmor = BUILDER.worldRestart().defineInRange("armor", 16.0, 0.0, 1000.0);
+148:            corneliaAttackDamage = BUILDER.worldRestart().defineInRange("attackDamage", 1.0, 1.0, 1000.0);
+149:            corneliaKnockbackResistance = BUILDER.worldRestart().defineInRange("knockbackResistance", 0.5, 0.0, 10.0);
+150:            corneliaAttackKnockback = BUILDER.worldRestart().defineInRange("attackKnockback", 2.0, 0.0, 10.0);
+151:            corneliaFollowRange = BUILDER.worldRestart().defineInRange("followRange", 128.0, 1.0, 256.0);
+152:            corneliaSpinAbility = BUILDER.worldRestart().define("pullAndSpinTargets", true);
+153:            corneliaRegenerationAbility = BUILDER.worldRestart().defineInRange("regenerationSkillUses", 2, 0, 1000);
+154:            BUILDER.pop();
+155:            BUILDER.push("Anglerfish");
+156:            anglerfishSwimSpeed = BUILDER.worldRestart().defineInRange("swimSpeed", 3.0, 0.0, 100.0);
+157:            anglerfishMaxHealth = BUILDER.worldRestart().defineInRange("maxHealth", 40.0, 1.0, 100000.0);
+158:            anglerfishArmor = BUILDER.worldRestart().defineInRange("armor", 2.0, 0.0, 1000.0);
+159:            anglerfishKnockbackResistance = BUILDER.worldRestart().defineInRange("knockbackResistance", 0.0, 0.0, 10.0);
+160:            anglerfishAttackDamage = BUILDER.worldRestart().defineInRange("attackDamage", 5.0, 1.0, 1000.0);
+161:            anglerfishAttackKnockback = BUILDER.worldRestart().defineInRange("attackKnockback", 1.0, 0.0, 10.0);
+162:            anglerfishFollowRange = BUILDER.worldRestart().defineInRange("followRange", 48.0, 1.0, 256.0);
+163:            BUILDER.pop();
+164:            BUILDER.push("Maw");
+165:            mawSpeed = BUILDER.worldRestart().defineInRange("movementSpeed", 0.2, 0.0, 10.0);
+166:            mawSwimSpeed = BUILDER.worldRestart().defineInRange("swimSpeed", 5.0, 0.0, 100.0);
+167:            mawMaxHealth = BUILDER.worldRestart().defineInRange("maxHealth", 20.0, 1.0, 100000.0);
+168:            mawArmor = BUILDER.worldRestart().defineInRange("armor", 0.0, 0.0, 1000.0);
+169:            mawKnockbackResistance = BUILDER.worldRestart().defineInRange("knockbackResistance", 0.0, 0.0, 10.0);
+170:            mawAttackDamage = BUILDER.worldRestart().defineInRange("attackDamage", 4.0, 1.0, 1000.0);
+171:            mawAttackKnockback = BUILDER.worldRestart().defineInRange("attackKnockback", 0.3, 0.0, 10.0);
+172:            mawFollowRange = BUILDER.worldRestart().defineInRange("followRange", 24.0, 1.0, 256.0);
+173:            BUILDER.pop();
+174:            BUILDER.push("TorturedSoul");
+175:            soulSpeed = BUILDER.worldRestart().defineInRange("movementSpeed", 0.2, 0.0, 10.0);
+176:            soulSwimSpeed = BUILDER.worldRestart().defineInRange("swimSpeed", 3.0, 0.0, 100.0);
+177:            soulMaxHealth = BUILDER.worldRestart().defineInRange("maxHealth", 30.0, 1.0, 100000.0);
+178:            soulArmor = BUILDER.worldRestart().defineInRange("armor", 4.0, 0.0, 1000.0);
+179:            soulKnockbackResistance = BUILDER.worldRestart().defineInRange("knockbackResistance", 0.0, 0.0, 10.0);
+180:            soulAttackDamage = BUILDER.worldRestart().defineInRange("attackDamage", 7.0, 1.0, 1000.0);
+181:            soulAttackKnockback = BUILDER.worldRestart().defineInRange("attackKnockback", 0.7, 0.0, 10.0);
+182:            soulFollowRange = BUILDER.worldRestart().defineInRange("followRange", 24.0, 1.0, 256.0);
+183:            BUILDER.pop();
+184:            BUILDER.push("MotherOfTheMaze");
+185:            motherSwimSpeed = BUILDER.worldRestart().defineInRange("swimSpeed", 3.0, 0.0, 100.0);
+186:            motherMaxHealth = BUILDER.worldRestart().defineInRange("maxHealth", 100.0, 1.0, 100000.0);
+187:            motherArmor = BUILDER.worldRestart().defineInRange("armor", 6.0, 0.0, 1000.0);
+188:            motherKnockbackResistance = BUILDER.worldRestart().defineInRange("knockbackResistance", 0.2, 0.0, 10.0);
+189:            motherAttackDamage = BUILDER.worldRestart().defineInRange("attackDamage", 5.0, 1.0, 1000.0);
+190:            motherAttackKnockback = BUILDER.worldRestart().defineInRange("attackKnockback", 0.5, 0.0, 10.0);
+191:            motherFollowRange = BUILDER.worldRestart().defineInRange("followRange", 128.0, 1.0, 256.0);
+192:            BUILDER.pop();
+193:            BUILDER.push("Eel");
+194:            eelMaxHealth = BUILDER.worldRestart().defineInRange("maxHealth", 180.0, 1.0, 100000.0);
+195:            eelArmor = BUILDER.worldRestart().defineInRange("armor", 20.0, 0.0, 1000.0);
+196:            eelAttackDamage = BUILDER.worldRestart().defineInRange("attackDamage", 8.0, 1.0, 1000.0);
+197:            eelAttackKnockback = BUILDER.worldRestart().defineInRange("attackKnockback", 2.0, 0.0, 10.0);
+198:            eelFollowRange = BUILDER.worldRestart().defineInRange("followRange", 32.0, 1.0, 256.0);
+199:            BUILDER.pop();
+200:            BUILDER.pop();
+216:            BUILDER.push("General");
+217:            overlay = BUILDER.worldRestart().define("renderThreeBoltHelmetOverlay", true);
+218:            stylizedBossbar = BUILDER.worldRestart().define("stylizedBossbar", true);
+219:            BUILDER.pop();
+220:            BUILDER.push("IceMazeAmbient");
+221:            particles = BUILDER.worldRestart().define("spawnParticles", true);
+222:            ambientSounds = BUILDER.worldRestart().define("playAmbientSounds", true);
+223:            biomeMusic = BUILDER.worldRestart().define("playBiomeMusic", true);
+224:            bossMusic = BUILDER.worldRestart().define("playCorneliaMusic", true);
+225:            BUILDER.pop();
+== attributes
+com/obscuria/aquamirae/common/entities/Anglerfish.java:297:        return Mob.m_21552_().m_22268_((Attribute)ForgeMod.SWIM_SPEED.get(), 3.0).m_22268_(Attributes.f_22276_, 40.0).m_22268_(Attributes.f_22284_, 2.0).m_22268_(Attributes.f_22281_, 5.0).m_22268_(Attributes.f_22277_, 48.0).m_22268_(Attributes.f_22278_, 0.0).m_22268_(Attributes.f_22282_, 1.0);
+com/obscuria/aquamirae/common/entities/MazeMother.java:279:        return Mob.m_21552_().m_22268_((Attribute)ForgeMod.SWIM_SPEED.get(), 3.0).m_22268_(Attributes.f_22276_, 100.0).m_22268_(Attributes.f_22284_, 6.0).m_22268_(Attributes.f_22281_, 5.0).m_22268_(Attributes.f_22277_, 128.0).m_22268_(Attributes.f_22278_, 0.2).m_22268_(Attributes.f_22282_, 0.5);
+com/obscuria/aquamirae/common/entities/GoldenMoth.java:195:        return Mob.m_21552_().m_22268_(Attributes.f_22280_, 0.4).m_22268_(Attributes.f_22279_, 0.4).m_22268_(Attributes.f_22276_, 3.0);
+com/obscuria/aquamirae/common/entities/Eel.java:377:        return Mob.m_21552_().m_22268_(Attributes.f_22279_, 0.0).m_22268_(Attributes.f_22276_, 180.0).m_22268_(Attributes.f_22284_, 20.0).m_22268_(Attributes.f_22281_, 8.0).m_22268_(Attributes.f_22277_, 32.0).m_22268_(Attributes.f_22282_, 2.0).m_22268_(Attributes.f_22278_, 100.0);
+com/obscuria/aquamirae/common/entities/CaptainCornelia.java:574:        return Mob.m_21552_().m_22268_((Attribute)ForgeMod.STEP_HEIGHT_ADDITION.get(), 1.1).m_22268_(Attributes.f_22279_, 0.2).m_22268_(Attributes.f_22276_, 200.0).m_22268_(Attributes.f_22284_, 16.0).m_22268_(Attributes.f_22281_, 1.0).m_22268_(Attributes.f_22277_, 128.0).m_22268_(Attributes.f_22278_, 0.5).m_22268_(Attributes.f_22282_,
+com/obscuria/aquamirae/common/entities/TorturedSoul.java:230:        return Mob.m_21552_().m_22268_((Attribute)ForgeMod.SWIM_SPEED.get(), 3.0).m_22268_(Attributes.f_22279_, 0.2).m_22268_(Attributes.f_22276_, 30.0).m_22268_(Attributes.f_22284_, 4.0).m_22268_(Attributes.f_22281_, 7.0).m_22268_(Attributes.f_22277_, 24.0).m_22268_(Attributes.f_22282_, 0.7).m_22268_(Attributes.f_22278_, 0.0);
+com/obscuria/aquamirae/common/entities/Maw.java:257:        return Mob.m_21552_().m_22268_((Attribute)ForgeMod.SWIM_SPEED.get(), 5.0).m_22268_(Attributes.f_22279_, 0.2).m_22268_(Attributes.f_22276_, 20.0).m_22268_(Attributes.f_22284_, 0.0).m_22268_(Attributes.f_22281_, 4.0).m_22268_(Attributes.f_22277_, 24.0).m_22268_(Attributes.f_22282_, 0.3).m_22268_(Attributes.f_22278_, 0.0);
+== damage · heal · invulnerability lines (no client classes)
+com/obscuria/aquamirae/common/effects/CrystallizationMobEffect.java:49:        entity.m_6469_(new DamageSource((Holder)type), 999999.0f);
+com/obscuria/aquamirae/common/effects/HealthDecreaseMobEffect.java:46:        if (entity.m_21223_() > entity.m_21233_()) {
+com/obscuria/aquamirae/common/effects/HealthDecreaseMobEffect.java:47:            entity.m_21153_(entity.m_21233_());
+com/obscuria/aquamirae/common/items/weapon/TerribleSwordItem.java:50:            entity.m_6469_(entity.m_269291_().m_269254_(), (float)((Integer)values.get(0)).intValue());
+com/obscuria/aquamirae/common/items/SharpBonesItem.java:36:        entity.m_6469_(entity.m_269291_().m_269064_(), 1.0f);
+com/obscuria/aquamirae/common/entities/AbyssalScyphoid.java:112:        if (super.m_6469_(source, damage)) {
+com/obscuria/aquamirae/common/entities/MazeMother.java:200:        return super.m_6469_(source, amount);
+com/obscuria/aquamirae/common/entities/GoldenMoth.java:133:        return super.m_6469_(source, amount);
+com/obscuria/aquamirae/common/entities/Eel.java:237:                        this.m_5634_((hp - target.m_21223_()) * 2.0f);
+com/obscuria/aquamirae/common/entities/Eel.java:368:        return super.m_6469_(source, amount);
+com/obscuria/aquamirae/common/entities/CaptainCornelia.java:250:        if ((double)this.m_21223_() < (double)this.m_21233_() * 0.25 && (Integer)this.m_20088_().m_135370_(REGENERATION) > 0 && !this.m_21023_(MobEffects.f_19620_)) {
+com/obscuria/aquamirae/common/entities/CaptainCornelia.java:254:            this.m_5634_(0.5f);
+com/obscuria/aquamirae/common/entities/CaptainCornelia.java:308:            this.m_5634_(1.0f);
+com/obscuria/aquamirae/common/entities/CaptainCornelia.java:319:                    if (entity.m_21233_() <= 100.0f) {
+com/obscuria/aquamirae/common/entities/CaptainCornelia.java:398:            this.add(weapons, heal, (int)(this.m_21233_() - this.m_21233_() / 5.0f) + (this.m_21223_() <= 20.0f ? 1000 : 0));
+com/obscuria/aquamirae/common/entities/CaptainCornelia.java:451:                this.m_5634_(Math.min(30.0f, living.m_21233_() * 0.4f));
+com/obscuria/aquamirae/common/entities/CaptainCornelia.java:459:        boolean hurt = entity.m_6469_(source, amount);
+com/obscuria/aquamirae/common/entities/CaptainCornelia.java:534:        return super.m_6469_(source, amount);
+com/obscuria/aquamirae/common/entities/CaptainCornelia.java:570:        this.bossInfo.m_142711_(this.m_21223_() / this.m_21233_());
+com/obscuria/aquamirae/common/entities/TorturedSoul.java:164:        return super.m_6469_(source, amount);
+com/obscuria/aquamirae/common/entities/Maw.java:199:        return super.m_6469_(source, amount);
+com/obscuria/aquamirae/Aquamirae.java:236:            entity.m_21153_(entity.m_21233_());
+com/obscuria/aquamirae/Aquamirae.java:311:            int emptyHP = (int)Math.floor((source.m_21233_() - source.m_21223_()) / 2.0f);
+com/obscuria/aquamirae/Aquamirae.java:362:        entity.m_21153_(entity.m_21233_());

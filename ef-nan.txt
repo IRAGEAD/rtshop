@@ -1,0 +1,521 @@
+== packcache/epic-fight-20.14.17-mc1.20.1-forge.jar
+######## AnimationClip
+  public static final yesman.epicfight.api.animation.AnimationClip EMPTY_CLIP;
+  protected java.util.Map<java.lang.String, yesman.epicfight.api.animation.TransformSheet> jointTransforms;
+  protected float clipTime;
+  protected float[] bakedTimes;
+  public yesman.epicfight.api.animation.AnimationClip();
+        line 13: 0
+        line 16: 4
+  public void addJointTransform(java.lang.String, yesman.epicfight.api.animation.TransformSheet);
+        line 23: 0
+        line 24: 12
+        line 25: 17
+  public boolean hasJointTransform(java.lang.String);
+        line 28: 0
+  public void bakeKeyframes();
+        line 33: 0
+        line 35: 8
+        line 41: 28
+        line 42: 37
+        line 44: 46
+        line 48: 74
+        line 50: 83
+        line 54: 100
+        line 55: 106
+        line 56: 111
+  public void setBaked();
+        16: ifnull        62
+        38: if_icmpge     62
+        59: goto          32
+        line 60: 0
+        line 62: 15
+        line 63: 19
+        line 65: 30
+        line 66: 41
+        line 65: 56
+        line 69: 62
+  public yesman.epicfight.api.animation.TransformSheet getJointTransform(java.lang.String);
+        line 72: 0
+  public final yesman.epicfight.api.animation.Pose getPoseInTime(float);
+        10: fcmpg
+        11: ifge          21
+        25: ifnull        255
+        33: ifle          255
+        52: if_icmple     142
+        73: fcmpg
+        74: ifgt          103
+        87: fcmpl
+        88: ifle          103
+       100: goto          142
+       111: fcmpl
+       112: ifle          122
+       119: goto          139
+       132: fcmpg
+       133: ifgt          139
+       139: goto          47
+       209: ifeq          252
+       249: goto          202
+       252: goto          317
+       276: ifeq          317
+       314: goto          270
+        line 76: 0
+        line 78: 8
+        line 79: 14
+        line 82: 21
+        line 84: 36
+        line 86: 47
+        line 87: 55
+        line 89: 65
+        line 90: 91
+        line 91: 94
+        line 92: 100
+        line 94: 103
+        line 95: 115
+        line 96: 122
+        line 97: 136
+        line 100: 139
+        line 102: 142
+        line 103: 172
+        line 105: 186
+        line 106: 224
+        line 107: 249
+        line 108: 252
+        line 109: 255
+        line 110: 290
+        line 111: 314
+        line 114: 317
+  public java.util.Map<java.lang.String, yesman.epicfight.api.animation.TransformSheet> getJointTransforms();
+         4: invokestatic  #231                // Method java/util/Collections.unmodifiableMap:(Ljava/util/Map;)Ljava/util/Map;
+        line 119: 0
+  public void reset();
+        line 123: 0
+        line 124: 9
+        line 125: 14
+  public void setClipTime(float);
+        line 128: 0
+        line 129: 5
+  public float getClipTime();
+        line 132: 0
+  private static void lambda$bakeKeyframes$3(java.util.Map, float[], java.lang.String, yesman.epicfight.api.animation.TransformSheet);
+        line 51: 0
+        line 52: 13
+  private static void lambda$bakeKeyframes$2(float[], org.apache.commons.lang3.mutable.MutableInt, java.lang.Float);
+        line 45: 0
+        line 46: 11
+  private static void lambda$bakeKeyframes$1(java.util.Set, yesman.epicfight.api.animation.TransformSheet);
+        line 36: 0
+        line 39: 10
+  private static void lambda$bakeKeyframes$0(java.util.Set, java.lang.Integer, yesman.epicfight.api.animation.Keyframe);
+        line 37: 0
+        line 38: 14
+  static {};
+        line 14: 0
+######## TransformSheet
+  public static final yesman.epicfight.api.animation.TransformSheet EMPTY_SHEET;
+  public static final java.util.function.Function<net.minecraft.world.phys.Vec3, yesman.epicfight.api.animation.TransformSheet> EMPTY_SHEET_PROVIDER;
+  private yesman.epicfight.api.animation.Keyframe[] keyframes;
+  public yesman.epicfight.api.animation.TransformSheet();
+        line 25: 0
+        line 26: 8
+  public yesman.epicfight.api.animation.TransformSheet(int);
+        line 29: 0
+        line 30: 8
+  public yesman.epicfight.api.animation.TransformSheet(java.util.List<yesman.epicfight.api.animation.Keyframe>);
+        line 33: 0
+        line 34: 17
+  public yesman.epicfight.api.animation.TransformSheet(yesman.epicfight.api.animation.Keyframe[]);
+        line 36: 0
+        line 37: 4
+        line 38: 9
+  public yesman.epicfight.api.animation.JointTransform getStartTransform();
+        line 41: 0
+  public yesman.epicfight.api.animation.Keyframe[] getKeyframes();
+        line 45: 0
+  public yesman.epicfight.api.animation.TransformSheet copyAll();
+        line 49: 0
+  public yesman.epicfight.api.animation.TransformSheet copy(int, int);
+        16: if_icmpge     50
+        47: goto          13
+        line 53: 0
+        line 54: 4
+        line 56: 10
+        line 57: 19
+        line 58: 30
+        line 56: 44
+        line 61: 50
+  public yesman.epicfight.api.animation.TransformSheet readFrom(yesman.epicfight.api.animation.TransformSheet);
+        10: if_icmpeq     51
+        33: if_icmpge     51
+        48: goto          27
+        59: if_icmpge     83
+        80: goto          53
+        line 65: 0
+        line 66: 13
+        line 68: 25
+        line 69: 36
+        line 68: 45
+        line 73: 51
+        line 74: 62
+        line 73: 77
+        line 77: 83
+  public yesman.epicfight.api.animation.TransformSheet createInterpolated(float[]);
+        15: if_icmpge     47
+        44: goto          12
+        line 81: 0
+        line 83: 10
+        line 84: 18
+        line 83: 41
+        line 87: 47
+  public void forEach(java.util.function.BiConsumer<java.lang.Integer, yesman.epicfight.api.animation.Keyframe>);
+        line 94: 0
+        line 95: 11
+  public void forEach(java.util.function.BiConsumer<java.lang.Integer, yesman.epicfight.api.animation.Keyframe>, int, int);
+        16: if_icmpge     43
+        40: goto          13
+        line 98: 0
+        line 100: 10
+        line 101: 19
+        line 100: 37
+        line 103: 43
+  public yesman.epicfight.api.utils.math.Vec3f getInterpolatedTranslation(float);
+        10: if_acmpne     21
+        line 106: 0
+        line 108: 6
+        line 109: 13
+        line 112: 21
+        line 113: 59
+  public org.joml.Quaternionf getInterpolatedRotation(float);
+        10: if_acmpne     21
+        line 117: 0
+        line 119: 6
+        line 120: 13
+        line 123: 21
+        line 124: 59
+  public yesman.epicfight.api.animation.JointTransform getInterpolatedTransform(float);
+        line 128: 0
+  public yesman.epicfight.api.animation.JointTransform getInterpolatedTransform(yesman.epicfight.api.animation.TransformSheet$InterpolationInfo);
+         4: if_acmpne     11
+        line 132: 0
+        line 133: 7
+        line 136: 11
+        line 137: 43
+  public yesman.epicfight.api.animation.TransformSheet extend(yesman.epicfight.api.animation.TransformSheet);
+        27: if_icmpge     47
+        44: goto          20
+        57: if_icmpge     90
+        87: goto          54
+        line 141: 0
+        line 142: 12
+        line 144: 17
+        line 145: 30
+        line 144: 41
+        line 148: 47
+        line 149: 60
+        line 148: 84
+        line 152: 90
+        line 154: 95
+  public yesman.epicfight.api.animation.TransformSheet getFirstFrame();
+        line 158: 0
+        line 159: 7
+        line 160: 12
+        line 162: 28
+  public void correctAnimationByNewPosition(yesman.epicfight.api.utils.math.Vec3f, yesman.epicfight.api.utils.math.Vec3f, yesman.epicfight.api.utils.math.Vec3f, yesman.epicfight.api.utils.math.Vec3f);
+        91: if_icmpge     261
+       258: goto          87
+        line 166: 0
+        line 167: 6
+        line 168: 12
+        line 169: 22
+        line 170: 48
+        line 172: 75
+        line 173: 101
+        line 174: 126
+        line 175: 144
+        line 176: 163
+        line 177: 173
+        line 178: 192
+        line 179: 204
+        line 180: 225
+        line 181: 240
+        line 172: 255
+        line 183: 261
+          163      92    16 modifiedLine   Lyesman/epicfight/api/utils/math/Vec3f;
+            0     262     3 modifiedStart   Lyesman/epicfight/api/utils/math/Vec3f;
+            0     262     4 modifiedStartToEnd   Lyesman/epicfight/api/utils/math/Vec3f;
+  public yesman.epicfight.api.animation.TransformSheet getCorrectedModelCoord(yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch<?>, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3, int, int);
+       100: if_icmpge     167
+       164: goto          96
+        line 186: 0
+        line 187: 6
+        line 188: 17
+        line 189: 32
+        line 190: 45
+        line 191: 58
+        line 193: 79
+        line 195: 90
+        line 196: 103
+        line 197: 116
+        line 195: 161
+        line 200: 167
+  public yesman.epicfight.api.animation.TransformSheet extendsZCoord(float, int, int);
+        17: if_icmpge     84
+        81: goto          12
+        97: if_icmpge     132
+       129: goto          89
+        line 204: 0
+        line 205: 6
+        line 207: 9
+        line 208: 20
+        line 209: 30
+        line 210: 43
+        line 211: 58
+        line 212: 71
+        line 207: 78
+        line 215: 84
+        line 216: 100
+        line 217: 110
+        line 215: 126
+        line 220: 132
+  public yesman.epicfight.api.animation.TransformSheet transformToWorldCoordOriginAsDest(yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch<?>, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3, float, float, int, int);
+       117: if_icmpge     286
+       124: if_icmpgt     172
+       169: goto          280
+       183: fcmpl
+       184: ifne          191
+       188: goto          212
+       283: goto          111
+       293: if_icmple     336
+        line 236: 0
+        line 237: 11
+        line 238: 22
+        line 239: 35
+        line 240: 42
+        line 241: 49
+        line 242: 67
+        line 244: 75
+        line 252: 91
+        line 259: 108
+        line 260: 120
+        line 261: 127
+        line 263: 172
+        line 264: 214
+        line 265: 250
+        line 259: 280
+        line 269: 286
+        line 270: 296
+        line 272: 311
+        line 279: 328
+        line 282: 336
+  public yesman.epicfight.api.animation.TransformSheet$InterpolationInfo getInterpolationInfo(float);
+         5: ifne          12
+        14: fcmpg
+        15: ifge          36
+        50: if_icmple     149
+        73: fcmpg
+        74: ifgt          105
+        90: fcmpl
+        91: ifle          105
+       102: goto          149
+       116: fcmpl
+       117: ifle          126
+       123: goto          146
+       139: fcmpg
+       140: ifgt          146
+       146: goto          46
+       198: ifeq          205
+       202: goto          207
+        line 286: 0
+        line 287: 8
+        line 290: 12
+        line 291: 18
+        line 295: 36
+        line 297: 46
+        line 298: 53
+        line 300: 62
+        line 301: 94
+        line 302: 97
+        line 303: 102
+        line 305: 105
+        line 306: 120
+        line 307: 126
+        line 308: 143
+        line 311: 146
+        line 313: 149
+        line 314: 187
+  public float maxFrameTime();
+        17: if_icmpge     48
+        32: fcmpl
+        33: ifle          42
+        45: goto          14
+        line 318: 0
+        line 320: 3
+        line 321: 26
+        line 322: 36
+        line 320: 42
+        line 326: 48
+  public java.lang.String toString();
+        26: if_icmpge     68
+        51: if_icmpge     62
+        65: goto          22
+        line 331: 0
+        line 332: 8
+        line 334: 10
+        line 335: 35
+        line 337: 42
+        line 338: 54
+        line 334: 62
+        line 342: 68
+  private void lambda$transformToWorldCoordOriginAsDest$3(int, float, yesman.epicfight.api.animation.TransformSheet, java.lang.Integer, yesman.epicfight.api.animation.Keyframe);
+        line 273: 0
+        line 274: 24
+        line 275: 39
+        line 276: 56
+        line 277: 80
+  private static void lambda$transformToWorldCoordOriginAsDest$2(int, float, float, net.minecraft.world.phys.Vec3, java.lang.Integer, yesman.epicfight.api.animation.Keyframe);
+        line 253: 0
+        line 254: 28
+        line 255: 44
+        line 256: 61
+        line 257: 74
+  private void lambda$transformToWorldCoordOriginAsDest$1(float, float, net.minecraft.world.phys.Vec3, java.lang.Integer, yesman.epicfight.api.animation.Keyframe);
+        line 245: 0
+        line 246: 24
+        line 247: 39
+        line 248: 55
+        line 249: 72
+        line 250: 85
+  private static yesman.epicfight.api.animation.TransformSheet lambda$static$0(net.minecraft.world.phys.Vec3);
+        line 19: 0
+  static {};
+        line 17: 0
+        line 18: 37
+######## Keyframe
+  private float timeStamp;
+  private final yesman.epicfight.api.animation.JointTransform transform;
+  public yesman.epicfight.api.animation.Keyframe(float, yesman.epicfight.api.animation.JointTransform);
+        line 7: 0
+        line 8: 4
+        line 9: 9
+        line 10: 14
+  public yesman.epicfight.api.animation.Keyframe(yesman.epicfight.api.animation.Keyframe);
+        line 12: 0
+        line 13: 4
+        line 14: 11
+        line 15: 16
+  public void copyFrom(yesman.epicfight.api.animation.Keyframe);
+        line 18: 0
+        line 19: 8
+        line 20: 20
+  public float time();
+        line 23: 0
+  public void setTime(float);
+        line 27: 0
+        line 28: 5
+  public yesman.epicfight.api.animation.JointTransform transform();
+        line 31: 0
+  public java.lang.String toString();
+         8: ifnonnull     16
+        13: goto          23
+        line 35: 0
+  public static yesman.epicfight.api.animation.Keyframe empty();
+        line 39: 0
+######## types/ConcurrentLinkAnimation
+  protected yesman.epicfight.api.asset.AssetAccessor<? extends yesman.epicfight.api.animation.types.StaticAnimation> nextAnimation;
+  protected yesman.epicfight.api.asset.AssetAccessor<? extends yesman.epicfight.api.animation.types.DynamicAnimation> currentAnimation;
+  protected float startsAt;
+  public yesman.epicfight.api.animation.types.ConcurrentLinkAnimation();
+        line 24: 0
+        line 25: 4
+        line 26: 15
+  public void acceptFrom(yesman.epicfight.api.asset.AssetAccessor<? extends yesman.epicfight.api.animation.types.DynamicAnimation>, yesman.epicfight.api.asset.AssetAccessor<? extends yesman.epicfight.api.animation.types.StaticAnimation>, float);
+        line 29: 0
+        line 30: 5
+        line 31: 10
+        line 32: 15
+        line 33: 31
+  public void tick(yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch<?>);
+        line 37: 0
+        line 38: 17
+  public void end(yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch<?>, yesman.epicfight.api.asset.AssetAccessor<? extends yesman.epicfight.api.animation.types.DynamicAnimation>, boolean);
+         1: ifne          25
+        22: goto          56
+        30: fcmpl
+        31: ifle          56
+        48: invokevirtual #138                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+        line 42: 0
+        line 43: 4
+        line 45: 25
+        line 46: 34
+        line 51: 51
+        line 54: 56
+  public yesman.epicfight.api.animation.types.EntityState getState(yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch<?>, float);
+        line 58: 0
+  public <T> T getState(yesman.epicfight.api.animation.types.EntityState$StateFactor<T>, yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch<?>, float);
+        line 63: 0
+  public yesman.epicfight.api.animation.Pose getPoseByTime(yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch<?>, float, float);
+        25: frem
+        45: frem
+       137: ifnull        161
+       144: ifeq          161
+        line 68: 0
+        line 69: 8
+        line 70: 28
+        line 71: 48
+        line 72: 69
+        line 73: 90
+        line 75: 98
+        line 76: 109
+        line 78: 135
+        line 79: 147
+        line 86: 161
+  public void modifyPose(yesman.epicfight.api.animation.types.DynamicAnimation, yesman.epicfight.api.animation.Pose, yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch<?>, float, float);
+        19: invokevirtual #216                // Method yesman/epicfight/api/animation/types/StaticAnimation.modifyPose:(Lyesman/epicfight/api/animation/types/DynamicAnimation;Lyesman/epicfight/api/animation/Pose;Lyesman/epicfight/world/capabilities/entitypatch/LivingEntityPatch;FF)V
+        line 91: 0
+        line 92: 22
+  public float getPlaySpeed(yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch<?>, yesman.epicfight.api.animation.types.DynamicAnimation);
+        line 96: 0
+  public void setNextAnimation(yesman.epicfight.api.animation.AnimationManager$AnimationAccessor<? extends yesman.epicfight.api.animation.types.StaticAnimation>);
+        line 100: 0
+        line 101: 5
+  public java.util.Optional<yesman.epicfight.api.client.animation.property.JointMaskEntry> getJointMaskEntry(yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch<?>, boolean);
+        line 106: 0
+  public boolean isMainFrameAnimation();
+        line 111: 0
+  public boolean isReboundAnimation();
+        line 116: 0
+  public yesman.epicfight.api.asset.AssetAccessor<? extends yesman.epicfight.api.animation.types.StaticAnimation> getRealAnimation();
+        line 121: 0
+  public java.lang.String toString();
+        line 126: 0
+  public yesman.epicfight.api.animation.AnimationClip getAnimationClip();
+        line 131: 0
+  public boolean hasTransformFor(java.lang.String);
+        line 136: 0
+  public boolean isLinkAnimation();
+        line 141: 0
+  public yesman.epicfight.api.animation.types.ConcurrentLinkAnimation get();
+        line 146: 0
+  public net.minecraft.resources.ResourceLocation registryName();
+        line 151: 0
+  public boolean isPresent();
+        line 156: 0
+  public int id();
+        line 161: 0
+  public yesman.epicfight.api.animation.AnimationManager$AnimationAccessor<? extends yesman.epicfight.api.animation.types.DynamicAnimation> getAccessor();
+        line 166: 0
+  public boolean inRegistry();
+        line 171: 0
+  public java.lang.Object get();
+        line 18: 0
+  private boolean lambda$getPoseByTime$1(yesman.epicfight.api.client.animation.property.JointMaskEntry, yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch, java.util.Map$Entry);
+        28: if_acmpne     41
+        38: goto          48
+        line 80: 0
+        line 81: 1
+        line 82: 49
+        line 80: 57
+  private void lambda$end$0(yesman.epicfight.api.animation.AnimationPlayer);
+        line 47: 0
+        line 48: 8
+        line 49: 12

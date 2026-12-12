@@ -1,0 +1,354 @@
+== jar adorablehamsterpets-3.7.0-1.20.1+forge.jar
+== 1. 클래스 이름
+   net/dawson/adorablehamsterpets/block/entity/HamsterBedBlockEntity.class
+   net/dawson/adorablehamsterpets/client/event/AHPClientScreenEvents.class
+   net/dawson/adorablehamsterpets/command/HamsterSpawnCommandUtil$PermutationState.class
+   net/dawson/adorablehamsterpets/command/HamsterSpawnCommandUtil.class
+   net/dawson/adorablehamsterpets/config/AhpWorldGenConfig.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterAbstractItemInteractionGoal$1.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterAbstractItemInteractionGoal$State.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterAbstractItemInteractionGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterAttackWithOwnerGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterFleeGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterFollowOwnerGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterFollowParentGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterGoToBedAndSleepGoal$1.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterGoToBedAndSleepGoal$State.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterGoToBedAndSleepGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterHideAndSeekGoal$1.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterHideAndSeekGoal$State.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterHideAndSeekGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterInterHamsterTagGoal$1.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterInterHamsterTagGoal$State.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterInterHamsterTagGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterLookAroundGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterLookAtEntityGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterMateGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterMeleeAttackGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterMenaceTargetGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterPlayWithItemGoal$1.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterPlayWithItemGoal$SubState.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterPlayWithItemGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterRedstoneFeverBurstGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterRedstoneFeverCombatGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterRedstoneFeverTargetGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterRevengeGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterSitGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterSleepGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterSnackOnCropGoal$1.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterSnackOnCropGoal$State.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterSnackOnCropGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterSnackOnItemGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterSniffForOreGoal$1.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterSniffForOreGoal$SeekingState.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterSniffForOreGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterTagGoal$1.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterTagGoal$State.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterTagGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterTemptGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterTrackOwnerAttackerGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterWanderAroundFarGoal$1.class
+   net/dawson/adorablehamsterpets/entity/AI/HamsterWanderAroundFarGoal.class
+   net/dawson/adorablehamsterpets/entity/AI/RedstoneFeverBurstPolicy.class
+   net/dawson/adorablehamsterpets/entity/AI/navigation/HamsterNavigation.class
+   net/dawson/adorablehamsterpets/entity/ImplementedInventory.class
+   net/dawson/adorablehamsterpets/entity/ModEntities.class
+   net/dawson/adorablehamsterpets/entity/ShoulderLocation.class
+   net/dawson/adorablehamsterpets/entity/client/HamsterModel.class
+   net/dawson/adorablehamsterpets/entity/client/HamsterRenderer.class
+   net/dawson/adorablehamsterpets/entity/client/RedstoneFeverEyesRenderLayer.class
+   net/dawson/adorablehamsterpets/entity/client/feature/HamsterShoulderFeatureRenderer$1.class
+   net/dawson/adorablehamsterpets/entity/client/feature/HamsterShoulderFeatureRenderer.class
+   net/dawson/adorablehamsterpets/entity/client/feature/ShoulderAnimationState.class
+   net/dawson/adorablehamsterpets/entity/client/feature/ShoulderHamsterState$1.class
+   net/dawson/adorablehamsterpets/entity/client/feature/ShoulderHamsterState.class
+   net/dawson/adorablehamsterpets/entity/client/renderer/HamsterBlockHiderRenderer.class
+   net/dawson/adorablehamsterpets/entity/client/renderer/HamsterProjectileRenderer.class
+   net/dawson/adorablehamsterpets/entity/client/renderer/HamsterTreeSearcherRenderer.class
+   net/dawson/adorablehamsterpets/entity/client/renderer/ShoulderHamsterRenderer.class
+   net/dawson/adorablehamsterpets/entity/control/HamsterBodyControl.class
+   net/dawson/adorablehamsterpets/entity/custom/DanceStyle.class
+   net/dawson/adorablehamsterpets/entity/custom/HamsterAbstractHiddenEntity.class
+   net/dawson/adorablehamsterpets/entity/custom/HamsterBlockHiderEntity.class
+   net/dawson/adorablehamsterpets/entity/custom/HamsterEntity$AggressionState.class
+   net/dawson/adorablehamsterpets/entity/custom/HamsterEntity$ArmorRuntimeState.class
+   net/dawson/adorablehamsterpets/entity/custom/HamsterEntity$AutoEatState.class
+   net/dawson/adorablehamsterpets/entity/custom/HamsterEntity$CelebrationRuntimeState.class
+   net/dawson/adorablehamsterpets/entity/custom/HamsterEntity$DozingPhase.class
+   net/dawson/adorablehamsterpets/entity/custom/HamsterEntity$FeedingInteractionState.class
+   net/dawson/adorablehamsterpets/entity/custom/HamsterEntity$InventoryRuntimeState.class
+   net/dawson/adorablehamsterpets/entity/custom/HamsterEntity$RiderInputState.class
+   net/dawson/adorablehamsterpets/entity/custom/HamsterEntity$SleepRuntimeState.class
+   net/dawson/adorablehamsterpets/entity/custom/HamsterEntity$ThreeDimensionalLayoutState.class
+   net/dawson/adorablehamsterpets/entity/custom/HamsterEntity$ThumpSoundState.class
+   net/dawson/adorablehamsterpets/entity/custom/HamsterEntity$ZoomiesState.class
+   net/dawson/adorablehamsterpets/entity/custom/HamsterEntity.class
+   net/dawson/adorablehamsterpets/entity/custom/HamsterProjectileEntity.class
+   net/dawson/adorablehamsterpets/entity/custom/HamsterTreeSearcherEntity.class
+   net/dawson/adorablehamsterpets/entity/custom/RedstoneFeverState$ShiverSchedule.class
+   net/dawson/adorablehamsterpets/entity/custom/RedstoneFeverState$TransferData.class
+   net/dawson/adorablehamsterpets/entity/custom/RedstoneFeverState.class
+   net/dawson/adorablehamsterpets/entity/custom/animation/HamsterAnimationController$1.class
+   net/dawson/adorablehamsterpets/entity/custom/animation/HamsterAnimationController$AnimationState.class
+   net/dawson/adorablehamsterpets/entity/custom/animation/HamsterAnimationController.class
+   net/dawson/adorablehamsterpets/entity/custom/genetics/HamsterColorZone.class
+   net/dawson/adorablehamsterpets/entity/custom/genetics/HamsterGenome.class
+   net/dawson/adorablehamsterpets/entity/custom/genetics/HamsterPaletteManager.class
+   net/dawson/adorablehamsterpets/entity/custom/genetics/PaletteDefinition.class
+   net/dawson/adorablehamsterpets/entity/custom/genetics/TextureType.class
+   net/dawson/adorablehamsterpets/event/AHPCommonEvents.class
+   net/dawson/adorablehamsterpets/integration/jade/HamsterGeneticsComponentProvider.class
+   net/dawson/adorablehamsterpets/mixin/accessor/LivingEntityInvoker.class
+   net/dawson/adorablehamsterpets/mixin/client/HeldItemFeatureRendererMixin.class
+   net/dawson/adorablehamsterpets/mixin/client/LivingEntityRendererInvoker.class
+   net/dawson/adorablehamsterpets/mixin/client/LivingEntityRendererMixin.class
+   net/dawson/adorablehamsterpets/networking/ModPackets$AdjustGeneticsConfigC2SPacket.class
+   net/dawson/adorablehamsterpets/networking/ModPackets$SpawnBeddingParticlesS2CPacket.class
+   net/dawson/adorablehamsterpets/tag/ModBiomeTags.class
+   net/dawson/adorablehamsterpets/util/HamsterGeneticsAdvancementUtil.class
+   net/dawson/adorablehamsterpets/util/HamsterGeneticsUtil.class
+   net/dawson/adorablehamsterpets/world/ModSpawnPlacements.class
+   net/dawson/adorablehamsterpets/world/ModWorldGeneration.class
+   net/dawson/adorablehamsterpets/world/forge/ConfigurableFeatureModifier.class
+   net/dawson/adorablehamsterpets/world/forge/ConfigurableHamsterSpawnModifier.class
+   net/dawson/adorablehamsterpets/world/forge/ModBiomeModifiers.class
+   net/dawson/adorablehamsterpets/world/forge/ModSpawnPlacementsImpl$SpawnPlacementData.class
+   net/dawson/adorablehamsterpets/world/forge/ModSpawnPlacementsImpl.class
+   net/dawson/adorablehamsterpets/world/forge/ModWorldGenerationImpl.class
+   net/dawson/adorablehamsterpets/world/gen/CaveHamsterSpawnPolicy$PlayerPosition.class
+   net/dawson/adorablehamsterpets/world/gen/CaveHamsterSpawnPolicy.class
+   net/dawson/adorablehamsterpets/world/gen/CaveHamsterSpawner.class
+   net/dawson/adorablehamsterpets/world/gen/ModEntitySpawns.class
+   net/dawson/adorablehamsterpets/world/gen/feature/ModConfiguredFeatures.class
+   net/dawson/adorablehamsterpets/world/gen/feature/ModPlacedFeatures.class
+== 2. 클래스가 부르는 것
+   net/dawson/adorablehamsterpets/AdorableHamsterPets.class ['addFreshEntityWithPassengers', 'SpawnPlacements']
+   net/dawson/adorablehamsterpets/command/HamsterResetCommandUtil.class ['Mob.finalizeSpawn', 'addFreshEntity', 'EntityType.create']
+   net/dawson/adorablehamsterpets/command/HamsterSpawnCommandUtil.class ['addFreshEntity', 'EntityType.create']
+   net/dawson/adorablehamsterpets/entity/AI/HamsterHideAndSeekGoal.class ['addFreshEntity', 'EntityType.create', 'isTame']
+   net/dawson/adorablehamsterpets/entity/AI/HamsterMateGoal.class ['addFreshEntity']
+   net/dawson/adorablehamsterpets/entity/AI/HamsterPlayWithItemGoal.class ['addFreshEntity']
+   net/dawson/adorablehamsterpets/entity/custom/HamsterBlockHiderEntity.class ['addFreshEntityWithPassengers']
+   net/dawson/adorablehamsterpets/entity/custom/HamsterEntity.class ['Mob.finalizeSpawn', 'NATURAL', 'TamableAnimal', 'isTame']
+   net/dawson/adorablehamsterpets/entity/custom/HamsterProjectileEntity.class ['addFreshEntity', 'EntityType.create']
+   net/dawson/adorablehamsterpets/entity/custom/HamsterTreeSearcherEntity.class ['addFreshEntity', 'addFreshEntityWithPassengers']
+   net/dawson/adorablehamsterpets/forge/AdorableHamsterPetsForge.class ['SpawnPlacements']
+   net/dawson/adorablehamsterpets/mixin/server/PiglinBrainMixin.class ['addFreshEntity']
+   net/dawson/adorablehamsterpets/mixin/server/PlayerEntityMixin.class ['addFreshEntity', 'EntityType.create', 'isTame']
+   net/dawson/adorablehamsterpets/util/HamsterBedUtil.class ['addFreshEntity', 'EntityType.create', 'isTame']
+   net/dawson/adorablehamsterpets/util/HamsterHarvestUtil.class ['addFreshEntity']
+   net/dawson/adorablehamsterpets/util/HamsterLifecycleUtil.class ['EntityType.create', 'CHUNK_GENERATION', 'NATURAL', 'isTame']
+   net/dawson/adorablehamsterpets/util/HamsterPhysicsUtil.class ['addFreshEntity']
+   net/dawson/adorablehamsterpets/util/HamsterShoulderUtil.class ['addFreshEntityWithPassengers']
+   net/dawson/adorablehamsterpets/util/MinigameUtil.class ['addFreshEntity']
+   net/dawson/adorablehamsterpets/world/ModSpawnPlacements.class ['SpawnPlacements']
+   net/dawson/adorablehamsterpets/world/forge/ConfigurableHamsterSpawnModifier.class ['MobSpawnSettings', 'SpawnerData']
+   net/dawson/adorablehamsterpets/world/forge/ModSpawnPlacementsImpl$SpawnPlacementData.class ['SpawnPlacements']
+   net/dawson/adorablehamsterpets/world/forge/ModSpawnPlacementsImpl.class ['SpawnPlacements']
+   net/dawson/adorablehamsterpets/world/gen/CaveHamsterSpawner.class ['addFreshEntity', 'EntityType.create', 'ServerLevel.players?', 'NATURAL', 'isTame']
+== 2b. HamsterEntity 의 윗 클래스 (상수 풀의 클래스 이름)
+   net/dawson/adorablehamsterpets/block/entity/HamsterBedBlockEntity.class ['net/minecraft/world/entity/Entity', 'net/minecraft/world/entity/player/Player']
+== 3. data/
+   data/adorablehamsterpets/forge/biome_modifier/add_sunflowers.json
+       {   "type": "adorablehamsterpets:configurable_feature_modifier",   "biomes": "#minecraft:is_overworld",   "features_to_remove": [     "minecraft:patch_sunflower"   ],   "features_to_add": [     "adorablehamsterpets:custom_sunflower_placed"   ] }
+   data/adorablehamsterpets/forge/biome_modifier/add_wild_cucumber_bush.json
+       {   "type": "adorablehamsterpets:configurable_feature_modifier",   "biomes": "#minecraft:is_overworld",   "features_to_add": [     "adorablehamsterpets:wild_cucumber_bush_placed"   ] }
+   data/adorablehamsterpets/forge/biome_modifier/add_wild_green_bean_bush.json
+       {   "type": "adorablehamsterpets:configurable_feature_modifier",   "biomes": "#minecraft:is_overworld",   "features_to_add": [     "adorablehamsterpets:wild_green_bean_bush_placed"   ] }
+   data/adorablehamsterpets/forge/biome_modifier/hamster_spawns.json
+       {   "type": "adorablehamsterpets:configurable_hamster_spawns" }
+   data/adorablehamsterpets/tags/entity_types/bosses.json
+       {   "replace": false,   "values": [     { "id": "#c:bosses", "required": false },     { "id": "#forge:bosses", "required": false },     "minecraft:ender_dragon",     "minecraft:wither"   ] }
+   data/adorablehamsterpets/tags/entity_types/monsters.json
+       {   "replace": false,   "values": [     { "id": "#c:monsters", "required": false },     { "id": "#forge:monsters", "required": false }   ] }
+   data/adorablehamsterpets/tags/worldgen/biome/is_cave.json
+   data/adorablehamsterpets/tags/worldgen/biome/is_cold.json
+   data/adorablehamsterpets/tags/worldgen/biome/is_dense_vegetation.json
+   data/adorablehamsterpets/tags/worldgen/biome/is_dry.json
+   data/adorablehamsterpets/tags/worldgen/biome/is_forest.json
+   data/adorablehamsterpets/tags/worldgen/biome/is_hot.json
+   data/adorablehamsterpets/tags/worldgen/biome/is_icy.json
+   data/adorablehamsterpets/tags/worldgen/biome/is_magical.json
+   data/adorablehamsterpets/tags/worldgen/biome/is_mountain.json
+   data/adorablehamsterpets/tags/worldgen/biome/is_mushroom.json
+   data/adorablehamsterpets/tags/worldgen/biome/is_plains.json
+   data/adorablehamsterpets/tags/worldgen/biome/is_sandy.json
+   data/adorablehamsterpets/tags/worldgen/biome/is_snowy.json
+   data/adorablehamsterpets/tags/worldgen/biome/is_sparse_vegetation.json
+   data/adorablehamsterpets/tags/worldgen/biome/is_temperate.json
+   data/adorablehamsterpets/tags/worldgen/biome/is_wet.json
+   data/adorablehamsterpets/worldgen/configured_feature/custom_sunflower_patch.json
+   data/adorablehamsterpets/worldgen/configured_feature/wild_cucumber_bush_patch.json
+   data/adorablehamsterpets/worldgen/configured_feature/wild_green_bean_bush_patch.json
+   data/adorablehamsterpets/worldgen/placed_feature/custom_sunflower_placed.json
+   data/adorablehamsterpets/worldgen/placed_feature/wild_cucumber_bush_placed.json
+   data/adorablehamsterpets/worldgen/placed_feature/wild_green_bean_bush_placed.json
+   data/c/tags/worldgen/biome/hidden_from_locator_selection.json
+   data/c/tags/worldgen/biome/is_aquatic.json
+   data/c/tags/worldgen/biome/is_aquatic_icy.json
+   data/c/tags/worldgen/biome/is_badlands.json
+   data/c/tags/worldgen/biome/is_beach.json
+   data/c/tags/worldgen/biome/is_birch_forest.json
+   data/c/tags/worldgen/biome/is_cave.json
+   data/c/tags/worldgen/biome/is_cold.json
+   data/c/tags/worldgen/biome/is_cold/end.json
+   data/c/tags/worldgen/biome/is_cold/nether.json
+   data/c/tags/worldgen/biome/is_cold/overworld.json
+   data/c/tags/worldgen/biome/is_dead.json
+   data/c/tags/worldgen/biome/is_deep_ocean.json
+   data/c/tags/worldgen/biome/is_dense_vegetation.json
+   data/c/tags/worldgen/biome/is_dense_vegetation/end.json
+   data/c/tags/worldgen/biome/is_dense_vegetation/nether.json
+   data/c/tags/worldgen/biome/is_dense_vegetation/overworld.json
+   data/c/tags/worldgen/biome/is_desert.json
+   data/c/tags/worldgen/biome/is_dry.json
+   data/c/tags/worldgen/biome/is_dry/end.json
+   data/c/tags/worldgen/biome/is_dry/nether.json
+   data/c/tags/worldgen/biome/is_dry/overworld.json
+   data/c/tags/worldgen/biome/is_end.json
+   data/c/tags/worldgen/biome/is_floral.json
+   data/c/tags/worldgen/biome/is_flower_forest.json
+   data/c/tags/worldgen/biome/is_forest.json
+   data/c/tags/worldgen/biome/is_hill.json
+   data/c/tags/worldgen/biome/is_hot.json
+   data/c/tags/worldgen/biome/is_hot/end.json
+   data/c/tags/worldgen/biome/is_hot/nether.json
+   data/c/tags/worldgen/biome/is_hot/overworld.json
+   data/c/tags/worldgen/biome/is_icy.json
+   data/c/tags/worldgen/biome/is_jungle.json
+   data/c/tags/worldgen/biome/is_lush.json
+   data/c/tags/worldgen/biome/is_magical.json
+   data/c/tags/worldgen/biome/is_mountain.json
+   data/c/tags/worldgen/biome/is_mountain/peak.json
+   data/c/tags/worldgen/biome/is_mountain/slope.json
+   data/c/tags/worldgen/biome/is_mushroom.json
+   data/c/tags/worldgen/biome/is_nether.json
+   data/c/tags/worldgen/biome/is_nether_forest.json
+   data/c/tags/worldgen/biome/is_ocean.json
+   data/c/tags/worldgen/biome/is_old_growth.json
+   data/c/tags/worldgen/biome/is_outer_end_island.json
+   data/c/tags/worldgen/biome/is_overworld.json
+   data/c/tags/worldgen/biome/is_plains.json
+   data/c/tags/worldgen/biome/is_plateau.json
+   data/c/tags/worldgen/biome/is_rare.json
+   data/c/tags/worldgen/biome/is_river.json
+   data/c/tags/worldgen/biome/is_sandy.json
+   data/c/tags/worldgen/biome/is_savanna.json
+   data/c/tags/worldgen/biome/is_shallow_ocean.json
+   data/c/tags/worldgen/biome/is_snowy.json
+   data/c/tags/worldgen/biome/is_snowy_plains.json
+   data/c/tags/worldgen/biome/is_sparse_vegetation.json
+   data/c/tags/worldgen/biome/is_sparse_vegetation/end.json
+   data/c/tags/worldgen/biome/is_sparse_vegetation/nether.json
+   data/c/tags/worldgen/biome/is_sparse_vegetation/overworld.json
+   data/c/tags/worldgen/biome/is_spooky.json
+   data/c/tags/worldgen/biome/is_stony_shores.json
+   data/c/tags/worldgen/biome/is_swamp.json
+   data/c/tags/worldgen/biome/is_taiga.json
+   data/c/tags/worldgen/biome/is_temperate.json
+   data/c/tags/worldgen/biome/is_temperate/end.json
+   data/c/tags/worldgen/biome/is_temperate/nether.json
+   data/c/tags/worldgen/biome/is_temperate/overworld.json
+   data/c/tags/worldgen/biome/is_tree/coniferous.json
+   data/c/tags/worldgen/biome/is_tree/deciduous.json
+   data/c/tags/worldgen/biome/is_tree/jungle.json
+   data/c/tags/worldgen/biome/is_tree/savanna.json
+   data/c/tags/worldgen/biome/is_underground.json
+   data/c/tags/worldgen/biome/is_void.json
+   data/c/tags/worldgen/biome/is_wasteland.json
+   data/c/tags/worldgen/biome/is_wet.json
+   data/c/tags/worldgen/biome/is_wet/end.json
+   data/c/tags/worldgen/biome/is_wet/nether.json
+   data/c/tags/worldgen/biome/is_wet/overworld.json
+   data/c/tags/worldgen/biome/is_windswept.json
+   data/c/tags/worldgen/biome/no_default_monsters.json
+   data/minecraft/tags/entity_types/powder_snow_walkable_mobs.json
+       {   "replace": false,   "values": [     "adorablehamsterpets:hamster",     "adorablehamsterpets:hamster_projectile"   ] } 
+   data/supplementaries/tags/entity_types/cage_catchable.json
+       {   "replace": false,   "values": [     {"id":"adorablehamsterpets:hamster","required":false}        ] }  
+== 3b. lang · 설정 글에서 spawn 이 든 줄
+   "adorablehamsterpets.main.allowTamingAiDisabled.desc": "If true, players can tame frozen, AI-disabled hamsters, instantly breathing life into them like some sort of furry necromancer. Turn this off if you're using command-spawned hamsters as statues or shop di
+   "adorablehamsterpets.main.babiesSpawnWild": "Babies Spawn Wild",
+   "adorablehamsterpets.main.babiesSpawnWild.desc": "If true, babies are born feral and unclaimed. You'll need to tame them yourself to earn their affections.",
+   "adorablehamsterpets.main.continuousGeneticsCylinder.desc": "If true, the particles used in the genetics visualization command to mark the edge of the cylinder will spawn continuously. If false, they will only spawn for the first second to indicate the edges, 
+   "adorablehamsterpets.main.enableRespawnInBed": "Enable Respawn in Bed",
+   "adorablehamsterpets.main.enableRespawnInBed.desc": "The Master Switch. Affects all Hamster Beds. If true, hamsters linked to a bed can be resurrected there. Cheating? Maybe. Convenient? Absolutely.",
+   "adorablehamsterpets.main.freeBedRespawns": "Free Bed Respawns",
+   "adorablehamsterpets.main.freeBedRespawns.desc": "If true, Hamster Beds do not require a tribute item to function as a respawn point. They will work indefinitely for free.",
+   "adorablehamsterpets.main.infiniteRespawnsAfterTribute": "Tribute One-Time Use",
+   "adorablehamsterpets.main.infiniteRespawnsAfterTribute.desc": "If true, the bed only requires the resurrection tribute item once to be permanently activated for infinite respawns. (Ignored if 'Free Bed Respawns' is already enabled).",
+   "adorablehamsterpets.main.keepHamstersOnShoulderOnDeath.desc": "If true, any hamsters on your shoulder will remain there when you respawn. If false (default), they will remain at your death location, passed out from the sheer shock of seeing you die. They may 
+   "adorablehamsterpets.main.resurrectionTributes.desc": "IGNORED IF 'Free Bed Respawns' IS ENABLED. The specific items accepted by the Hamster Bed to enable the Respawn Protocol. Defaults to the Totem of Undying. Accepts item IDs (e.g. 'minecraft:totem_of_undyin
+   "adorablehamsterpets.main.simulatedOffspringPerTick.desc": "How many theoretical babies the 3D visualizer calculates every tick (20 ticks = 1 second) to build the probability particle cloud. Each particle spawned represents a baby hamster. Higher numbers creat
+   "adorablehamsterpets.main.usePouchLootForMiniGameRewards.desc": "If true, after a successful mini-game, your hamster will reward you with whatever random pocket lint it is allowed to spawn with in its cheek pouches. (Configurable: see 'Cheek Pouch Loot' in the
+   "adorablehamsterpets.supporter_perks.crownParticleCount.desc": "How many sparkly particles to spawn per tick (20 ticks per second). Makes the crown thicker or thinner. Affects all crowns.",
+   "adorablehamsterpets.ui.particleEffects.desc": "Here's where you tweak the behavior of the floaty leaf particles spawned from Hamster Bedding. Didn't know you could spawn particles from Hamster Bedding? Try to keep up.",
+   "adorablehamsterpets.worldgen.allowTheseSpawnsGlobally": "Allow Spawns In",
+   "adorablehamsterpets.worldgen.allowTheseSpawnsGlobally.desc": "Step One: Do hamsters exist here at all? If a biome matches these tags or IDs, the universe permits their presence. Once allowed to spawn, they fall through the 'Region-Based Color Filters' filters
+   "adorablehamsterpets.worldgen.allowedWildOverlayZones.desc": "A list of mathematical 3D color groups permitted to spawn as overlays on wild hamsters. By default, it's set to natural boring color groups like WHITE, LIGHT_GRAY, DARK_GRAY, and CREAM so your world
+   "adorablehamsterpets.worldgen.caveCheekLootChance.desc": "The chance (0.0 to 1.0) that a hamster spawning in a cave actually found something cool instead of just a rock. Applies ONLY to hamsters spawning in valid cave biomes or deep underground.",
+   "adorablehamsterpets.worldgen.defaultCheekLootChance.desc": "The chance (0.0 to 1.0) that a wild hamster spawns with the default junk (seeds, nuggets, carrots, etc). 0.5 = 50%.",
+   "adorablehamsterpets.worldgen.enableNaturalRedstoneFeverSpawning": "Enable Infected Spawns",
+   "adorablehamsterpets.worldgen.enableNaturalRedstoneFeverSpawning.desc": "Allows newly spawned wild hamsters underground to have a chance of starting with Redstone Fever. Hamsters created with spawn eggs are excluded so you don't jump scare yourself.",
+   "adorablehamsterpets.worldgen.enableNetheriteArmorLoot.desc": "Vanilla horse armor doesn't spawn in Netherite, but maybe you think that's stupid. Enable this to allow Netherite Hamster Armor to appear in chests.",
+   "adorablehamsterpets.worldgen.excludeBiomeTags.desc": "A list of Biome Tags to NEVER allow spawns in. For excluding broad categories like Oceans or Rivers without listing every single ID. Overrides inclusions.",
+   "adorablehamsterpets.worldgen.excludeBiomes.desc": "A list of specific biome IDs to NEVER allow spawns in, even if they match a tag. This overrides all other settings. Format: 'mod_id:biome_name'. For example, 'minecraft:plains'.",
+   "adorablehamsterpets.worldgen.extraCheekLootChance.desc": "The chance (0.0 to 1.0) that a wild hamster spawns with items from your Extra Loot list above. Independent of the default loot check.",
+   "adorablehamsterpets.worldgen.extraCheekLootList.desc": "A list of item IDs (e.g. 'minecraft:cookie') or tags (e.g. '#c:fruits') that wild hamsters can spawn with. If you want them to spawn with Nether Stars, this is where you make that bad decision.",
+   "adorablehamsterpets.worldgen.hamsterSpawning": "Hamster Spawn Settings",
+   "adorablehamsterpets.worldgen.hamsterSpawning.desc": "How Many, Where, and How Often?  Note: Some of these settings require re-logging into your world to take effect.",
+   "adorablehamsterpets.worldgen.includeBiomes.desc": "A list of specific biome IDs to ALWAYS allow spawns in, even if they don't match the tags above. Format: 'mod_id:biome_name'. For example, 'minecraft:plains'.",
+   "adorablehamsterpets.worldgen.maxGroupSize.desc": "Maximum hamsters per spawn group. Because sometimes one just isn't cute enough.",
+   "adorablehamsterpets.worldgen.maximumRedstoneFeverSpawnY": "Danger Zone Cutoff",
+   "adorablehamsterpets.worldgen.maximumRedstoneFeverSpawnY.desc": "Highest Y coordinate where hamsters can become infected upon spawning. They must also be above this level before sunlight can cure them. The default is Y 16 because it's the highest point where y
+   "adorablehamsterpets.worldgen.plainsEnvironment.desc": "The bottom of the funnel. If a biome successfully generated a hamster (see 'ALLOW Spawns In'), but that biome slipped through all the priority filters above, it lands here. That is why there are no biome 
+   "adorablehamsterpets.worldgen.preventTheseSpawnsGlobally": "Prevent Spawns In",
+   "adorablehamsterpets.worldgen.preventTheseSpawnsGlobally.desc": "The absolute veto. If a biome is listed here, hamsters are strictly forbidden from spawning, completely ignoring the allow lists above. Use this to keep them out of oceans, or your pristine zen g
+   "adorablehamsterpets.worldgen.redstoneFeverChance.desc": "Percentage chance for an otherwise eligible wild cave hamster to spawn fevered. Default: 50%; range: 0–100%.",
+   "adorablehamsterpets.worldgen.redstoneFeverSpawning": "Redstone Fever Settings",
+   "adorablehamsterpets.worldgen.redstoneFeverSpawning.desc": "Control where wild hamsters can naturally spawn with Redstone Fever and how often it happens. The global 'Enable Redstone Fever' toggle in Main has final authority. If it's disabled there, these setti
+   "adorablehamsterpets.worldgen.regionBasedColorFilters.desc": "For the aspiring digital zoologist. Once a hamster is approved to spawn by the global lists above, it falls through this sorting funnel to figure out what color it should be. The system checks confi
+   "adorablehamsterpets.worldgen.requireRedstoneFeverCaveBiomeTags.desc": "When enabled, hamsters can only become infected upon spawning if they spawn in biomes that are included in this mod’s '#adorablehamsterpets:is_cave' tag. The other height, darkness, dimens
+   "adorablehamsterpets.worldgen.restrictedBaseZones.desc": "Hamsters in these base coat color groups will refuse to spawn with wild overlays from the 'Clashing Overlay Colors' list.",
+   "adorablehamsterpets.worldgen.spawnBiomeConventionTags": "Convention Biome Tags",
+   "adorablehamsterpets.worldgen.spawnBiomeConventionTags.desc": "A list of convention biome tags where hamsters can spawn. Used for broad mod compatibility.",
+   "adorablehamsterpets.worldgen.spawnBiomeTags": "Vanilla Biome Tags",
+   "adorablehamsterpets.worldgen.spawnBiomeTags.desc": "A list of biome tags where hamsters can spawn. Format: 'mod_id:tag_name'. For example, 'minecraft:is_forest'.",
+   "adorablehamsterpets.worldgen.spawnWeight": "Spawn Weight",
+   "adorablehamsterpets.worldgen.spawnWeight.desc": "Adjusts hamster spawn frequency. Higher = more chaos. 1 = blissful silence.",
+   "adorablehamsterpets.worldgen.wildFurOverlays.desc": "Here's where you can fulfil your urges for genetic alchemy. Note: these filtering settings only apply to hamsters that spawn in the wild, to keep things looking 'natural.' When breeding hamsters together, Y
+   "adorablehamsterpets.worldgen.wildcardEnvironment.desc": "Checked before everything else. Empty by default. Use this if you want to surgically extract a specific biome from a broader group below to give it a unique color (e.g., pulling 'Cherry Groves' out of '
+   "adorablehamsterpets.worldgen.worldLoot.desc": "Control the economy of hamster-related trash. Adjust chest loot rarities and define exactly what wild hamsters are stuffing in their faces. Requires a world reload to apply.\n\nWondering where each loot type spaw
+   "book.adorablehamsterpets.entry.ahp_commands.page1.body": "For those who wish to bypass nature entirely.$(br2)Use <b>/ahp spawn hamster</> to generate any specific variant.$(br2)Comes with auto-complete suggestions so you don't have to remember {TOTAL_POSSIBLE
+   "book.adorablehamsterpets.entry.ahp_commands.page1.header": "/ahp spawn",
+   "book.adorablehamsterpets.entry.ahp_commands.page10.body": "Made a mistake and spawned a 5,000-hamster grid in your living room?$(br2)This command instantly vaporizes all hamsters generated by your very last spawn command.",
+   "book.adorablehamsterpets.entry.ahp_commands.page10.header": "/undo_last_spawn",
+   "book.adorablehamsterpets.entry.ahp_commands.page11.body": "Force the genetics engine to recalculate and print its current 3D color-space and overlay exclusion math to the <b>log</> or <b>chat</>.$(br2)Useful to see what effect your $(l:the_kitchen_drawer/conf
+   "book.adorablehamsterpets.entry.ahp_commands.page2.body": "These next two commands allow you to see hamster types, organized in groups.$(br2)By default, they spawn just the {BASE_PALETTES} base colors. You can append true/false arguments to stack on layers of 
+   "book.adorablehamsterpets.entry.ahp_commands.page2.header": "...spawn_all_bases",
+   "book.adorablehamsterpets.entry.ahp_commands.page5.body": "Spawns hamsters in the air. Their physical x,y,z coordinates represent Hue, Saturation and Brightness in 3D space.$(br2)It's a cylindrical, rodent color wheel used to understand the breeding math and e
+   "book.adorablehamsterpets.entry.ahp_commands.page9.body": "Spawns random distinct hamsters. Set <b><count></> to a number, or use <b>all</> to spawn EVERY possible combination.$(br2)Warning: <b>all</> will spawn {TOTAL_POSSIBLE_VARIANTS} hamsters, and can <red
+   "book.adorablehamsterpets.entry.ahp_commands.page9.header": "/spawn_random_group",
+   "book.adorablehamsterpets.entry.breeding.page3.body": "Some of the lighter, less colorful (dilute) hamsters can spawn with a recessive red-eye gene that is hidden in the wild. You can coax this out by selectively breeding dilute hamsters.$(br2)Try not to look 
+   "book.adorablehamsterpets.entry.hamster_bed.page13.body": "If you or your server moderator enable 'Respawn in Bed' in the $(l:the_kitchen_drawer/config_heaven)<dark_green><b>Config</>, this bed can become a single-use respawn point if charged with <gold><b>{RE
+   "book.adorablehamsterpets.entry.hamster_loot.page1.body": "Wild hamsters are nature's vacuum cleaners. About 50%% of them spawn with their cheek pouches containing whatever floor debris they could fit inside.$(br2)Expect to find $(l:crops_food)<dark_green><b>S
+   "book.adorablehamsterpets.entry.hamster_loot.page2.body": "$(br)Don't like their hoarding habits? Think they should be scavenging for Nether Stars instead of Wheat Seeds?$(br2)I anticipated your need for control. You can configure exactly what items they spawn
+   "book.adorablehamsterpets.entry.redstone_fever.page2.body": "$(br)To distract them, play a riff with an $(l:accessories/acorn_flute)<dark_green><b>Acorn Flute</>. Then help them recover in clear sunlight above the dusty depths.$(br2)Spawn, cure, aggression, an
+   "book.adorablehamsterpets.entry.regional_rodents.page6.body": "Want to see all the hamsters together or spawn AI-disabled 'statue' hamsters for shop displays?$(br2)Check out $(l:the_kitchen_drawer/ahp_commands)<dark_green><b>Spawn Commands</>.$(br2)Statue hams
+   "book.adorablehamsterpets.entry.world_loot.page2.body": "$(br)Looking for $(l:advanced_rodentry/tree_heist_and_armor#diamond_perk)<dark_green><b>Diamond Armor</> or smithing $(l:advanced_rodentry/tree_heist_and_armor#upgrades)<dark_green><b>Templates</>? Stop 
+   "book.adorablehamsterpets.entry.world_loot.page3.body": "$(br)Legendary items like $(l:accessories)<dark_green><b>Accessories</> and advanced smithing $(l:advanced_rodentry/tree_heist_and_armor#upgrades)<dark_green><b>Templates</> are hoarded in the annoying l
+   "book.adorablehamsterpets.entry.world_loot.page4.body": "$(br)Don't like the drop rates? Think Hamster Armor is too rare or too common?$(br2)Check the $(l:the_kitchen_drawer/config_heaven)<dark_green><b>Config</>.$(br2)You can tweak the spawn chance for every 
+   "config.adorablehamsterpets.condition.respawn_enabled": "Only available when 'Enable Respawn in Bed' is TRUE.",
+   "item.adorablehamsterpets.hamster_spawn_egg": "Hamster Spawn Egg",
+   "message.adorablehamsterpets.respawn.activated": "Respawn Protocol initialized. Try not to kill your hamster immediately.",
+   "message.adorablehamsterpets.respawn.deactivated": "Respawn Protocol aborted. Tribute refunded.",
+   "message.adorablehamsterpets.respawn.disabled_by_config": "The local laws of physics currently forbid resurrection.",
+   "message.adorablehamsterpets.respawn.success": "Your hamster died, but the manufacturer's warranty covers resurrection. It has respawned at its bed.",
+   "tooltip.adorablehamsterpets.hamster_bed.respawn_hint.active": "§7One extra hamster life loaded. Don't waste it.",
+   "tooltip.adorablehamsterpets.hamster_bed.respawn_hint.active_free": "§7Extra hamster lives loaded. Death? Minor inconvenience.",
+   "tooltip.adorablehamsterpets.hamster_bed.respawn_hint.disabled_config": "§7The laws of this universe forbid resurrection.",
+   "tooltip.adorablehamsterpets.hamster_bed.respawn_hint.inactive": "§aRight-click§r §7with§r %s §7to enable respawn.",
+   "tooltip.adorablehamsterpets.hamster_bed.respawn_status.active": "§aALLOWED",
+   "tooltip.adorablehamsterpets.hamster_bed.respawn_status.disabled_config": "§cDISABLED",
+   "tooltip.adorablehamsterpets.hamster_bed.respawn_status.inactive": "§cINACTIVE",
+   "tooltip.adorablehamsterpets.hamster_bed.respawn_status.label": "§7Respawning in Bed:§r %s",

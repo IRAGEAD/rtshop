@@ -1,0 +1,174 @@
+== jar: packcache/enderdragonplus-1.20.1-forge-0.3.2.jar
+== mods.toml
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="enderdragonplus"
+version="0.3.2"
+displayName="Ender Dragon Plus"
+authors="hp3081925122"
+description='''为末影龙增加更多技能与特效的增强模组。'''
+
+
+[[dependencies.enderdragonplus]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.enderdragonplus]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.enderdragonplus]]
+modId="hpslib"
+mandatory=true
+versionRange="[0.0.1,)"
+ordering="AFTER"
+side="BOTH"
+
+== classes
+com/enderdragonplus/EdpConfig$Skill.class
+com/enderdragonplus/EdpConfig.class
+com/enderdragonplus/EnderDragonPlus.class
+com/enderdragonplus/client/CameraShake.class
+com/enderdragonplus/client/ClientGameEvents.class
+com/enderdragonplus/client/ClientModEvents.class
+com/enderdragonplus/client/ClientVfxHandler.class
+com/enderdragonplus/client/DragonStageClient.class
+com/enderdragonplus/client/Draw$1.class
+com/enderdragonplus/client/Draw$Material.class
+com/enderdragonplus/client/Draw.class
+com/enderdragonplus/client/EdpShaders$WorldShader.class
+com/enderdragonplus/client/EdpShaders.class
+com/enderdragonplus/client/NoiseTexture.class
+com/enderdragonplus/client/SceneCopy.class
+com/enderdragonplus/client/ScreenFx.class
+com/enderdragonplus/client/ShaderCompat.class
+com/enderdragonplus/client/TintedVertexConsumer.class
+com/enderdragonplus/client/VfxInstance.class
+com/enderdragonplus/client/VfxManager.class
+com/enderdragonplus/client/vfx/BarrageVfx.class
+com/enderdragonplus/client/vfx/BlackHoleVfx.class
+com/enderdragonplus/client/vfx/BreathBeamVfx.class
+com/enderdragonplus/client/vfx/BreathChargeVfx.class
+com/enderdragonplus/client/vfx/DecalVfx.class
+com/enderdragonplus/client/vfx/DiveVfx.class
+com/enderdragonplus/client/vfx/DragonAuraVfx.class
+com/enderdragonplus/client/vfx/LanceVfx.class
+com/enderdragonplus/client/vfx/MeteorShowerVfx.class
+com/enderdragonplus/client/vfx/NovaVfx.class
+com/enderdragonplus/client/vfx/RiftDashVfx.class
+com/enderdragonplus/client/vfx/RingWavesVfx.class
+com/enderdragonplus/client/vfx/RuptureVfx.class
+com/enderdragonplus/client/vfx/ShieldVfx.class
+com/enderdragonplus/client/vfx/ShockwaveVfx.class
+com/enderdragonplus/client/vfx/StormStrikeVfx.class
+com/enderdragonplus/dragon/DragonBrain.class
+com/enderdragonplus/dragon/DragonBrainHolder.class
+com/enderdragonplus/dragon/DragonPhases.class
+com/enderdragonplus/dragon/EdpMath.class
+com/enderdragonplus/dragon/SkillType$1.class
+com/enderdragonplus/dragon/SkillType.class
+com/enderdragonplus/dragon/hazard/BarrageHazard.class
+com/enderdragonplus/dragon/hazard/BlastHazard.class
+com/enderdragonplus/dragon/hazard/Hazard.class
+com/enderdragonplus/dragon/hazard/LanceHazard.class
+com/enderdragonplus/dragon/hazard/MeteorHazard.class
+com/enderdragonplus/dragon/hazard/RingWaveHazard.class
+com/enderdragonplus/dragon/hazard/ScorchHazard.class
+com/enderdragonplus/dragon/phase/BlackHolePhase.class
+com/enderdragonplus/dragon/phase/CataclysmDivePhase.class
+com/enderdragonplus/dragon/phase/EnderStormPhase.class
+com/enderdragonplus/dragon/phase/FinalNovaPhase.class
+com/enderdragonplus/dragon/phase/MeteorPhase.class
+com/enderdragonplus/dragon/phase/RiftDashPhase.class
+com/enderdragonplus/dragon/phase/RingWavesPhase.class
+com/enderdragonplus/dragon/phase/ScaleBarragePhase.class
+com/enderdragonplus/dragon/phase/ShieldAscensionPhase.class
+com/enderdragonplus/dragon/phase/SkillPhase.class
+com/enderdragonplus/dragon/phase/VoidBreathPhase.class
+com/enderdragonplus/dragon/phase/VoidLancesPhase.class
+com/enderdragonplus/dragon/phase/VoidRupturePhase.class
+com/enderdragonplus/dragon/phase/WingBladesPhase.class
+com/enderdragonplus/item/EdpItems.class
+com/enderdragonplus/item/EndingCrystalItem.class
+com/enderdragonplus/mixin/DragonHoldingPatternPhaseMixin.class
+com/enderdragonplus/mixin/DragonLootMixin.class
+com/enderdragonplus/mixin/EndDragonFightMixin.class
+com/enderdragonplus/mixin/EnderDragonMixin.class
+com/enderdragonplus/mixin/EnderDragonPhaseInvoker.class
+com/enderdragonplus/mixin/client/EnderDragonRendererMixin.class
+com/enderdragonplus/network/EdpNetwork.class
+com/enderdragonplus/network/VfxPayload.class
+== data files
+data/enderdragonplus/recipes/ending_crystal.json
+== bundled config files
+./META-INF/mods.toml
+== config classes (settings: key · default · comment)
+######## com/enderdragonplus/EdpConfig.java
+76:        b.comment("\u672b\u5f71\u9f99\u57fa\u7840\u5c5e\u6027").push("dragon");
+77:        REQUIRE_SPECIAL_SUMMON = b.comment("\u662f\u5426\u9700\u8981\u7528\u7ec8\u7109\u6c34\u6676\u7279\u6b8a\u53ec\u5524\u624d\u4f1a\u51fa\u73b0\u52a0\u5f3a\u7248\u672b\u5f71\u9f99\uff1bfalse \u65f6\u6240\u6709\u672b\u5f71\u9f99\u90fd\u662f\u52a0\u5f3a\u7248").define("requireSpecialSummon", false);
+78:        ENHANCED_LOOT_TABLE = b.comment("\u5f3a\u5316\u7248\u672b\u5f71\u9f99\u7684\u7269\u54c1\u6218\u5229\u54c1\u8868\u8def\u5f84\uff0c\u9ed8\u8ba4\u539f\u7248\u7a7a\u8868\uff1b\u4e0d\u5f71\u54cd\u7ecf\u9a8c\u548c\u9f99\u86cb / Enhanced dragon item loot table; defaults to the empty vanilla dragon table; does not affect experience or the dragon egg").define("enhancedLootTable", (Object)"minecr
+82:        MAX_HEALTH = b.comment("\u672b\u5f71\u9f99\u6700\u5927\u751f\u547d\u503c").defineInRange("maxHealth", 400.0, 1.0, 1000000.0);
+83:        ATTACK_DAMAGE = b.comment("\u672b\u5f71\u9f99\u57fa\u7840\u653b\u51fb\u529b\uff0c\u6240\u6709\u6280\u80fd\u4f24\u5bb3 = \u57fa\u7840\u653b\u51fb\u529b \u00d7 \u6280\u80fd\u500d\u7387").defineInRange("attackDamage", 10.0, 0.0, 10000.0);
+84:        HEAD_CONTACT_MULTIPLIER = b.comment("\u5934\u90e8\u649e\u51fb\u4f24\u5bb3\u500d\u7387").defineInRange("headContactMultiplier", 1.0, 0.0, 100.0);
+85:        WING_CONTACT_MULTIPLIER = b.comment("\u7fc5\u8180\u62cd\u51fb\u4f24\u5bb3\u500d\u7387").defineInRange("wingContactMultiplier", 0.5, 0.0, 100.0);
+86:        KNOCKBACK_MULTIPLIER = b.comment("\u51fb\u9000\u6574\u4f53\u500d\u7387\uff0c\u5b9e\u9645\u51fb\u9000\u8fd8\u4f1a\u4e58\u4ee5 (1 - \u51fb\u9000\u6297\u6027)").defineInRange("knockbackMultiplier", 0.5, 0.0, 10.0);
+87:        STAGE_TWO_HEALTH = b.comment("\u8fdb\u5165\u7b2c\u4e8c\u9636\u6bb5\u7684\u8840\u91cf\u767e\u5206\u6bd4").defineInRange("stageTwoHealth", 0.5, 0.0, 1.0);
+88:        STAGE_THREE_HEALTH = b.comment("\u8fdb\u5165\u7b2c\u4e09\u9636\u6bb5\uff08\u72c2\u66b4\uff09\u7684\u8840\u91cf\u767e\u5206\u6bd4").defineInRange("stageThreeHealth", 0.25, 0.0, 1.0);
+89:        ACTION_INTERVAL = b.comment("\u4e24\u6b21\u6280\u80fd\u4e4b\u95f4\u7684\u6700\u77ed\u95f4\u9694\uff08tick\uff09").defineInRange("actionInterval", 120, 0, 10000);
+90:        RAGE_COOLDOWN_MULTIPLIER = b.comment("\u72c2\u66b4\u9636\u6bb5\u7684\u51b7\u5374\u500d\u7387").defineInRange("rageCooldownMultiplier", 0.6, 0.05, 10.0);
+91:        COMBAT_RANGE = b.comment("\u7d22\u654c\u8303\u56f4").defineInRange("combatRange", 150.0, 16.0, 1024.0);
+92:        b.pop();
+93:        b.comment("\u6280\u80fd\u914d\u7f6e").push("skills");
+95:        BREATH_SCORCH_MULTIPLIER = b.comment("\u865a\u7a7a\u707c\u75d5\u6bcf\u6b21\u4f24\u5bb3\u500d\u7387").defineInRange("voidBreath_scorchMultiplier", 0.15, 0.0, 100.0);
+96:        BREATH_TRACK_SPEED = b.comment("\u5410\u606f\u843d\u70b9\u8ffd\u8e2a\u73a9\u5bb6\u7684\u901f\u5ea6\uff08\u683c/tick\uff09\uff0c\u73a9\u5bb6\u75be\u8dd1\u7ea6\u4e3a 0.28").defineInRange("voidBreath_trackSpeed", 0.27, 0.0, 5.0);
+98:        METEOR_COUNT = b.comment("\u9668\u661f\u6570\u91cf").defineInRange("meteor_count", 6, 1, 64);
+99:        METEOR_RADIUS = b.comment("\u9668\u661f\u7206\u70b8\u534a\u5f84").defineInRange("meteor_radius", 4.5, 0.5, 32.0);
+100:        METEOR_BREAK_BLOCKS = b.comment("\u9668\u661f\u662f\u5426\u7834\u574f\u65b9\u5757").define("meteor_breakBlocks", false);
+102:        SHIELD_DURATION = b.comment("\u8f6c\u9636\u6bb5\u62a4\u76fe\u6301\u7eed\u65f6\u95f4\uff08tick\uff09").defineInRange("shield_duration", 120, 20, 2400);
+103:        SHIELD_BURST_MULTIPLIER = b.comment("\u62a4\u76fe\u7834\u788e\u51b2\u51fb\u4f24\u5bb3\u500d\u7387").defineInRange("shield_burstMultiplier", 0.8, 0.0, 100.0);
+104:        SHIELD_REVIVE_CRYSTALS = b.comment("\u62a4\u76fe\u5347\u534e\u65f6\u662f\u5426\u590d\u6d3b\u6240\u6709\u9ed1\u66dc\u77f3\u67f1\u4e0a\u7684\u672b\u5f71\u6c34\u6676").define("shield_reviveCrystals", true);
+105:        SHIELD_CRYSTAL_EXPLODE_RATIO = b.comment("\u62a4\u76fe\u5347\u534e\u7ed3\u675f\u540e\u968f\u673a\u5f15\u7206\u7684\u6c34\u6676\u6bd4\u4f8b").defineInRange("shield_crystalExplodeRatio", 0.5, 0.0, 1.0);
+106:        STAGE_HEAL_CAP = b.comment("\u8fdb\u5165\u7b2c\u4e8c\u9636\u6bb5\u540e\uff0c\u672b\u5f71\u6c34\u6676\u56de\u8840\u4e0d\u4f1a\u8d85\u8fc7\u7b2c\u4e8c\u9636\u6bb5\u8840\u91cf\u9608\u503c").define("stageHealCap", true);
+108:        BLACK_HOLE_RADIUS = b.comment("\u9ed1\u6d1e\u7275\u5f15\u534a\u5f84").defineInRange("blackHole_radius", 22.0, 2.0, 128.0);
+109:        BLACK_HOLE_PULL = b.comment("\u9ed1\u6d1e\u7275\u5f15\u5f3a\u5ea6").defineInRange("blackHole_pull", 0.09, 0.0, 2.0);
+111:        BARRAGE_WAVES = b.comment("\u5f39\u5e55\u6ce2\u6570").defineInRange("scaleBarrage_waves", 3, 1, 20);
+112:        BARRAGE_PER_WAVE = b.comment("\u6bcf\u6ce2\u5f39\u4f53\u6570\u91cf").defineInRange("scaleBarrage_perWave", 18, 1, 128);
+114:        NOVA_CHARGE_TICKS = b.comment("\u7ec8\u7109\u65b0\u661f\u84c4\u529b\u65f6\u95f4\uff08tick\uff09").defineInRange("finalNova_chargeTicks", 100, 20, 2400);
+115:        NOVA_SAFE_ZONES = b.comment("\u5b89\u5168\u533a\u6570\u91cf").defineInRange("finalNova_safeZones", 3, 1, 16);
+116:        NOVA_SAFE_RADIUS = b.comment("\u5b89\u5168\u533a\u534a\u5f84").defineInRange("finalNova_safeRadius", 4.0, 1.0, 32.0);
+119:        WING_BLADES_PER_VOLLEY = b.comment("\u7ffc\u5203\u98ce\u66b4\u6bcf\u8f6e\u6708\u5203\u6570\u91cf").defineInRange("wingBlades_perVolley", 5, 1, 32);
+121:        STORM_STRIKES = b.comment("\u672b\u5f71\u96f7\u66b4\u843d\u96f7\u6b21\u6570").defineInRange("enderStorm_strikes", 12, 1, 64);
+124:        LANCE_COUNT = b.comment("\u865a\u7a7a\u957f\u67aa\u6570\u91cf").defineInRange("voidLances_count", 5, 1, 32);
+126:        DIVE_RADIUS = b.comment("\u9668\u706d\u4fef\u51b2\u843d\u5730\u51b2\u51fb\u534a\u5f84").defineInRange("cataclysmDive_radius", 9.0, 2.0, 32.0);
+127:        b.pop();
+130:        c.comment("\u5ba2\u6237\u7aef\u7279\u6548").push("vfx");
+131:        OPTIMIZE_HEAVY_EFFECTS = c.comment("\u4f18\u5316\u5927\u578b\u6280\u80fd\u7684\u51e0\u4f55\u7ec6\u5206\u3001\u91cd\u53e0\u5149\u5c42\u53ca\u89c6\u91ce\u5916\u51b2\u51fb\u6ce2\u548c\u5370\u8bb0\uff1b\u9f99\u9cde\u5f39\u5e55\u4fdd\u6301\u539f\u6837 / Optimize heavy effects; scale barrage remains unchanged").define("optimizeHeavyEffects", true);
+132:        ENABLE_DISTORTION = c.comment("\u542f\u7528\u7a7a\u95f4\u626d\u66f2\u7279\u6548\uff08\u9700\u8981\u62f7\u8d1d\u753b\u9762\uff0c\u5149\u5f71\u5305\u4e0b\u53ef\u80fd\u5931\u6548\uff09").define("enableDistortion", true);
+133:        ENABLE_SCREEN_EFFECTS = c.comment("\u542f\u7528\u5168\u5c4f\u8272\u5dee\u3001\u767d\u95ea\u4e0e\u6697\u89d2").define("enableScreenEffects", true);
+134:        CAMERA_SHAKE = c.comment("\u955c\u5934\u9707\u52a8\u5f3a\u5ea6\u500d\u7387").defineInRange("cameraShake", 1.0, 0.0, 5.0);
+135:        c.pop();
+146:            this.enabled = b.comment("\u542f\u7528" + name).define(key + "_enabled", true);
+147:            this.cooldown = b.comment(name + "\u51b7\u5374\uff08tick\uff09").defineInRange(key + "_cooldown", cooldown, 0, 100000);
+148:            this.damage = b.comment(name + "\u4f24\u5bb3\u500d\u7387").defineInRange(key + "_damageMultiplier", damage, 0.0, 1000.0);
+149:            this.weight = b.comment(name + "\u9009\u62e9\u6743\u91cd").defineInRange(key + "_weight", weight, 0, 1000);
+== attributes
+com/enderdragonplus/EnderDragonPlus.java:77:            event.add(EntityType.f_20565_, Attributes.f_22281_, 10.0);
+== damage · heal · invulnerability lines (no client classes)
+com/enderdragonplus/EnderDragonPlus.java:117:            float ratio = dragon.m_21223_() / dragon.m_21233_();
+com/enderdragonplus/EnderDragonPlus.java:120:                dragon.m_21153_(ratio * dragon.m_21233_());
+com/enderdragonplus/EnderDragonPlus.java:122:                dragon.m_21153_(dragon.m_21233_());
+com/enderdragonplus/dragon/hazard/MeteorHazard.java:59:            level.m_254849_((Entity)brain.dragon(), this.impact.f_82479_, this.impact.f_82480_, this.impact.f_82481_, 2.0f, Level.ExplosionInteraction.MOB);
+com/enderdragonplus/dragon/phase/ShieldAscensionPhase.java:225:            crystal.m_6469_(crystal.m_269291_().m_269264_(), 1.0f);
+com/enderdragonplus/dragon/DragonBrain.java:110:        float ratio = this.dragon.m_21223_() / this.dragon.m_21233_();
+com/enderdragonplus/dragon/DragonBrain.java:248:        return victim.m_6469_(this.dragon.m_269291_().m_269333_((LivingEntity)this.dragon), (float)(this.attack() * multiplier));
+com/enderdragonplus/mixin/EnderDragonMixin.java:62:    @ModifyArg(method={"checkCrystals"}, at=@At(value="INVOKE", target="Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;setHealth(F)V"))
+com/enderdragonplus/mixin/EnderDragonMixin.java:67:        float cap = (float)((double)this.m_21233_() * (Double)EdpConfig.STAGE_TWO_HEALTH.get());

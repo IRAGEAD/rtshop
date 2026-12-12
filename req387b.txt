@@ -1,0 +1,225 @@
+== jar packcache/starcatcher-3.3.10-FORGE-1.20.1.jar
+classes 556
+== classes naming ItemFishedEvent / onItemFished
+   com/wdiscute/starcatcher/event/SCEvents.class
+   com/wdiscute/starcatcher/fish/FishApi.class
+== the classes that name ItemFishedEvent, in full (fire or listen?)
+-- com/wdiscute/starcatcher/bobentity/FishingBobEntity.class
+-- com/wdiscute/starcatcher/event/SCEvents.class
+   [public static void itemFished(net.minecraftforge.event.entity.player.ItemFishedEvent);] public static void itemFished(net.minecraftforge.event.entity.player.ItemFishedEvent);
+   [public static void itemFished(net.minecraftforge.event.entity.player.ItemFishedEvent);] 17: invokevirtual #73                 // Method net/minecraftforge/event/entity/player/ItemFishedEvent.getHookEntity:()Lnet/minecraft/world/entity/projectile/FishingHook;
+   [public static void itemFished(net.minecraftforge.event.entity.player.ItemFishedEvent);] 53: invokevirtual #73                 // Method net/minecraftforge/event/entity/player/ItemFishedEvent.getHookEntity:()Lnet/minecraft/world/entity/projectile/FishingHook;
+   [public static void itemFished(net.minecraftforge.event.entity.player.ItemFishedEvent);] 266: invokevirtual #176                // Method net/minecraft/world/level/Level.m_7967_:(Lnet/minecraft/world/entity/Entity;)Z
+   [public static void itemFished(net.minecraftforge.event.entity.player.ItemFishedEvent);] 276: invokevirtual #176                // Method net/minecraft/world/level/Level.m_7967_:(Lnet/minecraft/world/entity/Entity;)Z
+   [public static void dropWormsWhenBonemealing(net.minecraftforge.event.entity.player.PlayerInteractEvent$RightClickBlock);] 131: invokevirtual #176                // Method net/minecraft/world/level/Level.m_7967_:(Lnet/minecraft/world/entity/Entity;)Z
+-- com/wdiscute/starcatcher/fish/FishApi.class
+   [public static void spawnFishFromPlayerFishing(net.minecraft.server.level.ServerPlayer, boolean, int, boolean, boolean, int);] 72: getstatic     #253                // Field com/wdiscute/starcatcher/registry/SCCriterionTriggers.FISH:Lcom/wdiscute/starcatcher/trigger/FishCaughtTrigger;
+   [public static void spawnFishFromPlayerFishing(net.minecraft.server.level.ServerPlayer, boolean, int, boolean, boolean, int);] 103: invokevirtual #272                // Method com/wdiscute/starcatcher/trigger/FishCaughtTrigger.trigger:(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/resources/ResourceLocation;Lcom/wdi
+   [public static void spawnFishFromPlayerFishing(net.minecraft.server.level.ServerPlayer, boolean, int, boolean, boolean, int);] 208: invokestatic  #307                // Method com/wdiscute/starcatcher/data/FishCaughtCounter.canCatchGolden:(Lcom/wdiscute/starcatcher/fish/FishProperties;Lnet/minecraft/world/entity/player/Player
+   [public static void spawnFishFromPlayerFishing(net.minecraft.server.level.ServerPlayer, boolean, int, boolean, boolean, int);] 330: invokestatic  #355                // Method com/wdiscute/starcatcher/data/FishCaughtCounter.awardFishCaughtCounter:(Lcom/wdiscute/starcatcher/fish/FishProperties;Lnet/minecraft/resources/Resource
+   [public static void spawnFishFromPlayerFishing(net.minecraft.server.level.ServerPlayer, boolean, int, boolean, boolean, int);] 729: invokevirtual #550                // Method net/minecraft/server/level/ServerLevel.m_7967_:(Lnet/minecraft/world/entity/Entity;)Z
+   [public static void spawnFishFromPlayerFishing(net.minecraft.server.level.ServerPlayer, boolean, int, boolean, boolean, int);] 1198: new           #706                // class net/minecraftforge/event/entity/player/ItemFishedEvent
+   [public static void spawnFishFromPlayerFishing(net.minecraft.server.level.ServerPlayer, boolean, int, boolean, boolean, int);] 1207: invokespecial #709                // Method net/minecraftforge/event/entity/player/ItemFishedEvent."<init>":(Ljava/util/List;ILnet/minecraft/world/entity/projectile/FishingHook;)V
+   [public static void spawnFishFromPlayerFishing(net.minecraft.server.level.ServerPlayer, boolean, int, boolean, boolean, int);] 1212: getstatic     #715                // Field net/minecraftforge/common/MinecraftForge.EVENT_BUS:Lnet/minecraftforge/eventbus/api/IEventBus;
+   [public static void spawnFishFromPlayerFishing(net.minecraft.server.level.ServerPlayer, boolean, int, boolean, boolean, int);] 1225: invokevirtual #724                // Method net/minecraftforge/event/entity/player/ItemFishedEvent.isCanceled:()Z
+   [public static void spawnFishFromPlayerFishing(net.minecraft.server.level.ServerPlayer, boolean, int, boolean, boolean, int);] 1432: invokevirtual #550                // Method net/minecraft/server/level/ServerLevel.m_7967_:(Lnet/minecraft/world/entity/Entity;)Z
+== tags: minecraft:fishes and starcatcher fish tags
+-- data/minecraft/tags/items/fishes.json {
+  "values": [
+    "#starcatcher:starcaught_fishable_fish"
+  ]
+}
+-- data/starcatcher/tags/items/common_fishes.json {
+  "values": [
+    {
+      "id": "minecraft:cod",
+      "required": false
+    },
+    {
+      "id": "minecraft:salmon",
+      "required": false
+    },
+    {
+      "id": "starcatcher:aquamarine_pike",
+      "required": false
+    },
+    {
+      "id": "starcatcher:blossomfish",
+      "required": false
+    },
+    {
+      "id": "starcatcher:crystalback_sturgeon",
+      "required": false
+    },
+    {
+      "id": "starcatcher:deepjaw_herring",
+      "required": false
+    },
+    {
+      "id": "starcatcher:driftfin",
+      "required": false
+    },
+    {
+      "id": "starcatcher:drifting_bream",
+      "
+-- data/starcatcher/tags/items/rare_fishes.json {
+  "values": [
+    {
+      "id": "minecraft:tropical_fish",
+      "required": false
+    },
+    {
+      "id": "starcatcher:agave_bream",
+      "required": false
+    },
+    {
+      "id": "starcatcher:blue_crystal_fin",
+      "required": false
+    },
+    {
+      "id": "starcatcher:blue_herring",
+      "required": false
+    },
+    {
+      "id": "starcatcher:bluegigi",
+      "required": false
+    },
+    {
+      "id": "starcatcher:charfish",
+      "required": false
+    },
+    {
+      "id": "starcatcher:cinder_squid",
+      "required": false
+    },
+    {
+      "id": "starcatcher:cogtopus",
+      "re
+== fishing-looking classes
+   com/wdiscute/starcatcher/SCColors.class
+   com/wdiscute/starcatcher/SCConfig.class
+   com/wdiscute/starcatcher/SCTags.class
+   com/wdiscute/starcatcher/Starcatcher.class
+   com/wdiscute/starcatcher/StarcatcherClient$1.class
+   com/wdiscute/starcatcher/StarcatcherClient.class
+   com/wdiscute/starcatcher/blocks/HatBlock.class
+   com/wdiscute/starcatcher/blocks/TickableBlockEntity.class
+   com/wdiscute/starcatcher/blocks/TrophyBlock.class
+   com/wdiscute/starcatcher/blocks/TrophyOfTheOlderAngler.class
+   com/wdiscute/starcatcher/blocks/aquarium/AquariumBlock$Consumer.class
+   com/wdiscute/starcatcher/blocks/aquarium/AquariumBlock$Decoration.class
+   com/wdiscute/starcatcher/blocks/aquarium/AquariumBlock$Ground.class
+   com/wdiscute/starcatcher/blocks/aquarium/AquariumBlock$Interaction.class
+   com/wdiscute/starcatcher/blocks/aquarium/AquariumBlock.class
+   com/wdiscute/starcatcher/blocks/aquarium/AquariumBlockEntity.class
+   com/wdiscute/starcatcher/blocks/aquarium/AquariumRenderer.class
+   com/wdiscute/starcatcher/blocks/clam/ClamBlock.class
+   com/wdiscute/starcatcher/blocks/clam/ClamFeature.class
+   com/wdiscute/starcatcher/blocks/clam/ConchBlock.class
+   com/wdiscute/starcatcher/blocks/display/DisplayBlock.class
+   com/wdiscute/starcatcher/blocks/display/DisplayBlockEntity.class
+   com/wdiscute/starcatcher/blocks/display/DisplayBlockRenderer.class
+   com/wdiscute/starcatcher/blocks/display/DisplayBookModel.class
+   com/wdiscute/starcatcher/blocks/plaque/PlaqueBlock$1.class
+   com/wdiscute/starcatcher/blocks/plaque/PlaqueBlock.class
+   com/wdiscute/starcatcher/blocks/plaque/PlaqueBlockEntity.class
+   com/wdiscute/starcatcher/blocks/plaque/PlaqueBlockRenderer$1.class
+   com/wdiscute/starcatcher/blocks/plaque/PlaqueBlockRenderer.class
+   com/wdiscute/starcatcher/blocks/stand/StandBlock$1.class
+   com/wdiscute/starcatcher/blocks/stand/StandBlock$StandPart.class
+   com/wdiscute/starcatcher/blocks/stand/StandBlock.class
+   com/wdiscute/starcatcher/blocks/stand/StandBlockEntity.class
+   com/wdiscute/starcatcher/blocks/tacklebox/TackleBoxAttachmentSlot.class
+   com/wdiscute/starcatcher/blocks/tacklebox/TackleBoxBlock$1.class
+   com/wdiscute/starcatcher/blocks/tacklebox/TackleBoxBlock.class
+   com/wdiscute/starcatcher/blocks/tacklebox/TackleBoxBlockEntity$1.class
+   com/wdiscute/starcatcher/blocks/tacklebox/TackleBoxBlockEntity.class
+   com/wdiscute/starcatcher/blocks/tacklebox/TackleBoxBlockItem$TackleBoxTooltip.class
+   com/wdiscute/starcatcher/blocks/tacklebox/TackleBoxBlockItem.class
+   com/wdiscute/starcatcher/blocks/tacklebox/TackleBoxContainer.class
+   com/wdiscute/starcatcher/blocks/tacklebox/TackleBoxInfiniteStorageSlot.class
+   com/wdiscute/starcatcher/blocks/tacklebox/TackleBoxMenu$1.class
+   com/wdiscute/starcatcher/blocks/tacklebox/TackleBoxMenu.class
+   com/wdiscute/starcatcher/blocks/tacklebox/TackleBoxRodSlot.class
+   com/wdiscute/starcatcher/blocks/tacklebox/TackleBoxScreen.class
+   com/wdiscute/starcatcher/blocks/tacklebox/TackleBoxStorageSlot.class
+   com/wdiscute/starcatcher/blocks/tacklebox/TackleBoxTooltipRenderer.class
+   com/wdiscute/starcatcher/blocks/tacklebox/TackleBoxWorldlyContainerHelper.class
+   com/wdiscute/starcatcher/blocks/tacklebox/boat/TackleBoxBoatEntity$1.class
+   com/wdiscute/starcatcher/blocks/tacklebox/boat/TackleBoxBoatEntity$2.class
+   com/wdiscute/starcatcher/blocks/tacklebox/boat/TackleBoxBoatEntity.class
+   com/wdiscute/starcatcher/blocks/tacklebox/boat/TackleBoxBoatItem.class
+   com/wdiscute/starcatcher/blocks/tacklebox/boat/TackleBoxBoatModel$Animation.class
+   com/wdiscute/starcatcher/blocks/tacklebox/boat/TackleBoxBoatModel.class
+   com/wdiscute/starcatcher/blocks/tacklebox/boat/TackleBoxBoatRenderer.class
+   com/wdiscute/starcatcher/bobentity/FishingBobEntity$FishHookState.class
+   com/wdiscute/starcatcher/bobentity/FishingBobEntity.class
+   com/wdiscute/starcatcher/bobentity/FishingBobRenderer.class
+   com/wdiscute/starcatcher/bobentity/tackles/BaseModel.class
+   com/wdiscute/starcatcher/bobentity/tackles/ClearModel.class
+   com/wdiscute/starcatcher/bobentity/tackles/ColorfulModel.class
+   com/wdiscute/starcatcher/bobentity/tackles/FrogModel.class
+   com/wdiscute/starcatcher/bobentity/tackles/KimbeModel.class
+   com/wdiscute/starcatcher/bobentity/tackles/KingModel.class
+   com/wdiscute/starcatcher/bobentity/tackles/PearlModel.class
+   com/wdiscute/starcatcher/bobentity/tackles/SurvivorModel.class
+   com/wdiscute/starcatcher/bobentity/tackles/ValleyModel.class
+   com/wdiscute/starcatcher/compat/CreateCompat.class
+   com/wdiscute/starcatcher/compat/EclipticSeasonsCompat$1.class
+   com/wdiscute/starcatcher/compat/EclipticSeasonsCompat.class
+   com/wdiscute/starcatcher/compat/EternalStarlightCompat.class
+   com/wdiscute/starcatcher/compat/FTBTeamsCompat.class
+   com/wdiscute/starcatcher/compat/LittleJoysCompat.class
+   com/wdiscute/starcatcher/compat/QualityFoodCompat.class
+   com/wdiscute/starcatcher/compat/ReliquifiedArtifactsCompat.class
+   com/wdiscute/starcatcher/compat/SereneSeasonsCompat$1.class
+   com/wdiscute/starcatcher/compat/SereneSeasonsCompat.class
+   com/wdiscute/starcatcher/compat/curios/CurioHatRenderer.class
+   com/wdiscute/starcatcher/compat/curios/CuriosCompat.class
+== where they give items / fire events
+-- com/wdiscute/starcatcher/blocks/aquarium/AquariumBlock$Interaction.class
+   method: private static java.lang.Boolean lambda$static$3(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.item.ItemStack, net.minecraft.world.entity.player.Player);
+       84: invokevirtual #266                // Method net/minecraft/world/entity/player/Player.m_36356_:(Lnet/minecraft/world/item/ItemStack;)Z
+-- com/wdiscute/starcatcher/blocks/aquarium/AquariumBlock.class
+   method: private void popItem(net.minecraft.world.level.Level, net.minecraft.core.BlockPos);
+       143: invokevirtual #230                // Method net/minecraft/world/level/Level.m_7967_:(Lnet/minecraft/world/entity/Entity;)Z
+       159: new           #232                // class net/minecraft/world/entity/item/ItemEntity
+       191: invokespecial #235                // Method net/minecraft/world/entity/item/ItemEntity."<init>":(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;)V
+       198: invokevirtual #238                // Method net/minecraft/world/entity/item/ItemEntity.m_32060_:()V
+       204: invokevirtual #230                // Method net/minecraft/world/level/Level.m_7967_:(Lnet/minecraft/world/entity/Entity;)Z
+-- com/wdiscute/starcatcher/blocks/clam/ClamBlock.class
+   method: public net.minecraft.world.InteractionResult useWithoutItem(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.entity.player.Player, net.minecraft.world.phys.BlockHitResult);
+       132: new           #222                // class net/minecraft/world/entity/item/ItemEntity
+       154: invokespecial #235                // Method net/minecraft/world/entity/item/ItemEntity."<init>":(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;)V
+       161: invokevirtual #238                // Method net/minecraft/world/entity/item/ItemEntity.m_32060_:()V
+       167: invokevirtual #242                // Method net/minecraft/world/level/Level.m_7967_:(Lnet/minecraft/world/entity/Entity;)Z
+-- com/wdiscute/starcatcher/blocks/display/DisplayBlock.class
+   method: public net.nikdo53.neobackports.utils.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand, net.minecraft.world.phys.BlockHitResult);
+       502: invokevirtual #474                // Method net/minecraft/world/entity/player/Player.m_36356_:(Lnet/minecraft/world/item/ItemStack;)Z
+   method: private void popItem(net.minecraft.world.level.Level, net.minecraft.core.BlockPos);
+       30: new           #556                // class net/minecraft/world/entity/item/ItemEntity
+       62: invokespecial #570                // Method net/minecraft/world/entity/item/ItemEntity."<init>":(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;)V
+       69: invokevirtual #573                // Method net/minecraft/world/entity/item/ItemEntity.m_32060_:()V
+       75: invokevirtual #577                // Method net/minecraft/world/level/Level.m_7967_:(Lnet/minecraft/world/entity/Entity;)Z
+-- com/wdiscute/starcatcher/blocks/plaque/PlaqueBlock.class
+   method: public void m_5707_(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.entity.player.Player);
+       40: new           #115                // class net/minecraft/world/entity/item/ItemEntity
+       72: invokespecial #131                // Method net/minecraft/world/entity/item/ItemEntity."<init>":(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;)V
+       79: invokevirtual #135                // Method net/minecraft/world/entity/item/ItemEntity.m_32060_:()V
+       85: invokevirtual #139                // Method net/minecraft/world/level/Level.m_7967_:(Lnet/minecraft/world/entity/Entity;)Z
+   method: public net.nikdo53.neobackports.utils.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand, net.minecraft.world.phys.BlockHitResult);
+       114: invokevirtual #200                // Method net/minecraft/world/entity/player/Player.m_36356_:(Lnet/minecraft/world/item/ItemStack;)Z
+-- com/wdiscute/starcatcher/blocks/tacklebox/TackleBoxBlock.class
+   method: public net.minecraft.world.InteractionResult useWithoutItem(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.entity.player.Player, net.minecraft.world.phys.BlockHitResult);
+       119: invokevirtual #242                // Method net/minecraft/world/entity/player/Player.m_36356_:(Lnet/minecraft/world/item/ItemStack;)Z
+   method: public void m_5707_(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.entity.player.Player);
+       58: new           #347                // class net/minecraft/world/entity/item/ItemEntity
+       92: invokespecial #352                // Method net/minecraft/world/entity/item/ItemEntity."<init>":(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;)V
+       99: invokevirtual #356                // Method net/minecraft/world/entity/item/ItemEntity.m_32060_:()V
+       105: invokevirtual #360                // Method net/minecraft/world/level/Level.m_7967_:(Lnet/minecraft/world/entity/Entity;)Z
+-- com/wdiscute/starcatcher/blocks/tacklebox/boat/TackleBoxBoatEntity.class
+   method: public void m_213560_(net.minecraft.world.damagesource.DamageSource);
+       173: invokevirtual #382                // Method m_19983_:(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/entity/item/ItemEntity;
+-- com/wdiscute/starcatcher/blocks/tacklebox/boat/TackleBoxBoatItem.class
+   method: public net.minecraft.world.InteractionResultHolder<net.minecraft.world.item.ItemStack> m_7203_(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand);
+       419: invokevirtual #286                // Method net/minecraft/world/level/Level.m_7967_:(Lnet/minecraft/world/entity/Entity;)Z

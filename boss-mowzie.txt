@@ -1,0 +1,675 @@
+== jar: packcache/mowziesmobs-1.8.2.jar
+== mods.toml
+modLoader="javafml"
+license="custom"
+loaderVersion="[43,)"
+issueTrackerURL="https://github.com/BobMowzie/MowziesMobs/issues"
+[[mods]]
+    modId="mowziesmobs"
+    version="1.8.2"
+    displayName="Mowzie's Mobs"
+    displayURL="https://www.curseforge.com/minecraft/mc-mods/mowzies-mobs"
+    authors="BobMowzie, Wadoo, Vakypanda, Noonyez, pau101"
+    description="Mowzie's Mobs adds a variety of high-quality fantasy creatures to your Minecraft world."
+    logoFile="banner.png"
+[[dependencies.mowziesmobs]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47.1.3,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.mowziesmobs]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.mowziesmobs]]
+    modId="geckolib"
+    mandatory=true
+    versionRange="[4.4.2,)"
+    ordering="BEFORE"
+    side="BOTH"
+== classes
+com/bobmowzie/mowziesmobs/MowziesMobs.class
+com/bobmowzie/mowziesmobs/client/ClientEventBusSubscriber.class
+com/bobmowzie/mowziesmobs/client/ClientEventHandler.class
+com/bobmowzie/mowziesmobs/client/ClientLayerRegistry.class
+com/bobmowzie/mowziesmobs/client/ClientProxy$1.class
+com/bobmowzie/mowziesmobs/client/ClientProxy.class
+com/bobmowzie/mowziesmobs/client/MMModels$1.class
+com/bobmowzie/mowziesmobs/client/MMModels$2.class
+com/bobmowzie/mowziesmobs/client/MMModels.class
+com/bobmowzie/mowziesmobs/client/gui/CustomBossBar.class
+com/bobmowzie/mowziesmobs/client/gui/GuiSculptorTrade.class
+com/bobmowzie/mowziesmobs/client/gui/GuiUmvuthanaTrade.class
+com/bobmowzie/mowziesmobs/client/gui/GuiUmvuthiTrade.class
+com/bobmowzie/mowziesmobs/client/model/LayerHandler.class
+com/bobmowzie/mowziesmobs/client/model/armor/ModelGeomancerArmor.class
+com/bobmowzie/mowziesmobs/client/model/armor/SolVisageModel.class
+com/bobmowzie/mowziesmobs/client/model/armor/UmvuthanaMaskModel.class
+com/bobmowzie/mowziesmobs/client/model/armor/WroughtHelmModel.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelAxeAttack.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelBipedAnimated.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelBluff.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelBoulder.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelDynamicsTester.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelEarthSpike.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelElokosa.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelFoliaath.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelFoliaathBaby.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelFrostmaw.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelGeckoBiped$1.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelGeckoBiped.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelGeckoPlayerFirstPerson.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelGeckoPlayerThirdPerson.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelGrottol.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelIceBall.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelLantern.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelNaga.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelPillar.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelPlayerAnimated.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelPoisonBall.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelRockSling.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelSculptor.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelSuperNova.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelUmvuthana.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelUmvuthi.class
+com/bobmowzie/mowziesmobs/client/model/entity/ModelWroughtnaut.class
+com/bobmowzie/mowziesmobs/client/model/entity/MowzieEntityModel.class
+com/bobmowzie/mowziesmobs/client/model/item/ModelEarthrendGauntlet.class
+com/bobmowzie/mowziesmobs/client/model/item/ModelSculptorStaff.class
+com/bobmowzie/mowziesmobs/client/model/tools/BlockModelRenderer.class
+com/bobmowzie/mowziesmobs/client/model/tools/ControlledAnimation.class
+com/bobmowzie/mowziesmobs/client/model/tools/IntermittentAnimation.class
+com/bobmowzie/mowziesmobs/client/model/tools/LegArticulator.class
+com/bobmowzie/mowziesmobs/client/model/tools/MMModelAnimator.class
+com/bobmowzie/mowziesmobs/client/model/tools/MathUtils.class
+com/bobmowzie/mowziesmobs/client/model/tools/ModelPartMatrix.class
+com/bobmowzie/mowziesmobs/client/model/tools/MowzieModelFactory.class
+com/bobmowzie/mowziesmobs/client/model/tools/RigUtils$BlendShape3D.class
+com/bobmowzie/mowziesmobs/client/model/tools/RigUtils$BlendShape3DEntry.class
+com/bobmowzie/mowziesmobs/client/model/tools/RigUtils$BoneTransform.class
+com/bobmowzie/mowziesmobs/client/model/tools/RigUtils.class
+com/bobmowzie/mowziesmobs/client/model/tools/SimplexNoise$Grad.class
+com/bobmowzie/mowziesmobs/client/model/tools/SimplexNoise.class
+com/bobmowzie/mowziesmobs/client/model/tools/dynamics/DynamicChain.class
+com/bobmowzie/mowziesmobs/client/model/tools/dynamics/GeckoDynamicChain.class
+com/bobmowzie/mowziesmobs/client/model/tools/geckolib/MowzieAnimationController.class
+com/bobmowzie/mowziesmobs/client/model/tools/geckolib/MowzieGeoBone.class
+com/bobmowzie/mowziesmobs/client/model/tools/geckolib/MowzieGeoModel.class
+com/bobmowzie/mowziesmobs/client/particle/AdvancedTerrainParticle$Factory.class
+com/bobmowzie/mowziesmobs/client/particle/AdvancedTerrainParticle.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleCloud$CloudData$1.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleCloud$CloudData.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleCloud$CloudFactory.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleCloud$EnumCloudBehavior.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleCloud.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleDecal$Factory.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleDecal.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleHandler$1.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleHandler$2.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleHandler$3.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleHandler$4.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleHandler$5.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleHandler$6.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleHandler$7.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleHandler$8.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleHandler$9.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleHandler.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleOrb$OrbData$1.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleOrb$OrbData.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleOrb$OrbFactory.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleOrb.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleRibbon$Factory.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleRibbon.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleRing$EnumRingBehavior.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleRing$RingData$1.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleRing$RingData.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleRing$RingFactory.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleRing.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleSnowFlake$SnowFlakeFactory.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleSnowFlake$SnowflakeData$1.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleSnowFlake$SnowflakeData.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleSnowFlake.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleSparkle$SparkleFactory.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleSparkle.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleVanillaCloudExtended$CloudFactory.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleVanillaCloudExtended$VanillaCloudData$1.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleVanillaCloudExtended$VanillaCloudData.class
+com/bobmowzie/mowziesmobs/client/particle/ParticleVanillaCloudExtended.class
+com/bobmowzie/mowziesmobs/client/particle/util/AdvancedParticleBase$Factory.class
+com/bobmowzie/mowziesmobs/client/particle/util/AdvancedParticleBase.class
+com/bobmowzie/mowziesmobs/client/particle/util/AdvancedParticleData$1.class
+com/bobmowzie/mowziesmobs/client/particle/util/AdvancedParticleData.class
+com/bobmowzie/mowziesmobs/client/particle/util/DecalParticleData$1.class
+com/bobmowzie/mowziesmobs/client/particle/util/DecalParticleData.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleComponent$AnimData.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleComponent$AnimatedTexture.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleComponent$Attractor$EnumAttractorBehavior.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleComponent$Attractor.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleComponent$Constant.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleComponent$CurlNoise.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleComponent$Expression.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleComponent$FaceMotion.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleComponent$ForceOverTime.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleComponent$Gravity.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleComponent$KeyTrack.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleComponent$Orbit.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleComponent$Oscillator.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleComponent$PinLocation.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleComponent$PropertyControl$EnumParticleProperty.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleComponent$PropertyControl.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleComponent$ScreenSpace.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleComponent$Vortex.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleComponent.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleRotation$EulerAngles.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleRotation$FaceCamera.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleRotation$OrientVector.class
+com/bobmowzie/mowziesmobs/client/particle/util/ParticleRotation.class
+com/bobmowzie/mowziesmobs/client/particle/util/RibbonComponent$AttachToParticle.class
+com/bobmowzie/mowziesmobs/client/particle/util/RibbonComponent$BeamPinning.class
+com/bobmowzie/mowziesmobs/client/particle/util/RibbonComponent$PanTexture.class
+com/bobmowzie/mowziesmobs/client/particle/util/RibbonComponent$PropertyOverLength$EnumRibbonProperty.class
+com/bobmowzie/mowziesmobs/client/particle/util/RibbonComponent$PropertyOverLength.class
+com/bobmowzie/mowziesmobs/client/particle/util/RibbonComponent$Trail.class
+com/bobmowzie/mowziesmobs/client/particle/util/RibbonComponent.class
+com/bobmowzie/mowziesmobs/client/particle/util/RibbonParticleData$1.class
+com/bobmowzie/mowziesmobs/client/particle/util/RibbonParticleData.class
+com/bobmowzie/mowziesmobs/client/particle/util/TerrainParticleData$1.class
+com/bobmowzie/mowziesmobs/client/particle/util/TerrainParticleData.class
+com/bobmowzie/mowziesmobs/client/render/MMRenderType$1.class
+com/bobmowzie/mowziesmobs/client/render/MMRenderType.class
+com/bobmowzie/mowziesmobs/client/render/MowzieRenderUtils.class
+com/bobmowzie/mowziesmobs/client/render/block/GongRenderer.class
+com/bobmowzie/mowziesmobs/client/render/block/SculptorBlockMarking.class
+com/bobmowzie/mowziesmobs/client/render/entity/FrozenRenderHandler$GeckoLayerFrozen.class
+com/bobmowzie/mowziesmobs/client/render/entity/FrozenRenderHandler$LayerFrozen.class
+com/bobmowzie/mowziesmobs/client/render/entity/FrozenRenderHandler.class
+com/bobmowzie/mowziesmobs/client/render/entity/MowzieGeoArmorRenderer.class
+com/bobmowzie/mowziesmobs/client/render/entity/MowzieGeoEntityRenderer.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderAxeAttack.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderBluff.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderBoulder.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderDart.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderDynamicsTester.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderEarthSpike.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderElokosa.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderFallingBlock.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderFissurePiece.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderFoliaath.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderFoliaathBaby.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderFrostmaw.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderGeomancyBase.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderGrottol.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderIceBall.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderLantern.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderNaga.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderNothing.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderPillar.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderPoisonBall.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderRockSling.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderSculptor.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderSolarBeam.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderSunstrike.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderSuperNova.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderUmvuthana.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderUmvuthi.class
+com/bobmowzie/mowziesmobs/client/render/entity/RenderWroughtnaut.class
+com/bobmowzie/mowziesmobs/client/render/entity/layer/BlockLayer.class
+com/bobmowzie/mowziesmobs/client/render/entity/layer/ElokosaHandSymbolGeoLayer.class
+com/bobmowzie/mowziesmobs/client/render/entity/layer/ElokosaTransformGeoLayer.class
+com/bobmowzie/mowziesmobs/client/render/entity/layer/GeckoArmorLayer.class
+com/bobmowzie/mowziesmobs/client/render/entity/layer/GeckoBlockLayer.class
+com/bobmowzie/mowziesmobs/client/render/entity/layer/GeckoCapeLayer.class
+com/bobmowzie/mowziesmobs/client/render/entity/layer/GeckoElytraLayer.class
+com/bobmowzie/mowziesmobs/client/render/entity/layer/GeckoItemlayer.class
+com/bobmowzie/mowziesmobs/client/render/entity/layer/GeckoParrotOnShoulderLayer.class
+com/bobmowzie/mowziesmobs/client/render/entity/layer/GeckoPlayerItemInHandLayer.class
+com/bobmowzie/mowziesmobs/client/render/entity/layer/GeckoSunblockLayer.class
+com/bobmowzie/mowziesmobs/client/render/entity/layer/IGeckoRenderLayer.class
+com/bobmowzie/mowziesmobs/client/render/entity/layer/ItemLayer.class
+com/bobmowzie/mowziesmobs/client/render/entity/layer/ItemLayerSculptorStaff.class
+com/bobmowzie/mowziesmobs/client/render/entity/layer/LanternGelLayer.class
+com/bobmowzie/mowziesmobs/client/render/entity/layer/SolarFlareLayer.class
+com/bobmowzie/mowziesmobs/client/render/entity/layer/SunblockLayer.class
+com/bobmowzie/mowziesmobs/client/render/entity/layer/UmvuthanaArmorLayer.class
+com/bobmowzie/mowziesmobs/client/render/entity/layer/UmvuthanaSunLayer.class
+com/bobmowzie/mowziesmobs/client/render/entity/layer/UmvuthiSunLayer.class
+com/bobmowzie/mowziesmobs/client/render/entity/layer/WroughtnautEyesLayer.class
+com/bobmowzie/mowziesmobs/client/render/entity/player/GeckoFirstPersonRenderer.class
+com/bobmowzie/mowziesmobs/client/render/entity/player/GeckoPlayer$GeckoPlayerFirstPerson.class
+com/bobmowzie/mowziesmobs/client/render/entity/player/GeckoPlayer$GeckoPlayerThirdPerson.class
+com/bobmowzie/mowziesmobs/client/render/entity/player/GeckoPlayer$Perspective.class
+com/bobmowzie/mowziesmobs/client/render/entity/player/GeckoPlayer.class
+com/bobmowzie/mowziesmobs/client/render/entity/player/GeckoRenderPlayer$1.class
+com/bobmowzie/mowziesmobs/client/render/entity/player/GeckoRenderPlayer.class
+com/bobmowzie/mowziesmobs/client/render/item/RenderEarthrendGauntlet.class
+com/bobmowzie/mowziesmobs/client/render/item/RenderGeomancerArmor$1.class
+com/bobmowzie/mowziesmobs/client/render/item/RenderGeomancerArmor.class
+com/bobmowzie/mowziesmobs/client/render/item/RenderSculptorStaff.class
+com/bobmowzie/mowziesmobs/client/render/item/RenderSolVisageArmor.class
+com/bobmowzie/mowziesmobs/client/render/item/RenderSolVisageItem.class
+com/bobmowzie/mowziesmobs/client/render/item/RenderUmvuthanaMaskArmor.class
+com/bobmowzie/mowziesmobs/client/render/item/RenderUmvuthanaMaskItem.class
+com/bobmowzie/mowziesmobs/client/sound/BlackPinkSound.class
+com/bobmowzie/mowziesmobs/client/sound/BossMusic.class
+com/bobmowzie/mowziesmobs/client/sound/BossMusicPlayer.class
+com/bobmowzie/mowziesmobs/client/sound/BossMusicSound.class
+com/bobmowzie/mowziesmobs/client/sound/EarthRumbleLoopSound.class
+com/bobmowzie/mowziesmobs/client/sound/IGeomancyRumbler.class
+com/bobmowzie/mowziesmobs/client/sound/IceBreathSound.class
+com/bobmowzie/mowziesmobs/client/sound/NagaSwoopSound.class
+com/bobmowzie/mowziesmobs/client/sound/SculptorBossMusic$SculptorMusicSection.class
+com/bobmowzie/mowziesmobs/client/sound/SculptorBossMusic.class
+com/bobmowzie/mowziesmobs/client/sound/SolarBeamSound.class
+com/bobmowzie/mowziesmobs/client/sound/SpawnBoulderChargeSound.class
+com/bobmowzie/mowziesmobs/client/sound/SunblockSound.class
+com/bobmowzie/mowziesmobs/client/sound/SunstrikeSound.class
+com/bobmowzie/mowziesmobs/datagen/DataGenerators.class
+com/bobmowzie/mowziesmobs/datagen/RegistryDataGenerator.class
+com/bobmowzie/mowziesmobs/datagen/StructureHandler.class
+com/bobmowzie/mowziesmobs/datagen/StructureSetHandler.class
+com/bobmowzie/mowziesmobs/mixin/BlockBehaviourMixin.class
+com/bobmowzie/mowziesmobs/server/ServerEventHandler.class
+com/bobmowzie/mowziesmobs/server/ServerProxy.class
+com/bobmowzie/mowziesmobs/server/ability/Ability.class
+com/bobmowzie/mowziesmobs/server/ability/AbilityClientEventHandler.class
+com/bobmowzie/mowziesmobs/server/ability/AbilityCommonEventHandler.class
+com/bobmowzie/mowziesmobs/server/ability/AbilityHandler.class
+com/bobmowzie/mowziesmobs/server/ability/AbilitySection$AbilitySectionDuration.class
+com/bobmowzie/mowziesmobs/server/ability/AbilitySection$AbilitySectionInfinite.class
+com/bobmowzie/mowziesmobs/server/ability/AbilitySection$AbilitySectionInstant.class
+com/bobmowzie/mowziesmobs/server/ability/AbilitySection$AbilitySectionType.class
+== data files
+data/c/tags/block/sands/colorless.json
+data/c/tags/block/sands/red.json
+data/c/tags/entity_type/bosses.json
+data/c/tags/entity_type/capturing_not_supported.json
+data/c/tags/entity_type/teleporting_not_supported.json
+data/c/tags/item/music_discs.json
+data/c/tags/item/seeds.json
+data/c/tags/item/slime_balls.json
+data/c/tags/item/tools/spear.json
+data/forge/tags/blocks/sand.json
+data/forge/tags/blocks/sand/colorless.json
+data/forge/tags/blocks/sand/red.json
+data/forge/tags/entity_type/bosses.json
+data/forge/tags/entity_type/capturing_not_supported.json
+data/forge/tags/entity_type/teleporting_not_supported.json
+data/forge/tags/items/sand/colorless.json
+data/forge/tags/items/sand/red.json
+data/forge/tags/items/seeds.json
+data/forge/tags/items/slimeballs.json
+data/minecraft/tags/blocks/azalea_grows_on.json
+data/minecraft/tags/blocks/azalea_root_replaceable.json
+data/minecraft/tags/blocks/bamboo_plantable_on.json
+data/minecraft/tags/blocks/jungle_logs.json
+data/minecraft/tags/blocks/lush_ground_replaceable.json
+data/minecraft/tags/blocks/mineable/pickaxe.json
+data/minecraft/tags/blocks/mineable/shovel.json
+data/minecraft/tags/blocks/planks.json
+data/minecraft/tags/blocks/slabs.json
+data/minecraft/tags/blocks/wooden_slabs.json
+data/minecraft/tags/entity_types/can_breathe_under_water.json
+data/minecraft/tags/entity_types/freeze_immune_entity_types.json
+data/minecraft/tags/entity_types/impact_projectiles.json
+data/minecraft/tags/entity_types/powder_snow_walkable_mobs.json
+data/minecraft/tags/items/axes.json
+data/minecraft/tags/items/chest_armor.json
+data/minecraft/tags/items/foot_armor.json
+data/minecraft/tags/items/head_armor.json
+data/minecraft/tags/items/leg_armor.json
+data/minecraft/tags/items/music_discs.json
+data/minecraft/tags/items/piglin_loved.json
+data/minecraft/tags/items/planks.json
+data/minecraft/tags/items/slabs.json
+data/minecraft/tags/items/wooden_slabs.json
+data/mowziesmobs/advancement/kill_elokosa_howler.json
+data/mowziesmobs/advancements/kill_bluff.json
+data/mowziesmobs/advancements/kill_ferrous_wroughtnaut.json
+data/mowziesmobs/advancements/kill_foliaath.json
+data/mowziesmobs/advancements/kill_frostmaw.json
+data/mowziesmobs/advancements/kill_grottol.json
+data/mowziesmobs/advancements/kill_grottol_fortune.json
+data/mowziesmobs/advancements/kill_grottol_silk_touch.json
+data/mowziesmobs/advancements/kill_naga.json
+data/mowziesmobs/advancements/kill_umvuthana_raptor.json
+data/mowziesmobs/advancements/kill_umvuthi.json
+data/mowziesmobs/advancements/root.json
+data/mowziesmobs/advancements/sculptor_challenge.json
+data/mowziesmobs/advancements/sculptor_failure.json
+data/mowziesmobs/advancements/sneak_grove.json
+data/mowziesmobs/advancements/steal_ice_crystal.json
+data/mowziesmobs/advancements/suns_blessing.json
+data/mowziesmobs/forge/biome_modifier/mowzie_mob_spawns.json
+data/mowziesmobs/loot_tables/blocks/clawed_log.json
+data/mowziesmobs/loot_tables/blocks/gong.json
+data/mowziesmobs/loot_tables/blocks/painted_acacia.json
+data/mowziesmobs/loot_tables/blocks/painted_acacia_slab.json
+data/mowziesmobs/loot_tables/blocks/raked_sand.json
+data/mowziesmobs/loot_tables/blocks/red_raked_sand.json
+data/mowziesmobs/loot_tables/blocks/thatch_block.json
+data/mowziesmobs/loot_tables/chests/monastery_chest.json
+data/mowziesmobs/loot_tables/chests/umvuthana_grove_chest.json
+data/mowziesmobs/loot_tables/entities/bluff.json
+data/mowziesmobs/loot_tables/entities/elokosa.json
+data/mowziesmobs/loot_tables/entities/ferrous_wroughtnaut.json
+data/mowziesmobs/loot_tables/entities/foliaath.json
+data/mowziesmobs/loot_tables/entities/frostmaw.json
+data/mowziesmobs/loot_tables/entities/grottol.json
+data/mowziesmobs/loot_tables/entities/lantern.json
+data/mowziesmobs/loot_tables/entities/naga.json
+data/mowziesmobs/loot_tables/entities/sculptor.json
+data/mowziesmobs/loot_tables/entities/sculptor_test.json
+data/mowziesmobs/loot_tables/entities/umvuthana_bliss.json
+data/mowziesmobs/loot_tables/entities/umvuthana_faith.json
+data/mowziesmobs/loot_tables/entities/umvuthana_fear.json
+data/mowziesmobs/loot_tables/entities/umvuthana_fury.json
+data/mowziesmobs/loot_tables/entities/umvuthana_misery.json
+data/mowziesmobs/loot_tables/entities/umvuthana_rage.json
+data/mowziesmobs/loot_tables/entities/umvuthi.json
+data/mowziesmobs/recipes/blowgun.json
+data/mowziesmobs/recipes/charcoal_from_clawed_log.json
+data/mowziesmobs/recipes/dart.json
+data/mowziesmobs/recipes/grottol_blast.json
+data/mowziesmobs/recipes/grottol_smelt.json
+data/mowziesmobs/recipes/jungle_planks_from_clawed_log.json
+data/mowziesmobs/recipes/naga_fang_dagger.json
+data/mowziesmobs/recipes/painted_acacia_block.json
+data/mowziesmobs/recipes/painted_acacia_block_from_slab.json
+data/mowziesmobs/recipes/painted_acacia_slab.json
+data/mowziesmobs/recipes/spear.json
+data/mowziesmobs/recipes/thatch_block.json
+data/mowziesmobs/structures/frostmaw_spawn.nbt
+data/mowziesmobs/structures/monastery/interior/monastery_banners.nbt
+data/mowziesmobs/structures/monastery/interior/monastery_banners_helper.nbt
+data/mowziesmobs/structures/monastery/interior/monastery_barrels.nbt
+data/mowziesmobs/structures/monastery/interior/monastery_barrels_1.nbt
+data/mowziesmobs/structures/monastery/interior/monastery_barrels_2.nbt
+data/mowziesmobs/structures/monastery/interior/monastery_barrels_3.nbt
+data/mowziesmobs/structures/monastery/interior/monastery_barrels_4.nbt
+data/mowziesmobs/structures/monastery/interior/monastery_bluff.nbt
+data/mowziesmobs/structures/monastery/interior/monastery_bluff_helper.nbt
+data/mowziesmobs/structures/monastery/interior/monastery_bookshelf.nbt
+data/mowziesmobs/structures/monastery/interior/monastery_bookshelf_2.nbt
+data/mowziesmobs/structures/monastery/interior/monastery_bookshelf_3.nbt
+data/mowziesmobs/structures/monastery/interior/monastery_bookshelf_4.nbt
+data/mowziesmobs/structures/monastery/interior/monastery_columns.nbt
+data/mowziesmobs/structures/monastery/interior/monastery_corner_elevated.nbt
+data/mowziesmobs/structures/monastery/interior/monastery_desk.nbt
+data/mowziesmobs/structures/monastery/interior/monastery_desk_2.nbt
+data/mowziesmobs/structures/monastery/interior/monastery_desk_3.nbt
+data/mowziesmobs/structures/monastery/interior/monastery_desk_4.nbt
+data/mowziesmobs/structures/monastery/interior/monastery_dojo.nbt
+== bundled config files
+./META-INF/mods.toml
+== config classes (settings: key · default · comment)
+######## com/bobmowzie/mowziesmobs/server/config/ConfigHandler.java
+86:            builder.push("client");
+87:            this.glowEffect = builder.comment("Toggles the lantern glow effect, which may look bad with certain shaders.").translation("config.mowziesmobs.glow_effect").define("glow_effect", true);
+88:            this.umvuthanaFootprints = builder.comment("Toggles the Umvuthana footprint effects, which may decrease performance.").translation("config.mowziesmobs.umvuthana_footprints").define("umvuthana_footprints", true);
+89:            this.doCameraShakes = builder.comment("Enable camera shaking during certain mob attacks and abilities.").translation("config.mowziesmobs.do_camera_shake").define("do_camera_shake", true);
+90:            this.playBossMusic = builder.comment("Play boss battle themes during boss encounters.").translation("config.mowziesmobs.play_boss_music").define("play_boss_music", true);
+91:            this.customBossBars = builder.comment("Use custom boss health bar textures, if the boss has them.").translation("config.mowziesmobs.custom_boss_bar").define("custom_boss_bar", true);
+92:            this.customPlayerAnims = builder.comment("Use custom player animations.").translation("config.mowziesmobs.custom_player_anims").define("custom_player_anims", true);
+93:            this.hidePlayerAnimsInFirstPerson = builder.comment("Set to true to hide your own 3rd-person player animations while you are in 1st-person view mode. This is useful with mods that render the 3rd-person model in 1st-person, as some of the Mowzie's Mobs 3rd-person animations can block the camera.").translation("config.mowziesmobs.hide_player_anims_in_first_person").define("hide_player
+94:            this.doUmvuthanaCraneHealSound = builder.comment("Play Umvuthana Crane heal sounds. Turn this off if you are experiencing crashes when Cranes appear during Umvuthi's boss battle.").translation("config.mowziesmobs.crane_heal_sounds").define("crane_heal_sounds", true);
+95:            builder.pop();
+115:            builder.push("tools_and_abilities");
+129:            builder.pop();
+147:            builder.push("mobs");
+159:            builder.pop();
+169:            builder.push("elokosa_paw");
+170:            this.effectDuration = builder.comment("How long effects inflicted by Elokosa Paws last in ticks").translation("config.mowziesmobs.effect_duration").defineInRange("effect_duration", 600, 1, Integer.MAX_VALUE);
+171:            this.cooldown = builder.comment("How long players must wait between uses of Elokosa Paws in ticks").translation("config.mowziesmobs.cooldown").defineInRange("cooldown", 1800, 0, Integer.MAX_VALUE);
+172:            this.numberOfUses = builder.comment("How many times players can use an Elokosa Paw before it breaks").translation("config.mowziesmobs.number_of_uses").defineInRange("number_of_uses", 3, 1, Integer.MAX_VALUE);
+173:            builder.pop();
+182:            builder.push("sculptor_staff");
+184:            this.attackMultiplier = builder.comment("Multiply all damage done with the Sculptor Staff by this amount.").translation("config.mowziesmobs.attack_multiplier").defineInRange("attack_multiplier", 1.0, 0.0, Double.MAX_VALUE);
+185:            builder.pop();
+196:            builder.push("suns_blessing");
+197:            this.effectDuration = builder.comment("Duration in minutes of the Sun's Blessing effect.").translation("config.mowziesmobs.suns_blessing_duration").defineInRange("suns_blessing_duration", 60, 0, Integer.MAX_VALUE);
+198:            this.sunsBlessingAttackMultiplier = builder.translation("config.mowziesmobs.suns_blessing_attack_multiplier").defineInRange("suns_blessing_attack_multiplier", 1.0, 0.0, Double.MAX_VALUE);
+199:            this.solarBeamCost = builder.comment("Cost in minutes of using the solar beam ability.").translation("config.mowziesmobs.solar_beam_cost").defineInRange("solar_beam_cost", 5, 0, Integer.MAX_VALUE);
+200:            builder.pop();
+201:            this.supernovaCost = builder.comment("Cost in minutes of using the supernova ability.").translation("config.mowziesmobs.supernova_cost").defineInRange("supernova_cost", 60, 0, Integer.MAX_VALUE);
+210:            builder.push("blowgun");
+211:            this.poisonDuration = builder.comment("Duration in ticks of the poison effect (20 ticks = 1 second).").translation("config.mowziesmobs.poison_duration").defineInRange("poison_duration", 40, 0, Integer.MAX_VALUE);
+212:            this.attackDamage = builder.comment("Multiply all damage done with the blowgun/darts by this amount.").translation("config.mowziesmobs.attack_damage").defineInRange("attack_damage", 1.0, 0.0, Double.MAX_VALUE);
+213:            builder.pop();
+223:            builder.push("naga_fang_dagger");
+225:            this.poisonDuration = builder.comment("Duration in ticks of the poison effect (20 ticks = 1 second).").translation("config.mowziesmobs.poison_duration").defineInRange("poison_duration", 40, 0, Integer.MAX_VALUE);
+226:            this.backstabDamageMultiplier = builder.comment("Damage multiplier when attacking from behind").translation("config.mowziesmobs.backstab_damage_mult").defineInRange("backstab_damage_mult", 2.0, 0.0, Double.MAX_VALUE);
+227:            builder.pop();
+235:            builder.push("spear");
+237:            builder.pop();
+250:            builder.push("earthrend_gauntlet");
+251:            this.attackMultiplier = builder.comment("Multiply all damage done with the Earthrend Gauntlet by this amount.").translation("config.mowziesmobs.attack_multiplier").defineInRange("attack_multiplier", 1.0, 0.0, Double.MAX_VALUE);
+252:            this.breakable = builder.comment(new String[]{"Set to true for the Earthrend Gauntlet to have limited durability.", "Prevents regeneration in inventory."}).translation("config.mowziesmobs.breakable").define("breakable", false);
+253:            this.durability = builder.comment("Earthrend Gauntlet durability").translation("config.mowziesmobs.durability").defineInRange("durability", 400, 1, Integer.MAX_VALUE);
+254:            this.enableTunneling = builder.comment("Set to false to disable the Earthrend Gauntlet's tunneling ability.").translation("config.mowziesmobs.enable_tunneling").define("enable_tunneling", true);
+256:            builder.pop();
+268:            builder.push("ice_crystal");
+269:            this.attackMultiplier = builder.comment("Multiply all damage done with the ice crystal by this amount.").translation("config.mowziesmobs.attack_multiplier").defineInRange("attack_multiplier", 1.0, 0.0, Double.MAX_VALUE);
+270:            this.breakable = builder.comment(new String[]{"Set to true for the ice crystal to have limited durability.", "Prevents regeneration in inventory."}).translation("config.mowziesmobs.breakable").define("breakable", false);
+271:            this.durability = builder.comment("Ice crystal durability").translation("config.mowziesmobs.durability").defineInRange("durability", 600, 1, Integer.MAX_VALUE);
+272:            this.freezeDuration = builder.comment("Freeze duration in ticks (applies to frostmaw too!)").translation("config.mowziesmobs.freeze_duration").defineInRange("freeze_duration", 50, 1, Integer.MAX_VALUE);
+273:            builder.pop();
+281:            builder.push("geomancerArmor");
+283:            builder.pop();
+291:            builder.push("umvuthana_mask");
+293:            builder.pop();
+303:            builder.push("sol_visage");
+305:            this.breakable = builder.comment("Set to true for the Sol Visage to have limited durability.").translation("config.mowziesmobs.breakable").define("breakable", false);
+306:            this.maxFollowers = builder.comment("Maximum number of Umvuthana followers a player can summon at once using the Sol Visage").translation("config.mowziesmobs.max_followers").defineInRange("max_followers", 10, 0, 300);
+307:            builder.pop();
+316:            builder.push("axe_of_a_thousand_metals");
+318:            this.breakable = builder.comment("Set to true for the Axe of a Thousand Metals to have limited durability.").translation("config.mowziesmobs.breakable").define("breakable", false);
+319:            builder.pop();
+328:            builder.push("wrought_helm");
+330:            this.breakable = builder.comment("Set to true for the Wrought Helm to have limited durability.").translation("config.mowziesmobs.breakable").define("breakable", false);
+331:            builder.pop();
+340:            builder.push("Elokosa");
+343:            builder.pop();
+352:            builder.push("bluff");
+355:            builder.pop();
+371:            builder.push("sculptor");
+374:            this.testHeight = builder.comment("How tall (in blocks) the Sculptor's test will be").translation("config.mowziesmobs.test_height").defineInRange("test_height", 60, 1, 500);
+375:            this.testTimeLimit = builder.comment("The time limit (in seconds) for completing the Sculptor's test").translation("config.mowziesmobs.test_time_limit").defineInRange("test_time_limit", 400, 1, 36000);
+376:            this.healsOutOfBattle = builder.comment("Disable/enable the Sculptor healing while not in combat").translation("config.mowziesmobs.heals_out_of_battle").define("heals_out_of_battle", true);
+377:            this.hasBossBar = builder.comment("Disable/enable the Sculptor's boss health bar").translation("config.mowziesmobs.has_boss_bar").define("has_boss_bar", true);
+378:            this.whichItem = builder.comment("Which item the Sculptor desires in exchange for a chance to try his challenge").translation("config.mowziesmobs.trade_which_item").define("trade_which_item", (Object)"mowziesmobs:bluff_rod", ITEM_NAME_PREDICATE);
+379:            this.howMany = builder.comment("How many of the item the Sculptor desires in exchange for a chance to try his challenge").translation("config.mowziesmobs.trade_how_many").defineInRange("trade_how_many", 1, 0, 64);
+380:            this.disappearAfterReward = builder.comment("Set to true for the Sculptor to disappear after a player beats the test and claims the reward.").translation("config.mowziesmobs.disappear_after_reward").define("disappear_after_reward", true);
+381:            builder.pop();
+394:            builder.push("frostmaw");
+397:            this.hasBossBar = builder.comment("Disable/enable Frostmaw's boss health bar").translation("config.mowziesmobs.has_boss_bar").define("has_boss_bar", true);
+398:            this.healsOutOfBattle = builder.comment("Disable/enable frostmaws healing while asleep").translation("config.mowziesmobs.heals_out_of_battle").define("heals_out_of_battle", true);
+399:            this.stealableIceCrystal = builder.comment("Allow players to steal frostmaws' ice crystals (only using specific means!)").translation("config.mowziesmobs.stealable_ice_crystal").define("stealable_ice_crystal", true);
+400:            this.resetHealthWhenRespawn = builder.comment("Disable/enable frostmaws resetting health when a player respawns nearby. (Prevents respawn cheese!)").translation("config.mowziesmobs.reset_health_when_respawn").define("reset_health_when_respawn", true);
+401:            builder.pop();
+416:            builder.push("umvuthi");
+417:            builder.comment("Generation controls for Umvuthana Groves");
+420:            this.hasBossBar = builder.comment("Disable/enable Umvuthi's boss health bar").translation("config.mowziesmobs.has_boss_bar").define("has_boss_bar", true);
+421:            this.healsOutOfBattle = builder.comment("Disable/enable Umvuthi healing while not in combat").translation("config.mowziesmobs.heals_out_of_battle").define("heals_out_of_battle", true);
+422:            this.whichItem = builder.comment("Which item Umvuthi desires in exchange for the Sun's Blessing").translation("config.mowziesmobs.trade_which_item").define("trade_which_item", (Object)"minecraft:gold_block", ITEM_NAME_PREDICATE);
+423:            this.howMany = builder.comment("How many of the item Umvuthi desires in exchange for the Sun's Blessing").translation("config.mowziesmobs.trade_how_many").defineInRange("trade_how_many", 7, 0, 64);
+424:            this.resetHealthWhenRespawn = builder.comment("Disable/enable Umvuthi resetting health when a player respawns nearby. (Prevents respawn cheese!)").translation("config.mowziesmobs.reset_health_when_respawn").define("reset_health_when_respawn", true);
+425:            this.spawnHealersThreshold = builder.comment("Umvuthi will summon healers whenever he loses this much total health.").translation("config.mowziesmobs.spawn_healers_threshold").defineInRange("spawn_healers_threshold", 45, 0, Integer.MAX_VALUE);
+426:            builder.pop();
+438:            builder.push("ferrous_wroughtnaut");
+441:            this.hasBossBar = builder.comment("Disable/enable Ferrous Wroughtnaut's boss health bar").translation("config.mowziesmobs.has_boss_bar").define("has_boss_bar", true);
+442:            this.healsOutOfBattle = builder.comment("Disable/enable Ferrous Wroughtnaut healing while not active").translation("config.mowziesmobs.heals_out_of_battle").define("heals_out_of_battle", true);
+443:            this.resetHealthWhenRespawn = builder.comment("Disable/enable Ferrous Wroughtnaut resetting health when a player respawns nearby. (Prevents respawn cheese!)").translation("config.mowziesmobs.reset_health_when_respawn").define("reset_health_when_respawn", true);
+444:            builder.pop();
+453:            builder.push("grottol");
+456:            builder.pop();
+465:            builder.push("lantern");
+468:            builder.pop();
+477:            builder.push("naga");
+480:            builder.pop();
+489:            builder.push("umvuthana");
+490:            builder.comment(new String[]{"Controls spawning for Umvuthana hunting groups", "Group size controls how many raptors spawn, not followers", "See Umvuthi config for grove structure controls"});
+493:            builder.pop();
+502:            builder.push("foliaath");
+505:            builder.pop();
+516:            builder.push("armor_config");
+517:            this.damageReductionMultiplier = builder.comment("Multiply armor damage reduction by this amount. See official Minecraft Wiki for an explanation of how armor damage reduction works.").translation("config.mowziesmobs.damage_reduction_multiplier").defineInRange("damage_reduction_multiplier", 1.0, 0.0, Double.MAX_VALUE);
+518:            this.toughnessMultiplier = builder.comment("Multiply armor toughness by this amount. See official Minecraft Wiki for an explanation of how armor toughness works.").translation("config.mowziesmobs.toughness_multiplier").defineInRange("toughness_multiplier", 1.0, 0.0, Double.MAX_VALUE);
+519:            builder.pop();
+530:            builder.push("tool_config");
+531:            this.attackDamage = builder.comment("Tool attack damage").translation("config.mowziesmobs.attack_damage").defineInRange("attack_damage", (double)attackDamage, 0.0, Double.MAX_VALUE);
+532:            this.attackSpeed = builder.comment("Tool attack speed").translation("config.mowziesmobs.attack_speed").defineInRange("attack_speed", (double)attackSpeed, 0.0, Double.MAX_VALUE);
+533:            builder.pop();
+542:            builder.push("combat_config");
+543:            this.healthMultiplier = builder.comment("Scale mob health by this value").translation("config.mowziesmobs.health_multiplier").defineInRange("health_multiplier", (double)healthMultiplier, 0.0, Double.MAX_VALUE);
+544:            this.attackMultiplier = builder.comment("Scale mob attack damage by this value").translation("config.mowziesmobs.attack_multiplier").defineInRange("attack_multiplier", (double)attackMultiplier, 0.0, Double.MAX_VALUE);
+545:            builder.pop();
+558:            builder.comment("Controls for spawning structure/mob with world generation");
+559:            builder.push("generation_config");
+560:            this.generationDistance = builder.comment(new String[]{"Smaller number causes more generation, -1 to disable generation", "Maximum number of chunks between placements of this mob/structure.", "NO LONGER USED! USE DATAPACK INSTEAD"}).translation("config.mowziesmobs.generation_distance").defineInRange("generation_distance", generationDistance, -1, Integer.MAX_VALUE);
+561:            this.generationSeparation = builder.comment(new String[]{"Smaller number causes more generation, -1 to disable generation", "Minimum number of chunks between placements of this mob/structure.", "NO LONGER USED! USE DATAPACK INSTEAD"}).translation("config.mowziesmobs.generation_separation").defineInRange("generation_separation", generationSeparation, -1, Integer.MAX_VALUE);
+563:            this.heightMax = builder.comment("Maximum height for generation placement. -65 to ignore").translation("config.mowziesmobs.height_max").defineInRange("height_max", (double)heightMax, -65.0, 256.0);
+564:            this.heightMin = builder.comment("Minimum height for generation placement. -65 to ignore").translation("config.mowziesmobs.height_min").defineInRange("height_min", (double)heightMin, -65.0, 256.0);
+565:            this.avoidStructures = builder.comment(new String[]{"Names of structures this mob/structure will avoid when generating.", "NO LONGER USED! USE DATAPACK INSTEAD"}).translation("config.mowziesmobs.avoid_structures").defineList("avoid_structures", avoidStructures, STRING_PREDICATE);
+566:            builder.pop();
+587:            builder.comment("Controls for vanilla-style mob spawning");
+588:            builder.push("spawn_config");
+589:            this.spawnRate = builder.comment("Smaller number causes less spawning, 0 to disable spawning").translation("config.mowziesmobs.spawn_rate").defineInRange("spawn_rate", spawnRate, 0, Integer.MAX_VALUE);
+590:            this.minGroupSize = builder.comment("Minimum number of mobs that appear in a spawn group").translation("config.mowziesmobs.min_group_size").defineInRange("min_group_size", minGroupSize, 1, Integer.MAX_VALUE);
+591:            this.maxGroupSize = builder.comment("Maximum number of mobs that appear in a spawn group").translation("config.mowziesmobs.max_group_size").defineInRange("max_group_size", maxGroupSize, 1, Integer.MAX_VALUE);
+592:            this.extraRarity = builder.comment("Probability of a spawn attempt succeeding. 1 for normal spawning, 0 will prevent spawning. Used to make mobs extra rare.").translation("config.mowziesmobs.extra_rarity").defineInRange("extra_rarity", extraRarity, 0.0, 1.0);
+594:            this.dimensions = builder.comment("Names of dimensions this mob can spawn in").translation("config.mowziesmobs.dimensions").defineList("dimensions", Collections.singletonList("minecraft:overworld"), STRING_PREDICATE);
+595:            this.allowedBlocks = builder.comment("Names of blocks this mob is allowed to spawn on. Leave blank to ignore block names.").translation("config.mowziesmobs.allowed_blocks").defineList("allowed_blocks", allowedBlocks, STRING_PREDICATE);
+596:            this.allowedBlockTags = builder.comment("Tags of blocks this mob is allowed to spawn on. Leave blank to ignore block tags.").translation("config.mowziesmobs.allowed_block_tags").defineList("allowed_block_tags", allowedBlockTags, STRING_PREDICATE);
+597:            this.heightMax = builder.comment("Maximum height for this spawn. -65 to ignore.").translation("config.mowziesmobs.height_max").defineInRange("height_max", heightMax, -65, 256);
+598:            this.heightMin = builder.comment("Minimum height for this spawn. -65 to ignore.").translation("config.mowziesmobs.height_min").defineInRange("height_min", heightMin, -65, 256);
+599:            this.needsDarkness = builder.comment("Set to true to only allow this mob to spawn in the dark, like zombies and skeletons.").translation("config.mowziesmobs.needs_darkness").define("needs_darkness", needsDarkness);
+600:            this.needsSeeSky = builder.comment("Set to true to only spawn mob if it can see the sky.").translation("config.mowziesmobs.min_group_size").define("needs_see_sky", needsSeeSky);
+601:            this.needsCantSeeSky = builder.comment("Set to true to only spawn mob if it can't see the sky.").translation("config.mowziesmobs.min_group_size").define("needs_cant_see_sky", needsCantSeeSky);
+602:            this.avoidStructures = builder.comment("Names of structures this mob will avoid spawning near.").translation("config.mowziesmobs.avoid_structures").defineList("avoid_structures", avoidStructures, STRING_PREDICATE);
+603:            builder.pop();
+613:            builder.push("biome_config");
+614:            builder.comment("Mowzie's Mobs bosses cannot generate in modded or non-overworld biomes unless the biome is added to the 'has_structure/has_mowzie_structure' tag via a datapack!");
+615:            this.biomeTags = builder.comment(new String[]{"Each entry is a combination of allowed biome tags or biome names.", "Separate types with commas to require biomes to have all tags in an entry", "Put a '!' before a biome tag to mean NOT that tag", "A blank entry means all biomes. No entries means no biomes.", "For example, 'minecraft:is_forest,forge:is_spooky,!forge:is_snowy' would me
+616:            this.biomeWhitelist = builder.comment("Allow spawns in these biomes regardless of the biome tag settings").translation("config.mowziesmobs.biome_whitelist").defineList("biome_whitelist", biomeWhitelist, BIOME_COMBO_PREDICATE);
+617:            this.biomeBlacklist = builder.comment("Prevent spawns in these biomes regardless of the biome tag settings").translation("config.mowziesmobs.biome_blacklist").defineList("biome_blacklist", biomeBlacklist, BIOME_COMBO_PREDICATE);
+618:            builder.pop();
+== attributes
+com/bobmowzie/mowziesmobs/server/entity/naga/EntityNaga.java:407:        return MowzieEntity.createAttributes().m_22268_(Attributes.f_22276_, 30.0).m_22268_(Attributes.f_22279_, 12.0).m_22268_(Attributes.f_22277_, 40.0).m_22268_(Attributes.f_22281_, 4.0);
+com/bobmowzie/mowziesmobs/server/entity/sculptor/EntitySculptor.java:373:        return MowzieEntity.createAttributes().m_22268_(Attributes.f_22281_, 10.0).m_22268_(Attributes.f_22276_, 140.0).m_22268_(Attributes.f_22278_, 1.0).m_22268_(Attributes.f_22277_, 60.0);
+com/bobmowzie/mowziesmobs/server/entity/wroughtnaut/EntityWroughtnaut.java:208:        return MowzieEntity.createAttributes().m_22268_(Attributes.f_22281_, 30.0).m_22268_(Attributes.f_22276_, 40.0).m_22268_(Attributes.f_22278_, 1.0);
+com/bobmowzie/mowziesmobs/server/entity/frostmaw/EntityFrostmaw.java:294:        return MowzieEntity.createAttributes().m_22268_(Attributes.f_22281_, 10.0).m_22268_(Attributes.f_22276_, 250.0).m_22268_(Attributes.f_22278_, 1.0).m_22268_(Attributes.f_22277_, 50.0).m_22268_(Attributes.f_22279_, 0.3);
+com/bobmowzie/mowziesmobs/server/entity/bluff/EntityBluff.java:214:        return MowzieEntity.createAttributes().m_22268_(Attributes.f_22281_, 18.0).m_22268_(Attributes.f_22276_, 45.0).m_22268_(Attributes.f_22279_, (double)0.23f).m_22268_(Attributes.f_22280_, (double)0.23f).m_22268_(Attributes.f_22278_, 1.0).m_22268_(Attributes.f_22277_, 32.0);
+com/bobmowzie/mowziesmobs/server/entity/grottol/EntityGrottol.java:241:        return MowzieEntity.createAttributes().m_22268_(Attributes.f_22276_, 20.0).m_22268_(Attributes.f_22278_, 1.0);
+com/bobmowzie/mowziesmobs/server/entity/umvuthana/EntityUmvuthana.java:453:        return MowzieEntity.createAttributes().m_22268_(Attributes.f_22281_, 3.0).m_22268_(Attributes.f_22276_, 8.0);
+com/bobmowzie/mowziesmobs/server/entity/umvuthana/EntityUmvuthanaRaptor.java:104:        return MowzieEntity.createAttributes().m_22268_(Attributes.f_22281_, 6.0).m_22268_(Attributes.f_22276_, 10.0);
+com/bobmowzie/mowziesmobs/server/entity/umvuthana/EntityUmvuthanaFollowerToPlayer.java:153:        return MowzieEntity.createAttributes().m_22268_(Attributes.f_22281_, 7.0).m_22268_(Attributes.f_22276_, 20.0);
+com/bobmowzie/mowziesmobs/server/entity/umvuthana/EntityUmvuthi.java:379:        return MowzieEntity.createAttributes().m_22268_(Attributes.f_22281_, 2.0).m_22268_(Attributes.f_22276_, 150.0).m_22268_(Attributes.f_22278_, 1.0).m_22268_(Attributes.f_22277_, 40.0);
+com/bobmowzie/mowziesmobs/server/entity/elokosa/EntityElokosa.java:505:        return MowzieEntity.createAttributes().m_22268_(Attributes.f_22281_, 5.0).m_22268_(Attributes.f_22276_, 17.0).m_22268_(Attributes.f_22279_, (double)0.2f).m_22268_(Attributes.f_22277_, 32.0).m_22268_(Attributes.f_22288_, (double)0.42f).m_22268_((Attribute)ForgeMod.ENTITY_GRAVITY.get(), (double)0.095f);
+com/bobmowzie/mowziesmobs/server/entity/elokosa/EntityElokosaHowler.java:98:        return EntityElokosa.createAttributes().m_22268_(Attributes.f_22281_, 6.0).m_22268_(Attributes.f_22276_, 20.0);
+com/bobmowzie/mowziesmobs/server/entity/foliaath/EntityBabyFoliaath.java:96:        return MowzieEntity.createAttributes().m_22268_(Attributes.f_22276_, 1.0).m_22268_(Attributes.f_22278_, 1.0);
+com/bobmowzie/mowziesmobs/server/entity/foliaath/EntityFoliaath.java:160:        return MowzieEntity.createAttributes().m_22268_(Attributes.f_22281_, 8.0).m_22268_(Attributes.f_22276_, 10.0).m_22268_(Attributes.f_22278_, 1.0);
+com/bobmowzie/mowziesmobs/server/entity/lantern/EntityLantern.java:105:        return MowzieEntity.createAttributes().m_22268_(Attributes.f_22276_, 4.0).m_22268_(Attributes.f_22280_, 0.3).m_22268_(Attributes.f_22279_, 0.2);
+== damage · heal · invulnerability lines (no client classes)
+com/bobmowzie/mowziesmobs/server/damage/DamageUtil.java:7: *  net.minecraft.tags.DamageTypeTags
+com/bobmowzie/mowziesmobs/server/damage/DamageUtil.java:22:import net.minecraft.tags.DamageTypeTags;
+com/bobmowzie/mowziesmobs/server/damage/DamageUtil.java:49:            boolean hit1Registered = hit1 = target.m_6469_(source1, amount1);
+com/bobmowzie/mowziesmobs/server/damage/DamageUtil.java:58:            boolean hit2Registered = hit2 = target.m_6469_(source2, amount2);
+com/bobmowzie/mowziesmobs/server/damage/DamageUtil.java:73:                    if (source2.m_269533_(DamageTypeTags.f_268745_)) {
+com/bobmowzie/mowziesmobs/server/damage/DamageUtil.java:75:                    } else if (source2.m_269533_(DamageTypeTags.f_268581_)) {
+com/bobmowzie/mowziesmobs/server/damage/DamageUtil.java:94:            byte b0 = source.m_269533_(DamageTypeTags.f_268581_) ? (byte)36 : (source.m_269533_(DamageTypeTags.f_268745_) ? (byte)37 : 2);
+com/bobmowzie/mowziesmobs/server/ServerEventHandler.java:14: *  net.minecraft.tags.DamageTypeTags
+com/bobmowzie/mowziesmobs/server/ServerEventHandler.java:152:import net.minecraft.tags.DamageTypeTags;
+com/bobmowzie/mowziesmobs/server/ServerEventHandler.java:412:        if (!source.m_269533_(DamageTypeTags.f_268630_) && livingEntity.m_21023_((MobEffect)EffectHandler.SUNBLOCK.get()) && !source.m_276093_(DamageTypes.f_268724_) && (f2 = (f1 = damage) - (damage = Math.max((f = damage * (float)(j2 = 25
+com/bobmowzie/mowziesmobs/server/ServerEventHandler.java:427:        if (event.getSource().m_269533_(DamageTypeTags.f_268745_)) {
+com/bobmowzie/mowziesmobs/server/ServerEventHandler.java:842:            } else if (weapon.m_41720_() instanceof ItemSpear && target instanceof Animal && target.m_21233_() <= 30.0f && (double)attacker.m_9236_().m_213780_().m_188501_() <= 0.334) {
+com/bobmowzie/mowziesmobs/server/ServerEventHandler.java:886:            mob.m_21153_(mob.m_21233_());
+com/bobmowzie/mowziesmobs/server/item/ItemUmvuthanaMask.java:164:                umvuthana.m_21153_((1.0f - durability) * umvuthana.m_21233_());
+com/bobmowzie/mowziesmobs/server/potion/EffectSunblock.java:23:        if (k > 0 && entityLivingBaseIn.f_19797_ % k == 0 && entityLivingBaseIn.m_21223_() < entityLivingBaseIn.m_21233_()) {
+com/bobmowzie/mowziesmobs/server/potion/EffectSunblock.java:24:            entityLivingBaseIn.m_5634_(1.0f);
+com/bobmowzie/mowziesmobs/server/ai/animation/AnimationFWNVerticalAttackAI.java:66:                entityHit.m_6469_(((EntityWroughtnaut)this.entity).m_269291_().m_269333_((LivingEntity)this.entity), damage * 1.5f);
+com/bobmowzie/mowziesmobs/server/ai/animation/AnimationFWNAttackAI.java:99:                    entityHit.m_6469_(((EntityWroughtnaut)this.entity).m_269291_().m_269333_((LivingEntity)this.entity), damage);
+com/bobmowzie/mowziesmobs/server/ai/animation/AnimationFWNAttackAI.java:137:                    entityHit.m_6469_(((EntityWroughtnaut)this.entity).m_269291_().m_269333_((LivingEntity)this.entity), damage);
+com/bobmowzie/mowziesmobs/server/ai/animation/AnimationFWNAttackAI.java:170:                    entityHit.m_6469_(((EntityWroughtnaut)this.entity).m_269291_().m_269333_((LivingEntity)this.entity), damage);
+com/bobmowzie/mowziesmobs/server/ai/animation/AnimationFWNStompAttackAI.java:94:                            entity.m_6469_(entity.m_269291_().m_269333_((LivingEntity)this.entity), (factor * 5.0f + 1.0f) * ((Double)ConfigHandler.COMMON.MOBS.FERROUS_WROUGHTNAUT.combatConfig.attackMultiplier.get()).flo
+com/bobmowzie/mowziesmobs/server/entity/naga/EntityNaga.java:632:        boolean flag = super.m_6469_(source, damage);
+com/bobmowzie/mowziesmobs/server/entity/sculptor/EntitySculptor.java:506:                this.m_5634_(0.3f);
+com/bobmowzie/mowziesmobs/server/entity/sculptor/EntitySculptor.java:528:        return super.m_6469_(source, damage);
+com/bobmowzie/mowziesmobs/server/entity/sculptor/EntitySculptor.java:1073:                        this.getBoulder().explode();
+com/bobmowzie/mowziesmobs/server/entity/sculptor/EntitySculptor.java:1120:                this.getBoulder().explode();
+com/bobmowzie/mowziesmobs/server/entity/wroughtnaut/EntityWroughtnaut.java:23: *  net.minecraft.tags.DamageTypeTags
+com/bobmowzie/mowziesmobs/server/entity/wroughtnaut/EntityWroughtnaut.java:99:import net.minecraft.tags.DamageTypeTags;
+com/bobmowzie/mowziesmobs/server/entity/wroughtnaut/EntityWroughtnaut.java:238:                return super.m_6469_(source, amount);
+com/bobmowzie/mowziesmobs/server/entity/wroughtnaut/EntityWroughtnaut.java:241:        } else if (source.m_269533_(DamageTypeTags.f_268738_)) {
+com/bobmowzie/mowziesmobs/server/entity/wroughtnaut/EntityWroughtnaut.java:242:            return super.m_6469_(source, amount);
+com/bobmowzie/mowziesmobs/server/entity/wroughtnaut/EntityWroughtnaut.java:330:            this.m_5634_(0.3f);
+com/bobmowzie/mowziesmobs/server/entity/effects/EntitySuperNova.java:100:                entity.m_6469_(this.m_269291_().m_269299_((Entity)this, this.getCaster()), 4.0f);
+com/bobmowzie/mowziesmobs/server/entity/effects/EntityAxeAttack.java:233:                entityHit.m_6469_(this.m_269291_().m_269333_(this.getCaster()), damage);
+com/bobmowzie/mowziesmobs/server/entity/effects/EntityIceBall.java:67:                if (entity == this.getCaster() || entity instanceof ItemEntity || entity.m_6095_().m_204039_(EntityTypeTags.f_144294_) || entity instanceof EnderDragon || !entity.m_6469_(this.m_269291_().m_269109_(), 3.0f * ((Doub
+com/bobmowzie/mowziesmobs/server/entity/effects/EntityIceBall.java:72:            this.explode();
+com/bobmowzie/mowziesmobs/server/entity/effects/EntityIceBreath.java:173:            if ((!inRange || !yawCheck || !pitchCheck) && !frostmawCloseCheck || !this.raytraceCheckEntity(entityHit) || !entityHit.m_6469_(this.m_269291_().m_269109_(), damage) || !(entityHit instanceof LivingEntity)) continue
+com/bobmowzie/mowziesmobs/server/entity/effects/EntitySunstrike.java:239:            if (entity.m_6469_(this.m_269291_().m_269299_((Entity)this, this.caster), damageMob)) {
+com/bobmowzie/mowziesmobs/server/entity/effects/EntitySunstrike.java:240:                entity.f_19802_ = 0;
+com/bobmowzie/mowziesmobs/server/entity/effects/EntitySunstrike.java:242:            if (!entity.m_6469_(this.m_269291_().m_269549_(), damageFire)) continue;
+com/bobmowzie/mowziesmobs/server/entity/effects/geomancy/EntityBoulderBase.java:215:            super.explode();
+com/bobmowzie/mowziesmobs/server/entity/effects/geomancy/EntityBoulderSculptor.java:122:                this.explode();
+com/bobmowzie/mowziesmobs/server/entity/effects/geomancy/EntityBoulderSculptor.java:136:            this.explode();
+com/bobmowzie/mowziesmobs/server/entity/effects/geomancy/EntityBoulderSculptor.java:435:            this.explode();
+com/bobmowzie/mowziesmobs/server/entity/effects/geomancy/EntityPillar.java:132:                        boulder.explode();
+com/bobmowzie/mowziesmobs/server/entity/effects/geomancy/EntityPillar.java:159:            this.explode();
+com/bobmowzie/mowziesmobs/server/entity/effects/geomancy/EntityPillar.java:260:        super.explode();
+com/bobmowzie/mowziesmobs/server/entity/effects/geomancy/EntityBoulderProjectile.java:158:            this.explode();
+com/bobmowzie/mowziesmobs/server/entity/effects/geomancy/EntityBoulderProjectile.java:171:                boolean didHurt = this.getCaster() != null ? entity.m_6469_(this.m_269291_().m_269299_((Entity)this, this.getCaster()), (float)this.damage) : entity.m_6469_(this.m_269291_().m_269264_(), (float)
+com/bobmowzie/mowziesmobs/server/entity/effects/geomancy/EntityBoulderProjectile.java:176:                this.explode();
+com/bobmowzie/mowziesmobs/server/entity/effects/geomancy/EntityBoulderProjectile.java:181:            this.explode();
+com/bobmowzie/mowziesmobs/server/entity/effects/geomancy/EntityBoulderProjectile.java:231:                this.explode();
+com/bobmowzie/mowziesmobs/server/entity/effects/geomancy/EntityBoulderProjectile.java:294:                    this.explode();
+com/bobmowzie/mowziesmobs/server/entity/effects/geomancy/EntityGeomancyBase.java:167:                this.explode();
+com/bobmowzie/mowziesmobs/server/entity/effects/geomancy/EntityEarthSpike.java:110:                entity.m_6469_(this.m_269291_().m_269299_((Entity)this, this.getCaster()), (float)damage);
+com/bobmowzie/mowziesmobs/server/entity/effects/geomancy/EntityEarthSpike.java:151:        super.explode();
+com/bobmowzie/mowziesmobs/server/entity/effects/EntityPoisonBall.java:74:                if (entity == this.getCaster() || entity instanceof EntityNaga || entity instanceof ItemEntity || !entity.m_6469_(this.m_269291_().m_269104_((Entity)this, (Entity)this.getCaster()), 3.0f * ((Double)ConfigHandler
+com/bobmowzie/mowziesmobs/server/entity/effects/EntityPoisonBall.java:79:            this.explode();
+com/bobmowzie/mowziesmobs/server/entity/effects/EntityPoisonBall.java:135:                if (entity == this.getCaster() || entity instanceof EntityNaga || !entity.m_6469_(this.m_269291_().m_269104_((Entity)this, (Entity)this.getCaster()), 3.0f * ((Double)ConfigHandler.COMMON.MOBS.NAGA.combatConfig.
+com/bobmowzie/mowziesmobs/server/entity/effects/EntitySolarBeam.java:234:                    target.m_6469_(this.m_269291_().m_269299_((Entity)this, this.caster), damageMob);
+com/bobmowzie/mowziesmobs/server/entity/frostmaw/EntityFrostmaw.java:17: *  net.minecraft.tags.DamageTypeTags
+com/bobmowzie/mowziesmobs/server/entity/frostmaw/EntityFrostmaw.java:107:import net.minecraft.tags.DamageTypeTags;
+com/bobmowzie/mowziesmobs/server/entity/frostmaw/EntityFrostmaw.java:597:                this.m_5634_(0.3f);
+com/bobmowzie/mowziesmobs/server/entity/frostmaw/EntityFrostmaw.java:859:        if (source.m_269533_(DamageTypeTags.f_268549_)) {
+com/bobmowzie/mowziesmobs/server/entity/frostmaw/EntityFrostmaw.java:865:        if (source.m_269533_(DamageTypeTags.f_268745_)) {
+com/bobmowzie/mowziesmobs/server/entity/frostmaw/EntityFrostmaw.java:888:        boolean attack = super.m_6469_(source, damage);
+com/bobmowzie/mowziesmobs/server/entity/bluff/EntityBluff.java:277:        return super.m_6469_(source, damage);
+com/bobmowzie/mowziesmobs/server/entity/bluff/EntityBluff.java:520:                        entity.m_6469_(((EntityBluff)this.getUser()).m_269291_().m_269333_(this.getUser()), (float)damage);
+com/bobmowzie/mowziesmobs/server/entity/MowzieGeckoEntity.java:93:        boolean attack = super.m_6469_(source, damage);
+com/bobmowzie/mowziesmobs/server/entity/MowzieLLibraryEntity.java:48:        boolean attack = super.m_6469_(source, damage);
+com/bobmowzie/mowziesmobs/server/entity/grottol/EntityGrottol.java:18: *  net.minecraft.tags.DamageTypeTags
+com/bobmowzie/mowziesmobs/server/entity/grottol/EntityGrottol.java:94:import net.minecraft.tags.DamageTypeTags;
+com/bobmowzie/mowziesmobs/server/entity/grottol/EntityGrottol.java:295:                return super.m_6469_(source, this.m_21223_());
+com/bobmowzie/mowziesmobs/server/entity/grottol/EntityGrottol.java:306:        return super.m_6469_(source, amount);
+com/bobmowzie/mowziesmobs/server/entity/umvuthana/EntityUmvuthanaCrane.java:142:                return ((Mob)target).m_5448_() != null || target.m_21223_() < target.m_21233_();
+com/bobmowzie/mowziesmobs/server/entity/umvuthana/EntityUmvuthanaCrane.java:160:                return super.m_8045_() && (livingentity.m_21223_() < livingentity.m_21233_() || targetHasTarget) && canHeal;
+com/bobmowzie/mowziesmobs/server/entity/umvuthana/EntityUmvuthanaCrane.java:203:                target.m_5634_(0.15f);
+com/bobmowzie/mowziesmobs/server/entity/umvuthana/EntityUmvuthanaCrane.java:208:    public boolean m_6673_(DamageSource source) {
+com/bobmowzie/mowziesmobs/server/entity/umvuthana/EntityUmvuthanaCrane.java:210:        return super.m_6673_(source) || (!this.active || teleporting || !this.hasTriedOrSucceededTeleport) && !source.m_276093_(DamageTypes.f_268724_) && this.timeUntilDeath != 0;
+com/bobmowzie/mowziesmobs/server/entity/umvuthana/EntityUmvuthana.java:17: *  net.minecraft.tags.DamageTypeTags
+com/bobmowzie/mowziesmobs/server/entity/umvuthana/EntityUmvuthana.java:120:import net.minecraft.tags.DamageTypeTags;
+com/bobmowzie/mowziesmobs/server/entity/umvuthana/EntityUmvuthana.java:536:            this.m_6469_(this.m_269291_().m_269104_((Entity)this, null), this.m_21223_() + 1.0f);
+com/bobmowzie/mowziesmobs/server/entity/umvuthana/EntityUmvuthana.java:719:        if (angleFlag && this.getMaskType().canBlock && entity instanceof LivingEntity && (this.getActiveAbility() == null || this.getActiveAbilityType() == HURT_ABILITY || this.getActiveAbilityType() == BLOCK_ABILITY) && !so
+com/bobmowzie/mowziesmobs/server/entity/umvuthana/EntityUmvuthana.java:731:        return super.m_6469_(source, damage);
+com/bobmowzie/mowziesmobs/server/entity/umvuthana/EntityUmvuthi.java:31: *  net.minecraft.tags.DamageTypeTags
+com/bobmowzie/mowziesmobs/server/entity/umvuthana/EntityUmvuthi.java:160:import net.minecraft.tags.DamageTypeTags;
+com/bobmowzie/mowziesmobs/server/entity/umvuthana/EntityUmvuthi.java:605:                this.m_5634_(0.3f);
+com/bobmowzie/mowziesmobs/server/entity/umvuthana/EntityUmvuthi.java:607:            if (this.m_21223_() == this.m_21233_()) {
+com/bobmowzie/mowziesmobs/server/entity/umvuthana/EntityUmvuthi.java:645:        if (this.m_21023_((MobEffect)EffectHandler.SUNBLOCK.get()) && !source.m_269533_(DamageTypeTags.f_268738_)) {
+com/bobmowzie/mowziesmobs/server/entity/umvuthana/EntityUmvuthi.java:653:        boolean superResult = super.m_6469_(source, damage);
+com/bobmowzie/mowziesmobs/server/entity/MowzieEntity.java:186:                this.m_21153_(this.m_21233_());
+com/bobmowzie/mowziesmobs/server/entity/MowzieEntity.java:419:        if (flag = entityIn.m_6469_(this.m_269291_().m_269333_((LivingEntity)this), f)) {
+com/bobmowzie/mowziesmobs/server/entity/MowzieEntity.java:453:        return this.m_21223_() / this.m_21233_();
+com/bobmowzie/mowziesmobs/server/entity/elokosa/EntityElokosa.java:514:        boolean attacked = super.m_6469_(source, damage);
+com/bobmowzie/mowziesmobs/server/entity/elokosa/EntityElokosa.java:822:            this.m_21153_(this.m_21233_() * healthFraction);
+com/bobmowzie/mowziesmobs/server/entity/elokosa/EntityElokosa.java:833:            this.m_21153_(this.m_21233_() * healthFraction);
+com/bobmowzie/mowziesmobs/server/entity/foliaath/EntityFoliaath.java:15: *  net.minecraft.tags.DamageTypeTags
+com/bobmowzie/mowziesmobs/server/entity/foliaath/EntityFoliaath.java:64:import net.minecraft.tags.DamageTypeTags;
+com/bobmowzie/mowziesmobs/server/entity/foliaath/EntityFoliaath.java:286:        return (damageSource.m_269533_(DamageTypeTags.f_268738_) || this.active) && super.m_6469_(damageSource, amount);
+com/bobmowzie/mowziesmobs/server/bossinfo/MMBossInfoServer.java:39:        this.m_142711_(this.entity.m_21223_() / this.entity.m_21233_());

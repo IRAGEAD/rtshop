@@ -1,0 +1,335 @@
+== jar: packcache/the-illusioner-1.5.1-1.20.1-forge.jar
+== mods.toml
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "illusioner"
+version = "1.5.1+1.20.1-forge"
+displayName = "The Illusioner"
+description = "A boss fight against The Illusioner, waiting beneath every woodland mansion."
+authors = "fqkeh"
+logoFile = "assets/illusioner/icon.png"
+
+[[dependencies.illusioner]]
+modId = "forge"
+mandatory = true
+versionRange = "[47.4.29,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.illusioner]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,1.20.2)"
+ordering = "NONE"
+side = "BOTH"
+
+== classes
+com/fqkeh/illusioner/IllusionerMod.class
+com/fqkeh/illusioner/McCompat.class
+com/fqkeh/illusioner/boss/AttackContext.class
+com/fqkeh/illusioner/boss/AttackOutcome.class
+com/fqkeh/illusioner/boss/AttackRegistry.class
+com/fqkeh/illusioner/boss/AttackSelector.class
+com/fqkeh/illusioner/boss/BossAi$Slot.class
+com/fqkeh/illusioner/boss/BossAi.class
+com/fqkeh/illusioner/boss/BossAttack.class
+com/fqkeh/illusioner/boss/BossBrain.class
+com/fqkeh/illusioner/boss/BossBrainSlot.class
+com/fqkeh/illusioner/boss/BossDamage.class
+com/fqkeh/illusioner/boss/Frenzy.class
+com/fqkeh/illusioner/boss/StackRules.class
+com/fqkeh/illusioner/boss/Summons.class
+com/fqkeh/illusioner/boss/TargetRotation.class
+com/fqkeh/illusioner/boss/illusioner/AttackIds.class
+com/fqkeh/illusioner/boss/illusioner/BossDrift.class
+com/fqkeh/illusioner/boss/illusioner/HighGroundTrigger.class
+com/fqkeh/illusioner/boss/illusioner/IllusionerAi.class
+com/fqkeh/illusioner/boss/illusioner/IllusionerAttacks.class
+com/fqkeh/illusioner/boss/illusioner/IllusionerBossBars.class
+com/fqkeh/illusioner/boss/illusioner/IllusionerEntity.class
+com/fqkeh/illusioner/boss/illusioner/IllusionerTaunts.class
+com/fqkeh/illusioner/boss/illusioner/Kneeling.class
+com/fqkeh/illusioner/boss/illusioner/illusion/IllusionGhost.class
+com/fqkeh/illusioner/boss/illusioner/illusion/SkyRiftAnnouncer.class
+com/fqkeh/illusioner/boss/illusioner/illusion/clone/IllusionerCloneAttack$1.class
+com/fqkeh/illusioner/boss/illusioner/illusion/clone/IllusionerCloneAttack$Beat.class
+com/fqkeh/illusioner/boss/illusioner/illusion/clone/IllusionerCloneAttack$Figure.class
+com/fqkeh/illusioner/boss/illusioner/illusion/clone/IllusionerCloneAttack.class
+com/fqkeh/illusioner/boss/illusioner/illusion/clone/IllusionerCloneEntity.class
+com/fqkeh/illusioner/boss/illusioner/illusion/illager/GhostBody.class
+com/fqkeh/illusioner/boss/illusioner/illusion/illager/GhostedIllager.class
+com/fqkeh/illusioner/boss/illusioner/illusion/illager/GhostedIllagerRaidAttack$Slot.class
+com/fqkeh/illusioner/boss/illusioner/illusion/illager/GhostedIllagerRaidAttack.class
+com/fqkeh/illusioner/boss/illusioner/illusion/illager/GhostedPillagerEntity.class
+com/fqkeh/illusioner/boss/illusioner/illusion/illager/GhostedVindicatorEntity.class
+com/fqkeh/illusioner/boss/illusioner/illusion/masquerade/Masquerade.class
+com/fqkeh/illusioner/boss/illusioner/illusion/meteor/MeteorStrike.class
+com/fqkeh/illusioner/boss/illusioner/illusion/meteor/MeteorSwarmAttack.class
+com/fqkeh/illusioner/boss/illusioner/illusion/phantom/GhostedPhantomAttack.class
+com/fqkeh/illusioner/boss/illusioner/illusion/phantom/GhostedPhantomEntity.class
+com/fqkeh/illusioner/boss/illusioner/illusion/phantom/PhantomFlash.class
+com/fqkeh/illusioner/boss/illusioner/illusion/phantom/PhantomTornadoAttack$Flash.class
+com/fqkeh/illusioner/boss/illusioner/illusion/phantom/PhantomTornadoAttack.class
+com/fqkeh/illusioner/boss/illusioner/illusion/phantom/TornadoRing.class
+com/fqkeh/illusioner/boss/illusioner/illusion/platform/PlatformDisk.class
+com/fqkeh/illusioner/boss/illusioner/illusion/platform/PlatformFlight.class
+com/fqkeh/illusioner/boss/illusioner/illusion/platform/PlatformHazards$Charge.class
+com/fqkeh/illusioner/boss/illusioner/illusion/platform/PlatformHazards.class
+com/fqkeh/illusioner/boss/illusioner/illusion/platform/PlatformLayout.class
+com/fqkeh/illusioner/boss/illusioner/illusion/platform/PlatformRescue.class
+com/fqkeh/illusioner/boss/illusioner/illusion/platform/PlatformRunAttack.class
+com/fqkeh/illusioner/boss/illusioner/illusion/platform/PlatformTremor.class
+com/fqkeh/illusioner/boss/illusioner/illusion/platform/PlatformWorld.class
+com/fqkeh/illusioner/boss/illusioner/illusion/ravager/GhostedRavagerAttack.class
+com/fqkeh/illusioner/boss/illusioner/illusion/ravager/GhostedRavagerEntity.class
+com/fqkeh/illusioner/boss/illusioner/prism/BoltMotion.class
+com/fqkeh/illusioner/boss/illusioner/prism/ChargeMotion.class
+com/fqkeh/illusioner/boss/illusioner/prism/DashMotion.class
+com/fqkeh/illusioner/boss/illusioner/prism/GridMotion.class
+com/fqkeh/illusioner/boss/illusioner/prism/LanceMotion.class
+com/fqkeh/illusioner/boss/illusioner/prism/MeteorMotion.class
+com/fqkeh/illusioner/boss/illusioner/prism/MirrorMotion.class
+com/fqkeh/illusioner/boss/illusioner/prism/PrismField.class
+com/fqkeh/illusioner/boss/illusioner/prism/PrismKind.class
+com/fqkeh/illusioner/boss/illusioner/prism/PrismMath.class
+com/fqkeh/illusioner/boss/illusioner/prism/PrismMotion.class
+com/fqkeh/illusioner/boss/illusioner/prism/PrismVolley.class
+com/fqkeh/illusioner/boss/illusioner/prism/RainbowMotion.class
+com/fqkeh/illusioner/boss/illusioner/prism/RingMotion.class
+com/fqkeh/illusioner/boss/illusioner/prism/SunLineMotion.class
+com/fqkeh/illusioner/boss/illusioner/prism/SunMotion.class
+com/fqkeh/illusioner/boss/illusioner/prism/attack/BossFlight.class
+com/fqkeh/illusioner/boss/illusioner/prism/attack/EtherealLanceAttack$1.class
+com/fqkeh/illusioner/boss/illusioner/prism/attack/EtherealLanceAttack$Mode.class
+com/fqkeh/illusioner/boss/illusioner/prism/attack/EtherealLanceAttack.class
+com/fqkeh/illusioner/boss/illusioner/prism/attack/EverlastingRainbowAttack.class
+com/fqkeh/illusioner/boss/illusioner/prism/attack/PrismAscension.class
+com/fqkeh/illusioner/boss/illusioner/prism/attack/PrismAttacks.class
+com/fqkeh/illusioner/boss/illusioner/prism/attack/PrismCaster.class
+com/fqkeh/illusioner/boss/illusioner/prism/attack/PrismDashAttack.class
+com/fqkeh/illusioner/boss/illusioner/prism/attack/PrismGridAttack$Figure.class
+com/fqkeh/illusioner/boss/illusioner/prism/attack/PrismGridAttack.class
+com/fqkeh/illusioner/boss/illusioner/prism/attack/PrismaticBoltsAttack.class
+com/fqkeh/illusioner/boss/illusioner/prism/attack/SunDanceAttack.class
+com/fqkeh/illusioner/boss/illusioner/prism/attack/SunLinesAttack.class
+com/fqkeh/illusioner/boss/phase/BossPhase.class
+com/fqkeh/illusioner/boss/phase/PhaseTable.class
+com/fqkeh/illusioner/boss/trigger/AttackTrigger.class
+com/fqkeh/illusioner/boss/trigger/TriggerRegistry.class
+com/fqkeh/illusioner/client/ClientArena.class
+com/fqkeh/illusioner/client/ClientFrame.class
+com/fqkeh/illusioner/client/ClientSession.class
+com/fqkeh/illusioner/client/HookHealth$Hook.class
+com/fqkeh/illusioner/client/HookHealth.class
+com/fqkeh/illusioner/client/IllusionerModClient.class
+com/fqkeh/illusioner/client/compat/IrisCompat.class
+com/fqkeh/illusioner/client/compat/LegacyCameraBasis.class
+com/fqkeh/illusioner/client/debug/DebugFlags.class
+com/fqkeh/illusioner/client/debug/FloorMatch.class
+com/fqkeh/illusioner/client/debug/FramePerf$Frame.class
+com/fqkeh/illusioner/client/debug/FramePerf$GpuSpan.class
+com/fqkeh/illusioner/client/debug/FramePerf$Section.class
+com/fqkeh/illusioner/client/debug/FramePerf.class
+com/fqkeh/illusioner/client/debug/FramePerfCommand.class
+com/fqkeh/illusioner/client/debug/LiveLogClient.class
+com/fqkeh/illusioner/client/debug/SweepProbes$Motion.class
+com/fqkeh/illusioner/client/debug/SweepProbes.class
+com/fqkeh/illusioner/client/debug/TpsSweepClient.class
+com/fqkeh/illusioner/client/debug/VisualProbe$Aim.class
+com/fqkeh/illusioner/client/debug/VisualProbe$Shot.class
+com/fqkeh/illusioner/client/debug/VisualProbe.class
+com/fqkeh/illusioner/client/dialogue/DialogueClock.class
+com/fqkeh/illusioner/client/dialogue/DialogueScript$Cue.class
+com/fqkeh/illusioner/client/dialogue/DialogueScript$Kind.class
+com/fqkeh/illusioner/client/dialogue/DialogueScript$Word.class
+com/fqkeh/illusioner/client/dialogue/DialogueScript.class
+com/fqkeh/illusioner/client/dialogue/DialogueSubtitles$Placed.class
+com/fqkeh/illusioner/client/dialogue/DialogueSubtitles.class
+com/fqkeh/illusioner/client/dialogue/DialogueWorldWords.class
+com/fqkeh/illusioner/client/dialogue/PlaybackClock.class
+com/fqkeh/illusioner/client/dialogue/VoiceScript.class
+com/fqkeh/illusioner/client/dialogue/WorldGlyphs$Glyph.class
+com/fqkeh/illusioner/client/dialogue/WorldGlyphs.class
+com/fqkeh/illusioner/client/enchantment/ArmorModelWings$1.class
+com/fqkeh/illusioner/client/enchantment/ArmorModelWings.class
+com/fqkeh/illusioner/client/enchantment/HallucinateRechargeClient.class
+com/fqkeh/illusioner/client/enchantment/HallucinationRenderer.class
+com/fqkeh/illusioner/client/enchantment/WingbeatClient$Flight.class
+com/fqkeh/illusioner/client/enchantment/WingbeatClient$Motion.class
+com/fqkeh/illusioner/client/enchantment/WingbeatClient.class
+com/fqkeh/illusioner/client/enchantment/WingbeatPose.class
+com/fqkeh/illusioner/client/enchantment/WingbeatRenderState.class
+com/fqkeh/illusioner/client/encounter/ArenaLoadingScreenGate.class
+com/fqkeh/illusioner/client/encounter/ClientEncounterController$1.class
+com/fqkeh/illusioner/client/encounter/ClientEncounterController.class
+com/fqkeh/illusioner/client/encounter/FightBars$1.class
+com/fqkeh/illusioner/client/encounter/FightBars$Kind.class
+com/fqkeh/illusioner/client/encounter/FightBars.class
+com/fqkeh/illusioner/client/encounter/SupportMask.class
+com/fqkeh/illusioner/client/encounter/VictoryCinematic.class
+com/fqkeh/illusioner/client/forge/IllusionerForgeClient.class
+com/fqkeh/illusioner/client/illusioner/IllusionerClient.class
+com/fqkeh/illusioner/client/illusioner/masquerade/ClientMasquerade.class
+com/fqkeh/illusioner/client/illusioner/mirror/MirrorBeat$Now.class
+com/fqkeh/illusioner/client/illusioner/mirror/MirrorBeat.class
+com/fqkeh/illusioner/client/illusioner/mirror/MirrorBody.class
+com/fqkeh/illusioner/client/illusioner/mirror/MirrorCells$Hit.class
+com/fqkeh/illusioner/client/illusioner/mirror/MirrorCells.class
+com/fqkeh/illusioner/client/illusioner/mirror/MirrorFloor.class
+com/fqkeh/illusioner/client/illusioner/mirror/MirrorFloorCoverage.class
+com/fqkeh/illusioner/client/illusioner/mirror/MirrorFloorModel.class
+com/fqkeh/illusioner/client/illusioner/mirror/MirrorPass.class
+com/fqkeh/illusioner/client/illusioner/mirror/MirrorRenderer.class
+com/fqkeh/illusioner/client/illusioner/mirror/MirrorShards$Piece.class
+com/fqkeh/illusioner/client/illusioner/mirror/MirrorShards.class
+com/fqkeh/illusioner/client/illusioner/mirror/MirrorWorld.class
+com/fqkeh/illusioner/client/illusioner/prism/BoltVisual.class
+com/fqkeh/illusioner/client/illusioner/prism/BossTrailVisual$Trail.class
+com/fqkeh/illusioner/client/illusioner/prism/BossTrailVisual.class
+com/fqkeh/illusioner/client/illusioner/prism/BossVisual.class
+com/fqkeh/illusioner/client/illusioner/prism/ClientPrismField$1.class
+com/fqkeh/illusioner/client/illusioner/prism/ClientPrismField$Live.class
+com/fqkeh/illusioner/client/illusioner/prism/ClientPrismField.class
+com/fqkeh/illusioner/client/illusioner/prism/FloatRing.class
+com/fqkeh/illusioner/client/illusioner/prism/FxVisual.class
+com/fqkeh/illusioner/client/illusioner/prism/GridVisual.class
+com/fqkeh/illusioner/client/illusioner/prism/HaloVisual.class
+com/fqkeh/illusioner/client/illusioner/prism/LanceVisual.class
+com/fqkeh/illusioner/client/illusioner/prism/MeteorVisual.class
+com/fqkeh/illusioner/client/illusioner/prism/PhantomGlowVisual$Trail.class
+com/fqkeh/illusioner/client/illusioner/prism/PhantomGlowVisual.class
+com/fqkeh/illusioner/client/illusioner/prism/PrismAurora.class
+com/fqkeh/illusioner/client/illusioner/prism/PrismBatch.class
+com/fqkeh/illusioner/client/illusioner/prism/PrismColor.class
+com/fqkeh/illusioner/client/illusioner/prism/PrismFloorLight.class
+com/fqkeh/illusioner/client/illusioner/prism/PrismFrame.class
+com/fqkeh/illusioner/client/illusioner/prism/PrismHitFlash.class
+com/fqkeh/illusioner/client/illusioner/prism/PrismRenderer$1.class
+com/fqkeh/illusioner/client/illusioner/prism/PrismRenderer.class
+com/fqkeh/illusioner/client/illusioner/prism/PrismShake.class
+com/fqkeh/illusioner/client/illusioner/prism/PrismStyle.class
+com/fqkeh/illusioner/client/illusioner/prism/RainbowVisual.class
+com/fqkeh/illusioner/client/illusioner/prism/SunLineVisual.class
+com/fqkeh/illusioner/client/illusioner/prism/SunVisual.class
+com/fqkeh/illusioner/client/illusioner/render/IllusionerActing$Script.class
+com/fqkeh/illusioner/client/illusioner/render/IllusionerActing.class
+com/fqkeh/illusioner/client/illusioner/render/IllusionerDeath.class
+com/fqkeh/illusioner/client/illusioner/render/IllusionerFloat.class
+com/fqkeh/illusioner/client/illusioner/render/IllusionerLastWords.class
+com/fqkeh/illusioner/client/illusioner/render/IllusionerRenderer$Drift.class
+com/fqkeh/illusioner/client/illusioner/render/IllusionerRenderer$FloatState.class
+com/fqkeh/illusioner/client/illusioner/render/IllusionerRenderer.class
+com/fqkeh/illusioner/client/illusioner/render/IllusionerSpeech$1.class
+com/fqkeh/illusioner/client/illusioner/render/IllusionerSpeech.class
+com/fqkeh/illusioner/client/illusioner/render/WorldRiftBoss.class
+com/fqkeh/illusioner/client/illusioner/sound/IllusionerAudio.class
+com/fqkeh/illusioner/client/illusioner/sound/IllusionerMusicController.class
+com/fqkeh/illusioner/client/illusioner/sound/IllusionerOst$Endless.class
+com/fqkeh/illusioner/client/illusioner/sound/IllusionerOst.class
+com/fqkeh/illusioner/client/illusioner/sound/IllusionerVoiceLines.class
+com/fqkeh/illusioner/client/loader/ClientLoader$HudLayer.class
+com/fqkeh/illusioner/client/loader/ClientLoader.class
+com/fqkeh/illusioner/client/loader/ClientMixinPlugin.class
+com/fqkeh/illusioner/client/loader/ModelLocations.class
+com/fqkeh/illusioner/client/loader/forge/ClientPlatform$Layer.class
+com/fqkeh/illusioner/client/loader/forge/ClientPlatform$ModelWrapper.class
+com/fqkeh/illusioner/client/loader/forge/ClientPlatform$Renderer.class
+com/fqkeh/illusioner/client/loader/forge/ClientPlatform.class
+com/fqkeh/illusioner/client/mixin/BossHealthOverlayMixin.class
+com/fqkeh/illusioner/client/mixin/BufferUploaderCustomDrawMixin.class
+com/fqkeh/illusioner/client/mixin/CameraCinematicMixin.class
+com/fqkeh/illusioner/client/mixin/CameraFovMixin.class
+com/fqkeh/illusioner/client/mixin/CameraMirrorCrossingMixin.class
+com/fqkeh/illusioner/client/mixin/CameraPlatformShakeMixin.class
+com/fqkeh/illusioner/client/mixin/CameraPrismShakeMixin.class
+com/fqkeh/illusioner/client/mixin/CameraTornadoShakeMixin.class
+com/fqkeh/illusioner/client/mixin/ClientPacketListenerLevelLoadingMixin.class
+com/fqkeh/illusioner/client/mixin/ElytraModelWingbeatMixin.class
+com/fqkeh/illusioner/client/mixin/EntityIdAccessor.class
+com/fqkeh/illusioner/client/mixin/EntityRenderDispatcherMasqueradeMixin.class
+com/fqkeh/illusioner/client/mixin/FramePerfEntityMixin.class
+com/fqkeh/illusioner/client/mixin/FramePerfGameRendererMixin.class
+com/fqkeh/illusioner/client/mixin/FramePerfMinecraftMixin.class
+com/fqkeh/illusioner/client/mixin/FrameVerticesMixin.class
+com/fqkeh/illusioner/client/mixin/GameRendererCameraViewMixin.class
+com/fqkeh/illusioner/client/mixin/GameRendererHandMixin.class
+com/fqkeh/illusioner/client/mixin/GameRendererLevelProjectionMixin.class
+com/fqkeh/illusioner/client/mixin/GameRendererPostProcessMixin.class
+com/fqkeh/illusioner/client/mixin/GameRendererWorldCollapseMixin.class
+com/fqkeh/illusioner/client/mixin/GuiGraphicsHallucinateRechargeMixin.class
+com/fqkeh/illusioner/client/mixin/HumanoidArmorLayerWingbeatMixin.class
+com/fqkeh/illusioner/client/mixin/HumanoidModelWingbeatMixin.class
+com/fqkeh/illusioner/client/mixin/KeyboardInputMirrorMixin.class
+com/fqkeh/illusioner/client/mixin/ListenerMirrorMixin.class
+com/fqkeh/illusioner/client/mixin/LivingEntityRendererWingbeatMixin.class
+com/fqkeh/illusioner/client/mixin/LocalPlayerMovementMixin.class
+com/fqkeh/illusioner/client/mixin/LocalPlayerWingbeatMixin.class
+com/fqkeh/illusioner/client/mixin/MinecraftArenaLoadingScreenMixin.class
+com/fqkeh/illusioner/client/mixin/MinecraftKeepBossMusicMixin.class
+com/fqkeh/illusioner/client/mixin/MinecraftSilenceVanillaMusicMixin.class
+com/fqkeh/illusioner/client/mixin/MouseHandlerMirrorMixin.class
+com/fqkeh/illusioner/client/mixin/OptionsMixin.class
+com/fqkeh/illusioner/client/mixin/PlatformTerrainMixin.class
+com/fqkeh/illusioner/client/mixin/SoundBufferLibraryMixin.class
+com/fqkeh/illusioner/client/mixin/SoundEngineMixin.class
+com/fqkeh/illusioner/client/mixin/SoundManagerAccessor.class
+com/fqkeh/illusioner/client/mixin/SoundOptionsScreenMixin.class
+== data files
+data/illusioner/advancement/recipes/misc/hallucinate_book.json
+data/illusioner/advancement/recipes/misc/wingbeat_book.json
+data/illusioner/advancements/recipes/misc/hallucinate_book.json
+data/illusioner/advancements/recipes/misc/wingbeat_book.json
+data/illusioner/dimension/corrupted_void.json
+data/illusioner/dimension_type/corrupted_void.json
+data/illusioner/enchantment/hallucinate.json
+data/illusioner/enchantment/wingbeat.json
+data/illusioner/recipe/hallucinate_book.json
+data/illusioner/recipe/wingbeat_book.json
+data/illusioner/recipes/hallucinate_book.json
+data/illusioner/recipes/wingbeat_book.json
+data/illusioner/structures/mansion_basement.nbt
+data/illusioner/tags/item/wingbeat_enchantable.json
+data/illusioner/tags/items/wingbeat_enchantable.json
+== bundled config files
+./META-INF/mods.toml
+== config classes (settings: key · default · comment)
+== attributes
+com/fqkeh/illusioner/entity/ModEntities.java:69:        Loader.defaultAttributes(ILLUSIONER, Mob.m_21552_().m_22268_(Attributes.f_22276_, IllusionerConfig.get().bossHealth()).m_22268_(Attributes.f_22278_, 1.0));
+com/fqkeh/illusioner/entity/ModEntities.java:70:        Loader.defaultAttributes(ILLUSIONER_CLONE, Mob.m_21552_().m_22268_(Attributes.f_22276_, 1.0).m_22268_(Attributes.f_22278_, 1.0));
+com/fqkeh/illusioner/entity/ModEntities.java:71:        Loader.defaultAttributes(HALLUCINATION, Mob.m_21552_().m_22268_(Attributes.f_22276_, 1.0));
+com/fqkeh/illusioner/entity/ModEntities.java:73:        Loader.defaultAttributes(GHOSTED_VINDICATOR, Vindicator.m_34104_().m_22268_(Attributes.f_22279_, 0.3));
+com/fqkeh/illusioner/entity/ModEntities.java:75:        Loader.defaultAttributes(GHOSTED_PHANTOM, Mob.m_21552_().m_22268_(Attributes.f_22276_, 20.0).m_22268_(Attributes.f_22280_, 0.4).m_22268_(Attributes.f_22279_, 0.7).m_22268_(Attributes.f_22281_, 6.0).m_22268_(Attributes.f_22277_, 64.0));
+== damage · heal · invulnerability lines (no client classes)
+com/fqkeh/illusioner/boss/AttackContext.java:47:        double max = this.boss.m_21233_();
+com/fqkeh/illusioner/boss/illusioner/IllusionerEntity.java:15: *  net.minecraft.tags.DamageTypeTags
+com/fqkeh/illusioner/boss/illusioner/IllusionerEntity.java:45:import net.minecraft.tags.DamageTypeTags;
+com/fqkeh/illusioner/boss/illusioner/IllusionerEntity.java:124:        return this.m_21233_() * 0.5f;
+com/fqkeh/illusioner/boss/illusioner/IllusionerEntity.java:136:            return super.m_6469_(source, amount);
+com/fqkeh/illusioner/boss/illusioner/IllusionerEntity.java:139:        if (!source.m_269533_(DamageTypeTags.f_268738_) && (this.inEntrance || this.firstBarEmpty() || this.isKneeling() && !this.isFinishable())) {
+com/fqkeh/illusioner/boss/illusioner/IllusionerEntity.java:146:        return super.m_6469_(source, amount);
+com/fqkeh/illusioner/boss/illusioner/IllusionerEntity.java:193:        if (!source.m_269533_(DamageTypeTags.f_268738_)) {
+com/fqkeh/illusioner/boss/illusioner/IllusionerEntity.java:196:        if (!this.isAwakened() && !source.m_269533_(DamageTypeTags.f_268738_)) {
+com/fqkeh/illusioner/boss/illusioner/IllusionerEntity.java:218:        this.m_21153_(20.0f);
+com/fqkeh/illusioner/boss/illusioner/IllusionerTaunts.java:80:            if (!(target.m_21223_() <= target.m_21233_() * 0.5f)) continue;
+com/fqkeh/illusioner/boss/illusioner/illusion/platform/PlatformRescue.java:39:            McCompat.hurt((Entity)target, ctx.level(), ctx.level().m_269111_().m_269425_(), DAMAGE);
+com/fqkeh/illusioner/boss/illusioner/illusion/illager/GhostedVindicatorEntity.java:100:        this.m_21153_(1.0f);
+com/fqkeh/illusioner/boss/illusioner/illusion/illager/GhostedVindicatorEntity.java:194:        if (McCompat.hurt((Entity)target, level, source, this.body.hard() ? HARD_DAMAGE : DAMAGE)) {
+com/fqkeh/illusioner/boss/illusioner/illusion/illager/GhostedVindicatorEntity.java:207:    public boolean m_6673_(DamageSource source) {
+com/fqkeh/illusioner/boss/illusioner/illusion/illager/GhostedVindicatorEntity.java:208:        return !this.body.fighting() || super.m_6673_(source);
+com/fqkeh/illusioner/boss/illusioner/illusion/illager/GhostedPillagerEntity.java:102:        this.m_21153_(1.0f);
+com/fqkeh/illusioner/boss/illusioner/illusion/illager/GhostedPillagerEntity.java:218:    public boolean m_6673_(DamageSource source) {
+com/fqkeh/illusioner/boss/illusioner/illusion/illager/GhostedPillagerEntity.java:219:        return !this.body.fighting() || super.m_6673_(source);
+com/fqkeh/illusioner/boss/illusioner/illusion/phantom/GhostedPhantomEntity.java:118:    public boolean m_6673_(DamageSource source) {
+com/fqkeh/illusioner/boss/illusioner/illusion/ravager/GhostedRavagerEntity.java:112:    public boolean m_6673_(DamageSource source) {
+com/fqkeh/illusioner/boss/illusioner/IllusionerBossBars.java:77:            this.first.m_142711_(Mth.m_14036_((float)((boss.m_21223_() - half) / (boss.m_21233_() - half)), (float)0.0f, (float)1.0f));
+com/fqkeh/illusioner/McCompat.java:62:        return entity.f_19802_ > 0;
+com/fqkeh/illusioner/McCompat.java:66:        entity.f_19802_ = 0;
+com/fqkeh/illusioner/McCompat.java:82:        return target.m_6469_(source, amount);
+com/fqkeh/illusioner/enchantment/HallucinationEntity.java:14: *  net.minecraft.tags.DamageTypeTags
+com/fqkeh/illusioner/enchantment/HallucinationEntity.java:36:import net.minecraft.tags.DamageTypeTags;
+com/fqkeh/illusioner/enchantment/HallucinationEntity.java:116:        return source.m_7639_() != null || source.m_7640_() != null || source.m_269533_(DamageTypeTags.f_268415_) || source.m_276093_(DamageTypes.f_286979_);
+com/fqkeh/illusioner/debug/TpsSweep.java:329:            boss.m_21153_(boss.m_21233_() * fraction);
+com/fqkeh/illusioner/debug/TpsSweep.java:353:            McCompat.hurt((Entity)living, level, level.m_269111_().m_269264_(), 1000.0f);

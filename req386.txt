@@ -1,0 +1,383 @@
+====================================================================================================
+jar minevegas-casino-neoforge-1.20.1-1.1.5.jar
+-- mods.toml modId: ['roulettecasino', 'forge', 'minecraft'] version: ['1.1.5']
+-- asset namespaces: ['casinodeco', 'casinosound', 'roulettecasino']
+-- item models (casinodeco, 161): black_marble_bar, black_marble_bar_held, black_marble_bar_icon, bottle_display_shelf, bottle_display_shelf_held, bottle_display_shelf_icon, cash_register, cash_register_held, cash_register_icon, casino_bottles, casino_bottles_held, casino_bottles_icon, casino_chandelier, casino_chandelier_held, casino_chandelier_icon, casino_chip_pile, casino_chip_pile_held, casino_chip_pile_icon, casino_sign, casino_sign_held, casino_sign_icon, casino_sofa, casino_sofa_emerald, casino_sofa_emerald_icon, casino_sofa_held, casino_sofa_icon, casino_sofa_sapphire, casino_sofa_sapphire_icon, casino_spiral_column, casino_spiral_column_emerald, casino_spiral_column_sapphire, champagne_coupes, champagne_coupes_held, champagne_coupes_icon, chandelier_wall_sconce, chandelier_wall_sconce_held, chandelier_wall_sconce_icon, chip_case, chip_case_held, chip_case_icon, classic_dark_oak_baseboard, classic_dark_oak_cornice, classic_dark_oak_dado_rail, classic_dark_oak_diamond_panel, classic_dark_oak_pilaster, classic_gilded_acacia_paneling, classic_gilded_bamboo_paneling, classic_gilded_birch_paneling, classic_gilded_cherry_paneling, classic_gilded_crimson_paneling, classic_gilded_dark_oak_paneling, classic_gilded_jungle_paneling, classic_gilded_mangrove_paneling, classic_gilded_oak_paneling, classic_gilded_spruce_paneling, classic_gilded_warped_paneling, crown_marquee, dark_oak_baseboard, dark_oak_cornice, dark_oak_dado_rail, dark_oak_diamond_panel, dark_oak_paneling, dark_oak_pilaster, deco_marquee, emerald_stars, emerald_stars_slab, emerald_stars_stairs, emerald_trellis, emerald_trellis_slab, emerald_trellis_stairs, emerald_velvet, emerald_velvet_slab, emerald_velvet_stairs, giant_card_fan, giant_chip_stack, gilded_acacia_paneling, gilded_bamboo_paneling, gilded_birch_paneling, gilded_cherry_paneling, gilded_crimson_paneling, gilded_dark_oak_paneling, gilded_jungle_paneling, gilded_mangrove_paneling, gilded_oak_paneling, gilded_spruce_paneling, gilded_warped_paneling, glass_coffee_table, glass_coffee_table_held, glass_coffee_table_icon, glass_display_shelf, glass_display_shelf_held, glass_display_shelf_icon, glass_table, glass_table_held, glass_table_icon, gold_veined_black_marble, gold_veined_black_marble_slab, gold_veined_black_marble_stairs, ivory_black_checkers, ivory_black_checkers_slab, ivory_black_checkers_stairs, ivory_dice_stack, ivory_marble, ivory_marble_bar, ivory_marble_bar_held, ivory_marble_bar_icon, ivory_marble_slab, ivory_marble_stairs, jade_inlay, jade_inlay_slab, jade_inlay_stairs, neon_marquee, obsidian_marble, obsidian_marble_slab, obsidian_marble_stairs, reception_plaque, reception_plaque_held, reception_plaque_icon, red_dice_stack, ruby_stars, ruby_stars_slab, ruby_stars_stairs, ruby_trellis, ruby_trellis_slab, ruby_trellis_stairs, ruby_velvet, ruby_velvet_slab, ruby_velvet_stairs, sapphire_stars, sapphire_stars_slab, sapphire_stars_stairs, sapphire_trellis, sapphire_trellis_slab, sapphire_trellis_stairs, sapphire_velvet, sapphire_velvet_slab, sapphire_velvet_stairs, serving_tray, serving_tray_held, serving_tray_icon, shot_glasses, shot_glasses_held, shot_glasses_icon, small_casino_sign, small_casino_sign_held, small_casino_sign_icon, velvet_rope_post, velvet_rope_post_held, velvet_rope_post_icon, vip_only_plaque, vip_only_plaque_held, vip_only_plaque_icon, walnut_bar, walnut_bar_held, walnut_bar_icon, wood_coffee_table, wood_coffee_table_held, wood_coffee_table_icon, wood_table, wood_table_held, wood_table_icon
+   lang ko_kr: 118 keys; chip/coin/exchange keys (4):
+      block.casinodeco.casino_chip_pile = 카지노 칩 더미
+      block.casinodeco.chip_case = 칩 케이스
+      block.casinodeco.cash_register = 금전 등록기
+      block.casinodeco.giant_chip_stack = 거대한 카지노 칩 더미
+   lang en_us: 118 keys; chip/coin/exchange keys (4):
+      block.casinodeco.casino_chip_pile = Casino Chip Stacks
+      block.casinodeco.chip_case = Chip Case
+      block.casinodeco.cash_register = Cash Register
+      block.casinodeco.giant_chip_stack = Giant Casino Chip Stack
+-- item models (casinosound, 1): casino_speaker
+   lang ko_kr: 4 keys; chip/coin/exchange keys (0):
+   lang en_us: 4 keys; chip/coin/exchange keys (0):
+-- item models (roulettecasino, 46): baccarat_table, blackjack_table, casino_chair, casino_chair_emerald, casino_chair_emerald_icon, casino_chair_held, casino_chair_icon, casino_chair_sapphire, casino_chair_sapphire_icon, casino_guide, casino_stool, casino_stool_emerald, casino_stool_emerald_icon, casino_stool_held, casino_stool_icon, casino_stool_sapphire, casino_stool_sapphire_icon, casino_tv, casino_tv_3x3, casino_tv_3x3_held, casino_tv_3x3_icon, casino_tv_held, casino_tv_icon, casino_tv_large, casino_tv_large_held, casino_tv_large_icon, croupier_badge, croupier_hand, croupier_hiring_card, dealer_station, dealer_station_held, dealer_station_icon, derby_duck_black, derby_duck_red, derby_duck_white, derby_duck_yellow, duck_derby, duck_derby_mechanism, fortune_wheel, plinko, poker_table, roulette_mechanism, roulette_table, slot_machine, slot_machine_mechanism, slot_machine_reel
+   lang ko_kr: 472 keys; chip/coin/exchange keys (26):
+      message.roulettecasino.no_bet = 룰렛을 돌리기 전에 베팅하세요.
+      message.roulettecasino.blackjack.no_bet = 플레이하기 전에 베팅하세요.
+      message.roulettecasino.derby.no_bet = 경주를 시작하기 전에 베팅하세요.
+      gui.roulettecasino.slot.bet = 베팅
+      message.roulettecasino.slot_machine.no_bet = 레버를 당기기 전에 베팅하세요.
+      gui.roulettecasino.wheel.bet = 베팅
+      message.roulettecasino.fortune_wheel.no_bet = 바퀴를 돌리기 전에 베팅하세요.
+      gui.roulettecasino.plinko.bet = 베팅
+      message.roulettecasino.plinko.no_bet = 공을 떨어뜨리기 전에 베팅하세요.
+      gui.roulettecasino.bets.title = 베팅 가능 아이템
+      gui.roulettecasino.croupier_hand.bettable = 모든 기계에서 베팅 가능
+      gui.roulettecasino.croupier_hand.not_bettable = 베팅 불가
+      gui.roulettecasino.settings.bets = 베팅
+      gui.roulettecasino.settings.own_bets = 개별 베팅: %s
+      gui.roulettecasino.settings.own_exchanges = 개별 지급: %s
+      gui.roulettecasino.settings.help_bets_world = 모든 기계가 베팅으로 받는 것. 아이템 클릭: 베팅 가능 또는 불가.
+      gui.roulettecasino.settings.help_bets_machine = 이 기계가 받는 것. 파란 테두리: 이 기계만의 선택. Shift+클릭: 카지노와 같게.
+      gui.roulettecasino.settings.bets_filter = 베팅: %s
+      gui.roulettecasino.settings.original_bets = 원래 베팅으로
+      gui.roulettecasino.settings.like_casino_bet_help = 선택한 아이템을 카지노의 선택으로 되돌립니다(또는 Shift+클릭).
+      gui.roulettecasino.settings.bet_here = 이 기계에서 베팅 가능
+      gui.roulettecasino.settings.not_bet_here = 이 기계에서 베팅 불가
+      gui.roulettecasino.settings.click_machine_bet = 클릭: 변경 · Shift+클릭: 카지노와 같게
+      gui.roulettecasino.settings.not_bet_payout = 여기서는 베팅할 수 없습니다. 아이템을 다시 베팅할 수 있을 때만 적용됩니다.
+      message.roulettecasino.poker.no_bet = 플레이하기 전에 베팅하세요.
+      gui.roulettecasino.derby.help_bet = 오리를 고르고 베팅하세요.
+   lang en_us: 472 keys; chip/coin/exchange keys (61):
+      message.roulettecasino.no_bet = Place a bet before spinning the wheel.
+      gui.roulettecasino.blackjack.double_tip = Double the bet, one card only
+(D or 3)
+      gui.roulettecasino.blackjack.stake = BET
+      message.roulettecasino.blackjack.no_bet = Place a bet before you play.
+      message.roulettecasino.derby.no_bet = Place a bet before starting the race.
+      gui.roulettecasino.derby.pick = Bet on a single duck
+      subtitles.roulettecasino.duck_push = Duck Derby returns the bet
+      message.roulettecasino.slot_machine.spacing = Leave a free block between two slot machines.
+      gui.roulettecasino.slot.bet = BET
+      gui.roulettecasino.slot.panel_title = BET
+      gui.roulettecasino.slot.result_push = BET RETURNED
+      message.roulettecasino.slot_machine.no_bet = Place a bet before pulling the lever.
+      subtitles.roulettecasino.slot_push = Slot machine returns the bet
+      gui.roulettecasino.wheel.bet = BET
+      gui.roulettecasino.wheel.panel_title = BET
+      gui.roulettecasino.wheel.result_push = BET RETURNED
+      message.roulettecasino.fortune_wheel.no_bet = Place a bet before spinning the wheel.
+      subtitles.roulettecasino.wheel_push = Fortune wheel returns the bet
+      subtitles.roulettecasino.wheel_partial = Fortune wheel returns part of the bet
+      gui.roulettecasino.plinko.bet = BETS
+      gui.roulettecasino.plinko.panel_title = BETS
+      message.roulettecasino.plinko.no_bet = Place a bet before dropping the ball.
+      subtitles.roulettecasino.plinko_partial = Plinko returns part of the bet
+      gui.roulettecasino.bets.title = Bettable items
+      modmenu.descriptionTranslation.roulettecasino = Casino games for Minecraft: blackjack, poker, baccarat, roulette, slot machine, Duck Derby, Fortune Wheel and Plinko. Bet ingots, diamonds, emeralds and their b
+      neoforge.screen.mods.info.description.roulettecasino = Casino games for Minecraft: blackjack, poker, baccarat, roulette, slot machine, Duck Derby, Fortune Wheel and Plinko. Bet ingots, diamonds, emeralds and their b
+      gui.roulettecasino.roulette.pick = Bet on one colour
+      gui.roulettecasino.croupier_hand.reset_help = Back to the casino's own bets: Minecraft's 18 minerals and their blocks, and the other mods' materials. Click twice.
+      gui.roulettecasino.croupier_hand.bettable = A bet in every machine
+      gui.roulettecasino.croupier_hand.not_bettable = Not a bet
+      gui.roulettecasino.croupier_hand.click_add = Click: make it a bet
+      gui.roulettecasino.croupier_hand.click_remove = Click: no longer a bet
+      gui.roulettecasino.settings.bets = Bets
+      gui.roulettecasino.settings.own_bets = Own bet choices: %s
+      gui.roulettecasino.settings.own_exchanges = Own payouts: %s
+      gui.roulettecasino.settings.help_bets_world = What every machine takes as a bet. Click an item to make it a bet or not.
+      gui.roulettecasino.settings.help_bets_machine = What this machine takes. Blue frame: chosen for it alone. Shift-click: like the casino.
+      gui.roulettecasino.settings.bets_filter = Bets: %s
+      gui.roulettecasino.settings.original_bets = Original bets
+      gui.roulettecasino.settings.like_casino_bet_help = Gives the selected item the casino's choice again (or Shift-click the item).
+      gui.roulettecasino.settings.bet_here = A bet on this machine
+      gui.roulettecasino.settings.not_bet_here = Not a bet on this machine
+      gui.roulettecasino.settings.click_machine_bet = Click: change · Shift-click: like the casino
+      guide.roulettecasino.text.213 = Bets and payouts
+      gui.roulettecasino.settings.not_bet_payout = Not a bet here: this payout only counts if the item becomes a bet again.
+      gui.roulettecasino.poker.rules_dealer = The dealer qualifies with a pair of fours or better. If the dealer does not qualify, the ante pays and the call bet is returned. Otherwise, a winning call pays 
+      gui.roulettecasino.poker.call_tip = Bet twice the ante and see the last two cards
+(S or 1)
+      message.roulettecasino.poker.no_bet = Place an ante before you play.
+      gui.roulettecasino.settings.bias_estimate_help_poker = Measured over 40,000 hands per setting, the player calling with a pair, a draw or a ten or better: a player who plays worse wins less. Shown only in the Croupie
+      gui.roulettecasino.derby.confirmed = Bet confirmed
+      gui.roulettecasino.derby.legacy = Recover old shared bets first
+      gui.roulettecasino.derby.help_bet = Choose a duck and place your bet.
+      gui.roulettecasino.derby.help_start = Multiplayer: click Group. Other players have 10 seconds to place their bets.
+      gui.roulettecasino.derby.help_safety = Reopen the machine before the start to withdraw your bet.
+      gui.roulettecasino.baccarat.wager_on = Bet on %s
+      gui.roulettecasino.baccarat.rule_intro = Bet before the deal. Everyone watches the same Punto and Banco hands. The closer hand to 9 wins, and the dealer handles any third card.
+      gui.roulettecasino.baccarat.rule_tie = A tie pays 8:1. Bets on Punto and Banco are returned on a tie.
+      gui.roulettecasino.baccarat.rule_lobby = Play solo to deal immediately, or join the group and lock your bet before the countdown ends.
+      gui.roulettecasino.baccarat.odds_info = Choose Punto, Banco or Tie. The hand closest to 9 wins. On a tie, Punto and Banco bets are returned.
+      message.roulettecasino.baccarat.payout_limit = This bet could pay more than the table can dispense. Reduce your bet.
+      gui.roulettecasino.roulette.group_help = Group bets stay open for 10 s.
+-- recipes (301):
+    data/casinodeco/advancements/recipes/casino_chip_pile.json { "parent": "minecraft:recipes/root", "criteria": { "has_ingredient": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": [ "minecraft:clay_ball" ] } ] } }, "has_the_recipe": { "trigger": "minecraft:recipe_unlocked", "conditions": { "recipe": "casinodeco:casino_chip_pile" } } }, "requirements": [ [ "has_ingredient", "has_the_recipe" ] ], "rewards": { "recipes": [ "cas
+    data/casinodeco/advancements/recipes/chip_case.json { "parent": "minecraft:recipes/root", "criteria": { "has_ingredient": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": [ "casinodeco:casino_chip_pile" ] } ] } }, "has_the_recipe": { "trigger": "minecraft:recipe_unlocked", "conditions": { "recipe": "casinodeco:chip_case" } } }, "requirements": [ [ "has_ingredient", "has_the_recipe" ] ], "rewards": { "recipes": [ "ca
+    data/casinodeco/advancements/recipes/giant_chip_stack.json { "parent": "minecraft:recipes/root", "criteria": { "has_ingredient": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": [ "minecraft:gold_ingot" ] } ] } }, "has_the_recipe": { "trigger": "minecraft:recipe_unlocked", "conditions": { "recipe": "casinodeco:giant_chip_stack" } } }, "requirements": [ [ "has_ingredient", "has_the_recipe" ] ], "rewards": { "recipes": [ "ca
+    data/casinodeco/recipes/casino_chip_pile.json { "type": "minecraft:crafting_shaped", "category": "misc", "pattern": [ "RGK", "CCC" ], "key": { "R": { "item": "minecraft:red_dye" }, "G": { "item": "minecraft:green_dye" }, "K": { "item": "minecraft:black_dye" }, "C": { "item": "minecraft:clay_ball" } }, "result": { "item": "casinodeco:casino_chip_pile", "count": 2 } } 
+   tag data/minecraft/tags/blocks/mineable/axe.json { "replace": false, "values": [ "casinodeco:casino_sofa", "casinodeco:casino_sign", "casinodeco:small_casino_sign", "casinodeco:wood_coffee_table", "casinodeco:wood_table", "casinodeco:dark_oak_paneling", "casinodeco:gilded_dark_oak_paneling", "casinodeco:dark_oak_baseboard", "casinodeco:dark_oak_co
+   tag data/minecraft/tags/blocks/mineable/pickaxe.json { "replace": false, "values": [ "casinodeco:glass_coffee_table", "casinodeco:casino_chandelier", "casinodeco:velvet_rope_post", "casinodeco:glass_table", "casinodeco:ivory_black_checkers", "casinodeco:jade_inlay", "casinodeco:ivory_marble", "casinodeco:obsidian_marble", "casinodeco:gold_veined_black
+   tag data/minecraft/tags/blocks/slabs.json { "replace": false, "values": [ "casinodeco:ruby_velvet_slab", "casinodeco:emerald_velvet_slab", "casinodeco:sapphire_velvet_slab", "casinodeco:ivory_black_checkers_slab", "casinodeco:ivory_marble_slab", "casinodeco:obsidian_marble_slab", "casinodeco:gold_veined_black_marble_slab", "casinodeco:ruby_
+   tag data/minecraft/tags/blocks/stairs.json { "replace": false, "values": [ "casinodeco:ruby_velvet_stairs", "casinodeco:emerald_velvet_stairs", "casinodeco:sapphire_velvet_stairs", "casinodeco:ivory_black_checkers_stairs", "casinodeco:ivory_marble_stairs", "casinodeco:obsidian_marble_stairs", "casinodeco:gold_veined_black_marble_stairs", "ca
+   tag data/minecraft/tags/blocks/wool.json { "replace": false, "values": [ "casinodeco:ruby_trellis", "casinodeco:ruby_stars", "casinodeco:ruby_velvet", "casinodeco:emerald_trellis", "casinodeco:emerald_stars", "casinodeco:emerald_velvet", "casinodeco:sapphire_trellis", "casinodeco:sapphire_stars", "casinodeco:sapphire_velvet" ] } 
+   tag data/minecraft/tags/point_of_interest_type/acquirable_job_site.json { "values": [ "roulettecasino:dealer_station" ] }
+   tag data/roulettecasino/tags/items/bets.json { "replace": false, "values": [ "minecraft:coal", "minecraft:coal_block", "minecraft:copper_ingot", "minecraft:copper_block", "minecraft:iron_ingot", "minecraft:iron_block", "minecraft:gold_ingot", "minecraft:gold_block", "minecraft:redstone", "minecraft:redstone_block", "minecraft:lapis_lazuli", "m
+   tag data/roulettecasino/tags/items/derby_ducks.json { "replace": false, "values": [ "roulettecasino:derby_duck_red", "roulettecasino:derby_duck_yellow", "roulettecasino:derby_duck_black", "roulettecasino:derby_duck_white" ] } 
+   tag data/roulettecasino/tags/items/not_bets.json { "replace": false, "values": [] } 
+   tag data/roulettecasino/tags/villager_trade/croupier/level_1.json { "values": [ "roulettecasino:croupier/1/hiring_card" ] }
+-- classes (496); names with chip/coin/money/bet/token/exchange/balance:
+    fr/minevegas/casino/BaccaratRules$Bet.class
+    fr/minevegas/casino/CasinoBetIcons.class
+    fr/minevegas/casino/CasinoBetList.class
+    fr/minevegas/casino/CasinoBetRules$EditPayload.class
+    fr/minevegas/casino/CasinoBetRules$RulesPayload.class
+    fr/minevegas/casino/CasinoBetRules$Snapshot.class
+    fr/minevegas/casino/CasinoBetRules.class
+    fr/minevegas/casino/CasinoBetScreen.class
+    fr/minevegas/casino/CasinoBets.class
+    fr/minevegas/casino/CasinoExchange$Rule.class
+    fr/minevegas/casino/CasinoExchange.class
+    fr/minevegas/casino/DerbyCredits$Credit.class
+    fr/minevegas/casino/DerbyCredits.class
+    fr/minevegas/casino/DuckDerbyRenderState$Bettor.class
+    fr/minevegas/casino/RouletteBetRenderState.class
+    fr/minevegas/casino/RouletteBetRenderer.class
+    fr/minevegas/casinodeco/CasinoChipCaseBlock.class
+#### fr/minevegas/casino/CasinoBetIcons.class (13 lines)
+   public final class fr.minevegas.casino.CasinoBetIcons {
+     private static final org.joml.Vector3fc FIRST_LIGHT;
+     private static final float PUSH;
+     private static final float DEPTH;
+     public static net.minecraft.client.renderer.texture.TextureAtlasSprite flatIcon(net.minecraft.world.item.ItemStack, fr.minevegas.casino.compat.client.ItemStackRenderState, net.minecraft.util.RandomSource);
+     public static boolean drawnByFace(net.minecraft.world.item.ItemStack);
+     public static void fullLight(com.mojang.blaze3d.vertex.PoseStack);
+     public static void fullLight(com.mojang.blaze3d.vertex.PoseStack, org.joml.Matrix3fc);
+     public static void inFrontOfPanel(com.mojang.blaze3d.vertex.PoseStack);
+     static {};
+#### fr/minevegas/casino/CasinoBetList.class (68 lines)
+   public final class fr.minevegas.casino.CasinoBetList {
+     public static final int CELL;
+     private static final int[] COLUMN_CHOICES;
+     public static final int MAX_COLUMNS;
+     public static final int MARGIN;
+     public static final int GAP;
+     public static final int TITLE_Y;
+     public static final int TITLE_STEP;
+     public static final int TITLE_LINES;
+     public static final int TITLE_COLOR;
+     public static final int NAV_H;
+     public static final int ARROW_W;
+     public static final int NAV_GAP;
+     public static final int ARROW_COLOR;
+     public static final int ARROW_HOT;
+     public static final int PAGE_COLOR;
+     public static final int HIGHLIGHT;
+     private final java.util.List<net.minecraft.world.item.ItemStack> items;
+     public fr.minevegas.casino.CasinoBetList();
+     public fr.minevegas.casino.CasinoBetList(net.minecraft.world.inventory.AbstractContainerMenu);
+     public int size();
+     public static int columnsFitting(int);
+     public int columnsFor(int);
+     public void layout(net.minecraft.client.gui.Font, int, int, int, int, int);
+     public boolean shown();
+     public void extract(net.minecraft.client.gui.GuiGraphics, net.minecraft.client.gui.Font, int, int);
+     private static void arrow(net.minecraft.client.gui.GuiGraphics, int, int, int, boolean);
+     public int itemAt(double, double);
+     public boolean contains(double, double);
+     public boolean mouseClicked(double, double);
+     public boolean mouseScrolled(double, double, double);
+     public int columns();
+     public int rows();
+     public int pages();
+     public int page();
+     public int left();
+     public int gridTop();
+     public java.util.List<java.lang.String> titleLines();
+     static {};
+#### fr/minevegas/casino/CasinoBetRules.class (42 lines)
+   public final class fr.minevegas.casino.CasinoBetRules extends net.minecraft.world.level.saveddata.SavedData {
+     public static final int NOT_A_BET;
+     public static final int BET;
+     public static final int DEFAULTS;
+     private static final org.slf4j.Logger LOGGER;
+     static final com.mojang.serialization.Codec<fr.minevegas.casino.CasinoBetRules> CODEC;
+     private static final int PIECE;
+     private static final java.lang.String FILE;
+     private static final java.util.concurrent.atomic.AtomicInteger VERSIONS;
+     private static volatile fr.minevegas.casino.CasinoBetRules$Snapshot current;
+     private static fr.minevegas.casino.CasinoBetRules loaded;
+     private static fr.minevegas.casino.CasinoBetRules load(net.minecraft.nbt.CompoundTag);
+     public net.minecraft.nbt.CompoundTag m_7176_(net.minecraft.nbt.CompoundTag);
+     private static java.util.List<java.lang.String> pieces(java.lang.String);
+     public static fr.minevegas.casino.CasinoBetRules$Snapshot current();
+     static void load(net.minecraft.server.MinecraftServer);
+     static void unload();
+     static void sendTo(net.minecraft.server.level.ServerPlayer);
+     static void edit(net.minecraft.server.level.ServerPlayer, fr.minevegas.casino.CasinoBetRules$EditPayload);
+     static void settingsChanged();
+     static void receive(fr.minevegas.casino.CasinoBetRules$RulesPayload);
+     static void forget();
+     private static fr.minevegas.casino.CasinoBetRules$Snapshot snapshot(java.util.Collection<net.minecraft.resources.ResourceLocation>, java.util.Collection<net.minecraft.resources.ResourceLocation>);
+     private static boolean lambda$snapshot$6(net.minecraft.world.item.Item);
+     private static boolean lambda$snapshot$5(net.minecraft.world.item.Item);
+     private static void lambda$save$4(java.lang.String);
+     private static com.mojang.datafixers.kinds.App lambda$static$3(com.mojang.serialization.codecs.RecordCodecBuilder$Instance);
+     private static java.util.List lambda$static$2(fr.minevegas.casino.CasinoBetRules);
+     private static java.util.List lambda$static$1(fr.minevegas.casino.CasinoBetRules);
+     private static java.util.List lambda$static$0(fr.minevegas.casino.CasinoBetRules);
+     static {};
+#### fr/minevegas/casino/CasinoBetScreen.class (22 lines)
+   public abstract class fr.minevegas.casino.CasinoBetScreen<T extends net.minecraft.world.inventory.AbstractContainerMenu> extends net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<T> {
+     public static final int WINDOW_W;
+     public static final int WINDOW_H;
+     public static final int HEADER_X;
+     public static final int HEADER_Y;
+     public static final int HEADER_STEP;
+     public static final int HEADER_ROOM;
+     public static int windowLeft(int, int);
+     public void m_88315_(net.minecraft.client.gui.GuiGraphics, int, int, float);
+     public boolean m_6375_(double, double, int);
+     public boolean m_6050_(double, double, double);
+#### fr/minevegas/casino/CasinoBets.class (29 lines)
+   public final class fr.minevegas.casino.CasinoBets {
+     public static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> BETS;
+     public static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> NOT_BETS;
+     private static final java.util.List<java.lang.String> UNFINISHED;
+     private static final java.util.List<java.lang.String> FINISHED_FORMS;
+     private static final java.lang.String INGOTS;
+     private static final java.lang.String GEMS;
+     private static final java.lang.String STORAGE_BLOCKS;
+     private static final java.lang.String RAW;
+     private static final java.util.List<java.lang.String> TAG_ORDER;
+     private static java.lang.Iterable<net.minecraft.core.Holder<net.minecraft.world.item.Item>> commonMembers(java.lang.String);
+     private static java.lang.String commonPath(net.minecraft.tags.TagKey<net.minecraft.world.item.Item>);
+     public static boolean accepts(net.minecraft.world.item.ItemStack);
+     public static boolean acceptsByTags(net.minecraft.world.item.ItemStack);
+     public static java.util.List<net.minecraft.world.item.Item> bettableItems();
+     private static int tagRank(net.minecraft.world.item.Item);
+     private static boolean vanilla(net.minecraft.core.Holder<net.minecraft.world.item.Item>);
+     private static boolean finishedWithBlock(net.minecraft.core.Holder<net.minecraft.world.item.Item>);
+     private static boolean unfinished(net.minecraft.core.Holder<net.minecraft.world.item.Item>);
+     private static java.lang.String material(net.minecraft.tags.TagKey<net.minecraft.world.item.Item>, java.lang.String);
+     private static boolean simple(java.lang.String);
+     private static boolean hasBlock(java.lang.String);
+     private static boolean finished(java.lang.String);
+     private static boolean finishedItem(net.minecraft.core.Holder<net.minecraft.world.item.Item>);
+     private static boolean lambda$unfinished$0(net.minecraft.tags.TagKey);
+     static {};
+#### fr/minevegas/casino/CasinoExchange.class (12 lines)
+   public final class fr.minevegas.casino.CasinoExchange {
+     public static java.util.List<net.minecraft.world.item.ItemStack> payout(net.minecraft.world.item.ItemStack, int, int, int, fr.minevegas.casino.CasinoExchange$Rule, boolean);
+     static long maxPayoutStacks(net.minecraft.world.item.ItemStack, int, int, fr.minevegas.casino.CasinoExchange$Rule);
+     private static void amounts(net.minecraft.world.item.ItemStack, int, int, int, fr.minevegas.casino.CasinoExchange$Rule, boolean, java.util.function.ObjIntConsumer<net.minecraft.world.item.ItemStack>);
+     private static net.minecraft.world.item.Item target(net.minecraft.world.item.ItemStack, fr.minevegas.casino.CasinoExchange$Rule);
+     private static int share(long, int, int);
+     private static void add(java.util.List<net.minecraft.world.item.ItemStack>, net.minecraft.world.item.ItemStack, int);
+     private static void lambda$maxPayoutStacks$1(long[], net.minecraft.world.item.ItemStack, int);
+     private static void lambda$payout$0(java.util.List, net.minecraft.world.item.ItemStack, int);
+#### fr/minevegas/casino/DerbyCredits.class (38 lines)
+   public final class fr.minevegas.casino.DerbyCredits extends net.minecraft.world.level.saveddata.SavedData {
+     private static final com.mojang.serialization.Codec<fr.minevegas.casino.DerbyCredits> CODEC;
+     private static final java.lang.String FILE;
+     private static final java.util.Set<net.minecraft.server.MinecraftServer> PREPARED;
+     private static fr.minevegas.casino.DerbyCredits load(net.minecraft.nbt.CompoundTag);
+     public net.minecraft.nbt.CompoundTag m_7176_(net.minecraft.nbt.CompoundTag);
+     public fr.minevegas.casino.DerbyCredits();
+     public static fr.minevegas.casino.DerbyCredits get(net.minecraft.server.MinecraftServer);
+     private static java.util.List<net.minecraft.world.item.ItemStack> copies(java.util.List<net.minecraft.world.item.ItemStack>);
+     public java.lang.String hold(net.minecraft.server.level.ServerPlayer, java.util.List<net.minecraft.world.item.ItemStack>, long, net.minecraft.core.BlockPos);
+     public boolean held(java.lang.String);
+     public java.util.List<net.minecraft.world.item.ItemStack> stakes(java.lang.String);
+     void addStake(java.lang.String, java.util.List<net.minecraft.world.item.ItemStack>);
+     public void revalidate(java.lang.String, net.minecraft.world.level.block.entity.BlockEntity);
+     public boolean settle(java.lang.String, java.util.List<net.minecraft.world.item.ItemStack>, long);
+     public void release(java.lang.String);
+     public void makeDue(java.lang.String);
+     public void refund(net.minecraft.server.level.ServerPlayer, java.util.List<net.minecraft.world.item.ItemStack>, net.minecraft.core.BlockPos);
+     public void refund(java.util.UUID, java.util.List<net.minecraft.world.item.ItemStack>, net.minecraft.server.MinecraftServer, java.lang.String, net.minecraft.core.BlockPos);
+     public int available(net.minecraft.server.level.ServerPlayer);
+     private static void insert(net.minecraft.server.level.ServerPlayer, net.minecraft.world.item.ItemStack);
+     public void pay(net.minecraft.server.level.ServerPlayer, boolean);
+     private static net.minecraft.sounds.SoundEvent payoutSound(net.minecraft.world.level.block.state.BlockState);
+     public static void started(net.minecraft.server.MinecraftServer);
+     public static void tick(net.minecraft.server.MinecraftServer);
+     private static fr.minevegas.casino.DerbyCredits$Credit lambda$tick$6(long, fr.minevegas.casino.DerbyCredits, java.lang.String, fr.minevegas.casino.DerbyCredits$Credit);
+     private static fr.minevegas.casino.DerbyCredits$Credit lambda$started$5(java.lang.String, fr.minevegas.casino.DerbyCredits$Credit);
+     private static boolean lambda$available$4(long, net.minecraft.server.level.ServerPlayer, fr.minevegas.casino.DerbyCredits$Credit);
+     private static boolean lambda$copies$3(net.minecraft.world.item.ItemStack);
+     private static void lambda$save$2(java.lang.String);
+     private static void lambda$load$1(java.lang.String);
+     private static java.util.Map lambda$static$0(fr.minevegas.casino.DerbyCredits);
+     static {};
+#### fr/minevegas/casino/RouletteBetRenderState.class (26 lines)
+   public final class fr.minevegas.casino.RouletteBetRenderState extends fr.minevegas.casino.CasinoNamedRenderState {
+     static final int GROUP_ROWS;
+     static final int GROUP_ITEMS;
+     public final fr.minevegas.casino.compat.client.ItemStackRenderState[][] groupItems;
+     public final fr.minevegas.casino.CasinoFloatingPanels$PlayerHead[] groupHeads;
+     public final net.minecraft.client.renderer.texture.TextureAtlasSprite[][] groupSprites;
+     public final fr.minevegas.casino.compat.client.ItemStackRenderState[] items;
+     public final net.minecraft.client.renderer.texture.TextureAtlasSprite[] iconSprites;
+     public final int[] counts;
+     public final boolean[] blockIcons;
+     public float visibility;
+     public boolean group;
+     public boolean enrolling;
+     public int groupCount;
+     public int groupSeconds;
+     public int groupOutcome;
+     public float groupProgress;
+     public java.util.List<fr.minevegas.casino.DerbyLobby$Member> groupMembers;
+     public double phase;
+     public double track;
+     public double ballPhase;
+     public double ballHeight;
+     public fr.minevegas.casino.RouletteBetRenderState();
+     public fr.minevegas.casino.compat.client.ItemStackRenderState groupItem(int, int);
+#### fr/minevegas/casino/RouletteBetRenderer.class (34 lines)
+   public final class fr.minevegas.casino.RouletteBetRenderer implements fr.minevegas.casino.CasinoBlockEntityRenderer<fr.minevegas.casino.RouletteBlockEntity, fr.minevegas.casino.RouletteBetRenderState> {
+     private static final int LIGHT;
+     private static final net.minecraft.resources.ResourceLocation WHEEL_TEXTURE;
+     private static final net.minecraft.util.RandomSource ICON_RANDOM;
+     private static final int[] HEADER;
+     private static final org.joml.Quaternionf BLOCK_GUI_INVERSE;
+     private static final java.lang.String[] LABEL;
+     private final fr.minevegas.casino.compat.client.ItemModelResolver itemModels;
+     public fr.minevegas.casino.RouletteBetRenderer(net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider$Context);
+     public fr.minevegas.casino.RouletteBetRenderState createRenderState();
+     public void extractRenderState(fr.minevegas.casino.RouletteBlockEntity, fr.minevegas.casino.RouletteBetRenderState, float, net.minecraft.world.phys.Vec3, fr.minevegas.casino.compat.client.ModelFeatureRenderer$CrumblingOverlay);
+     public void submit(fr.minevegas.casino.RouletteBetRenderState, com.mojang.blaze3d.vertex.PoseStack, fr.minevegas.casino.compat.client.SubmitNodeCollector, fr.minevegas.casino.compat.client.CameraRenderState);
+     private static net.minecraft.util.FormattedCharSequence stakeCount(net.minecraft.world.item.ItemStack);
+     private static void background(fr.minevegas.casino.compat.client.SubmitNodeCollector, com.mojang.blaze3d.vertex.PoseStack, float, float, float, float, int);
+     static void submitWheel(fr.minevegas.casino.RouletteBetRenderState, com.mojang.blaze3d.vertex.PoseStack, fr.minevegas.casino.compat.client.SubmitNodeCollector);
+     private static void mesh(fr.minevegas.casino.compat.client.VertexConsumer, com.mojang.blaze3d.vertex.PoseStack$Pose, float[], int);
+     private static void icon(fr.minevegas.casino.compat.client.SubmitNodeCollector, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.texture.TextureAtlasSprite, float, float, float, float);
+     private static void iconVertex(fr.minevegas.casino.compat.client.VertexConsumer, com.mojang.blaze3d.vertex.PoseStack$Pose, float, float, float, float);
+     public int m_142163_();
+     public net.minecraft.world.phys.AABB getRenderBoundingBox(fr.minevegas.casino.RouletteBlockEntity);
+     public void submit(fr.minevegas.casino.compat.client.BlockEntityRenderState, com.mojang.blaze3d.vertex.PoseStack, fr.minevegas.casino.compat.client.SubmitNodeCollector, fr.minevegas.casino.compat.client.CameraRenderState);
+     public void extractRenderState(net.minecraft.world.level.block.entity.BlockEntity, fr.minevegas.casino.compat.client.BlockEntityRenderState, float, net.minecraft.world.phys.Vec3, fr.minevegas.casino.compat.client.ModelFeatureRenderer$CrumblingOverlay);
+     public fr.minevegas.casino.compat.client.BlockEntityRenderState createRenderState();
+     public net.minecraft.world.phys.AABB getRenderBoundingBox(net.minecraft.world.level.block.entity.BlockEntity);
+     private static void lambda$icon$2(float, float, float, float, float, float, float, float, com.mojang.blaze3d.vertex.PoseStack$Pose, fr.minevegas.casino.compat.client.VertexConsumer);
+     private static void lambda$submitWheel$1(int, com.mojang.blaze3d.vertex.PoseStack$Pose, fr.minevegas.casino.compat.client.VertexConsumer);
+     private static void lambda$submitWheel$0(int, com.mojang.blaze3d.vertex.PoseStack$Pose, fr.minevegas.casino.compat.client.VertexConsumer);
+     static {};
+#### fr/minevegas/casinodeco/CasinoChipCaseBlock.class (14 lines)
+   Compiled from "CasinoChipCaseBlock.java"
+   public final class fr.minevegas.casinodeco.CasinoChipCaseBlock extends net.minecraft.world.level.block.HorizontalDirectionalBlock {
+     public static final net.minecraft.world.level.block.state.properties.BooleanProperty OPEN;
+     private static final net.minecraft.world.phys.shapes.VoxelShape[] CLOSED;
+     private static final net.minecraft.world.phys.shapes.VoxelShape[] OPENED;
+     public fr.minevegas.casinodeco.CasinoChipCaseBlock(net.minecraft.world.level.block.state.BlockBehaviour$Properties);
+     public net.minecraft.world.level.block.state.BlockState m_5573_(net.minecraft.world.item.context.BlockPlaceContext);
+     public boolean m_7898_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.LevelReader, net.minecraft.core.BlockPos);
+     public net.minecraft.world.level.block.state.BlockState m_7417_(net.minecraft.world.level.block.state.BlockState, net.minecraft.core.Direction, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.LevelAccessor, net.minecraft.core.BlockPos, net.minecraft.core.BlockPos);
+     public net.minecraft.world.InteractionResult m_6227_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand, net.minecraft.world.phys.BlockHitResult);
+     public net.minecraft.world.phys.shapes.VoxelShape m_5940_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.BlockGetter, net.minecraft.core.BlockPos, net.minecraft.world.phys.shapes.CollisionContext);
+     static {};
+-- classes whose constant pool mentions chip/coin (first 40):
+    fr/minevegas/casino/CasinoGuideScreen.class
+    fr/minevegas/casino/RouletteMod.class
+    fr/minevegas/casino/compat/CasinoContraptions.class
+    fr/minevegas/casino/compat/client/CasinoItemModels.class
+    fr/minevegas/casinodeco/CasinoBarAndDecor.class
+    fr/minevegas/casinodeco/CasinoChipCaseBlock.class

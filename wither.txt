@@ -1,0 +1,477 @@
+== jar: packcache/witherreincarnated-1.20.1-1.0.5.jar
+== mods.toml
+# This is an example mods.toml file. It contains the data relating to the loading mods.
+# There are several mandatory fields (#mandatory), and many more that are optional (#optional).
+# The overall format is standard TOML format, v0.5.0.
+# Note that there are a couple of TOML lists in this file.
+# Find more information on toml format here:  https://github.com/toml-lang/toml
+# The name of the mod loader type to load - for regular FML @Mod mods it should be javafml
+modLoader="javafml" #mandatory
+# A version range to match for said mod loader - for regular FML @Mod it will be the forge version
+loaderVersion="[47,)" #mandatory This is typically bumped every Minecraft version by Forge. See our download page for lists of versions.
+# The license for you mod. This is mandatory metadata and allows for easier comprehension of your redistributive properties.
+# Review your options at https://choosealicense.com/. All rights reserved is the default copyright stance, and is thus the default here.
+license="All Rights Reserved"
+# A URL to refer people to when problems occur with this mod
+#issueTrackerURL="https://change.me.to.your.issue.tracker.example.invalid/" #optional
+# If your mod is purely cl
+== mixin configs
+--- /tmp/wr/x/witherreincarnated.mixins.json
+  {
+	"required": true,
+	"package": "com.alexander.witherreincarnated.mixin",
+	"compatibilityLevel": "JAVA_17",
+	"refmap": "witherreincarnated.refmap.json",
+	"mixins": [
+		"WitherBossMixin",
+		"LivingEntityMixin",
+		"WitherSkullMixin",
+		"ExplosionMixin",
+		"MobMixin",
+		"ItemMixin",
+		"EntityMixin",
+		"RandomStrollGoalMixin",
+		"PlayerMixin",
+		"ProjectileMixin",
+		"DefaultAttributesMixin"
+	],
+	"client": [
+		"MinecraftMixin",
+		"SimpleSoundInstanceMixin",
+		"LevelRendererMixin",
+		"LivingEntityRendererMixin",
+		"ClientPacketListenerMixin",
+		"AbstractSoundInstanceMixin",
+		"BossEventMixin"
+	],
+	"minVersion": "0.8"
+  }
+--- /tmp/wr/x/witherreincarnated.mixins.json
+  {
+	"required": true,
+	"package": "com.alexander.witherreincarnated.mixin",
+	"compatibilityLevel": "JAVA_17",
+	"refmap": "witherreincarnated.refmap.json",
+	"mixins": [
+		"WitherBossMixin",
+		"LivingEntityMixin",
+		"WitherSkullMixin",
+		"ExplosionMixin",
+		"MobMixin",
+		"ItemMixin",
+		"EntityMixin",
+		"RandomStrollGoalMixin",
+		"PlayerMixin",
+		"ProjectileMixin",
+		"DefaultAttributesMixin"
+	],
+	"client": [
+		"MinecraftMixin",
+		"SimpleSoundInstanceMixin",
+		"LevelRendererMixin",
+		"LivingEntityRendererMixin",
+		"ClientPacketListenerMixin",
+		"AbstractSoundInstanceMixin",
+		"BossEventMixin"
+	],
+	"minVersion": "0.8"
+  }
+== classes
+com/alexander/witherreincarnated/WitherReincarnated.class
+com/alexander/witherreincarnated/ai/controllers/wither/WitherMoveControl.class
+com/alexander/witherreincarnated/ai/controllers/wither/WitherNavigation.class
+com/alexander/witherreincarnated/ai/goals/AdvancedNearestAttackableTargetGoal.class
+com/alexander/witherreincarnated/ai/goals/possessed/PossessedFollowWitherGoal.class
+com/alexander/witherreincarnated/ai/goals/possessed/PossessedOwnerHurtByTargetGoal.class
+com/alexander/witherreincarnated/ai/goals/wither/WitherBackUpGoal.class
+com/alexander/witherreincarnated/ai/goals/wither/WitherBarrageGoal.class
+com/alexander/witherreincarnated/ai/goals/wither/WitherChargeGoal.class
+com/alexander/witherreincarnated/ai/goals/wither/WitherLaserGoal.class
+com/alexander/witherreincarnated/ai/goals/wither/WitherRandomTravelGoal.class
+com/alexander/witherreincarnated/ai/goals/wither/WitherRangedAttackGoal.class
+com/alexander/witherreincarnated/ai/goals/wither/WitherTargetNearestPlayerGoal.class
+com/alexander/witherreincarnated/attributes/CustomAttributeSuppliers.class
+com/alexander/witherreincarnated/capabilities/possessed/PossessedCapability.class
+com/alexander/witherreincarnated/capabilities/possessed/PossessedCapabilityProvider$1.class
+com/alexander/witherreincarnated/capabilities/possessed/PossessedCapabilityProvider.class
+com/alexander/witherreincarnated/config/WRClientConfig.class
+com/alexander/witherreincarnated/config/WRCommonConfig.class
+com/alexander/witherreincarnated/enums/CustomBossBarTypes.class
+com/alexander/witherreincarnated/events/CameraShakeEvents$CameraShakeHandler.class
+com/alexander/witherreincarnated/events/CameraShakeEvents.class
+com/alexander/witherreincarnated/events/CapabilityEvents.class
+com/alexander/witherreincarnated/events/ClientEvents.class
+com/alexander/witherreincarnated/events/HandleAnimationsEvent$WitherAnimations.class
+com/alexander/witherreincarnated/events/HandleAnimationsEvent.class
+com/alexander/witherreincarnated/events/HandlePossessedMobsEvent.class
+com/alexander/witherreincarnated/events/HandleWitherEvent$1.class
+com/alexander/witherreincarnated/events/HandleWitherEvent$2.class
+com/alexander/witherreincarnated/events/HandleWitherEvent$3.class
+com/alexander/witherreincarnated/events/HandleWitherEvent$WitherLifeSteal.class
+com/alexander/witherreincarnated/events/HandleWitherEvent.class
+com/alexander/witherreincarnated/events/HandleWitherMusicEvent$WitherMusic.class
+com/alexander/witherreincarnated/events/HandleWitherMusicEvent.class
+com/alexander/witherreincarnated/events/ModifyAIEvent$1.class
+com/alexander/witherreincarnated/events/ModifyAIEvent$2.class
+com/alexander/witherreincarnated/events/ModifyAIEvent$3.class
+com/alexander/witherreincarnated/events/ModifyAIEvent$4.class
+com/alexander/witherreincarnated/events/ModifyAIEvent$5.class
+com/alexander/witherreincarnated/events/ModifyAIEvent.class
+com/alexander/witherreincarnated/events/ParticleSpawnersEvent$DistantFire.class
+com/alexander/witherreincarnated/events/ParticleSpawnersEvent$SmokeColumn.class
+com/alexander/witherreincarnated/events/ParticleSpawnersEvent.class
+com/alexander/witherreincarnated/events/RegisterOverlaysEvent.class
+com/alexander/witherreincarnated/events/RemoveVanillaBasesFromCustomBossBarsEvent.class
+com/alexander/witherreincarnated/gui/overlay/CustomBossBarsOverlay.class
+com/alexander/witherreincarnated/init/ParticleTypeInit$1.class
+com/alexander/witherreincarnated/init/ParticleTypeInit.class
+com/alexander/witherreincarnated/init/SoundEventInit.class
+com/alexander/witherreincarnated/init/TagInit$Biomes.class
+com/alexander/witherreincarnated/init/TagInit$EntityTypes.class
+com/alexander/witherreincarnated/init/TagInit.class
+com/alexander/witherreincarnated/mixin/AbstractSoundInstanceMixin.class
+com/alexander/witherreincarnated/mixin/BossEventMixin.class
+com/alexander/witherreincarnated/mixin/ClientPacketListenerMixin.class
+com/alexander/witherreincarnated/mixin/DefaultAttributesMixin.class
+com/alexander/witherreincarnated/mixin/EntityMixin.class
+com/alexander/witherreincarnated/mixin/ExplosionMixin.class
+com/alexander/witherreincarnated/mixin/ItemMixin.class
+com/alexander/witherreincarnated/mixin/LevelRendererMixin.class
+com/alexander/witherreincarnated/mixin/LivingEntityMixin.class
+com/alexander/witherreincarnated/mixin/LivingEntityRendererMixin.class
+com/alexander/witherreincarnated/mixin/MinecraftMixin.class
+com/alexander/witherreincarnated/mixin/MobMixin.class
+com/alexander/witherreincarnated/mixin/PlayerMixin.class
+com/alexander/witherreincarnated/mixin/ProjectileMixin.class
+com/alexander/witherreincarnated/mixin/RandomStrollGoalMixin.class
+com/alexander/witherreincarnated/mixin/SimpleSoundInstanceMixin.class
+com/alexander/witherreincarnated/mixin/WitherBossMixin.class
+com/alexander/witherreincarnated/mixin/WitherSkullMixin.class
+com/alexander/witherreincarnated/network/ClientboundShakeCameraPacket.class
+com/alexander/witherreincarnated/network/ClientboundStartLaserPacket.class
+com/alexander/witherreincarnated/network/ClientboundUpdateLaserPacket.class
+com/alexander/witherreincarnated/network/ClientboundUpdatePossessedMobPacket.class
+com/alexander/witherreincarnated/network/ClientboundWitherSkullBlastPacket.class
+com/alexander/witherreincarnated/network/ClientboundWitherStartAnimationPacket.class
+com/alexander/witherreincarnated/network/Messages.class
+com/alexander/witherreincarnated/particles/AbsorbParticle$Provider.class
+com/alexander/witherreincarnated/particles/AbsorbParticle.class
+com/alexander/witherreincarnated/particles/AdvancedParticleOption$1.class
+com/alexander/witherreincarnated/particles/AdvancedParticleOption.class
+com/alexander/witherreincarnated/particles/HugeSmokeParticle$Provider.class
+com/alexander/witherreincarnated/particles/HugeSmokeParticle.class
+com/alexander/witherreincarnated/rendering/BetterWitherRenderer.class
+com/alexander/witherreincarnated/rendering/BetterWitherSkullRenderer.class
+com/alexander/witherreincarnated/rendering/layers/BetterWitherArmorLayer.class
+com/alexander/witherreincarnated/rendering/layers/BetterWitherExplodingLayer.class
+com/alexander/witherreincarnated/rendering/layers/BetterWitherGlowLayer.class
+com/alexander/witherreincarnated/rendering/layers/BetterWitherNetherStarLayer.class
+com/alexander/witherreincarnated/rendering/layers/PossessedLayer.class
+com/alexander/witherreincarnated/rendering/models/entities/BetterWitherModel.class
+com/alexander/witherreincarnated/rendering/models/entities/BetterWitherSkullModel.class
+com/alexander/witherreincarnated/rendering/models/entities/animations/BetterWitherAnimations.class
+com/alexander/witherreincarnated/sounds/BaseWitherSoundInstance.class
+com/alexander/witherreincarnated/sounds/WitherLaserAttackSoundInstance.class
+com/alexander/witherreincarnated/sounds/WitherMusicSoundInstance.class
+com/alexander/witherreincarnated/sounds/WitherSoundInstance.class
+com/alexander/witherreincarnated/sounds/WitherWeakenedSoundInstance.class
+com/alexander/witherreincarnated/utils/MiscUtils.class
+com/alexander/witherreincarnated/utils/OverlayUtils.class
+com/alexander/witherreincarnated/utils/PositionUtils.class
+com/alexander/witherreincarnated/utils/RenderingUtils.class
+== data files
+data/witherreincarnated/tags/entity_types/not_scared_of_wither.json
+data/witherreincarnated/tags/entity_types/wither_cant_possess.json
+data/witherreincarnated/tags/entity_types/wither_wont_attack.json
+data/witherreincarnated/tags/worldgen/biome/wither_avoids.json
+== config classes (settings: key · default · comment)
+######## com/alexander/witherreincarnated/config/WRClientConfig.java
+37:        BUILDER.push("PREFERENCE");
+38:        music_volume = BUILDER.defineInRange(List.of("Music Volume (default: 1.0)"), 1.0, 0.0, Double.MAX_VALUE);
+39:        music_obeys_music_volume_slider = BUILDER.define(List.of("Music Obeys Music Volume Slider (default: false)"), false);
+40:        only_play_one_music_track = BUILDER.define(List.of("Only Play One Music Track (default: false)"), false);
+41:        camera_shake_intensity = BUILDER.defineInRange(List.of("Camera Shake Intensity (default: 1.0)"), 1.0, 0.0, Double.MAX_VALUE);
+42:        distant_fire_opacity = BUILDER.defineInRange(List.of("Distant Fire Opacity (default: 0.1)"), 0.1, 0.0, Double.MAX_VALUE);
+43:        wither_shine_opacity = BUILDER.defineInRange(List.of("Wither Shine Opacity (default: 0.1)"), 0.1, 0.0, Double.MAX_VALUE);
+44:        distant_fire_colour = BUILDER.define(List.of("Distant Fire Colour (default: 0xFF552A)"), (Object)16733482);
+45:        wither_shine_colour = BUILDER.define(List.of("Wither Shine Colour (default: 0xFFFFFF)"), (Object)0xFFFFFF);
+46:        wither_death_flare_colour = BUILDER.define(List.of("Wither Death Flare Colour (default: 0x5be3e8)"), (Object)6022120);
+47:        remove_wither_wings = BUILDER.define(List.of("Remove Wither Wings (default: false)"), false);
+48:        vanilla_bossbar = BUILDER.define(List.of("Vanilla Wither Bossbar (default: false)"), false);
+49:        wither_ribcage_item = BUILDER.define(List.of("Wither Ribcage Item (default: \"minecraft:nether_star\")"), (Object)"minecraft:nether_star");
+50:        BUILDER.pop();
+51:        BUILDER.push("PERFORMANCE");
+52:        max_distant_fire = BUILDER.define(List.of("Max Distant Fire (default: 256)"), (Object)256);
+53:        max_smoke_columns = BUILDER.define(List.of("Max Smoke Columns (default: 256)"), (Object)256);
+54:        falling_ash_near_smoke_columns = BUILDER.define(List.of("Falling Ash Near Smoke Columns (default: true)"), true);
+55:        distant_fire_detail = BUILDER.defineInRange(List.of("Distant Fire Detail (default: 1.0)"), 1.0, 0.0, Double.MAX_VALUE);
+56:        wither_shine_detail = BUILDER.defineInRange(List.of("Wither Shine Detail (default: 1.0)"), 1.0, 0.0, Double.MAX_VALUE);
+57:        wither_death_flare_detail = BUILDER.defineInRange(List.of("Wither Death Flare Detail (default: 1.0)"), 1.0, 0.0, Double.MAX_VALUE);
+58:        BUILDER.pop();
+######## com/alexander/witherreincarnated/config/WRCommonConfig.java
+49:        BUILDER.push("WITHER: STATS");
+50:        wither_health = BUILDER.define(List.of("Health (default: 600.0)"), (Object)600.0);
+51:        wither_movement_speed = BUILDER.define(List.of("Movement Speed (default: 0.0675)"), (Object)0.0675);
+52:        wither_skull_damage = BUILDER.define(List.of("Wither Skull Damage (default: 16.0)"), (Object)16.0);
+53:        wither_skull_explosion_damage = BUILDER.define(List.of("Wither Skull Explosion Damage (default: 12.0)"), (Object)12.0);
+54:        wither_skull_explosion_size = BUILDER.define(List.of("Wither Skull Explosion Size (default: 2.0)"), (Object)2.0);
+55:        dangerous_wither_skull_damage = BUILDER.define(List.of("Dangerous Wither Skull Damage (default: 22.0)"), (Object)22.0);
+56:        dangerous_wither_skull_explosion_damage = BUILDER.define(List.of("Dangerous Wither Skull Explosion Damage (default: 18.0)"), (Object)18.0);
+57:        dangerous_wither_skull_explosion_size = BUILDER.define(List.of("Dangerous Wither Skull Explosion Size (default: 5.0)"), (Object)5.0);
+58:        dangerous_wither_skull_deflected_damage = BUILDER.define(List.of("Dangerous Wither Skull Deflected Damage (default: 30.0)"), (Object)30.0);
+59:        wither_laser_damage = BUILDER.define(List.of("Laser Damage (default: 3.0)"), (Object)3.0);
+60:        wither_charge_damage = BUILDER.define(List.of("Charge Damage (default: 30.0)"), (Object)30.0);
+61:        charge_disable_shield_time = BUILDER.define(List.of("Charge Disable Shield Time (in ticks, default: 400)"), (Object)400);
+62:        BUILDER.pop();
+63:        BUILDER.push("WITHER: AI");
+64:        disable_wither_charge_attack = BUILDER.define(List.of("Disable Charge Attack (default: false)"), false);
+65:        min_charge_cooldown = BUILDER.define(List.of("Min Charge Cooldown (in ticks, default: 80)"), (Object)80);
+66:        max_charge_cooldown = BUILDER.define(List.of("Max Charge Cooldown (in ticks, default: 260)"), (Object)260);
+67:        min_charge_cooldown_final_phase = BUILDER.define(List.of("Min Charge Cooldown (Final Phase) (in ticks, default: 40)"), (Object)40);
+68:        max_charge_cooldown_final_phase = BUILDER.define(List.of("Max Charge Cooldown (Final Phase) (in ticks, default: 200)"), (Object)200);
+69:        disable_wither_laser_attack = BUILDER.define(List.of("Disable Laser Attack (default: false)"), false);
+70:        min_laser_cooldown = BUILDER.define(List.of("Min Laser Cooldown (in ticks, default: 300)"), (Object)300);
+71:        max_laser_cooldown = BUILDER.define(List.of("Max Laser Cooldown (in ticks, default: 900)"), (Object)900);
+72:        max_wither_laser_length = BUILDER.define(List.of("Max Laser Length (default: 128)"), (Object)128);
+73:        disable_wither_barrage_attack = BUILDER.define(List.of("Disable Barrage Attack (default: false)"), false);
+74:        min_barrage_cooldown = BUILDER.define(List.of("Min Barrage Cooldown (in ticks, default: 1200)"), (Object)1200);
+75:        max_barrage_cooldown = BUILDER.define(List.of("Max Barrage Cooldown (in ticks, default: 3600)"), (Object)3600);
+76:        BUILDER.pop();
+77:        BUILDER.push("WITHER: OTHER");
+78:        wither_changes_time = BUILDER.define(List.of("Changes Time (default: true)"), true);
+79:        wither_possesses_nearby_undead = BUILDER.define(List.of("Possesses Nearby Undead (default: true)"), true);
+80:        wither_attacks_produce_fire = BUILDER.define(List.of("Attacks Produce Fire (default: true)"), true);
+81:        wither_fire_ignores_mob_griefing = BUILDER.define(List.of("Fire Ignores Mob Griefing (default: false)"), false);
+82:        vanilla_wither_phases = BUILDER.define(List.of("Vanilla Phases (default: false)"), false);
+83:        BUILDER.pop();
+84:        BUILDER.push("MISC");
+85:        mobs_avoid_wither = BUILDER.define(List.of("Mobs Avoid Wither (default: true)"), true);
+86:        BUILDER.pop();
+== where the config values are read
+com/alexander/witherreincarnated/attributes/CustomAttributeSuppliers.java:71:        return Monster.m_33035_().m_22268_(Attributes.f_22276_, ((Double)WRCommonConfig.wither_health.get()).doubleValue()).m_22268_(Attributes.f_22279_, ((Double)WRCommonConfig.wither_movement_speed.get()).doubleValue()).m
+com/alexander/witherreincarnated/rendering/BetterWitherRenderer.java:120:            Color flareColour = new Color((Integer)WRClientConfig.wither_death_flare_colour.get());
+com/alexander/witherreincarnated/rendering/BetterWitherRenderer.java:131:            float resolution = ((Double)WRClientConfig.wither_death_flare_detail.get()).floatValue();
+com/alexander/witherreincarnated/rendering/BetterWitherRenderer.java:148:        if ((Double)WRClientConfig.wither_shine_opacity.get() > 0.0 && entity.f_20919_ < 90) {
+com/alexander/witherreincarnated/rendering/BetterWitherRenderer.java:151:            Color shineColour = new Color((Integer)WRClientConfig.wither_shine_colour.get());
+com/alexander/witherreincarnated/rendering/BetterWitherRenderer.java:161:            float resolution = ((Double)WRClientConfig.wither_shine_detail.get()).floatValue();
+com/alexander/witherreincarnated/rendering/BetterWitherRenderer.java:167:                builder.m_252986_(matrix, 0.0f, 0.0f, 0.0f).m_85950_(1.0f, 1.0f, 1.0f, ((Double)WRClientConfig.wither_shine_opacity.get()).floatValue()).m_5752_();
+com/alexander/witherreincarnated/rendering/layers/BetterWitherNetherStarLayer.java:59:        ItemStack itemStack = ((Item)BuiltInRegistries.f_257033_.m_7745_(new ResourceLocation((String)WRClientConfig.wither_ribcage_item.get()))).m_7968_();
+com/alexander/witherreincarnated/rendering/models/entities/BetterWitherModel.java:143:            this.wings.f_104207_ = (Boolean)WRClientConfig.remove_wither_wings.get() == false;
+com/alexander/witherreincarnated/events/HandleWitherEvent.java:127:                        return ((WitherBoss)this.f_26135_).m_31502_() <= 0 && (this.f_26135_.m_21223_() <= this.f_26135_.m_21233_() * 0.6666667f || (Boolean)WRCommonConfig.vanilla_wither_phases.get() != false) && super.m_8036_();
+com/alexander/witherreincarnated/events/HandleWitherEvent.java:160:                        if (entity.m_6095_().m_204039_(TagInit.EntityTypes.WITHER_CANT_POSSESS) || !((Boolean)WRCommonConfig.wither_possesses_nearby_undead.get()).booleanValue() || mob == wither || !wither.m_6779_((LivingEntity)mob) 
+com/alexander/witherreincarnated/events/ParticleSpawnersEvent.java:125:        Color fireColour = new Color((Integer)WRClientConfig.distant_fire_colour.get());
+com/alexander/witherreincarnated/events/ParticleSpawnersEvent.java:138:            float resolution = ((Double)WRClientConfig.distant_fire_detail.get()).floatValue();
+com/alexander/witherreincarnated/events/ParticleSpawnersEvent.java:165:        if ((Integer)WRClientConfig.max_smoke_columns.get() > 0) {
+com/alexander/witherreincarnated/events/ParticleSpawnersEvent.java:167:            if (smokeColumns.size() > (Integer)WRClientConfig.max_smoke_columns.get()) {
+com/alexander/witherreincarnated/events/ParticleSpawnersEvent.java:171:        if ((Integer)WRClientConfig.max_distant_fire.get() > 0) {
+com/alexander/witherreincarnated/events/ParticleSpawnersEvent.java:173:            if (distantFire.size() > (Integer)WRClientConfig.max_distant_fire.get()) {
+com/alexander/witherreincarnated/events/ParticleSpawnersEvent.java:203:                    if (((Boolean)WRClientConfig.falling_ash_near_smoke_columns.get()).booleanValue()) {
+com/alexander/witherreincarnated/events/ParticleSpawnersEvent.java:233:                    this.alpha = (this.time > 2300 ? (float)(1200 - this.time) / 100.0f : (float)this.time / 2300.0f) * (1.0f + (float)(level.f_46441_.m_188583_() * (double)0.05f)) * ((Double)WRClientConfig.distant_fire_opacity.g
+com/alexander/witherreincarnated/events/CameraShakeEvents.java:79:            float finalAmount = amount * 0.1f * ((Double)WRClientConfig.camera_shake_intensity.get()).floatValue();
+com/alexander/witherreincarnated/events/HandleWitherMusicEvent.java:49:        if (event.phase == TickEvent.Phase.START && (Double)WRClientConfig.music_volume.get() > 0.0) {
+com/alexander/witherreincarnated/events/HandleWitherMusicEvent.java:56:                    forWither = wither.m_31502_() > 0 ? WitherMusic.WITHER_INTRO : (wither.f_20919_ > 0 ? WitherMusic.WITHER_OUTRO : (wither.m_7090_() || (Boolean)WRClientConfig.only_play_one_music_track.get() != false ? WitherMu
+com/alexander/witherreincarnated/events/ModifyAIEvent.java:115:            if (!mob.m_6095_().m_204039_(TagInit.EntityTypes.NOT_SCARED_OF_WITHER) && ((Boolean)WRCommonConfig.mobs_avoid_wither.get()).booleanValue()) {
+com/alexander/witherreincarnated/sounds/WitherMusicSoundInstance.java:34:        this.f_119573_ = HandleWitherMusicEvent.volume * ((Double)WRClientConfig.music_volume.get()).floatValue();
+com/alexander/witherreincarnated/ai/goals/wither/WitherBarrageGoal.java:53:        if (((Boolean)WRCommonConfig.disable_wither_barrage_attack.get()).booleanValue()) {
+com/alexander/witherreincarnated/ai/goals/wither/WitherBarrageGoal.java:57:            this.nextUseTime = this.mob.f_19797_ + MiscUtils.randomIntBetween((Integer)WRCommonConfig.min_barrage_cooldown.get(), (Integer)WRCommonConfig.max_barrage_cooldown.get());
+com/alexander/witherreincarnated/ai/goals/wither/WitherBarrageGoal.java:118:        this.nextUseTime = this.mob.f_19797_ + MiscUtils.randomIntBetween((Integer)WRCommonConfig.min_barrage_cooldown.get(), (Integer)WRCommonConfig.max_barrage_cooldown.get());
+com/alexander/witherreincarnated/ai/goals/wither/WitherChargeGoal.java:60:        if (((Boolean)WRCommonConfig.disable_wither_charge_attack.get()).booleanValue()) {
+com/alexander/witherreincarnated/ai/goals/wither/WitherChargeGoal.java:63:        if (!((Boolean)WRCommonConfig.vanilla_wither_phases.get()).booleanValue() && this.mob.m_21223_() <= this.mob.m_21233_() * 0.6666667f && this.nextUseTime == -1) {
+com/alexander/witherreincarnated/ai/goals/wither/WitherChargeGoal.java:64:            this.nextUseTime = this.mob.f_19797_ + MiscUtils.randomIntBetween((Integer)WRCommonConfig.min_charge_cooldown.get(), (Integer)WRCommonConfig.max_charge_cooldown.get());
+com/alexander/witherreincarnated/ai/goals/wither/WitherChargeGoal.java:67:        return this.mob.f_19797_ >= this.nextUseTime && MiscUtils.isEntityValid((Entity)this.target) && (this.mob.m_21223_() <= this.mob.m_21233_() * 0.6666667f || (Boolean)WRCommonConfig.vanilla_wither_phases.get() != false);
+com/alexander/witherreincarnated/ai/goals/wither/WitherChargeGoal.java:112:                    boolean flag = entity.m_6469_(source, ((Double)WRCommonConfig.wither_charge_damage.get()).floatValue());
+com/alexander/witherreincarnated/ai/goals/wither/WitherChargeGoal.java:120:                    MiscUtils.disableShield(entity, (Integer)WRCommonConfig.charge_disable_shield_time.get());
+com/alexander/witherreincarnated/ai/goals/wither/WitherChargeGoal.java:146:        this.nextUseTime = this.mob.f_19797_ + (this.mob.m_7090_() ? MiscUtils.randomIntBetween((Integer)WRCommonConfig.min_charge_cooldown_final_phase.get(), (Integer)WRCommonConfig.max_charge_cooldown_final_phase.get()) : M
+com/alexander/witherreincarnated/ai/goals/wither/WitherLaserGoal.java:77:        this.maxLaserLength = (Integer)WRCommonConfig.max_wither_laser_length.get();
+com/alexander/witherreincarnated/ai/goals/wither/WitherLaserGoal.java:81:        if (((Boolean)WRCommonConfig.disable_wither_laser_attack.get()).booleanValue()) {
+com/alexander/witherreincarnated/ai/goals/wither/WitherLaserGoal.java:85:            this.nextUseTime = this.mob.f_19797_ + MiscUtils.randomIntBetween((Integer)WRCommonConfig.min_laser_cooldown.get(), (Integer)WRCommonConfig.max_laser_cooldown.get());
+com/alexander/witherreincarnated/ai/goals/wither/WitherLaserGoal.java:137:            List viableTargets = this.mob.m_9236_().m_45976_(LivingEntity.class, this.mob.m_20191_().m_82400_((double)((Integer)WRCommonConfig.max_wither_laser_length.get()).intValue()));
+com/alexander/witherreincarnated/ai/goals/wither/WitherLaserGoal.java:151:                    entity.m_6469_(this.mob.m_269291_().m_269104_((Entity)this.mob, (Entity)this.mob), ((Double)WRCommonConfig.wither_laser_damage.get()).floatValue());
+com/alexander/witherreincarnated/ai/goals/wither/WitherLaserGoal.java:157:            if ((ForgeEventFactory.getMobGriefingEvent((Level)this.mob.m_9236_(), (Entity)this.mob) || ((Boolean)WRCommonConfig.wither_fire_ignores_mob_griefing.get()).booleanValue()) && ((Boolean)WRCommonConfig.wither_attacks
+com/alexander/witherreincarnated/ai/goals/wither/WitherLaserGoal.java:203:        this.nextUseTime = this.mob.f_19797_ + MiscUtils.randomIntBetween((Integer)WRCommonConfig.min_laser_cooldown.get(), (Integer)WRCommonConfig.max_laser_cooldown.get());
+com/alexander/witherreincarnated/ai/goals/wither/WitherTargetNearestPlayerGoal.java:36:        if (MiscUtils.isEntityValid((Entity)this.mob.m_5448_()) || this.mob.m_21223_() > this.mob.m_21233_() * 0.6666667f && (Boolean)WRCommonConfig.vanilla_wither_phases.get() == false || this.mob.m_31502_() > 0)
+com/alexander/witherreincarnated/ai/goals/wither/WitherRangedAttackGoal.java:99:            if (this.mob.m_21223_() <= this.mob.m_21233_() * 0.6666667f || ((Boolean)WRCommonConfig.vanilla_wither_phases.get()).booleanValue()) {
+com/alexander/witherreincarnated/mixin/WitherBossMixin.java:284:        if (((Boolean)WRCommonConfig.vanilla_wither_phases.get()).booleanValue()) {
+com/alexander/witherreincarnated/mixin/WitherBossMixin.java:410:                } else if (((Boolean)WRCommonConfig.wither_changes_time.get()).booleanValue()) {
+com/alexander/witherreincarnated/mixin/AbstractSoundInstanceMixin.java:39:        if (WitherReincarnated.configLoaded && (bySoundEvent == HandleWitherMusicEvent.WitherMusic.WITHER || bySoundEvent == HandleWitherMusicEvent.WitherMusic.WITHER_FINALE || bySoundEvent == HandleWitherMusicEvent.WitherMusi
+com/alexander/witherreincarnated/mixin/SimpleSoundInstanceMixin.java:46:            callback.setReturnValue((Object)new SimpleSoundInstance(p_119746_.m_11660_(), SoundSource.MASTER, ((Double)WRClientConfig.music_volume.get()).floatValue(), 1.0f, SoundInstance.m_235150_(), false, 0, SoundInstance.Att
+com/alexander/witherreincarnated/mixin/ExplosionMixin.java:45:            return skull.m_37635_() ? ((Double)WRCommonConfig.dangerous_wither_skull_explosion_damage.get()).floatValue() : ((Double)WRCommonConfig.wither_skull_explosion_damage.get()).floatValue();
+com/alexander/witherreincarnated/mixin/BossEventMixin.java:33:        if (((Boolean)WRClientConfig.vanilla_bossbar.get()).booleanValue() && (customBossBarType = CustomBossBarTypes.getTypeForComponent(this.f_18840_)) != null) {
+com/alexander/witherreincarnated/mixin/WitherSkullMixin.java:82:        return this.m_37635_() ? ((Double)WRCommonConfig.dangerous_wither_skull_explosion_size.get()).floatValue() : ((Double)WRCommonConfig.wither_skull_explosion_size.get()).floatValue();
+com/alexander/witherreincarnated/mixin/WitherSkullMixin.java:87:        return !(!this.m_37635_() && !this.f_19796_.m_188499_() || !ForgeEventFactory.getMobGriefingEvent((Level)this.m_150173_().m_9236_(), (Entity)this.m_150173_()) && (Boolean)WRCommonConfig.wither_fire_ignores_mob_griefing.get() == 
+com/alexander/witherreincarnated/mixin/WitherSkullMixin.java:97:        return ((EntityHitResult)p_37626_.get()).m_82443_() instanceof WitherBoss ? ((Double)WRCommonConfig.dangerous_wither_skull_deflected_damage.get()).floatValue() : (this.m_37635_() ? ((Double)WRCommonConfig.dangerous_wither_skull_
+com/alexander/witherreincarnated/mixin/WitherSkullMixin.java:102:        return ((EntityHitResult)p_37626_.get()).m_82443_() instanceof WitherBoss ? ((Double)WRCommonConfig.dangerous_wither_skull_deflected_damage.get()).floatValue() : (this.m_37635_() ? ((Double)WRCommonConfig.dangerous_wither_skull
+== damage · heal · invulnerability lines (no client classes)
+com/alexander/witherreincarnated/mixin/WitherBossMixin.java:18: *  net.minecraft.tags.DamageTypeTags
+com/alexander/witherreincarnated/mixin/WitherBossMixin.java:78:import net.minecraft.tags.DamageTypeTags;
+com/alexander/witherreincarnated/mixin/WitherBossMixin.java:184:        } else if (!p_31461_.m_269533_(DamageTypeTags.f_268484_) && p_31461_.m_7639_() != this) {
+com/alexander/witherreincarnated/mixin/WitherBossMixin.java:185:            if (this.m_31502_() > 0 && !p_31461_.m_269533_(DamageTypeTags.f_268738_)) {
+com/alexander/witherreincarnated/mixin/WitherBossMixin.java:476:    @Inject(method={"isPowered"}, at={@At(value="RETURN")}, cancellable=true)
+== wither entity mixin: method names
+######## com/alexander/witherreincarnated/mixin/WitherBossMixin.java
+109:@Mixin(value={WitherBoss.class})
+140:    public abstract int m_31502_();
+143:    public abstract void m_31510_(int var1);
+146:    public abstract int m_31512_(int var1);
+149:    public abstract void m_31454_(int var1, int var2);
+152:    public abstract void m_31448_(int var1, double var2, double var4, double var6, boolean var8);
+155:    public abstract void m_31457_(int var1, LivingEntity var2);
+158:    public abstract float m_31442_(float var1, float var2, float var3);
+161:    public abstract double m_31514_(int var1);
+164:    public abstract double m_31516_(int var1);
+167:    public abstract double m_31518_(int var1);
+169:    protected WitherBossMixin(EntityType<? extends Monster> p_33002_, Level p_33003_) {
+175:    @Inject(at={@At(value="TAIL")}, method={"<init>"}, cancellable=true)
+176:    private void witherreincarnated_stopWitherFromDroppingExperienceEarly(EntityType<? extends WitherBoss> p_31437_, Level p_31438_, CallbackInfo callback) {
+180:    @Inject(method={"hurt"}, cancellable=true, at={@At(value="HEAD")})
+181:    private void witherreincarnated_overrideHurt(DamageSource p_31461_, float p_31462_, CallbackInfoReturnable<Boolean> callback) {
+207:    @Inject(method={"addAdditionalSaveData"}, at={@At(value="TAIL")}, cancellable=true)
+208:    private void witherreincarnated_addWitherSaveData(CompoundTag tag, CallbackInfo callback) {
+212:    @Inject(method={"readAdditionalSaveData"}, at={@At(value="TAIL")}, cancellable=true)
+213:    private void witherreincarnated_readWitherSaveData(CompoundTag tag, CallbackInfo callback) {
+218:    @Inject(method={"setCustomName"}, at={@At(value="TAIL")}, cancellable=true)
+219:    private void witherreincarnated_setCustomBossBarOnSetCustomName(@Nullable Component p_31476_, CallbackInfo callback) {
+225:    @Inject(method={"getAmbientSound"}, at={@At(value="RETURN")}, cancellable=true)
+226:    private void witherreincarnated_replaceWitherAmbientSound(CallbackInfoReturnable<SoundEvent> callback) {
+230:    @Inject(method={"getHurtSound"}, at={@At(value="RETURN")}, cancellable=true)
+231:    private void witherreincarnated_replaceWitherHurtSound(DamageSource p_31500_, CallbackInfoReturnable<SoundEvent> callback) {
+235:    @Inject(method={"getDeathSound"}, at={@At(value="RETURN")}, cancellable=true)
+236:    private void witherreincarnated_removeWitherDeathSound(CallbackInfoReturnable<SoundEvent> callback) {
+240:    @Inject(method={"aiStep"}, cancellable=true, at={@At(value="HEAD")})
+241:    private void witherreincarnated_overrideAiStep(CallbackInfo callback) {
+298:    @Inject(method={"customServerAiStep"}, cancellable=true, at={@At(value="HEAD")})
+299:    private void witherreincarnated_overrideCustomServerAiStep(CallbackInfo callback) {
+380:    public void m_6075_() {
+425:    @Inject(method={"Lnet/minecraft/world/entity/boss/wither/WitherBoss;performRangedAttack(IDDDZ)V"}, cancellable=true, at={@At(value="HEAD")})
+426:    private void witherreincarnated_overridePerformRangedAttack(int p_31449_, double p_31450_, double p_31451_, double p_31452_, boolean p_31453_, CallbackInfo callback) {
+446:    @Inject(method={"dropCustomDeathLoot"}, cancellable=true, at={@At(value="HEAD")})
+447:    private void witherreincarnated_cancelNetherStarDrop(DamageSource p_31464_, int p_31465_, boolean p_31466_, CallbackInfo callback) {
+452:    @Inject(method={"getHeadX"}, at={@At(value="HEAD")}, cancellable=true)
+453:    private void witherreincarnated_overrideHeadX(int head, CallbackInfoReturnable<Double> callback) {
+457:    @Inject(method={"getHeadY"}, at={@At(value="HEAD")}, cancellable=true)
+458:    private void witherreincarnated_overrideHeadY(int head, CallbackInfoReturnable<Double> callback) {
+462:    @Inject(method={"getHeadZ"}, at={@At(value="HEAD")}, cancellable=true)
+463:    private void witherreincarnated_overrideHeadZ(int head, CallbackInfoReturnable<Double> callback) {
+467:    @Inject(method={"createNavigation"}, at={@At(value="RETURN")}, cancellable=true)
+468:    private void witherreincarnated_overrideWitherNavigation(Level p_186262_, CallbackInfoReturnable<PathNavigation> callback) {
+476:    @Inject(method={"isPowered"}, at={@At(value="RETURN")}, cancellable=true)
+477:    private void witherreincarnated_changeArmourTime(CallbackInfoReturnable<Boolean> callback) {
+######## com/alexander/witherreincarnated/mixin/PlayerMixin.java
+31:@Mixin(value={Player.class})
+34:    protected PlayerMixin(EntityType<? extends LivingEntity> p_20966_, Level p_20967_) {
+39:    public abstract ItemCooldowns m_36335_();
+41:    @Inject(method={"tryToStartFallFlying"}, at={@At(value="INVOKE", target="Lnet/minecraft/world/entity/player/Player;startFallFlying()V")}, cancellable=true)
+42:    private void witherreincarnated_stopFallFlyingFromElytraOnCooldown(CallbackInfoReturnable<Boolean> callback) {
+######## com/alexander/witherreincarnated/mixin/AbstractSoundInstanceMixin.java
+30:@Mixin(value={AbstractSoundInstance.class})
+36:    @Inject(method={"getSource"}, at={@At(value="RETURN")}, cancellable=true)
+37:    private void witherreincarnated_changeSoundSourceBasedOnConfig(CallbackInfoReturnable<SoundSource> callback) {
+######## com/alexander/witherreincarnated/mixin/ProjectileMixin.java
+43:@Mixin(value={Projectile.class})
+47:    protected abstract void m_6532_(HitResult var1);
+49:    public ProjectileMixin(EntityType<?> p_19870_, Level p_19871_) {
+53:    @Inject(method={"onHit"}, at={@At(value="TAIL")}, cancellable=true)
+54:    private void witherreincarnated_onExplosion(HitResult result, CallbackInfo callback) {
+60:    @Inject(method={"tick"}, at={@At(value="HEAD")}, cancellable=true)
+61:    private void witherreincarnated_tickWitherSkulls(CallbackInfo callback) {
+######## com/alexander/witherreincarnated/mixin/ClientPacketListenerMixin.java
+33:@Mixin(value={ClientPacketListener.class})
+39:    @Inject(method={"postAddEntitySoundInstance"}, at={@At(value="TAIL")}, cancellable=true)
+40:    private void witherreincarnated_addWitherLoops(Entity entity, CallbackInfo callback) {
+######## com/alexander/witherreincarnated/mixin/SimpleSoundInstanceMixin.java
+33:@Mixin(value={SimpleSoundInstance.class})
+36:    protected SimpleSoundInstanceMixin(SoundEvent p_235072_, SoundSource p_235073_, RandomSource p_235074_) {
+40:    @Inject(method={"forMusic"}, at={@At(value="RETURN")}, cancellable=true)
+41:    private static void witherreincarnated_changeMusicForWither(SoundEvent p_119746_, CallbackInfoReturnable<SimpleSoundInstance> callback) {
+######## com/alexander/witherreincarnated/mixin/RandomStrollGoalMixin.java
+28:@Mixin(value={RandomStrollGoal.class})
+34:    @Inject(method={"canUse"}, at={@At(value="HEAD")}, cancellable=true)
+35:    private void witherreincarnated_stopRandomStrollingForPossessedMobs(CallbackInfoReturnable<Boolean> callback) {
+######## com/alexander/witherreincarnated/mixin/ItemMixin.java
+21:@Mixin(value={Item.class})
+23:    @Inject(method={"isFireResistant"}, at={@At(value="RETURN")}, cancellable=true)
+24:    private void witherreincarnated_makeNetherStarImmuneToFire(CallbackInfoReturnable<Boolean> callback) {
+######## com/alexander/witherreincarnated/mixin/LivingEntityRendererMixin.java
+28:@Mixin(value={LivingEntityRenderer.class})
+30:    @Inject(method={"setupRotations"}, at={@At(value="TAIL")}, cancellable=true)
+31:    private void witherreincarnated_makePossessedMobsShake(T entity, PoseStack stack, float p_115319_, float p_115320_, float p_115321_, CallbackInfo callback) {
+######## com/alexander/witherreincarnated/mixin/LevelRendererMixin.java
+47:@Mixin(value={LevelRenderer.class})
+53:    @ModifyArg(method={"globalLevelEvent"}, at=@At(value="INVOKE", target="Lnet/minecraft/client/multiplayer/ClientLevel;playLocalSound(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V"), index=3)
+54:    private SoundEvent witherreincarnated_replaceSpawnSound(SoundEvent o) {
+58:    @Inject(method={"renderLevel"}, at={@At(value="INVOKE", target="Lnet/minecraft/client/renderer/LevelRenderer;renderDebug(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/client/Camera;)V")})
+59:    private void witherreincarnated_renderDistantFire(PoseStack p_109600_, float p_109601_, long p_109602_, boolean p_109603_, Camera p_109604_, GameRenderer p_109605_, LightTexture p_109606_, Matrix4f p_254120_, CallbackInfo callback) {
+######## com/alexander/witherreincarnated/mixin/LivingEntityMixin.java
+79:@Mixin(value={LivingEntity.class})
+93:    public abstract void m_5618_(float var1);
+95:    public LivingEntityMixin(EntityType<?> p_19870_, Level p_19871_) {
+99:    @Inject(method={"aiStep"}, at={@At(value="HEAD")}, cancellable=true)
+100:    private void witherreincarnated_trackUnlimitedLastHurtByPlayer(CallbackInfo callback) {
+111:    @Inject(method={"tickDeath"}, at={@At(value="HEAD")}, cancellable=true)
+112:    private void witherreincarnated_performWitherDeathAnimation(CallbackInfo callback) {
+160:    @Inject(method={"canAttack"}, at={@At(value="RETURN")}, cancellable=true)
+161:    private void witherreincarnated_setPossessionCanAttack(LivingEntity target, CallbackInfoReturnable<Boolean> callback) {
+173:    @Inject(method={"getSoundVolume"}, at={@At(value="RETURN")}, cancellable=true)
+174:    private void witherreincarnated_increaseWitherSoundVolume(CallbackInfoReturnable<Float> callback) {
+180:    @Inject(method={"createWitherRose"}, cancellable=true, at={@At(value="HEAD")})
+181:    private void witherreincarnated_overrideCreateWitherRose(@Nullable LivingEntity p_21269_, CallbackInfo callback) {
+######## com/alexander/witherreincarnated/mixin/DefaultAttributesMixin.java
+26:@Mixin(value={DefaultAttributes.class})
+28:    @Inject(at={@At(value="HEAD")}, method={"getSupplier"}, cancellable=true)
+29:    private static void witherreincarnated_replaceDefaultAttributes(EntityType<? extends LivingEntity> type, CallbackInfoReturnable<AttributeSupplier> callback) {
+######## com/alexander/witherreincarnated/mixin/MobMixin.java
+41:@Mixin(value={Mob.class})
+46:    protected abstract SoundEvent m_7515_();
+48:    protected MobMixin(EntityType<? extends LivingEntity> p_20966_, Level p_20967_) {
+52:    @Inject(method={"getMaxHeadXRot"}, at={@At(value="RETURN")}, cancellable=true)
+53:    private void witherreincarnated_increaseWitherHeadRotX(CallbackInfoReturnable<Integer> callback) {
+59:    @Inject(method={"getMaxHeadYRot"}, at={@At(value="RETURN")}, cancellable=true)
+60:    private void witherreincarnated_increaseWitherHeadRotY(CallbackInfoReturnable<Integer> callback) {
+66:    @Inject(method={"playAmbientSound"}, at={@At(value="TAIL")}, cancellable=true)
+67:    private void witherreincarnated_changePossessedMobAmbientSound(CallbackInfo callback) {
+73:    @Inject(method={"playHurtSound"}, at={@At(value="TAIL")}, cancellable=true)
+74:    private void witherreincarnated_changePossessedMobAmbientSound(DamageSource source, CallbackInfo callback) {
+######## com/alexander/witherreincarnated/mixin/EntityMixin.java
+26:@Mixin(value={Entity.class})
+29:    protected EntityMixin(Class<Entity> baseClass) {
+33:    private Entity thisEntity() {
+37:    @Inject(method={"getTeam"}, at={@At(value="RETURN")}, cancellable=true)
+38:    private void witherreincarnated_makePossessedMobsJoinPossessorTeam(CallbackInfoReturnable<Team> callback) {
+44:    @Inject(method={"isAlliedTo"}, at={@At(value="RETURN")}, cancellable=true)
+45:    private void witherreincarnated_setPossessionAllies(Entity ally, CallbackInfoReturnable<Boolean> callback) {
+######## com/alexander/witherreincarnated/mixin/MinecraftMixin.java
+36:@Mixin(value={Minecraft.class})
+48:    @Inject(at={@At(value="HEAD")}, method={"getSituationalMusic"}, cancellable=true)
+49:    private void witherreincarnated_addWitherBossMusic(CallbackInfoReturnable<Music> callback) {
+######## com/alexander/witherreincarnated/mixin/ExplosionMixin.java
+28:@Mixin(value={Explosion.class})
+31:    public abstract LivingEntity m_252906_();
+34:    public abstract Entity m_253049_();
+36:    @ModifyArg(method={"explode"}, at=@At(value="INVOKE", target="Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"), index=1)
+37:    private float witherreincarnated_removeDamageFromSpawnExplosion(float o) {
+######## com/alexander/witherreincarnated/mixin/BossEventMixin.java
+25:@Mixin(value={BossEvent.class})
+30:    @Inject(at={@At(value="HEAD")}, method={"getName"}, cancellable=true)
+31:    private void witherreincarnated_removeCustomBossBar(CallbackInfoReturnable<Component> callback) {
+######## com/alexander/witherreincarnated/mixin/WitherSkullMixin.java
+60:@Mixin(value={WitherSkull.class})
+64:    public abstract boolean m_37635_();
+66:    protected WitherSkullMixin(EntityType<? extends AbstractHurtingProjectile> p_36833_, Level p_36834_) {
+70:    @Inject(method={"onHit"}, at={@At(value="TAIL")}, cancellable=true)
+71:    private void witherreincarnated_onExplosion(HitResult result, CallbackInfo callback) {
+80:    @ModifyArg(method={"onHit"}, at=@At(value="INVOKE", target="Lnet/minecraft/world/level/Level;explode(Lnet/minecraft/world/entity/Entity;DDDFZLnet/minecraft/world/level/Level$ExplosionInteraction;)Lnet/minecraft/world/level/Explosion;"), index=4)
+81:    private float witherreincarnated_increaseSkullExplosionSize(float o) {
+85:    @ModifyArg(method={"onHit"}, at=@At(value="INVOKE", target="Lnet/minecraft/world/level/Level;explode(Lnet/minecraft/world/entity/Entity;DDDFZLnet/minecraft/world/level/Level$ExplosionInteraction;)Lnet/minecraft/world/level/Explosion;"), index=5)
+86:    private boolean witherreincarnated_makeSkullsProduceFire(boolean o) {
+90:    @ModifyArg(method={"onHitEntity"}, at=@At(value="INVOKE", target="Lnet/minecraft/world/entity/LivingEntity;heal(F)V"), index=0)
+91:    private float witherreincarnated_skullsDontLifesteal(float o) {
+95:    @ModifyArg(method={"onHitEntity"}, at=@At(value="INVOKE", target="Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z", ordinal=0), index=1)
+96:    private float witherreincarnated_modifySkullDamage(float o, @Local LocalRef<EntityHitResult> p_37626_) {
+100:    @ModifyArg(method={"onHitEntity"}, at=@At(value="INVOKE", target="Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z", ordinal=1), index=1)
+101:    private float witherreincarnated_modifySkullDamage2(float o, @Local LocalRef<EntityHitResult> p_37626_) {
+105:    @Inject(method={"isPickable"}, at={@At(value="RETURN")}, cancellable=true)
+106:    private void witherreincarnated_makeDangerousSkullsPickable(CallbackInfoReturnable<Boolean> callback) {
+112:    @Inject(method={"getInertia"}, at={@At(value="RETURN")}, cancellable=true)
+113:    private void witherreincarnated_increaseDangerousSkullSpeed(CallbackInfoReturnable<Float> callback) {
+119:    @Inject(method={"hurt"}, at={@At(value="RETURN")}, cancellable=true)
+120:    private void witherreincarnated_makeDangerousSkullsHittable(DamageSource p_37616_, float p_37617_, CallbackInfoReturnable<Boolean> callback) {

@@ -1,0 +1,115 @@
+== skills (key, name, cooldown, damage multiplier, weight)
+94:        VOID_BREATH = new Skill(b, "voidBreath", "\u865a\u7a7a\u5410\u606f", 300, 0.35, 10);
+97:        METEOR = new Skill(b, "meteor", "\u672b\u5f71\u9668\u661f", 360, 1.2, 10);
+101:        RIFT_DASH = new Skill(b, "riftDash", "\u7a7a\u95f4\u88c2\u9699\u51b2\u523a", 260, 1.5, 8);
+107:        BLACK_HOLE = new Skill(b, "blackHole", "\u9ed1\u6d1e", 600, 0.4, 7);
+110:        SCALE_BARRAGE = new Skill(b, "scaleBarrage", "\u9f99\u9cde\u5f39\u5e55", 320, 0.5, 9);
+113:        FINAL_NOVA = new Skill(b, "finalNova", "\u7ec8\u7109\u65b0\u661f", 900, 3.0, 4);
+117:        VOID_RUPTURE = new Skill(b, "voidRupture", "\u865a\u7a7a\u5730\u8109", 280, 0.9, 9);
+118:        WING_BLADES = new Skill(b, "wingBlades", "\u7ffc\u5203\u98ce\u66b4", 300, 0.8, 9);
+120:        ENDER_STORM = new Skill(b, "enderStorm", "\u672b\u5f71\u96f7\u66b4", 420, 0.9, 8);
+122:        RING_WAVES = new Skill(b, "ringWaves", "\u88c2\u7a7a\u73af\u6ce2", 380, 1.0, 8);
+123:        VOID_LANCES = new Skill(b, "voidLances", "\u865a\u7a7a\u957f\u67aa", 360, 1.4, 9);
+125:        CATACLYSM_DIVE = new Skill(b, "cataclysmDive", "\u9668\u706d\u4fef\u51b2", 480, 2.2, 7);
+== max health / stage
+
+    private void onEntityJoin(EntityJoinLevelEvent event) {
+        Entity entity;
+        if (event.getLevel().m_5776_() || !((entity = event.getEntity()) instanceof EnderDragon)) {
+            return;
+        }
+        EnderDragon dragon = (EnderDragon)entity;
+        if (!((DragonBrainHolder)dragon).edp$getBrain().active()) {
+            return;
+        }
+        AttributeInstance attack = dragon.m_21051_(Attributes.f_22281_);
+        if (attack != null) {
+            attack.m_22100_(((Double)EdpConfig.ATTACK_DAMAGE.get()).doubleValue());
+        }
+        AttributeInstance health = dragon.m_21051_(Attributes.f_22276_);
+        double configured = (Double)EdpConfig.MAX_HEALTH.get();
+        if (health != null && health.m_22115_() != configured) {
+            float ratio = dragon.m_21223_() / dragon.m_21233_();
+            health.m_22100_(configured);
+            if (event.loadedFromDisk()) {
+                dragon.m_21153_(ratio * dragon.m_21233_());
+            } else {
+                dragon.m_21153_(dragon.m_21233_());
+            }
+        }
+    }
+}
+== damage calls
+com/enderdragonplus/dragon/hazard/BarrageHazard.java:75:                brain.damage(victim, this.multiplier);
+com/enderdragonplus/dragon/hazard/MeteorHazard.java:54:            brain.damage(victim, this.multiplier * falloff);
+com/enderdragonplus/dragon/hazard/BlastHazard.java:62:            brain.damage(victim, this.multiplier * falloff);
+com/enderdragonplus/dragon/hazard/RingWaveHazard.java:58:            brain.damage(victim, this.multiplier);
+com/enderdragonplus/dragon/hazard/LanceHazard.java:56:            brain.damage(victim, this.multiplier);
+com/enderdragonplus/dragon/hazard/ScorchHazard.java:42:                brain.damage(victim, this.multiplier);
+com/enderdragonplus/dragon/phase/RiftDashPhase.java:118:        double multiplier = (Double)EdpConfig.RIFT_DASH.damage.get();
+com/enderdragonplus/dragon/phase/RiftDashPhase.java:124:            brain.damage(victim, multiplier);
+com/enderdragonplus/dragon/phase/FinalNovaPhase.java:135:        double multiplier = (Double)EdpConfig.FINAL_NOVA.damage.get();
+com/enderdragonplus/dragon/phase/FinalNovaPhase.java:139:            brain.damage(victim, multiplier);
+com/enderdragonplus/dragon/phase/WingBladesPhase.java:109:        brain.addHazard(new BarrageHazard(id, origin, dirs, 0.7, 70, (Double)EdpConfig.WING_BLADES.damage.get(), 1.8));
+com/enderdragonplus/dragon/phase/VoidBreathPhase.java:151:                double multiplier = (Double)EdpConfig.VOID_BREATH.damage.get();
+com/enderdragonplus/dragon/phase/VoidBreathPhase.java:155:                    brain.damage(victim, multiplier);
+com/enderdragonplus/dragon/phase/VoidBreathPhase.java:159:                brain.addHazard(new ScorchHazard(end, 2.2, 100, (Double)EdpConfig.BREATH_SCORCH_MULTIPLIER.get()));
+com/enderdragonplus/dragon/phase/ScaleBarragePhase.java:93:        double multiplier = (Double)EdpConfig.SCALE_BARRAGE.damage.get();
+com/enderdragonplus/dragon/phase/RingWavesPhase.java:71:        double multiplier = (Double)EdpConfig.RING_WAVES.damage.get();
+com/enderdragonplus/dragon/phase/VoidRupturePhase.java:100:        double multiplier = (Double)EdpConfig.VOID_RUPTURE.damage.get();
+com/enderdragonplus/dragon/phase/ShieldAscensionPhase.java:113:            double multiplier = (Double)EdpConfig.SHIELD_BURST_MULTIPLIER.get();
+com/enderdragonplus/dragon/phase/ShieldAscensionPhase.java:116:                brain.damage(victim, multiplier);
+com/enderdragonplus/dragon/phase/EnderStormPhase.java:89:        brain.addHazard(new BlastHazard(pos, 20, 2.8, (Double)EdpConfig.ENDER_STORM.damage.get(), 0.4, 0.6, SoundEvents.f_12089_, 3.0f, 0.8f));
+com/enderdragonplus/dragon/phase/CataclysmDivePhase.java:139:        double multiplier = (Double)EdpConfig.CATACLYSM_DIVE.damage.get();
+com/enderdragonplus/dragon/phase/CataclysmDivePhase.java:144:            brain.damage(victim, multiplier * falloff);
+com/enderdragonplus/dragon/phase/CataclysmDivePhase.java:147:        double scorch = (Double)EdpConfig.BREATH_SCORCH_MULTIPLIER.get();
+com/enderdragonplus/dragon/phase/BlackHolePhase.java:93:            double multiplier = (Double)EdpConfig.BLACK_HOLE.damage.get();
+com/enderdragonplus/dragon/phase/BlackHolePhase.java:101:                brain.damage(victim, multiplier);
+com/enderdragonplus/dragon/phase/BlackHolePhase.java:109:            double multiplier = (Double)EdpConfig.BLACK_HOLE.damage.get() * 2.5;
+com/enderdragonplus/dragon/phase/BlackHolePhase.java:112:                brain.damage(victim, multiplier);
+com/enderdragonplus/dragon/phase/MeteorPhase.java:76:        double multiplier = (Double)EdpConfig.METEOR.damage.get();
+com/enderdragonplus/dragon/phase/VoidLancesPhase.java:103:        brain.addHazard(new LanceHazard(origin, end, 22, 1.4, (Double)EdpConfig.VOID_LANCES.damage.get()));
+com/enderdragonplus/dragon/DragonBrain.java:160:            return (Double)EdpConfig.RAGE_COOLDOWN_MULTIPLIER.get();
+com/enderdragonplus/dragon/DragonBrain.java:247:    public boolean damage(LivingEntity victim, double multiplier) {
+com/enderdragonplus/dragon/DragonBrain.java:248:        return victim.m_6469_(this.dragon.m_269291_().m_269333_((LivingEntity)this.dragon), (float)(this.attack() * multiplier));
+com/enderdragonplus/dragon/DragonBrain.java:252:        double scale = (Double)EdpConfig.KNOCKBACK_MULTIPLIER.get();
+== brain: stage · shield · invulnerable
+71:    private boolean stageTwoReached;
+72:    private boolean stageThreeReached;
+111:        if (!this.stageTwoReached && (double)ratio <= (Double)EdpConfig.STAGE_TWO_HEALTH.get()) {
+112:            this.stageTwoReached = true;
+113:            EdpNetwork.sendToPlayersTrackingEntity((Entity)this.dragon, this.stagePayload());
+117:        if (!this.stageThreeReached && (double)ratio <= (Double)EdpConfig.STAGE_THREE_HEALTH.get()) {
+118:            this.stageThreeReached = true;
+119:            this.stageTwoReached = true;
+120:            EdpNetwork.sendToPlayersTrackingEntity((Entity)this.dragon, this.stagePayload());
+131:    public int stage() {
+132:        if (this.stageThreeReached) {
+135:        if (this.stageTwoReached) {
+141:    public VfxPayload stagePayload() {
+143:        data.m_128405_("stage", this.stage());
+147:    public int stageColor() {
+148:        int stage = this.stage();
+149:        if (stage == 3) {
+152:        if (stage == 2) {
+159:        if (this.stage() == 3) {
+180:        int stage = this.stage();
+185:            if (!((Boolean)config.enabled.get()).booleanValue() || stage < type.minStage || this.cooldowns[type.ordinal()] > 0 || (Integer)config.weight.get() <= 0) continue;
+187:            total += ((Integer)config.weight.get()).intValue();
+195:            if ((roll -= ((Integer)type.config().weight.get()).intValue()) >= 0) continue;
+248:        return victim.m_6469_(this.dragon.m_269291_().m_269333_((LivingEntity)this.dragon), (float)(this.attack() * multiplier));
+342:        tag.m_128379_("EdpStageTwo", this.stageTwoReached);
+343:        tag.m_128379_("EdpStageThree", this.stageThreeReached);
+348:        this.stageTwoReached = tag.m_128471_("EdpStageTwo");
+349:        this.stageThreeReached = tag.m_128471_("EdpStageThree");
+== dragon mixin
+62:    @ModifyArg(method={"checkCrystals"}, at=@At(value="INVOKE", target="Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;setHealth(F)V"))
+63:    private float edp$capCrystalHeal(float health) {
+67:        float cap = (float)((double)this.m_21233_() * (Double)EdpConfig.STAGE_TWO_HEALTH.get());
+68:        return Math.min(health, Math.max(cap, this.m_21223_()));
+71:    @Inject(method={"aiStep"}, at={@At(value="HEAD")})
+78:    @ModifyArg(method={"hurt(Ljava/util/List;)V"}, at=@At(value="INVOKE", target="Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"), index=1)
+86:    @ModifyArg(method={"knockBack"}, at=@At(value="INVOKE", target="Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"), index=1)
+94:    @Redirect(method={"knockBack"}, at=@At(value="INVOKE", target="Lnet/minecraft/world/entity/Entity;push(DDD)V"))
+103:    @Inject(method={"addAdditionalSaveData"}, at={@At(value="TAIL")})
+112:    @Inject(method={"readAdditionalSaveData"}, at={@At(value="TAIL")})

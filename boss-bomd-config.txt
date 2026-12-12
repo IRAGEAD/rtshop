@@ -1,0 +1,38 @@
+== BOMD config classes
+######## com/cerbon/bosses_of_mass_destruction/config/BMDConfig.java
+######## com/cerbon/bosses_of_mass_destruction/config/GeneralConfig.java
+13:    public int tableOfElevationRadius = 3;
+######## com/cerbon/bosses_of_mass_destruction/config/mob/LichConfig.java
+14:    public boolean eternalNighttime = true;
+16:    public int experienceDrop = 1500;
+17:    public float idleHealingPerTick = 0.2f;
+18:    public double health = 300.0;
+29:        public int mobEffectDuration = 100;
+31:        public int mobEffectAmplifier = 2;
+32:        public double damage = 9.0;
+36:        public float explosionStrength = 4.0f;
+40:        public boolean isEnabled = true;
+43:        public int numEntitiesKilledToDropSoulStar = 50;
+######## com/cerbon/bosses_of_mass_destruction/config/mob/ObsidilithConfig.java
+12:    public double health = 300.0;
+13:    public double armor = 14.0;
+14:    public double attack = 16.0;
+15:    public float idleHealingPerTick = 0.5f;
+17:    public int experienceDrop = 1000;
+18:    public boolean spawnPillarOnDeath = true;
+19:    public float anvilAttackExplosionStrength = 4.0f;
+######## com/cerbon/bosses_of_mass_destruction/config/mob/GauntletConfig.java
+12:    public double health = 250.0;
+13:    public double armor = 8.0;
+14:    public double attack = 16.0;
+15:    public float idleHealingPerTick = 0.5f;
+17:    public int experienceDrop = 1000;
+18:    public boolean spawnAncientDebrisOnDeath = true;
+19:    public double energizedPunchExplosionSize = 4.5;
+20:    public double normalPunchExplosionMultiplier = 1.5;
+######## com/cerbon/bosses_of_mass_destruction/config/mob/VoidBlossomConfig.java
+12:    public double health = 350.0;
+13:    public double armor = 4.0;
+14:    public double attack = 12.0;
+15:    public float idleHealingPerTick = 0.5f;
+17:    public int experienceDrop = 1000;

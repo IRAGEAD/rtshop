@@ -1,0 +1,397 @@
+== jar: packcache/BOMD-Forge-1.20.1-1.1.2.jar
+== mods.toml
+modLoader="javafml"
+loaderVersion="[47,)"
+license="GNU LESSER GENERAL PUBLIC LICENSE"
+issueTrackerURL="https://github.com/CERBON-MODS/Bosses-of-Mass-Destruction-FORGE/issues"
+
+[[mods]]
+modId="bosses_of_mass_destruction"
+version="1.1.2"
+displayName="Bosses of Mass Destruction"
+displayURL="https://www.curseforge.com/minecraft/mc-mods/bosses-of-mass-destruction-forge"
+logoFile="icon.png"
+credits="The original mod was created by Barribob for fabric."
+authors="CerbonXD"
+description='''Adds high threat mobs for players to take on.'''
+
+[[dependencies.bosses_of_mass_destruction]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.bosses_of_mass_destruction]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.bosses_of_mass_destruction]]
+    modId="cerbons_api"
+== classes
+com/cerbon/bosses_of_mass_destruction/BossesOfMassDestruction.class
+com/cerbon/bosses_of_mass_destruction/animation/IAnimationTimer.class
+com/cerbon/bosses_of_mass_destruction/animation/PauseAnimationTimer.class
+com/cerbon/bosses_of_mass_destruction/block/BMDBlockEntities.class
+com/cerbon/bosses_of_mass_destruction/block/BMDBlocks.class
+com/cerbon/bosses_of_mass_destruction/block/custom/ChiseledStoneAltarBlock$Particles.class
+com/cerbon/bosses_of_mass_destruction/block/custom/ChiseledStoneAltarBlock.class
+com/cerbon/bosses_of_mass_destruction/block/custom/ChunkCacheBlockEntity.class
+com/cerbon/bosses_of_mass_destruction/block/custom/GauntletBlackstoneBlock$Particles.class
+com/cerbon/bosses_of_mass_destruction/block/custom/GauntletBlackstoneBlock.class
+com/cerbon/bosses_of_mass_destruction/block/custom/LevitationBlock.class
+com/cerbon/bosses_of_mass_destruction/block/custom/LevitationBlockEntity$Particles.class
+com/cerbon/bosses_of_mass_destruction/block/custom/LevitationBlockEntity.class
+com/cerbon/bosses_of_mass_destruction/block/custom/MobWardBlock$1.class
+com/cerbon/bosses_of_mass_destruction/block/custom/MobWardBlock$Particles.class
+com/cerbon/bosses_of_mass_destruction/block/custom/MobWardBlock.class
+com/cerbon/bosses_of_mass_destruction/block/custom/MobWardBlockEntity.class
+com/cerbon/bosses_of_mass_destruction/block/custom/MonolithBlock.class
+com/cerbon/bosses_of_mass_destruction/block/custom/MonolithBlockEntity.class
+com/cerbon/bosses_of_mass_destruction/block/custom/ObsidilithRuneBlock.class
+com/cerbon/bosses_of_mass_destruction/block/custom/ObsidilithSummonBlock$Particles.class
+com/cerbon/bosses_of_mass_destruction/block/custom/ObsidilithSummonBlock.class
+com/cerbon/bosses_of_mass_destruction/block/custom/TripleBlockPart$1.class
+com/cerbon/bosses_of_mass_destruction/block/custom/TripleBlockPart.class
+com/cerbon/bosses_of_mass_destruction/block/custom/VineWallBlock.class
+com/cerbon/bosses_of_mass_destruction/block/custom/VoidBlossomBlock$Particles.class
+com/cerbon/bosses_of_mass_destruction/block/custom/VoidBlossomBlock.class
+com/cerbon/bosses_of_mass_destruction/block/custom/VoidBlossomSummonBlock.class
+com/cerbon/bosses_of_mass_destruction/block/custom/VoidBlossomSummonBlockEntity.class
+com/cerbon/bosses_of_mass_destruction/block/custom/VoidLilyBlock.class
+com/cerbon/bosses_of_mass_destruction/block/custom/VoidLilyBlockEntity$Particles.class
+com/cerbon/bosses_of_mass_destruction/block/custom/VoidLilyBlockEntity.class
+com/cerbon/bosses_of_mass_destruction/capability/ChunkBlockCache.class
+com/cerbon/bosses_of_mass_destruction/capability/ChunkBlockCacheProvider$1.class
+com/cerbon/bosses_of_mass_destruction/capability/ChunkBlockCacheProvider.class
+com/cerbon/bosses_of_mass_destruction/capability/IChunkBlockCache.class
+com/cerbon/bosses_of_mass_destruction/capability/PlayerMoveHistoryProvider$1.class
+com/cerbon/bosses_of_mass_destruction/capability/PlayerMoveHistoryProvider.class
+com/cerbon/bosses_of_mass_destruction/capability/util/BMDCapabilities.class
+com/cerbon/bosses_of_mass_destruction/client/render/BMDBlockEntityRenderer.class
+com/cerbon/bosses_of_mass_destruction/client/render/BillboardRenderer$ScaleFunction.class
+com/cerbon/bosses_of_mass_destruction/client/render/BillboardRenderer.class
+com/cerbon/bosses_of_mass_destruction/client/render/CompositeRenderer.class
+com/cerbon/bosses_of_mass_destruction/client/render/ConditionalRenderer.class
+com/cerbon/bosses_of_mass_destruction/client/render/FrameLimiter.class
+com/cerbon/bosses_of_mass_destruction/client/render/FullRenderLight.class
+com/cerbon/bosses_of_mass_destruction/client/render/IBoneLight.class
+com/cerbon/bosses_of_mass_destruction/client/render/IOverlayOverride.class
+com/cerbon/bosses_of_mass_destruction/client/render/IRenderLight.class
+com/cerbon/bosses_of_mass_destruction/client/render/IRenderer.class
+com/cerbon/bosses_of_mass_destruction/client/render/IRendererWithModel.class
+com/cerbon/bosses_of_mass_destruction/client/render/ITextureProvider.class
+com/cerbon/bosses_of_mass_destruction/client/render/LerpedPosRenderer.class
+com/cerbon/bosses_of_mass_destruction/client/render/NodeBossBarRenderer.class
+com/cerbon/bosses_of_mass_destruction/client/render/PetalBladeParticleRenderer.class
+com/cerbon/bosses_of_mass_destruction/client/render/PetalBladeRenderer.class
+com/cerbon/bosses_of_mass_destruction/client/render/SimpleEntityRenderer.class
+com/cerbon/bosses_of_mass_destruction/config/BMDConfig.class
+com/cerbon/bosses_of_mass_destruction/config/GeneralConfig.class
+com/cerbon/bosses_of_mass_destruction/config/mob/GauntletConfig.class
+com/cerbon/bosses_of_mass_destruction/config/mob/LichConfig$Comet.class
+com/cerbon/bosses_of_mass_destruction/config/mob/LichConfig$Missile.class
+com/cerbon/bosses_of_mass_destruction/config/mob/LichConfig$SummonMechanic.class
+com/cerbon/bosses_of_mass_destruction/config/mob/LichConfig.class
+com/cerbon/bosses_of_mass_destruction/config/mob/ObsidilithConfig.class
+com/cerbon/bosses_of_mass_destruction/config/mob/VoidBlossomConfig.class
+com/cerbon/bosses_of_mass_destruction/entity/BMDEntities.class
+com/cerbon/bosses_of_mass_destruction/entity/GeoModel.class
+com/cerbon/bosses_of_mass_destruction/entity/ai/ISteering.class
+com/cerbon/bosses_of_mass_destruction/entity/ai/ITargetSelector.class
+com/cerbon/bosses_of_mass_destruction/entity/ai/TargetSwitcher.class
+com/cerbon/bosses_of_mass_destruction/entity/ai/ValidatedTargetSelector.class
+com/cerbon/bosses_of_mass_destruction/entity/ai/VelocitySteering.class
+com/cerbon/bosses_of_mass_destruction/entity/ai/action/CooldownAction.class
+com/cerbon/bosses_of_mass_destruction/entity/ai/action/IAction.class
+com/cerbon/bosses_of_mass_destruction/entity/ai/action/IActionStop.class
+com/cerbon/bosses_of_mass_destruction/entity/ai/action/IActionWithCooldown.class
+com/cerbon/bosses_of_mass_destruction/entity/ai/action/ThrowProjectileAction.class
+com/cerbon/bosses_of_mass_destruction/entity/ai/goals/ActionGoal.class
+com/cerbon/bosses_of_mass_destruction/entity/ai/goals/CompositeGoal.class
+com/cerbon/bosses_of_mass_destruction/entity/ai/goals/FindTargetGoal.class
+com/cerbon/bosses_of_mass_destruction/entity/ai/goals/VelocityGoal.class
+com/cerbon/bosses_of_mass_destruction/entity/ai/valid_direction/CanMoveThrough.class
+com/cerbon/bosses_of_mass_destruction/entity/ai/valid_direction/IValidDirection.class
+com/cerbon/bosses_of_mass_destruction/entity/ai/valid_direction/InDesiredRange.class
+com/cerbon/bosses_of_mass_destruction/entity/ai/valid_direction/ValidDirectionAnd.class
+com/cerbon/bosses_of_mass_destruction/entity/ai/valid_direction/ValidDirectionOr.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/AnimationHolder$Animation.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/AnimationHolder.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/BlindnessAction.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/ClientGauntletDeathHandler.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletAttacks.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletBlindnessIndicatorParticles.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletClientEnergyShieldHandler.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletClientLaserHandler.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletCodeAnimations.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletEnergyRenderer$RenderHelper.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletEnergyRenderer.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletEntity.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletGoalHandler.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletHitboxes.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletLaserRenderer.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletMoveLogic.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletMovement.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletOverlay.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletTextureProvider.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/LaserAction.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/LaserParticleRenderer.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/PunchAction.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/ServerGauntletDeathHandler.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/SwirlPunchAction.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/lich/BoundedLighting.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/lich/CometAction.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/lich/CometRageAction.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/lich/EternalNightRenderer.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/lich/LichActions.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/lich/LichBoneLight.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/lich/LichCodeAnimations.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/lich/LichEntity.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/lich/LichKillCounter.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/lich/LichMoveLogic.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/lich/LichMovement.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/lich/LichParticleHandler.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/lich/LichUtils.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/lich/MinionAction.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/lich/MinionRageAction.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/lich/TeleportAction.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/lich/VolleyAction.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/lich/VolleyRageAction.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/AnvilAction.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/BurstAction.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/ObsidilithArmorRenderer$RenderHelper.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/ObsidilithArmorRenderer.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/ObsidilithBoneLight.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/ObsidilithEffectHandler.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/ObsidilithEntity.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/ObsidilithMoveLogic.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/ObsidilithUtils.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/PillarAction.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/RiftBurst.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/ShieldDamageHandler.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/SpikeAction.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/WaveAction.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/BladeAction.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/BlossomAction.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/CappedHeal.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/ClientDeathEffectHandler.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/ClientSporeEffectHandler.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/LightBlockPlacer.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/LightBlockRemover.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/NoRedOnDeathOverlay.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/SpikeAction.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/SpikeWaveAction.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/Spikes.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/SporeAction.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/SporeBallOverlay.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/SporeBallSizeRenderer.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/SporeCodeAnimations.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/VoidBlossomAttacks.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/VoidBlossomBoneLight.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/VoidBlossomClientSpikeHandler$Spike.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/VoidBlossomClientSpikeHandler.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/VoidBlossomCodeAnimations.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/VoidBlossomDropExpDeathTick.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/VoidBlossomEntity.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/VoidBlossomMoveLogic.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/VoidBlossomSpikeRenderer.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/VoidBlossomSpikeTick.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/hitbox/HitboxId.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/hitbox/ICompoundHitbox.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/hitbox/NetworkedHitboxManager.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/hitbox/VoidBlossomCompoundHitbox.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/hitbox/VoidBlossomHitboxes$1.class
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/hitbox/VoidBlossomHitboxes.class
+com/cerbon/bosses_of_mass_destruction/entity/damage/CompositeDamageHandler.class
+com/cerbon/bosses_of_mass_destruction/entity/damage/DamageMemory$DamageHistory.class
+com/cerbon/bosses_of_mass_destruction/entity/damage/DamageMemory.class
+com/cerbon/bosses_of_mass_destruction/entity/damage/DamagedAttackerNotSeen.class
+com/cerbon/bosses_of_mass_destruction/entity/damage/IDamageHandler.class
+com/cerbon/bosses_of_mass_destruction/entity/damage/StagedDamageHandler.class
+com/cerbon/bosses_of_mass_destruction/entity/spawn/CompoundTagEntityProvider.class
+com/cerbon/bosses_of_mass_destruction/entity/spawn/HorizontalRangedSpawnPosition.class
+com/cerbon/bosses_of_mass_destruction/entity/spawn/IEntityProvider.class
+com/cerbon/bosses_of_mass_destruction/entity/spawn/IMobSpawner.class
+com/cerbon/bosses_of_mass_destruction/entity/spawn/ISpawnPosition.class
+com/cerbon/bosses_of_mass_destruction/entity/spawn/ISpawnPredicate.class
+com/cerbon/bosses_of_mass_destruction/entity/spawn/MobEntitySpawnPredicate.class
+com/cerbon/bosses_of_mass_destruction/entity/spawn/MobPlacementLogic.class
+com/cerbon/bosses_of_mass_destruction/entity/spawn/RangedSpawnPosition.class
+com/cerbon/bosses_of_mass_destruction/entity/spawn/SimpleMobSpawner.class
+com/cerbon/bosses_of_mass_destruction/entity/util/BaseEntity.class
+com/cerbon/bosses_of_mass_destruction/entity/util/CompositeDataAccessorHandler.class
+com/cerbon/bosses_of_mass_destruction/entity/util/CompositeEntityEventHandler.class
+com/cerbon/bosses_of_mass_destruction/entity/util/CompositeEntityTick.class
+com/cerbon/bosses_of_mass_destruction/entity/util/EffectsImmunity.class
+com/cerbon/bosses_of_mass_destruction/entity/util/EntityAdapter.class
+com/cerbon/bosses_of_mass_destruction/entity/util/EntityStats.class
+com/cerbon/bosses_of_mass_destruction/entity/util/IDataAccessorHandler.class
+com/cerbon/bosses_of_mass_destruction/entity/util/IEntity.class
+com/cerbon/bosses_of_mass_destruction/entity/util/IEntityEventHandler.class
+com/cerbon/bosses_of_mass_destruction/entity/util/IEntityStats.class
+com/cerbon/bosses_of_mass_destruction/entity/util/IEntityTick.class
+com/cerbon/bosses_of_mass_destruction/entity/util/IMobEffectFilter.class
+com/cerbon/bosses_of_mass_destruction/entity/util/IMoveHandler.class
+com/cerbon/bosses_of_mass_destruction/entity/util/INbtHandler.class
+com/cerbon/bosses_of_mass_destruction/entity/util/ProjectileThrower$ProjectileData.class
+com/cerbon/bosses_of_mass_destruction/entity/util/ProjectileThrower.class
+com/cerbon/bosses_of_mass_destruction/entity/util/SimpleLivingGeoRenderer.class
+com/cerbon/bosses_of_mass_destruction/entity/util/animation/ICodeAnimations.class
+com/cerbon/bosses_of_mass_destruction/event/BMDEvents$ClientEvents.class
+com/cerbon/bosses_of_mass_destruction/event/BMDEvents$CommonEvents.class
+com/cerbon/bosses_of_mass_destruction/event/BMDEvents.class
+com/cerbon/bosses_of_mass_destruction/event/ForgeEvents.class
+com/cerbon/bosses_of_mass_destruction/item/BMDCreativeModeTabs.class
+com/cerbon/bosses_of_mass_destruction/item/BMDFoods.class
+com/cerbon/bosses_of_mass_destruction/item/BMDItems.class
+com/cerbon/bosses_of_mass_destruction/item/custom/BrimstoneNectarItem.class
+com/cerbon/bosses_of_mass_destruction/item/custom/BrimstoneNectarItemEffects.class
+com/cerbon/bosses_of_mass_destruction/item/custom/ChargedEnderPearlEntity.class
+com/cerbon/bosses_of_mass_destruction/item/custom/ChargedEnderPearlItem.class
+com/cerbon/bosses_of_mass_destruction/item/custom/CrystalFruitItem.class
+com/cerbon/bosses_of_mass_destruction/item/custom/EarthdiveSpear.class
+com/cerbon/bosses_of_mass_destruction/item/custom/MaterialItem.class
+com/cerbon/bosses_of_mass_destruction/item/custom/SoulStarEntity.class
+com/cerbon/bosses_of_mass_destruction/item/custom/SoulStarItem.class
+com/cerbon/bosses_of_mass_destruction/item/custom/WallTeleport$Context.class
+com/cerbon/bosses_of_mass_destruction/item/custom/WallTeleport.class
+com/cerbon/bosses_of_mass_destruction/mixin/BossHealthOverlayMixin.class
+com/cerbon/bosses_of_mass_destruction/mixin/EnderEyeUseMixin.class
+com/cerbon/bosses_of_mass_destruction/mixin/ExplosionMixin.class
+com/cerbon/bosses_of_mass_destruction/mixin/IceBlockMixin.class
+com/cerbon/bosses_of_mass_destruction/mixin/LivingEntityMixin.class
+com/cerbon/bosses_of_mass_destruction/mixin/NaturalSpawnerMixin.class
+com/cerbon/bosses_of_mass_destruction/packet/BMDPacketHandler.class
+com/cerbon/bosses_of_mass_destruction/packet/custom/BlindnessS2CPacket.class
+com/cerbon/bosses_of_mass_destruction/packet/custom/ChangeHitboxS2CPacket.class
+com/cerbon/bosses_of_mass_destruction/packet/custom/ChargedEnderPearlS2CPacket.class
+com/cerbon/bosses_of_mass_destruction/packet/custom/HealS2CPacket.class
+com/cerbon/bosses_of_mass_destruction/packet/custom/ObsidilithReviveS2CPacket.class
+com/cerbon/bosses_of_mass_destruction/packet/custom/PlaceS2CPacket.class
+com/cerbon/bosses_of_mass_destruction/packet/custom/SendDeltaMovementS2CPacket.class
+com/cerbon/bosses_of_mass_destruction/packet/custom/SendParticleS2CPacket.class
+com/cerbon/bosses_of_mass_destruction/packet/custom/SendVec3S2CPacket.class
+com/cerbon/bosses_of_mass_destruction/packet/custom/SpikeS2CPacket.class
+com/cerbon/bosses_of_mass_destruction/packet/custom/VoidBlossomReviveS2CPacket.class
+com/cerbon/bosses_of_mass_destruction/particle/BMDParticles.class
+com/cerbon/bosses_of_mass_destruction/particle/ParticleFactories.class
+com/cerbon/bosses_of_mass_destruction/projectile/BaseThrownItemProjectile.class
+com/cerbon/bosses_of_mass_destruction/projectile/MagicMissileProjectile.class
+com/cerbon/bosses_of_mass_destruction/projectile/PetalBladeProjectile.class
+== data files
+data/bosses_of_mass_destruction/advancements/adventure/night_lich_defeat.json
+data/bosses_of_mass_destruction/advancements/adventure/void_blossom_defeat.json
+data/bosses_of_mass_destruction/advancements/end/obsidilith_defeat.json
+data/bosses_of_mass_destruction/advancements/nether/gauntlet_defeat.json
+data/bosses_of_mass_destruction/advancements/recipes/blast_amplifier.json
+data/bosses_of_mass_destruction/advancements/recipes/brimstone_nectar.json
+data/bosses_of_mass_destruction/advancements/recipes/charged_ender_pearl.json
+data/bosses_of_mass_destruction/advancements/recipes/earthdive_spear.json
+data/bosses_of_mass_destruction/advancements/recipes/levitation_block.json
+data/bosses_of_mass_destruction/advancements/recipes/mob_ward.json
+data/bosses_of_mass_destruction/advancements/recipes/void_lily.json
+data/bosses_of_mass_destruction/damage_type/shield_piercing.json
+data/bosses_of_mass_destruction/loot_tables/blocks/levitation_block.json
+data/bosses_of_mass_destruction/loot_tables/blocks/mob_ward.json
+data/bosses_of_mass_destruction/loot_tables/blocks/monolith_block.json
+data/bosses_of_mass_destruction/loot_tables/blocks/void_lily.json
+data/bosses_of_mass_destruction/loot_tables/chests/gauntlet.json
+data/bosses_of_mass_destruction/loot_tables/chests/lich_tower.json
+data/bosses_of_mass_destruction/loot_tables/chests/obsidilith.json
+data/bosses_of_mass_destruction/loot_tables/entities/lich.json
+data/bosses_of_mass_destruction/loot_tables/entities/void_blossom.json
+data/bosses_of_mass_destruction/recipes/blast_amplifier.json
+data/bosses_of_mass_destruction/recipes/brimstone_nectar.json
+data/bosses_of_mass_destruction/recipes/charged_ender_pearl.json
+data/bosses_of_mass_destruction/recipes/earthdive_spear.json
+data/bosses_of_mass_destruction/recipes/levitation_block.json
+data/bosses_of_mass_destruction/recipes/mob_ward.json
+data/bosses_of_mass_destruction/recipes/void_lily.json
+data/bosses_of_mass_destruction/structures/gauntlet_arena/base.nbt
+data/bosses_of_mass_destruction/structures/lich_tower/bottom.nbt
+data/bosses_of_mass_destruction/structures/lich_tower/top.nbt
+data/bosses_of_mass_destruction/structures/obsidilith_arena/base.nbt
+data/bosses_of_mass_destruction/tags/worldgen/biome/collections/cold.json
+data/bosses_of_mass_destruction/tags/worldgen/biome/collections/in_end.json
+data/bosses_of_mass_destruction/tags/worldgen/biome/collections/in_nether.json
+data/bosses_of_mass_destruction/tags/worldgen/biome/has_structure/gauntlet_arena.json
+data/bosses_of_mass_destruction/tags/worldgen/biome/has_structure/lich_tower.json
+data/bosses_of_mass_destruction/tags/worldgen/biome/has_structure/none.json
+data/bosses_of_mass_destruction/tags/worldgen/biome/has_structure/obsidilith_arena.json
+data/bosses_of_mass_destruction/tags/worldgen/biome/has_structure/void_blossom.json
+data/bosses_of_mass_destruction/tags/worldgen/structure/soul_star_target.json
+data/bosses_of_mass_destruction/tags/worldgen/structure/void_lily_target.json
+data/bosses_of_mass_destruction/worldgen/structure/gauntlet_arena.json
+data/bosses_of_mass_destruction/worldgen/structure/lich_tower.json
+data/bosses_of_mass_destruction/worldgen/structure/obsidilith_arena.json
+data/bosses_of_mass_destruction/worldgen/structure/void_blossom.json
+data/bosses_of_mass_destruction/worldgen/structure_set/gauntlet_arena.json
+data/bosses_of_mass_destruction/worldgen/structure_set/lich_tower.json
+data/bosses_of_mass_destruction/worldgen/structure_set/obsidilith_arena.json
+data/bosses_of_mass_destruction/worldgen/structure_set/void_blossom.json
+data/bosses_of_mass_destruction/worldgen/template_pool/gauntlet_arena/start_pool.json
+data/bosses_of_mass_destruction/worldgen/template_pool/lich_tower/start_pool.json
+data/bosses_of_mass_destruction/worldgen/template_pool/lich_tower/top_pool.json
+data/bosses_of_mass_destruction/worldgen/template_pool/obsidilith_arena/start_pool.json
+data/c/tags/entity_types/bosses.json
+data/minecraft/tags/blocks/mineable/pickaxe.json
+data/minecraft/tags/blocks/needs_diamond_tool.json
+== bundled config files
+./META-INF/mods.toml
+== config classes (settings: key · default · comment)
+== attributes
+com/cerbon/bosses_of_mass_destruction/entity/BMDEntities.java:127:        event.put((EntityType)LICH.get(), Mob.m_21552_().m_22268_(Attributes.f_22280_, 5.0).m_22268_(Attributes.f_22276_, BMDEntities.mobConfig.lichConfig.health).m_22268_(Attributes.f_22277_, 64.0).m_22268_(Attributes.f_22281_, BMDEntities.mobConfig.lichConfig.missile.damage).m_22265_());
+com/cerbon/bosses_of_mass_destruction/entity/BMDEntities.java:128:        event.put((EntityType)OBSIDILITH.get(), Mob.m_21552_().m_22268_(Attributes.f_22276_, BMDEntities.mobConfig.obsidilithConfig.health).m_22268_(Attributes.f_22277_, 32.0).m_22268_(Attributes.f_22281_, BMDEntities.mobConfig.obsidilithConfig.attack).m_22268_(Attributes.f_22278_, 10.0).m_22268_(Attributes.f_22284_, BMDEntities.mob
+com/cerbon/bosses_of_mass_destruction/entity/BMDEntities.java:129:        event.put((EntityType)GAUNTLET.get(), Mob.m_21552_().m_22268_(Attributes.f_22280_, 4.0).m_22268_(Attributes.f_22277_, 48.0).m_22268_(Attributes.f_22276_, BMDEntities.mobConfig.gauntletConfig.health).m_22268_(Attributes.f_22278_, 10.0).m_22268_(Attributes.f_22281_, BMDEntities.mobConfig.gauntletConfig.attack).m_22268_(Attribu
+com/cerbon/bosses_of_mass_destruction/entity/BMDEntities.java:130:        event.put((EntityType)VOID_BLOSSOM.get(), Mob.m_21552_().m_22268_(Attributes.f_22276_, BMDEntities.mobConfig.voidBlossomConfig.health).m_22268_(Attributes.f_22277_, 32.0).m_22268_(Attributes.f_22281_, BMDEntities.mobConfig.voidBlossomConfig.attack).m_22268_(Attributes.f_22278_, 10.0).m_22268_(Attributes.f_22284_, BMDEntities
+== damage · heal · invulnerability lines (no client classes)
+com/cerbon/bosses_of_mass_destruction/util/VanillaCopiesServer.java:71:        return new DamageSource((Holder)damageType, attacker);
+com/cerbon/bosses_of_mass_destruction/projectile/SporeBallProjectile.java:163:                entity.m_6469_(BMDUtils.shieldPiercing(this.m_9236_(), this.m_19749_()), damage);
+com/cerbon/bosses_of_mass_destruction/projectile/SporeBallProjectile.java:211:            entity.m_6469_(this.m_9236_().m_269111_().m_269390_((Entity)this, (Entity)livingEntity), damage);
+com/cerbon/bosses_of_mass_destruction/projectile/PetalBladeProjectile.java:63:            entity.m_6469_(entity.m_9236_().m_269111_().m_269390_((Entity)this, owner), (float)livingEntity.m_21133_(Attributes.f_22281_));
+com/cerbon/bosses_of_mass_destruction/projectile/MagicMissileProjectile.java:54:            entity.m_6469_(entity.m_9236_().m_269111_().m_269390_((Entity)this, owner), (float)livingEntity.m_21133_(Attributes.f_22281_));
+com/cerbon/bosses_of_mass_destruction/projectile/comet/CometProjectile.java:72:        return super.m_6469_(source, amount);
+com/cerbon/bosses_of_mass_destruction/item/custom/ChargedEnderPearlEntity.java:95:        result.m_82443_().m_6469_(result.m_82443_().m_9236_().m_269111_().m_269390_((Entity)this, this.m_19749_()), 0.0f);
+com/cerbon/bosses_of_mass_destruction/block/custom/VoidBlossomBlock.java:103:            CapabilityUtils.getLevelEventScheduler((Level)level).addEvent((IEvent)new TimedEvent(() -> LichUtils.cappedHeal(new EntityAdapter((LivingEntity)voidBlossom), new EntityStats((LivingEntity)voidBlossom), VoidBloss
+com/cerbon/bosses_of_mass_destruction/entity/util/IEntityStats.java:7:    public float getMaxHealth();
+com/cerbon/bosses_of_mass_destruction/entity/util/EntityStats.java:21:    public float getMaxHealth() {
+com/cerbon/bosses_of_mass_destruction/entity/util/EntityStats.java:22:        return this.livingEntity.m_21233_();
+com/cerbon/bosses_of_mass_destruction/entity/util/BaseEntity.java:143:            this.bossBar.m_142711_(this.m_21223_() / this.m_21233_());
+com/cerbon/bosses_of_mass_destruction/entity/util/BaseEntity.java:207:        boolean bl = handler != null ? handler.shouldDamage((LivingEntity)this, source, amount) && super.m_6469_(source, amount) : (result = super.m_6469_(source, amount));
+com/cerbon/bosses_of_mass_destruction/entity/damage/StagedDamageHandler.java:50:        return stats.getHealth() / stats.getMaxHealth();
+com/cerbon/bosses_of_mass_destruction/entity/custom/lich/CometRageAction.java:67:            CometProjectile projectile = new CometProjectile((LivingEntity)entity, entity.m_9236_(), vec3 -> entity.m_9236_().m_254849_((Entity)entity, vec3.f_82479_, vec3.f_82480_, vec3.f_82481_, lichConfig.comet.explo
+com/cerbon/bosses_of_mass_destruction/entity/custom/lich/CometAction.java:65:            CometProjectile projectile = new CometProjectile((LivingEntity)entity, entity.m_9236_(), vec3 -> entity.m_9236_().m_254849_((Entity)entity, vec3.f_82479_, vec3.f_82480_, vec3.f_82481_, lichConfig.comet.explosion
+com/cerbon/bosses_of_mass_destruction/entity/custom/lich/LichUtils.java:37:        if (iEntity.isAlive() && (healAmt = Mth.m_14036_((float)((targetHealthRatio = MathUtils.roundedStep((float)(stats.getHealth() / stats.getMaxHealth()), hpPercentRageModes, (boolean)false)) * stats.getMaxHealth() - stat
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/SwirlPunchAction.java:101:                this.entity.m_9236_().m_254849_((Entity)this.entity, pos.f_82479_, pos.f_82480_, pos.f_82481_, (float)(this.previousSpeed * this.mobConfig.normalPunchExplosionMultiplier), Level.ExplosionInteractio
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletMoveLogic.java:57:        float healthPercentage = this.entity.m_21223_() / this.entity.m_21233_();
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletHitboxes.java:14: *  net.minecraft.tags.DamageTypeTags
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletHitboxes.java:39:import net.minecraft.tags.DamageTypeTags;
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletHitboxes.java:138:        if (part != null && part.equals("eye") || damageSource.m_269533_(DamageTypeTags.f_268738_)) {
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletHitboxes.java:141:        if (damageSource.m_269533_(DamageTypeTags.f_268415_) && (pos = damageSource.m_7270_()) != null && !MathUtils.facingSameDirection((Vec3)(explosionDirection = MathUtils.unNormedDirection((Vec3)pos, (Vec3)Mob
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletHitboxes.java:144:        if (!damageSource.m_269533_(DamageTypeTags.f_268524_) && (entity1 = damageSource.m_7639_()) instanceof LivingEntity) {
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletHitboxes.java:148:        if (!damageSource.m_269533_(DamageTypeTags.f_268745_)) {
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/PunchAction.java:108:            this.entity.m_9236_().m_254849_((Entity)this.entity, pos.f_82479_, pos.f_82480_, pos.f_82481_, (float)(this.previousSpeed * this.mobConfig.normalPunchExplosionMultiplier), Level.ExplosionInteraction.MOB);
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/GauntletEntity.java:107:                this.m_5634_(mobConfig.idleHealingPerTick);
+com/cerbon/bosses_of_mass_destruction/entity/custom/gauntlet/ServerGauntletDeathHandler.java:64:            level.m_254849_(null, this.entity.m_20182_().f_82479_, this.entity.m_20182_().f_82480_, this.entity.m_20182_().f_82481_, 4.0f, Level.ExplosionInteraction.MOB);
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/Spikes.java:98:        livingEntity.m_6469_(BMDUtils.shieldPiercing((Level)this.level, (Entity)this.entity), damage);
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/BlossomAction.java:81:        float hpRatio = this.entity.m_21223_() / this.entity.m_21233_();
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/VoidBlossomSpikeTick.java:37:            target.m_6469_(this.entity.m_9236_().m_269111_().m_269374_((Entity)this.entity), damage);
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/hitbox/VoidBlossomCompoundHitbox.java:9: *  net.minecraft.tags.DamageTypeTags
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/hitbox/VoidBlossomCompoundHitbox.java:28:import net.minecraft.tags.DamageTypeTags;
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/hitbox/VoidBlossomCompoundHitbox.java:85:        if (result && this.spikedBoxes.contains(part) && !damageSource.m_269533_(DamageTypeTags.f_268524_)) {
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/hitbox/VoidBlossomCompoundHitbox.java:88:                damageSource.m_7639_().m_6469_(this.entity.m_9236_().m_269111_().m_269374_((Entity)this.entity), damage);
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/CappedHeal.java:39:            LichUtils.cappedHeal(this.adapter, this.stats, this.hpMilestones, this.healingPerTick, arg_0 -> ((Mob)this.entity).m_5634_(arg_0));
+com/cerbon/bosses_of_mass_destruction/entity/custom/void_blossom/VoidBlossomMoveLogic.java:43:        float healthPercentage = this.entity.m_21223_() / this.entity.m_21233_();
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/AnvilAction.java:98:                    this.actor.m_9236_().m_254849_((Entity)this.actor, this.actor.m_20185_(), this.actor.m_20186_(), this.actor.m_20189_(), this.explosionPower, Level.ExplosionInteraction.MOB);
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/SpikeAction.java:97:        entity.m_6469_(BMDUtils.shieldPiercing(entity.m_9236_(), (Entity)this.entity), damage);
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/WaveAction.java:100:        livingEntity.m_6469_(BMDUtils.shieldPiercing(livingEntity.m_9236_(), (Entity)this.entity), damage);
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/ShieldDamageHandler.java:7: *  net.minecraft.tags.DamageTypeTags
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/ShieldDamageHandler.java:21:import net.minecraft.tags.DamageTypeTags;
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/ShieldDamageHandler.java:45:        if (this.isShielded.get().booleanValue() && !damageSource.m_269533_(DamageTypeTags.f_268738_)) {
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/ShieldDamageHandler.java:47:            if (!damageSource.m_269533_(DamageTypeTags.f_268524_) && (entity = damageSource.m_7639_()) instanceof LivingEntity) {
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/ObsidilithUtils.java:91:            level.m_254849_((Entity)actor, actor.m_20185_(), actor.m_20186_(), actor.m_20189_(), 2.0f, Level.ExplosionInteraction.MOB);
+com/cerbon/bosses_of_mass_destruction/entity/custom/obsidilith/BurstAction.java:84:        livingEntity.m_6469_(BMDUtils.shieldPiercing(this.entity.m_9236_(), (Entity)this.entity), damage);

@@ -1,0 +1,2 @@
+Summary for /home/runner/work/rtshop/rtshop/packcache/wizards-forge-3.1.3+1.20.1.jar
+Decompiled with CFR 0.152
