@@ -229,7 +229,7 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   같은 날 모드팩 18 (RT1_-_2_18.zip, 170 모드) 을 받아 CI 모드팩 목록을 18 로 (새 모드 8 · 판 바뀜 32, 서버에서 Cinematic Cookery · FWA 제외, pack_extra 비움).
   **니코 크래시 원인** (사용자 게임 latest.log): Epic Fight 의 우클릭 처리 (ControlEngine.interactionEvent) 가 게임 쪽 Mob.interact 를 직접 부름 → Villager.mobInteract → getOffers 가
   게임 쪽에서 거래 목록을 만듦 (updateTrades) → 5레벨 어부의 「마을 종류별 보트」 (VillagerTrades$EmeraldsForVillagerTypeItem) 에 걸린
-  fabric-object-builder-api-v1 11.1.3 (어떤 모드의 jar-in-jar — BCLib: Before Dawn 20.0.19 로 보임) 의 믹스인 TradeOffersTypeAwareBuyForOneEmeraldFactoryMixin 이
+  fabric-object-builder-api-v1 11.1.3 (**Accessories** accessories-neoforge-1.0.0-beta.48 의 jar-in-jar — Distant Horizons 3.4.1 도 11.1.5 를 품음, CI 의 villager-trade-mixins.txt; 모드팩 18 전부터 있었고 서버에도 있음 — CI 모드팩 서버 로그에도 같은 Injection error) 의 믹스인 TradeOffersTypeAwareBuyForOneEmeraldFactoryMixin 이
   LVT 가 맞지 않아 InjectionError. RT Shop NPC 는 모두 5레벨이고 어부 직업은 니코 · 수산물 상인 (fisher.json) · 오스카 · 창 앞의 사람.
   **막은 것**: (1) mixin/VillagerOffersMixin — 게임 쪽의 모든 주민 · 서버의 RT Shop NPC (NpcGuard.isNpc) 는 getOffers 가 빈 목록 (만들지 않음, 저장할 때도)
   (2) rules/VillagerSafety — VillagerTradesEvent (HIGHEST) 에서 EmeraldsForVillagerTypeItem 을 같은 내용의 TypeItemTrade 로 바꿈 (진짜 마스터 어부도 서버를 끄지 않게)
