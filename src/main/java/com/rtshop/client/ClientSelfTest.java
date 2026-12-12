@@ -2278,6 +2278,7 @@ public final class ClientSelfTest {
             RtShop.LOGGER.error("[rtshop-clienttest] could not write the result file", t);
         }
         RtShop.LOGGER.info("[rtshop-clienttest] {}", out.get(out.size() - 1));
+        if (!SHADER_ONLY) com.rtshop.util.MixinAudit.runIfAsked("client");   // 4.9.4: CI 의 모드팩 시험에서만 — 숨은 깨진 믹스인 찾기
         if (step < LAST) {
             step = LAST; // 월드에 못 들어간 경우에도 종료 절차로 넘어간다
             done = true;

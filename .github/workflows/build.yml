@@ -1169,7 +1169,7 @@ jobs:
           cp ../jar/*.jar mods/
           echo "eula=true" > eula.txt
           printf 'online-mode=false\nspawn-protection=0\nlevel-type=minecraft\\:flat\nmax-tick-time=-1\nview-distance=4\nsimulation-distance=4\n' > server.properties
-          echo "-Xmx10G -Drtshop.selftest=true" > user_jvm_args.txt
+          echo "-Xmx10G -Drtshop.selftest=true -Drtshop.mixinaudit=true" > user_jvm_args.txt   # 4.9.4: 시험 뒤 모든 믹스인 대상을 불러 숨은 오류 찾기
       - name: Run self-test next to the whole pack
         run: |
           cd server
@@ -1180,6 +1180,8 @@ jobs:
             if grep -q "Failed to start the minecraft server" server.log 2>/dev/null; then echo "mod loading failed after $((i*10))s"; break; fi
             if ! pgrep -x java > /dev/null; then echo "server exited after $((i*10))s"; break; fi
           done
+          # 4.9.4: 결과를 적은 뒤의 믹스인 전체 불러 보기가 끝날 때까지 (최대 3분)
+          for i in $(seq 1 36); do grep -q "rtshop-audit\] server: done" server.log 2>/dev/null && break; pgrep -x java > /dev/null || break; sleep 5; done
           sleep 20
           pkill -x java || true
           # 3.93 MC-1: 더한 모드 때문에 서버가 켜지지 않았으면 (결과 파일이 없음) 그 까닭을 적고, 더한 모드를 빼고 한 번 더 돌린다
@@ -1251,7 +1253,7 @@ jobs:
           echo "mods: $(ls client/mods | wc -l)"
           # 3.97.0: 25분 → 35분 (더한 모드와 함께 돈 판이 422건을 모두 통과하고 결과를 적기 직전에 25분에 걸렸다)
           (sleep 2300; pkill -9 -f "rtshop.clienttest"; pkill -9 -f Xvfb; pkill -9 -f xvfb-run) > /dev/null 2>&1 &   # 감시: 시간 제한이 듣지 않고 멈춰 버리는 일이 있었다
-          (timeout -k 20 2100 xvfb-run -a -s "-screen 0 1280x720x24" portablemc --main-dir "$PWD/mc" --work-dir "$PWD/client" start forge:$FORGE_VER -u Dev --jvm "$JAVA_HOME/bin/java" --jvm-args "-Xmx9G -Drtshop.clienttest=true" --resolution 1280x720 > client.log 2>&1) || echo "client exit code $?"
+          (timeout -k 20 2100 xvfb-run -a -s "-screen 0 1280x720x24" portablemc --main-dir "$PWD/mc" --work-dir "$PWD/client" start forge:$FORGE_VER -u Dev --jvm "$JAVA_HOME/bin/java" --jvm-args "-Xmx9G -Drtshop.clienttest=true -Drtshop.mixinaudit=true" --resolution 1280x720 > client.log 2>&1) || echo "client exit code $?"
           pkill -9 -f "rtshop.clienttest" || true
           # 3.93 MC-1: 더한 모드를 넣은 클라이언트가 결과를 하나도 남기지 못했으면 (켜지다 튕김) 까닭을 적고, 빼고 한 번 더
           if [ ! -s client/rtshop-clienttest.txt ] && ls extra/client/*.jar > /dev/null 2>&1; then
@@ -1263,7 +1265,7 @@ jobs:
             # 3.97.0: 첫 판이 바꾼 세계(출석 · 퀘스트 · 레이드 자리)로 다시 돌면 그 점검들이 떨어진다 → 세계를 새로 복사
             rm -rf client/saves/rtshoptest && cp -r server/world client/saves/rtshoptest && rm -f client/saves/rtshoptest/session.lock
             (sleep 2300; pkill -9 -f "rtshop.clienttest"; pkill -9 -f Xvfb; pkill -9 -f xvfb-run) > /dev/null 2>&1 &
-            (timeout -k 20 2100 xvfb-run -a -s "-screen 0 1280x720x24" portablemc --main-dir "$PWD/mc" --work-dir "$PWD/client" start forge:$FORGE_VER -u Dev --jvm "$JAVA_HOME/bin/java" --jvm-args "-Xmx9G -Drtshop.clienttest=true" --resolution 1280x720 > client.log 2>&1) || echo "client exit code $?"
+            (timeout -k 20 2100 xvfb-run -a -s "-screen 0 1280x720x24" portablemc --main-dir "$PWD/mc" --work-dir "$PWD/client" start forge:$FORGE_VER -u Dev --jvm "$JAVA_HOME/bin/java" --jvm-args "-Xmx9G -Drtshop.clienttest=true -Drtshop.mixinaudit=true" --resolution 1280x720 > client.log 2>&1) || echo "client exit code $?"
             pkill -9 -f "rtshop.clienttest" || true
           elif ls extra/client/*.jar > /dev/null 2>&1; then
             { echo ""; echo "==== CLIENT: ran the screen test with the extra mods ($(ls extra/client | tr '\n' ' ')) — $(head -n 1 client/rtshop-clienttest.txt | cut -c1-200)"; grep -n -i -E "fwa|fancy.?world|punchy|tiny.?takeover|cinematic.?cook" client/logs/latest.log | grep -i -E "error|exception|fail|conflict|crash" | cut -c1-300 | head -n 80; } >> extra/report.txt
@@ -1357,6 +1359,9 @@ jobs:
           grep -n "Done (\|Preparing spawn area\|Stopping server\|Saving chunks\|ThreadedAnvilChunkStorage" server/uuid.log | cut -c1-200 | head -n 40 > /tmp/fpshots/logs/server-plain-start-marks.txt 2>&1 || true
           wc -l server/server.log server/uuid.log client/logs/latest.log | tee -a /tmp/fpshots/logs/crash-reports.txt || true
           head -n 60 /tmp/fpshots/logs/review.txt | cut -c1-300 || true
+          # 4.9.4 (사용자 12-12 「같은 오류들이 더 있는지 확인」): 깨진 믹스인 (시험 뒤 모든 대상을 불러 봄 — rtshop.mixinaudit)
+          { echo "== mixin problems in the whole pack (server · client)"; for f in server/server.log client/logs/latest.log; do echo "--- $f"; grep -a -n -E "Injection error|InjectionError|Critical injection failure|Mixin apply failed|has incompatible changes|Mixin transformation of .* failed|InvalidInjectionException|InvalidMixinException|rtshop-audit" "$f" | sed -E 's/^[0-9]+://' | cut -c1-420 | sort -u | head -n 120; done; } > /tmp/fpshots/logs/mixin-audit.txt 2>&1 || true
+          head -n 150 /tmp/fpshots/logs/mixin-audit.txt || true
       - name: Share full-pack screenshots (test branches only)
         if: always() && github.ref != 'refs/heads/main'
         run: |

@@ -192,7 +192,13 @@ public final class EnchantRules {
     private record Guarded(VillagerTrades.ItemListing in) implements VillagerTrades.ItemListing {
         @Override
         public MerchantOffer getOffer(net.minecraft.world.entity.Entity trader, net.minecraft.util.RandomSource random) {
-            MerchantOffer o = in.getOffer(trader, random);
+            MerchantOffer o;
+            try {
+                o = in.getOffer(trader, random);
+            } catch (Throwable t) {
+                // 4.9.4: 어떤 모드의 거래 틀이 오류를 내도 (모드팩 18 의 InjectionError 등) 그 거래만 건너뛴다 — 서버가 꺼지지 않게
+                return VillagerSafety.failed(in, t);
+            }
             try {
                 if (o != null && cfg().enabled && cfg().noEnchantTrades && enchanted(o.getResult())) return null;
             } catch (Throwable ignored) {

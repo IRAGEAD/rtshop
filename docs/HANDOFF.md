@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-12-12 — 4.9.3: 새 이름 (레아 → 힐데 · 게르트 → 지크문트 · 원장 마르타 → 바바라 · 아라 → 나래 · 너울 → 도담 · 물마루 곶 → 물보라 곶) · 창 앞의 사람 새 모습 (3 안개처럼 바랜 — 마을 창밖에도) / 4.9.2: 니코 · 레아 새 모습)
+# 이어받기 안내 (2026-12-12 — 4.9.4: 어부 NPC 크래시 (모드팩 18 의 Fabric API 조각 × 마스터 어부 보트 거래) · 대화 카메라 하늘색 화면 · 상호작용 동안 카메라 유지 / 4.9.3: 새 이름 · 창 앞의 사람 새 모습)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -223,6 +223,28 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 - **늘 지킬 규칙 (12-09 00:52 사용자)**: 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」 — 새 능력 · 화살 · 성장은 장마다의 보스 · 몹과 견주어 보고 넣는다
   (견주기: docs/balance_growth_1209.md). 수치를 바꾸는 것은 여전히 사용자가 고른 뒤에만.
+- **(12-12 오후) 4.9.4 — 서버 시작 실패 (13:57) · 「npc와 대화할 때 나오는 카메라 연출이 photon 셰이더와 충돌해서 … 하늘색 화면이 또」 (14:19) · 「카메라 연출이 상호작용 할 동안에는 풀리지 않도록」 (14:23) ·
+  「니코와 상호작용 했을 때 크래시」 (14:27) · 「지금 발생한 문제들과 같은 오류들이 더 있는지 확인하고, 앞으로 이런 오류들이 절대 발생하지 않도록」 (14:30)**:
+  **서버 시작 실패 (RT Shop 아님)**: 모드팩 18 에서 Better Nether 20.0.15 가 BCLib 20.0.19 이상을 요구하는데 서버 mods 에 BCLib 20.0.17 → 사용자가 게임 쪽 BCLib 으로 바꿔 해결.
+  같은 날 모드팩 18 (RT1_-_2_18.zip, 170 모드) 을 받아 CI 모드팩 목록을 18 로 (새 모드 8 · 판 바뀜 32, 서버에서 Cinematic Cookery · FWA 제외, pack_extra 비움).
+  **니코 크래시 원인** (사용자 게임 latest.log): Epic Fight 의 우클릭 처리 (ControlEngine.interactionEvent) 가 게임 쪽 Mob.interact 를 직접 부름 → Villager.mobInteract → getOffers 가
+  게임 쪽에서 거래 목록을 만듦 (updateTrades) → 5레벨 어부의 「마을 종류별 보트」 (VillagerTrades$EmeraldsForVillagerTypeItem) 에 걸린
+  fabric-object-builder-api-v1 11.1.3 (어떤 모드의 jar-in-jar — BCLib: Before Dawn 20.0.19 로 보임) 의 믹스인 TradeOffersTypeAwareBuyForOneEmeraldFactoryMixin 이
+  LVT 가 맞지 않아 InjectionError. RT Shop NPC 는 모두 5레벨이고 어부 직업은 니코 · 수산물 상인 (fisher.json) · 오스카 · 창 앞의 사람.
+  **막은 것**: (1) mixin/VillagerOffersMixin — 게임 쪽의 모든 주민 · 서버의 RT Shop NPC (NpcGuard.isNpc) 는 getOffers 가 빈 목록 (만들지 않음, 저장할 때도)
+  (2) rules/VillagerSafety — VillagerTradesEvent (HIGHEST) 에서 EmeraldsForVillagerTypeItem 을 같은 내용의 TypeItemTrade 로 바꿈 (진짜 마스터 어부도 서버를 끄지 않게)
+  (3) EnchantRules 의 거래 감싸기 (Guarded) 가 안쪽 틀의 Throwable 을 받아 그 거래만 건너뜀 (VillagerSafety.failed — 종류마다 한 번 기록)
+  (4) CI 모드팩 시험에서만 -Drtshop.mixinaudit=true → 시험이 끝난 뒤 MixinEnvironment.audit() 로 모든 믹스인 대상을 불러 숨은 깨진 믹스인을 로그에 드러냄 →
+  ci-fullpack-screenshots 의 logs/mixin-audit.txt (util/MixinAudit).
+  **대화 카메라 (TalkCam)**: 자리를 쓰기 전에 확인 — 블록 속 (둘레 0.2칸) · 그 자리에서 얼굴이 가려짐 · 얼굴에서 1.2칸 안 → 초상 (예전에는 벽에 막히면 얼굴 앞 0.9칸으로 가서
+  은행 창구 유리 같은 곳에서 카메라가 블록 속에 묻힘 → 블록 사이 면이 안 그려져 하늘빛, Photon 에서는 하늘빛 안개). 눈 → 자리 길이 막히면 바로 그 자리로 (돌아올 때도).
+  ViewportEvent.ComputeCameraAngles 에서 실제 카메라 자리를 봐 0.75칸 넘게 어긋나거나 블록 속이면 3프레임 안에 끄고 이번 상호작용 동안 그 NPC 는 카메라 없이 (창이 모두 닫히고 1초 뒤 풀림).
+  카메라를 쥔 채 그 NPC 의 창 (은행 · 상점 등 — mc.screen 이 무엇이든 열려 있으면) 동안 유지, 창이 모두 닫히면 돌아옴. TalkStage 는 대화 도중 카메라가 꺼지면 초상으로.
+  BossCam 도 자리가 블록 속이면 보스 쪽으로 당기고, 눈으로 돌아오는 길이 블록 속이면 바로 눈으로.
+  **시험**: Test494 (서버 — RT Shop 어부 NPC 는 상호작용 · 저장 때 거래를 만들지 않음 · 진짜 마스터 어부의 보트 거래가 같은 내용으로 생김 · 오류 내는 거래 틀은 건너뜀) ·
+  ClientCamTest (게임 쪽에서 5레벨 어부를 직접 상호작용해도 꺼지지 않음 · 창이 열린 동안 카메라 유지 · 다른 것이 카메라를 옮기면 끔 · 얼굴 앞 유리면 카메라 없이).
+  **기다리는 것**: 「바뀐 이야기 알려 주기」 (14:22) 는 알려 주는 방식을 그림 시안으로 고른 뒤 다음 판. 「대화 ui 도 전에 비해 이상해진 것 같아」 는 사용자의 설명을 기다림
+  (스크린샷의 아래 띠 · 가운데 이름 · 단추는 3.96.0 의 대화 카메라 모습과 같음 — 하늘색 화면 탓일 수 있음).
 - **(12-12) 4.9.3 — 「새로운 이름들은 기존의 이름들과 겹치지 않게 새롭게 정해주고, 창 밖의 사람 모습은 새로 추천해줘」 (09:00) · 「레아의 이름도 리아와 너무 겹치는 느낌이 있어서 변경해줘」 (09:01)**:
   **새 이름** (사용자에게 표로 알림 — 끝소리 (받침) 를 옛 이름과 맞춰 조사는 그대로):
   레아 → **힐데** (Hilde) · 레아 할아버지 게르트 → **지크문트** (Siegmund) · 원장 마르타 → **바바라** (Barbara, 식료품 상인 마르타는 그대로) ·

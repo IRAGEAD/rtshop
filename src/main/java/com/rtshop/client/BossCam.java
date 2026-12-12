@@ -126,11 +126,21 @@ public final class BossCam {
             double len = back.length();
             pos = len > 0.6 ? hit.getLocation().add(back.scale(0.4 / len)) : look.add(0, 0.5, 0);
         }
+        // 4.9.4 (사용자 12-12 「하늘색 화면이 또」 · 「같은 오류가 절대 발생하지 않도록」): 그래도 블록 속(천장 · 옆 벽에 너무 붙음)이면 보스 쪽으로 조금씩 당긴다 —
+        // 블록 속 카메라는 블록 사이의 면이 그려지지 않아 하늘빛만 보인다
+        for (int i = 0; i < 16 && TalkCam.inside(mc.level, pos, 0.2); i++) {
+            Vec3 d = look.subtract(pos);
+            double l = d.length();
+            if (l < 0.3) break;
+            pos = pos.add(d.scale(Math.min(0.25, l - 0.2) / l));
+        }
         // 끝에는 플레이어의 눈으로 돌아온다
         float home = ease((t - 0.82F) / 0.18F);
         if (home > 0F) {
             Vec3 eye = mc.player.getEyePosition();
-            pos = new Vec3(Mth.lerp(home, pos.x, eye.x), Mth.lerp(home, pos.y, eye.y), Mth.lerp(home, pos.z, eye.z));
+            Vec3 mid = new Vec3(Mth.lerp(home, pos.x, eye.x), Mth.lerp(home, pos.y, eye.y), Mth.lerp(home, pos.z, eye.z));
+            // 돌아오는 길이 벽을 지나면 그 사이 프레임은 건너뛰고 바로 눈으로
+            pos = TalkCam.inside(mc.level, mid, 0.12) ? eye : mid;
         }
         if (lookAtPlayer) {
             // 어깨 너머: 보스 뒤에서 플레이어를 본다. 끝에 가까워지면 보스 쪽으로 시선을 돌린다.

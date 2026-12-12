@@ -36,6 +36,7 @@
     "NightfallJceSkillMixin",
     "EfClipNanGuardMixin",
     "EfSheetNanGuardMixin",
-    "WitherArmorMixin"
+    "WitherArmorMixin",
+    "VillagerOffersMixin"
   ]
 }

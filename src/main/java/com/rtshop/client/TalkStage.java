@@ -155,6 +155,11 @@ public final class TalkStage {
      * (bx, by, bw) = 대화 상자의 자리, speaker = 지금 말하는 사람 (ME = 내가 대답을 고르는 중), talking = 글자가 써지는 중.
      */
     public void draw(GuiGraphics g, Font font, int sw, int sh, int bx, int by, int bw, String speaker, boolean talking) {
+        // 4.9.4: 대화 도중 카메라가 꺼졌으면(자리를 쓸 수 없게 됨 · 다른 모드가 옮김) 초상으로 — 위 검은 띠만 남은 플레이어 시점이 되지 않게
+        if (mode == CAMERA && !TalkCam.active()) {
+            mode = cast.isEmpty() ? OFF : PORTRAIT;
+            lastModeForTest = mode;
+        }
         if (mode == OFF) return;
         long now = System.currentTimeMillis();
         float dt = lastFrame == 0 ? 1F : Mth.clamp((now - lastFrame) / 160F, 0.02F, 1F);

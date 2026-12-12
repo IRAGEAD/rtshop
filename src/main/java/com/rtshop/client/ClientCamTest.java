@@ -79,6 +79,9 @@ final class ClientCamTest {
                 net.minecraft.world.entity.npc.Villager v = EntityType.VILLAGER.create(l);
                 if (v != null) {
                     v.moveTo(p.getX() + 0.5, p.getY(), p.getZ() - 2.5, 0F, 0F);
+                    // 4.9.4: RT Shop NPC 처럼 5레벨 어부 (모드팩 18 에서 게임 쪽 상호작용 때 꺼지던 니코와 같은 조건)
+                    v.setVillagerData(new net.minecraft.world.entity.npc.VillagerData(net.minecraft.world.entity.npc.VillagerType.PLAINS,
+                            net.minecraft.world.entity.npc.VillagerProfession.FISHERMAN, 5));
                     v.setYHeadRot(0F);
                     v.setYBodyRot(0F);
                     v.setNoAi(true);
@@ -185,6 +188,123 @@ final class ClientCamTest {
             check("3.96.0 SH-1 " + tag + ": closing the talk eases the camera back to the player's eyes without a sky frame",
                     back && noFlash(tag + "_talkcam_back"), "back=" + back + " returns=" + (TalkCam.returnsForTest - talkReturns) + " · " + FlashWatch.text(tag + "_talkcam_back"));
             waitTicks(10);
+        });
+        // 4.9.4 (사용자 12-12 「니코와 상호작용 했을 때 크래시」): 게임 쪽에서 5레벨 어부를 우클릭해도 (Epic Fight 처럼 상호작용을 직접 불러도) 거래 목록을 만들지 않고 꺼지지 않는다
+        out.add(mc -> {
+            Entity e = mc.level == null || villager < 0 ? null : mc.level.getEntity(villager);
+            String err = "";
+            int before = com.rtshop.rules.VillagerSafety.clientBlockedForTest;
+            boolean empty = false;
+            try {
+                if (e instanceof net.minecraft.world.entity.npc.AbstractVillager v && mc.player != null) {
+                    empty = v.getOffers().isEmpty();
+                    v.interact(mc.player, InteractionHand.MAIN_HAND);   // Epic Fight 의 우클릭 처리가 하는 일 그대로
+                }
+            } catch (Throwable t) {
+                err = t.toString();
+            }
+            boolean ok = e != null && empty && err.isEmpty() && com.rtshop.rules.VillagerSafety.clientBlockedForTest > before;
+            check("4.9.4 " + tag + ": right-clicking a master fisherman on the game side does not build trades there (no crash like Nico in modpack 18)",
+                    ok, "entity=" + (e != null) + " empty=" + empty + " blocked " + (com.rtshop.rules.VillagerSafety.clientBlockedForTest - before) + (err.isEmpty() ? "" : " · " + err));
+            waitTicks(5);
+        });
+        // 4.9.4 (사용자 12-12 「카메라 연출이 상호작용 할 동안에는 풀리지 않도록」): 대화에서 그 NPC 의 창으로 넘어가도 카메라가 그대로, 창을 닫으면 돌아온다
+        out.add(mc -> {
+            if (villager < 0) return;
+            talkReturns = TalkCam.returnsForTest;
+            JsonObject o = new JsonObject();
+            o.addProperty("npc", "camtest");
+            o.addProperty("entity", villager);
+            o.addProperty("name", "시험 주민");
+            o.addProperty("mode", "talk");
+            o.addProperty("greet", "창을 열어도 카메라는 그대로입니다.");
+            o.add("topics", new JsonArray());
+            o.addProperty("look", "");
+            DialogueScreen.open(o);
+            waitTicks(40);
+        });
+        out.add(mc -> {
+            boolean cam = TalkCam.active() && mc.getCameraEntity() instanceof CamMarker;
+            if (mc.player != null) mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));   // 그 NPC 의 창 대신
+            check("(info) 4.9.4 " + tag + ": talk camera on before the window opens", true, "cam=" + cam);
+            waitTicks(40);
+        });
+        out.add(mc -> {
+            boolean held = TalkCam.active() && mc.getCameraEntity() instanceof CamMarker && TalkCam.returnsForTest == talkReturns;
+            check("4.9.4 " + tag + ": the talk camera stays while the NPC's window (shop · bank · job …) is open after the talk",
+                    held, "active=" + TalkCam.active() + " camera=" + (mc.getCameraEntity() == null ? "null" : mc.getCameraEntity().getClass().getSimpleName()) + " returns=" + (TalkCam.returnsForTest - talkReturns));
+            FlashWatch.arm(tag + "_window_back", 2200);
+            mc.setScreen(null);
+            waitTicks(48);
+        });
+        out.add(mc -> {
+            FlashWatch.stop();
+            boolean back = mc.getCameraEntity() == mc.player && !TalkCam.active();
+            check("4.9.4 " + tag + ": closing the window brings the camera back to the player's eyes without a sky frame",
+                    back && noFlash(tag + "_window_back"), "back=" + back + " · " + FlashWatch.text(tag + "_window_back"));
+            waitTicks(10);
+        });
+        // 4.9.4 (사용자 12-12 「하늘색 화면이 또 발생」): 다른 모드가 카메라를 옮겼으면 (실제 자리가 어긋남) 끄고 초상으로, 이번 상호작용 동안은 다시 켜지 않는다
+        out.add(mc -> {
+            if (villager < 0) return;
+            JsonObject o = new JsonObject();
+            o.addProperty("npc", "camtest");
+            o.addProperty("entity", villager);
+            o.addProperty("name", "시험 주민");
+            o.addProperty("mode", "talk");
+            o.addProperty("greet", "다른 모드가 카메라를 옮기면 초상으로 바뀝니다.");
+            o.add("topics", new JsonArray());
+            o.addProperty("look", "");
+            DialogueScreen.open(o);
+            waitTicks(40);
+        });
+        out.add(mc -> {
+            boolean was = TalkCam.active();
+            int vid = TalkCam.npcForTest();
+            Vec3 far = TalkCam.lastForTest.add(4.0, 3.0, 0.0);
+            boolean stopped = false;
+            for (int i = 0; i < 3 && !stopped; i++) stopped = TalkCam.checkActual(far);
+            boolean again = TalkCam.start(villager);
+            boolean ok = was && stopped && !TalkCam.active() && !again && TalkCam.deniedForTest() == vid && mc.getCameraEntity() == mc.player;
+            check("4.9.4 " + tag + ": if something else moves the talk camera away, it turns off (portrait instead) and stays off for this interaction",
+                    ok, "was=" + was + " stopped=" + stopped + " again=" + again + " denied=" + TalkCam.deniedForTest() + " · " + TalkCam.lastRefusalForTest);
+            mc.setScreen(null);
+            waitTicks(40);
+        });
+        out.add(mc -> {
+            check("4.9.4 " + tag + ": after the interaction ends (no window for a second) the camera may be used again",
+                    TalkCam.deniedForTest() == -1, "denied=" + TalkCam.deniedForTest());
+            // 다음: 주민의 얼굴 바로 앞(플레이어 쪽 붙은 칸)에 유리 — 은행 창구처럼 카메라를 둘 곳이 없다
+            onServer(mc, sp -> {
+                if (room != null) sp.serverLevel().setBlockAndUpdate(room.offset(0, 1, -2), Blocks.GLASS.defaultBlockState());
+            });
+            waitTicks(10);
+        });
+        out.add(mc -> {
+            if (villager < 0) return;
+            JsonObject o = new JsonObject();
+            o.addProperty("npc", "camtest");
+            o.addProperty("entity", villager);
+            o.addProperty("name", "시험 주민");
+            o.addProperty("mode", "talk");
+            o.addProperty("greet", "창구 유리 너머라 카메라 대신 초상입니다.");
+            o.add("topics", new JsonArray());
+            o.addProperty("look", "");
+            FlashWatch.arm(tag + "_glass", 1500);
+            DialogueScreen.open(o);
+            waitTicks(30);
+        });
+        out.add(mc -> {
+            FlashWatch.stop();
+            boolean noCam = !TalkCam.active() && mc.getCameraEntity() == mc.player && mc.screen instanceof DialogueScreen ds && ds.stageModeForTest() != TalkStage.CAMERA;
+            check("4.9.4 " + tag + ": with glass right in front of the NPC's face (a bank counter) the talk uses no camera, so nothing is buried in a block",
+                    noCam && noFlash(tag + "_glass"), "noCam=" + noCam + " · " + TalkCam.lastRefusalForTest + " · " + FlashWatch.text(tag + "_glass"));
+            shot(mc, "158_" + tag + "_glass");
+            mc.setScreen(null);
+            onServer(mc, sp -> {
+                if (room != null) sp.serverLevel().setBlockAndUpdate(room.offset(0, 1, -2), Blocks.AIR.defaultBlockState());
+            });
+            waitTicks(20);
         });
         // 3-1. 「나 · 만화 칸」: 모습이 있는 사람 셋이 말하는 장면 + 내 대답 (카메라 없이 칸으로)
         out.add(mc -> {

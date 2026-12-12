@@ -1977,6 +1977,11 @@ public final class SelfTest {
         } catch (Throwable t) {
             crash("4.9.3", t);
         }
+        try {
+            Test494.run(server, level);
+        } catch (Throwable t) {
+            crash("4.9.4", t);
+        }
         com.rtshop.farm.Farmland.exemptForTest = false;
         com.rtshop.land.PlotManager.oldRulesForTest = false;
         try {
@@ -2005,6 +2010,7 @@ public final class SelfTest {
         } catch (Throwable t) {
             RtShop.LOGGER.error("[rtshop-selftest] could not write the result file", t);
         }
+        com.rtshop.util.MixinAudit.runIfAsked("server");   // 4.9.4: CI 의 모드팩 시험에서만 — 숨은 깨진 믹스인 찾기
         return failed == 0;
     }
 
