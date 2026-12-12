@@ -233,6 +233,10 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   **대화 띠** (TalkStage.topBar · subtitleBand): 위 띠 0x96→0x78 + 아래로 사라지는 끝, 아래 자막 띠는 위로 사라지는 끝 + 0x8C→0xC4. DialogueScreen · QuestTalkScreen 의 0xF2 띠 대신,
   카메라 연출 때는 화면 어둡게 하기 (renderBackground) 를 건너뛰고 이름 · 자막 · 선택지에 그림자.
   **4.9.4 와 한 판**: 4.9.4 의 첫 시험이 카메라의 길 (유리) 로 실패해 고친 뒤 4.9.5 와 묶어 시험 · 배포 (사용자 규칙 「여러 요청은 한 판으로」).
+  **배포**: run 48943218649 (03a722af) 모두 통과 (모드팩 서버 1754 · 게임 화면 514 · 셰이더 28, 기본 게임 화면은 알려진 5개만) → main · v5. 4.9.4 만의 run 48943080860 도 통과.
+  **다음 판에 할 것**: 믹스인 점검 (util/MixinAudit) 이 0 대상 — Mixins.getConfigs() 는 처리 전 설정만 돌려준다. MixinTransformer.processor → MixinProcessor.configs (List&lt;MixinConfig&gt;) 를
+  리플렉션으로 읽어 IMixinConfig.getTargets() 로 하나씩 findClass(이름, false), 못 읽으면 예전처럼 MixinEnvironment.audit(). 서버 쪽 audit() 는 첫 run 에서 MixinTransformerError 로 멈춤 (어느 클래스인지 모름).
+  다음 작업 가지는 v5-next104 (작업 폴더 rtshop-495) — worklist 는 v5-next90 에 적고 이 가지로 합친다.
 - **(12-12 오후) 4.9.4 — 서버 시작 실패 (13:57) · 「npc와 대화할 때 나오는 카메라 연출이 photon 셰이더와 충돌해서 … 하늘색 화면이 또」 (14:19) · 「카메라 연출이 상호작용 할 동안에는 풀리지 않도록」 (14:23) ·
   「니코와 상호작용 했을 때 크래시」 (14:27) · 「지금 발생한 문제들과 같은 오류들이 더 있는지 확인하고, 앞으로 이런 오류들이 절대 발생하지 않도록」 (14:30)**:
   **서버 시작 실패 (RT Shop 아님)**: 모드팩 18 에서 Better Nether 20.0.15 가 BCLib 20.0.19 이상을 요구하는데 서버 mods 에 BCLib 20.0.17 → 사용자가 게임 쪽 BCLib 으로 바꿔 해결.
