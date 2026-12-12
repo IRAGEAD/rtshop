@@ -2508,3 +2508,6 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   믹스인 점검: 게임 쪽은 첫 run 의 MixinEnvironment.audit() 가 끝까지 — 니코 크래시 조각 말고는 없음. 서버 쪽은 audit() 가 처음 걸린 클래스에서 멈춤 (MixinTransformerError, 클래스 이름 없음) →
   대상마다 따로 부르게 바꿨으나 Mixins.getConfigs() 는 처리 전 설정만 돌려줘 0 대상 → 다음 판: MixinTransformer.processor → MixinProcessor.configs 를 읽어 IMixinConfig.getTargets() 로 (못 읽으면 audit()).
   모드팩 18 경제 점검: 새 요리 모드 Brewin' And Chewin' 치즈 4종이 autoListFoodIngredients 로 식품 상인에 (바퀴 20 · 조각은 바퀴 ÷ 4 = 5 로 자동), 손해 · 되팔기 차익 없음 → 수치 그대로.
+- → **믹스인 점검 결과 (run 48947827324, v5-next104 70274777, 시험 모두 통과)**: 서버 — 설정 198 · 대상 764 · 걸린 것 2: com.p1nero.invincible.client.InputManager · yesman.epicfight.client.renderer.patched.layer.PatchedItemInHandLayer
+  (둘 다 Epic Fight: Nightfall 의 efn.mixins.json 이 공통 목록에 둔 게임 쪽 클래스 — 서버에는 net.minecraft.client.Minecraft · PoseStack 이 없어 걸림, 데디케이티드 서버는 이 클래스를 부르지 않으므로 영향 없음).
+  게임 쪽 — 설정 220 · 대상 1238 · 걸린 것 0. 불러올 때 난 오류는 서버 · 게임 쪽 모두 보트 거래 (fabric-object-builder 의 TradeOffersTypeAwareBuyForOneEmeraldFactoryMixin) 하나뿐 — 4.9.4 에서 막음. 코드 변경 없음 → 배포 없음.
