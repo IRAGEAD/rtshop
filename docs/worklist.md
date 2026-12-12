@@ -2503,3 +2503,8 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - → **모드팩 18 시험 (run 48934966561, RT Shop 4.9.3 그대로)**: 서버 1748 · 게임 화면 503 · 셰이더 20 모두 통과. 서버 mods 목록 (있어야 하는 150개 + RT Shop, 넣지 말 것 5개: Cinematic Cookery · Cubes Without Borders · FWA · MaFgLib · Oculus) 을 사용자에게 보냄.
   바로잡음: 니코 크래시의 Fabric API 조각 (fabric-object-builder-api-v1) 은 BCLib 이 아니라 Accessories (와 Distant Horizons) 의 jar-in-jar — 모드팩 18 전부터 있었고 서버에도 있음 (CI 서버 로그에도 같은 Injection error).
 - **12-12 15:42** 「대화 연출은 나로 하자. 바뀐 이야기를 알려 주는 화면도 네 추천대로 나로 하자.」 — 대화 띠 = 시안 나 (반투명 · 부드러운 끝), 바뀐 이야기 알려 주기 = 시안 나 (「다시 쓴 연대기」 화면). 둘 다 v5-next104 에 미리 만든 추천안 그대로 → 4.9.4 (카메라 길 유리 고침 · 믹스인 점검 고침) 와 묶어 4.9.5 한 판으로 시험 · 배포.
+- → **4.9.5 배포 (4.9.4 포함, 12-12 16:35 무렵)**: run 48943218649 (v5-next104 03a722af) 모두 통과 — 기본 서버 1632 · 기본 게임 화면 (알려진 5개만 실패) · 통합 · 모드팩 서버 1754 · 모드팩 게임 화면 514 · 셰이더 28.
+  4.9.4 만의 run 48943080860 도 모두 통과. 첫 4.9.4 run 48937821169 의 「얼굴 앞 유리면 카메라 없이」 실패 (기본 · 모드팩 · Photon 셋 다) → 카메라 길이 유리 · 판유리를 벽으로 보게 고침.
+  믹스인 점검: 게임 쪽은 첫 run 의 MixinEnvironment.audit() 가 끝까지 — 니코 크래시 조각 말고는 없음. 서버 쪽은 audit() 가 처음 걸린 클래스에서 멈춤 (MixinTransformerError, 클래스 이름 없음) →
+  대상마다 따로 부르게 바꿨으나 Mixins.getConfigs() 는 처리 전 설정만 돌려줘 0 대상 → 다음 판: MixinTransformer.processor → MixinProcessor.configs 를 읽어 IMixinConfig.getTargets() 로 (못 읽으면 audit()).
+  모드팩 18 경제 점검: 새 요리 모드 Brewin' And Chewin' 치즈 4종이 autoListFoodIngredients 로 식품 상인에 (바퀴 20 · 조각은 바퀴 ÷ 4 = 5 로 자동), 손해 · 되팔기 차익 없음 → 수치 그대로.
