@@ -21,7 +21,7 @@ import java.util.regex.Pattern;
  * 4.9.3 자체 점검 — 12-12 아침 「새로운 이름들은 기존의 이름들과 겹치지 않게 새롭게 정해주고, 창 밖의 사람 모습은 새로 추천해줘」 ·
  * 「레아의 이름도 리아와 너무 겹치는 느낌이 있어서 변경해줘」:
  * 레아 → 힐데 · 할아버지 게르트 → 지크문트 · 원장 마르타 → 바바라 (식료품 상인 마르타는 그대로) · 어머니 아라 → 나래 · 첫 이름 너울 → 도담 · 물마루 곶 → 물보라 곶.
- * 창 앞의 사람 = 새 시안 1 「숄과 등불」, 마을 창밖에 서는 모습 (WindowFigure 의 갑옷 거치대) 에도 같은 모습.
+ * 창 앞의 사람 = 새 시안 3 「안개처럼 바랜」 (12-12 09:35 사용자), 마을 창밖에 서는 모습 (WindowFigure 의 갑옷 거치대) 에도 같은 모습.
  */
 final class Test493 {
     private Test493() {
@@ -107,9 +107,9 @@ final class Test493 {
             s.addTag(com.rtshop.story.WindowFigure.TAG);
             look = NpcLooks.lookFor(p, s);   // 창밖의 사람은 사람에 따라 달라지지 않는다 (p 가 없어도 됨)
         }
-        SelfTest.check("4.9.3 the window person wears the new look (window 1 'shawl and lantern'), and the figure that stands outside the lodging window at night "
+        SelfTest.check("4.9.3 the window person wears the new look (window 3 'faded like mist'), and the figure that stands outside the lodging window at night "
                         + "is shown in that same look (it used to be a zombie head on a leather suit)",
-                q > 150 && q < 400 && q != 142 && "window_mother".equals(com.rtshop.story.WindowFigure.PERSON) && "window_mother".equals(look),
+                q > 60 && q < 400 && q != 142 && q != 248 && "window_mother".equals(com.rtshop.story.WindowFigure.PERSON) && "window_mother".equals(look),
                 "quads " + q + " · figure look " + look);
     }
 
