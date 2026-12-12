@@ -1992,6 +1992,11 @@ public final class SelfTest {
         } catch (Throwable t) {
             crash("4.9.6", t);
         }
+        try {
+            Test496Prices.run(server);
+        } catch (Throwable t) {
+            crash("4.9.6 prices", t);
+        }
         com.rtshop.farm.Farmland.exemptForTest = false;
         com.rtshop.land.PlotManager.oldRulesForTest = false;
         try {

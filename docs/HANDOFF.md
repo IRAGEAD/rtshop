@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-12-12 — 4.9.6: 셰이더 화면 (연출 중 화면 알파 채움) · 화살 단계 (장비 단계에 맞추기) · 잿빛 무리 같은 약탈자 처치 퀘스트 · 니코와 힐데의 대화 / 4.9.5: 다시 쓴 연대기 · 대화 띠 반투명 · 대화 카메라의 길에 유리)
+# 이어받기 안내 (2026-12-12 — 4.9.6: 셰이더 화면 (매 프레임 화면 알파 채움) · 화살 단계 (장비 단계에 맞추기) · 약탈자 처치 퀘스트 · 니코와 힐데의 대화 · 특수 능력 장비 값 (표 가) / 4.9.5: 다시 쓴 연대기 · 대화 띠 반투명 · 대화 카메라의 길에 유리)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -241,9 +241,10 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   곁에 이미 있는 같은 몹만큼 덜 부름, 평화로움 · 마을 안은 한 번, 남의 땅 · 자리 없음은 1분에 한 번 까닭 알림. Test496 (needs · 지붕 있는 방 · 잎 아래) · Test39424 는 다른 퀘스트를 잠시 치워 둠.
   **니코 · 힐데의 대화** (dialogue.json 판 31): quest_nico (인사 9 · 일상 11 · 화제 7) · quest_lea (= 힐데, 인사 10 · 일상 8 · 화제 6) — 장마다 (ch1_nico_named · story_ch1..4_done · ch4_jar_mark · story_done,
   힐데는 story_1_17 · clue_scale_open · clue_cape_tablet · story_5_02 도) 인사가 바뀌고, 힐데의 「할아버지」 화제는 clue_cape_tablet 전, 「지크문트의 빚」 은 뒤. 모두 {ko,en}, 옛 이름 (레아 · 아라 …) 없음.
-  **값 다시 매기기 (20:33)**: 제안 (docs/pending/special_prices/proposal.md · reprice.json · reprice.py, 가 그대로 · 나 올림만 · 다 70% · 라 130%) 을 보냈고 고르기를 기다림 —
-  고르면 docs/pending/special_prices/blacksmith_special.json (exact 값 93 · invincible 시험 아이템 셋 exclude) 을 src/main/resources/rtshop_defaults/ 로 + shoploader.patch (APPENDED "blacksmith+blacksmith_special@1" ·
-  appendItems 가 조각의 exclude 도 덧붙임) 를 git apply, 고른 안에 맞게 값 조정, 시험 (exact 값 · exclude · 매입가 ≤ 사는 값).
+  **특수 능력 장비 값 (20:33 → 21:34 「장비 값은 네 추천대로」 = 제안표 가)**: rtshop_defaults/blacksmith_special.json (exact 값 93 — 올림 90 · 내림 3, exclude: invincible 의 시험 아이템 셋) ·
+  APPENDED "blacksmith+blacksmith_special@1" · appendItems 가 조각의 exclude 도 없는 줄만 덧붙임. exact = 사는 값만 (자동 상품이면 applyExactLater, 매입가 · 원가는 자동 그대로 — 사 주는 값은 그대로).
+  제안 · 까닭: docs/prices/special_496/proposal.md (reprice.py · reprice.json, 바탕은 ci-fullpack-screenshots 의 export/blacksmith.txt). Test496Prices (조각 덧붙이기 · 설치된 품목의 값 · 시험 아이템 없음),
+  Test39416 의 철 대검은 정한 값 15,000.
 - **(12-12 오후) 4.9.5 — 「이미 1장을 진행한 사람들이 나중에 니코나 힐데 등이 나올 때 혼동하지 않도록 요약이나 설명 등으로 변경된 스토리를 알려 주면」 (14:22) ·
   「상호작용 시 화면 위아래에 나오는 검은 띠를 투명도를 조절하든가 해서 자연스럽게」 (14:50) → 그림 시안 (docs/design/recap/recap_options.png 가 책 · 나 화면 · 다 이사벨의 대화,
   docs/design/letterbox/letterbox_options.png 가 지금 · 나 반투명 + 부드러운 끝 · 다 아래만 · 라 얇은 반투명) 에서 사용자가 15:42 「대화 연출은 나 · 바뀐 이야기 화면도 나」**:

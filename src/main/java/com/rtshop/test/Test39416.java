@@ -75,10 +75,11 @@ final class Test39416 {
         Integer iron = l.perfPrices.get("wom:iron_greataxe"), neth = l.perfPrices.get("wom:netherite_greataxe");
         Integer hammer = l.perfPrices.get("paladins:netherite_great_hammer"), spear = l.perfPrices.get("archers:netherite_spear");
         ShopLoader.Price ironP = l.prices.get("wom:iron_greataxe"), nethP = l.prices.get("wom:netherite_greataxe");
-        SelfTest.check("3.94.16 GP-4 in the shops (3.95.0: all half of these): Weapons of Miracles iron greataxe 178,250 (35,650 ×5) · netherite greataxe 500,000 (100,000 ×5, premium floor) · "
+        // 4.9.6 (사용자 12-12 21:34 값 제안표 가): 철 대검은 공식 값 (35,650 ×5) 대신 정한 값 15,000 G 에 판다 (고유 스킬이 없는 철 등급 — blacksmith_special 의 "exact")
+        SelfTest.check("3.94.16 GP-4 in the shops (3.95.0: all half of these): Weapons of Miracles iron greataxe by the formula 35,650 (4.9.6: sold at the decided 15,000) · netherite greataxe 500,000 (100,000 ×5, premium floor) · "
                         + "Paladins netherite great hammer 100,000 · Archers netherite spear 53,100",
                 Test395.scaled(iron, 35650) && Test395.scaled(neth, 100000) && Test395.scaled(hammer, 100000) && Test395.scaled(spear, 53100)
-                        && ironP != null && Test395.scaled(ironP.price, 178250) && nethP != null && Test395.scaled(nethP.price, 500000),
+                        && ironP != null && ironP.price == 15000 && nethP != null && Test395.scaled(nethP.price, 500000),
                 iron + " " + neth + " " + hammer + " " + spear + " · final " + (ironP == null ? "-" : ironP.price) + " " + (nethP == null ? "-" : nethP.price));
     }
 }
