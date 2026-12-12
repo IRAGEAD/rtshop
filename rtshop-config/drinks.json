@@ -1,0 +1,27 @@
+{
+  "_help": "Kaleidoscope Tavern 칵테일 조정 (RT Shop 3.94.12). cocktailSeconds: 이름 있는 칵테일의 효과 시간(초) — 바꾸면 서버를 다시 켤 때 적용. mixedMaxSeconds · mixedBonus: 섞어 만든 칵테일의 효과마다 최대 시간(초) · 술을 합칠 때의 덤(모드 기본 1.2). longReachBlock · longReachAttack: 에메랄드의 손 거리 · 공격 거리 덤. bloodyMaryFraction · bloodyMaryMax: 처치 회복(잡은 몹 최대 체력의 비율 · 한 번에 최대). shriekMaxDamage: 비명 공격 한 번의 최대 피해.",
+  "version": 1,
+  "enabled": true,
+  "cocktailSeconds": {
+    "kaleidoscope_tavern:white_lady": 600,
+    "kaleidoscope_tavern:emerald": 450,
+    "kaleidoscope_tavern:mojito": 300,
+    "kaleidoscope_tavern:bloody_mary": 300,
+    "kaleidoscope_tavern:allium_garden": 300,
+    "kaleidoscope_tavern:grasshopper": 150,
+    "kaleidoscope_tavern:brass_heart": 50,
+    "kaleidoscope_tavern:depth_charge": 50
+  },
+  "mixedMaxSeconds": 300,
+  "mixedBonus": 1.0,
+  "longReachBlock": 2.0,
+  "longReachAttack": 1.0,
+  "bloodyMaryFraction": 0.1,
+  "bloodyMaryMax": 4.0,
+  "stealthBossesIgnore": true,
+  "shriekMaxDamage": 20.0,
+  "shriekSparesPlayersAndNpcs": true,
+  "ardentHeatRespectsLand": true,
+  "zenithBlockedInArenas": true,
+  "upsideDownKeepsNames": true
+}

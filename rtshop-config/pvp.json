@@ -1,0 +1,29 @@
+{
+  "_설명": [
+    "PvP 켜기/끄기: 플레이어는 /pvp (또는 조작 설정의 'PvP 켜기/끄기' 키)로 자기 PvP 를 켜고 끕니다. 둘 다 켜고 있어야 서로 피해가 들어갑니다.",
+    "마을(성 영역)과 안전 구역(safe: true)에서는 아무도 PvP 를 할 수 없습니다. 그 밖에서는 PvP 가능 구역 안에서만 켤 수 있습니다.",
+    "outside: true(기본, 3.84) 면 마을 밖 어디서나 PvP 를 켤 수 있습니다 — 둘 다 켜야 서로 피해가 들어갑니다. false 면 PvP 가능 구역 안에서만. 게임 안에서는 /rtshop pvp outside on|off",
+    "zones: PvP 가능 구역(safe: false)·안전 구역(safe: true). 게임 안에서 /rtshop pvp pos1, pos2, zone add <이름> [safe] 로 만듭니다.",
+    "combatSeconds: PvP 로 때리거나 맞은 뒤 이 시간 동안은 PvP 를 끌 수 없습니다 · switchSeconds: 켜고 끄기 사이 최소 간격",
+    "petGuard: 남의 펫은 때리는 사람과 주인이 둘 다 PvP 를 켰을 때만 맞고, 그때도 죽지 않고 petDownSeconds 초 동안 빈사 상태(움직이지 못하고 더 맞지 않음)가 됩니다 (3.86)",
+    "ownPetSafe (3.94.20): 내 공격(칼 · 활 · 주문 · 기술 · 내 펫의 공격)에 내 펫 · 말 · 탈것이 다치지 않습니다. 교배로 얻은 소 · 돼지 같은 가축은 그대로 잡을 수 있습니다.",
+    "balance (3.90.3): 플레이어끼리의 피해만 따로 맞춥니다 (몹에게 주는 피해는 그대로). balanceGapExponent: 무기 힘의 배수(철 검 = balanceReferenceAttack 6 기준)에서 이 지수만큼만 인정 (0.5 → 최상급 +11 무기가 철 검의 약 2배, 1 = 압축 없음) · balanceDamageScale: PvP 피해 전체 배율 (0.7 = 70%) · balanceHitCapPct: 한 번의 피해가 맞는 사람 최대 체력의 이 % 를 넘지 않음 (0 = 상한 없음). 근접 · 화살 · 주문 · 기술 모두."
+  ],
+  "version": 4,
+  "enabled": true,
+  "outside": true,
+  "castleSafe": true,
+  "manageServerPvp": true,
+  "combatSeconds": 10,
+  "switchSeconds": 2,
+  "announceArea": true,
+  "petGuard": true,
+  "petDownSeconds": 60,
+  "ownPetSafe": true,
+  "balance": true,
+  "balanceGapExponent": 0.5,
+  "balanceReferenceAttack": 6.0,
+  "balanceDamageScale": 0.7,
+  "balanceHitCapPct": 50.0,
+  "zones": []
+}

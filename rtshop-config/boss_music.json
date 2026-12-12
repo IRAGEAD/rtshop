@@ -1,0 +1,24 @@
+{
+  "_설명": "보스·레이드 음악. tracks: 보스 ID → 곡 이름 ('*' = 따로 정하지 않은 모든 보스, '' = 음악 없음). raid: 레이드 구역에서 보스가 깨어 있는 동안의 곡. 곡 이름 x 는 소리 rtshop:music.x (모드 파일 안의 assets/rtshop/sounds/music/x.ogg) 를 가리킨다. 그 소리가 없으면 틀지 않는다. range: 이 거리 안의 보스와 싸우는 동안 흐른다. fadeSeconds: 잦아드는 시간. muteOtherBossMusic: 우리 곡이 흐르는 동안 다른 모드의 보스 음악을 막는다. 고친 뒤 /rtshop reload. 미리 듣기: /rtshop music play <곡 이름>, 멈추기: /rtshop music stop. 3.88: 1장의 엔더 드래곤은 phases 의 세 곡 (dragon_1 · dragon_2 · dragon_3).",
+  "enabled": true,
+  "range": 48,
+  "fadeSeconds": 2.5,
+  "muteOtherBossMusic": true,
+  "raid": "raid",
+  "tracks": {
+    "*": "boss"
+  },
+  "_phases": "phases: 보스 ID → 단계마다의 곡 [1단계, 2단계, 3단계 …] (있으면 tracks 대신). 단계는 체력으로 나눈다: phaseHealth 의 비율 이하로 떨어질 때마다 다음 단계 (한 번 넘어간 단계는 체력이 다시 차도 그대로). dragonRange: 엔드에서 용이 이 거리 안에 살아 있으면 때리지 않아도 곡이 흐른다.",
+  "phases": {
+    "minecraft:ender_dragon": [
+      "dragon_1",
+      "dragon_2",
+      "dragon_3"
+    ]
+  },
+  "phaseHealth": [
+    0.6666666666666666,
+    0.3333333333333333
+  ],
+  "dragonRange": 160
+}

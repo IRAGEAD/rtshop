@@ -1,0 +1,12 @@
+6938-[14:07:14] [Render thread/INFO]: Loaded 27 flute songs
+6939-[14:07:14] [Render thread/INFO]: Successfully loaded millstone bindable data
+6940-[14:07:14] [Render thread/WARN]: Not all defined tags for registry ResourceKey[minecraft:root / minecraft:worldgen/biome] are present in data pack: idas:has_structure/bopmahogany_biomes, idas:has_structure/bopredwood_biomes, idas:has_structure/bygmahogany_biomes, idas:has_structure/bygredwood_biomes
+6941:[14:07:14] [Render thread/ERROR]: Injection error: LVT in net/minecraft/world/entity/npc/VillagerTrades$EmeraldsForVillagerTypeItem::m_213663_(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/util/RandomSource;)Lnet/minecraft/world/item/trading/MerchantOffer; has incompatible changes at opcode 34 in callback fabric-object-builder-v1.mixins.json:TradeOffersTypeAwareBuyForOneEmeraldFactoryMixin->@Inject::failOnNullItem(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/util/RandomSource;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;Lnet/minecraft/world/item/ItemStac
+6942- Expected: [Lnet/minecraft/world/item/ItemStack;]
+6943-    Found: [Lnet/minecraft/world/item/Item;]
+6944-Available: [Lnet/minecraft/world/item/Item;, Lnet/minecraft/world/item/ItemStack;]
+6945-[14:07:14] [Render thread/INFO]: Applied 18 data villager trades
+6946-[14:07:14] [Render thread/INFO]: Finished additional setup in 0 ms
+6947-[14:07:14] [Render thread/INFO]: [bclib] Updating Pickers for BCLib - Nether BiomeSource (51aa9b88)
+6948-[14:07:14] [Render thread/INFO]: [bclib] [BiomeSourceCompat] Combined possible biomes for BCLib - Nether BiomeSource (51aa9b88): owned=28, external=0, combined=28
+6949-[14:07:14] [Render thread/INFO]: [bclib] Updating Pickers for BCLib - The End  BiomeSource (613c5ed1)

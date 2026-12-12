@@ -1,0 +1,19 @@
+== mixin problems in the whole pack (server · client)
+--- server/server.log
+[14:04:04] [Server thread/INFO] [co.rt.RtShop/]: [rtshop-audit] server: loading every mixin target to find broken injections
+[14:04:04] [Server thread/INFO] [co.rt.RtShop/]: [rtshop-audit] server: 198 mixin configs (transformer org.spongepowered.asm.mixin.transformer.MixinTransformer)
+[14:04:04] [Server thread/WARN] [co.rt.RtShop/]: [rtshop-audit] server: BROKEN com.p1nero.invincible.client.InputManager (mixin configs: efn.mixins.json): org.spongepowered.asm.mixin.transformer.throwables.MixinTransformerError: An unexpected critical error was encountered
+[14:04:04] [Server thread/WARN] [co.rt.RtShop/]: [rtshop-audit] server:   caused by org.spongepowered.asm.mixin.throwables.ClassMetadataNotFoundException: net.minecraft.client.Minecraft
+[14:04:04] [Server thread/WARN] [co.rt.RtShop/]: [rtshop-audit] server: BROKEN yesman.epicfight.client.renderer.patched.layer.PatchedItemInHandLayer (mixin configs: efn.mixins.json): org.spongepowered.asm.mixin.transformer.throwables.MixinTransformerError: An unexpected critical error was encountered
+[14:04:04] [Server thread/WARN] [co.rt.RtShop/]: [rtshop-audit] server:   caused by org.spongepowered.asm.mixin.throwables.ClassMetadataNotFoundException: com.mojang.blaze3d.vertex.PoseStack
+[14:04:04] [Server thread/INFO] [co.rt.RtShop/]: [rtshop-audit] server: 764 targets, 2 broken, 0 not in this game (other side or a mod that is not here)
+[14:04:04] [Server thread/INFO] [co.rt.RtShop/]: [rtshop-audit] server: done in 90 ms
+- load-time injection errors:
+[13:59:32] [main/ERROR] [mixin/]: Injection error: LVT in net/minecraft/world/entity/npc/VillagerTrades$EmeraldsForVillagerTypeItem::m_213663_(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/util/RandomSource;)Lnet/minecraft/world/item/trading/MerchantOffer; has incompatible changes at opcode 34 in callback fabric-object-builder-v1.mixins.json:TradeOffersTypeAwareBuyForOneEmeraldFactoryMixin->@Inject::failOnNullIte
+--- client/logs/latest.log
+[14:25:42] [Render thread/INFO]: [rtshop-audit] client: loading every mixin target to find broken injections
+[14:25:42] [Render thread/INFO]: [rtshop-audit] client: 220 mixin configs (transformer org.spongepowered.asm.mixin.transformer.MixinTransformer)
+[14:25:42] [Render thread/INFO]: [rtshop-audit] client: 1238 targets, 0 broken, 0 not in this game (other side or a mod that is not here)
+[14:25:42] [Render thread/INFO]: [rtshop-audit] client: done in 705 ms
+- load-time injection errors:
+[14:07:14] [Render thread/ERROR]: Injection error: LVT in net/minecraft/world/entity/npc/VillagerTrades$EmeraldsForVillagerTypeItem::m_213663_(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/util/RandomSource;)Lnet/minecraft/world/item/trading/MerchantOffer; has incompatible changes at opcode 34 in callback fabric-object-builder-v1.mixins.json:TradeOffersTypeAwareBuyForOneEmeraldFactoryMixin->@Inject::failOnNullIte

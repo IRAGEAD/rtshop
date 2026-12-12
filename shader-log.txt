@@ -1,0 +1,112 @@
+===== client/logs/shadertest-photon.log
+30:[14:26:27] [main/INFO]: Found mod file Cinematic Interaction-Forge-1.20.1-0.18.30.jar of type MOD with provider {mods folder locator at /home/runner/work/rtshop/rtshop/client/mods}
+31:[14:26:27] [main/INFO]: Found mod file cinematic-cookery-0.3.0-forge1.20.1.jar of type MOD with provider {mods folder locator at /home/runner/work/rtshop/rtshop/client/mods}
+32:[14:26:27] [main/INFO]: Found mod file cinematic_respawn-1.20.1-forge-1.5.0.jar of type MOD with provider {mods folder locator at /home/runner/work/rtshop/rtshop/client/mods}
+33:[14:26:27] [main/INFO]: Found mod file cinematiccataclysm-1.0.1-1.20.1.jar of type MOD with provider {mods folder locator at /home/runner/work/rtshop/rtshop/client/mods}
+236:[14:26:29] [main/WARN]: cinematiccataclysm-1.0.1-1.20.1.jar contains an invalid 'accessTransformers' TOML entry. Should be e.g. accessTransformers = ["META-INF/accesstransformer.cfg", "META-INF/extra_at.cfg"] or accessTransformers = [] for no ATs. Falling back to default.
+1338:[14:27:28] [Render thread/INFO]: [rtshop] 별빛 수정 구체를 Cinematic Interactions 장면으로 등록했습니다.
+1587:[14:27:33] [Render thread/INFO]: Using shaderpack: photon_v1.4.zip
+1679:[14:27:36] [Worker-ResourceReload-0/WARN]: Unable to load model: 'cinematiccataclysm:debug_stick#inventory' referenced from: cinematiccataclysm:debug_stick#inventory: java.io.FileNotFoundException: cinematiccataclysm:models/item/debug_stick.json
+2198:[14:28:25] [Render thread/INFO]: Key bindings sharing a key with another control: [key.fantasy.descend with [key.horsingaround.freelook (horsingaround), keybindings.spell_engine.bypass_spell_hotbar (spell_engine), key.jei.nextSearch (jei), key.jei.previousSearch (jei), key.jei.cheatItemStackToInventory (jei), key.jei.cheatOneItemToInventory (jei), key.epicfight.dodge (epicfight), key.cinemati
+2202:[14:28:31] [Render thread/INFO]: [rtshop-clienttest] closing com.bonfyre.fantasy.client.gui.KeyClashScreen
+2209:[14:28:33] [Render thread/INFO]: [rtshop-clienttest] opening the test world from the title screen
+3056:[14:28:41] [Render thread/ERROR]: Integrated API Error: Couldn't parse spawner mob list idas:dread_citadel
+3057:java.lang.Exception: Error: iceandfire:dread_lich is not a valid entity ID!
+3102:[14:28:41] [Render thread/ERROR]: Integrated API Error: Couldn't parse spawner mob list idas:archmages_tower
+3103:java.lang.Exception: Error: ars_nouveau:wilden_hunter is not a valid entity ID!
+3177:[14:28:41] [Render thread/ERROR]: Injection error: LVT in net/minecraft/world/entity/npc/VillagerTrades$EmeraldsForVillagerTypeItem::m_213663_(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/util/RandomSource;)Lnet/minecraft/world/item/trading/MerchantOffer; has incompatible changes at opcode 34 in callback fabric-object-builder-v1.mixins.json:TradeOffersTypeAwareBuyForOneEmeraldFactoryMixi
+3594:[14:29:04] [Render thread/WARN]: Mod(s) [diegesis, cinematic_cookery] are modifying Embeddium class me.jellysquid.mods.sodium.client.world.WorldSlice, which may cause instability.
+3849:[14:30:38] [Render thread/INFO]: [rtshop-clienttest] shader state: on photon_v1.4.zip
+3850:[14:30:38] [Render thread/INFO]: [rtshop-clienttest] PASS  the shader pack is on for these pictures (Oculus with the pack's photon)  [on photon_v1.4.zip]
+3851:[14:30:49] [Render thread/INFO]: [rtshop-clienttest] PASS  with the shader on, the enhance anvil's runes and gem light up when someone stands near it, and the glow is really drawn  [1.0 drawn=11]
+3852:[14:30:49] [Render thread/INFO]: [rtshop-clienttest] PASS  3.75 with the shader on, the anvil glow is one see-through layer only (the opaque self-glowing layer that popped and bled is not drawn)  [sh=11 add=0]
+3854:[14:31:18] [Render thread/INFO]: [rtshop-clienttest] PASS  with the shader on, the trace to look at is listed on the screen side  [1]
+3857:[14:31:28] [Render thread/INFO]: [rtshop-clienttest] PASS  with the shader on, the orb on its pedestal is drawn (orb, rim glow and rings) with the extra glowing layer the shader needs  [6 core=6]
+3858:[14:31:31] [Render thread/INFO]: [rtshop-clienttest] altar scene after the click: INTRO
+3859:[14:31:35] [Render thread/INFO]: [rtshop-clienttest] altar scene: INTRO
+3860:[14:31:38] [Render thread/INFO]: [rtshop-clienttest] altar scene: ACTIVE
+3861:[14:31:38] [Render thread/INFO]: [rtshop-clienttest] altar scene: ACTIVE
+3862:[14:31:38] [Render thread/INFO]: [rtshop-clienttest] altar scene: ACTIVE
+3863:[14:31:39] [Render thread/INFO]: [rtshop-clienttest] altar scene: ACTIVE
+3864:[14:31:39] [Render thread/INFO]: [rtshop-clienttest] altar scene: ACTIVE
+3865:[14:31:39] [Render thread/INFO]: [rtshop-clienttest] altar scene: ACTIVE
+3866:[14:31:40] [Render thread/INFO]: [rtshop-clienttest] altar scene: ACTIVE
+3867:[14:31:40] [Render thread/INFO]: [rtshop-clienttest] PASS  with the shader on, the rune altar scene draws the orb with its glow kept close around it  [ACTIVE rim=0.1802136158155742]
+3868:[14:31:46] [Render thread/INFO]: [rtshop-clienttest] portraits with the shader on: pig=ok zombie=ok skeleton=ok creeper=ok spider=ok enderman=ok ravager=ok wither=ok firefly=big hydrogen_jellyfish=ok naga=big flying_pig=big jungle_skeleton=ok skull=ok chesed=ok chesed_monolith=ok  | pig pixels 2708
+3869:[14:31:46] [Render thread/INFO]: [rtshop-clienttest] PASS  3.79 with the shader on, codex and bounty portraits are mobs, not spawn eggs (measured off-screen, or drawn the old way if that comes out blank)  [old 0 | pig=ok zombie=ok skeleton=ok creeper=ok spider=ok enderman=ok ravager=ok wither=ok firefly=big hydrogen_jellyfish=ok naga=big flying_pig=big jungle_skeleton=ok skull=ok chesed=ok ch
+3870:[14:31:46] [Render thread/INFO]: [rtshop-clienttest] PASS  3.79 with the shader on, the zombie, skeleton, creeper, spider, enderman and ravager portraits are drawn and measured (their own model, not Epic Fight's)  [6/6 | pig pixels 2708]
+3881:[14:32:02] [Render thread/INFO]: [rtshop-clienttest] PASS  3.90.1 with the shader on, the Ember Stone leaderboard draws its glow in the see-through stage only (the self-lit way painted the whole face black), with its names  [placed=true shader-way=11 eyes-way=0 rows=5 title=이번 주 · 총 수익]
+3882:[14:32:21] [Render thread/INFO]: [rtshop-clienttest] flash watch photon_old_marker base 0% max 0% frames 0 worst#-1
+3884:[14:32:36] [Render thread/INFO]: [rtshop-clienttest] flash watch photon_marker_snap base 0% max 0% frames 1 worst#0
+3885:[14:32:38] [Render thread/INFO]: [rtshop-clienttest] PASS  (info) 3.96.0 SH-2 photon: the old way (a zero-eye marker as camera) — what the frame watch sees inside a closed room  [photon_old_marker base 0% max 0% frames 0 worst#-1 · eye fields verified f_90562_/f_90563_ = 1.62]
+3886:[14:32:38] [Render thread/INFO]: [rtshop-clienttest] PASS  3.96.0 SH-2 photon: switching the camera to another entity keeps its height (the eye-height catch-up is skipped), so no sky frame shows through the ceiling  [photon_marker_snap base 0% max 0% frames 1 worst#0 · old 0% · verified f_90562_/f_90563_ = 1.62 · snaps 2]
+3887:[14:32:43] [Render thread/INFO]: [rtshop-clienttest] flash watch photon_talkcam base 0% max 0% frames 2 worst#-1
+3888:[14:32:45] [Render thread/INFO]: [rtshop-clienttest] PASS  3.96.0 SH-1 photon: the talk camera turns to the villager in a low room without a sky frame (eye height kept, eased in)  [cam=true · photon_talkcam base 0% max 0% frames 2 worst#-1 · at (13.35, 111.70000000476837, 22.4)]
+3889:[14:32:46] [Render thread/INFO]: [rtshop-clienttest] PASS  (info) 4.9.6 photon: during the talk camera, the share of the screen whose alpha (opacity) was not full before RT Shop fills it  [99.7% (the shader leaves it empty where nothing is drawn)]
+3890:[14:32:46] [Render thread/INFO]: [rtshop-clienttest] PASS  4.9.6 photon: during the talk camera every frame ends with the whole screen opaque (alpha filled) and the fill does not change any colour  [after 0.0 · colours same true · fills 172]
+3891:[14:32:49] [Render thread/INFO]: [rtshop-clienttest] flash watch photon_talkcam_back base 0% max 0% frames 3 worst#2
+3892:[14:32:50] [Render thread/INFO]: [rtshop-clienttest] PASS  3.96.0 SH-1 photon: closing the talk eases the camera back to the player's eyes without a sky frame  [back=true returns=1 · photon_talkcam_back base 0% max 0% frames 3 worst#2]
+3893:[14:32:51] [Render thread/INFO]: [rtshop-clienttest] PASS  4.9.4 photon: right-clicking a master fisherman on the game side does not build trades there (no crash like Nico in modpack 18)  [entity=true empty=true blocked 2]
+3894:[14:32:55] [Render thread/INFO]: [rtshop-clienttest] PASS  (info) 4.9.4 photon: talk camera on before the window opens  [cam=true]
+3895:[14:32:58] [Render thread/INFO]: [rtshop-clienttest] PASS  4.9.4 photon: the talk camera stays while the NPC's window (shop · bank · job …) is open after the talk  [active=true camera=CamMarker returns=0]
+3896:[14:33:01] [Render thread/INFO]: [rtshop-clienttest] flash watch photon_window_back base 0% max 0% frames 3 worst#1
+3897:[14:33:02] [Render thread/INFO]: [rtshop-clienttest] PASS  4.9.4 photon: closing the window brings the camera back to the player's eyes without a sky frame  [back=true · photon_window_back base 0% max 0% frames 3 worst#1]
+3899:[14:33:05] [Render thread/INFO]: [rtshop-clienttest] PASS  4.9.4 photon: if something else moves the talk camera away, it turns off (portrait instead) and stays off for this interaction  [was=true stopped=true again=false denied=78 · denied (camera was moved or buried earlier in this interaction)]
+3900:[14:33:09] [Render thread/INFO]: [rtshop-clienttest] PASS  4.9.4 photon: after the interaction ends (no window for a second) the camera may be used again  [denied=-1]
+3901:[14:33:12] [Render thread/INFO]: [rtshop-clienttest] flash watch photon_glass base 0% max 0% frames 2 worst#0
+3902:[14:33:12] [Render thread/INFO]: [rtshop-clienttest] PASS  4.9.4 photon: with glass right in front of the NPC's face (a bank counter) the talk uses no camera, so nothing is buried in a block  [noCam=true active=false · too close to the face (0.90) · photon_glass base 0% max 0% frames 2 worst#0]
+3903:[14:33:12] [Render thread/INFO]: [rtshop-clienttest] PASS  4.9.4 photon: the talk camera's path counts glass as a wall (it never goes through or into a pane), while the open air beside it is clear  [through glass=false beside=true]
+3904:[14:33:15] [Render thread/INFO]: [rtshop-clienttest] PASS  3.96.0 FB-1 photon: a scene where several people speak is shown as comic panels (one person a panel, the speaker brighter), not the talk camera  [panels=true portraits drawn 6 · cast 에르윈,아델,브람,me]
+3905:[14:33:17] [Render thread/INFO]: [rtshop-clienttest] PASS  3.96.0 FB-1 photon: a report from afar shows the speaker's front portrait above the box (no camera)  [portrait=true drawn 3]
+3906:[14:33:23] [Render thread/INFO]: [rtshop-clienttest] flash watch photon_bosscam base 0% max 0% frames 5 worst#0
+3907:[14:33:26] [Render thread/INFO]: [rtshop-clienttest] PASS  3.96.0 SH-2 photon: the boss intro camera starts and ends in a low room without a sky frame  [photon_bosscam base 0% max 0% frames 5 worst#0]
+3908:[14:33:33] [Render thread/INFO]: [rtshop-clienttest] flash watch photon_craft base 0% max 0% frames 4 worst#-1
+3909:[14:33:35] [Render thread/INFO]: [rtshop-clienttest] crafting table scene: no screen · camera net.minecraft.client.player.LocalPlayer
+3910:[14:33:35] [Render thread/INFO]: [rtshop-clienttest] PASS  3.96.0 SH-2 photon: right-clicking a crafting table in a low room shows no sky frame (the block scene camera of the pack, if any)  [photon_craft base 0% max 0% frames 4 worst#-1 · no screen · camera net.minecraft.client.player.LocalPlayer]
+3911:[14:33:37] [Render thread/INFO]: [rtshop-clienttest] flash watch photon_craft_back base 0% max 0% frames 3 worst#-1
+3912:[14:33:39] [Render thread/INFO]: [rtshop-clienttest] PASS  3.96.0 SH-2 photon: leaving the crafting table shows no sky frame  [photon_craft_back base 0% max 0% frames 3 worst#-1 · camera player]
+3913:[14:33:44] [Render thread/INFO]: [rtshop-clienttest] PASS  3.94.6 SG-1 no RT Shop event handler or packet task threw during the whole screen test (the safety net caught nothing)  [[]]
+3914:[14:33:44] [Render thread/INFO]: [rtshop-clienttest] PASS  3.94.8 DC-7 every RT Shop packet sent during the screen test stays under 75% of the vanilla size limits (1 MiB to the client, 32 KiB to the server)  [S2C StoryPacket=200983, S2C EnhancePacket=1742, S2C MagicPacket=1435, S2C ItemStatsPacket=690, S2C JobSyncPacket=386, S2C QuestHudPacket=179, S2C NoticePacket=65, C2S UiCommandPacket=23,
+3915:[14:33:44] [Render thread/INFO]: [rtshop-clienttest] RESULT: ALL PASS (30 checks)
+4221:		10: ASM: class dev.dyslexic.cinematic.client.CinematicClient$Events onLogout(Lnet/minecraftforge/client/event/ClientPlayerNetworkEvent$LoggingOut;)V
+----- exceptions
+238:[14:26:33] [main/ERROR]: Mixin config betternether.mixins.common.json does not specify "minVersion" property
+239:[14:26:33] [main/ERROR]: Mixin config betternether.mixins.client.json does not specify "minVersion" property
+240:[14:26:33] [main/ERROR]: Mixin config extralib.mixins.json does not specify "minVersion" property
+241:[14:26:33] [main/ERROR]: Mixin config cwb.mixins.json does not specify "minVersion" property
+242:[14:26:33] [main/ERROR]: Mixin config fabric-data-attachment-api-v1.mixins.json does not specify "minVersion" property
+243:[14:26:33] [main/ERROR]: Mixin config fabric-data-attachment-api-v1.client.mixins.json does not specify "minVersion" property
+244:[14:26:33] [main/ERROR]: Mixin config extraquests.mixins.json does not specify "minVersion" property
+245:[14:26:34] [main/ERROR]: Mixin config yacl.mixins.json does not specify "minVersion" property
+380:[14:26:39] [main/ERROR]: accessories-common.mixins.json:ContainerMixin: Interface mixin contains a non-public method! Found extendHasAnyMatching(Ljava/util/function/Predicate;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V in accessories-common.mixins.json:ContainerMixi
+381:org.spongepowered.asm.mixin.transformer.throwables.InvalidInterfaceMixinException: Interface mixin contains a non-public method! Found extendHasAnyMatching(Ljava/util/function/Predicate;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V in accessories-common.mixins.json:Co
+451:[14:26:51] [Render thread/ERROR]: Failed to verify authentication
+452:com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+453:	at com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:56) ~[authlib-4.0.43.jar%2399!/:?]
+475:Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+487:[14:26:51] [Render thread/ERROR]: Mod mixin into Embeddium internals detected. This instance is now tainted. The Embeddium team does not provide any guarantee of support for issues encountered while such mods are installed.
+690:[14:27:02] [modloading-worker-0/INFO]: Loaded 1/1 KubeJS startup scripts in 1.193 s with 0 errors and 0 warnings
+693:[14:27:02] [modloading-worker-0/INFO]: Loaded 1/1 KubeJS client scripts in 0.098 s with 0 errors and 0 warnings
+703:[14:27:02] [modloading-worker-0/INFO]: Registering S2C receiver with id kubejs:display_server_errors
+704:[14:27:02] [modloading-worker-0/INFO]: Registering S2C receiver with id kubejs:display_client_errors
+988:[14:27:13] [pool-8-thread-1/ERROR]: fromAnimatedImage - Palette mask cataclysm:item/music_disc_maledictus needs to be at least as large as the target image amendments:block/music_discs/music_disc_mask and have the same frame count. You must alter the mask's 16x16 to match the texture size's 16x2
+1067:[14:27:17] [Worker-ResourceReload-0/ERROR]: Failed to load model mowziesmobs:models/block/black_pink_grottol.json
+1068:com.google.gson.JsonParseException: for LLibrary bug not putting particle into textures set is not valid resource location
+1087:[14:27:17] [Worker-ResourceReload-2/INFO]: [software.bernie.geckolib.core.molang.MolangParser:parseSymbolsMolang:285]: java.lang.IndexOutOfBoundsException: Index -1 out of bounds for length 0
+1118:[14:27:17] [Worker-ResourceReload-2/ERROR]: Unable to parse animation: melee_3
+1119:[14:27:17] [Worker-ResourceReload-2/INFO]: [software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter:deserialize:43]: software.bernie.geckolib.core.molang.MolangException: Couldn't parse '0-' expression!
+1142:[14:27:18] [Worker-ResourceReload-0/ERROR]: Failed to load model mowziesmobs:models/block/diamond_grottol.json
+1143:com.google.gson.JsonParseException: for LLibrary bug not putting particle into textures set is not valid resource location
+1164:[14:27:23] [Worker-ResourceReload-0/WARN]: Unable to load model: 'betternether:block/basalt_slab_bottom' referenced from: betternether:basalt_slab#type=top,waterlogged=true: java.io.FileNotFoundException: betternether:models/block/basalt_slab_bottom.json
+1165:[14:27:23] [Worker-ResourceReload-0/WARN]: Unable to load model: 'betternether:block/basalt_slab_top' referenced from: betternether:basalt_slab#type=top,waterlogged=true: java.io.FileNotFoundException: betternether:models/block/basalt_slab_top.json
+1166:[14:27:23] [Worker-ResourceReload-0/WARN]: Unable to load model: 'betternether:block/basalt_slab_double' referenced from: betternether:basalt_slab#type=top,waterlogged=true: java.io.FileNotFoundException: betternether:models/block/basalt_slab_double.json
+1167:[14:27:23] [Worker-ResourceReload-0/WARN]: Unable to load model: 'minecraft:block/chest_right' referenced from: betternether:mushroom_fir_trimmed_chest#facing=north,type=single,waterlogged=true: java.io.FileNotFoundException: minecraft:models/block/chest_right.json
+1168:[14:27:23] [Worker-ResourceReload-0/WARN]: Unable to load model: 'minecraft:block/chest_left' referenced from: betternether:mushroom_fir_trimmed_chest#facing=north,type=single,waterlogged=true: java.io.FileNotFoundException: minecraft:models/block/chest_left.json
+1169:[14:27:23] [Worker-ResourceReload-0/WARN]: Exception loading blockstate definition: 'fdbosses:blockstates/no_entity_spawn_block.json' missing model for variant: 'fdbosses:no_entity_spawn_block#'
+1173:[14:27:24] [Worker-ResourceReload-0/WARN]: Exception loading blockstate definition: 'spelunkery:blockstates/bunny_ears.json' missing model for variant: 'spelunkery:bunny_ears#'
+1174:[14:27:24] [Worker-ResourceReload-0/WARN]: Exception loading blockstate definition: 'spelunkery:blockstates/true_crown.json' missing model for variant: 'spelunkery:true_crown#'
+1175:[14:27:25] [Worker-ResourceReload-2/ERROR]: Couldn't parse data file epic_fight_avalon:merlin_gg from epic_fight_avalon:item_skins/merlin_gg.json
+1176:com.google.gson.JsonParseException: java.io.EOFException: End of input at line 1 column 1 path $
+1191:Caused by: java.io.EOFException: End of input at line 1 column 1 path $
+1428:[14:27:30] [Worker-ResourceReload-1/WARN]: Java.awt.headless is false. This means Distant Horizons can't display error and info dialog windows.
+1434:[14:27:30] [Worker-ResourceReload-0/WARN]: Exception loading blockstate definition: 'fdlib:blockstates/test.json' missing model for variant: 'fdlib:test#'

@@ -1,0 +1,130 @@
+{
+  "_help": "3.95.0 (FB-1, 메모 25 \"보스에 대한 힌트가 더 필요\"): 이야기 보스의 공략 메모. 그 보스를 잡는 퀘스트의 대화 끝 · 의뢰서에 「공략」으로 보입니다. 엔티티 ID → {ko, en}. 수치는 3.94.21 ~ 3.94.23 의 보스 검토(BR-2 · BR-3)에서 잰 값과 그 모드의 확인된 규칙만 적었습니다. 고친 뒤 /rtshop reload.",
+  "version": 1,
+  "notes": {
+    "minecraft:wither": {
+      "ko": "체력이 ⅔ 넘게 남은 동안은 사람을 쫓지 않고 날아다니며 땅을 부숩니다 — 이때는 버티며 기다리세요. 돌진을 방패로 막으면 4초 동안 기절합니다 (근접의 기회). 큰 해골은 무기로 되받아치면 위더에게 돌아갑니다. 체력 ⅓ 아래(갑옷 상태)에서는 화살 · 주문이 절반만 들어가니 근접 무기도 챙기세요. 시듦은 해독제로 풉니다.",
+      "en": "While it still has over ⅔ of its health it flies around wrecking the ground instead of chasing you, so hold out and wait. Block its charge with a shield and it is stunned for 4 seconds, your chance to strike in close. Hit its big skulls back with a weapon and they fly back at it. Below ⅓ health (armored) it takes only half from arrows and spells, so bring a melee weapon too. An antidote cures withering."
+    },
+    "minecraft:ravager": {
+      "ko": "돌진과 물어뜯기가 아픕니다. 방패로 막으면 잠깐 멈췄다가 포효로 밀쳐 내니, 막은 뒤 한 걸음 물러섰다가 옆이나 뒤에서 때리세요. 함께 오는 변명자의 도끼가 더 아플 때가 있으니 먼저 정리하세요.",
+      "en": "Its charge and bite hurt. Block it with a shield and it stalls, then roars to knock you back, so step away after blocking and hit it from the side or behind. The vindicators that come with it can hurt more, so clear them first."
+    },
+    "bosses_of_mass_destruction:lich": {
+      "ko": "날아다니며 하늘에서 혜성을 떨어뜨리고, 푸른 화살을 다발로 쏘고, 밤의 날짐승을 부릅니다. 날짐승부터 정리하고, 혜성과 화살 다발은 멈추지 말고 옆으로 움직여 피하세요. 눈앞에서 사라지면 등 뒤를 보세요.",
+      "en": "It flies, calls comets down from the sky, fires blue bolts in volleys and summons night fliers. Clear the fliers first and keep moving sideways to dodge comets and volleys. If it vanishes in front of you, look behind you."
+    },
+    "minecraft:evoker": {
+      "ko": "땅에서 송곳니를 솟게 하고 벡스를 부릅니다. 벡스부터 정리하고, 송곳니 줄을 옆으로 피하며 거리를 좁히세요.",
+      "en": "It raises fangs from the ground and summons vexes. Clear the vexes first, then sidestep the lines of fangs and close in."
+    },
+    "ydtwo:twisted_warden": {
+      "ko": "맞은 직후의 무적 시간 없이 연달아 때립니다 — 붙어 서 있지 말고 치고 빠지세요. 화살 · 주문 같은 투사체는 줄여서 받으니 근접 무기가 낫습니다. 상대를 오래 놓치면 회복하니 멀리 달아나 숨지 마세요. 방어 10.",
+      "en": "It hits again and again without the usual pause after a hit, so don't stand next to it: strike and back off. It takes reduced damage from arrows and spells, so melee works better. It heals if it loses you for long, so don't run off and hide. Armor 10."
+    },
+    "minecraft:warden": {
+      "ko": "소리로 찾아옵니다. 멀리서는 방어구를 뚫는 음파를 쏘니 기둥 · 벽 뒤로 숨어 시야를 끊으세요. 웅크리면 소리를 덜 냅니다.",
+      "en": "It hunts by sound. From range it fires a sonic boom that ignores armor, so break line of sight behind pillars or walls. Sneaking makes less noise."
+    },
+    "minecraft:ender_dragon": {
+      "ko": "체력 50% · 25% 에서 단계가 바뀌며 방패가 서고, 흑요석 기둥의 수정이 모두 되살아납니다 — 단계가 바뀔 때마다 수정부터 다시 깨세요. 「종언의 신성」은 안전 구역 세 곳 밖에서 가장 아픕니다. 체력 25% 아래에서는 기술이 빨라집니다.",
+      "en": "At 50% and 25% health it changes phase, raises a shield and every crystal on the obsidian pillars comes back, so break the crystals again at each phase. Its ending blast hurts most outside the three safe zones. Below 25% health its skills come faster."
+    },
+    "mowziesmobs:ferrous_wroughtnaut": {
+      "ko": "도끼를 땅에 박아 넣었을 때 등 뒤에서만 맞습니다 — 내려찍기를 피한 뒤 뒤로 돌아가 때리세요. 앞에서는 거의 들어가지 않고, 맞으면 한 방이 큽니다.",
+      "en": "It can only be hurt from behind while its axe is stuck in the ground, so dodge the overhead slam and get round its back. Hits from the front barely land, and its blows are heavy."
+    },
+    "block_factorys_bosses:underworld_knight": {
+      "ko": "체력 75 · 50 · 25% 마다 단계가 바뀌고, 그 사이 몇몇 상태에서는 받는 피해가 크게 줄어듭니다. 들어가지 않는 것 같으면 잠깐 물러섰다가 다시 치세요. 방어 10 — 한 방이 센 무기가 낫습니다.",
+      "en": "It changes phase at 75, 50 and 25% health, and in some states between them it takes far less damage. If your hits stop landing, back off for a moment and try again. Armor 10, so heavy hitters work better."
+    },
+    "block_factorys_bosses:sandworm": {
+      "ko": "몸의 마디마다 따로 맞습니다. 방어 20 — 가벼운 무기는 거의 깎여 들어가니 한 방이 센 무기나 강화한 무기를 쓰세요.",
+      "en": "Each body segment takes hits separately. Armor 20, so light weapons do little; use heavy hitters or enhanced weapons."
+    },
+    "block_factorys_bosses:yeti": {
+      "ko": "연타는 맞은 직후의 무적 시간을 무시합니다 — 연타가 시작되면 굴러서 빠지세요. 체력 50% · 20% 에서 격노합니다.",
+      "en": "Its flurry ignores the usual pause after a hit, so roll out as soon as it starts. It enrages at 50% and 20% health."
+    },
+    "mowziesmobs:frostmaw": {
+      "ko": "잠들어 있으면 회복합니다 — 깨운 뒤에는 쉬지 말고 몰아치세요. 얼음 숨결과 내려찍기를 피하세요.",
+      "en": "It heals while asleep, so once it's awake keep up the pressure. Dodge its ice breath and slams."
+    },
+    "mowziesmobs:sculptor": {
+      "ko": "싸움에서 떨어져 있으면 회복합니다 — 쉬지 말고 붙어서 몰아치세요.",
+      "en": "It heals when left alone, so stay on it and keep up the pressure."
+    },
+    "block_factorys_bosses:infernal_dragon": {
+      "ko": "방어 25 — 검 · 단검처럼 한 방이 약한 무기는 피해의 80% 가 깎입니다. 대검 · 도끼처럼 한 방이 센 무기나 강화한 무기를 쓰세요.",
+      "en": "Armor 25: light weapons like swords and daggers lose 80% of their damage. Use heavy hitters like greatswords and axes, or enhanced weapons."
+    },
+    "mowziesmobs:umvuthi": {
+      "ko": "가면을 쓴 무리가 태양조를 치유합니다 — 치유하는 전사부터 쓰러뜨리세요.",
+      "en": "Its masked followers heal it, so take down the healers first."
+    },
+    "fdbosses:chesed": {
+      "ko": "직접 때려서 잡는 보스가 아닙니다 — 장치를 푸는 싸움이고, 함께 있던 사람 모두 처치로 칩니다.",
+      "en": "Not a boss you beat by hitting it: it's a puzzle fight, and everyone present gets the kill."
+    },
+    "fdbosses:malkuth": {
+      "ko": "직접 때려서 잡는 보스가 아닙니다 — 장치를 푸는 싸움이고, 함께 있던 사람 모두 처치로 칩니다.",
+      "en": "Not a boss you beat by hitting it: it's a puzzle fight, and everyone present gets the kill."
+    },
+    "fdbosses:geburah": {
+      "ko": "직접 때려서 잡는 보스가 아닙니다 — 장치를 푸는 싸움이고, 함께 있던 사람 모두 처치로 칩니다.",
+      "en": "Not a boss you beat by hitting it: it's a puzzle fight, and everyone present gets the kill."
+    },
+    "aquamirae:maze_mother": {
+      "ko": "물속에서 싸웁니다 — 수중 호흡 물약이나 거북 등딱지를 챙기세요. 방어 6.",
+      "en": "You fight under water, so bring water breathing potions or a turtle shell. Armor 6."
+    },
+    "block_factorys_bosses:kraken": {
+      "ko": "촉수(체력 50 · 방어 20)부터 끊고 본체를 치세요. 투사체는 따로 다루니 근접 · 한 방이 센 무기가 낫습니다.",
+      "en": "Cut the tentacles (50 health, armor 20 each) before going for the body. It treats projectiles differently, so melee and heavy hitters work better."
+    },
+    "aquamirae:captain_cornelia": {
+      "ko": "회복 기술을 두 번 씁니다 — 회복할 때 몰아쳐 끊으세요. 끌어당겨 휘두르는 공격이 있으니 거리를 조심하세요. 방어 16.",
+      "en": "She heals herself twice, so pile on damage when she does. She pulls you in and spins, so watch your distance. Armor 16."
+    },
+    "cataclysm:netherite_monstrosity": {
+      "ko": "한 번에 들어가는 피해에 상한(한 방 25 · 초당 20)이 있어 센 한 방보다 꾸준히 때리는 것이 낫습니다. 18칸보다 멀리서 한 공격은 받지 않습니다. 방어 12.",
+      "en": "Damage it takes is capped (25 a hit, 20 a second), so steady hits beat one big blow. It ignores attacks from more than 18 blocks away. Armor 12."
+    },
+    "cataclysm:ancient_remnant": {
+      "ko": "피해 상한(한 방 21 · 초당 14)이 있고, 14칸보다 멀리서 한 공격은 받지 않습니다. 붙어서 꾸준히 때리세요. 방어 12.",
+      "en": "Damage is capped (21 a hit, 14 a second) and it ignores attacks from more than 14 blocks away. Stay close and keep hitting. Armor 12."
+    },
+    "cataclysm:the_harbinger": {
+      "ko": "스스로 회복하고 흡혈합니다 — 멈추지 말고 몰아치세요. 35칸 안에서는 멀리서 쏴도 들어갑니다. 피해 상한 한 방 22 · 초당 14.",
+      "en": "It heals itself and drains life, so don't let up. Ranged attacks land from up to 35 blocks. Damage caps: 22 a hit, 14 a second."
+    },
+    "cataclysm:the_leviathan": {
+      "ko": "물 밖에서는 맞지 않습니다 — 물속에서 싸우세요 (수중 호흡 · 해양의 힘). 38칸 안에서는 멀리서도 들어갑니다. 피해 상한 한 방 20 · 초당 15.",
+      "en": "It can't be hurt out of the water, so fight it in the water (water breathing, Conduit Power). Attacks land from up to 38 blocks. Damage caps: 20 a hit, 15 a second."
+    },
+    "cataclysm:ender_guardian": {
+      "ko": "12칸보다 멀리서 한 공격은 받지 않습니다 — 붙어서 싸우세요. 방어 20, 피해 상한 한 방 22 · 초당 13.",
+      "en": "It ignores attacks from more than 12 blocks away, so fight up close. Armor 20; damage caps: 22 a hit, 13 a second."
+    },
+    "cataclysm:maledictus": {
+      "ko": "14칸보다 멀리서 한 공격은 받지 않습니다. 피해 상한 한 방 20 · 초당 13, 방어 10.",
+      "en": "It ignores attacks from more than 14 blocks away. Damage caps: 20 a hit, 13 a second. Armor 10."
+    },
+    "cataclysm:ignis": {
+      "ko": "당신을 때리면 회복합니다 — 맞지 않는 것이 가장 중요합니다. 15칸보다 멀리서 한 공격은 받지 않습니다. 피해 상한 한 방 20 · 초당 14, 방어 10.",
+      "en": "It heals when it hits you, so not getting hit matters most. It ignores attacks from more than 15 blocks away. Damage caps: 20 a hit, 14 a second. Armor 10."
+    },
+    "cataclysm:scylla": {
+      "ko": "12칸보다 멀리서 한 공격은 받지 않습니다 — 붙어서. 피해 상한 한 방 21 · 초당 13, 방어 12.",
+      "en": "It ignores attacks from more than 12 blocks away, so stay close. Damage caps: 21 a hit, 13 a second. Armor 12."
+    },
+    "illusioner:illusioner": {
+      "ko": "분신을 만듭니다 — 진짜는 하나뿐입니다. 체력이 1,000 으로 가장 큰 보스이니 회복 수단을 넉넉히 챙기세요.",
+      "en": "It makes copies of itself; only one is real. At 1,000 health it's the toughest boss of all, so bring plenty of healing."
+    },
+    "minecraft:elder_guardian": {
+      "ko": "가까이 가면 채굴 피로를 겁니다. 물속에서 오래 싸우니 수중 호흡을 챙기고, 가시 갑옷 때문에 맞을 때 되받는 피해가 있습니다.",
+      "en": "It inflicts Mining Fatigue as you approach. It's a long underwater fight, so bring water breathing, and its spikes hurt you back when you hit it."
+    }
+  }
+}

@@ -1,0 +1,361 @@
+lines: 11816, levels: {'INFO': 5836, 'WARN': 4824, 'ERROR': 60}
+from 13:58:33 to 14:04:22
+
+== ERROR by logger (top 40)
+    17  ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM
+    14  ne.mi.ev.EventSubclassTransformer/EVENTBUS
+    10  ne.mi.co.ForgeHooks/
+     9  mixin/
+     4  minecraft/TagLoader
+     3  co.rt.RtShop/
+     2  co.cr.in.IntegratedAPI/
+     1  co.pl.sp.bo.BossEnvironmentCatalog/
+
+== ERROR messages, same shape grouped (top 70)
+    10  ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM | Attempted to load class net/minecraft/client/gui/GuiGraphics for invalid dist DEDICATED_SERVER
+     7  ne.mi.ev.EventSubclassTransformer/EVENTBUS | Could not find parent net/minecraft/client/gui/components/ContainerObjectSelectionList for class yesman/epicfight/client/gui/screen/SkillBookScreen$At
+     7  ne.mi.ev.EventSubclassTransformer/EVENTBUS | An error occurred building event handler
+     2  ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM | Attempted to load class net/minecraft/client/player/LocalPlayer for invalid dist DEDICATED_SERVER
+     1  Mixin config betternether.mixins.common.json does not specify "minVersion" property
+     1  Mixin config betternether.mixins.client.json does not specify "minVersion" property
+     1  Mixin config extralib.mixins.json does not specify "minVersion" property
+     1  Mixin config fabric-data-attachment-api-v1.mixins.json does not specify "minVersion" property
+     1  Mixin config fabric-data-attachment-api-v1.client.mixins.json does not specify "minVersion" property
+     1  Mixin config extraquests.mixins.json does not specify "minVersion" property
+     1  Mixin config yacl.mixins.json does not specify "minVersion" property
+     1  Attempted to load class net/minecraft/client/renderer/LevelRenderer for invalid dist DEDICATED_SERVER
+     1  Attempted to load class net/minecraft/client/renderer/entity/EntityRenderDispatcher for invalid dist DEDICATED_SERVER
+     1  accessories-common.mixins.json:ContainerMixin: Interface mixin contains a non-public method! Found extendHasAnyMatching(Ljava/util/function/Predicate;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V in accessories-common.mixins.json:ContainerMixin
+     1  Couldn't load tag idas:has_structure/byg_redwood_biomes as it is missing following references: byg:redwood_thicket (from idas_forge-1.13.0+1.20.1.jar)
+     1  Couldn't load tag idas:has_structure/bopmohogany_biomes as it is missing following references: biomesoplenty:rainforest (from idas_forge-1.13.0+1.20.1.jar)
+     1  Couldn't load tag idas:has_structure/bygmohogany_biomes as it is missing following references: byg:tropical_rainforest (from idas_forge-1.13.0+1.20.1.jar)
+     1  Couldn't load tag idas:has_structure/bopredwood_biomes as it is missing following references: biomesoplenty:redwood_forest (from idas_forge-1.13.0+1.20.1.jar)
+     1  Invalid boss environment in spiral_abyss:mob_pools/boss.json for mowziesmobs:ferrous_wroughtnaut: flat_room cannot contain decorations, water or pillars
+     1  Couldn't parse element loot_tables:idas:chests/dread_citadel/dread_citadel
+     1  Couldn't parse element loot_tables:idas:chests/enchantingtower/enchantingtower_basic_ars
+     1  Couldn't parse element loot_tables:idas:chests/dread_citadel/dread_citadel_throne
+     1  Couldn't parse element loot_tables:idas:chests/haunted_manor/if_haunted_manor
+     1  Couldn't parse element loot_tables:idas:chests/labyrinth/if_labyrinth_tomb
+     1  Couldn't parse element loot_tables:idas:chests/dread_citadel/dread_citadel_library
+     1  Couldn't parse element loot_tables:idas:chests/archmages_tower/archmages_tower_treasure
+     1  Couldn't parse element loot_tables:idas:chests/archmages_tower/archmages_tower_library
+     1  Couldn't parse element loot_tables:idas:chests/enchantingtower/enchantingtower_top_ars
+     1  Couldn't parse element loot_tables:idas:chests/archmages_tower/archmages_tower
+     1  Integrated API Error: Couldn't parse spawner mob list idas:dread_citadel
+     1  Integrated API Error: Couldn't parse spawner mob list idas:archmages_tower
+     1  Injection error: LVT in net/minecraft/world/entity/npc/VillagerTrades$EmeraldsForVillagerTypeItem::m_213663_(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/util/RandomSource;)Lnet/minecraft/world/item/trading/MerchantOffer; has incompatible changes at opcode 34 in callback fabric-object-builder-v
+     1  Attempted to load class net/minecraft/client/KeyMapping for invalid dist DEDICATED_SERVER
+     1  [rtshop] 오류를 막았습니다 (selftest.example) — 게임은 계속됩니다. logs/rtshop-errors.log 에도 적었습니다
+     1  [rtshop] 오류를 막았습니다 (selftest.task) — 게임은 계속됩니다. logs/rtshop-errors.log 에도 적었습니다
+     1  [rtshop-selftest] FAIL  3.94.15 GP-2 every weapon, armour piece and bow that players cannot craft is priced by its performance tier (× the mod's factor, e.g. Weapons of Miracles ×5) and sells back for 20% of its price (or what it smelts into, if more)  [383 priced · irons_spellbooks:netherite_mage_b
+     1  Attempted to load class net/minecraft/client/Minecraft for invalid dist DEDICATED_SERVER
+     1  Attempted to load class com/mojang/blaze3d/vertex/PoseStack for invalid dist DEDICATED_SERVER
+
+== WARN by logger (top 40)
+  4527  ne.mi.co.ForgeConfigSpec/CORE
+    90  co.rt.RtShop/
+    54  de.ar.re.re.fo.RegistrarManagerImpl/
+    39  mixin/
+    19  minecraft/SynchedEntityData
+    14  minecraft/EntityType
+    13  minecraft/JigsawPlacement
+    12  ne.ni.ne.NeoBackports/
+     7  epicfight/
+     6  ne.mi.ja.se.JarSelector/
+     5  or.be.wo.to.ut.Logger/
+     5  sp.sp.su.wo.sa.SantuarioWorldgen/
+     4  ne.mi.fm.lo.mo.ModFileParser/LOADING
+     4  minecraft/DedicatedServer
+     3  ne.mi.fm.lo.mo.ModFile/
+     3  co.pl.sp.bo.BossEnvironmentCatalog/
+     3  minecraft/UniformHeight
+     2  KubeJS/
+     2  minecraft/VanillaPackResourcesBuilder
+     2  ModernFix/
+     2  co.cr.in.IntegratedAPI/
+     1  ne.mi.fm.lo.FMLConfig/CORE
+     1  ne.mi.fm.lo.mo.ModDiscoverer/SCAN
+     1  co.cu.Cupboard/
+     1  minecraft/MappedRegistry
+     1  Di.se.di.co.Initializer/
+     1  e4mc/
+     1  minecraft/ItemFrame
+     1  co.pl.sp.en.FloorRewards/
+
+== WARN messages, same shape grouped (top 50)
+    27  co.rt.RtShop/ | [rtshop] (general) 알 수 없는 아이템이라 건너뜁니다: smallships:oak_rowboat
+    27  co.rt.RtShop/ | [rtshop] (general) 알 수 없는 아이템이라 건너뜁니다: smallships:oak_war_galley
+    15  co.rt.RtShop/ | [rtshop] 기본 퀘스트 파일 tutorial.json 은 직접 고친 파일이라 새 판으로 바꾸지 않았습니다. 새 판을 받으려면 /rtshop defaults update tutorial.json
+    13  minecraft/JigsawPlacement | Empty or non-existent pool: fdbosses:malkuth
+     9  minecraft/SynchedEntityData | defineId called for: class net.minecraft.world.entity.boss.wither.WitherBoss from class yesman.epicfight.world.capabilities.entitypatch.boss.WitherPat
+     8  minecraft/EntityType | Skipping Entity with id 
+     6  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / artifacts:mimic] was not realized!
+     6  minecraft/EntityType | Skipping Entity with id guardvillagers:guard
+     5  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key general was corrected from null to its default, SimpleCommentedConfig:{}. 
+     5  or.be.wo.to.ut.Logger/ | [bclib] No Center Island Biomes found. Forcing use of vanilla center.
+     4  minecraft/SynchedEntityData | defineId called for: class net.minecraft.world.entity.LivingEntity from class yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch
+     4  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key misc was corrected from null to its default, SimpleCommentedConfig:{}. 
+     4  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mobs was corrected from null to its default, SimpleCommentedConfig:{}. 
+     3  mixin/ | Method overwrite conflict for m_N_ in mixins.irons_spellbooks.json:LecternBlockEntityMixin, previously written by net.mehvahdjukaar.amendments.mixins.
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:snail] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:ferret] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:jumping_spider] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:koi_fish] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:red_panda] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:dumbo_octopus] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:stag_beetle] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:shima_enaga] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:stick_bug] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:leaf_insect] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:sea_bunny] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:dragonfly] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:weevil] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:otter] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:ladybug] was not realized!
+     3  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:entity_type / crittersandcompanions:roly_poly] was not realized!
+     3  minecraft/UniformHeight | Empty height range: [-N absolute--N absolute]
+     2  mixin/ | Error loading class: com/mojang/blazeNd/platform/InputConstants$Key (java.lang.ClassNotFoundException: com.mojang.blazeNd.platform.InputConstants$Key)
+     2  mixin/ | @Final field f_N_:[I in mixins.epicfight.json:common.MixinWitherBoss should be final
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key worldgen was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key default_gamerule was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key Blocks was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key building was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key tools was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key tweaks was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key cauldron was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key tripwire_hook was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key lantern was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key bell was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key lily_pad was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key world was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key tools_and_abilities was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key settings was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key animation_speed was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key animation_speed.enable_animation_playspeed_lock was corrected from null to its default, true. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key General was corrected from null to its default, SimpleCommentedConfig:{}. 
+
+== ERROR messages, resource paths collapsed to the mod name (all, up to 250)
+    10  ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM | Attempted to load class net/minecraft/client/gui/GuiGraphics for invalid dist DEDICATED_SERVER
+     7  ne.mi.ev.EventSubclassTransformer/EVENTBUS | Could not find parent net/minecraft/client/gui/components/ContainerObjectSelectionList for class yesman/epicfight/client/gui/screen/SkillBookScreen$AttributeIconList in c
+     7  ne.mi.ev.EventSubclassTransformer/EVENTBUS | An error occurred building event handler
+          -> java.lang.ClassNotFoundException: net.minecraft.client.gui.components.ContainerObjectSelectionList
+     2  ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM | Attempted to load class net/minecraft/client/player/LocalPlayer for invalid dist DEDICATED_SERVER
+     2  minecraft/TagLoader | Couldn't load tag idas:* as it is missing following references: byg:* (from idas_forge-N.N.N+N.N.N.jar)
+     2  minecraft/TagLoader | Couldn't load tag idas:* as it is missing following references: biomesoplenty:* (from idas_forge-N.N.N+N.N.N.jar)
+     2  co.cr.in.IntegratedAPI/ | Integrated API Error: Couldn't parse spawner mob list idas:*
+          -> java.lang.Exception: Error: iceandfire:dread_lich is not a valid entity ID!
+     1  mixin/ | Mixin config betternether.mixins.common.json does not specify "minVersion" property
+     1  mixin/ | Mixin config betternether.mixins.client.json does not specify "minVersion" property
+     1  mixin/ | Mixin config extralib.mixins.json does not specify "minVersion" property
+     1  mixin/ | Mixin config fabric-data-attachment-api-vN.mixins.json does not specify "minVersion" property
+     1  mixin/ | Mixin config fabric-data-attachment-api-vN.client.mixins.json does not specify "minVersion" property
+     1  mixin/ | Mixin config extraquests.mixins.json does not specify "minVersion" property
+     1  mixin/ | Mixin config yacl.mixins.json does not specify "minVersion" property
+     1  ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM | Attempted to load class net/minecraft/client/renderer/LevelRenderer for invalid dist DEDICATED_SERVER
+     1  ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM | Attempted to load class net/minecraft/client/renderer/entity/EntityRenderDispatcher for invalid dist DEDICATED_SERVER
+     1  mixin/ | accessories-common.mixins.json:ContainerMixin: Interface mixin contains a non-public method! Found extendHasAnyMatching(Ljava/util/function/Predicate;Lorg/spongepowered/a
+          -> org.spongepowered.asm.mixin.transformer.throwables.InvalidInterfaceMixinException: Interface mixin contains a non-public method! Found extendHasAnyMatching(Ljava/util/function/Predicate;Lorg/spongepowered/asm/mixin/injec
+     1  co.pl.sp.bo.BossEnvironmentCatalog/ | Invalid boss environment in spiral_abyss:* for mowziesmobs:*: flat_room cannot contain decorations, water or pillars
+     1  ne.mi.co.ForgeHooks/ | Couldn't parse element loot_tables:*:chests/dread_citadel/dread_citadel
+          -> com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:dread_shard'
+     1  ne.mi.co.ForgeHooks/ | Couldn't parse element loot_tables:*:chests/enchantingtower/enchantingtower_basic_ars
+          -> com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:magebloom_fiber'
+     1  ne.mi.co.ForgeHooks/ | Couldn't parse element loot_tables:*:chests/dread_citadel/dread_citadel_throne
+          -> com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:dread_shard'
+     1  ne.mi.co.ForgeHooks/ | Couldn't parse element loot_tables:*:chests/haunted_manor/if_haunted_manor
+          -> com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:silver_nugget'
+     1  ne.mi.co.ForgeHooks/ | Couldn't parse element loot_tables:*:chests/labyrinth/if_labyrinth_tomb
+          -> com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:sapphire_gem'
+     1  ne.mi.co.ForgeHooks/ | Couldn't parse element loot_tables:*:chests/dread_citadel/dread_citadel_library
+          -> com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:dread_shard'
+     1  ne.mi.co.ForgeHooks/ | Couldn't parse element loot_tables:*:chests/archmages_tower/archmages_tower_treasure
+          -> com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:ritual_burrowing'
+     1  ne.mi.co.ForgeHooks/ | Couldn't parse element loot_tables:*:chests/archmages_tower/archmages_tower_library
+          -> com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:worn_notebook'
+     1  ne.mi.co.ForgeHooks/ | Couldn't parse element loot_tables:*:chests/enchantingtower/enchantingtower_top_ars
+          -> com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:scryer_scroll'
+     1  ne.mi.co.ForgeHooks/ | Couldn't parse element loot_tables:*:chests/archmages_tower/archmages_tower
+          -> com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:magebloom_fiber'
+     1  mixin/ | Injection error: LVT in net/minecraft/world/entity/npc/VillagerTrades$EmeraldsForVillagerTypeItem::m_N_(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/util/RandomSourc
+          -> Expected: [Lnet/minecraft/world/item/ItemStack;]
+     1  ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM | Attempted to load class net/minecraft/client/KeyMapping for invalid dist DEDICATED_SERVER
+     1  co.rt.RtShop/ | [rtshop] 오류를 막았습니다 (selftest.example) — 게임은 계속됩니다. logs/rtshop-errors.log 에도 적었습니다
+          -> java.lang.IllegalStateException: made up by the self-test
+     1  co.rt.RtShop/ | [rtshop] 오류를 막았습니다 (selftest.task) — 게임은 계속됩니다. logs/rtshop-errors.log 에도 적었습니다
+          -> java.lang.NullPointerException: made up by the self-test
+     1  co.rt.RtShop/ | [rtshop-selftest] FAIL  N.N.N GP-N every weapon, armour piece and bow that players cannot craft is priced by its performance tier (× the mod's factor, e.g. Weapons of Mir
+     1  ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM | Attempted to load class net/minecraft/client/Minecraft for invalid dist DEDICATED_SERVER
+     1  ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM | Attempted to load class com/mojang/blazeNd/vertex/PoseStack for invalid dist DEDICATED_SERVER
+
+== WARN messages, resource paths collapsed to the mod name (top 120)
+    54  co.rt.RtShop/ | [rtshop] (general) 알 수 없는 아이템이라 건너뜁니다: smallships:*
+    48  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:* / crittersandcompanions:*] was not realized!
+    15  co.rt.RtShop/ | [rtshop] 기본 퀘스트 파일 tutorial.json 은 직접 고친 파일이라 새 판으로 바꾸지 않았습니다. 새 판을 받으려면 /rtshop defaults update tutorial.json
+    13  minecraft/JigsawPlacement | Empty or non-existent pool: fdbosses:*
+    10  ne.ni.ne.NeoBackports/ | Recipe starcatcher:* has a result with an 'id' field, probably caused by using Itemstack.CODEC. Please use BackportCodecs.ITEM_STACK_RECIPE codec or change the field to '
+     9  minecraft/SynchedEntityData | defineId called for: class net.minecraft.world.entity.boss.wither.WitherBoss from class yesman.epicfight.world.capabilities.entitypatch.boss.WitherPatch
+     8  minecraft/EntityType | Skipping Entity with id 
+     6  de.ar.re.re.fo.RegistrarManagerImpl/ | Registry entry listened Registry Entry [minecraft:* / artifacts:*] was not realized!
+     6  minecraft/EntityType | Skipping Entity with id guardvillagers:*
+     5  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key general was corrected from null to its default, SimpleCommentedConfig:{}. 
+     5  or.be.wo.to.ut.Logger/ | [bclib] No Center Island Biomes found. Forcing use of vanilla center.
+     5  sp.sp.su.wo.sa.SantuarioWorldgen/ | [SPMovesets] La aldea minecraft:* no es la del mod (otro mod o un datapack ha puesto la suya): en Survival no tendrá santuario del gacha
+     4  minecraft/SynchedEntityData | defineId called for: class net.minecraft.world.entity.LivingEntity from class yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch
+     4  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key misc was corrected from null to its default, SimpleCommentedConfig:{}. 
+     4  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mobs was corrected from null to its default, SimpleCommentedConfig:{}. 
+     3  minecraft/UniformHeight | Empty height range: [-N absolute--N absolute]
+     2  mixin/ | Error loading class: com/mojang/blazeNd/platform/InputConstants$Key (java.lang.ClassNotFoundException: com.mojang.blazeNd.platform.InputConstants$Key)
+     2  mixin/ | @Final field f_N_:[I in mixins.epicfight.json:*MixinWitherBoss should be final
+     2  mixin/ | Method overwrite conflict for m_N_ in mixins.irons_spellbooks.json:LecternBlockEntityMixin, previously written by net.mehvahdjukaar.amendments.mixins.LecternBlockEntityUp
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key worldgen was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key default_gamerule was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key Blocks was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key building was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key tools was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key tweaks was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key cauldron was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key tripwire_hook was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key lantern was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key bell was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key lily_pad was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key world was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key tools_and_abilities was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key settings was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key animation_speed was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key animation_speed.enable_animation_playspeed_lock was corrected from null to its default, true. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key General was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key spawning was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key melee was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  epicfight/ | Item Capability Exception: No item named cataclysm:*
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key abilities was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key progression was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key taming was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key wild was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key whistle was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key shiny was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key integrations was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key integrations.biomesoplenty was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key integrations.terralith was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key integrations.biomeswevegone was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key integrations.natures_spirit was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key integrations.regions_unexplored was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key integrations.promenade was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key integrations.alexscaves was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key integrations.yungscavebiomes was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key integrations.deeperdarker was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key integrations.incendium was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key integrations.nullscape was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key integrations.betternether was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key integrations.betterend was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.unicorn was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.polar_bear was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.doom_horse was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.pegasus was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.pack_llama was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.giant_spider was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.reindeer was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.war_mammoth was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.dragon_turtle was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.frost_sabrecat was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.phoenix was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.crystal_stag was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.griffin was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.qilin was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.luna_moth was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.thunderbird was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.hearthshell_snail was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.kitsune was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.bog_toad was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.frost_drake was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.moonwolf was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.reef_kraken was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.mossback_treant was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.tide_narwhal was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.sky_whale was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.emerald_dragonfly was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.warhorn_rhino was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.jackalope was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  ne.mi.co.ForgeConfigSpec/CORE | Incorrect key mounts.nimbus_ram was corrected from null to its default, SimpleCommentedConfig:{}. 
+     2  co.cr.in.IntegratedAPI/ | Integrated API: Empty or nonexistent pool: idas:* which is being called from not a SinglePoolElement class
+     1  ne.mi.fm.lo.FMLConfig/CORE | Configuration file /home/runner/work/rtshop/rtshop/server/config/fml.toml is not correct. Correcting
+     1  ne.mi.fm.lo.mo.ModDiscoverer/SCAN | Locator {mods folder locator at /home/runner/work/rtshop/rtshop/server/mods} returned N files which are client-side-only mods, but we're on a dedicated server. They will 
+     1  ne.mi.fm.lo.mo.ModFileParser/LOADING | Mod file /home/runner/work/rtshop/rtshop/server/libraries/net/minecraftforge/fmlcore/N.N.N-N.N.N/fmlcore-N.N.N-N.N.N.jar is missing mods.toml file
+     1  ne.mi.fm.lo.mo.ModFileParser/LOADING | Mod file /home/runner/work/rtshop/rtshop/server/libraries/net/minecraftforge/javafmllanguage/N.N.N-N.N.N/javafmllanguage-N.N.N-N.N.N.jar is missing mods.toml file
+     1  ne.mi.fm.lo.mo.ModFileParser/LOADING | Mod file /home/runner/work/rtshop/rtshop/server/libraries/net/minecraftforge/lowcodelanguage/N.N.N-N.N.N/lowcodelanguage-N.N.N-N.N.N.jar is missing mods.toml file
+     1  ne.mi.fm.lo.mo.ModFileParser/LOADING | Mod file /home/runner/work/rtshop/rtshop/server/libraries/net/minecraftforge/mclanguage/N.N.N-N.N.N/mclanguage-N.N.N-N.N.N.jar is missing mods.toml file
+     1  ne.mi.ja.se.JarSelector/ | Attempted to select two dependency jars from JarJar which have the same identification: Mod File:  and Mod File: . Using Mod File: 
+     1  ne.mi.ja.se.JarSelector/ | Attempted to select a dependency jar for JarJar which was passed in as source: fancytabsections. Using Mod File: /home/runner/work/rtshop/rtshop/server/mods/fancytabsecti
+     1  ne.mi.ja.se.JarSelector/ | Attempted to select a dependency jar for JarJar which was passed in as source: invincible. Using Mod File: /home/runner/work/rtshop/rtshop/server/mods/epic-fight-invincib
+     1  ne.mi.ja.se.JarSelector/ | Attempted to select a dependency jar for JarJar which was passed in as source: geckolib. Using Mod File: /home/runner/work/rtshop/rtshop/server/mods/geckolib-forge-N.N.N-
+     1  ne.mi.ja.se.JarSelector/ | Attempted to select a dependency jar for JarJar which was passed in as source: vix. Using Mod File: /home/runner/work/rtshop/rtshop/server/mods/VIX-N.N-N.N.N-all.jar
+     1  ne.mi.ja.se.JarSelector/ | Attempted to select a dependency jar for JarJar which was passed in as source: shield_api. Using Mod File: /home/runner/work/rtshop/rtshop/server/mods/shield_api-forge-N.
+     1  ne.mi.fm.lo.mo.ModFile/ | fdbosses-N.N-N.N.N.jar contains an invalid 'accessTransformers' TOML entry. Should be e.g. accessTransformers = ["META-INF/accesstransformer.cfg", "META-INF/extra_at.cfg"
+     1  ne.mi.fm.lo.mo.ModFile/ | fdlib-N.N.N-N.N.N.jar contains an invalid 'accessTransformers' TOML entry. Should be e.g. accessTransformers = ["META-INF/accesstransformer.cfg", "META-INF/extra_at.cfg"]
+     1  ne.mi.fm.lo.mo.ModFile/ | cinematiccataclysm-N.N.N-N.N.N.jar contains an invalid 'accessTransformers' TOML entry. Should be e.g. accessTransformers = ["META-INF/accesstransformer.cfg", "META-INF/e
+     1  mixin/ | Reference map 'handcrafted-forge-N.N.N-forge-refmap.json' for handcrafted.mixins.json could not be read. If this is a development environment you can ignore this message
+     1  mixin/ | Reference map 'epicfight_animation.refmap.json' for epicfightx.mixins.json could not be read. If this is a development environment you can ignore this message
+     1  mixin/ | Reference map 'cristellib-forge-refmap.json' for cristellib.mixins.json could not be read. If this is a development environment you can ignore this message
+     1  mixin/ | Reference map 'efdualwield_expansion.refmap.json' for efdualwield_expansion.mixins.json could not be read. If this is a development environment you can ignore this messag
+     1  mixin/ | Reference map 'kaleidoscope_tavern.refmap.json' for kaleidoscope_tavern.mixins.json could not be read. If this is a development environment you can ignore this message
+     1  mixin/ | Reference map 'CerbonsAPI-Forge-N.N.N-forge-refmap.json' for cerbons_api.mixins.json could not be read. If this is a development environment you can ignore this message
+     1  mixin/ | Reference map 'smallships-forge-refmap.json' for smallships.mixins.json could not be read. If this is a development environment you can ignore this message
+     1  mixin/ | Reference map 'txnilib.refmap.json' for txnilib.mixins.json could not be read. If this is a development environment you can ignore this message
+     1  mixin/ | Error loading class: tschipp/carryon/common/config/ListHandler (java.lang.ClassNotFoundException: tschipp.carryon.common.config.ListHandler)
+     1  mixin/ | @Mixin target tschipp.carryon.common.config.ListHandler was not found tinymultiblocklib.mixins.json:*ListHandlerMixin
+     1  mixin/ | Error loading class: tschipp/carryon/common/carry/PickupHandler (java.lang.ClassNotFoundException: tschipp.carryon.common.carry.PickupHandler)
+     1  mixin/ | @Mixin target tschipp.carryon.common.carry.PickupHandler was not found tinymultiblocklib.mixins.json:*PickupHandlerMixin
+     1  mixin/ | Error loading class: net/minecraft/client/renderer/LevelRenderer (java.lang.RuntimeException: Attempted to load class net/minecraft/client/renderer/LevelRenderer for inva
+     1  mixin/ | @Mixin target net.minecraft.client.renderer.LevelRenderer was not found accessories-common.mixins.json:LevelRendererAccessor
+     1  mixin/ | Error loading class: net/minecraft/server/network/ServerCommonPacketListenerImpl (java.lang.ClassNotFoundException: net.minecraft.server.network.ServerCommonPacketListene
+
+== by topic (ERROR + WARN)
+    55  mixin
+          e.g. Mixin config betternether.mixins.common.json does not specify "minVersion" property
+          e.g. Mixin config betternether.mixins.client.json does not specify "minVersion" property
+          e.g. Mixin config extralib.mixins.json does not specify "minVersion" property
+          e.g. Mixin config fabric-data-attachment-api-v1.mixins.json does not specify "minVersion" property
+    59  recipe
+          e.g. Incorrect key tweaks.sus_recipes was corrected from null to its default, SimpleCommentedConfig:{}. 
+          e.g. Incorrect key tweaks.sus_recipes.enabled was corrected from null to its default, true. 
+          e.g. Incorrect key cauldron.dye_recipes_per_layer was corrected from null to its default, 4. 
+          e.g. Incorrect key cauldron.potion_recipes_per_layer was corrected from null to its default, 2. 
+    15  loot table
+          e.g. Incorrect key functional.rope.replace_in_loot_tables was corrected from null to its default, NONE. 
+          e.g. Incorrect key tools.ancient_tomes.Loot Tables was corrected from null to its default, [minecraft:chests/stronghold_library,20, minecraft:chests/simple_dungeon,20, minecraft:chests/bastion_treasure,25,
+          e.g. Incorrect key world.monster_box.Enable Extra Loot Table was corrected from null to its default, true. 
+          e.g. Incorrect key dragon.enhancedLootTable was corrected from null to its default, minecraft:entities/ender_dragon. 
+     4  advancement
+          e.g. Incorrect key general.Enable Advancement Modification was corrected from null to its default, true. 
+          e.g. Incorrect key general.Enable Modded Advancements was corrected from null to its default, true. 
+          e.g. Incorrect key general.Advancement Visibility Depth was corrected from null to its default, 2. 
+          e.g. Incorrect key tweaks.automatic_recipe_unlock.Filter Recipe Advancements was corrected from null to its default, true. 
+     4  tag
+          e.g. Couldn't load tag idas:has_structure/byg_redwood_biomes as it is missing following references: byg:redwood_thicket (from idas_forge-1.13.0+1.20.1.jar)
+          e.g. Couldn't load tag idas:has_structure/bopmohogany_biomes as it is missing following references: biomesoplenty:rainforest (from idas_forge-1.13.0+1.20.1.jar)
+          e.g. Couldn't load tag idas:has_structure/bygmohogany_biomes as it is missing following references: byg:tropical_rainforest (from idas_forge-1.13.0+1.20.1.jar)
+          e.g. Couldn't load tag idas:has_structure/bopredwood_biomes as it is missing following references: biomesoplenty:redwood_forest (from idas_forge-1.13.0+1.20.1.jar)
+     0  missing texture
+     0  missing model
+    15  sound
+          e.g. Incorrect key nether_portals_and_portal_fluid.portal_creation_sound was corrected from null to its default, true. 
+          e.g. Incorrect key nether_portals_and_portal_fluid.portal_destruction_sound was corrected from null to its default, true. 
+          e.g. Incorrect key tweaks.More Note Block Sounds was corrected from null to its default, true. 
+          e.g. Incorrect key tweaks.more_note_block_sounds was corrected from null to its default, SimpleCommentedConfig:{}. 
+    17  lang / translation
+          e.g. Mod file /home/runner/work/rtshop/rtshop/server/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.4.29/javafmllanguage-1.20.1-47.4.29.jar is missing mods.toml file
+          e.g. Mod file /home/runner/work/rtshop/rtshop/server/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.4.29/lowcodelanguage-1.20.1-47.4.29.jar is missing mods.toml file
+          e.g. Mod file /home/runner/work/rtshop/rtshop/server/libraries/net/minecraftforge/mclanguage/1.20.1-47.4.29/mclanguage-1.20.1-47.4.29.jar is missing mods.toml file
+          e.g. Error loading class: tschipp/carryon/common/config/ListHandler (java.lang.ClassNotFoundException: tschipp.carryon.common.config.ListHandler)
+     0  can't keep up
+    29  exception
+          e.g. Error loading class: tschipp/carryon/common/config/ListHandler (java.lang.ClassNotFoundException: tschipp.carryon.common.config.ListHandler)
+          e.g. Error loading class: tschipp/carryon/common/carry/PickupHandler (java.lang.ClassNotFoundException: tschipp.carryon.common.carry.PickupHandler)
+          e.g. Error loading class: net/minecraft/client/renderer/LevelRenderer (java.lang.RuntimeException: Attempted to load class net/minecraft/client/renderer/LevelRenderer for invalid dist DEDICATED_SERVER)
+          e.g. Error loading class: net/minecraft/server/network/ServerCommonPacketListenerImpl (java.lang.ClassNotFoundException: net.minecraft.server.network.ServerCommonPacketListenerImpl)
+     0  registry / missing
+     4  network / packet
+          e.g. Error loading class: net/minecraft/server/network/ServerCommonPacketListenerImpl (java.lang.ClassNotFoundException: net.minecraft.server.network.ServerCommonPacketListenerImpl)
+          e.g. @Mixin target net.minecraft.server.network.ServerCommonPacketListenerImpl was not found e4mc.mixins.json:ServerCommonPacketListenerImplAccessor
+          e.g. Incorrect key oddities.matrix_enchanting.Influences List was corrected from null to its default, [minecraft:unbreaking, minecraft:fire_protection, minecraft:knockback,minecraft:punch, minecraft:feathe
+          e.g. Incorrect key schematics.maxSchematicPacketSize was corrected from null to its default, 1024. 
