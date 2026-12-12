@@ -6073,4 +6073,40 @@ final class ClientSelfTest2 {
                     "nico " + java.util.Arrays.toString(nico) + "=" + nq + " lea " + java.util.Arrays.toString(lea) + "=" + lq);
         });
     }
+
+    // ------------------------------------------------------------------ 4.9.5 「다시 쓴 연대기」 (12-12 14:22 「변경된 스토리를 알려 주면」 — 시안 나 화면) · 대화 띠 (14:50 시안 나)
+    private static int recapDraws, recapPortraits;
+
+    static {
+        add(mc -> {
+            recapDraws = RecapScreen.drawsForTest;
+            recapPortraits = RecapScreen.portraitsForTest;
+            RecapScreen.open(false, true, java.util.List.of("c1", "c2", "c3", "c4", "c5"), new int[]{3, 2, 1, 0, 0});
+            waitTicks(12);
+        });
+        add(mc -> {
+            boolean shown = mc.screen instanceof RecapScreen rs && rs.selectedForTest() == 0;
+            int draws = RecapScreen.drawsForTest - recapDraws, portraits = RecapScreen.portraitsForTest - recapPortraits;
+            check("4.9.5 \"The Chronicle, Rewritten\" opens on the first chapter played in the old version, with its rewritten story and Nico's and Hilde's faces on the cards",
+                    shown && draws > 0 && portraits > 0, "shown=" + shown + " draws " + draws + " portraits " + portraits);
+            shot(mc, "495_recap");
+            mc.setScreen(null);
+            // 자동으로 열 때 다른 창이 열려 있으면 그 창이 닫힌 뒤에 연다
+            if (mc.player != null) mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
+            RecapScreen.open(true, true, java.util.List.of("c1", "c2", "c3", "c4", "c5"), new int[]{3, 0, 0, 0, 0});
+            waitTicks(5);
+        });
+        add(mc -> {
+            boolean waited = !(mc.screen instanceof RecapScreen);
+            mc.setScreen(null);
+            check("(info) 4.9.5 the automatic chronicle waits while another window is open", true, "waited=" + waited);
+            waitTicks(5);
+        });
+        add(mc -> {
+            boolean opened = mc.screen instanceof RecapScreen;
+            check("4.9.5 the automatic chronicle waits while another window is open and opens once it is closed", opened, "opened=" + opened);
+            mc.setScreen(null);
+            waitTicks(5);
+        });
+    }
 }

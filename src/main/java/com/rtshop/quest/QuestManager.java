@@ -872,7 +872,7 @@ public final class QuestManager {
     }
 
     /** 4.5.0 (5단계 이야기): 다른 퀘스트에 합쳐져 없어진 서장 · 1장 퀘스트 (식당 · 회색 금화 · 찢긴 지도 · 등불 · 세 이름 · 메아리 · 모자란 하나). */
-    static final List<String> S5_MERGED = List.of("story_1_05", "story_1_09", "story_1_12", "story_1_15", "story_1_22", "story_1_32", "story_1_38");
+    public static final List<String> S5_MERGED = List.of("story_1_05", "story_1_09", "story_1_12", "story_1_15", "story_1_22", "story_1_32", "story_1_38");
     /** 4.5.0: 목표의 앞자리가 바뀐 퀘스트 (하던 진행은 맞지 않으므로 처음부터). 나머지는 목표가 뒤에 붙기만 해서 하던 진행을 그대로 둔다. */
     static final List<String> S5_REWRITTEN = List.of("story_1_03", "story_1_17");
 

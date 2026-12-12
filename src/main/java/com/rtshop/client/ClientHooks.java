@@ -204,6 +204,11 @@ public final class ClientHooks {
         Minecraft.getInstance().setScreen(new HudEditScreen());
     }
 
+    /** 4.9.5: 「다시 쓴 연대기」. 자동으로 열 때는 다른 창이 열려 있으면 그 창을 닫은 뒤로 미룬다. */
+    public static void openRecap(boolean auto, boolean old, java.util.List<String> ids, int[] states) {
+        RecapScreen.open(auto, old, ids, states);
+    }
+
     /** 토지 설정 화면을 열거나, 이미 열려 있으면 내용만 새로 고친다. */
     public static void openLand(List<LandInfoPacket.View> views, int currentId) {
         Minecraft mc = Minecraft.getInstance();
