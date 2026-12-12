@@ -2511,3 +2511,5 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - → **믹스인 점검 결과 (run 48947827324, v5-next104 70274777, 시험 모두 통과)**: 서버 — 설정 198 · 대상 764 · 걸린 것 2: com.p1nero.invincible.client.InputManager · yesman.epicfight.client.renderer.patched.layer.PatchedItemInHandLayer
   (둘 다 Epic Fight: Nightfall 의 efn.mixins.json 이 공통 목록에 둔 게임 쪽 클래스 — 서버에는 net.minecraft.client.Minecraft · PoseStack 이 없어 걸림, 데디케이티드 서버는 이 클래스를 부르지 않으므로 영향 없음).
   게임 쪽 — 설정 220 · 대상 1238 · 걸린 것 0. 불러올 때 난 오류는 서버 · 게임 쪽 모두 보트 거래 (fabric-object-builder 의 TradeOffersTypeAwareBuyForOneEmeraldFactoryMixin) 하나뿐 — 4.9.4 에서 막음. 코드 변경 없음 → 배포 없음.
+- **12-12 20:06** 「wunderlib은 업데이트 해도 될까?」 — 모드팩 18 은 WunderLib Forge 20.0.1 (파일 7486522). 오늘 20.0.2 (파일 10241548, 바뀐 것: 모드 목록의 링크만) 와 BCLib Forge 20.0.20 (파일 10241586, 바이옴 고를 때 크래시 · 함께 불러올 때 경쟁 · 뼛가루 고침) 이 나옴.
+  → 모드팩 전체 시험 두 개: ci-wl202 (WunderLib 20.0.2 만) · ci-wl202-bcl20 (WunderLib 20.0.2 + BCLib 20.0.20). 결과를 보고 답함.
