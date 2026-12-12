@@ -115,6 +115,33 @@ final class Test496Prices {
                         + "and the Invincible test items are not sold",
                 wrong == 0 && matched > 0 && sellOver == 0 && banned == 0,
                 "matched " + matched + " wrong " + wrong + " sellOver " + sellOver + " banned " + banned + " " + bad);
+        // 사 주는 값: 성능 값 장비는 자동 매입가 그대로 (올린 것) · 새 값의 20% 까지 (내린 것 — Jabberwocky · 철 대검 · 다이아 대검), 그 밖은 50% 까지
+        ShopLoader.Loaded l = ShopServer.loaded();
+        double ratio = com.rtshop.shop.PricingConfig.get().gearSellRatio;
+        int perf = 0, over = 0, lowered = 0, loweredOk = 0;
+        StringBuilder why = new StringBuilder();
+        if (l != null) {
+            for (ShopLoader.Price p : l.prices.values()) {
+                if (p.stack == null || p.stack.isEmpty()) continue;
+                String id = ShopLoader.itemId(p.stack);
+                Integer w = want.get(id);
+                if (w == null || p.price != w) continue;
+                double cap = p.perfPriced && !p.fixedSell ? p.price * ratio : p.price * 0.5;
+                if (p.perfPriced) perf++;
+                if (p.sellUnit > cap + 0.01) {
+                    over++;
+                    if (why.length() < 300) why.append(id).append(' ').append(p.sellUnit).append(">").append(cap).append(", ");
+                }
+                if (id.equals("wom:jabberwocky") || id.equals("wom:iron_greataxe") || id.equals("wom:diamond_greataxe")) {
+                    lowered++;
+                    if (Math.abs(p.sellUnit - p.price * ratio) < 0.01) loweredOk++;
+                }
+            }
+        }
+        check("4.9.6 special-price fragment: the shop buys this gear back for at most " + Math.round(ratio * 100) + "% of the new price (performance-priced gear) — "
+                        + "other gear at most 50%, and a lowered price (Jabberwocky · iron and diamond greataxe) brings the buy-back down to exactly " + Math.round(ratio * 100) + "% of the new price",
+                l != null && over == 0 && loweredOk == lowered,
+                "performance-priced " + perf + " · over " + over + " · lowered " + loweredOk + "/" + lowered + " " + why);
     }
 
 }

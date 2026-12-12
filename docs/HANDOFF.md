@@ -243,6 +243,10 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   힐데는 story_1_17 · clue_scale_open · clue_cape_tablet · story_5_02 도) 인사가 바뀌고, 힐데의 「할아버지」 화제는 clue_cape_tablet 전, 「지크문트의 빚」 은 뒤. 모두 {ko,en}, 옛 이름 (레아 · 아라 …) 없음.
   **특수 능력 장비 값 (20:33 → 21:34 「장비 값은 네 추천대로」 = 제안표 가)**: rtshop_defaults/blacksmith_special.json (exact 값 93 — 올림 90 · 내림 3, exclude: invincible 의 시험 아이템 셋) ·
   APPENDED "blacksmith+blacksmith_special@1" · appendItems 가 조각의 exclude 도 없는 줄만 덧붙임. exact = 사는 값만 (자동 상품이면 applyExactLater, 매입가 · 원가는 자동 그대로 — 사 주는 값은 그대로).
+  **exact 고침 (첫 시험 run 48975821808 의 모드팩 서버 3 실패)**: 성능 값 매기기 · 장비 값 올리기가 exactPrice 상품을 건너뛰어 매입가가 「올리기 전 값의 50%」 로 남고 적은 값까지 깎여 산 값 그대로 되팔렸음
+  (Arsenal 망치 셋 · 영원한 밤의 낫 — 「사서 되팔면 50% 까지」 실패), 성능 값 목록에서도 빠져 Test39415 · 39416 실패. → 두 단계가 exactPrice 상품도 자동대로 셈하고 (사는 값은 맨 끝에서 덮음),
+  맨 끝에서 성능 값 장비는 매입가 ≤ 적은 값 × gearSellRatio (20%) — 올린 것은 자동 매입가 그대로, 내린 셋 (Jabberwocky · 철 · 다이아 대검) 은 새 값의 20%. 편집기에서 값을 고친 성능 값 장비도 같은 규칙.
+  앞 run 48973439878 (fb69d24b, 값 없이) 의 모드팩 서버 2 실패 (4.0.0 밭: 내 구획에 씨앗이 안 심김) 는 다음 run 에서 다시 나지 않음 → 흔들림.
   제안 · 까닭: docs/prices/special_496/proposal.md (reprice.py · reprice.json, 바탕은 ci-fullpack-screenshots 의 export/blacksmith.txt). Test496Prices (조각 덧붙이기 · 설치된 품목의 값 · 시험 아이템 없음),
   Test39416 의 철 대검은 정한 값 15,000.
 - **(12-12 오후) 4.9.5 — 「이미 1장을 진행한 사람들이 나중에 니코나 힐데 등이 나올 때 혼동하지 않도록 요약이나 설명 등으로 변경된 스토리를 알려 주면」 (14:22) ·

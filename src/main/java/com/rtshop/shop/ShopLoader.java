@@ -899,7 +899,8 @@ public final class ShopLoader {
         int[] raised = new int[3];
         for (Price p : prices.values()) {
             if (p.exact) continue;   // 3.90.1 (P-11): 편집기에서 정한 값은 그대로 사는 값
-            if (p.exactPrice > 0) continue;   // 자동 상품의 값만 고친 것 — 아래에서 덮는다
+            // 4.9.6: 값만 고친 자동 상품(exactPrice)도 여기서 자동 값 · 매입가를 그대로 셈한다 — 사는 값은 맨 끝에서 적은 값으로 덮는다
+            // (예전엔 건너뛰어 성능 값 장비의 매입가가 자동 값의 20% 가 아니라 올리기 전 값의 50% 로 남아, 적은 값까지 깎여 산 값 그대로 되팔렸다)
             double factor = com.rtshop.rules.ItemPolicy.priceFactor(p.stack);
             double gear = p.perfPriced ? 1 : com.rtshop.rules.ItemPolicy.gearRaise(p.stack, p.price);   // 3.94.15 (GP-2): 성능 값은 그대로 (모드 배수만)
             if (gear > 1) {
@@ -945,6 +946,11 @@ public final class ShopLoader {
             int before = p.price;
             p.price = p.exactPrice;
             String cut = "";
+            // 4.9.6: 성능 값 장비는 사 주는 값이 사는 값의 gearSellRatio (20%) 를 넘지 않게 — 값을 올린 것은 자동 매입가 그대로, 내린 것은 새 값의 20% 로
+            if (p.perfPriced && !p.fixedSell && p.sellUnit > p.price * pc.gearSellRatio) {
+                cut = String.format(Locale.ROOT, " (매입가 %.2f → %.2f: 장비는 사는 값의 %.0f%%)", p.sellUnit, p.price * pc.gearSellRatio, pc.gearSellRatio * 100);
+                p.sellUnit = p.price * pc.gearSellRatio;
+            }
             if (p.sellUnit > p.price) {
                 cut = String.format(Locale.ROOT, " (매입가 %.2f → %d: 사는 값보다 비싸게 사 줄 수 없음)", p.sellUnit, p.price);
                 p.sellUnit = p.price;
@@ -1034,7 +1040,8 @@ public final class ShopLoader {
         int n = 0, up = 0, down = 0;
         long before = 0, after = 0;
         for (Price p : prices.values()) {
-            if (!p.buyableSomewhere || p.exact || p.exactPrice > 0 || p.explicitPrice || p.autoMarkup > 0 || p.stack.isEmpty() || !perfStackOk(p.stack)) continue;
+            // 4.9.6: 값만 고친 자동 상품(exactPrice)도 성능 값으로 셈해 매입가를 자동대로 (사는 값은 맨 끝에서 적은 값으로 덮음)
+            if (!p.buyableSomewhere || p.exact || p.explicitPrice || p.autoMarkup > 0 || p.stack.isEmpty() || !perfStackOk(p.stack)) continue;
             String kind = GearReport.kind(p.stack);
             if (!"weapon".equals(kind) && !"armor".equals(kind) && !"ranged".equals(kind)) continue;
             // 활 모양으로 쓰는 다른 물건 (귀환 · 이동 표, 지팡이 등)은 장비가 아니다
