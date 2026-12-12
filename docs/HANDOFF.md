@@ -230,6 +230,12 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   ② **건축물에 놓인 물건**: rules/StructureItems — ChunkEvent.Load(isNewChunk) 에서 그 땅의 블록 엔티티 (전리품 표 없는 것: Container · 아이템 손잡이 · 저장 글) 와,
   바로 앞에 같은 땅으로 들어온 (EntityJoinLevelEvent loadedFromDisk — 새 땅의 엔티티는 protoChunkToFullChunk 안에서 새 청크 알림 바로 앞에 들어옴) 액자 · 갑옷 거치대 · 수레 상자 · 떨어진 물건을 structureBanned 로 정리.
   디스크에서 읽은 땅은 건드리지 않음 (기다리던 것은 버림 · 틱 끝에 비움). item_policy.json 16판 (tradeLikeChest · structureLikeChest).
+  손잡이 없는 블록 엔티티는 저장 글의 맨 위 REAL_KEYS (Items · Item · item · Book · RecordItem · HeldItem · Inventory) 만 — 소환기의 몹 설정 · Create 의 주파수/거름망은 그대로
+  (몹 장비는 잡을 때 드랍 규칙으로 빠지고, 주파수를 바꾸면 장치가 망가짐). 몹 엔티티 (quark:forgotten · Iron's 사제 등) 의 장비도 그대로 (드랍 규칙).
+  **점검 결과 (run 48987997475, 모드팩)**: 거래 — 직업 20 (바닐라 13 + 크루피어 · 수도사 · 무기상 · 마법사 상인 · 궁수 장인 · 보석상 · 요리사) · 틀 532, 4.9.7 이 빼는 것: jewelry 17 · rogues 14 ·
+  paladins 10 · wizards 9 · farm_and_charm 7 · kaleidoscope_cookery 6 · archers 5 · irons_spellbooks 4 (떠돌이: 고대 지식 조각 · 이동 지팡이) · supplementaries 4 · quark 1 (고대의 책) · roulettecasino 1 (크루피어 고용 카드).
+  건축물 — 설계도 3311 · 물건이 놓인 것 468 · 전리품 표 보관함 3253, 막을 물건이 놓인 곳 1530 (대부분 IDAS 의 미리 채운 통 · 상자 · 자루의 Create 물건 · 인챈트 북 · 인챈트 장비, BetterNether 갑옷 거치대,
+  Iron's 의 갑옷 거치대 · 저주받은 거치대의 플랑베르주, 책 더미의 인챈트 북 …) — 몹 · 소환기 · 장치 칸을 뺀 실제 정리 수는 다음 run 의 structure_items.txt.
   Test497: 규칙 · 상자/액자/거치대 정리 · 디스크 땅 그대로 + 모드팩 전체의 모든 직업 · 떠돌이 상인 거래 (export/trades.txt) · 모든 건축물 설계도 안의 물건 (export/structure_items.txt) 점검 목록 (로그에도 찍음).
   같은 판에 CI pack_files.json: WunderLib 20.0.2 (10241548) · BCLib 20.0.20 (10241586) — 사용자 21:56 「wunderlib과 bclib을 업데이트 했어」.
 - **(12-12 저녁) 4.9.6 — 사용자 20:16 「대화 연출에서 photon 셰이더를 키면 이렇게 돼」 (수산물 상인 대화 카메라, 화면 가운데 통째로 남색) + 「셰이더와 충돌하는 연출이 많은 것 같은데, 문제가 절대 발생하지 않게」 ·

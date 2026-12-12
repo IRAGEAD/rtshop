@@ -182,9 +182,11 @@ public final class StructureItems {
                     n++;
                 }
             } else {
-                // 손잡이도 없는 것 (책상 위의 책 · 전시대 같은 것): 저장 글에서 지우고 다시 읽힌다 — 한 칸짜리는 빈 물건으로 바꿔 옛 값이 남지 않게
+                // 손잡이도 없는 것 (책상 위의 책 · 주크박스 · 수상한 모래 같은 것): 저장 글의 「진짜 물건」 칸만 (REAL_KEYS) 지우고 다시 읽힌다 —
+                // 한 칸짜리는 빈 물건으로 바꿔 옛 값이 남지 않게. 소환기의 몹 설정 · Create 의 주파수/거름망 같은 「모양만 물건」 은 건드리지 않는다
+                // (몹이 든 장비는 잡을 때 드랍 규칙으로 빠지고, 주파수를 바꾸면 건축물의 장치가 망가진다).
                 int[] cut = {0};
-                if (cutItems(saved, cut, where)) {
+                if (cutReal(saved, cut, where)) {
                     be.load(saved);
                     n += cut[0];
                 }
@@ -197,7 +199,40 @@ public final class StructureItems {
         return n;
     }
 
-    /** 저장 글 안의 물건 (id + Count) 가운데 막을 것을 지운다 — 목록에서는 빼고, 한 칸짜리는 빈 물건으로. 바꿨으면 true. */
+    /** 블록 엔티티의 저장 글에서 실제로 꺼낼 수 있는 물건이 담기는 칸 (맨 위 칸만 본다). */
+    public static final java.util.Set<String> REAL_KEYS = java.util.Set.of("Items", "Item", "item", "Book", "RecordItem", "HeldItem", "Inventory");
+
+    /** 맨 위의 REAL_KEYS 칸에서만 막을 물건을 지운다 — 목록에서는 빼고, 한 칸짜리는 빈 물건으로. 바꿨으면 true. */
+    static boolean cutReal(CompoundTag tag, int[] cut, String where) {
+        boolean changed = false;
+        for (String k : REAL_KEYS) {
+            Tag t = tag.get(k);
+            if (t instanceof CompoundTag c && isItem(c)) {
+                ItemStack s = ItemStack.of(c);
+                if (banned(s)) {
+                    note(s, where);
+                    tag.put(k, ItemStack.EMPTY.save(new CompoundTag()));
+                    cut[0]++;
+                    changed = true;
+                }
+            } else if (t instanceof ListTag l && l.getElementType() == Tag.TAG_COMPOUND) {
+                for (int i = l.size() - 1; i >= 0; i--) {
+                    CompoundTag c = l.getCompound(i);
+                    if (!isItem(c)) continue;
+                    ItemStack s = ItemStack.of(c);
+                    if (banned(s)) {
+                        note(s, where);
+                        l.remove(i);
+                        cut[0]++;
+                        changed = true;
+                    }
+                }
+            }
+        }
+        return changed;
+    }
+
+    /** 저장 글 안의 물건 (id + Count) 가운데 막을 것을 지운다 — 목록에서는 빼고, 한 칸짜리는 빈 물건으로. 바꿨으면 true. (점검 목록용 — 정리에는 cutReal) */
     static boolean cutItems(CompoundTag tag, int[] cut, String where) {
         boolean changed = false;
         for (String k : new ArrayList<>(tag.getAllKeys())) {

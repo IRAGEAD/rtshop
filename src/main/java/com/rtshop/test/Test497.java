@@ -132,7 +132,7 @@ final class Test497 {
     private static void structureItems(ServerLevel level) {
         BlockPos c = new BlockPos(X, Y, Z);
         level.getChunk(c);
-        BlockState was = level.getBlockState(c), was2 = level.getBlockState(c.east());
+        BlockState was = level.getBlockState(c), was2 = level.getBlockState(c.east()), was4 = level.getBlockState(c.above(4));
         List<Entity> made = new ArrayList<>();
         try {
             // 미리 채운 상자: 인챈트 북 (막음) · 빵 (남김)
@@ -148,6 +148,23 @@ final class Test497 {
             ChestBlockEntity loot = (ChestBlockEntity) level.getBlockEntity(c.east());
             loot.setLootTable(new ResourceLocation("minecraft", "chests/simple_dungeon"), 1L);
             int lootCut = StructureItems.sanitizeBlockEntity(loot);
+            // 소환기의 몹 설정 (든 장비) 은 그대로 — 잡을 때 드랍 규칙으로 빠지고, 지우면 그 건축물의 싸움이 바뀐다
+            level.setBlock(c.above(4), Blocks.SPAWNER.defaultBlockState(), 2);
+            net.minecraft.world.level.block.entity.BlockEntity sp = level.getBlockEntity(c.above(4));
+            CompoundTag st = sp.saveWithoutMetadata();
+            CompoundTag ent = new CompoundTag();
+            ent.putString("id", "minecraft:zombie");
+            ListTag hands = new ListTag();
+            hands.add(enchantedSword().save(new CompoundTag()));
+            hands.add(new CompoundTag());
+            ent.put("HandItems", hands);
+            CompoundTag sd = new CompoundTag();
+            sd.put("entity", ent);
+            st.put("SpawnData", sd);
+            sp.load(st);
+            int spawnerCut = StructureItems.sanitizeBlockEntity(sp);
+            boolean spawnerKept = spawnerCut == 0 && sp.saveWithoutMetadata().getCompound("SpawnData").getCompound("entity").getList("HandItems", Tag.TAG_COMPOUND)
+                    .getCompound(0).getString("id").equals("minecraft:iron_sword");
             // 액자 · 갑옷 거치대: 땅이 완성되는 동안 들어온 것처럼 기다렸다가 새 청크 알림 때 정리
             ItemFrame frame = new ItemFrame(level, c.above(2), net.minecraft.core.Direction.NORTH);
             frame.setItem(new ItemStack(Items.ENCHANTED_BOOK), false);
@@ -168,9 +185,10 @@ final class Test497 {
             boolean entOk = frame.getItem().isEmpty() && breadFrame.getItem().is(Items.BREAD) && stand.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty()
                     && stand.getItemBySlot(EquipmentSlot.HEAD).is(Items.IRON_HELMET) && stand.getItemBySlot(EquipmentSlot.OFFHAND).isEmpty();
             check("4.9.7 items a structure places itself are cleaned when the land is first made: a pre-filled chest loses the enchanted book and the enchanted sword (bread stays), "
-                            + "a chest with a loot table is left for the loot rules, an item frame · armor stand lose the banned items (bread, a plain iron helmet stay)",
-                    chestOk && lootCut == 0 && entOk,
-                    "chest cut " + cut + " ok " + chestOk + " · loot chest " + lootCut + " · frame " + frame.getItem() + " · bread frame " + breadFrame.getItem()
+                            + "a chest with a loot table is left for the loot rules, a spawner's mob keeps its gear (its drops are cleaned when killed), "
+                            + "an item frame · armor stand lose the banned items (bread, a plain iron helmet stay)",
+                    chestOk && lootCut == 0 && entOk && spawnerKept,
+                    "chest cut " + cut + " ok " + chestOk + " · loot chest " + lootCut + " · spawner kept " + spawnerKept + " · frame " + frame.getItem() + " · bread frame " + breadFrame.getItem()
                             + " · stand " + stand.getItemBySlot(EquipmentSlot.MAINHAND) + " / " + stand.getItemBySlot(EquipmentSlot.HEAD) + " / " + stand.getItemBySlot(EquipmentSlot.OFFHAND)
                             + " · pending " + (pending == null ? 0 : pending.size()));
             // 디스크에서 읽은 땅 (새 청크가 아님): 기다리던 것을 버리고 손대지 않는다 — 사람이 놓은 액자는 그대로
@@ -186,8 +204,10 @@ final class Test497 {
             for (Entity e : made) e.discard();
             level.removeBlockEntity(c);
             level.removeBlockEntity(c.east());
+            level.removeBlockEntity(c.above(4));
             level.setBlock(c, was, 2);
             level.setBlock(c.east(), was2, 2);
+            level.setBlock(c.above(4), was4, 2);
         }
     }
 
@@ -324,11 +344,30 @@ final class Test497 {
 
     // ------------------------------------------------------------------ 점검 목록: 건축물 설계도
 
+    /** 엔티티 종류마다: 건축물 정리가 손대는 종류인가 (액자 · 갑옷 거치대 · 수레 상자 · 떨어진 물건). 만들어 보고 안다. */
+    private static final Map<String, Boolean> HANDLED = new java.util.HashMap<>();
+
+    private static boolean handledEntity(ServerLevel level, String id) {
+        return HANDLED.computeIfAbsent(id, k -> {
+            try {
+                Entity e = EntityType.byString(k).map(t -> t.create(level)).orElse(null);
+                if (e == null) return false;
+                boolean h = e instanceof ItemFrame || e instanceof ArmorStand || e instanceof net.minecraft.world.entity.vehicle.ContainerEntity
+                        || e instanceof net.minecraft.world.entity.item.ItemEntity;
+                e.discard();
+                return h;
+            } catch (Throwable t) {
+                return false;
+            }
+        });
+    }
+
     private static void structuresAudit(MinecraftServer server) throws Exception {
+        ServerLevel level = server.overworld();
         Map<ResourceLocation, net.minecraft.server.packs.resources.Resource> files = server.getResourceManager().listResources("structures", rl -> rl.getPath().endsWith(".nbt"));
-        int templates = 0, withItems = 0, lootContainers = 0, unreadable = 0, bannedHits = 0;
-        Map<String, Integer> bannedByItem = new TreeMap<>(), keptByItem = new TreeMap<>();
-        StringBuilder banned = new StringBuilder();
+        int templates = 0, withItems = 0, lootContainers = 0, unreadable = 0, removedHits = 0, mobHits = 0;
+        Map<String, Integer> removedByItem = new TreeMap<>(), keptByItem = new TreeMap<>(), mobByItem = new TreeMap<>(), removedWhere = new TreeMap<>();
+        StringBuilder perTemplate = new StringBuilder();
         for (Map.Entry<ResourceLocation, net.minecraft.server.packs.resources.Resource> f : files.entrySet()) {
             templates++;
             CompoundTag tag;
@@ -349,7 +388,14 @@ final class Test497 {
                     lootContainers++;
                     continue;
                 }
-                scan(nbt, "block " + nbt.getString("id"), hits, found, bannedByItem, keptByItem);
+                String where = "block " + nbt.getString("id");
+                for (String k : nbt.getAllKeys()) {
+                    boolean real = StructureItems.REAL_KEYS.contains(k);
+                    CompoundTag one = new CompoundTag();
+                    one.put(k, nbt.get(k).copy());
+                    // 진짜 물건 칸은 지우고, 그 밖 (소환기의 몹 설정 · 장치의 거름망 · 주파수) 은 그대로
+                    scan(one, where, real ? hits : null, found, real ? removedByItem : mobByItem, keptByItem, removedWhere);
+                }
             }
             ListTag ents = tag.getList("entities", Tag.TAG_COMPOUND);
             for (int i = 0; i < ents.size(); i++) {
@@ -358,56 +404,69 @@ final class Test497 {
                     lootContainers++;
                     continue;
                 }
-                scan(e, "entity " + e.getString("id"), hits, found, bannedByItem, keptByItem);
+                String id = e.getString("id");
+                boolean handled = handledEntity(level, id);
+                scan(e, "entity " + id, handled ? hits : null, found, handled ? removedByItem : mobByItem, keptByItem, removedWhere);
             }
             if (found[0] > 0) withItems++;
             if (!hits.isEmpty()) {
-                bannedHits += hits.size();
+                removedHits += hits.size();
                 String id = f.getKey().getNamespace() + ":" + f.getKey().getPath().substring("structures/".length(), f.getKey().getPath().length() - 4);
-                banned.append("- ").append(id).append(": ").append(String.join(", ", hits)).append('\n');
+                perTemplate.append("- ").append(id).append(": ").append(String.join(", ", hits)).append('\n');
             }
         }
+        for (int n : mobByItem.values()) mobHits += n;
         StringBuilder out = new StringBuilder();
         out.append("# 건축물 설계도 안에 처음부터 놓인 물건 (RT Shop 4.9.7 점검)\n");
         out.append("# 설계도 ").append(templates).append("개 (읽지 못함 ").append(unreadable).append(") · 물건이 놓인 설계도 ").append(withItems)
                 .append(" · 전리품 표가 걸린 보관함 ").append(lootContainers).append("개 (열 때 전리품 규칙이 적용됨)\n");
-        out.append("# 4.9.7 부터 새 땅이 만들어질 때 지우는 것 (야생 상자 규칙): ").append(bannedHits).append("곳\n\n");
+        out.append("# 4.9.7 부터 새 땅이 만들어질 때 지우는 것 (야생 상자 규칙 — 미리 채운 보관함 · 액자 · 갑옷 거치대 · 수레 상자): ").append(removedHits).append("곳\n");
+        out.append("# 그대로 두는 것 — 몹이 든 장비 · 소환기의 몹 설정 · 장치의 거름망: ").append(mobHits).append("곳 (몹을 잡으면 드랍 규칙으로 빠지고, 장치의 것은 꺼낼 수 없는 표시)\n\n");
         out.append("## 지우는 물건 (아이템 → 곳 수)\n");
-        bannedByItem.forEach((k, n) -> out.append("- ").append(k).append(" × ").append(n).append('\n'));
-        out.append("\n## 설계도마다\n").append(banned);
+        removedByItem.forEach((k, n) -> out.append("- ").append(k).append(" × ").append(n).append('\n'));
+        out.append("\n## 어디에 놓였나 (블록 · 엔티티 → 곳 수)\n");
+        removedWhere.forEach((k, n) -> out.append("- ").append(k).append(" × ").append(n).append('\n'));
+        out.append("\n## 그대로 두는 것: 몹 · 소환기 · 장치 (아이템 → 곳 수)\n");
+        mobByItem.forEach((k, n) -> out.append("- ").append(k).append(" × ").append(n).append('\n'));
+        out.append("\n## 설계도마다 (지우는 것)\n").append(perTemplate);
         out.append("\n## 남는 물건 (아이템 → 곳 수 — 바닐라 · 해가 없는 모드 아이템)\n");
         keptByItem.forEach((k, n) -> out.append("- ").append(k).append(" × ").append(n).append('\n'));
         write("structure_items.txt", out.toString());
         SelfTest.info("4.9.7 structure templates in this pack: " + templates + " · with items placed in them " + withItems + " · loot containers " + lootContainers
-                + " · banned items placed " + bannedHits + " " + bannedByItem);
+                + " · banned items a new land cleans " + removedHits + " · left to mobs / spawners / device filters " + mobHits + " " + removedByItem.size() + " kinds");
         check("4.9.7 the structure templates can be read for the audit", templates == 0 || unreadable < templates, templates + " / unreadable " + unreadable);
     }
 
-    /** 저장 글 안의 물건을 찾는다 (id + Count). 막을 것은 hits 에. */
-    private static void scan(CompoundTag tag, String where, List<String> hits, int[] found, Map<String, Integer> bannedByItem, Map<String, Integer> keptByItem) {
+    /** 저장 글 안의 물건을 찾는다 (id + Count). 막을 것은 hits 에 (hits 가 null 이면 「그대로 두는 것」 으로 센다). */
+    private static void scan(CompoundTag tag, String where, List<String> hits, int[] found, Map<String, Integer> bannedByItem, Map<String, Integer> keptByItem,
+                             Map<String, Integer> removedWhere) {
         for (String k : tag.getAllKeys()) {
             Tag t = tag.get(k);
             if (t instanceof CompoundTag c) {
-                if (StructureItems.isItem(c)) item(c, where, hits, found, bannedByItem, keptByItem);
-                else scan(c, where, hits, found, bannedByItem, keptByItem);
+                if (StructureItems.isItem(c)) item(c, where, hits, found, bannedByItem, keptByItem, removedWhere);
+                else scan(c, where, hits, found, bannedByItem, keptByItem, removedWhere);
             } else if (t instanceof ListTag l && l.getElementType() == Tag.TAG_COMPOUND) {
                 for (int i = 0; i < l.size(); i++) {
                     CompoundTag c = l.getCompound(i);
-                    if (StructureItems.isItem(c)) item(c, where, hits, found, bannedByItem, keptByItem);
-                    else scan(c, where, hits, found, bannedByItem, keptByItem);
+                    if (StructureItems.isItem(c)) item(c, where, hits, found, bannedByItem, keptByItem, removedWhere);
+                    else scan(c, where, hits, found, bannedByItem, keptByItem, removedWhere);
                 }
             }
         }
     }
 
-    private static void item(CompoundTag c, String where, List<String> hits, int[] found, Map<String, Integer> bannedByItem, Map<String, Integer> keptByItem) {
+    private static void item(CompoundTag c, String where, List<String> hits, int[] found, Map<String, Integer> bannedByItem, Map<String, Integer> keptByItem,
+                             Map<String, Integer> removedWhere) {
         ItemStack s = ItemStack.of(c);
         if (s.isEmpty()) return;
         found[0]++;
         String id = String.valueOf(ForgeRegistries.ITEMS.getKey(s.getItem())) + (s.isEnchanted() ? " (인챈트)" : "");
         if (ItemPolicy.structureBanned(s)) {
-            hits.add(id + " @" + where);
             bannedByItem.merge(id, 1, Integer::sum);
+            if (hits != null) {
+                hits.add(id + " @" + where);
+                removedWhere.merge(where, 1, Integer::sum);
+            }
         } else {
             keptByItem.merge(id, 1, Integer::sum);
         }
