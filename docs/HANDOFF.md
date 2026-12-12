@@ -239,6 +239,8 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   화면 (NpcLookClient) 은 GHOST_LOOKS 에 든 모습은 투명한 몸 위에도 그림. 모습을 끈 화면에는 예전처럼 좀비 머리 · 가죽 옷.
   **시험**: Test493 (서버 — 옛 이름이 이야기 · 대화 · 책에 하나도 없음 · 영어도 새 이름 · 옛 이름표 바꾸기 · 창밖의 사람 모습) · ClientSelfTest2 (창밖의 사람이 window_mother 로 그려짐).
   그 밖에 npc_mock 의 held() 인자 순서를 잘못 쓴 곳 (nico2_d 장갑 · lea2_c 명부 — 고르지 않은 시안이라 게임에는 영향 없음) 을 바로잡음.
+  **CI · 배포**: ceecaaf3 의 run 48907750188 모두 통과 — server 1626 ALL PASS · base client 5 (알려진 것) / 473 · integration 1654 ·
+  modpack server 1748 · modpack client 503 · shader 20 → docs 만 덧붙여 v5-next103 · main · v5 에 올림. (4.9.2 의 main 판 run 48829873187 도 끝까지 통과.)
 - **(12-11) 4.9.2 — 「니코와 레아의 모습은 새로 추천해줘」 (18:11)** (작업 가지 v5-next103): 새 시안 넷씩 (tools/mock/npc_mock_s5_v2.py → npc_looks_s5_nico_lea_2.png · _pair.png 를 보냄).
   니코 1 소금 곶의 외출복 (세일러 깃 · 원장님이 단 이름표 · 빵) · 2 조사대 막내 (셈 매듭 끈 · 분필 셈 줄) · 3 덧댄 더플코트 (편지 다발) · 4 누빈 조끼 (끈 달린 장갑).
   레아 1 전령 기사의 외투 (문장을 떼어 낸 자리 · 등의 봉한 편지통) · 2 유적 조사원 (도기 조각 주머니) · 3 수석의 예복 (감춘 문장 · 기사단 명부) · 4 먼저 와 있는 사람 (두건 어깨 망토).
