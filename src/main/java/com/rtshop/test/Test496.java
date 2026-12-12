@@ -106,13 +106,16 @@ final class Test496 {
         int g1 = Vanguard.needs(p).size();
         if (gate != null && gi >= 0) gate[gi] = 1;
         List<Vanguard.Need> g2 = Vanguard.needs(p);
-        boolean gateOk = gate != null && g0 == 0 && g1 == 0 && g2.size() == 1 && "minecraft:vindicator".equals(g2.get(0).target) && g2.get(0).left == 2
-                && "minecraft:mansion".equals(g2.get(0).structure);
+        // 이 숨은 이야기는 그 모드 ("mod": "illusioner") 가 있을 때만 읽힌다 — 없으면 (기본 게임 시험) 건너뛴다
+        boolean gateSkip = gate == null;
+        boolean gateOk = gateSkip || (g0 == 0 && g1 == 0 && g2.size() == 1 && "minecraft:vindicator".equals(g2.get(0).target) && g2.get(0).left == 2
+                && "minecraft:mansion".equals(g2.get(0).structure));
         QuestManager.progressOf(p).active.remove("hidden_illusioner_2");
         SelfTest.check("4.9.6 every quest that asks for raid illagers (ravager · vindicator · pillager) summons them once the steps before are done: "
                         + "'When the Bell Rings' at once (1 Ravager · 4 Vindicators), 'The Song on the Banner' after the outpost is found (6 pillagers, at the outpost), "
                         + "'A Line Rewritten a Thousand Times' after the drafts are read (2 vindicator gatekeepers, in the mansion — they could never appear before)",
-                bellOk && flagOk && gateOk, "bell " + bellNeeds + " · banner before " + before + " after " + afterFound + " · gatekeepers " + g0 + "/" + g1 + "/" + g2);
+                bellOk && flagOk && gateOk, "bell " + bellNeeds + " · banner before " + before + " after " + afterFound
+                        + " · gatekeepers " + (gateSkip ? "(no illusioner quest here)" : g0 + "/" + g1 + "/" + g2));
     }
 
     private static void room(ServerLevel level, FakePlayer p) {
