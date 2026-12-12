@@ -1,5 +1,1 @@
-[
- {"name": "Fancy World Animations", "curseforge": ["fwa"], "modrinth": ["IAzUFvS6", "fwa"], "side": "client"},
- {"name": "Punchy! x Tiny Takeover", "curseforge": ["punchy-x-tiny-takeover", "tiny-takeover-x-punchy", "punchy-tiny-takeover", "punchy-puppies"], "modrinth": ["tiny-takeover-x-punchy"], "side": "client", "note": "mods.toml clientSideOnly = true — 전용 서버에서는 Forge 가 건너뛴다 (들기 기능은 싱글 · LAN 에서만)"},
- {"name": "Cinematic Cookery", "curseforge": ["cinematic-cookery"], "modrinth": ["cinematic-cookery"], "side": "client", "note": "0.3.0 은 mods.toml 에 clientSideOnly 가 없어 전용 서버에 넣으면 서버가 켜지지 않는다 (NoClassDefFoundError: MultiBufferSource) — 클라이언트에만"}
-]
+[]
