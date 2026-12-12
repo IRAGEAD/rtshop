@@ -25,7 +25,9 @@ public final class TradeGuard {
     public static volatile int removedForTest;
 
     public static boolean banned(MerchantOffer o) {
-        return ItemPolicy.tradeBanned(o.getResult()) || ItemPolicy.tradeBanned(o.getBaseCostA()) || ItemPolicy.tradeBanned(o.getCostB());
+        // 4.9.7: 파는 물건이 야생 상자에서 나오지 않는 것이면 (모드 장비 · 스킬북 · 그 밖의 모드 아이템 — item_policy.json tradeLikeChest) 그 거래도 뺀다
+        return ItemPolicy.tradeBanned(o.getResult()) || ItemPolicy.tradeBanned(o.getBaseCostA()) || ItemPolicy.tradeBanned(o.getCostB())
+                || ItemPolicy.tradeResultBanned(o.getResult());
     }
 
     /** 이 상인의 거래에서 금지 거래를 뺀다. 뺀 수. */
@@ -68,7 +70,16 @@ public final class TradeGuard {
     }
 
     private static void onOpen$safe(net.minecraftforge.event.entity.player.PlayerContainerEvent.Open event) {
-        if (!(event.getContainer() instanceof net.minecraft.world.inventory.MerchantMenu) || event.getEntity().level().isClientSide()) return;
+        if (!(event.getContainer() instanceof net.minecraft.world.inventory.MerchantMenu menu) || event.getEntity().level().isClientSide()) return;
+        // 4.9.7: 주민이 아닌 거래 상대 (모드의 상인 몹 등) 도 — 창이 가진 거래 목록에서 바로 뺀다 (목록은 이 뒤에 화면으로 보내진다)
+        try {
+            net.minecraft.world.item.trading.MerchantOffers offers = menu.getOffers();
+            int before = offers.size();
+            offers.removeIf(TradeGuard::banned);
+            if (before > offers.size()) removedForTest += before - offers.size();
+        } catch (Throwable t) {
+            RtShop.LOGGER.warn("[rtshop] 거래 창의 거래 정리 실패", t);
+        }
         try {
             for (AbstractVillager m : event.getEntity().level().getEntitiesOfClass(AbstractVillager.class,
                     event.getEntity().getBoundingBox().inflate(16), v -> v.getTradingPlayer() == event.getEntity())) {

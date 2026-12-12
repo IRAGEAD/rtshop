@@ -201,10 +201,17 @@ public final class EnchantRules {
             }
             try {
                 if (o != null && cfg().enabled && cfg().noEnchantTrades && enchanted(o.getResult())) return null;
+                // 4.9.7: 야생 상자에서 나오지 않는 물건 (모드 장비 · 스킬북 · 그 밖의 모드 아이템) 은 주민 · 떠돌이 상인도 팔지 않는다 (item_policy.json tradeLikeChest)
+                if (o != null && (ItemPolicy.tradeResultBanned(o.getResult()) || TradeGuard.banned(o))) return null;
             } catch (Throwable ignored) {
             }
             return o;
         }
+    }
+
+    /** 4.9.7 점검용: 감싸기 전의 거래 틀 (감싸지 않았으면 그대로). */
+    public static VillagerTrades.ItemListing unwrap(VillagerTrades.ItemListing l) {
+        return l instanceof Guarded g ? g.in() : l;
     }
 
     private static void wrapAll(List<VillagerTrades.ItemListing> list) {

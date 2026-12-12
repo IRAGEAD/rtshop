@@ -80,8 +80,10 @@ public final class ItemPolicy {
          *  13 (3.94.4, 사용자 12-02 09:30 "인챈트북의 얻는 길에 대해선 다로 진행"): noEnchantTable · noEnchantTrades · noEnchantAnvil (rules/EnchantRules).
          *  14 (3.94.11): bossLootTables.
          *  15 (3.95.0 EC-2, 사용자 12-07 "시장 경제도 다시 검토, 수정하고 내가 따로 저장한 가격도 네 설정대로" · 고른 「가. 모두 절반」):
-         *     만들 수 있는 장비의 상점 값 올리기 배수 2 · 3 · 5 → 1 · 1.5 · 2.5 (절반) — 파일에 고친 값이 있어도 덮는다. */
-        public static final int VERSION = 15;
+         *     만들 수 있는 장비의 상점 값 올리기 배수 2 · 3 · 5 → 1 · 1.5 · 2.5 (절반) — 파일에 고친 값이 있어도 덮는다.
+         *  16 (4.9.7, 사용자 12-12 23:10 「상자나 야생에서 모든 방법으로 얻을 수 없도록 막은 조치는 완벽히 된거야?」): tradeLikeChest ·
+         *     structureLikeChest — 주민 · 떠돌이 상인이 파는 것과 건축물에 미리 놓인 물건(액자 · 갑옷 거치대 · 미리 채운 보관함)도 야생 상자와 같은 규칙. */
+        public static final int VERSION = 16;
         /** 읽어 온 파일이 예전 판이라 고쳐 썼는가 (다시 저장한다). */
         transient boolean migrated;
         public boolean enabled = true;
@@ -152,6 +154,13 @@ public final class ItemPolicy {
         public boolean noEnchantTable = true;
         public boolean noEnchantTrades = true;
         public boolean noEnchantAnvil = true;
+        /**
+         * 4.9.7: 주민 · 떠돌이 상인(그 밖의 거래 상대도)이 파는 것도 야생 상자와 같은 규칙 (chestBanned) — 모드의 무기 · 방어구 · 장신구 · 스킬북 ·
+         * 그 밖의 모드 아이템은 팔지 않는다 (RPG 시리즈의 마법사 · 수도사 · 궁수 · 무기상 · 보석상 주민 등). 해가 없는 모드 아이템(음식 · 씨앗 · 장식 블록)과 바닐라 물건은 그대로.
+         */
+        public boolean tradeLikeChest = true;
+        /** 4.9.7: 건축물에 처음부터 놓인 물건 — 액자 · 갑옷 거치대 · 전리품 표 없이 미리 채운 보관함 — 도 야생 상자와 같은 규칙 (rules/StructureItems). */
+        public boolean structureLikeChest = true;
         public boolean gatherNoEnchanted = true;
         public boolean gatherNoModGear = true;
         public boolean fishingOnlyRelated = true;
@@ -252,6 +261,8 @@ public final class ItemPolicy {
             help.add("shopBannedKeepOwnWays: shopBan 에 적힌 모드의 장비는 '상점에서만' 규칙에서 빠진다 (조합법·전리품 그대로). 전리품까지 막으려면 lootBan 에도 적는다.");
             help.add("chestOnlySafeModItems · chestKeepPlain (3.92): 야생의 상자에서 모드 아이템은 기본으로 나오지 않는다 — 남는 것은 퀘스트가 건네 달라는 것, lootAllow 에 적은 것, 그리고 chestKeepPlain 이 true 면 효과 없는 음식과 기능 없는 블록(장식 · 식물 · 씨앗). 더 남기려면 lootAllow 에 적는다. 몹의 드랍은 mob_rules.json 의 drops (removeModItems · keepItems).");
             help.add("chestNoModGear · chestBan (3.92): 야생의 상자(건축물의 보관함)에서는 모드의 무기 · 방어구 · 도구 · 장신구가 하나도 나오지 않고(보스 아이템 · keep 도), chestBan 의 물건(기본: 모든 인챈트 북 · Epic Fight 스킬북)도 나오지 않는다. 몹 · 보스의 드롭은 mob_rules.json, 낚시 · 채집은 아래 gatherBan 쪽.");
+            help.add("tradeLikeChest · structureLikeChest (4.9.7): 주민 · 떠돌이 상인이 파는 것, 건축물에 처음부터 놓인 액자 · 갑옷 거치대의 물건과 전리품 표 없이 미리 채운 보관함의 물건도 "
+                    + "야생 상자와 같은 규칙 (chestNoModGear · chestBan · chestOnlySafeModItems …) 으로 빠진다. 끄면 예전처럼 거래는 tradeBan · 인챈트 규칙만, 건축물은 그대로.");
             help.add("noEnchantTable · noEnchantTrades · noEnchantAnvil (3.94.4): 인챈트를 직접 만드는 길을 막는다 — 인챈트 테이블은 열리지 않고, 주민 · 떠돌이 상인은 인챈트 북 · 인챈트가 붙은 물건을 팔지 않으며, 모루에 인챈트 북이나 인챈트가 붙은 물건을 넣으면 결과가 나오지 않는다 (수리 · 이름 바꾸기는 됨). 이미 가진 인챈트 장비는 그대로. false 로 바꾸면 그 길이 다시 열린다.");
             help.add("chestNoEnchanted · gatherNoEnchanted (3.94.1): 야생의 상자 / 낚시 · 채집 표에서 인챈트가 붙은 물건은 바닐라 장비라도 나오지 않는다 (물건째로 빠진다). false 로 바꾸면 예전처럼 나온다.");
             help.add("gatherBan · gatherNoModGear · fishingOnlyRelated · fishingKeep (3.94.1): 낚시 · 물물교환(피글린) · 선물 · 고고학 같은 채집 표에서는 gatherBan 의 물건(기본: 모든 인챈트 북 · Epic Fight 스킬북)과 모드 장비가 나오지 않는다. 낚시로 뽑는 표(낚싯대를 들고 여는 표 — Starcatcher 의 보물 포함)에서는 모드 아이템이 낚시와 관계있는 것만 나온다: 먹을 것 · 물고기 · 기능 없는 블록 · 퀘스트 아이템 · lootAllow · fishingKeep(기본: starcatcher 의 물건). 바닐라 아이템은 gatherBan 에 적은 것만 빠진다.");
@@ -299,6 +310,8 @@ public final class ItemPolicy {
             o.addProperty("noEnchantTable", noEnchantTable);
             o.addProperty("noEnchantTrades", noEnchantTrades);
             o.addProperty("noEnchantAnvil", noEnchantAnvil);
+            o.addProperty("tradeLikeChest", tradeLikeChest);
+            o.addProperty("structureLikeChest", structureLikeChest);
             o.add("gatherBan", arr(gatherBan));
             o.addProperty("gatherNoEnchanted", gatherNoEnchanted);
             o.addProperty("gatherNoModGear", gatherNoModGear);
@@ -358,6 +371,8 @@ public final class ItemPolicy {
             c.noEnchantTable = bool(o, "noEnchantTable", true);
             c.noEnchantTrades = bool(o, "noEnchantTrades", true);
             c.noEnchantAnvil = bool(o, "noEnchantAnvil", true);
+            c.tradeLikeChest = bool(o, "tradeLikeChest", true);
+            c.structureLikeChest = bool(o, "structureLikeChest", true);
             strings(o, "gatherBan", c.gatherBan, d.gatherBan);
             c.gatherNoEnchanted = bool(o, "gatherNoEnchanted", true);
             c.gatherNoModGear = bool(o, "gatherNoModGear", true);
@@ -379,6 +394,7 @@ public final class ItemPolicy {
             c.gearRaiseHighFrom = (int) num(o, "gearRaiseHighFrom", d.gearRaiseHighFrom);
             c.gearRaiseStrongDps = num(o, "gearRaiseStrongDps", d.gearRaiseStrongDps);
             int v = v0(o);
+            if (v < 16) c.migrated = true;   // 4.9.7: 거래 · 건축물의 새 칸(tradeLikeChest · structureLikeChest)을 파일에 적는다
             if (v < 15) {   // 3.95.0 (EC-2): 장비 값 절반 — "따로 저장한 가격도 네 설정대로" 라서 고친 값도 덮는다
                 c.gearRaiseLow = d.gearRaiseLow;
                 c.gearRaiseMid = d.gearRaiseMid;
@@ -895,6 +911,23 @@ public final class ItemPolicy {
         if (!s.c.chestOnlySafeModItems) return false;
         if (MobRules.questItem(id.toString())) return false;   // 이야기 · 퀘스트가 건네 달라는 것
         return !(s.c.chestKeepPlain && plain(item));
+    }
+
+    /**
+     * 4.9.7 (사용자 12-12 23:10 「상자나 야생에서 모든 방법으로 얻을 수 없도록 막은 조치는 완벽히 된거야?」): 거래 상대(주민 · 떠돌이 상인 · 모드의 상인)가
+     * 이 물건을 팔면 안 되는가 — 야생 상자와 같은 규칙 (tradeLikeChest 가 꺼져 있으면 언제나 false).
+     */
+    public static boolean tradeResultBanned(ItemStack stack) {
+        State s = st();
+        if (!s.c.enabled || !s.c.tradeLikeChest || stack == null || stack.isEmpty()) return false;
+        return chestBanned(stack);
+    }
+
+    /** 4.9.7: 건축물에 처음부터 놓인 이 물건(액자 · 갑옷 거치대 · 미리 채운 보관함)을 지워야 하는가 — 야생 상자와 같은 규칙 (structureLikeChest 가 꺼져 있으면 false). */
+    public static boolean structureBanned(ItemStack stack) {
+        State s = st();
+        if (!s.c.enabled || !s.c.structureLikeChest || stack == null || stack.isEmpty()) return false;
+        return chestBanned(stack);
     }
 
     /**

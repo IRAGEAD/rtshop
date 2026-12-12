@@ -1207,6 +1207,9 @@ jobs:
           echo "----- self-test -----"
           grep -v "^PASS" rtshop-selftest.txt | cut -c1-700 || true
           echo "checks passed: $(grep -c '^PASS' rtshop-selftest.txt 2>/dev/null)"
+          # 4.9.7: 거래 · 건축물 점검 목록 (ci-fullpack-screenshots 가 다른 run 에 덮여도 남게 로그에도)
+          echo "----- 4.9.7 trades audit -----"; head -n 400 config/rtshop/export/trades.txt 2>/dev/null | cut -c1-900 || true
+          echo "----- 4.9.7 structure items audit -----"; head -n 400 config/rtshop/export/structure_items.txt 2>/dev/null | cut -c1-900 || true
           echo "----- price check -----"
           grep -E "적자|자동으로 올렸|레시피 파일|해당 품목|손해|식품 상인|올린 음식" config/rtshop/export/audit.txt | cut -c1-3000 || true
           sed -n '/사서 만들어 팔 때 손해인 조리법/,/재료비 차이가 큰 음식:/p' config/rtshop/export/audit.txt | head -n 120 | cut -c1-300 || true

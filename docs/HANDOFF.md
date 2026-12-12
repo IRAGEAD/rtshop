@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-12-12 — 4.9.6: 셰이더 화면 (매 프레임 화면 알파 채움) · 화살 단계 (장비 단계에 맞추기) · 약탈자 처치 퀘스트 · 니코와 힐데의 대화 · 특수 능력 장비 값 (표 가) / 4.9.5: 다시 쓴 연대기 · 대화 띠 반투명 · 대화 카메라의 길에 유리)
+# 이어받기 안내 (2026-12-12 — 4.9.7: 거래 · 건축물에 놓인 물건도 야생 상자 규칙 · 모드팩 WunderLib 20.0.2 / BCLib 20.0.20 / 4.9.6: 셰이더 화면 · 화살 단계 · 약탈자 처치 퀘스트 · 니코와 힐데의 대화 · 특수 능력 장비 값)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -223,6 +223,14 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 - **늘 지킬 규칙 (12-09 00:52 사용자)**: 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」 — 새 능력 · 화살 · 성장은 장마다의 보스 · 몹과 견주어 보고 넣는다
   (견주기: docs/balance_growth_1209.md). 수치를 바꾸는 것은 여전히 사용자가 고른 뒤에만.
+- **(12-12 밤) 4.9.7 (가지 v5-next105, 4.9.6 위) — 사용자 23:10 「내가 전에 말했듯이 상자나 야생에서 모든 방법으로 얻을 수 없도록 막은 조치는 완벽히 된거야?」**:
+  막혀 있던 길 (상자 · 몹 · 보스의 책 · 낚시 · 물물교환 · 선물 · 고고학 · 인챈트 거래 · 인챈트 테이블/모루) 밖에 빈 곳 둘 → ① **거래**: ItemPolicy.tradeResultBanned (= chestBanned, tradeLikeChest) —
+  EnchantRules.Guarded (VillagerTradesEvent · WandererTradesEvent 에서 감싼 틀) 가 그런 거래를 만들지 않고, TradeGuard.banned 가 말을 걸 때 · 거래 뒤 · 거래 창이 열릴 때 (MerchantMenu.getOffers — 주민이 아닌 모드 상인도) 뺌.
+  ② **건축물에 놓인 물건**: rules/StructureItems — ChunkEvent.Load(isNewChunk) 에서 그 땅의 블록 엔티티 (전리품 표 없는 것: Container · 아이템 손잡이 · 저장 글) 와,
+  바로 앞에 같은 땅으로 들어온 (EntityJoinLevelEvent loadedFromDisk — 새 땅의 엔티티는 protoChunkToFullChunk 안에서 새 청크 알림 바로 앞에 들어옴) 액자 · 갑옷 거치대 · 수레 상자 · 떨어진 물건을 structureBanned 로 정리.
+  디스크에서 읽은 땅은 건드리지 않음 (기다리던 것은 버림 · 틱 끝에 비움). item_policy.json 16판 (tradeLikeChest · structureLikeChest).
+  Test497: 규칙 · 상자/액자/거치대 정리 · 디스크 땅 그대로 + 모드팩 전체의 모든 직업 · 떠돌이 상인 거래 (export/trades.txt) · 모든 건축물 설계도 안의 물건 (export/structure_items.txt) 점검 목록 (로그에도 찍음).
+  같은 판에 CI pack_files.json: WunderLib 20.0.2 (10241548) · BCLib 20.0.20 (10241586) — 사용자 21:56 「wunderlib과 bclib을 업데이트 했어」.
 - **(12-12 저녁) 4.9.6 — 사용자 20:16 「대화 연출에서 photon 셰이더를 키면 이렇게 돼」 (수산물 상인 대화 카메라, 화면 가운데 통째로 남색) + 「셰이더와 충돌하는 연출이 많은 것 같은데, 문제가 절대 발생하지 않게」 ·
   20:25 「니코와 레아(힐데)에게 말을 걸 때 무슨 일이세요가 아닌 각자의 캐릭터에 맞는 대사 … 일상적인 대화 기능도 … 주요 인물들인 만큼 더 신경써줘」 ·
   20:30 「화살 구매도 다른 장비들처럼 단계적으로 해금」 (고른 안 「장비 단계에 맞추기 (추천)」) · 20:36 「잿빛 무리가 제대로 나오지 않아. 이런 형식의 퀘스트에 이런 문제가 없도록」**:
