@@ -224,7 +224,8 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 - **늘 지킬 규칙 (12-09 00:52 사용자)**: 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」 — 새 능력 · 화살 · 성장은 장마다의 보스 · 몹과 견주어 보고 넣는다
   (견주기: docs/balance_growth_1209.md). 수치를 바꾸는 것은 여전히 사용자가 고른 뒤에만.
 - **(12-12 밤) 4.9.7 (가지 v5-next105, 4.9.6 위) — 사용자 23:10 「내가 전에 말했듯이 상자나 야생에서 모든 방법으로 얻을 수 없도록 막은 조치는 완벽히 된거야?」**:
-  막혀 있던 길 (상자 · 몹 · 보스의 책 · 낚시 · 물물교환 · 선물 · 고고학 · 인챈트 거래 · 인챈트 테이블/모루) 밖에 빈 곳 둘 → ① **거래**: ItemPolicy.tradeResultBanned (= chestBanned, tradeLikeChest) —
+  막혀 있던 길 (상자 · 몹 · 보스의 책 · 낚시 · 물물교환 · 선물 · 고고학 · 인챈트 거래 · 인챈트 테이블/모루) 밖에 빈 곳 둘 → ① **거래**: ItemPolicy.tradeResultBanned (= chestBanned, tradeLikeChest;
+  인챈트 북 · 인챈트는 빼고 봄 — noEnchantTrades 가 맡아 그 스위치를 끄면 다시 팔리게, 인챈트 붙은 모드 장비는 인챈트를 뗀 모습으로 판정) —
   EnchantRules.Guarded (VillagerTradesEvent · WandererTradesEvent 에서 감싼 틀) 가 그런 거래를 만들지 않고, TradeGuard.banned 가 말을 걸 때 · 거래 뒤 · 거래 창이 열릴 때 (MerchantMenu.getOffers — 주민이 아닌 모드 상인도) 뺌.
   ② **건축물에 놓인 물건**: rules/StructureItems — ChunkEvent.Load(isNewChunk) 에서 그 땅의 블록 엔티티 (전리품 표 없는 것: Container · 아이템 손잡이 · 저장 글) 와,
   바로 앞에 같은 땅으로 들어온 (EntityJoinLevelEvent loadedFromDisk — 새 땅의 엔티티는 protoChunkToFullChunk 안에서 새 청크 알림 바로 앞에 들어옴) 액자 · 갑옷 거치대 · 수레 상자 · 떨어진 물건을 structureBanned 로 정리.

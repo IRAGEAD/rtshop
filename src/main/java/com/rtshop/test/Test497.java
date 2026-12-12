@@ -74,7 +74,7 @@ final class Test497 {
             ResourceLocation id = ForgeRegistries.ITEMS.getKey(it);
             if (id == null || id.getNamespace().equals("minecraft") || id.getNamespace().startsWith("rtshop")) continue;
             ItemStack s = new ItemStack(it);
-            if (ItemPolicy.gear(it) && ItemPolicy.chestBanned(s)) return it;
+            if (ItemPolicy.gear(it) && ItemPolicy.chestBanned(s) && !ItemPolicy.tradeBanned(s)) return it;   // tradeBan (spmovesets) 에 걸리지 않는 것
         }
         return null;
     }
@@ -88,28 +88,43 @@ final class Test497 {
     // ------------------------------------------------------------------ ① 거래
 
     private static void tradeRule(ServerLevel level) {
-        Item gear = modGear();
-        ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
-        boolean rule = ItemPolicy.tradeResultBanned(book) && !ItemPolicy.tradeResultBanned(new ItemStack(Items.BREAD))
-                && !ItemPolicy.tradeResultBanned(new ItemStack(Items.IRON_SWORD)) && (gear == null || ItemPolicy.tradeResultBanned(new ItemStack(gear)));
-        // 거래 틀을 감싸면: 막을 물건을 주는 거래는 만들어지지 않는다
-        ItemStack sold = gear == null ? book : new ItemStack(gear);
-        VillagerTrades.ItemListing bad = (trader, random) -> new MerchantOffer(new ItemStack(Items.EMERALD, 5), sold.copy(), 4, 5, 0.05F);
-        VillagerTrades.ItemListing good = (trader, random) -> new MerchantOffer(new ItemStack(Items.EMERALD, 1), new ItemStack(Items.BREAD, 6), 16, 1, 0.05F);
-        Villager v = new Villager(EntityType.VILLAGER, level);
-        MerchantOffer badOffer = EnchantRules.wrap(bad).getOffer(v, level.random);
-        MerchantOffer goodOffer = EnchantRules.wrap(good).getOffer(v, level.random);
-        // 이미 있던 거래 (업데이트 전에 만들어진 주민): 말을 걸거나 창을 열 때 빠진다
-        MerchantOffers offers = new MerchantOffers();
-        offers.add(bad.getOffer(v, level.random));
-        offers.add(good.getOffer(v, level.random));
-        v.setOffers(offers);
-        int stripped = TradeGuard.strip(v);
-        boolean left = v.getOffers().size() == 1 && v.getOffers().get(0).getResult().is(Items.BREAD);
-        check("4.9.7 villagers and wandering traders don't sell what wild chests don't give (" + (gear == null ? "an enchanted book" : ForgeRegistries.ITEMS.getKey(gear)) + "): "
-                        + "such a trade is never made, one made before the update is taken off when the trader is used, bread · a plain iron sword stay",
-                rule && badOffer == null && goodOffer != null && stripped == 1 && left,
-                "rule " + rule + " · new trade " + (badOffer == null ? "not made" : "made") + " / bread " + (goodOffer != null) + " · stripped " + stripped + " left " + left);
+        Item gear = modGear();   // 진짜 규칙으로 고른다
+        // 모드가 없는 시험에서는 나침반을 「야생 상자에서 나오지 않는 것」으로 적어 대신 본다
+        ItemPolicy.Config tp = ItemPolicy.Config.defaults();
+        tp.chestBan.add("minecraft:compass");
+        ItemPolicy.setForTest(tp);
+        try {
+            ItemStack compass = new ItemStack(Items.COMPASS);
+            boolean rule = ItemPolicy.tradeResultBanned(compass) && !ItemPolicy.tradeResultBanned(new ItemStack(Items.BREAD))
+                    && !ItemPolicy.tradeResultBanned(new ItemStack(Items.IRON_SWORD)) && !ItemPolicy.tradeResultBanned(enchantedSword())
+                    && !ItemPolicy.tradeResultBanned(new ItemStack(Items.ENCHANTED_BOOK))   // 인챈트는 noEnchantTrades 가 맡는다
+                    && (gear == null || ItemPolicy.tradeResultBanned(new ItemStack(gear)));
+            // 거래 틀을 감싸면: 막을 물건을 주는 거래는 만들어지지 않는다
+            ItemStack sold = gear == null ? compass : new ItemStack(gear);
+            VillagerTrades.ItemListing bad = (trader, random) -> new MerchantOffer(new ItemStack(Items.EMERALD, 5), sold.copy(), 4, 5, 0.05F);
+            VillagerTrades.ItemListing good = (trader, random) -> new MerchantOffer(new ItemStack(Items.EMERALD, 1), new ItemStack(Items.BREAD, 6), 16, 1, 0.05F);
+            Villager v = new Villager(EntityType.VILLAGER, level);
+            MerchantOffer badOffer = EnchantRules.wrap(bad).getOffer(v, level.random);
+            MerchantOffer goodOffer = EnchantRules.wrap(good).getOffer(v, level.random);
+            // 이미 있던 거래 (업데이트 전에 만들어진 주민): 말을 걸거나 창을 열 때 빠진다
+            MerchantOffers offers = new MerchantOffers();
+            offers.add(bad.getOffer(v, level.random));
+            offers.add(good.getOffer(v, level.random));
+            v.setOffers(offers);
+            int stripped = TradeGuard.strip(v);
+            boolean left = v.getOffers().size() == 1 && v.getOffers().get(0).getResult().is(Items.BREAD);
+            // 끄면 (tradeLikeChest = false) 예전처럼 판다
+            tp.tradeLikeChest = false;
+            ItemPolicy.setForTest(tp);
+            boolean off = !ItemPolicy.tradeResultBanned(compass) && EnchantRules.wrap(bad).getOffer(v, level.random) != null;
+            check("4.9.7 villagers and wandering traders don't sell what wild chests don't give (" + (gear == null ? "a compass written into chestBan" : ForgeRegistries.ITEMS.getKey(gear)) + "): "
+                            + "such a trade is never made, one made before the update is taken off when the trader is used, bread · a plain iron sword stay, "
+                            + "enchanted books and enchantments are left to noEnchantTrades, and tradeLikeChest switches it off",
+                    rule && badOffer == null && goodOffer != null && stripped == 1 && left && off,
+                    "rule " + rule + " · new trade " + (badOffer == null ? "not made" : "made") + " / bread " + (goodOffer != null) + " · stripped " + stripped + " left " + left + " · off " + off);
+        } finally {
+            ItemPolicy.reload();
+        }
     }
 
     // ------------------------------------------------------------------ ② 건축물의 물건

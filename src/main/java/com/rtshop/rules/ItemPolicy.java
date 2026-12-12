@@ -920,6 +920,13 @@ public final class ItemPolicy {
     public static boolean tradeResultBanned(ItemStack stack) {
         State s = st();
         if (!s.c.enabled || !s.c.tradeLikeChest || stack == null || stack.isEmpty()) return false;
+        // 인챈트 북 · 인챈트는 noEnchantTrades (EnchantRules) 가 맡는다 — 그 스위치를 끄면 다시 팔 수 있게. 인챈트가 붙은 모드 장비는 장비로서 여기서 빠진다.
+        if (stack.getItem() instanceof net.minecraft.world.item.EnchantedBookItem) return false;
+        if (stack.isEnchanted()) {
+            ItemStack plain = stack.copy();
+            plain.removeTagKey("Enchantments");
+            return chestBanned(plain);
+        }
         return chestBanned(stack);
     }
 
