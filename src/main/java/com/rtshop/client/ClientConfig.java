@@ -236,6 +236,11 @@ public final class ClientConfig {
      */
     public boolean auctionNotesEnabled = true;
     public double auctionNotesX = -1, auctionNotesY = -1;
+    /**
+     * 4.9.6 (사용자 12-12 「셰이더와 충돌하는 연출 … 문제가 절대 발생하지 않게」): 셰이더 (Oculus + Photon 등) 에서 화면이 하늘빛 · 남색으로 덮이지 않게
+     * 프레임 끝에 화면의 불투명도(알파)만 채운다 (색은 그대로 — ScreenAlpha). true = 세계가 있는 동안 매 프레임, false = RT Shop 의 연출 · 창이 있을 때만.
+     */
+    public boolean screenAlphaEveryFrame = true;
     public int auctionNotesSize = 0;
     public int auctionNotesSeconds = 6;
 
@@ -318,6 +323,7 @@ public final class ClientConfig {
             o.addProperty("_설명", "Gold 표시 박스·퀘스트 HUD·PvP 표시(pvpHud*)의 위치와 크기(화면 크기에 대한 비율 0~1). 게임 안에서 /rtshop hud 로 끌어서 옮길 수 있습니다. questHudScale 은 글자 배율, questHudMax 는 한 번에 보일 퀘스트 수, hudFont/questHudFont 는 글꼴(빈 값 = 기본), hudTextScale 은 Gold 글자 크기입니다. altarOrbColor 는 룬 제단 가운데 구슬의 색(ice 달빛 은백 · blue 별빛 푸른색 · gold 황금빛 · violet 자수정 보라 · jade 비취 청록 · rose 장미빛), 고친 뒤 게임을 다시 켜면 적용됩니다. bgmEnabled · bgmVolume 은 배경 음악(낮 · 밤)을 켜고 끄기와 소리 크기(0 ~ 1, 게임의 '음악' 소리 크기에 곱함)입니다 — 게임의 '음악 및 소리' 설정 화면이나 /bgm 으로도 바꿉니다.");
             o.addProperty("configVersion", CONFIG_VERSION);
             o.addProperty("hudEnabled", hudEnabled);
+            o.addProperty("screenAlphaEveryFrame", screenAlphaEveryFrame);
             o.addProperty("hudX", hudX);
             o.addProperty("hudY", hudY);
             o.addProperty("hudWidth", hudWidth);
@@ -427,6 +433,7 @@ public final class ClientConfig {
                 if (o.has("hudWidth")) c.hudWidth = o.get("hudWidth").getAsDouble();
                 if (o.has("hudHeight")) c.hudHeight = o.get("hudHeight").getAsDouble();
                 c.clamp();
+                if (o.has("screenAlphaEveryFrame")) c.screenAlphaEveryFrame = o.get("screenAlphaEveryFrame").getAsBoolean();
                 if (o.has("questHudEnabled")) c.questHudEnabled = o.get("questHudEnabled").getAsBoolean();
                 if (o.has("questHudX")) c.questHudX = o.get("questHudX").getAsDouble();
                 if (o.has("questHudY")) c.questHudY = o.get("questHudY").getAsDouble();

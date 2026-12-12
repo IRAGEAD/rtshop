@@ -28,7 +28,7 @@ public final class StoryGates {
         if (p instanceof net.minecraftforge.common.util.FakePlayer && !applyToFakeForTest) return null;
         // 3.84: 무기 뽑기 티켓은 1장을 마친 뒤에 산다 (무기 뽑기가 1장 뒤에 열리므로)
         if (com.rtshop.gacha.Gacha.weaponTicket(s) && com.rtshop.gacha.GachaConfig.get().weaponAfterChapter1 && !passed(p, "story_ch1_done", "story_1_41")) return "1장";
-        // 4.0.0: 효과 화살 · 치유/고통 물약 화살은 그 장부터 (EffectArrows.gates)
+        // 4.0.0: 효과 화살 · 물약 화살은 그 단계부터 (EffectArrows.gates — 4.9.6: 장비와 같은 단계, 1장 중반 포함)
         String arrow = com.rtshop.arrow.EffectArrows.lockFor(p, s);
         if (arrow != null) return arrow;
         if (!gear(s)) return null;
@@ -59,9 +59,9 @@ public final class StoryGates {
         o.addProperty("weaponGacha", com.rtshop.gacha.GachaConfig.get().weaponAfterChapter1 && !p.isCreative() && !chapter1Done(p) ? "1장" : "");
         // 4.0.0: 장으로 잠근 화살 (열쇠 → "1장" 같은 잠금 이름, 열렸으면 "")
         com.google.gson.JsonObject items = new com.google.gson.JsonObject();
-        for (java.util.Map.Entry<String, Integer> g : com.rtshop.arrow.EffectArrows.gates().entrySet()) {
-            boolean open = !enabled || p.isCreative() || chapterDone(p, g.getValue() - 1);
-            items.addProperty(g.getKey(), open ? "" : (g.getValue() - 1) + "장");
+        for (java.util.Map.Entry<String, String> g : com.rtshop.arrow.EffectArrows.gates().entrySet()) {
+            boolean open = !enabled || p.isCreative() || com.rtshop.arrow.EffectArrows.open(p, g.getValue());
+            items.addProperty(g.getKey(), open ? "" : g.getValue());
         }
         o.add("items", items);
         com.rtshop.net.ShopNet.CHANNEL.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> p),
@@ -82,6 +82,11 @@ public final class StoryGates {
             case 4 -> passed(p, "story_ch4_done", "story_4_29");
             default -> n <= 0;
         };
+    }
+
+    /** 4.9.6: 1장 중반 (세 끝을 떠날 때 — 희귀 장비가 열리는 때) 을 지났는가 (그 퀘스트가 없는 서버는 지난 것으로 본다). 1장을 마쳤으면 당연히 참. */
+    public static boolean midChapter1Done(ServerPlayer p) {
+        return passed(p, "ch1_three_ends", "story_1_14") || passed(p, "story_ch1_done", "story_1_41");
     }
 
     /** 1장을 마쳤는가 (1장 마지막 퀘스트가 없는 서버는 마친 것으로 본다). */

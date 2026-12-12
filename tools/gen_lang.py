@@ -3020,6 +3020,8 @@ NEW = {
  "rtshop.auction.stage_custom": ('직접', 'Custom'),
  "rtshop.auction.stage_next": ('다음: %s', 'Next: %s'),
  "rtshop.auction.stage_log": ('입찰 기록: %s', 'Bids: %s'),
+ # ---- 4.9.6: 화살 구매 단계 (장비와 같은 단계 — 불꽃 · 서리는 1장 중반부터)
+ "rtshop.arrow.shop_from_mid": ('장비 상인: 1장 중반부터 판매 (만들기는 언제나)', 'Blacksmith: sold from mid Chapter 1 (crafting any time)'),
 }
 ko = dict(ko_old); en = dict(en_old)
 for k, (a, b) in NEW.items():

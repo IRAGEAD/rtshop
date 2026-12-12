@@ -397,6 +397,8 @@ public final class ClientEvents {
         int sw = event.getWindow().getGuiScaledWidth(), sh = event.getWindow().getGuiScaledHeight();
         if (Cinematic.active()) Cinematic.render(event.getGuiGraphics(), sw, sh);
         if (EnhanceFx.active() && Minecraft.getInstance().screen == null) EnhanceFx.render(event.getGuiGraphics(), sw, sh);
+        // 4.9.6: HUD 를 끄면 바닐라 비네트도 빠져 셰이더에서 화면 알파가 빈 칸이 하늘빛 · 남색으로 보였다 — 이 프레임 끝에 알파를 채운다 (ScreenAlpha)
+        ScreenAlpha.hudHidden = true;
         event.setCanceled(true);
     }
 

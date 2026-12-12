@@ -1,0 +1,36 @@
+diff --git a/src/main/java/com/rtshop/shop/ShopLoader.java b/src/main/java/com/rtshop/shop/ShopLoader.java
+index d290a381..aa3b8f20 100644
+--- a/src/main/java/com/rtshop/shop/ShopLoader.java
++++ b/src/main/java/com/rtshop/shop/ShopLoader.java
+@@ -275,7 +275,8 @@ public final class ShopLoader {
+             "food+food_bnc@1",   // 3.94.10 (BC-1): Brewin' And Chewin' 의 술통 술을 「음료·주류」로 (술집 술처럼, 값은 재료 값 기준)
+             "food+food_bnc@2",   // 3.94.13 (아래 줄 설명)
+             "blacksmith+blacksmith_arrows@1",   // 4.0.0 (사용자 12-08 메모 46): 장비 상인의 효과 화살 열 가지 · 물약 화살 다섯 가지 (사 주지 않음, 장으로 잠금은 StoryGates)
+-            "blacksmith+blacksmith_arrows@2"};   // 4.4.0 (사용자 12-09): 도탄 25 · 산탄 50 · 지뢰 55 · 로켓 추진 80 G (이미 있는 화살은 그대로)
++            "blacksmith+blacksmith_arrows@2",   // 4.4.0 (사용자 12-09): 도탄 25 · 산탄 50 · 지뢰 55 · 로켓 추진 80 G (이미 있는 화살은 그대로)
++            "blacksmith+blacksmith_special@1"};   // 4.9.6 (사용자 12-12 20:33): 고유 스킬 · 능력이 있는 모드 장비의 사는 값 ("exact") · 개발용 시험 아이템 빼기 (exclude)
+     // 3.94.13 (BC-2, 사용자 12-04 11:36 "brewin' and chewin' 모드의 음식들이 상인들에게서 구매와 판매가 모두 막혀"): 술통에서 익히는 음식 · 퐁뒤 냄비 · 그 밖의 B&C 음식
+ 
+     /** 한 번만 하는 상점 파일 고치기 (3.74.0 부터): 이름 → 할 일. 기록(added_shops.txt)에 이름이 없을 때 한 번. */
+@@ -666,6 +667,21 @@ public final class ShopLoader {
+             }
+             shop.add("auto", arr);
+         }
++        // 4.9.6: 빼는 목록(exclude)도 — 없는 줄만 덧붙인다 (개발용 시험 아이템 등)
++        if (add.has("exclude") && add.get("exclude").isJsonArray()) {
++            com.google.gson.JsonArray arr = shop.has("exclude") && shop.get("exclude").isJsonArray() ? shop.getAsJsonArray("exclude") : new com.google.gson.JsonArray();
++            Set<String> have = new HashSet<>();
++            for (com.google.gson.JsonElement e : arr) {
++                if (e.isJsonPrimitive()) have.add(e.getAsString());
++            }
++            for (com.google.gson.JsonElement e : add.getAsJsonArray("exclude")) {
++                if (e.isJsonPrimitive() && have.add(e.getAsString())) {
++                    arr.add(e.getAsString());
++                    n++;
++                }
++            }
++            shop.add("exclude", arr);
++        }
+         for (String key : new String[]{"categories", "items"}) {
+             if (!add.has(key)) {
+                 continue;

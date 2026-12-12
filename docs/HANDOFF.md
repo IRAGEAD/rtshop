@@ -1,4 +1,4 @@
-# 이어받기 안내 (2026-12-12 — 4.9.5: 다시 쓴 연대기 (바뀐 이야기 알려 주기) · 대화 띠 반투명 · 대화 카메라의 길에 유리 / 4.9.4: 어부 NPC 크래시 (모드팩 18 의 Fabric API 조각 × 마스터 어부 보트 거래) · 대화 카메라 하늘색 화면 · 상호작용 동안 카메라 유지)
+# 이어받기 안내 (2026-12-12 — 4.9.6: 셰이더 화면 (연출 중 화면 알파 채움) · 화살 단계 (장비 단계에 맞추기) · 잿빛 무리 같은 약탈자 처치 퀘스트 · 니코와 힐데의 대화 / 4.9.5: 다시 쓴 연대기 · 대화 띠 반투명 · 대화 카메라의 길에 유리)
 
 새 세션은 이 파일 하나만 읽으면 이어서 일할 수 있게 적었습니다. 더 자세한 것은 `docs/worklist.md`(요청 목록·진행), `docs/story_bible_pointer.md`(코드 지도), `docs/review_checklist.md`(사용자가 직접 볼 것) 에 있습니다.
 
@@ -223,6 +223,27 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 - **늘 지킬 규칙 (12-09 00:52 사용자)**: 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」 — 새 능력 · 화살 · 성장은 장마다의 보스 · 몹과 견주어 보고 넣는다
   (견주기: docs/balance_growth_1209.md). 수치를 바꾸는 것은 여전히 사용자가 고른 뒤에만.
+- **(12-12 저녁) 4.9.6 — 사용자 20:16 「대화 연출에서 photon 셰이더를 키면 이렇게 돼」 (수산물 상인 대화 카메라, 화면 가운데 통째로 남색) + 「셰이더와 충돌하는 연출이 많은 것 같은데, 문제가 절대 발생하지 않게」 ·
+  20:25 「니코와 레아(힐데)에게 말을 걸 때 무슨 일이세요가 아닌 각자의 캐릭터에 맞는 대사 … 일상적인 대화 기능도 … 주요 인물들인 만큼 더 신경써줘」 ·
+  20:30 「화살 구매도 다른 장비들처럼 단계적으로 해금」 (고른 안 「장비 단계에 맞추기 (추천)」) · 20:36 「잿빛 무리가 제대로 나오지 않아. 이런 형식의 퀘스트에 이런 문제가 없도록」**:
+  **셰이더 화면** (client/ScreenAlpha): 사진의 남색 (8,9,17) 은 정확히 RT Shop 의 띠가 없는 칸이고 띠 칸은 띠의 투명도만큼 세계가 보임 → 색이 아니라 화면 알파를 따라 보인 것.
+  Oculus + Photon 은 세계를 그린 뒤 주 렌더 타깃의 알파를 비워 두고, 평소엔 바닐라 비네트가 알파를 채우지만 RT Shop 연출 (ClientEvents.onGuiPre 가 HUD 를 통째로 끔 — 대화 카메라 · 이야기 장면 · 보스 등장 · 뽑기 · 강화 대성공 · 마법 다가가기) 엔 빠짐.
+  → RenderTickEvent END (LOWEST, 모든 그리기 뒤 · 창에 옮기기 전) 에 colorMask(알파만) + glClear 로 알파 = 1 (지운 색 되돌림). 반투명 창 · 띠 (기본 섞기는 알파 := 그림의 알파) · F1 · 빠른 그래픽도
+  같은 일이 날 수 있어 세계가 있는 동안 매 프레임 (client.json screenAlphaEveryFrame 기본 true, false 면 HUD 를 끈 프레임 · TalkCam/BossCam/Cinematic · hideHud · com.rtshop. 창일 때만).
+  바닐라 blitToScreen 은 colorMask(…, false) 로 알파를 옮기지 않고 스크린샷은 불투명으로 읽으므로 셰이더가 없으면 바뀌는 것 없음.
+  ClientCamTest: 대화 카메라 사진 (158) 뒤 다음 채움의 앞뒤를 재어 (info) 알파가 덜 찬 비율 · 채운 뒤 0% · 색 그대로를 확인 (셰이더 단계에서 앞의 비율이 크면 원인 확인).
+  **화살 단계** (EffectArrows.gates 가 잠금 이름 Map<String,String>, open(p, lock), StoryGates.midChapter1Done = ch1_three_ends · story_1_14 또는 1장 끝): 처음 일반 · 조명 · 바람,
+  1장 중반 불꽃 · 서리 · 분광 · 독 · 느림 · 나약함 물약 (긴 · 강한 것 포함), 1장 뒤 물 · 축복 · 관통 · 연막 · 속박 · 독구름 · 도탄 · 치유 · 고통, 2장 뒤 분열 · 표식 · 흡혈 · 폭발 · 지뢰 · 산탄, 3장 뒤 화살비 · 번개 · 로켓 추진.
+  설명 줄 rtshop.arrow.shop_from_mid. 값은 그대로 (수치 변경 없음).
+  **약탈자 무리 처치 퀘스트** (story/Vanguard 일반화): 잿빛 무리가 안 나온 까닭 — 하늘이 보여야만 (나무 아래 실패) · 남의 땅 · 좁은 땅 · 실내에서 말없이 건너뜀, 숨은 이야기 hidden_illusioner_2 의 저택 문지기는
+  MansionIllagers 가 디스크에서 읽힌 저택 일리저를 지워 나올 수 없었음. → needs(p): 진행 중인 모든 퀘스트의 KILL 목표 중 SUMMONED (파괴수 · 변명자 · 약탈자) 이고 StoryArena 가 맡지 않으며 앞의 KILL 이 아닌 목표를 다 한 것,
+  구조물 목표 (STRUCTURE) 가 있으면 그 구조물 ±32칸에서만. 땅 위 판정은 잎을 뺀 높이 −2 (나무 아래도 땅 위), 땅 위에서 자리가 없으면 같은 층 (findLocal — 보이는 자리 먼저, 파괴수 크기 → 변명자 크기),
+  곁에 이미 있는 같은 몹만큼 덜 부름, 평화로움 · 마을 안은 한 번, 남의 땅 · 자리 없음은 1분에 한 번 까닭 알림. Test496 (needs · 지붕 있는 방 · 잎 아래) · Test39424 는 다른 퀘스트를 잠시 치워 둠.
+  **니코 · 힐데의 대화** (dialogue.json 판 31): quest_nico (인사 9 · 일상 11 · 화제 7) · quest_lea (= 힐데, 인사 10 · 일상 8 · 화제 6) — 장마다 (ch1_nico_named · story_ch1..4_done · ch4_jar_mark · story_done,
+  힐데는 story_1_17 · clue_scale_open · clue_cape_tablet · story_5_02 도) 인사가 바뀌고, 힐데의 「할아버지」 화제는 clue_cape_tablet 전, 「지크문트의 빚」 은 뒤. 모두 {ko,en}, 옛 이름 (레아 · 아라 …) 없음.
+  **값 다시 매기기 (20:33)**: 제안 (docs/pending/special_prices/proposal.md · reprice.json · reprice.py, 가 그대로 · 나 올림만 · 다 70% · 라 130%) 을 보냈고 고르기를 기다림 —
+  고르면 docs/pending/special_prices/blacksmith_special.json (exact 값 93 · invincible 시험 아이템 셋 exclude) 을 src/main/resources/rtshop_defaults/ 로 + shoploader.patch (APPENDED "blacksmith+blacksmith_special@1" ·
+  appendItems 가 조각의 exclude 도 덧붙임) 를 git apply, 고른 안에 맞게 값 조정, 시험 (exact 값 · exclude · 매입가 ≤ 사는 값).
 - **(12-12 오후) 4.9.5 — 「이미 1장을 진행한 사람들이 나중에 니코나 힐데 등이 나올 때 혼동하지 않도록 요약이나 설명 등으로 변경된 스토리를 알려 주면」 (14:22) ·
   「상호작용 시 화면 위아래에 나오는 검은 띠를 투명도를 조절하든가 해서 자연스럽게」 (14:50) → 그림 시안 (docs/design/recap/recap_options.png 가 책 · 나 화면 · 다 이사벨의 대화,
   docs/design/letterbox/letterbox_options.png 가 지금 · 나 반투명 + 부드러운 끝 · 다 아래만 · 라 얇은 반투명) 에서 사용자가 15:42 「대화 연출은 나 · 바뀐 이야기 화면도 나」**:

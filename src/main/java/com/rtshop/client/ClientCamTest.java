@@ -178,6 +178,19 @@ final class ClientCamTest {
             check("3.96.0 SH-1 " + tag + ": the talk camera turns to the villager in a low room without a sky frame (eye height kept, eased in)",
                     cam && noFlash(tag + "_talkcam"), "cam=" + cam + " · " + FlashWatch.text(tag + "_talkcam") + " · at " + TalkCam.lastForTest);
             shot(mc, "158_" + tag + "_talkcam");
+            // 4.9.6: 프레임 끝의 화면 알파 — 셰이더를 켜면 RT Shop 이 그리지 않은 칸의 알파가 비어 하늘빛 · 남색으로 보였다 (사용자 12-12 20:16 사진)
+            ScreenAlpha.lowBeforeForTest = -1;
+            ScreenAlpha.lowAfterForTest = -1;
+            ScreenAlpha.probeNextForTest = true;
+            waitTicks(8);
+        });
+        out.add(mc -> {
+            boolean probed = ScreenAlpha.lowAfterForTest >= 0;
+            check("(info) 4.9.6 " + tag + ": during the talk camera, the share of the screen whose alpha (opacity) was not full before RT Shop fills it",
+                    true, probed ? (Math.round(ScreenAlpha.lowBeforeForTest * 1000) / 10.0) + "% (the shader leaves it empty where nothing is drawn)" : "not probed");
+            check("4.9.6 " + tag + ": during the talk camera every frame ends with the whole screen opaque (alpha filled) and the fill does not change any colour",
+                    probed && ScreenAlpha.lowAfterForTest == 0 && ScreenAlpha.rgbBeforeForTest == ScreenAlpha.rgbAfterForTest,
+                    "after " + ScreenAlpha.lowAfterForTest + " · colours same " + (ScreenAlpha.rgbBeforeForTest == ScreenAlpha.rgbAfterForTest) + " · fills " + ScreenAlpha.fillsForTest);
             FlashWatch.arm(tag + "_talkcam_back", 2200);
             mc.setScreen(null);
             waitTicks(48);

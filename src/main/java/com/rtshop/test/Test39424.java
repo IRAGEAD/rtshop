@@ -37,6 +37,10 @@ final class Test39424 {
             return;
         }
         int[] before = QuestManager.progressOf(a).active.get(quest);
+        // 4.9.6: 불러내는 목표가 모든 퀘스트로 넓어졌다 — 이 점검 동안은 시험용 플레이어의 다른 진행 중 퀘스트를 잠깐 치운다
+        Map<String, int[]> others = new LinkedHashMap<>(QuestManager.progressOf(a).active);
+        others.remove(quest);
+        QuestManager.progressOf(a).active.keySet().removeAll(others.keySet());
         try {
             QuestManager.progressOf(a).active.remove(quest);
             Map<String, Integer> none = Vanguard.need(a);
@@ -173,6 +177,7 @@ final class Test39424 {
             Vanguard.dismiss(a.getUUID());
             if (before == null) QuestManager.progressOf(a).active.remove(quest);
             else QuestManager.progressOf(a).active.put(quest, before);
+            QuestManager.progressOf(a).active.putAll(others);
         }
     }
 }

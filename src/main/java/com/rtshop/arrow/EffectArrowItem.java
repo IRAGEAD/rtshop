@@ -41,7 +41,11 @@ public class EffectArrowItem extends ArrowItem {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tip, TooltipFlag flag) {
         tip.add(Component.translatable("item.rtshop." + kind.itemId() + ".tip").withStyle(ChatFormatting.GRAY));
-        if (kind.chapter > 1) {
+        // 4.9.6: 불꽃 · 서리는 1장 중반부터 (희귀 장비와 같이)
+        String lock = EffectArrows.lockName(kind);
+        if (EffectArrows.MID1.equals(lock)) {
+            tip.add(Component.translatable("rtshop.arrow.shop_from_mid").withStyle(ChatFormatting.DARK_GRAY));
+        } else if (lock != null) {
             tip.add(Component.translatable("rtshop.arrow.shop_from", kind.chapter).withStyle(ChatFormatting.DARK_GRAY));
         }
     }

@@ -166,29 +166,60 @@ final class Test400Arrows {
     private static void gates(ServerLevel level) {
         FakePlayer g = Test398.fresh(level, "t400_newcomer");
         boolean keep = StoryGates.applyToFakeForTest;
-        String[] flags = {"story_ch1_done", "story_ch2_done", "story_ch3_done"};
+        String[] flags = {"ch1_three_ends", "story_ch1_done", "story_ch2_done", "story_ch3_done"};
         try {
             StoryGates.applyToFakeForTest = true;
             for (String f : flags) QuestManager.setFlag(g, f, false);
             String fire = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.FIRE)));
-            String holy = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.HOLY)));
-            String blast = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.BLAST)));
-            String storm = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.STORM)));
+            String frost = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.FROST)));
+            String torch = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.TORCH)));
             String gust = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.GUST)));
-            String venom = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.VENOM)));
-            String leech = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.LEECH)));
-            String volley = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.VOLLEY)));
-            String harm = StoryGates.lockedChapter(g, PotionUtils.setPotion(new ItemStack(Items.TIPPED_ARROW), Potions.HARMING));
+            String plain = StoryGates.lockedChapter(g, new ItemStack(Items.ARROW));
+            String spectral = StoryGates.lockedChapter(g, new ItemStack(Items.SPECTRAL_ARROW));
             String poison = StoryGates.lockedChapter(g, PotionUtils.setPotion(new ItemStack(Items.TIPPED_ARROW), Potions.POISON));
-            QuestManager.setFlag(g, "story_ch1_done", true);
+            String slow = StoryGates.lockedChapter(g, PotionUtils.setPotion(new ItemStack(Items.TIPPED_ARROW), Potions.LONG_SLOWNESS));
+            String weak = StoryGates.lockedChapter(g, PotionUtils.setPotion(new ItemStack(Items.TIPPED_ARROW), Potions.WEAKNESS));
+            String holy = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.HOLY)));
+            String ricochet = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.RICOCHET)));
+            String venom = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.VENOM)));
+            String harm = StoryGates.lockedChapter(g, PotionUtils.setPotion(new ItemStack(Items.TIPPED_ARROW), Potions.HARMING));
+            String blast = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.BLAST)));
+            String leech = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.LEECH)));
+            String mine = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.MINE)));
+            String storm = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.STORM)));
+            String volley = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.VOLLEY)));
+            String rocket = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.ROCKET)));
+            boolean start = fire != null && torch == null && gust == null && plain == null;
+            SelfTest.check("4.9.6 the shop opens arrows in the same steps as gear (user's pick 「장비 단계에 맞추기」): from the start only plain · torch · gust; "
+                            + "fire · frost · spectral · poison · slowness · weakness at mid Chapter 1 (with rare gear); water · blessed · piercing · smoke · snare · venom · ricochet "
+                            + "and healing · harming when Chapter 1 is done (with epic gear); split · marking · leech · blast · mine · scatter after Chapter 2; volley · storm · rocket after Chapter 3",
+                    start && EffectArrows.MID1.equals(fire) && EffectArrows.MID1.equals(frost) && EffectArrows.MID1.equals(spectral) && EffectArrows.MID1.equals(poison)
+                            && EffectArrows.MID1.equals(slow) && EffectArrows.MID1.equals(weak) && "1장".equals(holy) && "1장".equals(ricochet) && "1장".equals(venom)
+                            && "1장".equals(harm) && "2장".equals(blast) && "2장".equals(leech) && "2장".equals(mine) && "3장".equals(storm) && "3장".equals(volley)
+                            && "3장".equals(rocket),
+                    "plain " + plain + " torch " + torch + " gust " + gust + " | fire " + fire + " frost " + frost + " spectral " + spectral + " poison " + poison
+                            + " slow " + slow + " weak " + weak + " | holy " + holy + " ricochet " + ricochet + " venom " + venom + " harm " + harm
+                            + " | blast " + blast + " leech " + leech + " mine " + mine + " | storm " + storm + " volley " + volley + " rocket " + rocket);
+            QuestManager.setFlag(g, "ch1_three_ends", true);
+            String fire2 = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.FIRE)));
+            String spectral2 = StoryGates.lockedChapter(g, new ItemStack(Items.SPECTRAL_ARROW));
+            String poison2 = StoryGates.lockedChapter(g, PotionUtils.setPotion(new ItemStack(Items.TIPPED_ARROW), Potions.POISON));
             String holy2 = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.HOLY)));
-            String blast2 = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.BLAST)));
-            SelfTest.check("4.0.0 the shop opens arrows by chapter: torch · gust · fire · frost (and poison arrows) at once, water · blessed · piercing · smoke · snare · venom "
-                            + "(and healing · harming) after Chapter 1, split · marking · leech · blast after Chapter 2, volley · storm after Chapter 3",
-                    fire == null && gust == null && poison == null && "1장".equals(holy) && "1장".equals(venom) && "1장".equals(harm) && "2장".equals(blast)
-                            && "2장".equals(leech) && "3장".equals(storm) && "3장".equals(volley) && holy2 == null && "2장".equals(blast2),
-                    fire + " " + gust + " " + holy + " " + venom + " " + blast + " " + leech + " " + storm + " " + volley + " " + harm + " " + poison
-                            + " → after ch1: " + holy2 + " " + blast2);
+            QuestManager.setFlag(g, "story_ch1_done", true);
+            String holy3 = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.HOLY)));
+            String blast3 = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.BLAST)));
+            QuestManager.setFlag(g, "ch1_three_ends", false);
+            String fire4 = StoryGates.lockedChapter(g, new ItemStack(EffectArrows.item(ArrowKind.FIRE)));
+            SelfTest.check("4.9.6 leaving the three ends (mid Chapter 1) opens fire · spectral · poison arrows but not blessed; finishing Chapter 1 opens blessed but not blast; "
+                            + "someone who finished Chapter 1 always has the mid-Chapter-1 arrows",
+                    fire2 == null && spectral2 == null && poison2 == null && "1장".equals(holy2) && holy3 == null && "2장".equals(blast3) && fire4 == null,
+                    "mid: fire " + fire2 + " spectral " + spectral2 + " poison " + poison2 + " holy " + holy2 + " → ch1 done: holy " + holy3 + " blast " + blast3
+                            + " · ch1 done without the mid flag: fire " + fire4);
+            int mids = 0;
+            for (java.util.Map.Entry<String, String> e : EffectArrows.gates().entrySet()) if (EffectArrows.MID1.equals(e.getValue())) mids++;
+            SelfTest.check("4.9.6 the shop's lock list (sent to the game for the 「1장 중반」 label) has fire · frost · spectral and the long · strong poison · slowness · weakness arrows",
+                    mids == 11 && EffectArrows.gates().containsKey("minecraft:spectral_arrow") && EffectArrows.gates().containsKey("minecraft:tipped_arrow#strong_poison"),
+                    "mid-Chapter-1 entries " + mids + " · " + EffectArrows.gates());
         } finally {
             StoryGates.applyToFakeForTest = keep;
             for (String f : flags) QuestManager.setFlag(g, f, false);

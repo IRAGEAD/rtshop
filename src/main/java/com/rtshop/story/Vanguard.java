@@ -2,6 +2,7 @@ package com.rtshop.story;
 
 import com.rtshop.RtShop;
 import com.rtshop.land.LandManager;
+import com.rtshop.quest.QuestData;
 import com.rtshop.quest.QuestDef;
 import com.rtshop.quest.QuestManager;
 import net.minecraft.ChatFormatting;
@@ -52,17 +53,35 @@ import java.util.UUID;
  * <li>퀘스트를 마치거나 포기하거나 나가면 치운다. 서버가 꺼졌다 켜져 남은 것은 청크와 함께 불러올 때 지운다 (KEY 표시).</li>
  * <li>표시는 저장 자료(KEY)에만 적는다 — "rtshop" 꼬리표를 붙이면 마을이 그 몹을 남겨 두므로(ZoneCreatures.keep) 붙이지 않는다: 마을로 쫓아 들어오면 지워진다.</li>
  * </ul>
+ * <p>4.9.6 (사용자 12-12 20:36 「잿빛 무리가 제대로 나오지 않아. 이런 형식의 퀘스트에 이런 문제가 없도록 해줘」):
+ * <ul>
+ * <li>나타나지 않던 까닭: 플레이어가 하늘을 못 보면(나무 아래 · 건물 안) · 남의 땅 위면 · 둘레 36자리가 나무 · 물 · 비탈로 막히면 아무 말 없이 건너뛰었다.
+ *     → 나무 아래도 땅 위로 친다, 자리를 더 넓게(거리 6가지 × 16방향) 찾고, 땅 위에서 못 찾거나 지붕 아래면 같은 층에서 찾는다 (건물 · 맨션 안),
+ *     그래도 없으면 1분에 한 번 까닭을 알린다 (남의 땅 · 자리 없음).</li>
+ * <li>같은 형식의 퀘스트: 습격 · 맨션에서만 나오는 우민 (파괴수 · 변명자 · 약탈자) 을 잡으라는 목표는 모두 불러낸다 (SUMMONED) — 1장 「깃발에 적힌 노래」의
+ *     잿빛 무리 (전초기지의 약탈자, 전초기지 곁에서), 숨은 이야기 「천 번 고쳐 쓴 한 줄」 의 종가의 문지기 (맨션 안 — 바닐라 맨션의 우민은 MansionIllagers 가 지우므로
+ *     지금까지 나올 수 없었다), 전사 직업 퀘스트의 약탈자, 모드가 없을 때의 대체 목표. 그 목표보다 앞의 (처치가 아닌) 목표를 다 한 뒤에, 퀘스트에 구조물 목표가 있으면
+ *     그 구조물 곁에서만. 곁(48칸)에 이미 있는 같은 몹만큼은 덜 부른다. 기억의 문에서 싸우는 몹 (소환사 등) 은 빼고.</li>
+ * </ul>
  */
 @Mod.EventBusSubscriber(modid = RtShop.MODID)
 public final class Vanguard {
     private Vanguard() {
     }
 
+    /** 처음의 선두 무리 퀘스트 (알림 글이 「잿빛 무리의 선두」). */
     public static final Set<String> QUESTS = Set.of("story_1_24");
+    /** 4.9.6: 퀘스트가 불러내는 몹 — 바닐라에서는 습격 · 맨션 · 전초기지에서만 나와 들판에서 찾을 수 없는 우민. 이 몹을 잡는 퀘스트 목표는 모두 불러낸다. */
+    public static final Set<String> SUMMONED = Set.of("minecraft:ravager", "minecraft:vindicator", "minecraft:pillager");
     public static final String KEY = "rtshop_vanguard_for";
     public static final int NEAR = 64, FAR = 128, COOLDOWN_TICKS = 20 * 20, AWAY_SECONDS = 30, MAX = 10, ZONE_MARGIN = 10;
-    private static final int[] ANGLES = {0, 30, -30, 60, -60, 90, -90, 120, -120, 150, -150, 180};
-    private static final int[] DISTANCES = {18, 14, 22};
+    /** 4.9.6: 곁에 이미 있는 같은 몹을 세는 거리 · 구조물 곁으로 치는 거리 · 까닭 알림 사이 (틱). */
+    public static final int COUNT_RANGE = 48, STRUCTURE_MARGIN = 32, HINT_TICKS = 20 * 60;
+    private static final int[] ANGLES = {0, 30, -30, 60, -60, 90, -90, 120, -120, 150, -150, 180, 15, -15, 45, -45, 75, -75, 105, -105, 135, -135, 165, -165};
+    private static final int[] DISTANCES = {18, 14, 22, 10, 26, 30};
+    private static final int[] LOCAL_DISTANCES = {7, 5, 9, 11, 13};
+    private static final int[] LOCAL_DY = {0, -1, 1, -2, 2, -3, 3};
+    private static final Map<UUID, Long> HINT_AT = new HashMap<>();
 
     private static final Map<UUID, List<Mob>> LIVE = new HashMap<>();
     private static final Map<UUID, Long> LAST = new HashMap<>();
@@ -71,21 +90,62 @@ public final class Vanguard {
     /** 세는 것 (자체 점검 · 진단). */
     public static int spawned, cleaned, orphans;
 
-    /** 이 사람이 아직 잡아야 하는 것: 엔티티 ID → 남은 수 (선두 무리 퀘스트를 진행 중일 때만). */
-    public static Map<String, Integer> need(ServerPlayer p) {
-        Map<String, Integer> out = new LinkedHashMap<>();
-        for (String id : QUESTS) {
-            if (!QuestManager.isActive(p, id)) continue;
-            QuestDef q = QuestManager.loaded().quests.get(id);
-            int[] pr = QuestManager.progressOf(p, id);
-            if (q == null || pr == null) continue;
-            for (int i = 0; i < q.objectives.size() && i < pr.length; i++) {
+    /** 4.9.6: 불러낼 것 하나 — 퀘스트 · 몹 · 목표 글 · 그 퀘스트의 구조물 목표 (없으면 "") · 남은 수. */
+    public static final class Need {
+        public final String quest, target, text, structure;
+        public final int left;
+
+        Need(String quest, String target, String text, String structure, int left) {
+            this.quest = quest;
+            this.target = target;
+            this.text = text == null ? "" : text;
+            this.structure = structure == null ? "" : structure;
+            this.left = left;
+        }
+
+        @Override
+        public String toString() {
+            return quest + ":" + target + "×" + left + (structure.isEmpty() ? "" : "@" + structure);
+        }
+    }
+
+    /**
+     * 4.9.6: 이 사람이 진행 중인 퀘스트에서 불러내야 하는 것들. 불러내는 몹(SUMMONED)을 잡는 목표 가운데 아직 남은 것 —
+     * 그 목표보다 앞의 (처치가 아닌) 목표를 다 했을 때만. 기억의 문에서 싸우는 몹은 뺀다.
+     */
+    public static List<Need> needs(ServerPlayer p) {
+        List<Need> out = new ArrayList<>();
+        QuestData.Progress pr = QuestManager.progressOf(p);
+        if (pr == null || pr.active == null) return out;
+        for (Map.Entry<String, int[]> e : pr.active.entrySet()) {
+            QuestDef q = QuestManager.loaded().quests.get(e.getKey());
+            int[] pg = e.getValue();
+            if (q == null || pg == null) continue;
+            String structure = "";
+            for (QuestDef.Objective o : q.objectives) {
+                if (o.type == QuestDef.Type.STRUCTURE && o.target != null && !o.target.isEmpty()) {
+                    structure = o.target;
+                    break;
+                }
+            }
+            boolean open = true;
+            for (int i = 0; i < q.objectives.size() && i < pg.length; i++) {
                 QuestDef.Objective o = q.objectives.get(i);
-                if (o.type != QuestDef.Type.KILL || o.target == null || o.target.startsWith("#") || !o.target.contains(":")) continue;
-                int left = o.count - pr[i];
-                if (left > 0) out.merge(o.target, left, Integer::sum);
+                if (o.type == QuestDef.Type.KILL && o.target != null && SUMMONED.contains(o.target) && !StoryArena.supports(o.target)) {
+                    int left = o.count - pg[i];
+                    if (left > 0 && open) out.add(new Need(q.id, o.target, o.text, structure, left));
+                } else if (o.type != QuestDef.Type.KILL && pg[i] < Math.max(1, o.count)) {
+                    open = false;
+                }
             }
         }
+        return out;
+    }
+
+    /** 이 사람이 아직 잡아야 하는 것: 엔티티 ID → 남은 수 (불러내는 목표를 진행 중일 때만). */
+    public static Map<String, Integer> need(ServerPlayer p) {
+        Map<String, Integer> out = new LinkedHashMap<>();
+        for (Need n : needs(p)) out.merge(n.target, n.left, Integer::sum);
         return out;
     }
 
@@ -132,16 +192,55 @@ public final class Vanguard {
 
     /** 점검용: 이 사람의 기다림 · 알림 기록을 지운다. */
     public static void resetForTest(UUID owner) {
+        HINT_AT.remove(owner);
         LAST.remove(owner);
         AWAY.remove(owner);
         HINTED.remove(owner);
     }
 
+    /** 1분에 한 번만 까닭을 알린다. */
+    private static void hint(ServerPlayer p, String ko, String en) {
+        long now = p.serverLevel().getGameTime();
+        Long at = HINT_AT.get(p.getUUID());
+        if (at != null && now - at < HINT_TICKS) return;
+        HINT_AT.put(p.getUUID(), now);
+        hintsForTest++;
+        tell(p, ko, en);
+    }
+
+    /** 점검 · 진단용: 까닭을 알린 수 · 같은 층에서 자리를 찾은 수 · 마지막으로 건너뛴 까닭. */
+    public static int hintsForTest, localForTest;
+    public static String lastSkipForTest = "";
+
+    /** 4.9.6: 땅 위에 서 있는가 — 나무 아래도 땅 위 (잎은 빼고 본 가장 높은 블록에서 2칸 안). 지붕 · 동굴 아래는 아님. */
+    public static boolean onSurface(ServerLevel level, BlockPos at) {
+        return at.getY() >= level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX(), at.getZ()) - 2;
+    }
+
+    /** 4.9.6: 이 구조물 안이거나 곁(STRUCTURE_MARGIN 칸)인가. 모르는 구조물 (모드가 없음 · 태그) 이면 막지 않는다. */
+    public static boolean nearStructure(ServerLevel level, BlockPos at, String id) {
+        if (id == null || id.isEmpty() || id.startsWith("#")) return true;
+        try {
+            ResourceLocation rl = ResourceLocation.tryParse(id);
+            net.minecraft.world.level.levelgen.structure.Structure st = rl == null ? null
+                    : level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).get(rl);
+            if (st == null) return true;
+            for (int dx = -STRUCTURE_MARGIN; dx <= STRUCTURE_MARGIN; dx += STRUCTURE_MARGIN) {
+                for (int dz = -STRUCTURE_MARGIN; dz <= STRUCTURE_MARGIN; dz += STRUCTURE_MARGIN) {
+                    if (level.structureManager().getStructureAt(at.offset(dx, 0, dz), st).isValid()) return true;
+                }
+            }
+            return false;
+        } catch (Throwable t) {
+            return true;
+        }
+    }
+
     /** 매초: 불러낼 것이 있는지 · 치울 것이 있는지. */
     public static void update(ServerPlayer p) {
         UUID id = p.getUUID();
-        Map<String, Integer> need = need(p);
-        if (need.isEmpty()) {
+        List<Need> needs = needs(p);
+        if (needs.isEmpty()) {
             if (LIVE.containsKey(id)) dismiss(id);
             HINTED.remove(id);
             LAST.remove(id);
@@ -163,27 +262,131 @@ public final class Vanguard {
             dismiss(id);
             LAST.put(id, level.getGameTime());
         }
-        if (level.dimension() != Level.OVERWORLD || VoidGuard.guarded(level)) return;
+        if (level.dimension() != Level.OVERWORLD || VoidGuard.guarded(level)) {
+            lastSkipForTest = "dimension";
+            return;
+        }
         BlockPos at = p.blockPosition();
+        // 무엇을 부를지: 구조물 목표가 있는 퀘스트는 그 구조물 곁에서만
+        Map<String, Integer> want = new LinkedHashMap<>();
+        String label = "";
+        boolean first = false;
+        for (Need n : needs) {
+            if (!n.structure.isEmpty() && !nearStructure(level, at, n.structure)) continue;
+            want.merge(n.target, n.left, Integer::sum);
+            if (label.isEmpty()) label = n.text;
+            if (QUESTS.contains(n.quest)) first = true;
+        }
+        if (want.isEmpty()) {
+            lastSkipForTest = "far from the structure";
+            return;   // 구조물에 가면 나타난다 (퀘스트 HUD 가 구조물을 안내한다)
+        }
+        String what = first ? StoryText.pick(p, "잿빛 무리의 선두", "The Ashen Band's vanguard")
+                : label.isEmpty() ? StoryText.pick(p, "잡아야 할 적", "The enemies to defeat") : "「" + StoryText.t(p, label) + "」";
         if (level.getDifficulty() == Difficulty.PEACEFUL) {
-            if (HINTED.add(id)) tell(p, "난이도가 평화로움이라 잿빛 무리의 선두가 나타나지 않습니다.", "The Ashen Band's vanguard does not appear on Peaceful difficulty.");
+            lastSkipForTest = "peaceful";
+            if (HINTED.add(id)) tell(p, "난이도가 평화로움이라 " + what + "이(가) 나타나지 않습니다.", what + " does not appear on Peaceful difficulty.");
             return;
         }
         if (LandManager.inCastleZone(level, at)) {
-            if (HINTED.add(id)) tell(p, "잿빛 무리의 선두는 마을 밖 들판에 있습니다. 마을을 나서면 나타납니다.",
-                    "The Ashen Band's vanguard is in the fields outside the town. Step outside and it will come.");
+            lastSkipForTest = "town";
+            if (HINTED.add(id)) tell(p, what + "은(는) 마을 밖에 있습니다. 마을을 나서면 나타납니다.", what + " is outside the town. Step outside and it will come.");
             return;
         }
-        if (LandManager.landAt(level, at) != null || !level.canSeeSky(at.above())) return;
-        if (anyNear(p)) return;
+        if (LandManager.landAt(level, at) != null) {
+            lastSkipForTest = "claimed land";
+            hint(p, "누군가의 땅(영역) 위라 " + what + "이(가) 나타나지 않습니다. 영역 밖으로 나가 보세요.",
+                    what + " does not appear on claimed land. Step outside the claim.");
+            return;
+        }
+        // 곁에 이미 있는 같은 몹 (스스로 생긴 것 · 습격 · 전초기지) 만큼은 덜 부른다
+        for (Map.Entry<String, Integer> e : new ArrayList<>(want.entrySet())) {
+            int there = nearby(level, p, e.getKey());
+            if (there >= e.getValue()) want.remove(e.getKey());
+            else if (there > 0) e.setValue(e.getValue() - there);
+        }
+        if (want.isEmpty()) {
+            lastSkipForTest = "already nearby";
+            return;
+        }
+        if (anyNear(p)) {
+            lastSkipForTest = "another group nearby";
+            return;
+        }
         Long last = LAST.get(id);
-        if (last != null && level.getGameTime() - last < COOLDOWN_TICKS) return;
-        BlockPos base = findBase(level, p);
-        if (base == null) return;
-        List<Mob> made = spawnAt(level, p, base, need);
-        if (made.isEmpty()) return;
+        if (last != null && level.getGameTime() - last < COOLDOWN_TICKS) {
+            lastSkipForTest = "cooldown";
+            return;
+        }
+        boolean big = want.containsKey("minecraft:ravager");
+        BlockPos base = onSurface(level, at) ? findBase(level, p) : null;
+        boolean local = false;
+        if (base == null) {
+            base = findLocal(level, p, big);
+            if (base == null && big) base = findLocal(level, p, false);   // 파괴수가 들어갈 틈이 없으면 우선 작은 몹부터
+            local = base != null;
+        }
+        if (base == null) {
+            lastSkipForTest = "no room";
+            hint(p, what + "이(가) 나타날 자리가 없습니다 — 둘레가 나무 · 물 · 비탈로 막혀 있어요. 조금 더 탁 트인 곳으로 가 보세요.",
+                    "There is no room for " + what + " to appear — trees, water or slopes block the way. Try a more open place.");
+            return;
+        }
+        List<Mob> made = spawnAt(level, p, base, want, local);
+        if (made.isEmpty()) {
+            lastSkipForTest = "could not spawn";
+            return;
+        }
+        if (local) localForTest++;
+        lastSkipForTest = "";
         LAST.put(id, level.getGameTime());
-        tell(p, "잿빛 무리의 선두가 나타났습니다!", "The Ashen Band's vanguard is here!");
+        tell(p, what + "이(가) 나타났습니다!", what + " is here!");
+    }
+
+    /** 곁(COUNT_RANGE 칸)에 살아 있는 이 몹의 수 (누가 불렀든 스스로 생겼든). */
+    static int nearby(ServerLevel level, ServerPlayer p, String target) {
+        ResourceLocation rl = ResourceLocation.tryParse(target);
+        EntityType<?> type = rl == null || !ForgeRegistries.ENTITY_TYPES.containsKey(rl) ? null : ForgeRegistries.ENTITY_TYPES.getValue(rl);
+        if (type == null) return 0;
+        return level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(COUNT_RANGE), m -> m.getType() == type && m.isAlive() && !m.isRemoved()).size();
+    }
+
+    /**
+     * 4.9.6: 같은 층에서 자리를 찾는다 (지붕 아래 · 건물 · 맨션 안, 또는 땅 위에서 못 찾았을 때): 플레이어 곁 5 ~ 13칸, 높이 ±3,
+     * 단단한 바닥 · 물이 아님 · 몹이 들어갈 틈 · 마을과 남의 땅 밖 — 플레이어 눈에서 보이는 자리를 먼저 (벽 너머 닫힌 방에 나오지 않게).
+     */
+    public static BlockPos findLocal(ServerLevel level, ServerPlayer p, boolean big) {
+        EntityType<?> size = big ? EntityType.RAVAGER : EntityType.VINDICATOR;
+        BlockPos seen = null, any = null;
+        net.minecraft.world.phys.Vec3 eye = p.getEyePosition();
+        for (int dist : LOCAL_DISTANCES) {
+            for (int deg : ANGLES) {
+                double rad = Math.toRadians(deg);
+                int x = (int) Math.floor(p.getX() + Math.cos(rad) * dist), z = (int) Math.floor(p.getZ() + Math.sin(rad) * dist);
+                for (int dy : LOCAL_DY) {
+                    BlockPos spot = new BlockPos(x, p.getBlockY() + dy, z);
+                    if (!level.hasChunkAt(spot) || !roomFor(level, size, spot)) continue;
+                    if (LandManager.inCastleZone(level, spot) || LandManager.landAt(level, spot) != null) continue;
+                    net.minecraft.world.phys.Vec3 c = new net.minecraft.world.phys.Vec3(spot.getX() + 0.5, spot.getY() + 1.0, spot.getZ() + 0.5);
+                    boolean visible = level.clip(new net.minecraft.world.level.ClipContext(eye, c, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                            net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getType() == net.minecraft.world.phys.HitResult.Type.MISS;
+                    if (visible) {
+                        seen = spot;
+                        break;
+                    }
+                    if (any == null) any = spot;
+                }
+                if (seen != null) return seen;
+            }
+        }
+        return any;
+    }
+
+    /** 이 몹이 여기 설 수 있는가: 단단한 바닥 · 물이 아님 · 몸이 들어갈 틈. */
+    static boolean roomFor(ServerLevel level, EntityType<?> type, BlockPos spot) {
+        return level.getBlockState(spot.below()).isFaceSturdy(level, spot.below(), Direction.UP)
+                && level.getFluidState(spot).isEmpty() && level.getFluidState(spot.below()).isEmpty()
+                && level.noCollision(type.getAABB(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5));
     }
 
     private static BlockPos surface(ServerLevel level, int x, int z) {
@@ -237,6 +440,11 @@ public final class Vanguard {
 
     /** base 둘레에 need 만큼 불러낸다 (자리 검사는 findBase 가 한 것으로 본다). 불러낸 것들. */
     public static List<Mob> spawnAt(ServerLevel level, ServerPlayer p, BlockPos base, Map<String, Integer> need) {
+        return spawnAt(level, p, base, need, false);
+    }
+
+    /** local = 같은 층에서 찾은 자리 (둘레 자리도 땅 위가 아니라 같은 높이 ±1 에서). 몸이 들어갈 자리가 없는 몹은 이번에는 건너뛴다 (20초 뒤 다시). */
+    public static List<Mob> spawnAt(ServerLevel level, ServerPlayer p, BlockPos base, Map<String, Integer> need, boolean local) {
         List<Mob> made = new ArrayList<>();
         int index = 0;
         for (Map.Entry<String, Integer> e : need.entrySet()) {
@@ -252,9 +460,27 @@ public final class Vanguard {
                 BlockPos at = base;
                 if (index > 0) {
                     double rad = Math.toRadians(index * 72.0);
-                    BlockPos s = surface(level, base.getX() + (int) Math.round(Math.cos(rad) * 3), base.getZ() + (int) Math.round(Math.sin(rad) * 3));
-                    if (s != null && Math.abs(s.getY() - base.getY()) <= 4 && level.getFluidState(s).isEmpty()
-                            && level.noCollision(type.getAABB(s.getX() + 0.5, s.getY(), s.getZ() + 0.5))) at = s;
+                    int sx = base.getX() + (int) Math.round(Math.cos(rad) * (local ? 2 : 3)), sz = base.getZ() + (int) Math.round(Math.sin(rad) * (local ? 2 : 3));
+                    BlockPos s = null;
+                    if (local) {
+                        for (int dy : new int[]{0, 1, -1}) {
+                            BlockPos c = new BlockPos(sx, base.getY() + dy, sz);
+                            if (level.hasChunkAt(c) && roomFor(level, type, c)) {
+                                s = c;
+                                break;
+                            }
+                        }
+                    } else {
+                        BlockPos c = surface(level, sx, sz);
+                        if (c != null && Math.abs(c.getY() - base.getY()) <= 4 && level.getFluidState(c).isEmpty()
+                                && level.noCollision(type.getAABB(c.getX() + 0.5, c.getY(), c.getZ() + 0.5))) s = c;
+                    }
+                    if (s != null) at = s;
+                }
+                // 4.9.6: 가운데 자리에도 몸이 들어가지 않으면 (작은 몹 크기로 찾은 자리에 파괴수) 이번에는 건너뛴다
+                if (!level.noCollision(type.getAABB(at.getX() + 0.5, at.getY(), at.getZ() + 0.5))) {
+                    raw.discard();
+                    continue;
                 }
                 float yaw = (float) (Math.toDegrees(Math.atan2(p.getZ() - at.getZ(), p.getX() - at.getX())) - 90.0);
                 mob.moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, yaw, 0);
@@ -309,6 +535,7 @@ public final class Vanguard {
         UUID id = event.getEntity().getUUID();
         dismiss(id);
         HINTED.remove(id);
+        HINT_AT.remove(id);
         LAST.remove(id);
     }
 
@@ -338,6 +565,7 @@ public final class Vanguard {
     }
 
     private static void onStop$safe(ServerStoppingEvent event) {
+        HINT_AT.clear();
         LIVE.clear();
         LAST.clear();
         AWAY.clear();

@@ -104,7 +104,14 @@ public final class EffectArrows {
 
     // ------------------------------------------------------------------ 장 잠금 (상점)
 
-    /** 상점에서 장으로 잠그는 화살의 열쇠: 효과 화살은 아이템 ID, 물약 화살은 "minecraft:tipped_arrow#물약". 그 밖은 null. */
+    /**
+     * 4.9.6 (사용자 12-12 20:30 「화살 구매도 다른 장비들처럼 단계적으로 해금되게」 — 고른 안 「장비 단계에 맞추기」):
+     * 잠금 이름은 장비와 같은 단계 — 「1장 중반」 (희귀 장비와 같이, 세 끝을 떠날 때) · 「1장」 (1장을 마치면, 영웅 장비와 같이) · 「2장」 · 「3장」 (그 장을 마치면).
+     * 처음부터는 일반 · 조명 · 바람 화살만. 만들기는 언제나 (조합법은 그대로).
+     */
+    public static final String MID1 = "1장 중반";
+
+    /** 상점에서 장으로 잠그는 화살의 열쇠: 효과 화살은 아이템 ID, 물약 화살은 "minecraft:tipped_arrow#물약", 분광 화살. 그 밖은 null. */
     public static String gateKey(ItemStack s) {
         if (s.isEmpty()) return null;
         if (s.getItem() instanceof EffectArrowItem) {
@@ -115,29 +122,54 @@ public final class EffectArrows {
             ResourceLocation rl = ForgeRegistries.POTIONS.getKey(PotionUtils.getPotion(s));
             return rl == null ? null : "minecraft:tipped_arrow#" + rl.getPath();
         }
+        if (s.is(Items.SPECTRAL_ARROW)) return "minecraft:spectral_arrow";
         return null;
     }
 
-    /** 열쇠마다 장비 상인이 팔기 시작하는 장 (2 이상만 — 1장은 처음부터). */
-    public static Map<String, Integer> gates() {
-        Map<String, Integer> m = new LinkedHashMap<>();
+    /** 효과 화살의 잠금 이름 (null = 처음부터): 불꽃 · 서리는 1장 중반, 장 n (2 ~ 4) 은 (n-1)장을 마친 뒤. */
+    public static String lockName(ArrowKind k) {
+        if (k == ArrowKind.FIRE || k == ArrowKind.FROST) return MID1;
+        return k.chapter > 1 ? (k.chapter - 1) + "장" : null;
+    }
+
+    /** 열쇠마다 잠금 이름 (그 단계를 지나야 장비 상인이 판다 — 처음부터 파는 것은 빠짐). */
+    public static Map<String, String> gates() {
+        Map<String, String> m = new LinkedHashMap<>();
         for (ArrowKind k : ArrowKind.values()) {
-            if (k.chapter > 1) m.put(RtShop.MODID + ":" + k.itemId(), k.chapter);
+            String lock = lockName(k);
+            if (lock != null) m.put(RtShop.MODID + ":" + k.itemId(), lock);
         }
-        // 물약 화살: 치유 · 고통은 2장부터 (한 발에 피해 6 — 1장 보스전이 너무 쉬워짐)
+        m.put("minecraft:spectral_arrow", MID1);
+        // 물약 화살: 독 · 느림 · 나약함은 1장 중반, 치유 · 고통은 1장을 마친 뒤 (한 발에 피해 6 — 1장 보스전이 너무 쉬워짐)
+        for (net.minecraft.world.item.alchemy.Potion pt : new net.minecraft.world.item.alchemy.Potion[]{Potions.POISON, Potions.LONG_POISON, Potions.STRONG_POISON,
+                Potions.SLOWNESS, Potions.LONG_SLOWNESS, Potions.STRONG_SLOWNESS, Potions.WEAKNESS, Potions.LONG_WEAKNESS}) {
+            ResourceLocation rl = ForgeRegistries.POTIONS.getKey(pt);
+            if (rl != null) m.put("minecraft:tipped_arrow#" + rl.getPath(), MID1);
+        }
         for (net.minecraft.world.item.alchemy.Potion pt : new net.minecraft.world.item.alchemy.Potion[]{Potions.HEALING, Potions.STRONG_HEALING, Potions.HARMING, Potions.STRONG_HARMING}) {
             ResourceLocation rl = ForgeRegistries.POTIONS.getKey(pt);
-            if (rl != null) m.put("minecraft:tipped_arrow#" + rl.getPath(), 2);
+            if (rl != null) m.put("minecraft:tipped_arrow#" + rl.getPath(), "1장");
         }
         return m;
     }
 
-    /** 이 사람에게 이 화살이 잠겨 있으면 "1장"/"2장"/"3장" (그 장을 마쳐야 열림), 아니면 null. */
+    /** 이 사람이 이 단계를 지났는가 (잠금 이름: "1장 중반" · "1장" · "2장" · "3장", 비었으면 열림). */
+    public static boolean open(ServerPlayer p, String lock) {
+        if (lock == null || lock.isEmpty()) return true;
+        if (MID1.equals(lock)) return com.rtshop.story.StoryGates.midChapter1Done(p);
+        int at = lock.indexOf('장');
+        try {
+            return at <= 0 || com.rtshop.story.StoryGates.chapterDone(p, Integer.parseInt(lock.substring(0, at).trim()));
+        } catch (NumberFormatException e) {
+            return true;
+        }
+    }
+
+    /** 이 사람에게 이 화살이 잠겨 있으면 잠금 이름 ("1장 중반" · "1장" · "2장" · "3장" — 그 단계를 지나야 열림), 아니면 null. */
     public static String lockFor(ServerPlayer p, ItemStack s) {
         String key = gateKey(s);
         if (key == null) return null;
-        Integer ch = gates().get(key);
-        if (ch == null || ch <= 1) return null;
-        return com.rtshop.story.StoryGates.chapterDone(p, ch - 1) ? null : (ch - 1) + "장";
+        String lock = gates().get(key);
+        return lock == null || open(p, lock) ? null : lock;
     }
 }

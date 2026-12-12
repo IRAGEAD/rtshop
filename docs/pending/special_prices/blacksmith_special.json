@@ -1,0 +1,485 @@
+{
+  "_설명": [
+    "4.9.6 (사용자 12-12 20:33 「wom 무기들과 같이 특수 스킬이나 능력이 있는 모드 아이템들이 가격이 너무 낮게 책정된 것 같은데, 수치로만 판단하지 말고 자세하게 판단해서 다시 책정해줘」):",
+    "장비 공식이 공격력 · 공격 속도만 보아 고유 스킬 · 능력이 있는 모드 장비가 터무니없이 싸거나(Nova 3,250 · Solar 12,000), 빠른 공격 속도 탓에 터무니없이 비싸던 것(Jabberwocky 457,750)의 사는 값을 하나씩 정했습니다.",
+    "\"exact\": true — 사는 값만 이 값으로 (매입가 · 원가 · 장비 값 올리기는 자동 그대로, 매입가가 이 값보다 비싸면 이 값까지 내림). 이미 고친 품목(같은 아이템이 상점 파일에 있음)은 건드리지 않습니다.",
+    "exclude: Epic Fight Invincible 의 개발용 시험 아이템 (custom_combo_demo · custom_skill_demo · debug) — 팔지 않음."
+  ],
+  "items": [
+    {
+      "item": "wom:solar",
+      "price": 380000,
+      "exact": true
+    },
+    {
+      "item": "wom:napoleon",
+      "price": 380000,
+      "exact": true
+    },
+    {
+      "item": "wom:antitheus",
+      "price": 400000,
+      "exact": true
+    },
+    {
+      "item": "wom:nova",
+      "price": 220000,
+      "exact": true
+    },
+    {
+      "item": "wom:blackstar",
+      "price": 260000,
+      "exact": true
+    },
+    {
+      "item": "wom:ruine",
+      "price": 180000,
+      "exact": true
+    },
+    {
+      "item": "wom:tormented_mind",
+      "price": 160000,
+      "exact": true
+    },
+    {
+      "item": "wom:moonless",
+      "price": 150000,
+      "exact": true
+    },
+    {
+      "item": "wom:agony",
+      "price": 130000,
+      "exact": true
+    },
+    {
+      "item": "wom:evil_tachi",
+      "price": 130000,
+      "exact": true
+    },
+    {
+      "item": "wom:herrscher",
+      "price": 120000,
+      "exact": true
+    },
+    {
+      "item": "wom:gesetz",
+      "price": 110000,
+      "exact": true
+    },
+    {
+      "item": "wom:hollow_longsword",
+      "price": 60000,
+      "exact": true
+    },
+    {
+      "item": "wom:netherite_staff",
+      "price": 50000,
+      "exact": true
+    },
+    {
+      "item": "wom:diamond_staff",
+      "price": 12000,
+      "exact": true
+    },
+    {
+      "item": "wom:iron_staff",
+      "price": 2000,
+      "exact": true
+    },
+    {
+      "item": "wom:golden_staff",
+      "price": 2000,
+      "exact": true
+    },
+    {
+      "item": "wom:jabberwocky",
+      "price": 120000,
+      "exact": true
+    },
+    {
+      "item": "wom:iron_greataxe",
+      "price": 15000,
+      "exact": true
+    },
+    {
+      "item": "wom:diamond_greataxe",
+      "price": 60000,
+      "exact": true
+    },
+    {
+      "item": "irons_spellbooks:misery",
+      "nbt": "{Damage:0,\"irons_spellbooks:spell_container\":{data:[{id:\"irons_spellbooks:wither_skull\",index:0,level:8,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:1b}}",
+      "price": 120000,
+      "exact": true
+    },
+    {
+      "item": "irons_spellbooks:amethyst_rapier",
+      "nbt": "{Damage:0,\"irons_spellbooks:spell_container\":{data:[{id:\"irons_spellbooks:echoing_strikes\",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:1b}}",
+      "price": 150000,
+      "exact": true
+    },
+    {
+      "item": "irons_spellbooks:boreal_blade",
+      "nbt": "{Damage:0,\"irons_spellbooks:spell_container\":{data:[{id:\"irons_spellbooks:frostbite\",index:0,level:3,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:1b}}",
+      "price": 110000,
+      "exact": true
+    },
+    {
+      "item": "irons_spellbooks:staff_of_the_nines",
+      "price": 80000,
+      "exact": true
+    },
+    {
+      "item": "irons_spellbooks:hither_thither_wand",
+      "nbt": "{\"irons_spellbooks:spell_container\":{data:[{id:\"irons_spellbooks:portal\",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:1b}}",
+      "price": 60000,
+      "exact": true
+    },
+    {
+      "item": "irons_spellbooks:magehunter",
+      "price": 60000,
+      "exact": true
+    },
+    {
+      "item": "irons_spellbooks:lightning_rod",
+      "price": 40000,
+      "exact": true
+    },
+    {
+      "item": "irons_spellbooks:ice_staff",
+      "price": 30000,
+      "exact": true
+    },
+    {
+      "item": "irons_spellbooks:netherite_mage_helmet",
+      "price": 50000,
+      "exact": true
+    },
+    {
+      "item": "irons_spellbooks:netherite_mage_boots",
+      "price": 50000,
+      "exact": true
+    },
+    {
+      "item": "irons_spellbooks:netherite_mage_chestplate",
+      "nbt": "{Damage:0,\"irons_spellbooks:spell_container\":{data:[],maxSpells:1,mustEquip:1b,spellWheel:1b}}",
+      "price": 60000,
+      "exact": true
+    },
+    {
+      "item": "irons_spellbooks:netherite_mage_leggings",
+      "price": 55000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_staff_damage_1",
+      "price": 120000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_staff_damage_2",
+      "price": 120000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_staff_damage_3",
+      "price": 120000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_staff_damage_4",
+      "price": 120000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_staff_damage_5",
+      "price": 120000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_staff_damage_6",
+      "price": 120000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_staff_damage_sw",
+      "price": 120000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_staff_heal_1",
+      "price": 120000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_staff_heal_2",
+      "price": 120000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_staff_heal_sw",
+      "price": 120000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_shield_1",
+      "price": 120000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_shield_2",
+      "price": 120000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_shield_sw",
+      "price": 120000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_spear_1",
+      "price": 150000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_spear_2",
+      "price": 150000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_spear_sw",
+      "price": 150000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_dagger_1",
+      "price": 150000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_dagger_2",
+      "price": 150000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_dagger_sw",
+      "price": 150000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_hammer_1",
+      "price": 170000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_hammer_2",
+      "price": 170000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_hammer_sw",
+      "price": 170000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_sickle_1",
+      "price": 170000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_sickle_2",
+      "price": 170000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_sickle_sw",
+      "price": 170000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_claymore_1",
+      "price": 180000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_claymore_2",
+      "price": 180000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_claymore_sw",
+      "price": 180000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_double_axe_1",
+      "price": 190000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_double_axe_2",
+      "price": 190000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_double_axe_sw",
+      "price": 190000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_mace_1",
+      "price": 190000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_mace_2",
+      "price": 190000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_mace_sw",
+      "price": 190000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_longsword_sw",
+      "price": 190000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_glaive_1",
+      "price": 190000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_glaive_2",
+      "price": 190000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_glaive_sw",
+      "price": 190000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_longbow_1",
+      "price": 200000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_longbow_2",
+      "price": 200000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_longbow_sw",
+      "price": 200000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_heavy_crossbow_1",
+      "price": 200000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_heavy_crossbow_2",
+      "price": 200000,
+      "exact": true
+    },
+    {
+      "item": "arsenal:unique_heavy_crossbow_sw",
+      "price": 200000,
+      "exact": true
+    },
+    {
+      "item": "miningmaster:fire_ruby_sword",
+      "price": 45000,
+      "exact": true
+    },
+    {
+      "item": "miningmaster:ice_sapphire_sword",
+      "price": 45000,
+      "exact": true
+    },
+    {
+      "item": "miningmaster:lucky_citrine_sword",
+      "price": 45000,
+      "exact": true
+    },
+    {
+      "item": "miningmaster:power_pyrite_sword",
+      "price": 45000,
+      "exact": true
+    },
+    {
+      "item": "miningmaster:spirit_garnet_sword",
+      "price": 45000,
+      "exact": true
+    },
+    {
+      "item": "miningmaster:ultima_sword",
+      "price": 120000,
+      "exact": true
+    },
+    {
+      "item": "miningmaster:haste_peridot_axe",
+      "price": 45000,
+      "exact": true
+    },
+    {
+      "item": "miningmaster:kinetic_opal_axe",
+      "price": 45000,
+      "exact": true
+    },
+    {
+      "item": "miningmaster:power_pyrite_axe",
+      "price": 45000,
+      "exact": true
+    },
+    {
+      "item": "miningmaster:ultima_axe",
+      "price": 60000,
+      "exact": true
+    },
+    {
+      "item": "miningmaster:paragon_helmet",
+      "price": 36000,
+      "exact": true
+    },
+    {
+      "item": "miningmaster:paragon_chestplate",
+      "price": 54000,
+      "exact": true
+    },
+    {
+      "item": "miningmaster:paragon_leggings",
+      "price": 52000,
+      "exact": true
+    },
+    {
+      "item": "miningmaster:paragon_boots",
+      "price": 51000,
+      "exact": true
+    },
+    {
+      "item": "epicfightx:eternal_night_scythe",
+      "price": 150000,
+      "exact": true
+    },
+    {
+      "item": "epicfightx:great_tachi",
+      "price": 60000,
+      "exact": true
+    },
+    {
+      "item": "epicfightx:yoto",
+      "price": 60000,
+      "exact": true
+    }
+  ],
+  "exclude": [
+    "invincible:custom_combo_demo",
+    "invincible:custom_skill_demo",
+    "invincible:debug"
+  ]
+}

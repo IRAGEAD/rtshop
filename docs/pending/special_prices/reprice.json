@@ -1,0 +1,746 @@
+[
+ {
+  "id": "wom:solar",
+  "now": "12000",
+  "new": 380000,
+  "tier": "S",
+  "why": "네더라이트 주괴 5 + 영원한 불의 비전(블레이즈 2.5%) · 불붙이고 터뜨리는 고유 스킬 + 화염 구체 주문 (지금 값은 재료값보다 낮음)",
+  "cost": "69000.00"
+ },
+ {
+  "id": "wom:napoleon",
+  "now": "23000",
+  "new": 380000,
+  "tier": "S",
+  "why": "네더라이트 주괴 5 + 영원한 불의 비전 + 보루의 큰 원통 · 6발 장전 · 막기를 뚫는 과충전 총검",
+  "cost": "69500.00"
+ },
+ {
+  "id": "wom:antitheus",
+  "now": "363750",
+  "new": 400000,
+  "tier": "S",
+  "why": "악마의 인장 + 네더의 별(위더 뒤) · 악마 변신 · 시듦 받은 적을 처형하며 회복",
+  "cost": "30000.00"
+ },
+ {
+  "id": "wom:nova",
+  "now": "3250",
+  "new": 220000,
+  "tier": "A",
+  "why": "사울로몽크 처치 보상 · 두 자루 한 쌍 · 고유 스킬 섬광 난도질 (지금 3,250)",
+  "cost": "-"
+ },
+ {
+  "id": "wom:blackstar",
+  "now": "105500",
+  "new": 260000,
+  "tier": "A",
+  "why": "사울로몽크 처치 보상 · 피해 9 (최고 등급) · 고유 스킬",
+  "cost": "-"
+ },
+ {
+  "id": "wom:ruine",
+  "now": "38750",
+  "new": 180000,
+  "tier": "A",
+  "why": "요새 상자 · 대상 둘레로 순간이동 · 엔더의 손으로 붙잡고 느리게 하는 고유 스킬",
+  "cost": "-"
+ },
+ {
+  "id": "wom:tormented_mind",
+  "now": "105500",
+  "new": 160000,
+  "tier": "B",
+  "why": "전초기지 · 저택 상자 · 피해 9 · 분노를 모으는 고유 스킬",
+  "cost": "-"
+ },
+ {
+  "id": "wom:moonless",
+  "now": "92500",
+  "new": 150000,
+  "tier": "B",
+  "why": "사막 피라미드 상자 · 표식 뒤 쌓인 피해를 터뜨리는 고유 스킬",
+  "cost": "-"
+ },
+ {
+  "id": "wom:agony",
+  "now": "32750",
+  "new": 130000,
+  "tier": "B",
+  "why": "던전 상자 · 맞힐수록 쌓이는 3배 낙하 공격",
+  "cost": "-"
+ },
+ {
+  "id": "wom:evil_tachi",
+  "now": "9750",
+  "new": 130000,
+  "tier": "B",
+  "why": "영혼 모래 골짜기의 사악한 해골이 드물게 · 피해 8 · 돌진 스킬 (지금 9,750)",
+  "cost": "-"
+ },
+ {
+  "id": "wom:herrscher",
+  "now": "13250",
+  "new": 120000,
+  "tier": "B",
+  "why": "바다 유적 상자 · 춤추는 칼날 · 게제츠와 함께 들면 방패 공격이 섞인 다른 동작",
+  "cost": "-"
+ },
+ {
+  "id": "wom:gesetz",
+  "now": "56250",
+  "new": 110000,
+  "tier": "B",
+  "why": "헤르셔의 짝 방패 · 막을수록 쌓이는 충전 · 피해 저항 · 회전 공격 · 자동 반격",
+  "cost": "-"
+ },
+ {
+  "id": "wom:hollow_longsword",
+  "now": "11250",
+  "new": 60000,
+  "tier": "C",
+  "why": "할로우 처치 보상 · 피해 7 · 고유 스킬 없음 (장검 동작)",
+  "cost": "-"
+ },
+ {
+  "id": "wom:netherite_staff",
+  "now": "9750",
+  "new": 50000,
+  "tier": "C",
+  "why": "재료값 22,150 보다 낮게 팔리던 것 · 모든 지팡이의 회오리 8연타 스킬",
+  "cost": "22150.00"
+ },
+ {
+  "id": "wom:diamond_staff",
+  "now": "4200",
+  "new": 12000,
+  "tier": "C",
+  "why": "회오리 8연타 스킬 · 다이아 등급",
+  "cost": "2001.00"
+ },
+ {
+  "id": "wom:iron_staff",
+  "now": "525",
+  "new": 2000,
+  "tier": "C",
+  "why": "회오리 8연타 스킬 · 철 등급",
+  "cost": "301.00"
+ },
+ {
+  "id": "wom:golden_staff",
+  "now": "500",
+  "new": 2000,
+  "tier": "C",
+  "why": "회오리 8연타 스킬 · 금 등급",
+  "cost": "601.00"
+ },
+ {
+  "id": "wom:jabberwocky",
+  "now": "457750",
+  "new": 120000,
+  "tier": "↓",
+  "why": "라이칸스 발톱 · 털 + 철로 만드는 발톱 장갑 · 빠른 연타 (지금 457,750 — 공격 속도 3.75 를 계산식이 너무 크게 봄)",
+  "cost": "800.00"
+ },
+ {
+  "id": "wom:iron_greataxe",
+  "now": "89000",
+  "new": 15000,
+  "tier": "↓",
+  "why": "철 대도끼가 89,000 (다이아 대검 42,500 보다 비쌈) → 철 등급으로",
+  "cost": "904.00"
+ },
+ {
+  "id": "wom:diamond_greataxe",
+  "now": "147750",
+  "new": 60000,
+  "tier": "↓",
+  "why": "다이아 대도끼 147,750 → 다이아 등급으로 (네더라이트 대도끼는 그대로)",
+  "cost": "6004.00"
+ },
+ {
+  "id": "irons_spellbooks:misery",
+  "now": "72750",
+  "new": 120000,
+  "tier": "A",
+  "why": "위더 해골 8단계가 깃든 고유 무기",
+  "cost": "-"
+ },
+ {
+  "id": "irons_spellbooks:amethyst_rapier",
+  "now": "111500",
+  "new": 150000,
+  "tier": "A",
+  "why": "메아리 치기 5단계가 깃든 고유 무기",
+  "cost": "-"
+ },
+ {
+  "id": "irons_spellbooks:boreal_blade",
+  "now": "83550",
+  "new": 110000,
+  "tier": "B",
+  "why": "동상 3단계가 깃든 고유 무기",
+  "cost": "-"
+ },
+ {
+  "id": "irons_spellbooks:staff_of_the_nines",
+  "now": "36000",
+  "new": 80000,
+  "tier": "B",
+  "why": "주문력이 높은 고유 지팡이",
+  "cost": "-"
+ },
+ {
+  "id": "irons_spellbooks:hither_thither_wand",
+  "now": "36000",
+  "new": 60000,
+  "tier": "B",
+  "why": "차원문 주문이 깃든 지팡이 (두 곳 사이를 오감)",
+  "cost": "-"
+ },
+ {
+  "id": "irons_spellbooks:magehunter",
+  "now": "13000",
+  "new": 60000,
+  "tier": "B",
+  "why": "고유 무기 (지금 13,000)",
+  "cost": "-"
+ },
+ {
+  "id": "irons_spellbooks:lightning_rod",
+  "now": "8650",
+  "new": 40000,
+  "tier": "C",
+  "why": "고유 지팡이 (지금 8,650)",
+  "cost": "-"
+ },
+ {
+  "id": "irons_spellbooks:ice_staff",
+  "now": "14250",
+  "new": 30000,
+  "tier": "C",
+  "why": "얼음 주문력 지팡이",
+  "cost": "1990.00"
+ },
+ {
+  "id": "irons_spellbooks:netherite_mage_helmet",
+  "now": "21250",
+  "new": 50000,
+  "tier": "C",
+  "why": "재료값(약 21,500)과 같은 값에 팔리던 마법사 네더라이트 갑옷 → 재료값의 2배 이상",
+  "cost": "21450.00"
+ },
+ {
+  "id": "irons_spellbooks:netherite_mage_boots",
+  "now": "21250",
+  "new": 50000,
+  "tier": "C",
+  "why": "〃",
+  "cost": "21650.00"
+ },
+ {
+  "id": "irons_spellbooks:netherite_mage_chestplate",
+  "now": "23350",
+  "new": 60000,
+  "tier": "C",
+  "why": "〃",
+  "cost": "-"
+ },
+ {
+  "id": "irons_spellbooks:netherite_mage_leggings",
+  "now": "28550",
+  "new": 55000,
+  "tier": "C",
+  "why": "〃",
+  "cost": "23021.00"
+ },
+ {
+  "id": "arsenal:unique_staff_damage_1",
+  "now": "19150",
+  "new": 120000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_staff_damage_2",
+  "now": "19150",
+  "new": 120000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_staff_damage_3",
+  "now": "19150",
+  "new": 120000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_staff_damage_4",
+  "now": "19150",
+  "new": 120000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_staff_damage_5",
+  "now": "19150",
+  "new": 120000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_staff_damage_6",
+  "now": "19150",
+  "new": 120000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_staff_damage_sw",
+  "now": "19150",
+  "new": 120000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_staff_heal_1",
+  "now": "19150",
+  "new": 120000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_staff_heal_2",
+  "now": "19150",
+  "new": 120000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_staff_heal_sw",
+  "now": "19150",
+  "new": 120000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_shield_1",
+  "now": "50650",
+  "new": 120000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_shield_2",
+  "now": "50650",
+  "new": 120000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_shield_sw",
+  "now": "50650",
+  "new": 120000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_spear_1",
+  "now": "45000",
+  "new": 150000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_spear_2",
+  "now": "45000",
+  "new": 150000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_spear_sw",
+  "now": "45000",
+  "new": 150000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_dagger_1",
+  "now": "50200",
+  "new": 150000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_dagger_2",
+  "now": "50200",
+  "new": 150000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_dagger_sw",
+  "now": "50200",
+  "new": 150000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_hammer_1",
+  "now": "65400",
+  "new": 170000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_hammer_2",
+  "now": "65400",
+  "new": 170000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_hammer_sw",
+  "now": "65400",
+  "new": 170000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_sickle_1",
+  "now": "72850",
+  "new": 170000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_sickle_2",
+  "now": "72850",
+  "new": 170000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_sickle_sw",
+  "now": "72850",
+  "new": 170000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_claymore_1",
+  "now": "73900",
+  "new": 180000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_claymore_2",
+  "now": "73900",
+  "new": 180000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_claymore_sw",
+  "now": "73900",
+  "new": 180000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_double_axe_1",
+  "now": "83550",
+  "new": 190000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_double_axe_2",
+  "now": "83550",
+  "new": 190000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_double_axe_sw",
+  "now": "83550",
+  "new": 190000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_mace_1",
+  "now": "83550",
+  "new": 190000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_mace_2",
+  "now": "83550",
+  "new": 190000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_mace_sw",
+  "now": "83550",
+  "new": 190000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_longsword_sw",
+  "now": "83550",
+  "new": 190000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_glaive_1",
+  "now": "84100",
+  "new": 190000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_glaive_2",
+  "now": "84100",
+  "new": 190000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_glaive_sw",
+  "now": "84100",
+  "new": 190000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_longbow_1",
+  "now": "106000",
+  "new": 200000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_longbow_2",
+  "now": "106000",
+  "new": 200000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_longbow_sw",
+  "now": "106000",
+  "new": 200000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_heavy_crossbow_1",
+  "now": "107000",
+  "new": 200000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_heavy_crossbow_2",
+  "now": "107000",
+  "new": 200000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "arsenal:unique_heavy_crossbow_sw",
+  "now": "107000",
+  "new": 200000,
+  "tier": "A",
+  "why": "RPG 시리즈 5단계 전설 무기 (만들 수 없음 · 상자에서만) · 패시브 주문이 붙음",
+  "cost": "-"
+ },
+ {
+  "id": "miningmaster:fire_ruby_sword",
+  "now": "27150",
+  "new": 45000,
+  "tier": "C",
+  "why": "보석 효과(불 · 얼음 · 행운 · 힘 · 영혼)가 붙은 검",
+  "cost": "8001.00"
+ },
+ {
+  "id": "miningmaster:ice_sapphire_sword",
+  "now": "27150",
+  "new": 45000,
+  "tier": "C",
+  "why": "보석 효과(불 · 얼음 · 행운 · 힘 · 영혼)가 붙은 검",
+  "cost": "5601.00"
+ },
+ {
+  "id": "miningmaster:lucky_citrine_sword",
+  "now": "27150",
+  "new": 45000,
+  "tier": "C",
+  "why": "보석 효과(불 · 얼음 · 행운 · 힘 · 영혼)가 붙은 검",
+  "cost": "8001.00"
+ },
+ {
+  "id": "miningmaster:power_pyrite_sword",
+  "now": "27150",
+  "new": 45000,
+  "tier": "C",
+  "why": "보석 효과(불 · 얼음 · 행운 · 힘 · 영혼)가 붙은 검",
+  "cost": "19501.00"
+ },
+ {
+  "id": "miningmaster:spirit_garnet_sword",
+  "now": "27150",
+  "new": 45000,
+  "tier": "C",
+  "why": "보석 효과(불 · 얼음 · 행운 · 힘 · 영혼)가 붙은 검",
+  "cost": "5601.00"
+ },
+ {
+  "id": "miningmaster:ultima_sword",
+  "now": "65400",
+  "new": 120000,
+  "tier": "B",
+  "why": "보석 효과를 모두 가진 검",
+  "cost": "12200.00"
+ },
+ {
+  "id": "miningmaster:haste_peridot_axe",
+  "now": "1850",
+  "new": 45000,
+  "tier": "C",
+  "why": "재료값(13,000 ~ 20,500)보다 훨씬 낮은 1,850 에 팔리던 보석 도끼",
+  "cost": "13002.00"
+ },
+ {
+  "id": "miningmaster:kinetic_opal_axe",
+  "now": "1850",
+  "new": 45000,
+  "tier": "C",
+  "why": "재료값(13,000 ~ 20,500)보다 훨씬 낮은 1,850 에 팔리던 보석 도끼",
+  "cost": "13502.00"
+ },
+ {
+  "id": "miningmaster:power_pyrite_axe",
+  "now": "1850",
+  "new": 45000,
+  "tier": "C",
+  "why": "재료값(13,000 ~ 20,500)보다 훨씬 낮은 1,850 에 팔리던 보석 도끼",
+  "cost": "20502.00"
+ },
+ {
+  "id": "miningmaster:ultima_axe",
+  "now": "4600",
+  "new": 60000,
+  "tier": "C",
+  "why": "재료값 20,250 보다 낮게 팔리던 것",
+  "cost": "20250.00"
+ },
+ {
+  "id": "miningmaster:paragon_helmet",
+  "now": "17150",
+  "new": 36000,
+  "tier": "C",
+  "why": "재료값보다 낮게 팔리던 최상급 보석 갑옷 → 재료값의 2배",
+  "cost": "17900.00"
+ },
+ {
+  "id": "miningmaster:paragon_chestplate",
+  "now": "14650",
+  "new": 54000,
+  "tier": "C",
+  "why": "〃",
+  "cost": "26800.00"
+ },
+ {
+  "id": "miningmaster:paragon_leggings",
+  "now": "15350",
+  "new": 52000,
+  "tier": "C",
+  "why": "〃",
+  "cost": "26200.00"
+ },
+ {
+  "id": "miningmaster:paragon_boots",
+  "now": "17150",
+  "new": 51000,
+  "tier": "C",
+  "why": "〃",
+  "cost": "25400.00"
+ },
+ {
+  "id": "epicfightx:eternal_night_scythe",
+  "now": "54400",
+  "new": 150000,
+  "tier": "B",
+  "why": "고유 동작 · 스킬이 있는 낫",
+  "cost": "-"
+ },
+ {
+  "id": "epicfightx:great_tachi",
+  "now": "1950",
+  "new": 60000,
+  "tier": "C",
+  "why": "고유 동작이 있는 대태도 (지금 1,950)",
+  "cost": "-"
+ },
+ {
+  "id": "epicfightx:yoto",
+  "now": "1950",
+  "new": 60000,
+  "tier": "C",
+  "why": "고유 동작이 있는 요도 (지금 1,950)",
+  "cost": "-"
+ }
+]

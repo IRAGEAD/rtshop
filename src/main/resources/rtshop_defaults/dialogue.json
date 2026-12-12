@@ -1,5 +1,5 @@
 {
- "version": 30,
+ "version": 31,
  "_help": "NPC 대화. npcs 의 키는 NPC 키(shop_상점ID, quest_NPCID, bank, job, attendance, gacha). greet: 인사 (조건이 맞는 것 중 마지막), chatter: 일상 이야기 (무작위 한 마디), topics: 이야기 주제 (need: flags·notFlags·quests·items 조건, 3.75 부터 met: 그 NPC 와 이야기한 뒤 · heard: terms 의 낱말을 들은 뒤). 문장은 \"이름: 대사\" 로 말하는 사람을 바꿀 수 있고, {\"ko\": \"...\", \"en\": \"...\"} 로 두 언어를 적을 수 있습니다. 직접 고쳤다면 \"edited\": true 로 두세요 (모드 업데이트 때 덮어쓰지 않습니다). absent: 이야기 속에서 그 사람이 자리를 비운 때 [{\"text\", \"need\"}] — 조건이 맞는 동안 그 사람의 화면에서 NPC 를 그리지 않고, 말을 걸면 그 글만 보인다 (\"stay\": true 면 보이되 그 한 마디만).",
  "edited": false,
  "terms": {
@@ -3745,6 +3745,643 @@
       {
        "ko": "이제 네 이름도 연대기에 남았구나. 별처럼 오래 남기를 바란단다.",
        "en": "Now your name is in the chronicle too. May it last as long as the stars."
+      }
+     ],
+     "need": {
+      "flags": [
+       "story_done"
+      ]
+     }
+    }
+   ]
+  },
+  "quest_nico": {
+   "greet": [
+    {
+     "ko": "{name}! 밥은 먹었어? 나는 두 번 먹었어.",
+     "en": "{name}! Have you eaten? I've eaten twice."
+    },
+    {
+     "text": {
+      "ko": "{name}! 나 보여? …보이지? 하하, 확인한 거야. 요즘 아침마다 해.",
+      "en": "{name}! Can you see me? …You can, right? Haha, just checking. I do it every morning now."
+     },
+     "need": {
+      "flags": [
+       "ch1_nico_named"
+      ]
+     }
+    },
+    {
+     "text": {
+      "ko": "{name}! 원장님 편지 올 때 됐는데. 오면 제일 먼저 너한테 가져갈게. 안 뜯고.",
+      "en": "{name}! A letter from the matron should come any day now. I'll bring it to you first. Unopened."
+     },
+     "need": {
+      "flags": [
+       "story_ch1_done"
+      ]
+     }
+    },
+    {
+     "text": {
+      "ko": "{name}! 오늘 몇 번 셌어? 나는 아침에 한 번, 너 보고 한 번. 이제 맞았다.",
+      "en": "{name}! How many times have you counted today? Once this morning, once now that I see you. Now it adds up."
+     },
+     "need": {
+      "flags": [
+       "story_ch2_done"
+      ]
+     }
+    },
+    {
+     "text": {
+      "ko": "{name}! 얼음 낚시 또 가자. 이번엔 미끼 안 먹을게. …아마도.",
+      "en": "{name}! Let's go ice fishing again. I won't eat the bait this time. …Probably."
+     },
+     "need": {
+      "flags": [
+       "story_ch3_done"
+      ]
+     }
+    },
+    {
+     "text": {
+      "ko": "{name}. 곶 끝 집 말이야. …거기 가게 되면 나도 데려가. 네 집 구경은 처음이잖아.",
+      "en": "{name}. That house at the end of the cape. …If you ever go, take me with you. I've never seen your home."
+     },
+     "need": {
+      "flags": [
+       "ch4_jar_mark"
+      ]
+     }
+    },
+    {
+     "text": {
+      "ko": "…{name}. 등불이 꺼져도 나는 여기 있어. 셀 사람이 있어야 하잖아.",
+      "en": "…{name}. Even with the lamp out, I'm here. Someone has to do the counting."
+     },
+     "need": {
+      "flags": [
+       "story_ch4_done"
+      ]
+     }
+    },
+    {
+     "text": {
+      "ko": "{name}! 오늘은 바람이 착하다. 배 띄우기 딱 좋은 날이야. …아, 그 전에 밥부터.",
+      "en": "{name}! The wind is kind today. Perfect weather to put a boat out. …Ah, food first, though."
+     },
+     "need": {
+      "flags": [
+       "story_done"
+      ]
+     }
+    },
+    {
+     "text": {
+      "ko": "(니코가 빵을 반으로 쪼개 내민다.) 큰 쪽 가져. …아니, 작은 쪽. 아니다, 큰 쪽.",
+      "en": "(Nico breaks a loaf in half and holds it out.) Take the big half. …No, the small one. No, the big one."
+     },
+     "chance": 0.2
+    }
+   ],
+   "chatter": [
+    {
+     "ko": "식당 아주머니가 오늘은 세 그릇까지만 된대. 그래서 두 그릇 먹고 한 그릇은 아껴 뒀어.",
+     "en": "The lady at the canteen says three bowls is the limit today. So I had two and saved one."
+    },
+    {
+     "ko": "지도 또 거꾸로 봤어. 근데 거꾸로 봐도 바다는 바다더라. 하하.",
+     "en": "I read the map upside down again. But upside down, the sea is still the sea. Haha."
+    },
+    {
+     "ko": "고아원에서는 내가 불 담당이었어. 불 피울 일 있으면 불러. 진짜 잘해.",
+     "en": "At the orphanage I was in charge of the fire. Call me if you need one lit. I'm really good at it."
+    },
+    {
+     "ko": "물고기는 아침에 잘 물어. 사람도 아침에 잘 웃고. 그래서 나는 아침이 좋아.",
+     "en": "Fish bite best in the morning. People smile best in the morning too. That's why I like mornings."
+    },
+    {
+     "ko": "원장님이 떠나는 사람 주머니는 비워 보내지 말랬어. 그래서 내 주머니엔 늘 빵이 있어.",
+     "en": "The matron said never to send someone off with empty pockets. That's why there's always bread in mine."
+    },
+    {
+     "ko": "글씨 연습 중이야. 네 이름은 이제 안 보고도 써. 내 이름은… 아직 한 획 틀려.",
+     "en": "I'm practising my letters. I can write your name without looking now. Mine… I still get one stroke wrong."
+    },
+    {
+     "ko": "힐데는 오늘도 나보다 먼저 와 있었어. 어디든. 신기하지?",
+     "en": "Hilde got there before me again today. Wherever it was. Isn't that something?"
+    },
+    {
+     "text": {
+      "ko": "사람들이 나를 다시 기억해 줘서 좋아. 근데 식당 아저씨는 여전히 내 주문을 잊어. 그건 원래 그런 거래.",
+      "en": "I'm glad people remember me again. The canteen man still forgets my order, though. Apparently that's just how he is."
+     },
+     "need": {
+      "flags": [
+       "ch1_nico_named"
+      ]
+     }
+    },
+    {
+     "text": {
+      "ko": "대장님이랑 같이 세면 꼭 둘 다 맞아. 하나, 둘… 너까지 셋.",
+      "en": "When I count with the captain, we're always both right. One, two… three with you."
+     },
+     "need": {
+      "flags": [
+       "story_ch2_done"
+      ]
+     }
+    },
+    {
+     "text": {
+      "ko": "오스카 아저씨가 미끼는 먹는 게 아니래. 근데 냄새가 꼭 과자 같았단 말이야.",
+      "en": "Mister Oscar says bait isn't for eating. But it really did smell like biscuits."
+     },
+     "need": {
+      "quests": [
+       "story_3_01"
+      ]
+     }
+    },
+    {
+     "text": {
+      "ko": "네가 흥얼거리던 노래, 나도 이제 따라 해. 가사는 여전히 없지만.",
+      "en": "That tune you hum, I can follow it now. Still no words, though."
+     },
+     "need": {
+      "flags": [
+       "ch4_jar_mark"
+      ]
+     }
+    }
+   ],
+   "topics": [
+    {
+     "id": "orphanage",
+     "title": {
+      "ko": "소금 곶 고아원",
+      "en": "The Salt Cape orphanage"
+     },
+     "lines": [
+      {
+       "ko": "소금 곶 고아원? 바다 건너야. 아침마다 갈매기가 지붕을 걸어 다녀서 시계가 필요 없었어.",
+       "en": "The Salt Cape orphanage? Across the sea. Gulls walked on the roof every morning, so we never needed a clock."
+      },
+      {
+       "ko": "원장님은 키가 작은데 목소리가 커. 밥 먹으라고 부르면 바다 건너까지 들렸을걸.",
+       "en": "The matron is small but loud. When she called us to eat, I bet you could hear it across the sea."
+      },
+      {
+       "ko": "나는 고아원 문 앞에 놓여 있었고, 너는 작은 배에 실려 왔지. 원장님이 그랬어. 둘 다 바다가 보내 준 거라고.",
+       "en": "I was left at the orphanage door, and you came in a little boat. The matron said the sea sent us both."
+      }
+     ]
+    },
+    {
+     "id": "joined",
+     "title": {
+      "ko": "조사대에 지원한 날",
+      "en": "The day we signed up"
+     },
+     "lines": [
+      {
+       "ko": "네가 조사대에 지원한다길래 나도 했어. 이유? 너 혼자 가면 누가 밥 챙겨.",
+       "en": "You signed up for the survey corps, so I did too. Why? If you went alone, who'd make sure you ate?"
+      },
+      {
+       "ko": "시험 때 지도를 거꾸로 들었는데 붙었어. 시험관님이 웃다가 점수를 줬대.",
+       "en": "I held the map upside down in the exam and still passed. The examiner laughed and gave me the marks anyway."
+      },
+      {
+       "ko": "힐데는 수석이었고, 나는… 마지막 자리였어. 그래도 같은 배를 탔잖아. 그럼 됐지.",
+       "en": "Hilde came top, and I… came last. But we got on the same ship. That's enough, isn't it?"
+      }
+     ]
+    },
+    {
+     "id": "hilde",
+     "title": {
+      "ko": "힐데",
+      "en": "About Hilde"
+     },
+     "lines": [
+      {
+       "ko": "힐데? 무서워 보이지? 근데 배에서 내가 멀미할 때 아무 말 없이 레몬을 줬어.",
+       "en": "Hilde? Looks scary, right? But when I was seasick on the ship, she handed me a lemon without a word."
+      },
+      {
+       "ko": "말이 짧은 건 할아버지를 닮아서래. 본인이 그랬어. …아, 이거 비밀이었나.",
+       "en": "She says she talks short because she takes after her grandfather. She told me herself. …Oh, was that a secret?"
+      },
+      {
+       "ko": "모닥불에서 힐데 등 뒤에 숨었더니 팔꿈치로 밀어냈어. 그래도 또 숨을 거야. 거기가 제일 따뜻해.",
+       "en": "At the campfire I hid behind Hilde and she elbowed me away. I'll hide there again anyway. It's the warmest spot."
+      }
+     ],
+     "need": {
+      "met": [
+       "quest_lea"
+      ]
+     }
+    },
+    {
+     "id": "forgotten",
+     "title": {
+      "ko": "잊혔던 일",
+      "en": "When I was forgotten"
+     },
+     "lines": [
+      {
+       "ko": "검은 별 빛이 스치고 나서 다들 나를 잊었지. 솔직히… 조금 무서웠어. 배고픈 것보다 조금 더.",
+       "en": "After the black star's light brushed past me, everyone forgot me. Honestly… it was a little scary. A little scarier than being hungry."
+      },
+      {
+       "ko": "네가 이사벨이랑 내 이름을 다시 적어 줬잖아. 그날부터 거울 보는 게 좋아졌어. 잘 보이거든.",
+       "en": "You and Isabel wrote my name back in. Since that day I've liked looking in mirrors. I show up nicely."
+      },
+      {
+       "ko": "다음엔 내가 네 이름 적어 줄게. 글씨 연습하는 거, 그거 때문이야.",
+       "en": "Next time I'll write your name for you. That's why I'm practising my letters."
+      }
+     ],
+     "need": {
+      "flags": [
+       "ch1_nico_named"
+      ]
+     }
+    },
+    {
+     "id": "count",
+     "title": {
+      "ko": "두 번 세기",
+      "en": "Counting twice"
+     },
+     "lines": [
+      {
+       "ko": "로란 대장님이 그랬어. 중요한 건 두 번 센다고. 나갈 때 한 번, 돌아올 때 한 번.",
+       "en": "Captain Roran says the important things get counted twice. Once going out, once coming back."
+      },
+      {
+       "ko": "그래서 나는 너도 두 번 세. 아침에 한 번, 저녁에 한 번. 오늘은 아직 한 번이야.",
+       "en": "So I count you twice too. Once in the morning, once in the evening. Today it's still just once."
+      },
+      {
+       "ko": "대장님이 요즘은 한 번만 세셔. 그래도 내가 옆에서 한 번 더 세. 그래야 둘 다 맞으니까.",
+       "en": "These days the captain counts only once. I still count once more beside him. That way we're both right."
+      }
+     ],
+     "need": {
+      "flags": [
+       "story_ch2_done"
+      ]
+     }
+    },
+    {
+     "id": "cape_house",
+     "title": {
+      "ko": "곶 끝 집",
+      "en": "The house at the end of the cape"
+     },
+     "lines": [
+      {
+       "ko": "항아리 표시가 네 패랑 똑같았잖아. 낚싯바늘이랑 물결. 물결이 두 번 꺾이는 데까지.",
+       "en": "The mark on the jar matched your tag exactly. The fishhook and the wave. Right down to where the wave bends twice."
+      },
+      {
+       "ko": "너는 집이 있었던 거야. 바다 건너 말고, 여기에. …나는 좀 부러웠어. 진짜 조금.",
+       "en": "You had a home all along. Not across the sea, here. …I was a bit jealous. Really just a bit."
+      },
+      {
+       "ko": "근데 생각해 보니까 나한테도 집이 있더라. 네가 있는 데.",
+       "en": "But then I thought about it, and I have a home too. Wherever you are."
+      }
+     ],
+     "need": {
+      "flags": [
+       "ch4_jar_mark"
+      ]
+     }
+    },
+    {
+     "id": "after",
+     "title": {
+      "ko": "폭풍이 그친 뒤",
+      "en": "After the storm"
+     },
+     "lines": [
+      {
+       "ko": "원장님께 편지 썼어. 네 진짜 이름도 적었어. 글씨는 삐뚤지만 안 틀렸어.",
+       "en": "I wrote to the matron. I put your real name in too. The letters are wobbly, but I didn't get it wrong."
+      },
+      {
+       "ko": "이제 뭐 하고 싶냐고? 음… 곶에서 낚시. 그리고 밥. 그리고 너랑 원장님 뵈러 가기. 순서는 상관없어.",
+       "en": "What do I want to do now? Hmm… fish at the cape. And eat. And go see the matron with you. In any order."
+      }
+     ],
+     "need": {
+      "flags": [
+       "story_done"
+      ]
+     }
+    }
+   ]
+  },
+  "quest_lea": {
+   "greet": [
+    {
+     "ko": "…또 너야. 볼일 있으면 짧게 해.",
+     "en": "…You again. If you need something, keep it short."
+    },
+    {
+     "text": {
+      "ko": "…빚진 건 안 잊었어. 갚을 때까지 말 걸지 마. …아니, 걸어도 돼.",
+      "en": "…I haven't forgotten what I owe you. Don't talk to me until I've paid it back. …No. You can talk to me."
+     },
+     "need": {
+      "quests": [
+       "story_1_17"
+      ]
+     }
+    },
+    {
+     "text": {
+      "ko": "…늦었네. 난 벌써 다녀왔어.",
+      "en": "…You're late. I've already been and come back."
+     },
+     "need": {
+      "flags": [
+       "story_ch1_done"
+      ]
+     }
+    },
+    {
+     "text": {
+      "ko": "…북쪽은 춥더라. 너도 살아 돌아왔네. 다행이라는 말은 아니야.",
+      "en": "…The north was cold. You made it back too. That's not me saying I'm glad."
+     },
+     "need": {
+      "flags": [
+       "story_ch2_done"
+      ]
+     }
+    },
+    {
+     "text": {
+      "ko": "…아무것도 묻지 마. 아직은.",
+      "en": "…Don't ask me anything. Not yet."
+     },
+     "need": {
+      "flags": [
+       "clue_scale_open"
+      ]
+     }
+    },
+    {
+     "text": {
+      "ko": "…왔어? (잠깐 눈을 피했다가 똑바로 본다.) 이제는 볼 수 있어. 할아버지 이름 앞에서 그러기로 했으니까.",
+      "en": "…You came? (She looks away for a moment, then straight at you.) I can face you now. I decided that in front of my grandfather's name."
+     },
+     "need": {
+      "flags": [
+       "clue_cape_tablet"
+      ]
+     }
+    },
+    {
+     "text": {
+      "ko": "…기록고 계단에 있을게. 아직은 들어갈 데가 아니라서.",
+      "en": "…I'll be on the archive steps. It's not a place I can go into yet."
+     },
+     "need": {
+      "flags": [
+       "story_ch4_done"
+      ]
+     }
+    },
+    {
+     "text": {
+      "ko": "…들어왔어. 처음으로. 등불이 생각보다 따뜻하네.",
+      "en": "…I came inside. For the first time. The lamp is warmer than I thought."
+     },
+     "need": {
+      "quests": [
+       "story_5_02"
+      ]
+     }
+    },
+    {
+     "text": {
+      "ko": "…이제 빚은 없어. 그러니까 이건 그냥 인사야. 안녕.",
+      "en": "…There's no debt any more. So this is just a greeting. Hello."
+     },
+     "need": {
+      "flags": [
+       "story_done"
+      ]
+     }
+    },
+    {
+     "text": {
+      "ko": "(칼날을 닦던 천을 접는다.) …무기 손질이면 말해. 대장장이보다 내가 빨라.",
+      "en": "(She folds the cloth she was wiping her blade with.) …If it's about looking after a weapon, tell me. I'm faster than the smith."
+     },
+     "chance": 0.2
+    }
+   ],
+   "chatter": [
+    {
+     "ko": "…남이 먼저 간 길은 재미없어. 그래서 늘 먼저 가.",
+     "en": "…A path someone else took first is boring. That's why I always go first."
+    },
+    {
+     "ko": "칼은 매일 닦아. 하루 쉬면 손이 먼저 알아.",
+     "en": "I clean my blade every day. Skip one day and your hands know it first."
+    },
+    {
+     "ko": "니코 또 밥 먹고 있지? …두 그릇째겠지.",
+     "en": "Nico's eating again, isn't he? …Second bowl, I bet."
+    },
+    {
+     "ko": "지도는 거꾸로 보는 게 아니야. 니코한테 전해.",
+     "en": "Maps aren't read upside down. Tell Nico."
+    },
+    {
+     "ko": "할아버지는 편지를 날랐어. 비가 와도, 눈이 와도. …나는 비 오는 날이 싫어.",
+     "en": "My grandfather carried letters. Rain or snow. …I hate rainy days."
+    },
+    {
+     "text": {
+      "ko": "해독제 맛은 아직도 기억나. …고맙다는 말은 한 번만 할 거야. 이미 했어.",
+      "en": "I still remember how that antidote tasted. …I'm only saying thank you once. I already did."
+     },
+     "need": {
+      "quests": [
+       "story_1_17"
+      ]
+     }
+    },
+    {
+     "text": {
+      "ko": "부두의 장례… 맨 뒷줄이 제일 잘 보여. 그래서 거기 섰던 거야.",
+      "en": "The funeral at the docks… you see best from the back row. That's why I stood there."
+     },
+     "need": {
+      "flags": [
+       "story_ch3_done"
+      ]
+     }
+    },
+    {
+     "text": {
+      "ko": "빚은 갚아. …할아버지 말버릇이었는데, 이제 내 말버릇이 됐어.",
+      "en": "Pay your debts. …That was my grandfather's saying. Now it's mine."
+     },
+     "need": {
+      "flags": [
+       "clue_cape_tablet"
+      ]
+     }
+    }
+   ],
+   "topics": [
+    {
+     "id": "top",
+     "title": {
+      "ko": "조사대 수석",
+      "en": "Top of the corps"
+     },
+     "lines": [
+      {
+       "ko": "수석? 그냥 남보다 먼저 일어났을 뿐이야. 그리고 남보다 늦게 잤고.",
+       "en": "Top? I just got up earlier than everyone. And went to bed later."
+      },
+      {
+       "ko": "배에서 시험지를 제일 먼저 냈어. 너는 두 번째였지. …기억 안 나면 됐어.",
+       "en": "On the ship I handed in my paper first. You were second. …If you don't remember, forget it."
+      },
+      {
+       "ko": "니코는 꼴찌였어. 그래도 같은 배를 탔으니 그걸로 됐대. …틀린 말은 아니야.",
+       "en": "Nico came last. He says getting on the same ship is enough. …He's not wrong."
+      }
+     ]
+    },
+    {
+     "id": "grandfather",
+     "title": {
+      "ko": "할아버지",
+      "en": "My grandfather"
+     },
+     "lines": [
+      {
+       "ko": "할아버지는 옛 수도회 기사였어. 전령이었지. 지부란 지부는 다 다녔대.",
+       "en": "My grandfather was a knight of the old Order. A messenger. He went to every branch there was."
+      },
+      {
+       "ko": "말버릇이 하나 있었어. 「빚은 갚아.」 무슨 빚인지는 끝까지 말 안 했어.",
+       "en": "He had one saying. 'Pay your debts.' He never said what the debt was."
+      },
+      {
+       "ko": "우리 집은 기사 집안이었는데, 이제 남은 건 칼 한 자루랑 명부 한 권뿐이야.",
+       "en": "We were a knightly house. Now all that's left is one sword and one roster."
+      }
+     ],
+     "need": {
+      "quests": [
+       "story_1_17"
+      ],
+      "notFlags": [
+       "clue_cape_tablet"
+      ]
+     }
+    },
+    {
+     "id": "debt",
+     "title": {
+      "ko": "지크문트의 빚",
+      "en": "Siegmund's debt"
+     },
+     "lines": [
+      {
+       "ko": "지크문트. 문 없이 수호자를 깨운 손. …우리 할아버지야.",
+       "en": "Siegmund. The hand that woke the guardian without a gate. …My grandfather."
+      },
+      {
+       "ko": "할아버지 명부 마지막 장에 곶이 있어. 「전함」 칸이 평생 비어 있었어.",
+       "en": "The last page of his roster has the cape on it. The 'delivered' column stayed empty his whole life."
+      },
+      {
+       "ko": "그 칸은 내가 채울 거야. 전령 집안이니까. …네가 허락한다면.",
+       "en": "I'll be the one to fill it in. We're a messenger house. …If you'll let me."
+      }
+     ],
+     "need": {
+      "flags": [
+       "clue_cape_tablet"
+      ]
+     }
+    },
+    {
+     "id": "blades",
+     "title": {
+      "ko": "무기 손질",
+      "en": "Looking after a blade"
+     },
+     "lines": [
+      {
+       "ko": "날은 숫돌에 비스듬히 대. 열다섯 번 밀고, 한 번 당겨. 할아버지 식이야.",
+       "en": "Hold the edge at a slant on the whetstone. Fifteen pushes, one pull. My grandfather's way."
+      },
+      {
+       "ko": "무기는 주인을 닮아. 니코 칼에는 늘 밥풀이 묻어 있어.",
+       "en": "A weapon takes after its owner. Nico's knife always has rice stuck to it."
+      }
+     ]
+    },
+    {
+     "id": "nico",
+     "title": {
+      "ko": "니코",
+      "en": "About Nico"
+     },
+     "lines": [
+      {
+       "ko": "…니코? 시끄러워. 근데 조용하면 더 신경 쓰여.",
+       "en": "…Nico? He's loud. But when he's quiet, it bothers me more."
+      },
+      {
+       "ko": "니코가 날 숨는 데로 써. 팔꿈치로 밀어내도 또 와.",
+       "en": "Nico uses me as a hiding place. I elbow him away and he comes right back."
+      },
+      {
+       "ko": "니코가 사람들한테서 잊혀 갈 때, 나는 아무것도 못 했어. …그래서 지금은 니코가 세는 걸 방해 안 해.",
+       "en": "When people were forgetting Nico, I couldn't do anything. …So now I never get in the way of his counting."
+      }
+     ],
+     "need": {
+      "met": [
+       "quest_nico"
+      ]
+     }
+    },
+    {
+     "id": "next",
+     "title": {
+      "ko": "다음 길",
+      "en": "The road ahead"
+     },
+     "lines": [
+      {
+       "ko": "어디로 갈 거냐고? …아직 몰라. 처음으로 남보다 먼저 정하지 않았어.",
+       "en": "Where am I going? …I don't know yet. For the first time, I haven't decided before everyone else."
+      },
+      {
+       "ko": "네가 가는 데 먼저 가 있을게. 습관이야. 고치진 않을 거야.",
+       "en": "Wherever you go, I'll be there first. It's a habit. I'm not going to fix it."
       }
      ],
      "need": {
