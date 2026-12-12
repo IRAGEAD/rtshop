@@ -2489,3 +2489,4 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - → **원인 (14:05, 받은 latest.log)**: RT Shop 문제 아님. Better Nether 가 BCLib 20.0.19 이상을 요구하는데 서버 mods 에는 BCLib 20.0.17 (「Missing or unsupported mandatory dependencies: bclib ← betternether」). 서버의 BCLib 을 게임 쪽 모드팩과 같은 20.0.19 이상으로 바꾸도록 안내. 참고: RT Shop 모드팩 시험 목록은 BetterNether 20.0.13 · BCLib 20.0.16 (12-06 목록).
 - **12-12 14:07** 「현재 모드팩이야.」 (첨부: RT1_-_2_18.zip) — 지금 모드팩 18 로 ① 서버에 넣을 BCLib · Better Nether 판을 정확히 알려 줌 ② RT Shop 모드팩 시험 목록 (pack_files.json · pack_overrides.json, 지금은 12-06 목록) 을 18 에 맞추고 모드팩 전체 시험 → 결과 보고 (예전 11 · 13 · 15 와 같은 방식).
   사용자 (14:13): 「bclib은 네가 말한 대로 업데이트 했어.」 — 서버 mods 의 BCLib 을 게임 쪽 (모드팩 18) 파일로 바꿈. 모드팩 18 전체 시험 run 48934966561 진행 중 (끝나면 서버 mods 목록 보냄).
+- **12-12 14:16** 「플레이어들의 출석을 복원할 수 있는 명령어와 사용법을 알려줘.」 — 출석 (하루 NPC · 출석부) 기록을 되살리는 운영자 명령이 있는지 코드에서 찾아 사용법 안내. 없으면 만들어서 시험 · 배포.
