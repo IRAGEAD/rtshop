@@ -151,6 +151,23 @@ public final class TalkStage {
     }
 
     /**
+     * 4.9.5 (사용자 12-12 14:50 「상호작용 시 화면 위아래에 나오는 검은 띠를 투명도를 조절하든가 해서 자연스럽게」 — 시안 나 「반투명 + 부드러운 끝」):
+     * 위 띠는 반투명 (위 약 59% → 띠 끝 약 47%) 이고 그 아래로 부드럽게 사라진다 (예전: 95% 불투명한 검정).
+     */
+    public static void topBar(GuiGraphics g, int sw, int sh) {
+        int top = barTop(sh), fade = Math.max(6, (int) (sh * 0.04F));
+        g.fillGradient(0, 0, sw, top, 0x96000000, 0x78000000);
+        g.fillGradient(0, top, sw, top + fade, 0x78000000, 0x00000000);
+    }
+
+    /** 4.9.5: 아래 자막 띠 — 위쪽은 투명하게 시작해 글자 쪽으로 어두워진다 (최대 약 77%, 예전: 95% 불투명한 검정). bandTop = 이름 줄 바로 위. */
+    public static void subtitleBand(GuiGraphics g, int sw, int sh, int bandTop) {
+        int fade = Math.max(20, (int) (sh * 0.1F));
+        g.fillGradient(0, bandTop - fade, sw, bandTop + 5, 0x00000000, 0x8C000000);
+        g.fillGradient(0, bandTop + 5, sw, sh, 0x8C000000, 0xC4000000);
+    }
+
+    /**
      * 대화 상자 · 단추보다 먼저 그린다 (모습은 깊이 150 근처 — 대화 상자는 그 위(+300)에 그려야 한다).
      * (bx, by, bw) = 대화 상자의 자리, speaker = 지금 말하는 사람 (ME = 내가 대답을 고르는 중), talking = 글자가 써지는 중.
      */
@@ -169,7 +186,7 @@ public final class TalkStage {
             switch (mode) {
                 case PORTRAIT -> portraits(g, sh, bx, by, bw, speaker, talking, dt);
                 case PANELS -> panels(g, font, sh, bx, by, bw, speaker, talking, dt);
-                case CAMERA -> g.fill(0, 0, sw, barTop(sh), 0xF2000000);
+                case CAMERA -> topBar(g, sw, sh);
                 default -> {
                 }
             }

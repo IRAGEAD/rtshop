@@ -461,6 +461,8 @@ public class QuestTalkScreen extends Screen {
 
     @Override
     public void renderBackground(GuiGraphics g) {
+        // 4.9.5: 대화 카메라에서는 자막 띠가 스스로 어두워지므로 화면 아래 절반을 더 어둡게 하지 않는다 (세계가 비쳐 보이게)
+        if (stage != null && stage.cinematic()) return;
         g.fillGradient(0, height / 2, width, height, 0x00000000, 0xA0000000);
     }
 
@@ -502,9 +504,9 @@ public class QuestTalkScreen extends Screen {
         String nameTag = data.remote && c[0].equals(npcName) ? c[0] + " · " + tr("rtshop.qtalk.remote") : c[0];
         if (cine) {
             // 「다 · 대화 카메라」: 아래 검은 띠에 자막 (이름은 가운데 금빛)
-            g.fill(0, y - 15, width, height, 0xF2000000);
+            TalkStage.subtitleBand(g, width, height, y - 15);   // 4.9.5: 반투명 · 부드러운 끝
             if (!note && !c[0].isEmpty()) {
-                g.drawString(font, nameTag, width / 2 - font.width(nameTag) / 2, y - 10, tip ? 0xFF9FD0FF : c[0].equals(npcName) ? 0xFFE8C878 : 0xFF9FD0FF, false);
+                g.drawString(font, nameTag, width / 2 - font.width(nameTag) / 2, y - 10, tip ? 0xFF9FD0FF : c[0].equals(npcName) ? 0xFFE8C878 : 0xFF9FD0FF, true);
             }
         } else {
             frame(g, x, y, w, h, 0xFC1B140C);
@@ -561,7 +563,7 @@ public class QuestTalkScreen extends Screen {
                 if (hov) hover = i;
                 String label = (hov ? "▶ " : "▷ ") + cs.get(i)[2];
                 int col = (int) Long.parseLong(cs.get(i)[3], 16);
-                g.drawString(font, font.plainSubstrByWidth(label, cw - 6), cx, cy, hov ? 0xFFFFE3A3 : col, false);
+                g.drawString(font, font.plainSubstrByWidth(label, cw - 6), cx, cy, hov ? 0xFFFFE3A3 : col, cine);
             }
             if (cs.size() > pageSize) {
                 String more = (listScroll / cols + 1) + " / " + ((cs.size() - pageSize + cols - 1) / cols + 1) + "  " + tr("rtshop.qtalk.scroll");
@@ -574,7 +576,7 @@ public class QuestTalkScreen extends Screen {
                 List<FormattedCharSequence> full = font.split(Component.literal(c[1]), w - 24);
                 for (int i = 0; i < Math.min(5, ls.size()); i++) {
                     int fw = i < full.size() ? font.width(full.get(i)) : font.width(ls.get(i));
-                    g.drawString(font, ls.get(i), width / 2 - fw / 2, y + 8 + i * 11, textCol, false);
+                    g.drawString(font, ls.get(i), width / 2 - fw / 2, y + 8 + i * 11, textCol, true);
                 }
             } else {
                 for (int i = 0; i < Math.min(5, ls.size()); i++) g.drawString(font, ls.get(i), x + 12, y + 8 + i * 11, textCol, false);
