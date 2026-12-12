@@ -2487,3 +2487,4 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - **12-12 12:40** 「내가 서버에서 직접 해야 할 것이나 체크해야 할 것들을 알려줘.」 — 4.9.0 ~ 4.9.3 을 서버에 올릴 때 운영자가 할 일 · 게임 안에서 눈으로 볼 것 정리 (답만, 코드 변경 없음).
 - **12-12 13:57** 「서버 콘솔이 여기서 더 진행되지 않는데, 어떻게 해야 해?」 (콘솔 캡처: Forge 47.4.29 서버가 모드를 불러오는 단계 (ServerModLoader.load) 에서 오류로 꺼지고 「계속하려면 아무 키나 누르십시오」에서 멈춤) — 오류 기록 윗부분 (logs/latest.log) 에서 원인을 찾아 고치는 방법 안내. RT Shop 문제면 고쳐서 배포.
 - → **원인 (14:05, 받은 latest.log)**: RT Shop 문제 아님. Better Nether 가 BCLib 20.0.19 이상을 요구하는데 서버 mods 에는 BCLib 20.0.17 (「Missing or unsupported mandatory dependencies: bclib ← betternether」). 서버의 BCLib 을 게임 쪽 모드팩과 같은 20.0.19 이상으로 바꾸도록 안내. 참고: RT Shop 모드팩 시험 목록은 BetterNether 20.0.13 · BCLib 20.0.16 (12-06 목록).
+- **12-12 14:07** 「현재 모드팩이야.」 (첨부: RT1_-_2_18.zip) — 지금 모드팩 18 로 ① 서버에 넣을 BCLib · Better Nether 판을 정확히 알려 줌 ② RT Shop 모드팩 시험 목록 (pack_files.json · pack_overrides.json, 지금은 12-06 목록) 을 18 에 맞추고 모드팩 전체 시험 → 결과 보고 (예전 11 · 13 · 15 와 같은 방식).
