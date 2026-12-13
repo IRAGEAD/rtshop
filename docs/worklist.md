@@ -2595,3 +2595,4 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   조사 (22:00, 코드 변경 없음): 권한 (OP) 만으로 풀리는 잠금은 없음 — RT Shop 은 3.49 부터 「서바이벌의 OP 는 보통 플레이어」 (util/Perm). 풀리는 것은 **크리에이티브** 일 때:
   상점의 단계 잠금 (화살 · 희귀 · 영웅 장비, StoryGates.lockedChapter) · 무기 뽑기 (Gacha 400) · 룬 제단 (MagicGacha.locked — OP + 크리에이티브) · 무한 인챈트 (MagicGacha 362) · 이야기 봉인 (StorySeals). 크리에이티브가 될 수 있는 사람이 운영자뿐이라 「나에게만」 으로 보임.
   둘째 가능성: 운영자 계정에 시험하며 남은 표식 (`/rtshop quest complete` · `flag set`). → 사용자에게 서바이벌로 바꿔 상점을 다시 열어 보라고 함. 서바이벌에서도 열려 있으면 표식을 보여 주고 되돌리는 명령 (`/rtshop gates`) 을 넣기로.
+- **12-13 22:03** (화면 사진: 「서버 접속에 실패했습니다 — Internal Exception: java.net.SocketException: Connection reset」) 「이 오류의 원인을 찾아줘.」 → 접속 중 서버 쪽에서 연결이 끊김. 서버 · 클라이언트 로그로 원인을 찾음 (기기 연결 확인 · 전의 끊김 조사 기록 확인).
