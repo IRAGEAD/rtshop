@@ -1,0 +1,7 @@
+RT Shop client self-test
+PASS  3.70.0 with Distant Horizons on a server, the render distance is set to what the server sends (no empty ring between real chunks and far views), even with Farsight  [6 / effective 6 / server 6 / clamped 6]
+PASS  3.94.9 DC-7 a client that froze for 45 s on a dedicated server with the whole pack is still connected (the server's read timeout was raised from 30 s)  [froze 45 s · this client's read timeout 120s -> 150s · still connected true]
+PASS  3.94.6 SG-1 no RT Shop event handler or packet task threw during the whole screen test (the safety net caught nothing)  [[]]
+PASS  3.94.8 DC-7 every RT Shop packet sent during the screen test stays under 75% of the vanilla size limits (1 MiB to the client, 32 KiB to the server)  [C2S UiCommandPacket=23]
+
+RESULT: ALL PASS (4 checks)

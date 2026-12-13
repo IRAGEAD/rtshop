@@ -1,0 +1,327 @@
+== crash reports
+== rtshop-disconnects.log
+[2026-12-13 13:53:48] Dev 나감 — 까닭: Timed out [시간 초과] · 핑 0ms · 직전 1분 가장 긴 틱 1362ms · 남은 사람 1 · 접속 0분 · 메모리 2315/5120MB
+[2026-12-13 14:10:59] Dev 나감 — 까닭: Timed out [시간 초과] · 핑 0ms · 직전 1분 가장 긴 틱 74ms · 남은 사람 1 · 접속 4분 · 메모리 1243/5120MB
+[2026-12-13 14:20:27] Dev 나감 — 까닭: ? [그 밖] · 핑 0ms · 직전 1분 가장 긴 틱 74ms · 남은 사람 1 · 접속 5분 · 메모리 2029/5120MB
+== rtshop-lag.log (first 150 lines)
+[2026-12-13 13:23:35] 서버가 20.7초 멈춤 (틱 안, 접속 0명, 스택 74장) — 가장 많이 보인 모드: rtshop-forge-1.20.1-4.10.0.jar · 곳: PerfTest.next · 모드별 rtshop-forge-1.20.1-4.10.0.jar 73, mixin:mfix 1
+    java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+    java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:252)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_5667_(BlockableEventLoop.java:151)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_18701_(BlockableEventLoop.java:141)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.server.level.ServerChunkCache.m_7587_(ServerChunkCache.java:131)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.world.level.Level.m_6522_(Level.java:187)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.world.level.LevelReader.m_46819_(LevelReader.java:129)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.world.level.Level.m_6325_(Level.java:182)
+    TRANSFORMER/rtshop@4.10.0/com.rtshop.test.PerfTest.next(PerfTest.java:173)
+    TRANSFORMER/rtshop@4.10.0/com.rtshop.test.PerfTest.onTick(PerfTest.java:116)
+    TRANSFORMER/rtshop@4.10.0/com.rtshop.test.__PerfTest_onTick_ServerTickEvent.invoke(.dynamic)
+    MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.ASMEventHandler.invoke(ASMEventHandler.java:55)
+    MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus$$Lambda$4376/0x00007eacb4c711c0.invoke(Unknown Source)
+    MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus.post(EventBus.java:312)
+    MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus.post(EventBus.java:298)
+    TRANSFORMER/forge@47.4.29/net.minecraftforge.event.ForgeEventFactory.onPostServerTick(ForgeEventFactory.java:975)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_5705_(MinecraftServer.java:835)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_130011_(MinecraftServer.java:661)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_206580_(MinecraftServer.java:251)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer$$Lambda$35802/0x00007eacb7b05d18.run(Unknown Source)
+    java.base@17.0.21.1/java.lang.Thread.run(Thread.java:840)
+[2026-12-13 14:15:18] 서버가 2.1초 멈춤 (틱 안, 접속 1명, 스택 1장) — 가장 많이 보인 모드: mixin:handson · 곳: ServerRecipeBook.handler$ceo000$handson$notTheBoards · 모드별 mixin:handson 1
+    java.base@17.0.21.1/java.util.HashMap.resize(HashMap.java:733)
+    java.base@17.0.21.1/java.util.HashMap.putVal(HashMap.java:661)
+    java.base@17.0.21.1/java.util.HashMap.put(HashMap.java:610)
+    java.base@17.0.21.1/java.util.HashSet.add(HashSet.java:221)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.stats.RecipeBook.m_12719_(RecipeBook.java:71)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.stats.ServerRecipeBook.m_12791_(ServerRecipeBook.java:39)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.stats.ServerRecipeBook.handler$ceo000$handson$notTheBoards(ServerRecipeBook.java:539)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.stats.ServerRecipeBook.m_12791_(ServerRecipeBook.java)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.server.level.ServerPlayer.m_7281_(ServerPlayer.java:1052)
+    TRANSFORMER/quark@4.0-462/org.violetmoon.quark.content.tweaks.module.AutomaticRecipeUnlockModule.onPlayerLoggedIn(AutomaticRecipeUnlockModule.java:81)
+    java.base@17.0.21.1/java.lang.invoke.DirectMethodHandle$Holder.invokeVirtual(DirectMethodHandle$Holder)
+    java.base@17.0.21.1/java.lang.invoke.LambdaForm$MH/0x0000700082430400.invoke(LambdaForm$MH)
+    java.base@17.0.21.1/java.lang.invoke.LambdaForm$MH/0x0000700080010000.invoke_MT(LambdaForm$MH)
+    TRANSFORMER/zeta@1.0-31/org.violetmoon.zetaimplforge.event.ForgeEventsRemapper.lambda$createForgeConsumer$3(ForgeEventsRemapper.java:132)
+    TRANSFORMER/zeta@1.0-31/org.violetmoon.zetaimplforge.event.ForgeEventsRemapper$$Lambda$8987/0x00007000813abce0.accept(Unknown Source)
+    MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus.doCastFilter(EventBus.java:267)
+    MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus.lambda$addListener$4(EventBus.java:258)
+    MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus$$Lambda$1542/0x000070008060aa48.invoke(Unknown Source)
+    MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus$$Lambda$4324/0x0000700080c4ab88.invoke(Unknown Source)
+    MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus.post(EventBus.java:312)
+    MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus.post(EventBus.java:298)
+    TRANSFORMER/forge@47.4.29/net.minecraftforge.event.ForgeEventFactory.firePlayerLoggedIn(ForgeEventFactory.java:900)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.server.players.PlayerList.m_11261_(PlayerList.java:261)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.server.network.ServerLoginPacketListenerImpl.m_143699_(ServerLoginPacketListenerImpl.java:139)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.server.network.ServerLoginPacketListenerImpl.m_10055_(ServerLoginPacketListenerImpl.java:126)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.server.network.ServerLoginPacketListenerImpl.m_9933_(ServerLoginPacketListenerImpl.java:70)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.network.Connection.m_129483_(Connection.java:263)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.server.network.ServerConnectionListener.m_9721_(ServerConnectionListener.java:142)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_5703_(MinecraftServer.java:907)
+    TRANSFORMER/minecraft@1.20.1/net.minecraft.server.dedicated.DedicatedServer.m_5703_(DedicatedServer.java:283)
+== server/perf-server.log
+can't keep up: 2
+[13:19:07] [main/ERROR] [mixin/]: Mixin config betternether.mixins.common.json does not specify "minVersion" property
+[13:19:07] [main/ERROR] [mixin/]: Mixin config betternether.mixins.client.json does not specify "minVersion" property
+[13:19:07] [main/ERROR] [mixin/]: Mixin config extralib.mixins.json does not specify "minVersion" property
+[13:19:07] [main/ERROR] [mixin/]: Mixin config fabric-data-attachment-api-v1.mixins.json does not specify "minVersion" property
+[13:19:07] [main/ERROR] [mixin/]: Mixin config fabric-data-attachment-api-v1.client.mixins.json does not specify "minVersion" property
+[13:19:07] [main/ERROR] [mixin/]: Mixin config extraquests.mixins.json does not specify "minVersion" property
+[13:19:07] [main/ERROR] [mixin/]: Mixin config yacl.mixins.json does not specify "minVersion" property
+[13:19:09] [main/WARN] [mixin/]: Error loading class: tschipp/carryon/common/config/ListHandler (java.lang.ClassNotFoundException: tschipp.carryon.common.config.ListHandler)
+[13:19:09] [main/WARN] [mixin/]: Error loading class: tschipp/carryon/common/carry/PickupHandler (java.lang.ClassNotFoundException: tschipp.carryon.common.carry.PickupHandler)
+[13:19:09] [main/ERROR] [ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/renderer/LevelRenderer for invalid dist DEDICATED_SERVER
+[13:19:09] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/renderer/LevelRenderer (java.lang.RuntimeException: Attempted to load class net/minecraft/client/renderer/LevelRenderer for invalid dist DEDICATED_SERVER)
+[13:19:10] [main/WARN] [mixin/]: Error loading class: net/minecraft/server/network/ServerCommonPacketListenerImpl (java.lang.ClassNotFoundException: net.minecraft.server.network.ServerCommonPacketListenerImpl)
+[13:19:10] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/player/KeyboardInput (java.lang.ClassNotFoundException: net.minecraft.client.player.KeyboardInput)
+[13:19:10] [main/WARN] [mixin/]: Error loading class: dev/shadowsoffire/apotheosis/adventure/boss/ApothBoss (java.lang.ClassNotFoundException: dev.shadowsoffire.apotheosis.adventure.boss.ApothBoss)
+[13:19:10] [main/WARN] [mixin/]: Error loading class: net/saksolm/monsterexpansion/entity/custom/AbstractLargeMonster (java.lang.ClassNotFoundException: net.saksolm.monsterexpansion.entity.custom.AbstractLargeMonster)
+[13:19:10] [main/ERROR] [ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/renderer/entity/EntityRenderDispatcher for invalid dist DEDICATED_SERVER
+[13:19:10] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/renderer/entity/EntityRenderDispatcher (java.lang.RuntimeException: Attempted to load class net/minecraft/client/renderer/entity/EntityRenderDispatcher for invalid dist DEDICATED_SERVER)
+[13:19:11] [main/WARN] [mixin/]: Error loading class: noobanidus/mods/lootr/config/ConfigManager (java.lang.ClassNotFoundException: noobanidus.mods.lootr.config.ConfigManager)
+[13:19:11] [main/WARN] [mixin/]: Error loading class: com/mojang/blaze3d/platform/InputConstants$Key (java.lang.ClassNotFoundException: com.mojang.blaze3d.platform.InputConstants$Key)
+[13:19:11] [main/ERROR] [mixin/]: accessories-common.mixins.json:ContainerMixin: Interface mixin contains a non-public method! Found extendHasAnyMatching(Ljava/util/function/Predicate;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V in accessories-common.mixins.json:Containe
+org.spongepowered.asm.mixin.transformer.throwables.InvalidInterfaceMixinException: Interface mixin contains a non-public method! Found extendHasAnyMatching(Ljava/util/function/Predicate;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V in accessories-common.mixins.json:Contai
+[13:19:11] [main/WARN] [mixin/]: Error loading class: com/mojang/blaze3d/platform/InputConstants$Key (java.lang.ClassNotFoundException: com.mojang.blaze3d.platform.InputConstants$Key)
+[13:19:26] [modloading-worker-0/ERROR] [ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/player/LocalPlayer for invalid dist DEDICATED_SERVER
+[13:19:26] [modloading-worker-0/INFO] [STDERR/]: [dev.latvian.mods.rhino.JavaMembers:getDeclaredMethodsSafe:836]: [Rhino] Failed to get declared methods for yesman.epicfight.world.capabilities.EpicFightCapabilities: java.lang.RuntimeException: Attempted to load class net/minecraft/client/player/Loca
+[13:19:39] [main/ERROR] [ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/player/LocalPlayer for invalid dist DEDICATED_SERVER
+[13:19:39] [main/INFO] [STDERR/]: [dev.latvian.mods.rhino.JavaMembers:getDeclaredMethodsSafe:836]: [Rhino] Failed to get declared methods for yesman.epicfight.world.capabilities.EpicFightCapabilities: java.lang.RuntimeException: Attempted to load class net/minecraft/client/player/LocalPlayer for inv
+[13:19:42] [Worker-Main-2/ERROR] [minecraft/TagLoader]: Couldn't load tag idas:has_structure/byg_redwood_biomes as it is missing following references: byg:redwood_thicket (from idas_forge-1.13.0+1.20.1.jar)
+[13:19:42] [Worker-Main-2/ERROR] [minecraft/TagLoader]: Couldn't load tag idas:has_structure/bopmohogany_biomes as it is missing following references: biomesoplenty:rainforest (from idas_forge-1.13.0+1.20.1.jar)
+[13:19:42] [Worker-Main-2/ERROR] [minecraft/TagLoader]: Couldn't load tag idas:has_structure/bygmohogany_biomes as it is missing following references: byg:tropical_rainforest (from idas_forge-1.13.0+1.20.1.jar)
+[13:19:42] [Worker-Main-2/ERROR] [minecraft/TagLoader]: Couldn't load tag idas:has_structure/bopredwood_biomes as it is missing following references: biomesoplenty:redwood_forest (from idas_forge-1.13.0+1.20.1.jar)
+[13:19:43] [Worker-Main-3/INFO] [STDERR/]: [com.wdiscute.utils.DataEntry$MultiEntry$ListDataEntryReloadListener:prepare:190]: java.lang.IllegalStateException: Not a JSON Object: [{"type":"starcatcher:fish_messages","chance":0.05},{"type":"starcatcher:little_joys"},{"type":"starcatcher:quality_food"}
+[13:19:43] [Worker-Main-3/INFO] [STDERR/]: [com.wdiscute.utils.DataEntry$MultiEntry$ListDataEntryReloadListener:prepare:190]: java.lang.IllegalStateException: Not a JSON Object: [{"type":"starcatcher:kimbe_marker"},{"type":"starcatcher:spawn_treasure","chance":0.02}]
+[13:19:43] [Worker-Main-3/INFO] [STDERR/]: [com.wdiscute.utils.DataEntry$MultiEntry$ListDataEntryReloadListener:prepare:190]: java.lang.IllegalStateException: Not a JSON Object: [{"block":"minecraft:farmland","item":{"identifier":"starcatcher:worm"},"weight":1485},{"block":"minecraft:farmland","item
+[13:19:43] [Worker-Main-3/INFO] [STDERR/]: [com.wdiscute.utils.DataEntry$MultiEntry$ListDataEntryReloadListener:prepare:190]: java.lang.IllegalStateException: Not a JSON Object: [{"dimension":"minecraft:overworld","looks_like":"overworld"},{"dimension":"minecraft:the_nether","looks_like":"the_nether
+[13:19:43] [Worker-Main-3/ERROR] [co.pl.sp.bo.BossEnvironmentCatalog/]: Invalid boss environment in spiral_abyss:mob_pools/boss.json for mowziesmobs:ferrous_wroughtnaut: flat_room cannot contain decorations, water or pillars
+[13:19:43] [Worker-Main-2/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/dread_citadel/dread_citadel
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:dread_shard'
+[13:19:44] [Worker-Main-2/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/enchantingtower/enchantingtower_basic_ars
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:magebloom_fiber'
+[13:19:44] [Worker-Main-2/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/dread_citadel/dread_citadel_throne
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:dread_shard'
+[13:19:44] [Worker-Main-2/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/haunted_manor/if_haunted_manor
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:silver_nugget'
+[13:19:44] [Worker-Main-2/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/labyrinth/if_labyrinth_tomb
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:sapphire_gem'
+[13:19:45] [Worker-Main-2/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/dread_citadel/dread_citadel_library
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:dread_shard'
+[13:19:45] [Worker-Main-2/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/archmages_tower/archmages_tower_treasure
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:ritual_burrowing'
+[13:19:45] [Worker-Main-2/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/archmages_tower/archmages_tower_library
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:worn_notebook'
+[13:19:45] [Worker-Main-2/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/enchantingtower/enchantingtower_top_ars
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:scryer_scroll'
+[13:19:45] [Worker-Main-2/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/archmages_tower/archmages_tower
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:magebloom_fiber'
+[13:19:59] [main/WARN] [epicfight/]: Item Capability Exception: No item named efn:scythe
+[13:19:59] [main/WARN] [epicfight/]: Item Capability Exception: No item named cataclysm:_brontes
+[13:19:59] [main/WARN] [epicfight/]: Item Capability Exception: No item named epicfight:_diamond_greatsword
+[13:19:59] [main/WARN] [epicfight/]: Item Capability Exception: No item named cataclysm:_meat_shredder
+[13:19:59] [main/ERROR] [co.cr.in.IntegratedAPI/]: Integrated API Error: Couldn't parse spawner mob list idas:dread_citadel
+== server/dh-server-A.log
+can't keep up: 3
+[13:49:40] [main/ERROR] [mixin/]: Mixin config betternether.mixins.common.json does not specify "minVersion" property
+[13:49:40] [main/ERROR] [mixin/]: Mixin config betternether.mixins.client.json does not specify "minVersion" property
+[13:49:40] [main/ERROR] [mixin/]: Mixin config extralib.mixins.json does not specify "minVersion" property
+[13:49:40] [main/ERROR] [mixin/]: Mixin config fabric-data-attachment-api-v1.mixins.json does not specify "minVersion" property
+[13:49:40] [main/ERROR] [mixin/]: Mixin config fabric-data-attachment-api-v1.client.mixins.json does not specify "minVersion" property
+[13:49:40] [main/ERROR] [mixin/]: Mixin config extraquests.mixins.json does not specify "minVersion" property
+[13:49:41] [main/ERROR] [mixin/]: Mixin config yacl.mixins.json does not specify "minVersion" property
+[13:49:42] [main/WARN] [mixin/]: Error loading class: tschipp/carryon/common/config/ListHandler (java.lang.ClassNotFoundException: tschipp.carryon.common.config.ListHandler)
+[13:49:42] [main/WARN] [mixin/]: Error loading class: tschipp/carryon/common/carry/PickupHandler (java.lang.ClassNotFoundException: tschipp.carryon.common.carry.PickupHandler)
+[13:49:43] [main/ERROR] [ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/renderer/LevelRenderer for invalid dist DEDICATED_SERVER
+[13:49:43] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/renderer/LevelRenderer (java.lang.RuntimeException: Attempted to load class net/minecraft/client/renderer/LevelRenderer for invalid dist DEDICATED_SERVER)
+[13:49:43] [main/WARN] [mixin/]: Error loading class: net/minecraft/server/network/ServerCommonPacketListenerImpl (java.lang.ClassNotFoundException: net.minecraft.server.network.ServerCommonPacketListenerImpl)
+[13:49:43] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/player/KeyboardInput (java.lang.ClassNotFoundException: net.minecraft.client.player.KeyboardInput)
+[13:49:43] [main/WARN] [mixin/]: Error loading class: dev/shadowsoffire/apotheosis/adventure/boss/ApothBoss (java.lang.ClassNotFoundException: dev.shadowsoffire.apotheosis.adventure.boss.ApothBoss)
+[13:49:43] [main/WARN] [mixin/]: Error loading class: net/saksolm/monsterexpansion/entity/custom/AbstractLargeMonster (java.lang.ClassNotFoundException: net.saksolm.monsterexpansion.entity.custom.AbstractLargeMonster)
+[13:49:44] [main/ERROR] [ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/renderer/entity/EntityRenderDispatcher for invalid dist DEDICATED_SERVER
+[13:49:44] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/renderer/entity/EntityRenderDispatcher (java.lang.RuntimeException: Attempted to load class net/minecraft/client/renderer/entity/EntityRenderDispatcher for invalid dist DEDICATED_SERVER)
+[13:49:44] [main/WARN] [mixin/]: Error loading class: noobanidus/mods/lootr/config/ConfigManager (java.lang.ClassNotFoundException: noobanidus.mods.lootr.config.ConfigManager)
+[13:49:44] [main/WARN] [mixin/]: Error loading class: com/mojang/blaze3d/platform/InputConstants$Key (java.lang.ClassNotFoundException: com.mojang.blaze3d.platform.InputConstants$Key)
+[13:49:44] [main/ERROR] [mixin/]: accessories-common.mixins.json:ContainerMixin: Interface mixin contains a non-public method! Found extendHasAnyMatching(Ljava/util/function/Predicate;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V in accessories-common.mixins.json:Containe
+org.spongepowered.asm.mixin.transformer.throwables.InvalidInterfaceMixinException: Interface mixin contains a non-public method! Found extendHasAnyMatching(Ljava/util/function/Predicate;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V in accessories-common.mixins.json:Contai
+[13:49:44] [main/WARN] [mixin/]: Error loading class: com/mojang/blaze3d/platform/InputConstants$Key (java.lang.ClassNotFoundException: com.mojang.blaze3d.platform.InputConstants$Key)
+[13:49:59] [modloading-worker-0/ERROR] [ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/player/LocalPlayer for invalid dist DEDICATED_SERVER
+[13:49:59] [modloading-worker-0/INFO] [STDERR/]: [dev.latvian.mods.rhino.JavaMembers:getDeclaredMethodsSafe:836]: [Rhino] Failed to get declared methods for yesman.epicfight.world.capabilities.EpicFightCapabilities: java.lang.RuntimeException: Attempted to load class net/minecraft/client/player/Loca
+[13:50:13] [main/ERROR] [ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/player/LocalPlayer for invalid dist DEDICATED_SERVER
+[13:50:13] [main/INFO] [STDERR/]: [dev.latvian.mods.rhino.JavaMembers:getDeclaredMethodsSafe:836]: [Rhino] Failed to get declared methods for yesman.epicfight.world.capabilities.EpicFightCapabilities: java.lang.RuntimeException: Attempted to load class net/minecraft/client/player/LocalPlayer for inv
+[13:50:15] [Worker-Main-2/ERROR] [minecraft/TagLoader]: Couldn't load tag idas:has_structure/byg_redwood_biomes as it is missing following references: byg:redwood_thicket (from idas_forge-1.13.0+1.20.1.jar)
+[13:50:15] [Worker-Main-2/ERROR] [minecraft/TagLoader]: Couldn't load tag idas:has_structure/bopmohogany_biomes as it is missing following references: biomesoplenty:rainforest (from idas_forge-1.13.0+1.20.1.jar)
+[13:50:15] [Worker-Main-2/ERROR] [minecraft/TagLoader]: Couldn't load tag idas:has_structure/bygmohogany_biomes as it is missing following references: byg:tropical_rainforest (from idas_forge-1.13.0+1.20.1.jar)
+[13:50:15] [Worker-Main-2/ERROR] [minecraft/TagLoader]: Couldn't load tag idas:has_structure/bopredwood_biomes as it is missing following references: biomesoplenty:redwood_forest (from idas_forge-1.13.0+1.20.1.jar)
+[13:50:16] [Worker-Main-2/INFO] [STDERR/]: [com.wdiscute.utils.DataEntry$MultiEntry$ListDataEntryReloadListener:prepare:190]: java.lang.IllegalStateException: Not a JSON Object: [{"dimension":"minecraft:overworld","looks_like":"overworld"},{"dimension":"minecraft:the_nether","looks_like":"the_nether
+[13:50:16] [Worker-Main-2/INFO] [STDERR/]: [com.wdiscute.utils.DataEntry$MultiEntry$ListDataEntryReloadListener:prepare:190]: java.lang.IllegalStateException: Not a JSON Object: [{"block":"minecraft:farmland","item":{"identifier":"starcatcher:worm"},"weight":1485},{"block":"minecraft:farmland","item
+[13:50:16] [Worker-Main-2/INFO] [STDERR/]: [com.wdiscute.utils.DataEntry$MultiEntry$ListDataEntryReloadListener:prepare:190]: java.lang.IllegalStateException: Not a JSON Object: [{"type":"starcatcher:fish_messages","chance":0.05},{"type":"starcatcher:little_joys"},{"type":"starcatcher:quality_food"}
+[13:50:16] [Worker-Main-2/INFO] [STDERR/]: [com.wdiscute.utils.DataEntry$MultiEntry$ListDataEntryReloadListener:prepare:190]: java.lang.IllegalStateException: Not a JSON Object: [{"type":"starcatcher:kimbe_marker"},{"type":"starcatcher:spawn_treasure","chance":0.02}]
+[13:50:16] [Worker-Main-1/ERROR] [co.pl.sp.bo.BossEnvironmentCatalog/]: Invalid boss environment in spiral_abyss:mob_pools/boss.json for mowziesmobs:ferrous_wroughtnaut: flat_room cannot contain decorations, water or pillars
+[13:50:17] [Worker-Main-3/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/dread_citadel/dread_citadel
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:dread_shard'
+[13:50:17] [Worker-Main-3/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/enchantingtower/enchantingtower_basic_ars
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:magebloom_fiber'
+[13:50:17] [Worker-Main-3/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/dread_citadel/dread_citadel_throne
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:dread_shard'
+[13:50:17] [Worker-Main-3/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/haunted_manor/if_haunted_manor
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:silver_nugget'
+[13:50:17] [Worker-Main-3/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/labyrinth/if_labyrinth_tomb
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:sapphire_gem'
+[13:50:18] [Worker-Main-3/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/dread_citadel/dread_citadel_library
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:dread_shard'
+[13:50:18] [Worker-Main-3/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/archmages_tower/archmages_tower_treasure
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:ritual_burrowing'
+[13:50:18] [Worker-Main-3/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/archmages_tower/archmages_tower_library
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:worn_notebook'
+[13:50:18] [Worker-Main-3/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/enchantingtower/enchantingtower_top_ars
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:scryer_scroll'
+[13:50:18] [Worker-Main-3/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/archmages_tower/archmages_tower
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:magebloom_fiber'
+[13:50:32] [main/WARN] [epicfight/]: Item Capability Exception: No item named efn:scythe
+[13:50:32] [main/WARN] [epicfight/]: Item Capability Exception: No item named cataclysm:_brontes
+[13:50:32] [main/WARN] [epicfight/]: Item Capability Exception: No item named epicfight:_diamond_greatsword
+[13:50:32] [main/WARN] [epicfight/]: Item Capability Exception: No item named cataclysm:_meat_shredder
+[13:50:32] [main/ERROR] [co.cr.in.IntegratedAPI/]: Integrated API Error: Couldn't parse spawner mob list idas:dread_citadel
+== server/dh-server-B.log
+can't keep up: 3
+[14:11:41] [main/ERROR] [mixin/]: Mixin config betternether.mixins.common.json does not specify "minVersion" property
+[14:11:41] [main/ERROR] [mixin/]: Mixin config betternether.mixins.client.json does not specify "minVersion" property
+[14:11:41] [main/ERROR] [mixin/]: Mixin config extralib.mixins.json does not specify "minVersion" property
+[14:11:42] [main/ERROR] [mixin/]: Mixin config fabric-data-attachment-api-v1.mixins.json does not specify "minVersion" property
+[14:11:42] [main/ERROR] [mixin/]: Mixin config fabric-data-attachment-api-v1.client.mixins.json does not specify "minVersion" property
+[14:11:42] [main/ERROR] [mixin/]: Mixin config extraquests.mixins.json does not specify "minVersion" property
+[14:11:42] [main/ERROR] [mixin/]: Mixin config yacl.mixins.json does not specify "minVersion" property
+[14:11:43] [main/WARN] [mixin/]: Error loading class: tschipp/carryon/common/config/ListHandler (java.lang.ClassNotFoundException: tschipp.carryon.common.config.ListHandler)
+[14:11:43] [main/WARN] [mixin/]: Error loading class: tschipp/carryon/common/carry/PickupHandler (java.lang.ClassNotFoundException: tschipp.carryon.common.carry.PickupHandler)
+[14:11:44] [main/ERROR] [ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/renderer/LevelRenderer for invalid dist DEDICATED_SERVER
+[14:11:44] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/renderer/LevelRenderer (java.lang.RuntimeException: Attempted to load class net/minecraft/client/renderer/LevelRenderer for invalid dist DEDICATED_SERVER)
+[14:11:44] [main/WARN] [mixin/]: Error loading class: net/minecraft/server/network/ServerCommonPacketListenerImpl (java.lang.ClassNotFoundException: net.minecraft.server.network.ServerCommonPacketListenerImpl)
+[14:11:44] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/player/KeyboardInput (java.lang.ClassNotFoundException: net.minecraft.client.player.KeyboardInput)
+[14:11:45] [main/WARN] [mixin/]: Error loading class: dev/shadowsoffire/apotheosis/adventure/boss/ApothBoss (java.lang.ClassNotFoundException: dev.shadowsoffire.apotheosis.adventure.boss.ApothBoss)
+[14:11:45] [main/WARN] [mixin/]: Error loading class: net/saksolm/monsterexpansion/entity/custom/AbstractLargeMonster (java.lang.ClassNotFoundException: net.saksolm.monsterexpansion.entity.custom.AbstractLargeMonster)
+[14:11:45] [main/ERROR] [ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/renderer/entity/EntityRenderDispatcher for invalid dist DEDICATED_SERVER
+[14:11:45] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/renderer/entity/EntityRenderDispatcher (java.lang.RuntimeException: Attempted to load class net/minecraft/client/renderer/entity/EntityRenderDispatcher for invalid dist DEDICATED_SERVER)
+[14:11:45] [main/WARN] [mixin/]: Error loading class: noobanidus/mods/lootr/config/ConfigManager (java.lang.ClassNotFoundException: noobanidus.mods.lootr.config.ConfigManager)
+[14:11:46] [main/WARN] [mixin/]: Error loading class: com/mojang/blaze3d/platform/InputConstants$Key (java.lang.ClassNotFoundException: com.mojang.blaze3d.platform.InputConstants$Key)
+[14:11:46] [main/ERROR] [mixin/]: accessories-common.mixins.json:ContainerMixin: Interface mixin contains a non-public method! Found extendHasAnyMatching(Ljava/util/function/Predicate;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V in accessories-common.mixins.json:Containe
+org.spongepowered.asm.mixin.transformer.throwables.InvalidInterfaceMixinException: Interface mixin contains a non-public method! Found extendHasAnyMatching(Ljava/util/function/Predicate;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V in accessories-common.mixins.json:Contai
+[14:11:46] [main/WARN] [mixin/]: Error loading class: com/mojang/blaze3d/platform/InputConstants$Key (java.lang.ClassNotFoundException: com.mojang.blaze3d.platform.InputConstants$Key)
+[14:12:00] [modloading-worker-0/ERROR] [ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/player/LocalPlayer for invalid dist DEDICATED_SERVER
+[14:12:00] [modloading-worker-0/INFO] [STDERR/]: [dev.latvian.mods.rhino.JavaMembers:getDeclaredMethodsSafe:836]: [Rhino] Failed to get declared methods for yesman.epicfight.world.capabilities.EpicFightCapabilities: java.lang.RuntimeException: Attempted to load class net/minecraft/client/player/Loca
+[14:12:14] [main/ERROR] [ne.mi.fm.lo.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/player/LocalPlayer for invalid dist DEDICATED_SERVER
+[14:12:14] [main/INFO] [STDERR/]: [dev.latvian.mods.rhino.JavaMembers:getDeclaredMethodsSafe:836]: [Rhino] Failed to get declared methods for yesman.epicfight.world.capabilities.EpicFightCapabilities: java.lang.RuntimeException: Attempted to load class net/minecraft/client/player/LocalPlayer for inv
+[14:12:17] [Worker-Main-1/ERROR] [minecraft/TagLoader]: Couldn't load tag idas:has_structure/byg_redwood_biomes as it is missing following references: byg:redwood_thicket (from idas_forge-1.13.0+1.20.1.jar)
+[14:12:17] [Worker-Main-1/ERROR] [minecraft/TagLoader]: Couldn't load tag idas:has_structure/bopmohogany_biomes as it is missing following references: biomesoplenty:rainforest (from idas_forge-1.13.0+1.20.1.jar)
+[14:12:17] [Worker-Main-1/ERROR] [minecraft/TagLoader]: Couldn't load tag idas:has_structure/bygmohogany_biomes as it is missing following references: byg:tropical_rainforest (from idas_forge-1.13.0+1.20.1.jar)
+[14:12:17] [Worker-Main-1/ERROR] [minecraft/TagLoader]: Couldn't load tag idas:has_structure/bopredwood_biomes as it is missing following references: biomesoplenty:redwood_forest (from idas_forge-1.13.0+1.20.1.jar)
+[14:12:17] [Worker-Main-3/INFO] [STDERR/]: [com.wdiscute.utils.DataEntry$MultiEntry$ListDataEntryReloadListener:prepare:190]: java.lang.IllegalStateException: Not a JSON Object: [{"type":"starcatcher:fish_messages","chance":0.05},{"type":"starcatcher:little_joys"},{"type":"starcatcher:quality_food"}
+[14:12:17] [Worker-Main-3/INFO] [STDERR/]: [com.wdiscute.utils.DataEntry$MultiEntry$ListDataEntryReloadListener:prepare:190]: java.lang.IllegalStateException: Not a JSON Object: [{"type":"starcatcher:kimbe_marker"},{"type":"starcatcher:spawn_treasure","chance":0.02}]
+[14:12:17] [Worker-Main-3/INFO] [STDERR/]: [com.wdiscute.utils.DataEntry$MultiEntry$ListDataEntryReloadListener:prepare:190]: java.lang.IllegalStateException: Not a JSON Object: [{"block":"minecraft:farmland","item":{"identifier":"starcatcher:worm"},"weight":1485},{"block":"minecraft:farmland","item
+[14:12:17] [Worker-Main-3/INFO] [STDERR/]: [com.wdiscute.utils.DataEntry$MultiEntry$ListDataEntryReloadListener:prepare:190]: java.lang.IllegalStateException: Not a JSON Object: [{"dimension":"minecraft:overworld","looks_like":"overworld"},{"dimension":"minecraft:the_nether","looks_like":"the_nether
+[14:12:18] [Worker-Main-3/ERROR] [co.pl.sp.bo.BossEnvironmentCatalog/]: Invalid boss environment in spiral_abyss:mob_pools/boss.json for mowziesmobs:ferrous_wroughtnaut: flat_room cannot contain decorations, water or pillars
+[14:12:18] [Worker-Main-2/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/dread_citadel/dread_citadel
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:dread_shard'
+[14:12:18] [Worker-Main-2/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/enchantingtower/enchantingtower_basic_ars
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:magebloom_fiber'
+[14:12:18] [Worker-Main-2/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/dread_citadel/dread_citadel_throne
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:dread_shard'
+[14:12:19] [Worker-Main-2/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/haunted_manor/if_haunted_manor
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:silver_nugget'
+[14:12:19] [Worker-Main-2/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/labyrinth/if_labyrinth_tomb
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:sapphire_gem'
+[14:12:19] [Worker-Main-2/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/dread_citadel/dread_citadel_library
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'iceandfire:dread_shard'
+[14:12:19] [Worker-Main-2/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/archmages_tower/archmages_tower_treasure
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:ritual_burrowing'
+[14:12:19] [Worker-Main-2/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/archmages_tower/archmages_tower_library
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:worn_notebook'
+[14:12:19] [Worker-Main-2/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/enchantingtower/enchantingtower_top_ars
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:scryer_scroll'
+[14:12:20] [Worker-Main-2/ERROR] [ne.mi.co.ForgeHooks/]: Couldn't parse element loot_tables:idas:chests/archmages_tower/archmages_tower
+com.google.gson.JsonSyntaxException: Expected name to be an item, was unknown string 'ars_nouveau:magebloom_fiber'
+[14:12:33] [main/WARN] [epicfight/]: Item Capability Exception: No item named efn:scythe
+[14:12:33] [main/WARN] [epicfight/]: Item Capability Exception: No item named cataclysm:_brontes
+[14:12:33] [main/WARN] [epicfight/]: Item Capability Exception: No item named epicfight:_diamond_greatsword
+[14:12:33] [main/WARN] [epicfight/]: Item Capability Exception: No item named cataclysm:_meat_shredder
+[14:12:33] [main/ERROR] [co.cr.in.IntegratedAPI/]: Integrated API Error: Couldn't parse spawner mob list idas:dread_citadel
+== client/logs/dh-A.log
+[14:04:14] [main/WARN]: Error loading class: tschipp/carryon/common/config/ListHandler (java.lang.ClassNotFoundException: tschipp.carryon.common.config.ListHandler)
+[14:04:14] [main/WARN]: Error loading class: tschipp/carryon/common/carry/PickupHandler (java.lang.ClassNotFoundException: tschipp.carryon.common.carry.PickupHandler)
+[14:04:15] [main/WARN]: Error loading class: io/homo/superresolution/common/config/SuperResolutionConfig (java.lang.ClassNotFoundException: io.homo.superresolution.common.config.SuperResolutionConfig)
+[14:04:15] [main/WARN]: Error loading class: org/tastytrash/spatialGUI/client/SpatialGUIClient (java.lang.ClassNotFoundException: org.tastytrash.spatialGUI.client.SpatialGUIClient)
+[14:04:15] [main/WARN]: Error loading class: org/vivecraft/client_vr/render/helpers/RenderHelper (java.lang.ClassNotFoundException: org.vivecraft.client_vr.render.helpers.RenderHelper)
+[14:04:15] [main/WARN]: Error loading class: mekanism/client/render/entity/RenderFlame (java.lang.ClassNotFoundException: mekanism.client.render.entity.RenderFlame)
+[14:04:15] [main/WARN]: Error loading class: mekanism/client/render/armor/MekaSuitArmor (java.lang.ClassNotFoundException: mekanism.client.render.armor.MekaSuitArmor)
+[14:04:16] [main/WARN]: Error loading class: net/minecraft/server/network/ServerCommonPacketListenerImpl (java.lang.ClassNotFoundException: net.minecraft.server.network.ServerCommonPacketListenerImpl)
+[14:04:16] [main/WARN]: Error loading class: dev/tr7zw/skinlayers/versionless/render/CustomModelPart (java.lang.ClassNotFoundException: dev.tr7zw.skinlayers.versionless.render.CustomModelPart)
+[14:04:16] [main/WARN]: Error loading class: dev/tr7zw/skinlayers/versionless/render/CustomizableCube (java.lang.ClassNotFoundException: dev.tr7zw.skinlayers.versionless.render.CustomizableCube)
+[14:04:16] [main/WARN]: Error loading class: de/teamlapen/vampirism/client/renderer/entity/layers/VampirePlayerHeadLayer (java.lang.ClassNotFoundException: de.teamlapen.vampirism.client.renderer.entity.layers.VampirePlayerHeadLayer)
+[14:04:16] [main/WARN]: Error loading class: de/teamlapen/werewolves/client/render/layer/HumanWerewolfLayer (java.lang.ClassNotFoundException: de.teamlapen.werewolves.client.render.layer.HumanWerewolfLayer)
+[14:04:16] [main/WARN]: Error loading class: io/github/mortuusars/exposure/client/camera/CameraClient (java.lang.ClassNotFoundException: io.github.mortuusars.exposure.client.camera.CameraClient)
+[14:04:16] [main/WARN]: Error loading class: fuzs/swordblockingmechanics/handler/SwordBlockingHandler (java.lang.ClassNotFoundException: fuzs.swordblockingmechanics.handler.SwordBlockingHandler)
+[14:04:16] [main/WARN]: Error loading class: fuzs/swordblockingmechanics/client/handler/FirstPersonRenderingHandler (java.lang.ClassNotFoundException: fuzs.swordblockingmechanics.client.handler.FirstPersonRenderingHandler)
+[14:04:16] [main/WARN]: Error loading class: dev/ftb/mods/ftbchunks/client/map/UpdateChunkFromServerTask (java.lang.ClassNotFoundException: dev.ftb.mods.ftbchunks.client.map.UpdateChunkFromServerTask)
+[14:04:16] [main/WARN]: Error loading class: net/fabricmc/fabric/impl/client/indigo/renderer/aocalc/AoCalculator (java.lang.ClassNotFoundException: net.fabricmc.fabric.impl.client.indigo.renderer.aocalc.AoCalculator)
+[14:04:16] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/model/light/data/ArrayLightDataCache (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.model.light.data.ArrayLightDataCache)
+[14:04:16] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/model/light/flat/FlatLightPipeline (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.model.light.flat.FlatLightPipeline)
+[14:04:16] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/model/light/data/LightDataAccess (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.model.light.data.LightDataAccess)
+[14:04:16] [main/WARN]: Error loading class: com/github/exopandora/shouldersurfing/client/ShoulderSurfing (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.client.ShoulderSurfing)
+[14:04:16] [main/WARN]: Error loading class: com/github/exopandora/shouldersurfing/client/ShoulderSurfingCamera (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.client.ShoulderSurfingCamera)
+[14:04:16] [main/WARN]: Error loading class: dev/tr7zw/skinlayers/render/CustomizableModelPart (java.lang.ClassNotFoundException: dev.tr7zw.skinlayers.render.CustomizableModelPart)
+[14:04:17] [main/WARN]: Error loading class: dev/shadowsoffire/apotheosis/adventure/boss/ApothBoss (java.lang.ClassNotFoundException: dev.shadowsoffire.apotheosis.adventure.boss.ApothBoss)
+[14:04:17] [main/WARN]: Error loading class: net/saksolm/monsterexpansion/entity/custom/AbstractLargeMonster (java.lang.ClassNotFoundException: net.saksolm.monsterexpansion.entity.custom.AbstractLargeMonster)
+[14:04:17] [main/WARN]: Error loading class: dev/emi/emi/EmiUtil (java.lang.ClassNotFoundException: dev.emi.emi.EmiUtil)
+[14:04:17] [main/WARN]: Error loading class: mezz/modnametooltip/TooltipEventHandler (java.lang.ClassNotFoundException: mezz.modnametooltip.TooltipEventHandler)
+[14:04:17] [main/WARN]: Error loading class: me/shedaniel/rei/impl/client/ClientHelperImpl (java.lang.ClassNotFoundException: me.shedaniel.rei.impl.client.ClientHelperImpl)
+[14:04:17] [main/WARN]: Error loading class: dev/lambdaurora/lambdynlights/LambDynLights (java.lang.ClassNotFoundException: dev.lambdaurora.lambdynlights.LambDynLights)
+[14:04:17] [main/WARN]: Error loading class: noobanidus/mods/lootr/config/ConfigManager (java.lang.ClassNotFoundException: noobanidus.mods.lootr.config.ConfigManager)
+[14:04:18] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+[14:04:18] [main/WARN]: Error loading class: xaero/map/gui/GuiMap (java.lang.ClassNotFoundException: xaero.map.gui.GuiMap)
+[14:04:18] [main/WARN]: Error loading class: xaero/map/gui/GuiMap (java.lang.ClassNotFoundException: xaero.map.gui.GuiMap)
+org.spongepowered.asm.mixin.transformer.throwables.InvalidInterfaceMixinException: Interface mixin contains a non-public method! Found extendHasAnyMatching(Ljava/util/function/Predicate;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V in accessories-common.mixins.json:Contai
+[14:04:18] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/model/light/data/ArrayLightDataCache (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.model.light.data.ArrayLightDataCache)
+[14:04:18] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/model/light/data/ArrayLightDataCache (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.model.light.data.ArrayLightDataCache)
+[14:04:18] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/model/light/flat/FlatLightPipeline (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.model.light.flat.FlatLightPipeline)
+[14:04:18] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/model/light/flat/FlatLightPipeline (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.model.light.flat.FlatLightPipeline)
+[14:04:18] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/model/light/data/LightDataAccess (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.model.light.data.LightDataAccess)
+[14:04:18] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/model/light/data/LightDataAccess (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.model.light.data.LightDataAccess)
+== client/logs/dh-B.log
+[14:13:05] [main/WARN]: Error loading class: tschipp/carryon/common/config/ListHandler (java.lang.ClassNotFoundException: tschipp.carryon.common.config.ListHandler)
+[14:13:05] [main/WARN]: Error loading class: tschipp/carryon/common/carry/PickupHandler (java.lang.ClassNotFoundException: tschipp.carryon.common.carry.PickupHandler)
+[14:13:06] [main/WARN]: Error loading class: io/homo/superresolution/common/config/SuperResolutionConfig (java.lang.ClassNotFoundException: io.homo.superresolution.common.config.SuperResolutionConfig)
+[14:13:07] [main/WARN]: Error loading class: org/tastytrash/spatialGUI/client/SpatialGUIClient (java.lang.ClassNotFoundException: org.tastytrash.spatialGUI.client.SpatialGUIClient)
+[14:13:07] [main/WARN]: Error loading class: org/vivecraft/client_vr/render/helpers/RenderHelper (java.lang.ClassNotFoundException: org.vivecraft.client_vr.render.helpers.RenderHelper)
+[14:13:07] [main/WARN]: Error loading class: mekanism/client/render/entity/RenderFlame (java.lang.ClassNotFoundException: mekanism.client.render.entity.RenderFlame)
+[14:13:07] [main/WARN]: Error loading class: mekanism/client/render/armor/MekaSuitArmor (java.lang.ClassNotFoundException: mekanism.client.render.armor.MekaSuitArmor)
+[14:13:08] [main/WARN]: Error loading class: net/minecraft/server/network/ServerCommonPacketListenerImpl (java.lang.ClassNotFoundException: net.minecraft.server.network.ServerCommonPacketListenerImpl)
+[14:13:08] [main/WARN]: Error loading class: dev/tr7zw/skinlayers/versionless/render/CustomModelPart (java.lang.ClassNotFoundException: dev.tr7zw.skinlayers.versionless.render.CustomModelPart)
+[14:13:08] [main/WARN]: Error loading class: dev/tr7zw/skinlayers/versionless/render/CustomizableCube (java.lang.ClassNotFoundException: dev.tr7zw.skinlayers.versionless.render.CustomizableCube)
+[14:13:08] [main/WARN]: Error loading class: de/teamlapen/vampirism/client/renderer/entity/layers/VampirePlayerHeadLayer (java.lang.ClassNotFoundException: de.teamlapen.vampirism.client.renderer.entity.layers.VampirePlayerHeadLayer)
+[14:13:08] [main/WARN]: Error loading class: de/teamlapen/werewolves/client/render/layer/HumanWerewolfLayer (java.lang.ClassNotFoundException: de.teamlapen.werewolves.client.render.layer.HumanWerewolfLayer)
+[14:13:08] [main/WARN]: Error loading class: io/github/mortuusars/exposure/client/camera/CameraClient (java.lang.ClassNotFoundException: io.github.mortuusars.exposure.client.camera.CameraClient)
+[14:13:08] [main/WARN]: Error loading class: fuzs/swordblockingmechanics/handler/SwordBlockingHandler (java.lang.ClassNotFoundException: fuzs.swordblockingmechanics.handler.SwordBlockingHandler)
+[14:13:08] [main/WARN]: Error loading class: fuzs/swordblockingmechanics/client/handler/FirstPersonRenderingHandler (java.lang.ClassNotFoundException: fuzs.swordblockingmechanics.client.handler.FirstPersonRenderingHandler)
+[14:13:09] [main/WARN]: Error loading class: dev/ftb/mods/ftbchunks/client/map/UpdateChunkFromServerTask (java.lang.ClassNotFoundException: dev.ftb.mods.ftbchunks.client.map.UpdateChunkFromServerTask)
+[14:13:09] [main/WARN]: Error loading class: net/fabricmc/fabric/impl/client/indigo/renderer/aocalc/AoCalculator (java.lang.ClassNotFoundException: net.fabricmc.fabric.impl.client.indigo.renderer.aocalc.AoCalculator)
+[14:13:09] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/model/light/data/ArrayLightDataCache (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.model.light.data.ArrayLightDataCache)
+[14:13:09] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/model/light/flat/FlatLightPipeline (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.model.light.flat.FlatLightPipeline)
+[14:13:09] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/model/light/data/LightDataAccess (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.model.light.data.LightDataAccess)
+[14:13:09] [main/WARN]: Error loading class: com/github/exopandora/shouldersurfing/client/ShoulderSurfing (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.client.ShoulderSurfing)
+[14:13:09] [main/WARN]: Error loading class: com/github/exopandora/shouldersurfing/client/ShoulderSurfingCamera (java.lang.ClassNotFoundException: com.github.exopandora.shouldersurfing.client.ShoulderSurfingCamera)
+[14:13:09] [main/WARN]: Error loading class: dev/tr7zw/skinlayers/render/CustomizableModelPart (java.lang.ClassNotFoundException: dev.tr7zw.skinlayers.render.CustomizableModelPart)
+[14:13:10] [main/WARN]: Error loading class: dev/shadowsoffire/apotheosis/adventure/boss/ApothBoss (java.lang.ClassNotFoundException: dev.shadowsoffire.apotheosis.adventure.boss.ApothBoss)
+[14:13:10] [main/WARN]: Error loading class: net/saksolm/monsterexpansion/entity/custom/AbstractLargeMonster (java.lang.ClassNotFoundException: net.saksolm.monsterexpansion.entity.custom.AbstractLargeMonster)
+[14:13:10] [main/WARN]: Error loading class: dev/emi/emi/EmiUtil (java.lang.ClassNotFoundException: dev.emi.emi.EmiUtil)
+[14:13:10] [main/WARN]: Error loading class: mezz/modnametooltip/TooltipEventHandler (java.lang.ClassNotFoundException: mezz.modnametooltip.TooltipEventHandler)
+[14:13:10] [main/WARN]: Error loading class: me/shedaniel/rei/impl/client/ClientHelperImpl (java.lang.ClassNotFoundException: me.shedaniel.rei.impl.client.ClientHelperImpl)
+[14:13:10] [main/WARN]: Error loading class: dev/lambdaurora/lambdynlights/LambDynLights (java.lang.ClassNotFoundException: dev.lambdaurora.lambdynlights.LambDynLights)
+[14:13:11] [main/WARN]: Error loading class: noobanidus/mods/lootr/config/ConfigManager (java.lang.ClassNotFoundException: noobanidus.mods.lootr.config.ConfigManager)
+[14:13:11] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+[14:13:11] [main/WARN]: Error loading class: xaero/map/gui/GuiMap (java.lang.ClassNotFoundException: xaero.map.gui.GuiMap)
+[14:13:11] [main/WARN]: Error loading class: xaero/map/gui/GuiMap (java.lang.ClassNotFoundException: xaero.map.gui.GuiMap)
+org.spongepowered.asm.mixin.transformer.throwables.InvalidInterfaceMixinException: Interface mixin contains a non-public method! Found extendHasAnyMatching(Ljava/util/function/Predicate;Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V in accessories-common.mixins.json:Contai
+[14:13:11] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/model/light/data/ArrayLightDataCache (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.model.light.data.ArrayLightDataCache)
+[14:13:11] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/model/light/data/ArrayLightDataCache (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.model.light.data.ArrayLightDataCache)
+[14:13:11] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/model/light/flat/FlatLightPipeline (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.model.light.flat.FlatLightPipeline)
+[14:13:11] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/model/light/flat/FlatLightPipeline (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.model.light.flat.FlatLightPipeline)
+[14:13:11] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/model/light/data/LightDataAccess (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.model.light.data.LightDataAccess)
+[14:13:11] [main/WARN]: Error loading class: net/caffeinemc/mods/sodium/client/model/light/data/LightDataAccess (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.model.light.data.LightDataAccess)

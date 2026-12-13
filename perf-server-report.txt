@@ -1,0 +1,330 @@
+JFR perf-server.jfr · mods dir mods · packages mapped 6320
+PHASE warmup 13:22:27.099 13:22:44.552 ticks 300 mspt avg 42.79 p95 87.64 max 936.6
+PHASE idle 13:22:44.580 13:23:14.547 ticks 600 mspt avg 1.51 p95 3.07 max 42.1 · entities 139 · loaded chunks 2209
+PHASE worldgen 13:23:14.548 13:23:35.230 ticks 0 mspt avg 0.00 p95 0.00 max 0.0 · 196 chunks in 20.7 s = 9.48 chunks/s
+PHASE after-worldgen 13:23:35.230 13:23:45.146 ticks 200 mspt avg 4.56 p95 48.65 max 51.4
+PHASE mobs 13:23:45.236 13:24:15.147 ticks 600 mspt avg 0.98 p95 1.43 max 4.0 · entities 289 · loaded chunks 2209
+
+=== phase warmup · server thread(s) · 608 samples
+  threads: Server thread 100%
+  mods anywhere in the stack (inclusive %): mixin:spiral_abyss 19.4, artifacts-forge 2.6, rtshop 2.1, SpiralAbyss 1.6, Quark 1.3, mowziesmobs 1.2, SPM 1.2, Zeta 0.7, letsdo-farm_and_charm-forge 0.7, tacz 0.7, witherreincarnated 0.7, supplementaries 0.5, BrewinAndChewin 0.5, create 0.5, miningmaster 0.5, ferritecore 0.3, fantasy 0.3, Yazz's Dungeons The Sequel  0.3, moonlight 0.2, adorablehamsterpets 0.2, mixin:adorablehamsterpets 0.2, curios-forge 0.2
+  base: minecraft 100.0, jdk 99.8, forge 11.2, fastutil 7.1, google-libs 4.3, mixin 1.0
+  top of the stack (self %): minecraft 88.8, rtshop 2.0, forge 2.0, SPM 1.0, mixin 0.8, SpiralAbyss 0.7, tacz 0.5, mowziesmobs 0.5, Zeta 0.3, ferritecore 0.3, Quark 0.3, artifacts-forge 0.3, create 0.3, letsdo-farm_and_charm-forge 0.3
+  busiest methods:
+     12.3%  net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.m_7245_
+     10.4%  net.minecraft.server.level.DistanceManager.m_140805_
+      6.1%  net.minecraft.world.level.lighting.LightEngine.m_75808_
+      3.8%  net.minecraft.util.thread.BlockableEventLoop.m_7245_
+      3.1%  net.minecraft.world.level.chunk.PalettedContainer.m_63085_
+      2.8%  net.minecraft.world.level.chunk.PalettedContainer$Strategy$2.m_183248_
+      2.6%  net.minecraft.server.level.DistanceManager$PlayerTicketTracker.m_6410_
+      2.0%  net.minecraft.world.level.lighting.DynamicGraphMinFixedPoint.m_75588_
+      1.5%  net.minecraft.world.ticks.LevelTicks.m_193218_
+      1.3%  net.minecraft.world.ticks.LevelChunkTicks.m_193195_
+      1.3%  net.minecraft.server.level.ChunkHolder.m_140085_
+      1.2%  net.minecraft.util.SimpleBitStorage.<init>
+  [mixin:spiral_abyss 19.4%] called from: 19.2 ServerLevel.m_8647_ -> ServerLevel.wrapOperation$cam000$spiral_abyss$tick | 0.2 Level.m_6933_ -> Level.handler$cbf000$spiral_abyss$suppressDeathStructure
+  [mixin:spiral_abyss] working in: 19.2 net.minecraft.server.level.ServerLevel.wrapOperation$cam000$spiral_abyss$tick | 0.2 net.minecraft.world.level.Level.handler$cbf000$spiral_abyss$suppressDeathStructure
+
+=== phase warmup · dh thread(s) · 628 samples
+  threads: DH-LOD Builder Thread[1] 30%, DH-LOD Builder Thread[0] 30%, DH-Chunk Update Queue [minecraft:overwor 19%, DH-Update Propagator Thread[0] 11%, DH-Update Propagator Thread[1] 10%, DH-Regen Queue [spmovesets:abismo] Threa 0%
+  mods anywhere in the stack (inclusive %): DistantHorizons 100.0
+  base: jdk 100.0, minecraft 22.5, fastutil 10.4, forge 4.0, google-libs 0.5
+  top of the stack (self %): DistantHorizons 77.5, minecraft 18.5, forge 4.0
+  busiest methods:
+     17.0%  net.minecraft.world.level.chunk.PalettedContainer.m_63085_
+     10.8%  com.seibel.distanthorizons.core.api.internal.chunkUpdating.ChunkPosQueue.peekClosest
+      7.2%  com.seibel.distanthorizons.core.dataObjects.BlockBiomeWrapperPair.get
+      4.6%  com.seibel.distanthorizons.core.generation.DhLightingEngine.recursivelyLightAdjacentDataPoints
+      4.6%  com.seibel.distanthorizons.core.dataObjects.fullData.sources.FullDataSourceV2.removeUnusedIdsAndRemap
+      4.1%  com.seibel.distanthorizons.core.dataObjects.transformers.FullDataOcclusionCuller.checkOcclusion
+      4.0%  net.minecraftforge.common.extensions.IForgeBlockState.getLightEmission
+      3.8%  com.seibel.distanthorizons.core.dataObjects.fullData.sources.FullDataSourceV2.mergeInputTwoByTwoDataColumn
+      3.3%  com.seibel.distanthorizons.core.sql.dto.util.VarintUtil.readVarint
+      3.2%  com.seibel.distanthorizons.core.wrapperInterfaces.chunk.ChunkLightStorage$LightSection.get
+      2.9%  com.seibel.distanthorizons.common.wrappers.block.BlockStateWrapper_forge.fromBlockState
+      2.7%  com.seibel.distanthorizons.core.dataObjects.fullData.FullDataPointIdMap.addIfNotPresentAndGetId
+  [DistantHorizons 100.0%] called from: 81.1 ThreadPoolExecutor.runWorker -> PriorityTaskPicker$TrackedRunnable.run | 18.8 ThreadPoolExecutor.runWorker -> ChunkUpdateQueueManager.runQueueingLoop | 0.2 ThreadPoolExecutor.runWorker -> FullDataUpdatePropagatorV2.lambda$tryQueueRegeneration$0
+  [DistantHorizons] working in: 10.8 com.seibel.distanthorizons.core.api.internal.chunkUpdating.ChunkPosQueue.peekClosest | 10.5 com.seibel.distanthorizons.common.wrappers.chunk.ChunkWrapper_forge.getWorldBlockLightPosList | 8.4 com.seibel.distanthorizons.common.wrappers.chunk.ChunkWrapper_forge.getBlockState | 7.2 com.seibel.distanthorizons.core.dataObjects.BlockBiomeWrapperPair.get
+
+=== phase warmup · other thread(s) · 1498 samples
+  threads: pool-13-thread 99%, IO-Worker 1%, Fantasy Mounts update check HTTP 0%
+  mods anywhere in the stack (inclusive %): 
+  base: jdk 100.0, minecraft 99.9
+  top of the stack (self %): minecraft 99.9
+  busiest methods:
+     60.3%  net.minecraft.world.level.biome.Climate$RTree$SubTree.m_183370_
+     22.9%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.m_75333_
+      9.3%  net.minecraft.world.level.levelgen.synth.PerlinNoise.m_75417_
+      3.3%  net.minecraft.world.level.biome.Climate$RTree$Node.m_186959_
+      0.7%  net.minecraft.world.level.levelgen.synth.PerlinNoise.m_75408_
+      0.5%  net.minecraft.world.level.levelgen.DensityFunctions$Spline$Coordinate.m_183321_
+      0.5%  net.minecraft.nbt.CompoundTag.m_128368_
+      0.4%  net.minecraft.nbt.CompoundTag.m_6434_
+      0.3%  net.minecraft.world.level.biome.Climate$RTree.m_186930_
+      0.3%  net.minecraft.util.Mth.m_14049_
+      0.2%  net.minecraft.resources.ResourceLocation.hashCode
+      0.2%  net.minecraft.world.level.levelgen.DensityFunctions$Mapped.m_208668_
+
+=== phase idle · server thread(s) · 2245 samples
+  threads: Server thread 100%
+  mods anywhere in the stack (inclusive %): rtshop 0.2, SPM 0.2, fantasy 0.1, create 0.1, DistantHorizons 0.1, jauml 0.0, Cinematic Interaction 0.0, Zeta 0.0, SpiralAbyss 0.0
+  base: minecraft 100.0, jdk 99.9, forge 1.0, fastutil 0.1, google-libs 0.1
+  top of the stack (self %): minecraft 99.1, rtshop 0.2, SPM 0.2, fantasy 0.1, create 0.1, DistantHorizons 0.1, jauml 0.0, Cinematic Interaction 0.0, Zeta 0.0, SpiralAbyss 0.0, forge 0.0
+  busiest methods:
+     30.2%  net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.m_7245_
+     28.5%  net.minecraft.server.level.DistanceManager.m_140805_
+     16.7%  net.minecraft.world.level.lighting.LightEngine.m_75808_
+      6.0%  net.minecraft.world.level.lighting.DynamicGraphMinFixedPoint.m_75588_
+      5.5%  net.minecraft.util.thread.BlockableEventLoop.m_7245_
+      5.5%  net.minecraft.server.level.DistanceManager$PlayerTicketTracker.m_6410_
+      1.3%  net.minecraft.util.thread.BlockableEventLoop.m_18701_
+      1.1%  net.minecraft.server.level.ServerChunkCache.m_8489_
+      0.6%  net.minecraft.server.level.ChunkMap.m_198874_
+      0.6%  net.minecraft.server.level.ChunkMap.m_140324_
+      0.6%  net.minecraft.server.MinecraftServer.m_5667_
+      0.5%  net.minecraft.server.MinecraftServer.m_7245_
+
+=== phase idle · dh thread(s) · 282 samples
+  threads: DH-Chunk Update Queue [minecraft:overwor 50%, DH-Update Propagator Thread[1] 15%, DH-Update Propagator Thread[0] 14%, DH-LOD Builder Thread[1] 11%, DH-LOD Builder Thread[0] 9%, DH-Phantom Array Recycler Thread[0] 1%, DH-Update Propagate Queue [spmovesets:ab 0%
+  mods anywhere in the stack (inclusive %): DistantHorizons 100.0
+  base: jdk 100.0, fastutil 8.9, minecraft 5.0, forge 0.7
+  top of the stack (self %): DistantHorizons 95.0, minecraft 4.3, forge 0.7
+  busiest methods:
+     41.5%  com.seibel.distanthorizons.core.api.internal.chunkUpdating.ChunkPosQueue.peekClosest
+      5.3%  com.seibel.distanthorizons.core.sql.dto.util.VarintUtil.readVarint
+      5.0%  com.seibel.distanthorizons.core.dataObjects.fullData.sources.FullDataSourceV2.mergeInputTwoByTwoDataColumn
+      4.3%  com.seibel.distanthorizons.core.sql.dto.util.VarintUtil.writeVarint
+      3.9%  net.minecraft.world.level.chunk.PalettedContainer.m_63085_
+      3.5%  com.seibel.distanthorizons.core.dataObjects.transformers.FullDataOcclusionCuller.checkOcclusion
+      3.5%  com.seibel.distanthorizons.core.generation.DhLightingEngine.recursivelyLightAdjacentDataPoints
+      3.2%  com.seibel.distanthorizons.core.pos.DhChunkPos.hashCode
+      2.8%  com.seibel.distanthorizons.core.api.internal.chunkUpdating.ChunkPosQueue.popClosest
+      2.8%  com.seibel.distanthorizons.core.sql.dto.FullDataSourceV2DTO.readBlobToDataSourceDataArrayV2
+      2.1%  com.seibel.distanthorizons.core.dataObjects.BlockBiomeWrapperPair.get
+      1.8%  com.seibel.distanthorizons.core.dataObjects.fullData.sources.FullDataSourceV2.removeUnusedIdsAndRemap
+  [DistantHorizons 100.0%] called from: 50.0 ThreadPoolExecutor.runWorker -> ChunkUpdateQueueManager.runQueueingLoop | 48.9 ThreadPoolExecutor.runWorker -> PriorityTaskPicker$TrackedRunnable.run | 0.7 ThreadPoolExecutor.runWorker -> PhantomArrayListPool.lambda$static$0 | 0.4 ThreadPoolExecutor.runWorker -> FullDataUpdatePropagatorV2.runUpdateQueue
+  [DistantHorizons] working in: 41.5 com.seibel.distanthorizons.core.api.internal.chunkUpdating.ChunkPosQueue.peekClosest | 5.3 com.seibel.distanthorizons.core.sql.dto.util.VarintUtil.readVarint | 5.0 com.seibel.distanthorizons.core.dataObjects.fullData.sources.FullDataSourceV2.mergeInputTwoByTwoDataColumn | 4.3 com.seibel.distanthorizons.core.sql.dto.util.VarintUtil.writeVarint
+
+=== phase worldgen · worldgen thread(s) · 1837 samples
+  threads: Worker-Main 100%
+  mods anywhere in the stack (inclusive %): spelunkery 18.7, Zeta 4.6, Quark 4.3, modernfix-forge 3.3, integrated_api 2.1, create 0.2, L_Enders_Cataclysm 0.1, mixin:rtshop 0.1
+  base: minecraft 100.0, jdk 99.8, fastutil 2.2, mixin 1.1, google-libs 0.2, forge 0.1
+  top of the stack (self %): minecraft 82.4, spelunkery 12.2, Quark 2.3, mixin 1.1, integrated_api 1.0, modernfix-forge 0.4, Zeta 0.4, create 0.1, mixin:rtshop 0.1, forge 0.1
+  busiest methods:
+     17.4%  net.minecraft.world.level.levelgen.Aquifer$NoiseBasedAquifer.m_207104_
+      7.7%  net.minecraft.world.level.chunk.PalettedContainer.m_63085_
+      7.6%  com.ordana.spelunkery.worldgen.feature_configs.util.FastNoiseLite.SingleCellular
+      5.4%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.m_75333_
+      5.0%  net.minecraft.world.level.biome.Climate$RTree$SubTree.m_183370_
+      4.4%  net.minecraft.world.level.levelgen.synth.PerlinNoise.m_75417_
+      2.6%  net.minecraft.world.level.levelgen.NoiseChunk$NoiseInterpolator.m_207386_
+      2.4%  net.minecraft.world.level.levelgen.Beardifier.m_207386_
+      2.4%  net.minecraft.world.level.levelgen.NoiseChunk.m_209241_
+      1.9%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.m_75327_
+      1.8%  net.minecraft.world.level.levelgen.NoiseChunk.m_209215_
+      1.7%  org.violetmoon.quark.content.world.gen.BigStoneClusterGenerator.canPlaceBlock
+  [spelunkery 18.7%] called from: 18.6 Feature.m_225028_ -> BlockStripeFeature.m_142674_ | 0.1 Feature.m_225028_ -> WallMushroomFeature.m_142674_
+  [spelunkery] working in: 7.6 com.ordana.spelunkery.worldgen.feature_configs.util.FastNoiseLite.SingleCellular | 6.5 com.ordana.spelunkery.worldgen.features.BlockStripeFeature.m_142674_ | 1.5 com.ordana.spelunkery.worldgen.feature_configs.util.FastNoiseLite.SingleDomainWarpOpenSimplex2Gradient | 1.4 com.ordana.spelunkery.worldgen.feature_configs.util.FastNoiseLite.GradCoord
+  [Zeta 4.6%] called from: 4.6 Feature.m_225028_ -> DeferredFeature.m_142674_
+  [Zeta] working in: 3.8 org.violetmoon.zeta.world.generator.multichunk.ClusterBasedGenerator.lambda$generateChunkPart$0 | 0.4 org.violetmoon.zeta.world.generator.Generator.getBiome | 0.2 org.violetmoon.zeta.world.generator.multichunk.MultiChunkFeatureGenerator.forEachChunkBlock | 0.1 org.violetmoon.zeta.world.generator.multichunk.ClusterShape.isInside
+  [Quark 4.3%] called from: 3.8 ClusterBasedGenerator.lambda$generateChunkPart$0 -> BigStoneClusterGenerator$1.canPlaceAt | 0.5 MultiChunkFeatureGenerator.generateChunk -> UndergroundStyleGenerator.getSourcesInChunk
+  [Quark] working in: 3.2 org.violetmoon.quark.content.world.gen.BigStoneClusterGenerator.canPlaceBlock | 0.5 org.violetmoon.quark.content.world.undergroundstyle.base.UndergroundStyleGenerator.getSourcesInChunk | 0.4 org.violetmoon.quark.content.world.module.BigStoneClustersModule.lambda$configChanged$7 | 0.2 org.violetmoon.quark.content.world.gen.BigStoneClusterGenerator$1.canPlaceAt
+  [modernfix-forge 3.3%] called from: 1.1 SurfaceSystem.handler$zfm000$prefetchBlockArray -> PrefetchingBlockColumn.prefetch | 1.0 SurfaceSystem.m_224648_ -> PrefetchingBlockColumn.m_183639_ | 0.3 SurfaceSystem.modify$zfm000$useFasterLookup -> ChunkBiomeLookup.prepare | 0.3 StructureTemplateManager.m_230427_ -> CachingStructureManager.readStructure
+  [modernfix-forge] working in: 1.1 org.embeddedt.modernfix.world.gen.PrefetchingBlockColumn.prefetch | 0.9 org.embeddedt.modernfix.world.gen.PrefetchingBlockColumn.m_183639_ | 0.5 org.embeddedt.modernfix.world.gen.MemoizingDensityVisitor.m_214017_ | 0.2 org.embeddedt.modernfix.world.gen.ChunkBiomeLookup.fetchBiomes
+
+=== phase worldgen · dh thread(s) · 978 samples
+  threads: DH-Chunk Update Queue [minecraft:overwor 84%, DH-LOD Builder Thread[0] 7%, DH-LOD Builder Thread[1] 6%, DH-Update Propagator Thread[1] 1%, DH-Update Propagator Thread[0] 1%, DH-Phantom Array Recycler Thread[0] 0%
+  mods anywhere in the stack (inclusive %): DistantHorizons 100.0
+  base: jdk 100.0, minecraft 4.0, fastutil 1.3, forge 0.6
+  top of the stack (self %): DistantHorizons 96.0, minecraft 3.4, forge 0.6
+  busiest methods:
+     70.3%  com.seibel.distanthorizons.core.api.internal.chunkUpdating.ChunkPosQueue.peekClosest
+      5.2%  com.seibel.distanthorizons.core.api.internal.chunkUpdating.ChunkPosQueue.popClosest
+      4.8%  com.seibel.distanthorizons.core.pos.DhChunkPos.hashCode
+      3.1%  net.minecraft.world.level.chunk.PalettedContainer.m_63085_
+      1.8%  com.seibel.distanthorizons.core.api.internal.chunkUpdating.ChunkUpdateQueueManager.runQueueingLoop
+      1.6%  com.seibel.distanthorizons.core.dataObjects.BlockBiomeWrapperPair.get
+      1.2%  com.seibel.distanthorizons.common.wrappers.block.BlockStateWrapper_forge.fromBlockState
+      1.2%  com.seibel.distanthorizons.core.dataObjects.fullData.sources.FullDataSourceV2.removeUnusedIdsAndRemap
+      1.2%  com.seibel.distanthorizons.core.dataObjects.transformers.FullDataOcclusionCuller.checkOcclusion
+      0.8%  com.seibel.distanthorizons.core.dataObjects.fullData.FullDataPointIdMap.addIfNotPresentAndGetId
+      0.8%  com.seibel.distanthorizons.core.dataObjects.transformers.LodDataBuilder.createFromChunk
+      0.7%  com.seibel.distanthorizons.core.dataObjects.fullData.sources.FullDataSourceV2.remapDataColumn
+  [DistantHorizons 100.0%] called from: 84.2 ThreadPoolExecutor.runWorker -> ChunkUpdateQueueManager.runQueueingLoop | 15.5 ThreadPoolExecutor.runWorker -> PriorityTaskPicker$TrackedRunnable.run | 0.3 ThreadPoolExecutor.runWorker -> PhantomArrayListPool.lambda$static$0
+  [DistantHorizons] working in: 70.3 com.seibel.distanthorizons.core.api.internal.chunkUpdating.ChunkPosQueue.peekClosest | 5.2 com.seibel.distanthorizons.core.api.internal.chunkUpdating.ChunkPosQueue.popClosest | 4.8 com.seibel.distanthorizons.core.pos.DhChunkPos.hashCode | 2.0 com.seibel.distanthorizons.common.wrappers.chunk.ChunkWrapper_forge.getBiome
+
+=== phase after-worldgen · server thread(s) · 701 samples
+  threads: Server thread 100%
+  mods anywhere in the stack (inclusive %): DistantHorizons 0.3, rtshop 0.3, SPM 0.1, fantasy 0.1
+  base: jdk 100.0, minecraft 100.0, google-libs 1.9, forge 0.6, fastutil 0.4
+  top of the stack (self %): minecraft 99.1, DistantHorizons 0.3, rtshop 0.3, SPM 0.1, fantasy 0.1
+  busiest methods:
+     31.8%  net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.m_7245_
+     24.4%  net.minecraft.server.level.DistanceManager.m_140805_
+     13.7%  net.minecraft.world.level.lighting.LightEngine.m_75808_
+      6.7%  net.minecraft.world.level.lighting.DynamicGraphMinFixedPoint.m_75588_
+      5.0%  net.minecraft.util.thread.BlockableEventLoop.m_7245_
+      2.7%  net.minecraft.server.level.ChunkMap.m_140176_
+      2.6%  net.minecraft.server.level.DistanceManager$ChunkTicketTracker.m_140877_
+      2.0%  net.minecraft.server.level.DistanceManager$PlayerTicketTracker.m_6410_
+      1.7%  net.minecraft.world.level.chunk.HashMapPalette.m_187917_
+      1.0%  net.minecraft.server.MinecraftServer.m_129961_
+      0.9%  net.minecraft.util.thread.BlockableEventLoop.m_18701_
+      0.9%  net.minecraft.server.MinecraftServer.m_5667_
+
+=== phase after-worldgen · dh thread(s) · 108 samples
+  threads: DH-Chunk Update Queue [minecraft:overwor 50%, DH-LOD Builder Thread[0] 15%, DH-LOD Builder Thread[1] 13%, DH-Update Propagator Thread[1] 12%, DH-Update Propagator Thread[0] 9%, DH-Phantom Array Recycler Thread[0] 1%
+  mods anywhere in the stack (inclusive %): DistantHorizons 100.0
+  base: jdk 100.0, minecraft 13.9, forge 2.8, fastutil 2.8
+  top of the stack (self %): DistantHorizons 86.1, minecraft 11.1, forge 2.8
+  busiest methods:
+     29.6%  com.seibel.distanthorizons.core.api.internal.chunkUpdating.ChunkPosQueue.peekClosest
+      9.3%  net.minecraft.world.level.chunk.PalettedContainer.m_63085_
+      6.5%  com.seibel.distanthorizons.common.wrappers.block.BlockStateWrapper_forge.fromBlockState
+      4.6%  com.seibel.distanthorizons.core.api.internal.chunkUpdating.ChunkPosQueue.popClosest
+      4.6%  com.seibel.distanthorizons.core.pos.DhChunkPos.hashCode
+      4.6%  com.seibel.distanthorizons.core.sql.dto.util.VarintUtil.readVarint
+      3.7%  com.seibel.distanthorizons.core.dataObjects.transformers.FullDataOcclusionCuller.checkOcclusion
+      3.7%  com.seibel.distanthorizons.core.dataObjects.BlockBiomeWrapperPair.get
+      2.8%  net.minecraftforge.common.extensions.IForgeBlockState.getLightEmission
+      2.8%  com.seibel.distanthorizons.core.dataObjects.fullData.FullDataPointIdMap.addIfNotPresentAndGetId
+      2.8%  com.seibel.distanthorizons.core.generation.DhLightingEngine.recursivelyLightAdjacentDataPoints
+      2.8%  com.seibel.distanthorizons.core.generation.DhLightingEngine.lambda$lightChunk$0
+  [DistantHorizons 100.0%] called from: 50.0 ThreadPoolExecutor.runWorker -> ChunkUpdateQueueManager.runQueueingLoop | 49.1 ThreadPoolExecutor.runWorker -> PriorityTaskPicker$TrackedRunnable.run | 0.9 ThreadPoolExecutor.runWorker -> PhantomArrayListPool.lambda$static$0
+  [DistantHorizons] working in: 29.6 com.seibel.distanthorizons.core.api.internal.chunkUpdating.ChunkPosQueue.peekClosest | 6.5 com.seibel.distanthorizons.common.wrappers.chunk.ChunkWrapper_forge.getBlockState | 6.5 com.seibel.distanthorizons.common.wrappers.block.BlockStateWrapper_forge.fromBlockState | 4.6 com.seibel.distanthorizons.core.api.internal.chunkUpdating.ChunkPosQueue.popClosest
+
+=== phase mobs · server thread(s) · 2280 samples
+  threads: Server thread 100%
+  mods anywhere in the stack (inclusive %): DistantHorizons 0.2, rtshop 0.1, create 0.1, ?net.createmod.catnip.data 0.1, fantasy 0.1, SPM 0.0, SpiralAbyss 0.0
+  base: jdk 100.0, minecraft 100.0, forge 0.4, google-libs 0.0, fastutil 0.0
+  top of the stack (self %): minecraft 99.4, DistantHorizons 0.2, rtshop 0.1, ?net.createmod.catnip.data 0.1, fantasy 0.1, SPM 0.0, create 0.0, SpiralAbyss 0.0
+  busiest methods:
+     35.3%  net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.m_7245_
+     24.4%  net.minecraft.server.level.DistanceManager.m_140805_
+     12.8%  net.minecraft.world.level.lighting.LightEngine.m_75808_
+      6.1%  net.minecraft.world.level.lighting.DynamicGraphMinFixedPoint.m_75588_
+      6.0%  net.minecraft.util.thread.BlockableEventLoop.m_7245_
+      3.7%  net.minecraft.server.level.DistanceManager$ChunkTicketTracker.m_140877_
+      3.6%  net.minecraft.server.level.ChunkMap.m_140176_
+      2.5%  net.minecraft.server.level.DistanceManager$PlayerTicketTracker.m_6410_
+      1.0%  net.minecraft.util.thread.BlockableEventLoop.m_18701_
+      0.8%  net.minecraft.server.level.TickingTracker.m_184145_
+      0.8%  net.minecraft.server.MinecraftServer.m_129961_
+      0.5%  net.minecraft.server.MinecraftServer.m_7245_
+
+=== phase (between phases) · server thread(s) · 7401 samples
+  threads: Server thread 100%
+  mods anywhere in the stack (inclusive %): rtshop 5.4, BetterNether 0.4, bclib 0.4, mixin:mfix 0.4, DistantHorizons 0.3, create 0.2, mixin:fts 0.1, mixin:efn 0.1, ?org.objectweb.asm 0.1, modernfix-forge 0.1, epic-fight 0.1, Zeta 0.1, spell_engine-forge 0.1, mixin:modernfix 0.1, fantasy 0.1, irons_spellbooks 0.1, mixin:ml 0.1, mixin:create 0.1, puffish_skills 0.1, Quark 0.1, ferritecore 0.0, spell_power-forge 0.0
+  base: jdk 100.0, minecraft 100.0, forge 6.6, fastutil 1.4, google-libs 0.8, mixin 0.1, logging 0.0
+  top of the stack (self %): minecraft 94.9, rtshop 3.1, forge 0.9, DistantHorizons 0.2, mixin 0.1, ?org.objectweb.asm 0.1, mixin:efn 0.1, Zeta 0.0, ferritecore 0.0, modernfix-forge 0.0, puffish_skills 0.0, spell_engine-forge 0.0, epic-fight 0.0, L_Enders_Cataclysm 0.0
+  busiest methods:
+     32.8%  net.minecraft.server.level.DistanceManager.m_140805_
+     27.4%  net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.m_7245_
+     20.1%  net.minecraft.world.level.lighting.LightEngine.m_75808_
+      4.7%  net.minecraft.util.thread.BlockableEventLoop.m_7245_
+      1.4%  net.minecraft.util.thread.BlockableEventLoop.m_18701_
+      1.3%  net.minecraft.server.level.ServerChunkCache.m_8489_
+      1.1%  net.minecraft.world.level.lighting.LeveledPriorityQueue.m_278178_
+      0.9%  net.minecraft.server.MinecraftServer.m_129961_
+      0.6%  net.minecraft.server.level.ChunkMap.m_140324_
+      0.4%  net.minecraft.server.MinecraftServer.m_5667_
+      0.3%  net.minecraft.server.MinecraftServer.m_7245_
+      0.3%  com.rtshop.shop.RecipeSolver.purchaseCosts
+  [rtshop 5.4%] called from: 5.0 ASMEventHandler.invoke -> __ShopServer_onServerStarting_ServerStartingEvent.invoke | 0.2 ASMEventHandler.invoke -> __StructureItems_onChunkLoad_Load.invoke | 0.1 ASMEventHandler.invoke -> __Raid_onServerStarted_ServerStartedEvent.invoke | 0.1 ASMEventHandler.invoke -> __RecipeRules_onStarting_ServerStartingEvent.invoke
+  [rtshop] working in: 0.4 com.rtshop.shop.ShopLoader.lambda$foodOutput$19 | 0.3 com.rtshop.shop.ShopLoader.parseAuto | 0.3 com.rtshop.shop.RecipeSolver.purchaseCosts | 0.2 com.rtshop.rules.LootRules.sample
+
+=== phase (between phases) · render thread(s) · 1991 samples
+  threads: main 100%
+  mods anywhere in the stack (inclusive %): epic-fight 35.9, EpicFight Nightfall 22.6, epic_fight_avalon 15.7, ?org.objectweb.asm 8.6, WeaponsOfMiracles 5.3, modernfix-forge 4.2, ?org.objectweb.asm.tree 3.5, epicfight-extra 3.4, kubejs-forge 3.0, p1nero_ec 2.5, ?org.openjdk.nashorn.internal.runtime 2.4, ?org.openjdk.nashorn.api.scripting 2.3, minevegas-casino 2.0, moonlight 1.5, create 1.0, supplementaries 0.9, FarmersDelight 0.9, Nightfall Enhance 0.9, ?org.openjdk.nashorn.internal.runtime.linker 0.9, tacz 0.9, ferritecore 0.8, fdlib 0.7
+  base: jdk 99.5, forge 90.0, minecraft 70.3, google-libs 39.7, mixin 21.5, logging 1.2, fastutil 1.0, netty 0.1
+  top of the stack (self %): epic-fight 34.5, forge 26.0, mixin 11.8, minecraft 8.8, ?org.objectweb.asm 7.3, ?org.objectweb.asm.tree 1.7, ?org.openjdk.nashorn.internal.runtime 1.2, modernfix-forge 1.0, ?org.openjdk.nashorn.internal.runtime.linker 0.8, ferritecore 0.7, fdlib 0.7, create 0.5, supplementaries 0.4, fantasy 0.4
+  busiest methods:
+     34.3%  yesman.epicfight.api.asset.JsonAssetLoader.<init>
+      4.9%  org.spongepowered.asm.util.Bytecode.getOpcodeName
+      4.2%  cpw.mods.modlauncher.ModuleLayerHandler.buildLayer
+      3.1%  cpw.mods.niofs.union.UnionFileSystem.testFilter
+      2.8%  org.objectweb.asm.ClassReader.readCode
+      2.7%  cpw.mods.niofs.union.UnionFileSystem.lambda$newDirStream$11
+      1.6%  cpw.mods.niofs.union.UnionPath.toString
+      1.3%  cpw.mods.niofs.union.UnionFileSystem.openFileSystem
+      1.3%  org.spongepowered.asm.mixin.transformer.ClassInfo.findMember
+      1.2%  org.objectweb.asm.ClassReader.readUtf
+      1.0%  cpw.mods.niofs.union.UnionFileSystem.newDirStream
+      1.0%  org.openjdk.nashorn.internal.runtime.ScriptFunctionData.invoke
+  [epic-fight 35.9%] called from: 34.3 SimplePreparableReloadListener.m_10789_ -> AnimationManager.m_5787_ | 0.4 DeferredRegister.lambda$addEntries$1 -> EpicFightBlockEntities.lambda$static$0 | 0.3 ReduceOps$1ReducingSink.accept -> AnimationManager.lambda$apply$5 | 0.3 AnimationManager.m_5787_
+  [epic-fight] working in: 34.7 yesman.epicfight.api.asset.JsonAssetLoader.<init> | 0.4 yesman.epicfight.world.level.block.entity.EpicFightBlockEntities.lambda$static$0 | 0.2 yesman.epicfight.main.EpicFightMod.lambda$constructMod$2 | 0.1 yesman.epicfight.main.EpicFightMod.identifier
+  [EpicFight Nightfall 22.6%] called from: 0.4 AnimationManager$AnimationAccessorImpl.get -> EFNYamatoAnimations.lambda$build$113 | 0.3 AnimationManager$AnimationAccessorImpl.get -> EFNLanceAnimations.lambda$build$38 | 0.3 AnimationManager$AnimationAccessorImpl.get -> EFNAnimations.lambda$build$28 | 0.3 AnimationManager$AnimationAccessorImpl.get -> EFNAnimations.lambda$build$30
+  [EpicFight Nightfall] working in: 4.4 com.hm.efn.animations.types.murasama.MurasamaAttackAnimation.<init> | 1.8 com.hm.efn.animations.types.yamato.YamatoAttackAnimation.<init> | 0.8 com.hm.efn.animations.types.sekiro.SekiroAttackAnimation.<init> | 0.7 com.hm.efn.animations.types.broadblade.BroadBladeAttackAnimation.<init>
+  [epic_fight_avalon 15.7%] called from: 4.4 MurasamaAttackAnimation.<init> -> AvalonAttackAnimation.<init> | 1.8 YamatoAttackAnimation.<init> -> AvalonAttackAnimation.<init> | 0.8 SekiroAttackAnimation.<init> -> AvalonAttackAnimation.<init> | 0.7 BroadBladeAttackAnimation.<init> -> AvalonAttackAnimation.<init>
+  [epic_fight_avalon] working in: 15.0 com.merlin204.avalon.epicfight.animations.AvalonAttackAnimation.<init> | 0.6 com.merlin204.avalon.epicfight.animations.AvalonMovementAnimation.<init> | 0.2 com.merlin204.avalon.epicfight.gameassets.animations.VFXAnimations.lambda$buildVFXAnimations$5
+  [?org.objectweb.asm 8.6%] called from: 3.7 ClassTransformer.transform -> ClassReader.accept | 2.3 MixinLaunchPluginLegacy.getClassNode -> ClassReader.accept | 0.6 MethodNode.accept -> MethodWriter.visitMaxs | 0.4 MethodNode.accept -> ClassWriter.visitMethod
+  [?org.objectweb.asm] working in: 3.6 org.objectweb.asm.ClassReader.readCode | 1.2 org.objectweb.asm.ClassReader.readUtf | 0.5 org.objectweb.asm.SymbolTable.put | 0.4 org.objectweb.asm.ClassReader.readUTF8
+  [WeaponsOfMiracles 5.3%] called from: 0.1 AnimationManager$AnimationAccessorImpl.get -> AnimsRuine.lambda$build$37 | 0.1 AnimationManager$AnimationAccessorImpl.get -> AnimsLupus.lambda$build$15 | 0.1 EpicFightMod.lambda$constructMod$2 -> WOMAnimations.build | 0.1 AnimationManager$AnimationAccessorImpl.get -> AnimsAgony.lambda$build$7
+  [WeaponsOfMiracles] working in: 3.3 reascer.wom.animation.attacks.BasicMultipleAttackAnimation.<init> | 0.1 reascer.wom.gameasset.animations.weapons.AnimsRuine.lambda$build$37 | 0.1 reascer.wom.gameasset.animations.entitys.AnimsLupus.lambda$build$15 | 0.1 reascer.wom.animation.dodges.CancelableDodgeAnimation.<init>
+  [modernfix-forge 4.2%] called from: 2.9 PathPackResources.handler$zen000$fastGetResources -> PackResourcesCacheEngine.collectResources | 0.4 Util.m_137551_ -> LazyDataFixer.getSchema | 0.3 NativeConstructorAccessorImpl.newInstance0 -> ModernFixMixinPlugin.<init> | 0.2 GameData$BlockCallbacks.handler$zfi000$computeCaches -> BlockStateCacheHandler.invalidateCache
+  [modernfix-forge] working in: 1.8 org.embeddedt.modernfix.resources.PackResourcesCacheEngine.lambda$new$4 | 0.6 org.embeddedt.modernfix.resources.PackResourcesCacheEngine.lambda$new$3 | 0.4 org.embeddedt.modernfix.dfu.LazyDataFixer.getDataFixer | 0.3 org.embeddedt.modernfix.blockstate.BlockStateCacheHandler.invalidateCache
+
+=== phase (between phases) · worldgen thread(s) · 10504 samples
+  threads: Worker-Main 100%
+  mods anywhere in the stack (inclusive %): spelunkery 17.2, modernfix-forge 2.4, integrated_api 1.2, Zeta 0.6, Quark 0.5, bclib 0.3, epic-fight 0.3, ?org.apache.commons.lang3.tuple 0.2, BrewinAndChewin 0.1, mixin:mfix 0.1, mixin:bovinesandbuttercups 0.1, geckolib 0.1, create 0.1, ?net.nikdo53.neobackports.datamaps 0.1, block_factorys_bosses 0.1, spell_engine-forge 0.1, SpiralAbyss 0.1, ferritecore 0.1, ?org.objectweb.asm 0.0, ?org.openjdk.nashorn.api.scripting 0.0, ?org.openjdk.nashorn.internal.runtime 0.0, rtshop 0.0
+  base: minecraft 100.0, jdk 99.6, fastutil 4.7, forge 1.5, google-libs 1.4, mixin 0.7, logging 0.2
+  top of the stack (self %): minecraft 85.8, spelunkery 11.3, forge 0.7, mixin 0.7, modernfix-forge 0.3, integrated_api 0.2, ?org.apache.commons.lang3.tuple 0.2, Quark 0.1, Zeta 0.1, spell_engine-forge 0.1, ferritecore 0.1, ?org.objectweb.asm 0.0, create 0.0, SpiralAbyss 0.0
+  busiest methods:
+     18.9%  net.minecraft.world.level.chunk.PalettedContainer.m_63085_
+      7.4%  com.ordana.spelunkery.worldgen.feature_configs.util.FastNoiseLite.SingleCellular
+      6.6%  net.minecraft.world.level.biome.Climate$RTree$SubTree.m_183370_
+      6.6%  net.minecraft.world.level.levelgen.Aquifer$NoiseBasedAquifer.m_207104_
+      4.9%  net.minecraft.world.level.levelgen.blockpredicates.AllOfPredicate.test
+      2.8%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.m_75333_
+      2.8%  net.minecraft.world.level.levelgen.blockpredicates.AnyOfPredicate.test
+      2.7%  net.minecraft.world.level.chunk.BulkSectionAccess.m_156104_
+      2.7%  net.minecraft.world.level.levelgen.blockpredicates.StateTestingPredicate.test
+      2.5%  net.minecraft.world.level.levelgen.synth.PerlinNoise.m_75417_
+      1.9%  net.minecraft.core.HolderSet$Direct.m_203333_
+      1.9%  net.minecraft.resources.ResourceKey.equals
+  [spelunkery 17.2%] called from: 17.2 Feature.m_225028_ -> BlockStripeFeature.m_142674_ | 0.0 Feature.m_225028_ -> WallMushroomFeature.m_142674_
+  [spelunkery] working in: 7.4 com.ordana.spelunkery.worldgen.feature_configs.util.FastNoiseLite.SingleCellular | 6.1 com.ordana.spelunkery.worldgen.features.BlockStripeFeature.m_142674_ | 1.3 com.ordana.spelunkery.worldgen.feature_configs.util.FastNoiseLite.SingleDomainWarpOpenSimplex2Gradient | 1.3 com.ordana.spelunkery.worldgen.feature_configs.util.FastNoiseLite.GenNoiseSingle
+
+=== phase (between phases) · dh thread(s) · 3891 samples
+  threads: DH-Chunk Update Queue [minecraft:overwor 76%, DH-LOD Builder Thread[0] 6%, DH-Update Propagator Thread[0] 6%, DH-LOD Builder Thread[1] 6%, DH-Update Propagator Thread[1] 5%, DH-Request Module Ticker [minecraft:over 0%, DH-Update Propagate Queue [minecraft:ove 0%, DH-Request Module Ticker [irons_spellboo 0%
+  mods anywhere in the stack (inclusive %): DistantHorizons 100.0
+  base: jdk 100.0, fastutil 3.9, minecraft 3.0, forge 0.4, google-libs 0.1, mixin 0.0
+  top of the stack (self %): DistantHorizons 96.9, minecraft 2.6, forge 0.4, mixin 0.0
+  busiest methods:
+     63.8%  com.seibel.distanthorizons.core.api.internal.chunkUpdating.ChunkPosQueue.peekClosest
+      4.8%  com.seibel.distanthorizons.core.pos.DhChunkPos.hashCode
+      4.4%  com.seibel.distanthorizons.core.api.internal.chunkUpdating.ChunkPosQueue.popClosest
+      2.6%  net.minecraft.world.level.chunk.PalettedContainer.m_63085_
+      2.4%  com.seibel.distanthorizons.core.dataObjects.fullData.sources.FullDataSourceV2.mergeInputTwoByTwoDataColumn
+      1.9%  com.seibel.distanthorizons.core.api.internal.chunkUpdating.ChunkUpdateQueueManager.runQueueingLoop
+      1.8%  com.seibel.distanthorizons.core.generation.DhLightingEngine.recursivelyLightAdjacentDataPoints
+      1.6%  com.seibel.distanthorizons.core.dataObjects.BlockBiomeWrapperPair.get
+      1.4%  com.seibel.distanthorizons.core.sql.dto.util.VarintUtil.readVarint
+      1.3%  com.seibel.distanthorizons.core.sql.dto.util.VarintUtil.writeVarint
+      1.2%  com.seibel.distanthorizons.core.dataObjects.transformers.FullDataOcclusionCuller.checkOcclusion
+      1.2%  com.seibel.distanthorizons.core.dataObjects.fullData.sources.FullDataSourceV2.removeUnusedIdsAndRemap
+  [DistantHorizons 100.0%] called from: 75.7 ThreadPoolExecutor.runWorker -> ChunkUpdateQueueManager.runQueueingLoop | 24.2 ThreadPoolExecutor.runWorker -> PriorityTaskPicker$TrackedRunnable.run | 0.1 ThreadPoolExecutor.runWorker -> LodRequestModule.tickLoop | 0.0 ThreadPoolExecutor.runWorker -> FullDataUpdatePropagatorV2.runUpdateQueue
+  [DistantHorizons] working in: 63.8 com.seibel.distanthorizons.core.api.internal.chunkUpdating.ChunkPosQueue.peekClosest | 4.8 com.seibel.distanthorizons.core.pos.DhChunkPos.hashCode | 4.4 com.seibel.distanthorizons.core.api.internal.chunkUpdating.ChunkPosQueue.popClosest | 2.4 com.seibel.distanthorizons.core.dataObjects.fullData.sources.FullDataSourceV2.mergeInputTwoByTwoDataColumn
+
+=== phase (between phases) · other thread(s) · 1910 samples
+  threads: pool-9-thread 65%, modloading-worker 19%, pool-2-thread 9%, Fzzy Config Worker 3%, Netty Epoll Server IO  1%, e4mc_minecraft-init 1%, Thread 0%, HttpClient-1-Worker 0%
+  mods anywhere in the stack (inclusive %): ?org.objectweb.asm 6.3, fzzy_config 2.4, e4mc-forge 2.3, Zeta 1.6, ?org.objectweb.asm.tree 1.5, Quark 1.4, fantasy 1.3, supplementaries 1.2, modernfix-forge 1.1, kubejs-forge 1.1, create 0.9, rhino-forge 0.8, irons_spellbooks 0.6, epic-fight 0.5, EpicFight Nightfall 0.5, moonlight 0.4, SPM 0.4, ?net.nikdo53.neobackports.event 0.4, starcatcher 0.4, L_Enders_Cataclysm 0.4, puffish_skills 0.3, spell_engine-forge 0.3
+  base: jdk 99.1, minecraft 66.5, forge 27.7, mixin 4.8, kotlin 3.3, netty 2.3, google-libs 1.5, logging 0.8
+  top of the stack (self %): minecraft 65.6, forge 11.7, ?org.objectweb.asm 5.4, mixin 4.2, fzzy_config 2.0, e4mc-forge 1.3, fantasy 0.9, ?org.objectweb.asm.tree 0.8, netty 0.8, rhino-forge 0.7, Zeta 0.6, modernfix-forge 0.5, supplementaries 0.5, epic-fight 0.4
+  busiest methods:
+     39.4%  net.minecraft.world.level.biome.Climate$RTree$SubTree.m_183370_
+     14.2%  net.minecraft.world.level.levelgen.synth.ImprovedNoise.m_75333_
+      7.7%  net.minecraft.world.level.levelgen.synth.PerlinNoise.m_75417_
+      2.8%  net.minecraft.world.level.biome.Climate$RTree$Node.m_186959_
+      2.7%  cpw.mods.niofs.union.UnionFileSystem.byteChannel
+      1.9%  me.fzzyhmstrs.fzzy_config.impl.ConfigApiImpl.serializeToToml$fzzy_config
+      1.3%  org.spongepowered.asm.mixin.transformer.MixinConfig.hasMixinsFor
+      1.3%  link.e4mc.iroh.Native.loadNativeLibrary
+      1.2%  cpw.mods.niofs.union.UnionFileSystem.lambda$newDirStream$11
+      1.1%  cpw.mods.niofs.union.UnionFileSystem.testFilter
+      1.0%  org.objectweb.asm.ClassReader.readUtf
+      0.9%  org.objectweb.asm.ClassReader.readCode
+  [?org.objectweb.asm 6.3%] called from: 2.5 ClassTransformer.transform -> ClassReader.accept | 1.5 Scanner.fileVisitor -> ClassReader.accept | 0.4 Scanner.fileVisitor -> ClassReader.<init> | 0.2 ClassTransformer.transform -> ClassReader.<init>
+  [?org.objectweb.asm] working in: 1.3 org.objectweb.asm.ClassReader.readCode | 1.0 org.objectweb.asm.ClassReader.readUtf | 0.6 org.objectweb.asm.ClassReader.accept | 0.3 org.objectweb.asm.Type.hashCode
+
