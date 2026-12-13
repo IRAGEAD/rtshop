@@ -1,0 +1,731 @@
+﻿모드,장비,수리 재료,재료 구하는 길,구분,상점 판매,내구도,영어 이름,비고,아이템 ID
+마인크래프트,활,,,재료 없음,장비 상인 12 G,384,Bow,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,minecraft:bow
+마인크래프트,솔,,,재료 없음,팔지 않음,64,Brush,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,minecraft:brush
+마인크래프트,당근 낚싯대,,,재료 없음,팔지 않음,25,Carrot on a Stick,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,minecraft:carrot_on_a_stick
+마인크래프트,사슬 부츠,철 주괴,장비 상인 150 G,구하기 쉬움,장비 상인 265 G,195,Chainmail Boots,,minecraft:chainmail_boots
+마인크래프트,사슬 흉갑,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 1,650 G",240,Chainmail Chestplate,,minecraft:chainmail_chestplate
+마인크래프트,사슬 투구,철 주괴,장비 상인 150 G,구하기 쉬움,장비 상인 705 G,165,Chainmail Helmet,,minecraft:chainmail_helmet
+마인크래프트,사슬 레깅스,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 1,400 G",225,Chainmail Leggings,,minecraft:chainmail_leggings
+마인크래프트,쇠뇌,,,재료 없음,장비 상인 975 G,465,Crossbow,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,minecraft:crossbow
+마인크래프트,다이아몬드 도끼,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 9,000 G",1561,Diamond Axe,,minecraft:diamond_axe
+마인크래프트,다이아몬드 부츠,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 12,000 G",429,Diamond Boots,,minecraft:diamond_boots
+마인크래프트,다이아몬드 흉갑,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 24,000 G",528,Diamond Chestplate,,minecraft:diamond_chestplate
+마인크래프트,다이아몬드 투구,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 15,000 G",363,Diamond Helmet,,minecraft:diamond_helmet
+마인크래프트,다이아몬드 괭이,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"농부 상인 4,004 G",1561,Diamond Hoe,,minecraft:diamond_hoe
+마인크래프트,다이아몬드 레깅스,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 21,000 G",495,Diamond Leggings,,minecraft:diamond_leggings
+마인크래프트,다이아몬드 곡괭이,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 6,004 G",1561,Diamond Pickaxe,,minecraft:diamond_pickaxe
+마인크래프트,다이아몬드 삽,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 2,850 G",1561,Diamond Shovel,,minecraft:diamond_shovel
+마인크래프트,다이아몬드 검,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 4,002 G",1561,Diamond Sword,,minecraft:diamond_sword
+마인크래프트,겉날개,팬텀 막,야생 상자 · 몹 드랍 · 낚시·물물교환,구하기 쉬움,팔지 않음,432,Elytra,,minecraft:elytra
+마인크래프트,낚싯대,,,재료 없음,낚시 상인 10 G,64,Fishing Rod,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,minecraft:fishing_rod
+마인크래프트,부싯돌과 부시,,,재료 없음,팔지 않음,64,Flint and Steel,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,minecraft:flint_and_steel
+마인크래프트,금 도끼,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 1,804 G",32,Golden Axe,,minecraft:golden_axe
+마인크래프트,금 부츠,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 2,400 G",91,Golden Boots,,minecraft:golden_boots
+마인크래프트,금 흉갑,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 4,800 G",112,Golden Chestplate,,minecraft:golden_chestplate
+마인크래프트,금 투구,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 3,000 G",77,Golden Helmet,,minecraft:golden_helmet
+마인크래프트,금 괭이,금 주괴,장비 상인 300 G,구하기 쉬움,"농부 상인 1,204 G",32,Golden Hoe,,minecraft:golden_hoe
+마인크래프트,금 레깅스,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 4,200 G",105,Golden Leggings,,minecraft:golden_leggings
+마인크래프트,금 곡괭이,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 1,804 G",32,Golden Pickaxe,,minecraft:golden_pickaxe
+마인크래프트,금 삽,금 주괴,장비 상인 300 G,구하기 쉬움,장비 상인 604 G,32,Golden Shovel,,minecraft:golden_shovel
+마인크래프트,금 검,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 1,202 G",32,Golden Sword,,minecraft:golden_sword
+마인크래프트,철 도끼,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 1,300 G",250,Iron Axe,,minecraft:iron_axe
+마인크래프트,철 부츠,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 1,200 G",195,Iron Boots,,minecraft:iron_boots
+마인크래프트,철 흉갑,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 2,400 G",240,Iron Chestplate,,minecraft:iron_chestplate
+마인크래프트,철 투구,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 1,500 G",165,Iron Helmet,,minecraft:iron_helmet
+마인크래프트,철 괭이,철 주괴,장비 상인 150 G,구하기 쉬움,농부 상인 604 G,250,Iron Hoe,,minecraft:iron_hoe
+마인크래프트,철 레깅스,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 2,100 G",225,Iron Leggings,,minecraft:iron_leggings
+마인크래프트,철 곡괭이,철 주괴,장비 상인 150 G,구하기 쉬움,장비 상인 904 G,250,Iron Pickaxe,,minecraft:iron_pickaxe
+마인크래프트,철 삽,철 주괴,장비 상인 150 G,구하기 쉬움,장비 상인 650 G,250,Iron Shovel,,minecraft:iron_shovel
+마인크래프트,철 검,철 주괴,장비 상인 150 G,구하기 쉬움,장비 상인 602 G,250,Iron Sword,,minecraft:iron_sword
+마인크래프트,가죽 장화,가죽,농부 상인 1 G,구하기 쉬움,장비 상인 8 G,65,Leather Boots,,minecraft:leather_boots
+마인크래프트,가죽 조끼,가죽,농부 상인 1 G,구하기 쉬움,장비 상인 16 G,80,Leather Tunic,,minecraft:leather_chestplate
+마인크래프트,가죽 모자,가죽,농부 상인 1 G,구하기 쉬움,장비 상인 10 G,55,Leather Cap,,minecraft:leather_helmet
+마인크래프트,가죽 바지,가죽,농부 상인 1 G,구하기 쉬움,장비 상인 14 G,75,Leather Pants,,minecraft:leather_leggings
+마인크래프트,네더라이트 도끼,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 116,000 G",2031,Netherite Axe,,minecraft:netherite_axe
+마인크래프트,네더라이트 부츠,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 121,000 G",481,Netherite Boots,,minecraft:netherite_boots
+마인크래프트,네더라이트 흉갑,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 141,000 G",592,Netherite Chestplate,,minecraft:netherite_chestplate
+마인크래프트,네더라이트 투구,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 123,500 G",407,Netherite Helmet,,minecraft:netherite_helmet
+마인크래프트,네더라이트 괭이,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"농부 상인 44,300 G",2031,Netherite Hoe,,minecraft:netherite_hoe
+마인크래프트,네더라이트 레깅스,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 136,000 G",555,Netherite Leggings,,minecraft:netherite_leggings
+마인크래프트,네더라이트 곡괭이,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 46,100 G",2031,Netherite Pickaxe,,minecraft:netherite_pickaxe
+마인크래프트,네더라이트 삽,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 42,404 G",2031,Netherite Shovel,,minecraft:netherite_shovel
+마인크래프트,네더라이트 검,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 111,000 G",2031,Netherite Sword,,minecraft:netherite_sword
+마인크래프트,가위,,,재료 없음,농부 상인 600 G,238,Shears,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,minecraft:shears
+마인크래프트,방패,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,장비 상인 950 G,336,Shield,,minecraft:shield
+마인크래프트,돌 도끼,심층암 조약돌 / 조약돌 / 흑암,채굴 / 잡화 상인 1 G / 채굴 (네더),구하기 쉬움,장비 상인 7 G,131,Stone Axe,,minecraft:stone_axe
+마인크래프트,돌 괭이,심층암 조약돌 / 조약돌 / 흑암,채굴 / 잡화 상인 1 G / 채굴 (네더),구하기 쉬움,농부 상인 6 G,131,Stone Hoe,,minecraft:stone_hoe
+마인크래프트,돌 곡괭이,심층암 조약돌 / 조약돌 / 흑암,채굴 / 잡화 상인 1 G / 채굴 (네더),구하기 쉬움,장비 상인 7 G,131,Stone Pickaxe,,minecraft:stone_pickaxe
+마인크래프트,돌 삽,심층암 조약돌 / 조약돌 / 흑암,채굴 / 잡화 상인 1 G / 채굴 (네더),구하기 쉬움,장비 상인 5 G,131,Stone Shovel,,minecraft:stone_shovel
+마인크래프트,돌 검,심층암 조약돌 / 조약돌 / 흑암,채굴 / 잡화 상인 1 G / 채굴 (네더),구하기 쉬움,장비 상인 4 G,131,Stone Sword,,minecraft:stone_sword
+마인크래프트,삼지창,,,재료 없음,"장비 상인 2,400 G",250,Trident,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,minecraft:trident
+마인크래프트,거북 등딱지,인갑,낚시 상인 60 G,구하기 쉬움,장비 상인 600 G,275,Turtle Shell,,minecraft:turtle_helmet
+마인크래프트,뒤틀린 균 낚싯대,,,재료 없음,팔지 않음,100,Warped Fungus on a Stick,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,minecraft:warped_fungus_on_a_stick
+마인크래프트,나무 도끼,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,장비 상인 16 G,59,Wooden Axe,,minecraft:wooden_axe
+마인크래프트,나무 괭이,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,농부 상인 12 G,59,Wooden Hoe,,minecraft:wooden_hoe
+마인크래프트,나무 곡괭이,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,장비 상인 16 G,59,Wooden Pickaxe,,minecraft:wooden_pickaxe
+마인크래프트,나무 삽,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,장비 상인 8 G,59,Wooden Shovel,,minecraft:wooden_shovel
+마인크래프트,나무 검,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,장비 상인 10 G,59,Wooden Sword,,minecraft:wooden_sword
+Adorable Hamster Pets,Acorn Hamster Armor,,,재료 없음,팔지 않음,120,Acorn Hamster Armor,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,adorablehamsterpets:hamster_armor_acorn
+Adorable Hamster Pets,Diamond Hamster Armor,,,재료 없음,팔지 않음,900,Diamond Hamster Armor,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,adorablehamsterpets:hamster_armor_diamond
+Adorable Hamster Pets,Gold Hamster Armor,,,재료 없음,팔지 않음,100,Gold Hamster Armor,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,adorablehamsterpets:hamster_armor_gold
+Adorable Hamster Pets,Iron Hamster Armor,,,재료 없음,팔지 않음,350,Iron Hamster Armor,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,adorablehamsterpets:hamster_armor_iron
+Adorable Hamster Pets,Netherite Hamster Armor,,,재료 없음,팔지 않음,1800,Netherite Hamster Armor,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,adorablehamsterpets:hamster_armor_netherite
+Another Furniture,망치,,,재료 없음,팔지 않음,892,Hammer,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,another_furniture:furniture_hammer
+Aquamirae,눈부신 심연의 부츠,무덤의 메아리 / 심연의 자수정,보스 드랍,보스 드랍뿐,팔지 않음,520,Boots of the Blinding Abyss,재료가 보스 드랍에서만 나옴,aquamirae:abyssal_boots
+Aquamirae,눈부신 심연의 브리간틴,무덤의 메아리 / 심연의 자수정,보스 드랍,보스 드랍뿐,팔지 않음,640,Brigantine of the Blinding Abyss,재료가 보스 드랍에서만 나옴,aquamirae:abyssal_brigantine
+Aquamirae,눈부신 심연의 그레이트 헬름,무덤의 메아리 / 심연의 자수정,보스 드랍,보스 드랍뿐,팔지 않음,440,Heaume of the Blinding Abyss,재료가 보스 드랍에서만 나옴,aquamirae:abyssal_heaume
+Aquamirae,눈부신 심연의 레깅스,무덤의 메아리 / 심연의 자수정,보스 드랍,보스 드랍뿐,팔지 않음,600,Leggings of the Blinding Abyss,재료가 보스 드랍에서만 나옴,aquamirae:abyssal_leggings
+Aquamirae,눈부신 심연의 티아라,무덤의 메아리 / 심연의 자수정,보스 드랍,보스 드랍뿐,팔지 않음,440,Tiara of the Blinding Abyss,재료가 보스 드랍에서만 나옴,aquamirae:abyssal_tiara
+Aquamirae,산호 랜스,무덤의 메아리,보스 드랍,보스 드랍뿐,팔지 않음,1400,Coral Lance,재료가 보스 드랍에서만 나옴,aquamirae:coral_lance
+Aquamirae,탐욕의 단검,,,재료 없음,팔지 않음,100,Dagger of Greed,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,aquamirae:dagger_of_greed
+Aquamirae,분열자,무덤의 메아리 / 심연의 자수정,보스 드랍,보스 드랍뿐,팔지 않음,2200,Divider,재료가 보스 드랍에서만 나옴,aquamirae:divider
+Aquamirae,지느러미 절단기,다이아몬드 / 무덤의 메아리,"장비 상인 1,000 G / 보스 드랍",구하기 쉬움,팔지 않음,1000,Fin Cutter,,aquamirae:fin_cutter
+Aquamirae,미로의 장미,무덤의 메아리 / 심연의 자수정,보스 드랍,보스 드랍뿐,팔지 않음,1800,Maze Rose,재료가 보스 드랍에서만 나옴,aquamirae:maze_rose
+Aquamirae,독이 발린 칼날,무덤의 메아리 / 아귀의 이빨,보스 드랍 / 상점·드랍 목록에 없음 (조합·채굴 등은 미확인),보스 드랍뿐,팔지 않음,500,Poisoned Blade,재료가 보스 드랍에서만 나옴,aquamirae:poisoned_blade
+Aquamirae,독이 발린 차크람,무덤의 메아리 / 아귀의 이빨,보스 드랍 / 상점·드랍 목록에 없음 (조합·채굴 등은 미확인),보스 드랍뿐,팔지 않음,1200,Poisoned Chakram,재료가 보스 드랍에서만 나옴,aquamirae:poisoned_chakra
+Aquamirae,남은 자의 세이버,무덤의 메아리 / 예리한 뼈,보스 드랍 / 야생 상자 · 보스 드랍,구하기 쉬움,팔지 않음,100,Remnant's Saber,,aquamirae:remnants_saber
+Aquamirae,달콤한 랜스,무덤의 메아리,보스 드랍,보스 드랍뿐,팔지 않음,1400,Sweet Lance,재료가 보스 드랍에서만 나옴,aquamirae:sweet_lance
+Aquamirae,끔찍한 부츠,무덤의 메아리 / 아귀의 이빨,보스 드랍 / 상점·드랍 목록에 없음 (조합·채굴 등은 미확인),보스 드랍뿐,팔지 않음,325,Terrible Boots,재료가 보스 드랍에서만 나옴,aquamirae:terrible_boots
+Aquamirae,끔찍한 흉갑,무덤의 메아리 / 아귀의 이빨,보스 드랍 / 상점·드랍 목록에 없음 (조합·채굴 등은 미확인),보스 드랍뿐,팔지 않음,400,Terrible Chestplate,재료가 보스 드랍에서만 나옴,aquamirae:terrible_chestplate
+Aquamirae,끔찍한 투구,무덤의 메아리 / 아귀의 이빨,보스 드랍 / 상점·드랍 목록에 없음 (조합·채굴 등은 미확인),보스 드랍뿐,팔지 않음,275,Terrible Helmet,재료가 보스 드랍에서만 나옴,aquamirae:terrible_helmet
+Aquamirae,끔찍한 레깅스,무덤의 메아리 / 아귀의 이빨,보스 드랍 / 상점·드랍 목록에 없음 (조합·채굴 등은 미확인),보스 드랍뿐,팔지 않음,375,Terrible Leggings,재료가 보스 드랍에서만 나옴,aquamirae:terrible_leggings
+Aquamirae,끔찍한 검,무덤의 메아리 / 아귀의 이빨,보스 드랍 / 상점·드랍 목록에 없음 (조합·채굴 등은 미확인),보스 드랍뿐,팔지 않음,750,Terrible Sword,재료가 보스 드랍에서만 나옴,aquamirae:terrible_sword
+Aquamirae,쓰리 볼트 부츠,,,재료 없음,팔지 않음,975,Three-Bolt Boots,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,aquamirae:three_bolt_boots
+Aquamirae,쓰리 볼트 헬멧,,,재료 없음,팔지 않음,825,Three-Bolt Helmet,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,aquamirae:three_bolt_helmet
+Aquamirae,쓰리 볼트 레깅스,,,재료 없음,팔지 않음,1125,Three-Bolt Leggings,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,aquamirae:three_bolt_leggings
+Aquamirae,쓰리 볼트 슈트,,,재료 없음,팔지 않음,1200,Three-Bolt Suit,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,aquamirae:three_bolt_suit
+Aquamirae,심연의 속삭임,무덤의 메아리 / 심연의 자수정,보스 드랍,보스 드랍뿐,팔지 않음,1400,Whisper of the Abyss,재료가 보스 드랍에서만 나옴,aquamirae:whisper_of_the_abyss
+Archers,궁수 조끼,가죽,농부 상인 1 G,구하기 쉬움,"장비 상인 1,300 G",240,Archer Tunic,,archers:archer_armor_chest
+Archers,궁수 부츠,가죽,농부 상인 1 G,구하기 쉬움,"장비 상인 3,350 G",195,Archer Boots,,archers:archer_armor_feet
+Archers,궁수 후드,가죽,농부 상인 1 G,구하기 쉬움,"장비 상인 3,350 G",165,Archer Hood,,archers:archer_armor_head
+Archers,궁수 바지,가죽,농부 상인 1 G,구하기 쉬움,"장비 상인 1,650 G",225,Archer Leggings,,archers:archer_armor_legs
+Archers,복합 장궁,뼈,식품 상인 5 G,구하기 쉬움,"장비 상인 2,850 G",465,Composite Longbow,,archers:composite_longbow
+Archers,다이아몬드 창,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 2,250 G",1561,Diamond Spear,,archers:diamond_spear
+Archers,부싯돌 창,부싯돌,장비 상인 10 G,구하기 쉬움,장비 상인 325 G,131,Flint Spear,,archers:flint_spear
+Archers,금 창,금 주괴,장비 상인 300 G,구하기 쉬움,장비 상인 120 G,32,Golden Spear,,archers:golden_spear
+Archers,무거운 쇠뇌,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 16,100 G",1561,Heavy Crossbow,,archers:heavy_crossbow
+Archers,철 창,철 주괴,장비 상인 150 G,구하기 쉬움,장비 상인 855 G,250,Iron Spear,,archers:iron_spear
+Archers,기계식 단궁,레드스톤 가루,장비 상인 40 G,구하기 쉬움,"장비 상인 2,950 G",1561,Mechanical Shortbow,,archers:mechanic_shortbow
+Archers,네더라이트 무거운 쇠뇌,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 45,850 G",2031,Netherite Heavy Crossbow,,archers:netherite_heavy_crossbow
+Archers,네더라이트 장궁,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 45,000 G",2031,Netherite Longbow,,archers:netherite_longbow
+Archers,네더라이트 레인저 튜닉,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 3,000 G",560,Netherite Ranger Tunic,,archers:netherite_ranger_armor_chest
+Archers,네더라이트 레인저 부츠,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 18,150 G",455,Netherite Ranger Boots,,archers:netherite_ranger_armor_feet
+Archers,네더라이트 레인저 후드,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 18,150 G",385,Netherite Ranger Hood,,archers:netherite_ranger_armor_head
+Archers,네더라이트 레인저 바지,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 5,050 G",525,Netherite Ranger Leggings,,archers:netherite_ranger_armor_legs
+Archers,네더라이트 빠른 쇠뇌,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 46,900 G",2031,Netherite Rapid Crossbow,,archers:netherite_rapid_crossbow
+Archers,네더라이트 단궁,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 44,500 G",2031,Netherite Shortbow,,archers:netherite_shortbow
+Archers,네더라이트 창,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 26,550 G",2031,Netherite Spear,,archers:netherite_spear
+Archers,레인저 조끼,토끼 가죽,농부 상인 20 G,구하기 쉬움,"장비 상인 2,200 G",400,Ranger Tunic,,archers:ranger_armor_chest
+Archers,레인저 부츠,토끼 가죽,농부 상인 20 G,구하기 쉬움,"장비 상인 16,100 G",325,Ranger Boots,,archers:ranger_armor_feet
+Archers,레인저 후드,토끼 가죽,농부 상인 20 G,구하기 쉬움,"장비 상인 16,100 G",275,Ranger Hood,,archers:ranger_armor_head
+Archers,레인저 바지,토끼 가죽,농부 상인 20 G,구하기 쉬움,"장비 상인 3,800 G",375,Ranger Leggings,,archers:ranger_armor_legs
+Archers,빠른 쇠뇌,레드스톤 가루,장비 상인 40 G,구하기 쉬움,"장비 상인 2,800 G",1561,Rapid Crossbow,,archers:rapid_crossbow
+Archers,왕의 장궁,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 15,850 G",1561,Royal Longbow,,archers:royal_longbow
+Archers,루비 무거운 쇠뇌,네더라이트 주괴,"장비 상인 13,200 G",대체 재료 지정됨,"장비 상인 73,000 G",4062,Ruby Heavy Crossbow,"원래 재료는 구할 수 없음 → RT Shop 이 지정한 재료: Fire Ruby (장비 상인 2,000 G)",archers:ruby_heavy_crossbow
+Archers,루비 빠른 쇠뇌,네더라이트 주괴,"장비 상인 13,200 G",대체 재료 지정됨,"장비 상인 72,000 G",4062,Ruby Rapid Crossbow,"원래 재료는 구할 수 없음 → RT Shop 이 지정한 재료: Fire Ruby (장비 상인 2,000 G)",archers:ruby_rapid_crossbow
+Archers,루비 창,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 50,000 G",2031,Ruby Spear,,archers:ruby_spear
+Armory RPGs,속죄의 로브,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 9,150 G",640,Absolution Vestment,,armory_rpgs:absolution_robe_chest
+Armory RPGs,속죄의 장화,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 26,200 G",520,Absolution Boots,,armory_rpgs:absolution_robe_feet
+Armory RPGs,속죄의 모자,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 26,200 G",440,Absolution Cowl,,armory_rpgs:absolution_robe_head
+Armory RPGs,속죄의 바지,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 15,250 G",600,Absolution Breeches,,armory_rpgs:absolution_robe_legs
+Armory RPGs,천상의 로브,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 10,050 G",640,Astral Robe,,armory_rpgs:astral_robe_chest
+Armory RPGs,천상의 장화,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 27,200 G",520,Astral Boots,,armory_rpgs:astral_robe_feet
+Armory RPGs,천상의 모자,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 27,200 G",440,Astral Hat,,armory_rpgs:astral_robe_head
+Armory RPGs,천상의 바지,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 17,550 G",600,Astral Breeches,,armory_rpgs:astral_robe_legs
+Armory RPGs,아바타의 로브,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 12,000 G",640,Avatar Vestment,,armory_rpgs:avatar_robe_chest
+Armory RPGs,아바타의 장화,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 29,100 G",520,Avatar Boots,,armory_rpgs:avatar_robe_feet
+Armory RPGs,아바타의 모자,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 29,100 G",440,Avatar Cowl,,armory_rpgs:avatar_robe_head
+Armory RPGs,아바타의 바지,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 22,950 G",600,Avatar Breeches,,armory_rpgs:avatar_robe_legs
+Armory RPGs,죽음의 망토 튜닉,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 5,800 G",640,Deathmantle Tunic,,armory_rpgs:deathmantle_armor_chest
+Armory RPGs,죽음의 망토 부츠,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 21,450 G",520,Deathmantle Boots,,armory_rpgs:deathmantle_armor_feet
+Armory RPGs,죽음의 망토 두건,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 21,450 G",440,Deathmantle Hood,,armory_rpgs:deathmantle_armor_head
+Armory RPGs,죽음의 망토 레깅스,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 15,050 G",600,Deathmantle Leggings,,armory_rpgs:deathmantle_armor_legs
+Armory RPGs,파괴자의 흉갑,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 25,700 G",640,Destroyer Chestplate,,armory_rpgs:destroyer_armor_chest
+Armory RPGs,파괴자의 부츠,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 22,150 G",520,Destroyer Boots,,armory_rpgs:destroyer_armor_feet
+Armory RPGs,파괴자의 투구,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 22,150 G",440,Destroyer Greathelm,,armory_rpgs:destroyer_armor_head
+Armory RPGs,파괴자의 각반,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 30,500 G",600,Destroyer Greaves,,armory_rpgs:destroyer_armor_legs
+Armory RPGs,빙하의 로브,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 9,200 G",640,Glacier Robe,,armory_rpgs:glacier_robe_chest
+Armory RPGs,빙하의 장화,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 26,250 G",520,Glacier Boots,,armory_rpgs:glacier_robe_feet
+Armory RPGs,빙하의 모자,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 26,250 G",440,Glacier Hat,,armory_rpgs:glacier_robe_head
+Armory RPGs,빙하의 바지,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 15,350 G",600,Glacier Breeches,,armory_rpgs:glacier_robe_legs
+Armory RPGs,심판자의 흉갑,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 23,050 G",640,Justicar Chestplate,,armory_rpgs:justicar_armor_chest
+Armory RPGs,심판자의 부츠,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 21,150 G",520,Justicar Boots,,armory_rpgs:justicar_armor_feet
+Armory RPGs,심판자의 투구,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 21,150 G",440,Justicar Faceguard,,armory_rpgs:justicar_armor_head
+Armory RPGs,심판자의 각반,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 28,050 G",600,Justicar Legguards,,armory_rpgs:justicar_armor_legs
+Armory RPGs,광명의 흉갑,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 28,300 G",640,Lightbringer Chestplate,,armory_rpgs:lightbringer_armor_chest
+Armory RPGs,광명의 부츠,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 23,000 G",520,Lightbringer Boots,,armory_rpgs:lightbringer_armor_feet
+Armory RPGs,광명의 투구,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 23,000 G",440,Lightbringer Crown,,armory_rpgs:lightbringer_armor_head
+Armory RPGs,광명의 각반,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 31,300 G",600,Lightbringer Legguards,,armory_rpgs:lightbringer_armor_legs
+Armory RPGs,맹공의 흉갑,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 23,250 G",640,Onslaught Chestplate,,armory_rpgs:onslaught_armor_chest
+Armory RPGs,맹공의 부츠,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 21,200 G",520,Onslaught Boots,,armory_rpgs:onslaught_armor_feet
+Armory RPGs,맹공의 투구,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 21,200 G",440,Onslaught Greathelm,,armory_rpgs:onslaught_armor_head
+Armory RPGs,맹공의 각반,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 28,450 G",600,Onslaught Greaves,,armory_rpgs:onslaught_armor_legs
+Armory RPGs,균열 잠행자의 튜닉,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 5,300 G",640,Riftstalker Tunic,,armory_rpgs:riftstalker_armor_chest
+Armory RPGs,균열 잠행자의 부츠,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 20,600 G",520,Riftstalker Boots,,armory_rpgs:riftstalker_armor_feet
+Armory RPGs,균열 잠행자의 후드,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 20,600 G",440,Riftstalker Hood,,armory_rpgs:riftstalker_armor_head
+Armory RPGs,균열 잠행자의 레깅스,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 13,250 G",600,Riftstalker Leggings,,armory_rpgs:riftstalker_armor_legs
+Armory RPGs,서리결의 로브,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 9,150 G",640,Rimeweave Robe,,armory_rpgs:rimeweave_robe_chest
+Armory RPGs,서리결의 장화,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 26,200 G",520,Rimeweave Boots,,armory_rpgs:rimeweave_robe_feet
+Armory RPGs,서리결의 모자,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 26,200 G",440,Rimeweave Hat,,armory_rpgs:rimeweave_robe_head
+Armory RPGs,서리결의 바지,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 15,250 G",600,Rimeweave Breeches,,armory_rpgs:rimeweave_robe_legs
+Armory RPGs,진홍색 로브,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 9,150 G",640,Scarlet Robe,,armory_rpgs:scarlet_robe_chest
+Armory RPGs,진홍색 장화,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 26,200 G",520,Scarlet Boots,,armory_rpgs:scarlet_robe_feet
+Armory RPGs,진홍색 모자,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 26,200 G",440,Scarlet Hat,,armory_rpgs:scarlet_robe_head
+Armory RPGs,진홍색 바지,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 15,250 G",600,Scarlet Breeches,,armory_rpgs:scarlet_robe_legs
+Armory RPGs,학살자의 튜닉,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 5,800 G",640,Slayer Tunic,,armory_rpgs:slayer_armor_chest
+Armory RPGs,학살자의 부츠,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 21,450 G",520,Slayer Boots,,armory_rpgs:slayer_armor_feet
+Armory RPGs,학살자의 후드,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 21,450 G",440,Slayer Hood,,armory_rpgs:slayer_armor_head
+Armory RPGs,학살자의 레깅스,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 15,050 G",600,Slayer Leggings,,armory_rpgs:slayer_armor_legs
+Armory RPGs,그을린 로브,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 10,050 G",640,Smouldering Robe,,armory_rpgs:smouldering_robe_chest
+Armory RPGs,그을린 장화,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 27,200 G",520,Smouldering Boots,,armory_rpgs:smouldering_robe_feet
+Armory RPGs,그을린 모자,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 27,200 G",440,Smouldering Hat,,armory_rpgs:smouldering_robe_head
+Armory RPGs,그을린 바지,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 17,550 G",600,Smouldering Breeches,,armory_rpgs:smouldering_robe_legs
+Armory RPGs,추적자의 튜닉,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 5,150 G",640,Strider Tunic,,armory_rpgs:strider_armor_chest
+Armory RPGs,추적자의 부츠,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 20,250 G",520,Strider Boots,,armory_rpgs:strider_armor_feet
+Armory RPGs,추적자의 후드,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 20,250 G",440,Strider Hood,,armory_rpgs:strider_armor_head
+Armory RPGs,추적자의 레깅스,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 12,550 G",600,Strider Leggings,,armory_rpgs:strider_armor_legs
+Armory RPGs,폭풍의 로브,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 9,200 G",640,Tempest Robe,,armory_rpgs:tempest_robe_chest
+Armory RPGs,폭풍의 장화,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 26,250 G",520,Tempest Boots,,armory_rpgs:tempest_robe_feet
+Armory RPGs,폭풍의 모자,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 26,250 G",440,Tempest Hat,,armory_rpgs:tempest_robe_head
+Armory RPGs,폭풍의 바지,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 15,350 G",600,Tempest Breeches,,armory_rpgs:tempest_robe_legs
+Arsenal,대격변의 칼날,마그마 블록,채굴 (네더),구하기 쉬움,"장비 상인 180,000 G",2031,Cataclysm's Edge,,arsenal:unique_claymore_1
+Arsenal,용사의 대검,철 블록,철 주괴 9개로 조합,구하기 쉬움,"장비 상인 180,000 G",2031,Champion's Greatsword,,arsenal:unique_claymore_2
+Arsenal,"영혼 분쇄자, 아폴리온",금 블록,금 주괴 9개로 조합,구하기 쉬움,"장비 상인 180,000 G",2031,"Apolyon, the Soul-Render",,arsenal:unique_claymore_sw
+Arsenal,서리 송곳니,프리즈머린,프리즈머린 조각 4개로 조합,구하기 쉬움,"장비 상인 150,000 G",2031,Frost Fang,,arsenal:unique_dagger_1
+Arsenal,악마의 단검,네더라이트 파편,"장비 상인 3,000 G",구하기 쉬움,"장비 상인 150,000 G",2031,Demonic Shiv,,arsenal:unique_dagger_2
+Arsenal,대재앙의 핵심,금 블록,금 주괴 9개로 조합,구하기 쉬움,"장비 상인 150,000 G",2031,Crux of the Apocalypse,,arsenal:unique_dagger_sw
+Arsenal,양날 도끼 도살자,네더라이트 파편,"장비 상인 3,000 G",구하기 쉬움,"장비 상인 190,000 G",2031,Dual-blade Butcher,,arsenal:unique_double_axe_1
+Arsenal,아케이나이트 낫,철 블록,철 주괴 9개로 조합,구하기 쉬움,"장비 상인 190,000 G",2031,Arcanite Reaper,,arsenal:unique_double_axe_2
+Arsenal,태양혈족 전쟁 도끼,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 190,000 G",2031,Sunreaver War Axe,,arsenal:unique_double_axe_sw
+Arsenal,지옥의 복수자,네더라이트 파편,"장비 상인 3,000 G",구하기 쉬움,"장비 상인 190,000 G",2031,Hellreaver,,arsenal:unique_glaive_1
+Arsenal,수정벼림 글레이브,자수정 블록,자수정 조각 4개로 조합,구하기 쉬움,"장비 상인 190,000 G",2031,Crystalforge Glaive,,arsenal:unique_glaive_2
+Arsenal,전율하는 지옥 등뼈,금 블록,금 주괴 9개로 조합,구하기 쉬움,"장비 상인 190,000 G",2031,Shivering Felspine,,arsenal:unique_glaive_sw
+Arsenal,운명의 망치,자수정 블록,자수정 조각 4개로 조합,구하기 쉬움,"장비 상인 170,000 G",2031,Hammer of Destiny,,arsenal:unique_hammer_1
+Arsenal,검은손,네더라이트 파편,"장비 상인 3,000 G",구하기 쉬움,"장비 상인 170,000 G",2031,Blackhand,,arsenal:unique_hammer_2
+Arsenal,성결의 망치,금 블록,금 주괴 9개로 조합,구하기 쉬움,"장비 상인 170,000 G",2031,Hammer of Sanctification,,arsenal:unique_hammer_sw
+Arsenal,불사조의 무거운 쇠뇌,네더라이트 파편,"장비 상인 3,000 G",구하기 쉬움,"장비 상인 200,000 G",4062,Heavy Crossbow of the Phoenix,,arsenal:unique_heavy_crossbow_1
+Arsenal,네크로폴리스 발리스타,뼈 블록,뼛가루 9개로 조합,구하기 쉬움,"장비 상인 200,000 G",4062,Necropolis Ballista,,arsenal:unique_heavy_crossbow_2
+Arsenal,무자비한 일격의 쇠뇌,금 블록,금 주괴 9개로 조합,구하기 쉬움,"장비 상인 200,000 G",4062,Crossbow of Relentless Strikes,,arsenal:unique_heavy_crossbow_sw
+Arsenal,태양불꽃 매의 활,금 블록,금 주괴 9개로 조합,구하기 쉬움,"장비 상인 200,000 G",4062,Sunfury Hawk-Bow,,arsenal:unique_longbow_1
+Arsenal,배반자의 검은 활,네더라이트 파편,"장비 상인 3,000 G",구하기 쉬움,"장비 상인 200,000 G",4062,Black Bow of the Betrayer,,arsenal:unique_longbow_2
+Arsenal,쿠엘탈라스의 황금 활,금 블록,금 주괴 9개로 조합,구하기 쉬움,"장비 상인 200,000 G",4062,Golden Bow of Quel'Thalas,,arsenal:unique_longbow_sw
+Arsenal,용 비늘 장검,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 190,000 G",2031,Dragonscale-Encrusted Longblade,,arsenal:unique_longsword_sw
+Arsenal,뼈 분쇄기,네더라이트 파편,"장비 상인 3,000 G",구하기 쉬움,"장비 상인 190,000 G",2031,Bonecracker,,arsenal:unique_mace_1
+Arsenal,폭풍 전령,철 블록,철 주괴 9개로 조합,구하기 쉬움,"장비 상인 190,000 G",2031,Stormherald,,arsenal:unique_mace_2
+Arsenal,대현자의 홀,금 블록,금 주괴 9개로 조합,구하기 쉬움,"장비 상인 190,000 G",2031,Archon's Scepter,,arsenal:unique_mace_sw
+Arsenal,아지노스의 방벽,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,"장비 상인 120,000 G",4032,Bulwark of Azzinoth,,arsenal:unique_shield_1
+Arsenal,빛의 요새,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,"장비 상인 120,000 G",4032,Bastion of Light,,arsenal:unique_shield_2
+Arsenal,검 파괴자의 방벽,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,"장비 상인 120,000 G",4032,Sword Breaker's Bulwark,,arsenal:unique_shield_sw
+Arsenal,맹독 낫,네더라이트 파편,"장비 상인 3,000 G",구하기 쉬움,"장비 상인 170,000 G",2031,Toxic Sickle,,arsenal:unique_sickle_1
+Arsenal,지옥 수확자,마그마 블록,채굴 (네더),구하기 쉬움,"장비 상인 170,000 G",2031,Infernal Harvester,,arsenal:unique_sickle_2
+Arsenal,탈라시안 낫,금 블록,금 주괴 9개로 조합,구하기 쉬움,"장비 상인 170,000 G",2031,Thalassian Sickle,,arsenal:unique_sickle_sw
+Arsenal,음파 창,네더라이트 파편,"장비 상인 3,000 G",구하기 쉬움,"장비 상인 150,000 G",2031,Sonic Spear,,arsenal:unique_spear_1
+Arsenal,파멸자의 창,금 블록,금 주괴 9개로 조합,구하기 쉬움,"장비 상인 150,000 G",2031,Spear of the Damned,,arsenal:unique_spear_2
+Arsenal,솟구치는 복수심,금 블록,금 주괴 9개로 조합,구하기 쉬움,"장비 상인 150,000 G",2031,Mounting Vengeance,,arsenal:unique_spear_sw
+Arsenal,연결 열쇠,자수정 블록,자수정 조각 4개로 조합,구하기 쉬움,"장비 상인 120,000 G",2031,Nexus Key,,arsenal:unique_staff_damage_1
+Arsenal,안토니다스의 집중의 스태프,금 블록,금 주괴 9개로 조합,구하기 쉬움,"장비 상인 120,000 G",2031,Antonidas's Staff of Rapt Concentration,,arsenal:unique_staff_damage_2
+Arsenal,역린의 스태프,네더라이트 파편,"장비 상인 3,000 G",구하기 쉬움,"장비 상인 120,000 G",2031,Draconic Battle Staff,,arsenal:unique_staff_damage_3
+Arsenal,가고일의 이빨,네더라이트 파편,"장비 상인 3,000 G",구하기 쉬움,"장비 상인 120,000 G",2031,Gargoyle's Bite,,arsenal:unique_staff_damage_4
+Arsenal,마법 군주의 지팡이,자수정 블록,자수정 조각 4개로 조합,구하기 쉬움,"장비 상인 120,000 G",2031,Mage Lord Cane,,arsenal:unique_staff_damage_5
+Arsenal,끝없는 겨울,네더라이트 파편,"장비 상인 3,000 G",구하기 쉬움,"장비 상인 120,000 G",2031,Endless Winter,,arsenal:unique_staff_damage_6
+Arsenal,물의 대마법사 스태프,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 120,000 G",2031,Grand Magister's Staff of Torrents,,arsenal:unique_staff_damage_sw
+Arsenal,수정 생명의 스태프,자수정 블록,자수정 조각 4개로 조합,구하기 쉬움,"장비 상인 120,000 G",2031,Crystalline Life-Staff,,arsenal:unique_staff_heal_1
+Arsenal,완벽한 회복의 스태프,철 블록,철 주괴 9개로 조합,구하기 쉬움,"장비 상인 120,000 G",2031,Staff of Immaculate Recovery,,arsenal:unique_staff_heal_2
+Arsenal,신도레이의 황금 스태프,금 블록,금 주괴 9개로 조합,구하기 쉬움,"장비 상인 120,000 G",2031,Golden Staff of the Sin'dorei,,arsenal:unique_staff_heal_sw
+BetterNether (막힌 모드),신시내사이트 도끼,신시내사이트 주괴,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,512,Cincinnasite Axe,수리 재료를 구할 수 없음,betternether:cincinnasite_axe
+BetterNether (막힌 모드),신시내사이트-다이아몬드 도끼,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,팔지 않음,2061,Cincinnasite-Diamond Axe,,betternether:cincinnasite_axe_diamond
+BetterNether (막힌 모드),신시내사이트 부츠,신시내사이트 주괴,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,156,Cincinnasite Boots,수리 재료를 구할 수 없음,betternether:cincinnasite_boots
+BetterNether (막힌 모드),신시내사이트 흉갑,신시내사이트 주괴,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,192,Cincinnasite Chestplate,수리 재료를 구할 수 없음,betternether:cincinnasite_chestplate
+BetterNether (막힌 모드),신시내사이트 투구,신시내사이트 주괴,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,132,Cincinnasite Helmet,수리 재료를 구할 수 없음,betternether:cincinnasite_helmet
+BetterNether (막힌 모드),신시내사이트 괭이,신시내사이트 주괴,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,512,Cincinnasite Hoe,수리 재료를 구할 수 없음,betternether:cincinnasite_hoe
+BetterNether (막힌 모드),신시내사이트-다이아몬드 괭이,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,팔지 않음,2061,Cincinnasite-Diamond Hoe,,betternether:cincinnasite_hoe_diamond
+BetterNether (막힌 모드),Cincinnasite Knife,신시내사이트 주괴,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,512,Cincinnasite Knife,수리 재료를 구할 수 없음,betternether:cincinnasite_knife
+BetterNether (막힌 모드),신시내사이트 레깅스,신시내사이트 주괴,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,180,Cincinnasite Leggings,수리 재료를 구할 수 없음,betternether:cincinnasite_leggings
+BetterNether (막힌 모드),신시내사이트 곡괭이,신시내사이트 주괴,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,512,Cincinnasite Pickaxe,수리 재료를 구할 수 없음,betternether:cincinnasite_pickaxe
+BetterNether (막힌 모드),신시내사이트-다이아몬드 곡괭이,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,팔지 않음,2061,Cincinnasite-Diamond Pickaxe,,betternether:cincinnasite_pickaxe_diamond
+BetterNether (막힌 모드),신시내사이트 가위,,,재료 없음,팔지 않음,384,Cincinnasite Shears,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,betternether:cincinnasite_shears
+BetterNether (막힌 모드),신시내사이트 삽,신시내사이트 주괴,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,512,Cincinnasite Shovel,수리 재료를 구할 수 없음,betternether:cincinnasite_shovel
+BetterNether (막힌 모드),신시내사이트-다이아몬드 삽,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,팔지 않음,2061,Cincinnasite-Diamond Shovel,,betternether:cincinnasite_shovel_diamond
+BetterNether (막힌 모드),신시내사이트 검,신시내사이트 주괴,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,512,Cincinnasite Sword,수리 재료를 구할 수 없음,betternether:cincinnasite_sword
+BetterNether (막힌 모드),신시내사이트-다이아몬드 검,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,팔지 않음,2061,Cincinnasite-Diamond Sword,,betternether:cincinnasite_sword_diamond
+BetterNether (막힌 모드),Fireruby Axe,스컬크 촉매,야생 상자 · 보스 드랍,구하기 쉬움,팔지 않음,2861,Fireruby Axe,,betternether:flaming_ruby_axe
+BetterNether (막힌 모드),Fireruby Boots,스컬크 촉매,야생 상자 · 보스 드랍,구하기 쉬움,팔지 않음,390,Fireruby Boots,,betternether:flaming_ruby_boots
+BetterNether (막힌 모드),Fireruby Chestplate,스컬크 촉매,야생 상자 · 보스 드랍,구하기 쉬움,팔지 않음,480,Fireruby Chestplate,,betternether:flaming_ruby_chestplate
+BetterNether (막힌 모드),Fireruby Helmet,스컬크 촉매,야생 상자 · 보스 드랍,구하기 쉬움,팔지 않음,330,Fireruby Helmet,,betternether:flaming_ruby_helmet
+BetterNether (막힌 모드),Fireruby Hoe,스컬크 촉매,야생 상자 · 보스 드랍,구하기 쉬움,팔지 않음,2861,Fireruby Hoe,,betternether:flaming_ruby_hoe
+BetterNether (막힌 모드),Flaming Ruby Knife,스컬크 촉매,야생 상자 · 보스 드랍,구하기 쉬움,팔지 않음,2861,Flaming Ruby Knife,,betternether:flaming_ruby_knife
+BetterNether (막힌 모드),Fireruby Leggings,스컬크 촉매,야생 상자 · 보스 드랍,구하기 쉬움,팔지 않음,450,Fireruby Leggings,,betternether:flaming_ruby_leggings
+BetterNether (막힌 모드),Fireruby Pickaxe,스컬크 촉매,야생 상자 · 보스 드랍,구하기 쉬움,팔지 않음,2861,Fireruby Pickaxe,,betternether:flaming_ruby_pickaxe
+BetterNether (막힌 모드),Fireruby Shovel,스컬크 촉매,야생 상자 · 보스 드랍,구하기 쉬움,팔지 않음,2861,Fireruby Shovel,,betternether:flaming_ruby_shovel
+BetterNether (막힌 모드),Fireruby Sword,스컬크 촉매,야생 상자 · 보스 드랍,구하기 쉬움,팔지 않음,2861,Fireruby Sword,,betternether:flaming_ruby_sword
+BetterNether (막힌 모드),네더 루비 도끼,네더 루비,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,2561,Nether Ruby Axe,수리 재료를 구할 수 없음,betternether:nether_ruby_axe
+BetterNether (막힌 모드),네더 루비 부츠,네더 루비,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,234,Nether Ruby Boots,수리 재료를 구할 수 없음,betternether:nether_ruby_boots
+BetterNether (막힌 모드),네더 루비 흉갑,네더 루비,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,288,Nether Ruby Chestplate,수리 재료를 구할 수 없음,betternether:nether_ruby_chestplate
+BetterNether (막힌 모드),네더 루비 투구,네더 루비,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,198,Nether Ruby Helmet,수리 재료를 구할 수 없음,betternether:nether_ruby_helmet
+BetterNether (막힌 모드),네더 루비 괭이,네더 루비,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,2561,Nether Ruby Hoe,수리 재료를 구할 수 없음,betternether:nether_ruby_hoe
+BetterNether (막힌 모드),Nether Ruby Knife,네더 루비,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,2561,Nether Ruby Knife,수리 재료를 구할 수 없음,betternether:nether_ruby_knife
+BetterNether (막힌 모드),네더 루비 레깅스,네더 루비,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,270,Nether Ruby Leggings,수리 재료를 구할 수 없음,betternether:nether_ruby_leggings
+BetterNether (막힌 모드),네더 루비 곡괭이,네더 루비,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,2561,Nether Ruby Pickaxe,수리 재료를 구할 수 없음,betternether:nether_ruby_pickaxe
+BetterNether (막힌 모드),네더 루비 삽,네더 루비,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,2561,Nether Ruby Shovel,수리 재료를 구할 수 없음,betternether:nether_ruby_shovel
+BetterNether (막힌 모드),네더 루비 검,네더 루비,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,2561,Nether Ruby Sword,수리 재료를 구할 수 없음,betternether:nether_ruby_sword
+Block Factory's Bosses,Dagger,철 주괴,장비 상인 150 G,구하기 쉬움,팔지 않음,200,Dagger,,block_factorys_bosses:dagger
+Block Factory's Bosses,Dragon Bones Boots,Dragon Bone,보스 드랍,보스 드랍뿐,팔지 않음,455,Dragon Bones Boots,재료가 보스 드랍에서만 나옴,block_factorys_bosses:dragon_bones_boots
+Block Factory's Bosses,Dragon Bones Chestplate,Dragon Bone,보스 드랍,보스 드랍뿐,팔지 않음,560,Dragon Bones Chestplate,재료가 보스 드랍에서만 나옴,block_factorys_bosses:dragon_bones_chestplate
+Block Factory's Bosses,Dragon Bones Leggings,Dragon Bone,보스 드랍,보스 드랍뿐,팔지 않음,525,Dragon Bones Leggings,재료가 보스 드랍에서만 나옴,block_factorys_bosses:dragon_bones_leggings
+Block Factory's Bosses,Dragon Guard Shield,네더라이트 파편 / Dragon Bone,"장비 상인 3,000 G / 보스 드랍",구하기 쉬움,팔지 않음,750,Dragon Guard Shield,,block_factorys_bosses:dragon_guard_shield
+Block Factory's Bosses,Enhanced Shield,,,재료 없음,팔지 않음,450,Enhanced Shield,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,block_factorys_bosses:enhanced_shield
+Block Factory's Bosses,Skor Gauntlet,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,팔지 않음,1200,Skor Gauntlet,,block_factorys_bosses:ice_gauntlet
+Block Factory's Bosses,Knight Boots,철 주괴,장비 상인 150 G,구하기 쉬움,팔지 않음,390,Knight Boots,,block_factorys_bosses:knight_boots
+Block Factory's Bosses,Knight Chestplate,철 주괴,장비 상인 150 G,구하기 쉬움,팔지 않음,480,Knight Chestplate,,block_factorys_bosses:knight_chestplate
+Block Factory's Bosses,Knight Helmet,철 주괴,장비 상인 150 G,구하기 쉬움,팔지 않음,330,Knight Helmet,,block_factorys_bosses:knight_helmet
+Block Factory's Bosses,Knight Leggings,철 주괴,장비 상인 150 G,구하기 쉬움,팔지 않음,450,Knight Leggings,,block_factorys_bosses:knight_leggings
+Block Factory's Bosses,Helvar's Sword,철 주괴,장비 상인 150 G,구하기 쉬움,팔지 않음,1480,Helvar's Sword,,block_factorys_bosses:knight_sword
+Block Factory's Bosses,Kraken Trident,,,재료 없음,팔지 않음,2500,Kraken Trident,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,block_factorys_bosses:kraken_trident
+Block Factory's Bosses,Large Sword,철 주괴,장비 상인 150 G,구하기 쉬움,팔지 않음,400,Large Sword,,block_factorys_bosses:large_sword
+Block Factory's Bosses,Pirate Saber,철 주괴,장비 상인 150 G,구하기 쉬움,팔지 않음,2000,Pirate Saber,,block_factorys_bosses:pirate_saber
+Block Factory's Bosses,Sirok Gauntlet,,,재료 없음,팔지 않음,1000,Sirok Gauntlet,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,block_factorys_bosses:sandworm_gauntlet
+Block Factory's Bosses,Undying Tentacle,,,재료 없음,팔지 않음,1000,Undying Tentacle,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,block_factorys_bosses:undying_tentacle
+Block Factory's Bosses,Warrior Sword,철 주괴,장비 상인 150 G,구하기 쉬움,팔지 않음,300,Warrior Sword,,block_factorys_bosses:warrior_sword
+Bosses of Mass Destruction,Earthdive Spear,,,재료 없음,팔지 않음,250,Earthdive Spear,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,bosses_of_mass_destruction:earthdive_spear
+Create (막힌 모드),골판지 부츠,골판지,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,52,Cardboard Boots,수리 재료를 구할 수 없음,create:cardboard_boots
+Create (막힌 모드),골판지 흉갑,골판지,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,64,Cardboard Chestplate,수리 재료를 구할 수 없음,create:cardboard_chestplate
+Create (막힌 모드),골판지 투구,골판지,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,44,Cardboard Helmet,수리 재료를 구할 수 없음,create:cardboard_helmet
+Create (막힌 모드),골판지 레깅스,골판지,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,60,Cardboard Leggings,수리 재료를 구할 수 없음,create:cardboard_leggings
+Create (막힌 모드),구리 다이빙 부츠,구리 주괴,장비 상인 30 G,구하기 쉬움,팔지 않음,91,Copper Diving Boots,,create:copper_diving_boots
+Create (막힌 모드),구리 다이빙 헬멧,구리 주괴,장비 상인 30 G,구하기 쉬움,팔지 않음,77,Copper Diving Helmet,,create:copper_diving_helmet
+Create (막힌 모드),외장형 연장 팔,,,재료 없음,팔지 않음,200,Extendo Grip,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,create:extendo_grip
+Create (막힌 모드),네더라이트 다이빙 부츠,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,팔지 않음,481,Netherite Diving Boots,,create:netherite_diving_boots
+Create (막힌 모드),네더라이트 다이빙 헬멧,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,팔지 않음,407,Netherite Diving Helmet,,create:netherite_diving_helmet
+Create (막힌 모드),감자포,,,재료 없음,팔지 않음,100,Potato Cannon,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,create:potato_cannon
+Create (막힌 모드),붉은 사포,,,재료 없음,팔지 않음,8,Red Sand Paper,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,create:red_sand_paper
+Create (막힌 모드),사포,,,재료 없음,팔지 않음,8,Sand Paper,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,create:sand_paper
+Create (막힌 모드),강력 접착제,,,재료 없음,팔지 않음,99,Super Glue,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,create:super_glue
+Critters and Companions,Acorn Hat,Acorn,상점·드랍 목록에 없음 (조합·채굴 등은 미확인),미확인,"장비 상인 23,400 G",55,Acorn Hat,재료를 구하는 길 미확인,crittersandcompanions:acorn_hat
+Critters and Companions,Grappling Hook,Silk,상점·드랍 목록에 없음 (조합·채굴 등은 미확인),미확인,팔지 않음,256,Grappling Hook,재료를 구하는 길 미확인,crittersandcompanions:grappling_hook
+EF Weapon Extended,Diamond Knuckles,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 2,800 G",1561,Diamond Knuckles,,ef_weapon_extended:diamond_knuckles
+EF Weapon Extended,Gold Knuckles,금 주괴,장비 상인 300 G,구하기 쉬움,장비 상인 100 G,64,Gold Knuckles,,ef_weapon_extended:gold_knuckles
+EF Weapon Extended,Iron Knuckles,철 주괴,장비 상인 150 G,구하기 쉬움,장비 상인 485 G,251,Iron Knuckles,,ef_weapon_extended:iron_knuckles
+EF Weapon Extended,Netherite Knuckles,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 46,900 G",2031,Netherite Knuckles,,ef_weapon_extended:netherite_knuckles
+Epic Fight,목검,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,장비 상인 215 G,59,Bokken,,epicfight:bokken
+Epic Fight,다이아몬드 단검,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 2,002 G",1561,Diamond Dagger,,epicfight:diamond_dagger
+Epic Fight,다이아몬드 대검,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 42,500 G",1561,Diamond Greatsword,,epicfight:diamond_greatsword
+Epic Fight,다이아몬드 장검,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 12,000 G",1561,Diamond Longsword,,epicfight:diamond_longsword
+Epic Fight,다이아몬드 창,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 4,006 G",1561,Diamond Spear,,epicfight:diamond_spear
+Epic Fight,다이아몬드 태도,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 12,000 G",1561,Diamond Tachi,,epicfight:diamond_tachi
+Epic Fight,글러브,철 주괴,장비 상인 150 G,구하기 쉬움,장비 상인 100 G,255,Glove,,epicfight:glove
+Epic Fight,금 단검,금 주괴,장비 상인 300 G,구하기 쉬움,장비 상인 602 G,32,Golden Dagger,,epicfight:golden_dagger
+Epic Fight,금 대검,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 3,604 G",32,Golden Greatsword,,epicfight:golden_greatsword
+Epic Fight,금 장검,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 1,310 G",32,Golden Longsword,,epicfight:golden_longsword
+Epic Fight,금 창,금 주괴,장비 상인 300 G,구하기 쉬움,장비 상인 114 G,32,Golden Spear,,epicfight:golden_spear
+Epic Fight,금 태도,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 1,310 G",32,Golden Tachi,,epicfight:golden_tachi
+Epic Fight,철 단검,철 주괴,장비 상인 150 G,구하기 쉬움,장비 상인 302 G,250,Iron Dagger,,epicfight:iron_dagger
+Epic Fight,철 대검,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 8,500 G",250,Iron Greatsword,,epicfight:iron_greatsword
+Epic Fight,철 장검,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 1,202 G",250,Iron Longsword,,epicfight:iron_longsword
+Epic Fight,철 창,철 주괴,장비 상인 150 G,구하기 쉬움,장비 상인 606 G,250,Iron Spear,,epicfight:iron_spear
+Epic Fight,철 태도,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 1,202 G",250,Iron Tachi,,epicfight:iron_tachi
+Epic Fight,네더라이트 단검,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 106,000 G",2031,Netherite Dagger,,epicfight:netherite_dagger
+Epic Fight,네더라이트 대검,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 180,650 G",2031,Netherite Greatsword,,epicfight:netherite_greatsword
+Epic Fight,네더라이트 장검,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 121,000 G",2031,Netherite Longsword,,epicfight:netherite_longsword
+Epic Fight,네더라이트 창,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 111,000 G",2031,Netherite Spear,,epicfight:netherite_spear
+Epic Fight,네더라이트 태도,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 121,000 G",2031,Netherite Tachi,,epicfight:netherite_tachi
+Epic Fight,돌 단검,심층암 조약돌 / 조약돌 / 흑암,채굴 / 잡화 상인 1 G / 채굴 (네더),구하기 쉬움,장비 상인 60 G,131,Stone Dagger,,epicfight:stone_dagger
+Epic Fight,돌 대검,심층암 조약돌 / 조약돌 / 흑암,채굴 / 잡화 상인 1 G / 채굴 (네더),구하기 쉬움,"장비 상인 4,400 G",131,Stone Greatsword,,epicfight:stone_greatsword
+Epic Fight,Stone Longsword,심층암 조약돌 / 조약돌 / 흑암,채굴 / 잡화 상인 1 G / 채굴 (네더),구하기 쉬움,장비 상인 300 G,131,Stone Longsword,,epicfight:stone_longsword
+Epic Fight,돌 창,심층암 조약돌 / 조약돌 / 흑암,채굴 / 잡화 상인 1 G / 채굴 (네더),구하기 쉬움,장비 상인 190 G,131,Stone Spear,,epicfight:stone_spear
+Epic Fight,Stone Tachi,심층암 조약돌 / 조약돌 / 흑암,채굴 / 잡화 상인 1 G / 채굴 (네더),구하기 쉬움,장비 상인 300 G,131,Stone Tachi,,epicfight:stone_tachi
+Epic Fight,스트레이 모자,실,낚시 상인 1 G,구하기 쉬움,장비 상인 265 G,44,Stray Hat,,epicfight:stray_hat
+Epic Fight,스트레이 바지,실,낚시 상인 1 G,구하기 쉬움,장비 상인 530 G,60,Stray Pants,,epicfight:stray_pants
+Epic Fight,스트레이 로브,실,낚시 상인 1 G,구하기 쉬움,장비 상인 800 G,64,Stray Robe,,epicfight:stray_robe
+Epic Fight,우치가타나,,,재료 없음,"장비 상인 42,150 G",1625,Uchigatana,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,epicfight:uchigatana
+Epic Fight,Wooden Dagger,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,장비 상인 30 G,59,Wooden Dagger,,epicfight:wooden_dagger
+Epic Fight,Wooden Greatsword,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,장비 상인 750 G,59,Wooden Greatsword,,epicfight:wooden_greatsword
+Epic Fight,Wooden Longsword,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,장비 상인 100 G,59,Wooden Longsword,,epicfight:wooden_longsword
+Epic Fight,Wooden Spear,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,장비 상인 55 G,59,Wooden Spear,,epicfight:wooden_spear
+Epic Fight,Wooden Tachi,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,장비 상인 100 G,59,Wooden Tachi,,epicfight:wooden_tachi
+Epic Fight X,item.epicfightx.great_tachi,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 60,000 G",1561,item.epicfightx.great_tachi,,epicfightx:great_tachi
+Epic Fight X,item.epicfightx.yoto,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 60,000 G",1561,item.epicfightx.yoto,,epicfightx:yoto
+Farm & Charm,퇴비,,,재료 없음,팔지 않음,10,Compost,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,farm_and_charm:compost
+Farm & Charm,멜빵바지,가죽,농부 상인 1 G,구하기 쉬움,장비 상인 530 G,75,Dungarees,,farm_and_charm:dungarees
+Farm & Charm,쇠스랑,철 주괴,장비 상인 150 G,구하기 쉬움,농부 상인 450 G,250,Pitchfork,,farm_and_charm:pitchfork
+Farmer's Delight,다이아몬드 식칼,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 2,002 G",1561,Diamond Knife,,farmersdelight:diamond_knife
+Farmer's Delight,부싯돌 식칼,부싯돌,장비 상인 10 G,구하기 쉬움,장비 상인 22 G,131,Flint Knife,,farmersdelight:flint_knife
+Farmer's Delight,금 식칼,금 주괴,장비 상인 300 G,구하기 쉬움,장비 상인 602 G,32,Golden Knife,,farmersdelight:golden_knife
+Farmer's Delight,철 식칼,철 주괴,장비 상인 150 G,구하기 쉬움,장비 상인 302 G,250,Iron Knife,,farmersdelight:iron_knife
+Farmer's Delight,네더라이트 식칼,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 42,402 G",2031,Netherite Knife,,farmersdelight:netherite_knife
+Farmer's Delight,프라이팬,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 1,201 G",250,Skillet,,farmersdelight:skillet
+FD Bosses,Crystal Of Sin,,,재료 없음,팔지 않음,450,Crystal Of Sin,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,fdbosses:geburah_explosive_crystal
+Invincible,item.invincible.custom_combo_demo,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,팔지 않음,59,item.invincible.custom_combo_demo,,invincible:custom_combo_demo
+Invincible,item.invincible.custom_skill_demo,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,팔지 않음,59,item.invincible.custom_skill_demo,,invincible:custom_skill_demo
+Invincible,item.invincible.debug,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,팔지 않음,59,item.invincible.debug,,invincible:debug
+Iron's Spells 'n Spellbooks,자수정 레이피어,자수정 조각,장비 상인 6 G,구하기 쉬움,"장비 상인 150,000 G",2031,Amethyst Rapier,,irons_spellbooks:amethyst_rapier
+Iron's Spells 'n Spellbooks,고대 소환사의 신발,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 21,700 G",494,Archevoker Boots,재료가 보스 드랍에서만 나옴,irons_spellbooks:archevoker_boots
+Iron's Spells 'n Spellbooks,고대 소환사의 코트,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 24,550 G",608,Archevoker Coat,재료가 보스 드랍에서만 나옴,irons_spellbooks:archevoker_chestplate
+Iron's Spells 'n Spellbooks,고대 소환사의 모자,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 21,700 G",418,Archevoker Hat,재료가 보스 드랍에서만 나옴,irons_spellbooks:archevoker_helmet
+Iron's Spells 'n Spellbooks,고대 소환사의 바지,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 30,100 G",570,Archevoker Leggings,재료가 보스 드랍에서만 나옴,irons_spellbooks:archevoker_leggings
+Iron's Spells 'n Spellbooks,자동 장전 석궁,,,재료 없음,장비 상인 975 G,465,Autoloader Crossbow,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,irons_spellbooks:autoloader_crossbow
+Iron's Spells 'n Spellbooks,북풍의 칼날,얼음,식품 상인 2 G,구하기 쉬움,"장비 상인 110,000 G",2031,Boreal Blade,,irons_spellbooks:boreal_blade
+Iron's Spells 'n Spellbooks,클레이모어,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 54,400 G",1000,Claymore,,irons_spellbooks:claymore
+Iron's Spells 'n Spellbooks,냉기술사의 신발,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 21,700 G",494,Cryomancer Boots,재료가 보스 드랍에서만 나옴,irons_spellbooks:cryomancer_boots
+Iron's Spells 'n Spellbooks,냉기술사의 코트,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 24,550 G",608,Cryomancer Coat,재료가 보스 드랍에서만 나옴,irons_spellbooks:cryomancer_chestplate
+Iron's Spells 'n Spellbooks,냉기술사의 후드,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 21,700 G",418,Cryomancer Hood,재료가 보스 드랍에서만 나옴,irons_spellbooks:cryomancer_helmet
+Iron's Spells 'n Spellbooks,냉기술사의 바지,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 30,100 G",570,Cryomancer Leggings,재료가 보스 드랍에서만 나옴,irons_spellbooks:cryomancer_leggings
+Iron's Spells 'n Spellbooks,이교도의 신발,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 21,700 G",494,Cultist Boots,재료가 보스 드랍에서만 나옴,irons_spellbooks:cultist_boots
+Iron's Spells 'n Spellbooks,이교도의 갑옷,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 24,550 G",608,Cultist Armor,재료가 보스 드랍에서만 나옴,irons_spellbooks:cultist_chestplate
+Iron's Spells 'n Spellbooks,이교도의 후드,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 21,700 G",418,Cultist Hood,재료가 보스 드랍에서만 나옴,irons_spellbooks:cultist_helmet
+Iron's Spells 'n Spellbooks,이교도의 바지,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 30,100 G",570,Cultist Leggings,재료가 보스 드랍에서만 나옴,irons_spellbooks:cultist_leggings
+Iron's Spells 'n Spellbooks,낡은 대낫,네더라이트 파편,"장비 상인 3,000 G",구하기 쉬움,팔지 않음,1000,Decrepit Scythe,,irons_spellbooks:decrepit_scythe
+Iron's Spells 'n Spellbooks,전기술사의 신발,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 21,700 G",494,Electromancer Boots,재료가 보스 드랍에서만 나옴,irons_spellbooks:electromancer_boots
+Iron's Spells 'n Spellbooks,전기술사의 로브,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 24,550 G",608,Electromancer Robe,재료가 보스 드랍에서만 나옴,irons_spellbooks:electromancer_chestplate
+Iron's Spells 'n Spellbooks,전기술사의 모자,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 21,700 G",418,Electromancer Hat,재료가 보스 드랍에서만 나옴,irons_spellbooks:electromancer_helmet
+Iron's Spells 'n Spellbooks,전기술사의 바지,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 30,100 G",570,Electromancer Leggings,재료가 보스 드랍에서만 나옴,irons_spellbooks:electromancer_leggings
+Iron's Spells 'n Spellbooks,아이언의 왕관,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 17,150 G",275,Iron's Crown,,irons_spellbooks:gold_crown
+Iron's Spells 'n Spellbooks,헬레이저,네더라이트 파편,"장비 상인 3,000 G",구하기 쉬움,"장비 상인 268,000 G",2031,Hellrazor,,irons_spellbooks:hellrazor
+Iron's Spells 'n Spellbooks,지옥불 마법사 흉갑,미스릴 주괴,조합: 미스릴 조각 4,구하기 쉬움,팔지 않음,640,Infernal Sorcerer Chestplate,,irons_spellbooks:infernal_sorcerer_chestplate
+Iron's Spells 'n Spellbooks,오래된 플람베르주,네더라이트 파편,"장비 상인 3,000 G",구하기 쉬움,"장비 상인 81,050 G",1000,Decrepit Flamberge,,irons_spellbooks:keeper_flamberge
+Iron's Spells 'n Spellbooks,군단병의 플람베르주,네더라이트 파편,"장비 상인 3,000 G",구하기 쉬움,"장비 상인 159,000 G",2031,Legionnaire Flamberge,,irons_spellbooks:legionnaire_flamberge
+Iron's Spells 'n Spellbooks,마법사 사냥꾼,신비한 주괴,조합: 신비한 정수 8 + 철·구리·금 주괴 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 60,000 G",1561,Magehunter,재료가 보스 드랍에서만 나옴,irons_spellbooks:magehunter
+Iron's Spells 'n Spellbooks,비참함,신비한 주괴,조합: 신비한 정수 8 + 철·구리·금 주괴 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 120,000 G",1061,Misery,재료가 보스 드랍에서만 나옴,irons_spellbooks:misery
+Iron's Spells 'n Spellbooks,네더라이트 전투 마법사 신발,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 50,000 G",494,Netherite Battlemage Boots,,irons_spellbooks:netherite_mage_boots
+Iron's Spells 'n Spellbooks,네더라이트 전투 마법사 로브,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 60,000 G",608,Netherite Battlemage Robes,,irons_spellbooks:netherite_mage_chestplate
+Iron's Spells 'n Spellbooks,네더라이트 전투 마법사 모자,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 50,000 G",418,Netherite Battlemage Hat,,irons_spellbooks:netherite_mage_helmet
+Iron's Spells 'n Spellbooks,네더라이트 전투 마법사 바지,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 55,000 G",570,Netherite Battlemage Leggings,,irons_spellbooks:netherite_mage_leggings
+Iron's Spells 'n Spellbooks,광휘의 흉갑,미스릴 주괴,조합: 미스릴 조각 4,구하기 쉬움,팔지 않음,640,Lightbringer Chestplate,,irons_spellbooks:paladin_chestplate
+Iron's Spells 'n Spellbooks,역병 신발,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 21,700 G",494,Plagued Boots,재료가 보스 드랍에서만 나옴,irons_spellbooks:plagued_boots
+Iron's Spells 'n Spellbooks,역병 코트,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 24,550 G",608,Plagued Coat,재료가 보스 드랍에서만 나옴,irons_spellbooks:plagued_chestplate
+Iron's Spells 'n Spellbooks,역병 가면,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 21,700 G",418,Plagued Mask,재료가 보스 드랍에서만 나옴,irons_spellbooks:plagued_helmet
+Iron's Spells 'n Spellbooks,역병 바지,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 30,100 G",570,Plagued Leggings,재료가 보스 드랍에서만 나옴,irons_spellbooks:plagued_leggings
+Iron's Spells 'n Spellbooks,사제의 신발,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 21,700 G",494,Priest Boots,재료가 보스 드랍에서만 나옴,irons_spellbooks:priest_boots
+Iron's Spells 'n Spellbooks,사제의 로브,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 24,550 G",608,Priest Robes,재료가 보스 드랍에서만 나옴,irons_spellbooks:priest_chestplate
+Iron's Spells 'n Spellbooks,사제의 가면,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 21,700 G",418,Priest Mask,재료가 보스 드랍에서만 나옴,irons_spellbooks:priest_helmet
+Iron's Spells 'n Spellbooks,사제의 바지,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 30,100 G",570,Priest Leggings,재료가 보스 드랍에서만 나옴,irons_spellbooks:priest_leggings
+Iron's Spells 'n Spellbooks,허수아비 신발,건초 더미,밀 9개로 조합,구하기 쉬움,"장비 상인 3,450 G",429,Scarecrow Boots,,irons_spellbooks:pumpkin_boots
+Iron's Spells 'n Spellbooks,허수아비 코트,건초 더미,밀 9개로 조합,구하기 쉬움,"장비 상인 6,950 G",528,Scarecrow Coat,,irons_spellbooks:pumpkin_chestplate
+Iron's Spells 'n Spellbooks,허수아비 모자,건초 더미,밀 9개로 조합,구하기 쉬움,"장비 상인 3,450 G",363,Scarecrow Hat,,irons_spellbooks:pumpkin_helmet
+Iron's Spells 'n Spellbooks,허수아비 바지,건초 더미,밀 9개로 조합,구하기 쉬움,"장비 상인 5,500 G",495,Scarecrow Leggings,,irons_spellbooks:pumpkin_leggings
+Iron's Spells 'n Spellbooks,화염술사의 신발,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 21,700 G",494,Pyromancer Boots,재료가 보스 드랍에서만 나옴,irons_spellbooks:pyromancer_boots
+Iron's Spells 'n Spellbooks,화염술사의 로브,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 24,550 G",608,Pyromancer Robe,재료가 보스 드랍에서만 나옴,irons_spellbooks:pyromancer_chestplate
+Iron's Spells 'n Spellbooks,화염술사의 모자,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 21,700 G",418,Pyromancer Hat,재료가 보스 드랍에서만 나옴,irons_spellbooks:pyromancer_helmet
+Iron's Spells 'n Spellbooks,화염술사의 바지,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 30,100 G",570,Pyromancer Leggings,재료가 보스 드랍에서만 나옴,irons_spellbooks:pyromancer_leggings
+Iron's Spells 'n Spellbooks,그림자 행인의 신발,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 21,700 G",494,Shadow-Walker Boots,재료가 보스 드랍에서만 나옴,irons_spellbooks:shadowwalker_boots
+Iron's Spells 'n Spellbooks,그림자 행인의 갑옷,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 24,550 G",608,Shadow-Walker Armor,재료가 보스 드랍에서만 나옴,irons_spellbooks:shadowwalker_chestplate
+Iron's Spells 'n Spellbooks,그림자 행인의 가면,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 21,700 G",418,Shadow-Walker Mask,재료가 보스 드랍에서만 나옴,irons_spellbooks:shadowwalker_helmet
+Iron's Spells 'n Spellbooks,그림자 행인의 바지,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 30,100 G",570,Shadow-Walker Leggings,재료가 보스 드랍에서만 나옴,irons_spellbooks:shadowwalker_leggings
+Iron's Spells 'n Spellbooks,신속의 신발,미스릴 주괴,조합: 미스릴 조각 4,구하기 쉬움,팔지 않음,520,Boots of Speed,,irons_spellbooks:speed_boots
+Iron's Spells 'n Spellbooks,주문 파괴자,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 184,000 G",2031,Spellbreaker,,irons_spellbooks:spellbreaker
+Iron's Spells 'n Spellbooks,더러워진 왕관,철 주괴,장비 상인 150 G,구하기 쉬움,장비 상인 210 G,275,Tarnished Crown,,irons_spellbooks:tarnished_helmet
+Iron's Spells 'n Spellbooks,황혼의 돌풍,번개의 병,상점·드랍 목록에 없음 (조합·채굴 등은 미확인),미확인,"장비 상인 268,000 G",2031,Twilight Gale,재료를 구하는 길 미확인,irons_spellbooks:twilight_gale
+Iron's Spells 'n Spellbooks,떠돌이 마법사의 신발,가죽,농부 상인 1 G,구하기 쉬움,장비 상인 795 G,130,Wandering Magician Shoes,,irons_spellbooks:wandering_magician_boots
+Iron's Spells 'n Spellbooks,떠돌이 마법사의 로브,가죽,농부 상인 1 G,구하기 쉬움,"장비 상인 1,750 G",160,Wandering Magician Robe,,irons_spellbooks:wandering_magician_chestplate
+Iron's Spells 'n Spellbooks,떠돌이 마법사의 모자,가죽,농부 상인 1 G,구하기 쉬움,장비 상인 795 G,110,Wandering Magician Hood,,irons_spellbooks:wandering_magician_helmet
+Iron's Spells 'n Spellbooks,떠돌이 마법사의 바지,가죽,농부 상인 1 G,구하기 쉬움,"장비 상인 4,750 G",150,Wandering Magician Pants,,irons_spellbooks:wandering_magician_leggings
+Iron's Spells 'n Spellbooks,마법사의 장화,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 13,550 G",494,Wizard Boots,재료가 보스 드랍에서만 나옴,irons_spellbooks:wizard_boots
+Iron's Spells 'n Spellbooks,마법사의 로브,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 11,100 G",608,Wizard Robes,재료가 보스 드랍에서만 나옴,irons_spellbooks:wizard_chestplate
+Iron's Spells 'n Spellbooks,마법사의 모자,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 13,550 G",418,Wizard Hat,재료가 보스 드랍에서만 나옴,irons_spellbooks:wizard_hat
+Iron's Spells 'n Spellbooks,마법사의 두건,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 13,550 G",418,Wizard Hood,재료가 보스 드랍에서만 나옴,irons_spellbooks:wizard_helmet
+Iron's Spells 'n Spellbooks,마법사의 하의,신비한 천,조합: 신비한 정수 8 + 양털 1 (정수는 보스 드랍뿐),보스 드랍뿐,"장비 상인 10,450 G",570,Wizard Leggings,재료가 보스 드랍에서만 나옴,irons_spellbooks:wizard_leggings
+Kaleidoscope Cookery,다이아몬드 중식도,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 9,000 G",1561,Diamond Kitchen Knife,,kaleidoscope_cookery:diamond_kitchen_knife
+Kaleidoscope Cookery,농부 부츠,가죽,농부 상인 1 G,구하기 쉬움,장비 상인 705 G,195,Farmer's Boots,,kaleidoscope_cookery:farmer_boots
+Kaleidoscope Cookery,농부 앞치마,가죽,농부 상인 1 G,구하기 쉬움,"장비 상인 1,150 G",240,Farmer's Overalls,,kaleidoscope_cookery:farmer_chest_plate
+Kaleidoscope Cookery,농부 바지,가죽,농부 상인 1 G,구하기 쉬움,"장비 상인 2,400 G",225,Farmer's Work Pants,,kaleidoscope_cookery:farmer_leggings
+Kaleidoscope Cookery,금 중식도,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 1,802 G",32,Gold Kitchen Knife,,kaleidoscope_cookery:gold_kitchen_knife
+Kaleidoscope Cookery,철 중식도,철 주괴,장비 상인 150 G,구하기 쉬움,장비 상인 902 G,250,Iron Kitchen Knife,,kaleidoscope_cookery:iron_kitchen_knife
+Kaleidoscope Cookery,뒤집개,철 주괴,장비 상인 150 G,구하기 쉬움,장비 상인 336 G,250,Kitchen Shovel,,kaleidoscope_cookery:kitchen_shovel
+Kaleidoscope Cookery,네더라이트 중식도,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 51,150 G",2031,Netherite Kitchen Knife,,kaleidoscope_cookery:netherite_kitchen_knife
+Kaleidoscope Cookery,Sickle,부싯돌,장비 상인 10 G,구하기 쉬움,장비 상인 66 G,2000,Sickle,,kaleidoscope_cookery:sickle
+Kaleidoscope Cookery,냄비 뚜껑,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,장비 상인 901 G,120,Stockpot Lid,,kaleidoscope_cookery:stockpot_lid
+Kaleidoscope Cookery,밀짚모자,가죽,농부 상인 1 G,구하기 쉬움,"장비 상인 2,200 G",165,Straw Hat,,kaleidoscope_cookery:straw_hat
+Kaleidoscope Cookery,꽃무늬 밀짚모자,가죽,농부 상인 1 G,구하기 쉬움,"장비 상인 2,200 G",165,Flowery Straw Hat,,kaleidoscope_cookery:straw_hat_flower
+L_Ender's Cataclysm,의식용 단검,프리즈머린 조각,낚시 상인 4 G,구하기 쉬움,팔지 않음,250,Athame,,cataclysm:athame
+L_Ender's Cataclysm,청해의 방패,라크리마,보스 드랍,보스 드랍뿐,팔지 않음,514,Azure Sea Shield,재료가 보스 드랍에서만 나옴,cataclysm:azure_sea_shield
+L_Ender's Cataclysm,흑강 도끼,흑강 주괴,상점·드랍 목록에 없음 (조합·채굴 등은 미확인),미확인,팔지 않음,750,Black Steel Axe,재료를 구하는 길 미확인,cataclysm:black_steel_axe
+L_Ender's Cataclysm,흑강 괭이,흑강 주괴,상점·드랍 목록에 없음 (조합·채굴 등은 미확인),미확인,팔지 않음,750,Black Steel Hoe,재료를 구하는 길 미확인,cataclysm:black_steel_hoe
+L_Ender's Cataclysm,흑강 곡괭이,흑강 주괴,상점·드랍 목록에 없음 (조합·채굴 등은 미확인),미확인,팔지 않음,750,Black Steel Pickaxe,재료를 구하는 길 미확인,cataclysm:black_steel_pickaxe
+L_Ender's Cataclysm,흑강 삽,흑강 주괴,상점·드랍 목록에 없음 (조합·채굴 등은 미확인),미확인,팔지 않음,750,Black Steel Shovel,재료를 구하는 길 미확인,cataclysm:black_steel_shovel
+L_Ender's Cataclysm,흑강 검,흑강 주괴,상점·드랍 목록에 없음 (조합·채굴 등은 미확인),미확인,팔지 않음,750,Black Steel Sword,재료를 구하는 길 미확인,cataclysm:black_steel_sword
+L_Ender's Cataclysm,흑강 타지,흑강 주괴,상점·드랍 목록에 없음 (조합·채굴 등은 미확인),미확인,팔지 않음,840,Black Steel Targe,재료를 구하는 길 미확인,cataclysm:black_steel_targe
+L_Ender's Cataclysm,개화의 돌 견갑,자수정 게 껍데기,상점·드랍 목록에 없음 (조합·채굴 등은 미확인),미확인,팔지 않음,480,Bloom Stone Pauldrons,재료를 구하는 길 미확인,cataclysm:bloom_stone_pauldrons
+L_Ender's Cataclysm,본 렙타일 흉갑,고대의 금속 주괴,상점·드랍 목록에 없음 (조합·채굴 등은 미확인),미확인,팔지 않음,560,Bone Reptile Chestplate,재료를 구하는 길 미확인,cataclysm:bone_reptile_chestplate
+L_Ender's Cataclysm,본 렙타일 투구,고대의 금속 주괴,상점·드랍 목록에 없음 (조합·채굴 등은 미확인),미확인,팔지 않음,385,Bone Reptile Helmet,재료를 구하는 길 미확인,cataclysm:bone_reptile_helmet
+L_Ender's Cataclysm,산호 바르디슈,,,재료 없음,팔지 않음,160,Coral Bardiche,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,cataclysm:coral_bardiche
+L_Ender's Cataclysm,산호 창,,,재료 없음,팔지 않음,110,Coral Spear,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,cataclysm:coral_spear
+L_Ender's Cataclysm,코피스,고대의 금속 주괴,상점·드랍 목록에 없음 (조합·채굴 등은 미확인),미확인,팔지 않음,750,Khopesh,재료를 구하는 길 미확인,cataclysm:khopesh
+L_Ender's Cataclysm,레이저 개틀링,,,재료 없음,팔지 않음,50,Laser Gatling,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,cataclysm:laser_gatling
+L_Ender's Cataclysm,괴물같은 투구,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,팔지 않음,407,Monstrous Helm,,cataclysm:monstrous_helm
+LR Tactical,Flash Shield,,,재료 없음,팔지 않음,450,Flash Shield,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,lrtactical:flash_shield
+Mining Master,Air Malachite Bow,,,재료 없음,"장비 상인 150,050 G",753,Air Malachite Bow,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,miningmaster:air_malachite_bow
+Mining Master,Fire Ruby Sword,Fire Ruby,"장비 상인 2,000 G",구하기 쉬움,"장비 상인 45,000 G",1851,Fire Ruby Sword,,miningmaster:fire_ruby_sword
+Mining Master,Haste Peridot Axe,Haste Peridot,"장비 상인 2,000 G",구하기 쉬움,"장비 상인 45,000 G",1851,Haste Peridot Axe,,miningmaster:haste_peridot_axe
+Mining Master,Haste Peridot Pickaxe,Haste Peridot,"장비 상인 2,000 G",구하기 쉬움,"장비 상인 25,700 G",1851,Haste Peridot Pickaxe,,miningmaster:haste_peridot_pickaxe
+Mining Master,Ice Sapphire Sword,Ice Sapphire,"장비 상인 1,200 G",구하기 쉬움,"장비 상인 45,000 G",1851,Ice Sapphire Sword,,miningmaster:ice_sapphire_sword
+Mining Master,Kinetic Opal Axe,Kinetic Opal,"장비 상인 3,500 G",구하기 쉬움,"장비 상인 45,000 G",1851,Kinetic Opal Axe,,miningmaster:kinetic_opal_axe
+Mining Master,Lucky Citrine Pickaxe,Lucky Citrine,"장비 상인 2,000 G",구하기 쉬움,"장비 상인 17,700 G",1851,Lucky Citrine Pickaxe,,miningmaster:lucky_citrine_pickaxe
+Mining Master,Lucky Citrine Sword,Lucky Citrine,"장비 상인 2,000 G",구하기 쉬움,"장비 상인 45,000 G",1851,Lucky Citrine Sword,,miningmaster:lucky_citrine_sword
+Mining Master,Paragon Boots,Ice Sapphire / Kinetic Opal / Air Malachite,"장비 상인 1,200 G / 장비 상인 3,500 G / 장비 상인 6,000 G",구하기 쉬움,"장비 상인 51,000 G",520,Paragon Boots,,miningmaster:paragon_boots
+Mining Master,Paragon Chestplate,Dive Aquamarine / Heart Rhodonite,"장비 상인 1,200 G / 장비 상인 3,500 G",구하기 쉬움,"장비 상인 54,000 G",640,Paragon Chestplate,,miningmaster:paragon_chestplate
+Mining Master,Paragon Helmet,Fire Ruby / Spirit Garnet / Kinetic Opal,"장비 상인 2,000 G / 장비 상인 1,200 G / 장비 상인 3,500 G",구하기 쉬움,"장비 상인 36,000 G",440,Paragon Helmet,,miningmaster:paragon_helmet
+Mining Master,Paragon Leggings,Ice Sapphire / Air Malachite,"장비 상인 1,200 G / 장비 상인 6,000 G",구하기 쉬움,"장비 상인 52,000 G",600,Paragon Leggings,,miningmaster:paragon_leggings
+Mining Master,Power Pyrite Axe,Power Pyrite,"장비 상인 3,500 G",구하기 쉬움,"장비 상인 45,000 G",1851,Power Pyrite Axe,,miningmaster:power_pyrite_axe
+Mining Master,Power Pyrite Sword,Power Pyrite,"장비 상인 3,500 G",구하기 쉬움,"장비 상인 45,000 G",1851,Power Pyrite Sword,,miningmaster:power_pyrite_sword
+Mining Master,Spirit Garnet Sword,Spirit Garnet,"장비 상인 1,200 G",구하기 쉬움,"장비 상인 45,000 G",1851,Spirit Garnet Sword,,miningmaster:spirit_garnet_sword
+Mining Master,Ultima Axe,Haste Peridot / Power Pyrite / Kinetic Opal,"장비 상인 2,000 G / 장비 상인 3,500 G",구하기 쉬움,"장비 상인 60,000 G",2341,Ultima Axe,,miningmaster:ultima_axe
+Mining Master,Ultima Pickaxe,Haste Peridot / Lucky Citrine / Unbreaking Iolite / Kinetic Opal,"장비 상인 2,000 G / 장비 상인 3,500 G",구하기 쉬움,"장비 상인 26,500 G",2341,Ultima Pickaxe,,miningmaster:ultima_pickaxe
+Mining Master,Ultima Sword,Fire Ruby / Ice Sapphire / Spirit Garnet / Lucky Citrine,"장비 상인 2,000 G / 장비 상인 1,200 G",구하기 쉬움,"장비 상인 120,000 G",2341,Ultima Sword,,miningmaster:ultima_sword
+Mining Master,Unbreaking Iolite Pickaxe,Unbreaking Iolite,"장비 상인 2,000 G",구하기 쉬움,"장비 상인 25,700 G",1851,Unbreaking Iolite Pickaxe,,miningmaster:unbreaking_iolite_pickaxe
+Mowzie's Mobs,대롱,,,재료 없음,팔지 않음,300,Blowgun,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,mowziesmobs:blowgun
+Mowzie's Mobs,Earthrend Gauntlet,심층암 조약돌 / 조약돌 / 흑암,채굴 / 잡화 상인 1 G / 채굴 (네더),구하기 쉬움,팔지 않음,400,Earthrend Gauntlet,,mowziesmobs:earthrend_gauntlet
+Mowzie's Mobs,Paw of the Crescent Moon,,,재료 없음,팔지 않음,3,Paw of the Crescent Moon,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,mowziesmobs:elokosa_paw_crescent
+Mowzie's Mobs,Paw of the Full Moon,,,재료 없음,팔지 않음,3,Paw of the Full Moon,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,mowziesmobs:elokosa_paw_full
+Mowzie's Mobs,Paw of the Gibbous Moon,,,재료 없음,팔지 않음,3,Paw of the Gibbous Moon,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,mowziesmobs:elokosa_paw_gibbous
+Mowzie's Mobs,Paw of the Half Moon,,,재료 없음,팔지 않음,3,Paw of the Half Moon,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,mowziesmobs:elokosa_paw_half
+Mowzie's Mobs,Paw of the New Moon,,,재료 없음,팔지 않음,3,Paw of the New Moon,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,mowziesmobs:elokosa_paw_new
+Mowzie's Mobs,Geomancer Beads,Bluff Rod,상점·드랍 목록에 없음 (조합·채굴 등은 미확인),미확인,팔지 않음,363,Geomancer Beads,재료를 구하는 길 미확인,mowziesmobs:geomancer_beads
+Mowzie's Mobs,Geomancer Belt,Bluff Rod,상점·드랍 목록에 없음 (조합·채굴 등은 미확인),미확인,팔지 않음,495,Geomancer Belt,재료를 구하는 길 미확인,mowziesmobs:geomancer_belt
+Mowzie's Mobs,Geomancer Robe,Bluff Rod,상점·드랍 목록에 없음 (조합·채굴 등은 미확인),미확인,팔지 않음,528,Geomancer Robe,재료를 구하는 길 미확인,mowziesmobs:geomancer_robe
+Mowzie's Mobs,Geomancer Sandals,Bluff Rod,상점·드랍 목록에 없음 (조합·채굴 등은 미확인),미확인,팔지 않음,429,Geomancer Sandals,재료를 구하는 길 미확인,mowziesmobs:geomancer_sandals
+Mowzie's Mobs,빙하수정,,,재료 없음,팔지 않음,600,Ice Crystal,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,mowziesmobs:ice_crystal
+Mowzie's Mobs,나가 송곳니 단검,나가의 송곳니,몹 드랍,구하기 쉬움,팔지 않음,131,Naga Fang Dagger,,mowziesmobs:naga_fang_dagger
+Mowzie's Mobs,Sand Rake,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,팔지 않음,64,Sand Rake,,mowziesmobs:sand_rake
+Mowzie's Mobs,Geomancer Staff,Bluff Rod,상점·드랍 목록에 없음 (조합·채굴 등은 미확인),미확인,팔지 않음,200,Geomancer Staff,재료를 구하는 길 미확인,mowziesmobs:sculptor_staff
+Mowzie's Mobs,창,심층암 조약돌 / 조약돌 / 흑암,채굴 / 잡화 상인 1 G / 채굴 (네더),구하기 쉬움,팔지 않음,131,Spear,,mowziesmobs:spear
+Mowzie's Mobs,기쁨의 가면,,,재료 없음,팔지 않음,55,Mask of Bliss,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,mowziesmobs:umvuthana_mask_bliss
+Mowzie's Mobs,믿음의 가면,,,재료 없음,팔지 않음,55,Mask of Faith,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,mowziesmobs:umvuthana_mask_faith
+Mowzie's Mobs,두려움의 가면,,,재료 없음,팔지 않음,55,Mask of Fear,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,mowziesmobs:umvuthana_mask_fear
+Mowzie's Mobs,분노의 가면,,,재료 없음,팔지 않음,55,Mask of Fury,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,mowziesmobs:umvuthana_mask_fury
+Mowzie's Mobs,슬픔의 가면,,,재료 없음,팔지 않음,55,Mask of Misery,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,mowziesmobs:umvuthana_mask_misery
+Mowzie's Mobs,광기의 가면,,,재료 없음,팔지 않음,55,Mask of Rage,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,mowziesmobs:umvuthana_mask_rage
+Paladins & Priests,수련생 완드,막대기,식품 상인 1 G,구하기 쉬움,장비 상인 10 G,131,Acolyte Wand,,paladins:acolyte_wand
+Paladins & Priests,성전사 흉갑,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 12,000 G",400,Crusader Chestplate,,paladins:crusader_armor_chest
+Paladins & Priests,성전사 부츠,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 15,400 G",325,Crusader Boots,,paladins:crusader_armor_feet
+Paladins & Priests,성전사 투구,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 15,400 G",275,Crusader Helmet,,paladins:crusader_armor_head
+Paladins & Priests,성전사 레깅스,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 11,750 G",375,Crusader Leggings,,paladins:crusader_armor_legs
+Paladins & Priests,다이아몬드 클레이모어,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 8,350 G",1561,Diamond Claymore,,paladins:diamond_claymore
+Paladins & Priests,다이아몬드 대형 망치,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 5,050 G",1561,Diamond Great Hammer,,paladins:diamond_great_hammer
+Paladins & Priests,다이아몬드 신성한 스태프,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 10,800 G",1561,Diamond Holy Staff,,paladins:diamond_holy_staff
+Paladins & Priests,다이아몬드 신성한 완드,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 2,600 G",1561,Diamond Holy Wand,,paladins:diamond_holy_wand
+Paladins & Priests,다이아몬드 카이트 방패,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,"장비 상인 18,000 G",672,Diamond Kite Shield,,paladins:diamond_kite_shield
+Paladins & Priests,다이아몬드 메이스,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 12,250 G",1561,Diamond Mace,,paladins:diamond_mace
+Paladins & Priests,금 클레이모어,금 주괴,장비 상인 300 G,구하기 쉬움,장비 상인 185 G,32,Golden Claymore,,paladins:golden_claymore
+Paladins & Priests,금 대형 망치,금 주괴,장비 상인 300 G,구하기 쉬움,장비 상인 170 G,32,Golden Great Hammer,,paladins:golden_great_hammer
+Paladins & Priests,금 카이트 방패,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,"장비 상인 3,602 G",168,Golden Kite Shield,,paladins:golden_kite_shield
+Paladins & Priests,금 메이스,금 주괴,장비 상인 300 G,구하기 쉬움,장비 상인 205 G,32,Golden Mace,,paladins:golden_mace
+Paladins & Priests,신성한 스태프,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 2,400 G",250,Holy Staff,,paladins:holy_staff
+Paladins & Priests,신성한 완드,금 주괴,장비 상인 300 G,구하기 쉬움,장비 상인 900 G,250,Holy Wand,,paladins:holy_wand
+Paladins & Priests,철 클레이모어,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 1,600 G",250,Iron Claymore,,paladins:iron_claymore
+Paladins & Priests,철 대형 망치,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 1,350 G",250,Iron Great Hammer,,paladins:iron_great_hammer
+Paladins & Priests,철 카이트 방패,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,"장비 상인 1,802 G",336,Iron Kite Shield,,paladins:iron_kite_shield
+Paladins & Priests,철 메이스,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 1,950 G",250,Iron Mace,,paladins:iron_mace
+Paladins & Priests,네더라이트 클레이모어,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 50,000 G",2031,Netherite Claymore,,paladins:netherite_claymore
+Paladins & Priests,네더라이트 성전사 흉갑,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 15,400 G",592,Netherite Crusader Chestplate,,paladins:netherite_crusader_armor_chest
+Paladins & Priests,네더라이트 성전사 부츠,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 17,550 G",481,Netherite Crusader Boots,,paladins:netherite_crusader_armor_feet
+Paladins & Priests,네더라이트 성전사 투구,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 17,550 G",407,Netherite Crusader Helmet,,paladins:netherite_crusader_armor_head
+Paladins & Priests,네더라이트 성전사 레깅스,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 16,450 G",555,Netherite Crusader Leggings,,paladins:netherite_crusader_armor_legs
+Paladins & Priests,네더라이트 대형 망치,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 50,000 G",2031,Netherite Great Hammer,,paladins:netherite_great_hammer
+Paladins & Priests,네더라이트 신성한 스태프,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 108,000 G",2031,Netherite Holy Staff,,paladins:netherite_holy_staff
+Paladins & Priests,네더라이트 신성한 완드,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 107,500 G",2031,Netherite Holy Wand,,paladins:netherite_holy_wand
+Paladins & Priests,네더라이트 카이트 방패,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,"장비 상인 109,250 G",1344,Netherite Kite Shield,,paladins:netherite_kite_shield
+Paladins & Priests,네더라이트 메이스,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 50,000 G",2031,Netherite Mace,,paladins:netherite_mace
+Paladins & Priests,네더라이트 수도사 의복,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 7,650 G",480,Netherite Prior Vestment,,paladins:netherite_prior_robe_chest
+Paladins & Priests,네더라이트 수도사 부츠,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 24,350 G",390,Netherite Prior Boots,,paladins:netherite_prior_robe_feet
+Paladins & Priests,네더라이트 수도사 칼라,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 24,350 G",330,Netherite Prior Collar,,paladins:netherite_prior_robe_head
+Paladins & Priests,네더라이트 수도사 바지,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 11,750 G",450,Netherite Prior Trousers,,paladins:netherite_prior_robe_legs
+Paladins & Priests,팔라딘 흉갑,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 3,450 G",240,Paladin Chestplate,,paladins:paladin_armor_chest
+Paladins & Priests,팔라딘 부츠,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 1,750 G",195,Paladin Boots,,paladins:paladin_armor_feet
+Paladins & Priests,팔라딘 투구,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 1,750 G",165,Paladin Helmet,,paladins:paladin_armor_head
+Paladins & Priests,팔라딘 레깅스,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 3,900 G",225,Paladin Leggings,,paladins:paladin_armor_legs
+Paladins & Priests,사제 의복,양털 (색 무관),농부·잡화 상인 3 G,구하기 쉬움,"장비 상인 2,600 G",160,Priest Vestment,,paladins:priest_robe_chest
+Paladins & Priests,사제 부츠,양털 (색 무관),농부·잡화 상인 3 G,구하기 쉬움,"장비 상인 10,050 G",130,Priest Boots,,paladins:priest_robe_feet
+Paladins & Priests,사제 칼라,양털 (색 무관),농부·잡화 상인 3 G,구하기 쉬움,"장비 상인 10,050 G",110,Priest Collar,,paladins:priest_robe_head
+Paladins & Priests,사제 바지,양털 (색 무관),농부·잡화 상인 3 G,구하기 쉬움,"장비 상인 2,750 G",150,Priest Trousers,,paladins:priest_robe_legs
+Paladins & Priests,수도사 의복,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 4,900 G",320,Prior Vestment,,paladins:prior_robe_chest
+Paladins & Priests,수도사 부츠,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 19,800 G",260,Prior Boots,,paladins:prior_robe_feet
+Paladins & Priests,수도사 칼라,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 19,800 G",220,Prior Collar,,paladins:prior_robe_head
+Paladins & Priests,수도사 바지,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 6,300 G",300,Prior Trousers,,paladins:prior_robe_legs
+Paladins & Priests,루비 클레이모어,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 73,900 G",2031,Ruby Claymore,,paladins:ruby_claymore
+Paladins & Priests,루비 대형 망치,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 65,400 G",2031,Ruby Great Hammer,,paladins:ruby_great_hammer
+Paladins & Priests,루비 신성한 스태프,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 7,900 G",2031,Ruby Holy Staff,,paladins:ruby_holy_staff
+Paladins & Priests,루비 카이트 방패,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,"장비 상인 20,250 G",2688,Ruby Kite Shield,,paladins:ruby_kite_shield
+Paladins & Priests,루비 메이스,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 83,550 G",2031,Ruby Mace,,paladins:ruby_mace
+Paladins & Priests,돌 클레이모어,조약돌,잡화 상인 1 G,구하기 쉬움,장비 상인 565 G,131,Stone Claymore,,paladins:stone_claymore
+Paladins & Priests,돌 대형 망치,심층암 조약돌 / 조약돌 / 흑암,채굴 / 잡화 상인 1 G / 채굴 (네더),구하기 쉬움,장비 상인 490 G,131,Stone Great Hammer,,paladins:stone_great_hammer
+Paladins & Priests,나무 대형 망치,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,장비 상인 170 G,59,Wooden Great Hammer,,paladins:wooden_great_hammer
+Quark,불꽃메랑,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,팔지 않음,1040,Flamarang,,quark:flamerang
+Quark,포거튼 모자,가죽,농부 상인 1 G,구하기 쉬움,장비 상인 265 G,55,Forgotten Hat,,quark:forgotten_hat
+Quark,픽메랑,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,팔지 않음,800,Pickarang,,quark:pickarang
+Rogues & Warriors,암살자 조끼,토끼 가죽,농부 상인 20 G,구하기 쉬움,"장비 상인 3,150 G",400,Assassin Tunic,,rogues:assassin_armor_chest
+Rogues & Warriors,암살자 부츠,토끼 가죽,농부 상인 20 G,구하기 쉬움,"장비 상인 15,500 G",325,Assassin Boots,,rogues:assassin_armor_feet
+Rogues & Warriors,암살자 복면,토끼 가죽,농부 상인 20 G,구하기 쉬움,"장비 상인 15,500 G",275,Assassin Mask,,rogues:assassin_armor_head
+Rogues & Warriors,암살자 바지,토끼 가죽,농부 상인 20 G,구하기 쉬움,"장비 상인 6,350 G",375,Assassin Pants,,rogues:assassin_armor_legs
+Rogues & Warriors,광전사 흉갑,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 17,500 G",400,Berserker Chestplate,,rogues:berserker_armor_chest
+Rogues & Warriors,광전사 부츠,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 18,650 G",325,Berserker Boots,,rogues:berserker_armor_feet
+Rogues & Warriors,광전사 투구,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 18,650 G",275,Berserker Helmet,,rogues:berserker_armor_head
+Rogues & Warriors,광전사 레깅스,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 19,400 G",375,Berserker Leggings,,rogues:berserker_armor_legs
+Rogues & Warriors,다이아몬드 단검,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 2,250 G",1561,Diamond Dagger,,rogues:diamond_dagger
+Rogues & Warriors,다이아몬드 양날 도끼,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 12,250 G",1561,Diamond Double Axe,,rogues:diamond_double_axe
+Rogues & Warriors,다이아몬드 글레이브,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 13,000 G",1561,Diamond Glaive,,rogues:diamond_glaive
+Rogues & Warriors,다이아몬드 낫,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 6,550 G",1561,Diamond Sickle,,rogues:diamond_sickle
+Rogues & Warriors,부싯돌 단검,부싯돌,장비 상인 10 G,구하기 쉬움,장비 상인 335 G,131,Flint Dagger,,rogues:flint_dagger
+Rogues & Warriors,금 단검,금 주괴,장비 상인 300 G,구하기 쉬움,장비 상인 115 G,32,Golden Dagger,,rogues:golden_dagger
+Rogues & Warriors,금 양날 도끼,금 주괴,장비 상인 300 G,구하기 쉬움,장비 상인 205 G,32,Golden Double Axe,,rogues:golden_double_axe
+Rogues & Warriors,금 글레이브,금 주괴,장비 상인 300 G,구하기 쉬움,장비 상인 200 G,32,Golden Glaive,,rogues:golden_glaive
+Rogues & Warriors,금 낫,금 주괴,장비 상인 300 G,구하기 쉬움,장비 상인 170 G,32,Golden Sickle,,rogues:golden_sickle
+Rogues & Warriors,철 단검,철 주괴,장비 상인 150 G,구하기 쉬움,장비 상인 870 G,250,Iron Dagger,,rogues:iron_dagger
+Rogues & Warriors,철 양날 도끼,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 1,950 G",250,Iron Double Axe,,rogues:iron_double_axe
+Rogues & Warriors,철 글레이브,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 1,850 G",250,Iron Glaive,,rogues:iron_glaive
+Rogues & Warriors,철 낫,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 1,400 G",250,Iron Sickle,,rogues:iron_sickle
+Rogues & Warriors,네더라이트 암살자 튜닉,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 5,150 G",592,Netherite Assassin Tunic,,rogues:netherite_assassin_armor_chest
+Rogues & Warriors,네더라이트 암살자 부츠,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 20,250 G",481,Netherite Assassin Boots,,rogues:netherite_assassin_armor_feet
+Rogues & Warriors,네더라이트 암살자 가면,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 20,250 G",407,Netherite Assassin Mask,,rogues:netherite_assassin_armor_head
+Rogues & Warriors,네더라이트 암살자 바지,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 12,550 G",555,Netherite Assassin Pants,,rogues:netherite_assassin_armor_legs
+Rogues & Warriors,네더라이트 버서커 흉갑,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 22,450 G",592,Netherite Berserker Chestplate,,rogues:netherite_berserker_armor_chest
+Rogues & Warriors,네더라이트 버서커 부츠,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 16,500 G",481,Netherite Berserker Boots,,rogues:netherite_berserker_armor_feet
+Rogues & Warriors,네더라이트 버서커 투구,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 20,900 G",407,Netherite Berserker Helmet,,rogues:netherite_berserker_armor_head
+Rogues & Warriors,네더라이트 버서커 각반,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 27,150 G",555,Netherite Berserker Leggings,,rogues:netherite_berserker_armor_legs
+Rogues & Warriors,네더라이트 단검,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 12,450 G",2031,Netherite Dagger,,rogues:netherite_dagger
+Rogues & Warriors,네더라이트 양날 도끼,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 50,000 G",2031,Netherite Double Axe,,rogues:netherite_double_axe
+Rogues & Warriors,네더라이트 글레이브,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 50,250 G",2031,Netherite Glaive,,rogues:netherite_glaive
+Rogues & Warriors,네더라이트 낫,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 36,250 G",2031,Netherite Sickle,,rogues:netherite_sickle
+Rogues & Warriors,도적 조끼,가죽,농부 상인 1 G,구하기 쉬움,"장비 상인 1,450 G",240,Rogue Tunic,,rogues:rogue_armor_chest
+Rogues & Warriors,도적 부츠,가죽,농부 상인 1 G,구하기 쉬움,"장비 상인 1,400 G",195,Rogue Boots,,rogues:rogue_armor_feet
+Rogues & Warriors,도적 복면,가죽,농부 상인 1 G,구하기 쉬움,"장비 상인 1,400 G",165,Rogue Mask,,rogues:rogue_armor_head
+Rogues & Warriors,도적 바지,가죽,농부 상인 1 G,구하기 쉬움,"장비 상인 1,900 G",225,Rogue Pants,,rogues:rogue_armor_legs
+Rogues & Warriors,루비 단검,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 50,200 G",2031,Ruby Dagger,,rogues:ruby_dagger
+Rogues & Warriors,루비 양날 도끼,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 83,550 G",2031,Ruby Double Axe,,rogues:ruby_double_axe
+Rogues & Warriors,루비 글레이브,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 84,100 G",2031,Ruby Glaive,,rogues:ruby_glaive
+Rogues & Warriors,루비 낫,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 72,850 G",2031,Ruby Sickle,,rogues:ruby_sickle
+Rogues & Warriors,돌 양날 도끼,심층암 조약돌 / 조약돌 / 흑암,채굴 / 잡화 상인 1 G / 채굴 (네더),구하기 쉬움,장비 상인 610 G,131,Stone Double Axe,,rogues:stone_double_axe
+Rogues & Warriors,전사 흉갑,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 2,500 G",240,Warrior Chestplate,,rogues:warrior_armor_chest
+Rogues & Warriors,전사 부츠,철 주괴,장비 상인 150 G,구하기 쉬움,장비 상인 760 G,195,Warrior Boots,,rogues:warrior_armor_feet
+Rogues & Warriors,전사 투구,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 2,400 G",165,Warrior Helmet,,rogues:warrior_armor_head
+Rogues & Warriors,전사 레깅스,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 2,550 G",225,Warrior Leggings,,rogues:warrior_armor_legs
+Skill Tree RPGs,망각의 구슬,,,재료 없음,팔지 않음,1,Orb of Oblivion,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,skill_tree_rpgs:orb_of_oblivion
+SP Movesets (막힌 모드),Zodiac Ring,Galactic Orb,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,2031,Zodiac Ring,수리 재료를 구할 수 없음,spmovesets:aro_zodiacal
+SP Movesets (막힌 모드),Staff of the Living Tree,Life Orb,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,2031,Staff of the Living Tree,수리 재료를 구할 수 없음,spmovesets:baculo_arbol
+SP Movesets (막힌 모드),Tesla Staff,Lightning Orb,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,2031,Tesla Staff,수리 재료를 구할 수 없음,spmovesets:baston_tesla
+SP Movesets (막힌 모드),Resonance Bowl · Needle Rhythm,,,재료 없음,팔지 않음,3,Resonance Bowl · Needle Rhythm,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,spmovesets:calavera_resonancia_1
+SP Movesets (막힌 모드),Resonance Bowl · Memory Echo,,,재료 없음,팔지 않음,3,Resonance Bowl · Memory Echo,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,spmovesets:calavera_resonancia_2
+SP Movesets (막힌 모드),Resonance Bowl · Serene Pulse,,,재료 없음,팔지 않음,3,Resonance Bowl · Serene Pulse,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,spmovesets:calavera_resonancia_3
+SP Movesets (막힌 모드),Resonance Bowl · Divided Mind,,,재료 없음,팔지 않음,3,Resonance Bowl · Divided Mind,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,spmovesets:calavera_resonancia_4
+SP Movesets (막힌 모드),Salamander Fang,Pyric Orb,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,2031,Salamander Fang,수리 재료를 구할 수 없음,spmovesets:colmillo_salamandra
+SP Movesets (막힌 모드),Festival Cleavers,Sound Orb,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,2031,Festival Cleavers,수리 재료를 구할 수 없음,spmovesets:cuchillas_festival
+SP Movesets (막힌 모드),Celluloid Rapier,Projection Orb,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,2031,Celluloid Rapier,수리 재료를 구할 수 없음,spmovesets:estoque_celuloide
+SP Movesets (막힌 모드),Herald's Scythe,Shadow Orb,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,2031,Herald's Scythe,수리 재료를 구할 수 없음,spmovesets:guadana_heraldo
+SP Movesets (막힌 모드),Mist Katana,Mist Orb,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,2031,Mist Katana,수리 재료를 구할 수 없음,spmovesets:katana_niebla
+SP Movesets (막힌 모드),Glacial Lance,Frost Orb,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,2031,Glacial Lance,수리 재료를 구할 수 없음,spmovesets:lanza_glacial
+SP Movesets (막힌 모드),Seraph's Lance,Divine Orb,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,2031,Seraph's Lance,수리 재료를 구할 수 없음,spmovesets:lanza_serafin
+SP Movesets (막힌 모드),Gravity Maul,Gravity Orb,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,2031,Gravity Maul,수리 재료를 구할 수 없음,spmovesets:mazo_gravitatorio
+SP Movesets (막힌 모드),Surgeon's Nodachi,Spatial Orb,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,2031,Surgeon's Nodachi,수리 재료를 구할 수 없음,spmovesets:nodachi_cirujano
+SP Movesets (막힌 모드),Shock Bracelets,Impact Orb,구할 수 없음 (막힌 모드의 아이템),구할 수 없음,팔지 않음,2031,Shock Bracelets,수리 재료를 구할 수 없음,spmovesets:pulseras_choque
+Spelunkery,Flint Hammer and Chisel,부싯돌,장비 상인 10 G,구하기 쉬움,팔지 않음,128,Flint Hammer and Chisel,,spelunkery:flint_hammer_and_chisel
+Spelunkery,Iron Pick on a Stick,,,재료 없음,팔지 않음,1200,Iron Pick on a Stick,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,spelunkery:iron_pick_on_a_stick
+Spelunkery,Obsidian Hammer and Chisel,흑요석,장비 상인 20 G,구하기 쉬움,팔지 않음,1024,Obsidian Hammer and Chisel,,spelunkery:obsidian_hammer_and_chisel
+Spelunkery,Parachute,양털 (색 무관),농부·잡화 상인 3 G,구하기 쉬움,팔지 않음,16,Parachute,,spelunkery:parachute
+Starcatcher,푸른 수정 낚싯대,,,재료 없음,"낚시 상인 10,000 G",128,Azure Crystal Rod,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,starcatcher:azure_crystal_rod
+Starcatcher,대나무 낚싯대,,,재료 없음,"낚시 상인 10,000 G",128,Bamboo Rod,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,starcatcher:bamboo_rod
+Starcatcher,골때리는 낚싯대,,,재료 없음,"낚시 상인 10,000 G",128,Boner Rod,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,starcatcher:boner_rod
+Starcatcher,초라한 낚싯대,,,재료 없음,"낚시 상인 10,000 G",128,Humble Rod,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,starcatcher:humble_rod
+Starcatcher,아이스본 낚싯대,,,재료 없음,"낚시 상인 10,000 G",128,Iceborn Rod,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,starcatcher:iceborn_rod
+Starcatcher,무성한 발광 열매 낚싯대,,,재료 없음,"낚시 상인 10,000 G",128,Lush Glowberry Rod,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,starcatcher:lush_glowberry_rod
+Starcatcher,용암벼림 낚싯대,,,재료 없음,"낚시 상인 10,000 G",128,Magmaforged Rod,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,starcatcher:magmaforged_rod
+Starcatcher,자연학자 낚싯대,,,재료 없음,"낚시 상인 10,000 G",128,Naturalist Rod,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,starcatcher:naturalist_rod
+Starcatcher,흑요석 낚싯대,,,재료 없음,"낚시 상인 10,000 G",128,Obsidian Rod,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,starcatcher:obsidian_rod
+Starcatcher,상어이빨 낚싯대,,,재료 없음,"낚시 상인 10,000 G",128,Sharktooth Rod,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,starcatcher:sharktooth_rod
+Starcatcher,하늘 낚싯대,,,재료 없음,"낚시 상인 10,000 G",128,Sky Rod,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,starcatcher:sky_rod
+Starcatcher,끈적한 낚싯대,,,재료 없음,"낚시 상인 10,000 G",128,Slimed Rod,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,starcatcher:slimed_rod
+Starcatcher,스타캐쳐의 낚싯대,,,재료 없음,낚시 상인 834 G,128,Starcatcher's Rod,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,starcatcher:starcatcher_rod
+Supplementaries,item.supplementaries.bamboo_spikes_tipped.effect.empty,,,재료 없음,팔지 않음,16,item.supplementaries.bamboo_spikes_tipped.effect.empty,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,supplementaries:bamboo_spikes_tipped
+Supplementaries,비눗방울 완구,,,재료 없음,팔지 않음,250,Bubble Blower,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,supplementaries:bubble_blower
+Supplementaries,플루트,대나무,농부 상인 1 G,구하기 쉬움,팔지 않음,64,Flute,,supplementaries:flute
+Supplementaries,밧줄 화살,,,재료 없음,팔지 않음,32,Rope Arrow,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,supplementaries:rope_arrow
+Supplementaries,총알총,,,재료 없음,장비 상인 485 G,192,Slingshot,수리 재료 없음 — 같은 장비 둘을 모루에서 합치기,supplementaries:slingshot
+Supplementaries,렌치,구리 주괴,장비 상인 30 G,구하기 쉬움,팔지 않음,200,Wrench,,supplementaries:wrench
+Weapons of Miracles,Agony,네더 석영,장비 상인 20 G,구하기 쉬움,"장비 상인 130,000 G",1625,Agony,,wom:agony
+Weapons of Miracles,Antitheus,Demon seal,상점·드랍 목록에 없음 (조합·채굴 등은 미확인),미확인,"장비 상인 400,000 G",6666,Antitheus,재료를 구하는 길 미확인,wom:antitheus
+Weapons of Miracles,Blackstar,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 260,000 G",3856,Blackstar,,wom:blackstar
+Weapons of Miracles,Celerity bracelets,네더라이트 파편,"장비 상인 3,000 G",구하기 쉬움,팔지 않음,1136,Celerity bracelets,,wom:celerity_bracelet
+Weapons of Miracles,Cursed Mask,뼈 블록,뼛가루 9개로 조합,구하기 쉬움,"장비 상인 125,250 G",560,Cursed Mask,,wom:cursed_mask
+Weapons of Miracles,Demon bracelets,네더라이트 파편,"장비 상인 3,000 G",구하기 쉬움,"장비 상인 234,500 G",1136,Demon bracelets,,wom:demon_bracelet
+Weapons of Miracles,Diamond armlet,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 137,250 G",560,Diamond armlet,,wom:diamond_armbracelet
+Weapons of Miracles,Diamond crown,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 186,500 G",560,Diamond crown,,wom:diamond_crown
+Weapons of Miracles,Diamond Greataxe,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 60,000 G",1561,Diamond Greataxe,,wom:diamond_greataxe
+Weapons of Miracles,Diamond calf strap,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 161,500 G",560,Diamond calf strap,,wom:diamond_legbottomseal
+Weapons of Miracles,Diamond thigh strap,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 176,750 G",560,Diamond thigh strap,,wom:diamond_legtopseal
+Weapons of Miracles,Diamond staff,다이아몬드,"장비 상인 1,000 G",구하기 쉬움,"장비 상인 12,000 G",3902,Diamond staff,,wom:diamond_staff
+Weapons of Miracles,Emerald ankle bracelet,에메랄드,야생 상자 · 몹 드랍 · 낚시·물물교환,구하기 쉬움,"장비 상인 234,250 G",640,Emerald ankle bracelet,,wom:emerald_anklebracelet
+Weapons of Miracles,Emerald back cercle,에메랄드,야생 상자 · 몹 드랍 · 낚시·물물교환,구하기 쉬움,"장비 상인 274,750 G",640,Emerald back cercle,,wom:emerald_chakra
+Weapons of Miracles,Emerald ear rings,에메랄드,야생 상자 · 몹 드랍 · 낚시·물물교환,구하기 쉬움,"장비 상인 261,250 G",640,Emerald ear rings,,wom:emerald_earrings
+Weapons of Miracles,Emerald tasset,에메랄드,야생 상자 · 몹 드랍 · 낚시·물물교환,구하기 쉬움,"장비 상인 272,250 G",640,Emerald tasset,,wom:emerald_tasset
+Weapons of Miracles,Ender blaster,우는 흑요석,야생 상자,구하기 쉬움,팔지 않음,3250,Ender blaster,,wom:ender_blaster
+Weapons of Miracles,Evil Ôdachi,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 130,000 G",2031,Evil Ôdachi,,wom:evil_tachi
+Weapons of Miracles,Gesetz,네더 석영,장비 상인 20 G,구하기 쉬움,"장비 상인 110,000 G",4157,Gesetz,,wom:gesetz
+Weapons of Miracles,Golden Pocket watch,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 28,000 G",400,Golden Pocket watch,,wom:golden_chrono
+Weapons of Miracles,Golden Greataxe,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 13,000 G",32,Golden Greataxe,,wom:golden_greataxe
+Weapons of Miracles,Golden suspenders,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 22,500 G",400,Golden suspenders,,wom:golden_kit
+Weapons of Miracles,Golden moccasins,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 86,750 G",400,Golden moccasins,,wom:golden_mokassin
+Weapons of Miracles,Golden monocle,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 86,750 G",400,Golden monocle,,wom:golden_monocle
+Weapons of Miracles,Golden staff ,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 2,000 G",80,Golden staff ,,wom:golden_staff
+Weapons of Miracles,Herrscher,네더 석영,장비 상인 20 G,구하기 쉬움,"장비 상인 120,000 G",1582,Herrscher,,wom:herrscher
+Weapons of Miracles,Hollow Longsword,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 60,000 G",250,Hollow Longsword,,wom:hollow_longsword
+Weapons of Miracles,Iron Greataxe,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 15,000 G",250,Iron Greataxe,,wom:iron_greataxe
+Weapons of Miracles,Iron staff,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 2,000 G",625,Iron staff,,wom:iron_staff
+Weapons of Miracles,Clawed Gauntle,네더 석영,장비 상인 20 G,구하기 쉬움,"장비 상인 120,000 G",1582,Clawed Gauntle,,wom:jabberwocky
+Weapons of Miracles,Moonless,네더 석영,장비 상인 20 G,구하기 쉬움,"장비 상인 150,000 G",1625,Moonless,,wom:moonless
+Weapons of Miracles,Napoleon,석영 블록,네더 석영 4개로 조합,구하기 쉬움,"장비 상인 380,000 G",1625,Napoleon,,wom:napoleon
+Weapons of Miracles,Netherite Belt,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 304,500 G",720,Netherite Belt,,wom:netherite_belt
+Weapons of Miracles,Netherite shackles,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 308,000 G",720,Netherite shackles,,wom:netherite_chains
+Weapons of Miracles,Netherite Greataxe,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 250,000 G",2031,Netherite Greataxe,,wom:netherite_greataxe
+Weapons of Miracles,Netherite chains,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 305,000 G",720,Netherite chains,,wom:netherite_manicle
+Weapons of Miracles,Netherite Mask,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 336,500 G",720,Netherite Mask,,wom:netherite_mask
+Weapons of Miracles,Netherite staff,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 50,000 G",5077,Netherite staff,,wom:netherite_staff
+Weapons of Miracles,Nova,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 220,000 G",3856,Nova,,wom:nova
+Weapons of Miracles,Obsidian bracelets,네더라이트 파편,"장비 상인 3,000 G",구하기 쉬움,팔지 않음,1136,Obsidian bracelets,,wom:obsidian_bracelet
+Weapons of Miracles,Orbit,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 288,750 G",1625,Orbit,,wom:orbit
+Weapons of Miracles,Ruine,흑요석,장비 상인 20 G,구하기 쉬움,"장비 상인 180,000 G",1625,Ruine,,wom:ruine
+Weapons of Miracles,Satsujin,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 283,250 G",1666,Satsujin,,wom:satsujin
+Weapons of Miracles,Solar,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 380,000 G",1625,Solar,,wom:solar
+Weapons of Miracles,Stone staff,심층암 조약돌 / 조약돌 / 흑암,채굴 / 잡화 상인 1 G / 채굴 (네더),구하기 쉬움,장비 상인 500 G,327,Stone staff,,wom:stone_staff
+Weapons of Miracles,Torment,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 160,000 G",1625,Torment,,wom:tormented_mind
+Weapons of Miracles,Unholy Mask,석탄 블록,석탄 9개로 조합,구하기 쉬움,"장비 상인 233,500 G",560,Unholy Mask,,wom:unholy_cursed_mask
+Weapons of Miracles,Wooden staff,나무 판자 (종류 무관),잡화 상인 2 G,구하기 쉬움,장비 상인 500 G,147,Wooden staff,,wom:wooden_staff
+Wizards,비전 로브 상의,양털 (색 무관),농부·잡화 상인 3 G,구하기 쉬움,"장비 상인 4,500 G",320,Arcane Robe Top,,wizards:arcane_robe_chest
+Wizards,비전 부츠,양털 (색 무관),농부·잡화 상인 3 G,구하기 쉬움,"장비 상인 18,900 G",260,Arcane Boots,,wizards:arcane_robe_feet
+Wizards,비전 모자,양털 (색 무관),농부·잡화 상인 3 G,구하기 쉬움,"장비 상인 18,900 G",220,Arcane Hat,,wizards:arcane_robe_head
+Wizards,비전 로브 하의,양털 (색 무관),농부·잡화 상인 3 G,구하기 쉬움,"장비 상인 5,600 G",300,Arcane Robe Bottom,,wizards:arcane_robe_legs
+Wizards,불 로브 상의,양털 (색 무관),농부·잡화 상인 3 G,구하기 쉬움,"장비 상인 4,200 G",320,Fire Robe Top,,wizards:fire_robe_chest
+Wizards,불 부츠,양털 (색 무관),농부·잡화 상인 3 G,구하기 쉬움,"장비 상인 18,250 G",260,Fire Boots,,wizards:fire_robe_feet
+Wizards,불 모자,양털 (색 무관),농부·잡화 상인 3 G,구하기 쉬움,"장비 상인 18,250 G",220,Fire Hat,,wizards:fire_robe_head
+Wizards,불 로브 하의,양털 (색 무관),농부·잡화 상인 3 G,구하기 쉬움,"장비 상인 5,150 G",300,Fire Robe Bottom,,wizards:fire_robe_legs
+Wizards,서리 로브 상의,양털 (색 무관),농부·잡화 상인 3 G,구하기 쉬움,"장비 상인 4,200 G",320,Frost Robe Top,,wizards:frost_robe_chest
+Wizards,서리 부츠,양털 (색 무관),농부·잡화 상인 3 G,구하기 쉬움,"장비 상인 18,250 G",260,Frost Boots,,wizards:frost_robe_feet
+Wizards,서리 모자,양털 (색 무관),농부·잡화 상인 3 G,구하기 쉬움,"장비 상인 18,250 G",220,Frost Hat,,wizards:frost_robe_head
+Wizards,서리 로브 하의,양털 (색 무관),농부·잡화 상인 3 G,구하기 쉬움,"장비 상인 5,100 G",300,Frost Robe Bottom,,wizards:frost_robe_legs
+Wizards,네더라이트 비전 로브 상의,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 7,000 G",480,Netherite Arcane Robe Top,,wizards:netherite_arcane_robe_chest
+Wizards,네더라이트 비전 부츠,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 23,400 G",390,Netherite Arcane Boots,,wizards:netherite_arcane_robe_feet
+Wizards,네더라이트 비전 모자,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 23,400 G",330,Netherite Arcane Hat,,wizards:netherite_arcane_robe_head
+Wizards,네더라이트 비전 로브 하의,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 10,300 G",450,Netherite Arcane Robe Bottom,,wizards:netherite_arcane_robe_legs
+Wizards,네더라이트 불 로브 상의,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 6,400 G",480,Netherite Fire Robe Top,,wizards:netherite_fire_robe_chest
+Wizards,네더라이트 불 부츠,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 22,450 G",390,Netherite Fire Boots,,wizards:netherite_fire_robe_feet
+Wizards,네더라이트 불 모자,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 22,450 G",330,Netherite Fire Hat,,wizards:netherite_fire_robe_head
+Wizards,네더라이트 불 로브 하의,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 8,950 G",450,Netherite Fire Robe Bottom,,wizards:netherite_fire_robe_legs
+Wizards,네더라이트 서리 로브 상의,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 6,150 G",480,Netherite Frost Robe Top,,wizards:netherite_frost_robe_chest
+Wizards,네더라이트 서리 부츠,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 22,050 G",390,Netherite Frost Boots,,wizards:netherite_frost_robe_feet
+Wizards,네더라이트 서리 모자,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 22,050 G",330,Netherite Frost Hat,,wizards:netherite_frost_robe_head
+Wizards,네더라이트 서리 로브 하의,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 8,500 G",450,Netherite Frost Robe Bottom,,wizards:netherite_frost_robe_legs
+Wizards,비전 스태프,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 1,400 G",1561,Arcane Staff,,wizards:staff_arcane
+Wizards,불 스태프,금 주괴,장비 상인 300 G,구하기 쉬움,"장비 상인 1,400 G",1561,Fire Staff,,wizards:staff_fire
+Wizards,서리 스태프,철 주괴,장비 상인 150 G,구하기 쉬움,"장비 상인 1,400 G",1561,Frost Staff,,wizards:staff_frost
+Wizards,네더라이트 비전 스태프,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 102,650 G",2031,Netherite Arcane Staff,,wizards:staff_netherite_arcane
+Wizards,네더라이트 불 스태프,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 102,750 G",2031,Netherite Fire Staff,,wizards:staff_netherite_fire
+Wizards,네더라이트 서리 스태프,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 101,800 G",2031,Netherite Frost Staff,,wizards:staff_netherite_frost
+Wizards,루비 불 스태프,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 7,900 G",2031,Ruby Fire Staff,,wizards:staff_ruby_fire
+Wizards,마법사 스태프,막대기,식품 상인 1 G,구하기 쉬움,장비 상인 320 G,250,Wizard Staff,,wizards:staff_wizard
+Wizards,비전 완드,금 주괴,장비 상인 300 G,구하기 쉬움,장비 상인 612 G,1561,Arcane Wand,,wizards:wand_arcane
+Wizards,불 완드,금 주괴,장비 상인 300 G,구하기 쉬움,장비 상인 640 G,1561,Fire Wand,,wizards:wand_fire
+Wizards,서리 완드,철 주괴,장비 상인 150 G,구하기 쉬움,장비 상인 302 G,1561,Frost Wand,,wizards:wand_frost
+Wizards,네더라이트 비전 완드,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 102,550 G",2031,Netherite Arcane Wand,,wizards:wand_netherite_arcane
+Wizards,네더라이트 불 완드,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 102,600 G",2031,Netherite Fire Wand,,wizards:wand_netherite_fire
+Wizards,네더라이트 서리 완드,네더라이트 주괴,"장비 상인 13,200 G",구하기 쉬움,"장비 상인 101,750 G",2031,Netherite Frost Wand,,wizards:wand_netherite_frost
+Wizards,초심자 완드,막대기,식품 상인 1 G,구하기 쉬움,장비 상인 102 G,131,Novice Wand,,wizards:wand_novice
+Wizards,마법사 로브 상의,양털 (색 무관),농부·잡화 상인 3 G,구하기 쉬움,"장비 상인 5,350 G",160,Wizard Robe Top,,wizards:wizard_robe_chest
+Wizards,마법사 부츠,양털 (색 무관),농부·잡화 상인 3 G,구하기 쉬움,"장비 상인 20,700 G",130,Wizard Boots,,wizards:wizard_robe_feet
+Wizards,마법사 모자,양털 (색 무관),농부·잡화 상인 3 G,구하기 쉬움,"장비 상인 20,700 G",110,Wizard Hat,,wizards:wizard_robe_head
+Wizards,마법사 로브 하의,양털 (색 무관),농부·잡화 상인 3 G,구하기 쉬움,"장비 상인 7,100 G",150,Wizard Robe Bottom,,wizards:wizard_robe_legs
