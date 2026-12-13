@@ -940,6 +940,16 @@ public final class ShopLoader {
         if (!marked.isEmpty()) out.notes.add("자동 값 × autoMarkup 품목 " + marked.size() + "종: " + String.join(", ", marked));
         // 3.90.1 (P-11 · P-13 "내가 설정한 그 가격 그대로"): 편집기에서 값만 고친 자동 상품 — 사는 값 = 적은 값.
         // 상점이 사 주는 값(매입가)이 그보다 비싸면 사서 되파는 돈벌이가 되므로, 그때는 그 물건의 매입가를 적은 값까지 내린다 (값은 그대로).
+        // 4.9.9: 제작품의 매입가를 자동 값 단계가 모두 끝난 뒤의 재료 값으로 한 번 더 맞춘다 (앞에서 이미 내린 품목만). Starcatcher 5.0 의 꾸민 낚싯대 12종이
+        // 재료 (낚싯대 + 꾸밈 틀) 보다 4.17 G 비싸게 남던 것 — 재료 값이 제작품을 내린 뒤의 단계에서 더 내려갔다.
+        // 편집기에서 적은 값 (아래 exactPrice) 보다는 앞에 둔다: 적은 값은 「그 물건의 매입가만」 내리고 다른 물건은 그대로 두기로 했다 (3.90.1 P-13).
+        if (scan != null && out.solved != null && !lastCraftCapForTest.isEmpty()) {
+            try {
+                applyCraftCap(scan, pc, out, out.solved, new HashSet<>(lastCraftCapForTest.keySet()));
+            } catch (Throwable t) {
+                RtShop.LOGGER.error("[rtshop] 제작품 매입가의 마지막 맞춤 중 오류 (앞의 값 그대로)", t);
+            }
+        }
         List<String> exacts = new ArrayList<>();
         for (Price p : prices.values()) {
             if (p.exactPrice <= 0) continue;
@@ -959,15 +969,6 @@ public final class ShopLoader {
         }
         if (!exacts.isEmpty()) out.notes.add("편집기에서 값을 정한 자동 상품 " + exacts.size() + "종 (\"exact\": true — 적은 값 그대로, 장비 값 올리기를 곱하지 않음): " + String.join(", ", exacts));
 
-        // 4.9.9: 제작품의 매입가를 맨 끝의 재료 값으로 한 번 더 맞춘다 (앞에서 이미 내린 품목만). Starcatcher 5.0 의 꾸민 낚싯대 12종이
-        // 재료 (낚싯대 + 꾸밈 틀) 보다 4.17 G 비싸게 남던 것 — 재료 값이 제작품을 내린 뒤의 단계에서 더 내려갔다.
-        if (scan != null && out.solved != null && !lastCraftCapForTest.isEmpty()) {
-            try {
-                applyCraftCap(scan, pc, out, out.solved, new HashSet<>(lastCraftCapForTest.keySet()));
-            } catch (Throwable t) {
-                RtShop.LOGGER.error("[rtshop] 제작품 매입가의 마지막 맞춤 중 오류 (앞의 값 그대로)", t);
-            }
-        }
         FarmConfig fc = FarmConfig.get();
         for (Raw r : raws) {
             List<ShopData.Entry> entries = new ArrayList<>();

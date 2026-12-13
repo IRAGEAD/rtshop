@@ -236,7 +236,9 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   ④ 크리에이티브 · 관전 / 오버월드 밖 / 구조물에서 멂 = 접속 동안 한 번 알림 (once) ⑤ needs 가 짧은 진행 칸을 0 으로 읽음 ⑥ WHY (마지막 까닭) + `/rtshop vanguard` (자기 것, 그 자리에서 다시 시도 · 기다림 건너뜀) ·
   `/rtshop vanguard <이름>` (OP). Test499.vanguard. **사용자에게 물어 둔 것**: 안 나올 때 채팅에 글이 떴는지 · 어디 서 있었는지 — 답이나 `/rtshop vanguard` 결과가 오면 원인을 확정.
   **통합 시험 (integration) 이 Modrinth 의 새 Starcatcher 5.0 을 받으며 2 실패** (3.94.7 CP-1 · 3.94.8 EC-1: 꾸민 낚싯대 12종이 재료 — 낚싯대 + 꾸밈 틀 — 보다 4.17 G 비쌈, 낚싯대는 싸게 만들 수 있게 되어 상점가 10000 → 62) →
-  ShopLoader: 제작품 매입가의 마지막 맞춤 (applyCraftCap(…, only) — 값 단계의 맨 끝에서 이미 내린 품목만 다시, 여유 0.02 로 점검과 같게 → 지금 모드팩 값은 그대로) · 사슬이 긴 경우를 위해 바퀴 8 → 14 · 한 품목 3 → 6번.
+  ShopLoader: 제작품 매입가의 마지막 맞춤 (applyCraftCap(…, only) — 자동 값 단계가 끝난 뒤 · 편집기에서 적은 값 (exactPrice) 단계의 앞에서, 이미 내린 품목만 다시, 여유 0.02 로 점검과 같게 → 지금 모드팩 값은 그대로) ·
+  사슬이 긴 경우를 위해 바퀴 8 → 14 · 한 품목 3 → 6번. (첫 시도 run 49062228525 는 맞춤을 맨 끝에 둬서 3.90.1 P-13 「적은 값은 그 물건의 매입가만 내리고 다른 것은 그대로」 가 실패 —
+  네더라이트 검의 매입가가 함께 내려감 → 적은 값 단계의 앞으로 옮김.)
   모드팩 (fullpack) 의 Starcatcher 는 고정된 판 (3.3.x) 이라 영향 없음 — **사용자가 Starcatcher 를 5.0 으로 올리면 낚싯대 값이 10000 → 62 G 로 내려가니 올리기 전에 알릴 것**.
   **12:18 「방패로 막기와 가드/패링의 조작키를 분리」**: Epic Fight (팩 20.14.17, 소스 github Antikythera-Studios/epicfight 1.20.1) 의 가드 키는 조작 설정에서 바꿀 수 있지만 (key.epicfight.guard, 20.12.1 부터),
   ControlEngine.maybeGuard 가 주 손 · 보조 손에 ShieldItem 이 있으면 가드 요청을 보내지 않음 (shouldCancelGuard) → 방패를 든 채로는 가드/패링 불가. 계획 (다음 판): 가드 키가 사용 (오른쪽 클릭) 과 다른 키일 때만
