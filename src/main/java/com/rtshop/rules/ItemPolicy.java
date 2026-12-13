@@ -82,8 +82,10 @@ public final class ItemPolicy {
          *  15 (3.95.0 EC-2, 사용자 12-07 "시장 경제도 다시 검토, 수정하고 내가 따로 저장한 가격도 네 설정대로" · 고른 「가. 모두 절반」):
          *     만들 수 있는 장비의 상점 값 올리기 배수 2 · 3 · 5 → 1 · 1.5 · 2.5 (절반) — 파일에 고친 값이 있어도 덮는다.
          *  16 (4.9.7, 사용자 12-12 23:10 「상자나 야생에서 모든 방법으로 얻을 수 없도록 막은 조치는 완벽히 된거야?」): tradeLikeChest ·
-         *     structureLikeChest — 주민 · 떠돌이 상인이 파는 것과 건축물에 미리 놓인 물건(액자 · 갑옷 거치대 · 미리 채운 보관함)도 야생 상자와 같은 규칙. */
-        public static final int VERSION = 16;
+         *     structureLikeChest — 주민 · 떠돌이 상인이 파는 것과 건축물에 미리 놓인 물건(액자 · 갑옷 거치대 · 미리 채운 보관함)도 야생 상자와 같은 규칙. 
+         *  17 (4.9.8, 사용자 12-13 09:28 「가로 하자」): tradeAllow — 야생 상자 규칙에 걸리지만 해가 없어 주민이 계속 파는 것
+         *     (농작물 · 퇴비 · 비료 · 주방 도구 · 레시피 · 장식 재료 · 크루피어 고용 카드). */
+        public static final int VERSION = 17;
         /** 읽어 온 파일이 예전 판이라 고쳐 썼는가 (다시 저장한다). */
         transient boolean migrated;
         public boolean enabled = true;
@@ -111,6 +113,15 @@ public final class ItemPolicy {
         public final Set<String> recipeBanMods = new LinkedHashSet<>();
         /** 3.82: 주민 · 떠돌이 상인의 거래에 오르면 안 되는 아이템 (파는 것 · 값 모두, "모드:*" 는 NBT 에 그 모드가 적힌 것도). */
         public final Set<String> tradeBan = new LinkedHashSet<>();
+        /**
+         * 4.9.8: tradeLikeChest (야생 상자 규칙) 에 걸려도 주민 · 떠돌이 상인이 계속 파는 것 — 해가 없는 모드 물건. tradeBan · 인챈트 규칙은 이 목록보다 앞선다.
+         */
+        public final Set<String> tradeAllow = new LinkedHashSet<>();
+        /** 4.9.8 기본 tradeAllow: 사용자 12-13 09:28 이 고른 「해가 없는 것만 되살리기」 (쇠스랑 · 작업복 같은 장비, 모드 장비 · 장신구 · 고대의 책은 들어가지 않는다). */
+        public static final List<String> TRADE_ALLOW_498 = List.of(
+                "farm_and_charm:barley", "farm_and_charm:oat", "farm_and_charm:farmer_salad", "farm_and_charm:compost", "farm_and_charm:fertilizer",
+                "kaleidoscope_cookery:kitchen_shovel", "kaleidoscope_cookery:iron_kitchen_knife", "kaleidoscope_cookery:stockpot_lid", "kaleidoscope_cookery:recipe_item",
+                "supplementaries:ash_brick", "supplementaries:antique_ink", "roulettecasino:croupier_hiring_card");
         /** 3.84: 이 모드들의 장비(무기 · 방어구 · 방패 · 활 · 도구 · 장신구)는 NPC 상점에 오르지 않는다 (재료 · 음식은 그대로). */
         public final Set<String> shopBanGearMods = new LinkedHashSet<>();
         public boolean recipeBanStaffs = true;
@@ -225,6 +236,7 @@ public final class ItemPolicy {
             c.blockDropBan.add(BOMD_390 + ":*");
             c.shopBanGearMods.add("aquamirae");
             c.tradeBan.add("spmovesets:*");   // 3.82: 지도 제작자의 원소 지도(값: 에메랄드 + 뽑기 열쇠) 등
+            c.tradeAllow.addAll(TRADE_ALLOW_498);
             c.lootAllow.addAll(List.of("irons_spellbooks:*_ink", "irons_spellbooks:ink_*"));
             c.recipeBan.addAll(List.of("tacz:*", "lrtactical:*", "rtshop:enhance_anvil", "create:*", "betternether:*", "spmovesets:*"));
             c.recipeBan.addAll(NEW_MODS_384);
@@ -261,6 +273,8 @@ public final class ItemPolicy {
             help.add("shopBannedKeepOwnWays: shopBan 에 적힌 모드의 장비는 '상점에서만' 규칙에서 빠진다 (조합법·전리품 그대로). 전리품까지 막으려면 lootBan 에도 적는다.");
             help.add("chestOnlySafeModItems · chestKeepPlain (3.92): 야생의 상자에서 모드 아이템은 기본으로 나오지 않는다 — 남는 것은 퀘스트가 건네 달라는 것, lootAllow 에 적은 것, 그리고 chestKeepPlain 이 true 면 효과 없는 음식과 기능 없는 블록(장식 · 식물 · 씨앗). 더 남기려면 lootAllow 에 적는다. 몹의 드랍은 mob_rules.json 의 drops (removeModItems · keepItems).");
             help.add("chestNoModGear · chestBan (3.92): 야생의 상자(건축물의 보관함)에서는 모드의 무기 · 방어구 · 도구 · 장신구가 하나도 나오지 않고(보스 아이템 · keep 도), chestBan 의 물건(기본: 모든 인챈트 북 · Epic Fight 스킬북)도 나오지 않는다. 몹 · 보스의 드롭은 mob_rules.json, 낚시 · 채집은 아래 gatherBan 쪽.");
+            help.add("tradeAllow (4.9.8): tradeLikeChest 에 걸려도 주민 · 떠돌이 상인이 계속 파는 아이템 (\"모드:*\" 도 됨) — 해가 없는 모드 물건을 적는다. "
+                    + "tradeBan 과 인챈트 규칙 (noEnchantTrades) 이 이 목록보다 앞선다.");
             help.add("tradeLikeChest · structureLikeChest (4.9.7): 주민 · 떠돌이 상인이 파는 것, 건축물에 처음부터 놓인 액자 · 갑옷 거치대의 물건과 전리품 표 없이 미리 채운 보관함의 물건도 "
                     + "야생 상자와 같은 규칙 (chestNoModGear · chestBan · chestOnlySafeModItems …) 으로 빠진다. 끄면 예전처럼 거래는 tradeBan · 인챈트 규칙만, 건축물은 그대로.");
             help.add("noEnchantTable · noEnchantTrades · noEnchantAnvil (3.94.4): 인챈트를 직접 만드는 길을 막는다 — 인챈트 테이블은 열리지 않고, 주민 · 떠돌이 상인은 인챈트 북 · 인챈트가 붙은 물건을 팔지 않으며, 모루에 인챈트 북이나 인챈트가 붙은 물건을 넣으면 결과가 나오지 않는다 (수리 · 이름 바꾸기는 됨). 이미 가진 인챈트 장비는 그대로. false 로 바꾸면 그 길이 다시 열린다.");
@@ -274,6 +288,7 @@ public final class ItemPolicy {
             o.addProperty("enabled", enabled);
             o.add("shopBan", arr(shopBan));
             o.add("tradeBan", arr(tradeBan));
+            o.add("tradeAllow", arr(tradeAllow));
             o.add("shopBanGearMods", arr(shopBanGearMods));
             o.addProperty("shopBanBossItems", shopBanBossItems);
             o.addProperty("shopBanGuns", shopBanGuns);
@@ -340,6 +355,7 @@ public final class ItemPolicy {
             c.enabled = bool(o, "enabled", true);
             strings(o, "shopBan", c.shopBan, d.shopBan);
             strings(o, "tradeBan", c.tradeBan, d.tradeBan);
+            strings(o, "tradeAllow", c.tradeAllow, d.tradeAllow);
             strings(o, "shopBanGearMods", c.shopBanGearMods, v0(o) < 9 ? Set.<String>of() : d.shopBanGearMods);
             c.shopBanBossItems = bool(o, "shopBanBossItems", true);
             c.shopBanGuns = bool(o, "shopBanGuns", true);
@@ -394,6 +410,7 @@ public final class ItemPolicy {
             c.gearRaiseHighFrom = (int) num(o, "gearRaiseHighFrom", d.gearRaiseHighFrom);
             c.gearRaiseStrongDps = num(o, "gearRaiseStrongDps", d.gearRaiseStrongDps);
             int v = v0(o);
+            if (v < 17) c.migrated = true;   // 4.9.8: 계속 파는 것의 목록(tradeAllow)을 파일에 적는다
             if (v < 16) c.migrated = true;   // 4.9.7: 거래 · 건축물의 새 칸(tradeLikeChest · structureLikeChest)을 파일에 적는다
             if (v < 15) {   // 3.95.0 (EC-2): 장비 값 절반 — "따로 저장한 가격도 네 설정대로" 라서 고친 값도 덮는다
                 c.gearRaiseLow = d.gearRaiseLow;
@@ -548,7 +565,7 @@ public final class ItemPolicy {
     /** 한 번 읽은 규칙과 거기서 셈한 것. 바꿀 때는 통째로 갈아 끼운다 (전리품은 다른 스레드에서도 묻는다). */
     private static final class State {
         final Config c;
-        final Pat shopBan, bossItems, notBoss, lootBan, lootAllow, recipeBan, keep, blockDropBan, gachaBan, tradeBan, chestBan, gatherBan, fishingKeep;
+        final Pat shopBan, bossItems, notBoss, lootBan, lootAllow, recipeBan, keep, blockDropBan, gachaBan, tradeBan, tradeAllow, chestBan, gatherBan, fishingKeep;
         /** tradeBan 의 "모드:*" 에서 뽑은 "모드:" 와 ".모드." (번역 키) — NBT 글에 들어 있으면 그 모드의 물건으로 본다. */
         final List<String> tradeBanTags = new ArrayList<>();
         final List<Map.Entry<Pat, Double>> factors = new ArrayList<>();
@@ -569,6 +586,7 @@ public final class ItemPolicy {
             blockDropBan = new Pat(c.blockDropBan);
             gachaBan = new Pat(c.gachaBan);
             tradeBan = new Pat(c.tradeBan);
+            tradeAllow = new Pat(c.tradeAllow);
             chestBan = new Pat(c.chestBan);
             gatherBan = new Pat(c.gatherBan);
             fishingKeep = new Pat(c.fishingKeep);
@@ -920,6 +938,9 @@ public final class ItemPolicy {
     public static boolean tradeResultBanned(ItemStack stack) {
         State s = st();
         if (!s.c.enabled || !s.c.tradeLikeChest || stack == null || stack.isEmpty()) return false;
+        // 4.9.8: 해가 없어 계속 파는 것 (tradeAllow)
+        ResourceLocation allowId = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        if (allowId != null && s.tradeAllow.hit(allowId)) return false;
         // 인챈트 북 · 인챈트는 noEnchantTrades (EnchantRules) 가 맡는다 — 그 스위치를 끄면 다시 팔 수 있게. 인챈트가 붙은 모드 장비는 장비로서 여기서 빠진다.
         if (stack.getItem() instanceof net.minecraft.world.item.EnchantedBookItem) return false;
         if (stack.isEnchanted()) {

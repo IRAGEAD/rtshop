@@ -113,6 +113,21 @@ final class Test497 {
             v.setOffers(offers);
             int stripped = TradeGuard.strip(v);
             boolean left = v.getOffers().size() == 1 && v.getOffers().get(0).getResult().is(Items.BREAD);
+            // 4.9.8: tradeAllow 에 적으면 야생 상자 규칙에 걸려도 계속 판다 (적혀 있지 않은 다른 물건은 그대로 막힘)
+            tp.chestBan.add("minecraft:clock");
+            tp.tradeAllow.add("minecraft:compass");
+            ItemPolicy.setForTest(tp);
+            boolean allow = !ItemPolicy.tradeResultBanned(compass) && ItemPolicy.tradeResultBanned(new ItemStack(Items.CLOCK))
+                    && ItemPolicy.chestBanned(compass)   // 야생 상자에서는 여전히 나오지 않는다
+                    && (gear != null || EnchantRules.wrap(bad).getOffer(v, level.random) != null);
+            ItemPolicy.Config d = ItemPolicy.Config.defaults();
+            boolean defaults = d.tradeAllow.size() == 12 && d.tradeAllow.contains("roulettecasino:croupier_hiring_card") && d.tradeAllow.contains("kaleidoscope_cookery:recipe_item")
+                    && !d.tradeAllow.contains("farm_and_charm:pitchfork") && !d.tradeAllow.contains("farm_and_charm:dungarees") && !d.tradeAllow.contains("quark:ancient_tome");
+            check("4.9.8 tradeAllow: an item written there is sold by traders again although wild chests still don't give it, other banned items stay banned; "
+                            + "the default list is the 12 harmless items (crops · compost · fertilizer · kitchen tools · recipe · ash brick · antique ink · croupier hiring card), "
+                            + "not the pitchfork · dungarees · ancient tome",
+                    allow && defaults, "allow " + allow + " · defaults " + defaults + " " + d.tradeAllow.size());
+            tp.tradeAllow.clear();
             // 끄면 (tradeLikeChest = false) 예전처럼 판다
             tp.tradeLikeChest = false;
             ItemPolicy.setForTest(tp);
@@ -232,6 +247,7 @@ final class Test497 {
         out.append("# 「남음」 = 지금 판에서 그대로 파는 것 · 「… 뺌」 = 그 규칙으로 만들어지지 않거나 이미 있던 것도 빠짐. 지도 거래는 세계를 뒤져서 건너뜀.\n\n");
         Map<String, Integer> removedByMod = new TreeMap<>();
         int professions = 0, listings = 0, kept = 0, cut = 0, leak = 0, outside = 0;
+        java.util.Set<String> allowSold = new java.util.TreeSet<>(), allowLost = new java.util.TreeSet<>();   // 4.9.8: tradeAllow 의 물건 — 파는 것 · 그래도 빠진 것
         StringBuilder leaks = new StringBuilder();
         for (VillagerProfession prof : ForgeRegistries.VILLAGER_PROFESSIONS) {
             if (prof == VillagerProfession.NONE || prof == VillagerProfession.NITWIT) continue;
@@ -272,6 +288,10 @@ final class Test497 {
                         if (o == null) continue;
                         String id = String.valueOf(ForgeRegistries.ITEMS.getKey(o.getResult().getItem()));
                         String t = tag(o);
+                        if (ItemPolicy.Config.TRADE_ALLOW_498.contains(id)) {
+                            if (w != null && t.equals("남음")) allowSold.add(id);
+                            else if (!EnchantRules.enchanted(o.getResult())) allowLost.add(id);
+                        }
                         if (seen.put(id + (o.getResult().isEnchanted() ? " (인챈트)" : ""), t) == null) {
                             if (t.equals("남음")) kept++;
                             else {
@@ -338,6 +358,17 @@ final class Test497 {
         write("trades.txt", out.toString());
         SelfTest.info("4.9.7 trades in this pack: " + professions + " professions · " + listings + " trade templates · kept " + kept + " · removed " + cut + " (4.9.7 removes " + removedByMod
                 + ") · banned trades from templates added outside the trade event (made, then taken off when the trader is used) " + outside);
+        allowLost.removeAll(allowSold);
+        int installed = 0;
+        boolean gearStays = true;
+        for (String id : ItemPolicy.Config.TRADE_ALLOW_498) if (ForgeRegistries.ITEMS.containsKey(new ResourceLocation(id))) installed++;
+        for (String id : List.of("farm_and_charm:pitchfork", "farm_and_charm:dungarees", "quark:ancient_tome")) {
+            Item it = ForgeRegistries.ITEMS.getValue(new ResourceLocation(id));
+            if (it != null && it != Items.AIR && ForgeRegistries.ITEMS.containsKey(new ResourceLocation(id)) && !ItemPolicy.tradeResultBanned(new ItemStack(it))) gearStays = false;
+        }
+        SelfTest.info("4.9.8 harmless trades kept (tradeAllow): installed here " + installed + " of 12 · sold by a trader " + allowSold + " · still removed " + allowLost);
+        check("4.9.8 every harmless item of tradeAllow that a trader of this pack sells is sold again (none still removed), and the pitchfork · dungarees · ancient tome stay off the trades",
+                allowLost.isEmpty() && gearStays && (installed == 0 || !allowSold.isEmpty()), "sold " + allowSold + " · lost " + allowLost + " · gear stays " + gearStays + " · installed " + installed);
         check("4.9.7 no trade template of any villager profession or the wandering trader that went through the trade event makes a trade selling something wild chests don't give, "
                 + "an enchanted item or a trade-banned item", leak == 0, "leaks " + leak + " " + leaks);
     }
