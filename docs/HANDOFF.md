@@ -223,6 +223,10 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 - **늘 지킬 규칙 (12-09 00:52 사용자)**: 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」 — 새 능력 · 화살 · 성장은 장마다의 보스 · 몹과 견주어 보고 넣는다
   (견주기: docs/balance_growth_1209.md). 수치를 바꾸는 것은 여전히 사용자가 고른 뒤에만.
+- **(12-14 새벽) 4.10.2 (가지 v5-next108, 4.10.1 위) — 사용자 02:06 「보스들이 기억의 문 공간의 구역 너머로 탈출해서 … 일방적으로 당하는 일이 빈번」**: StoryArena 의 FIGHT 틱이 보스를
+  `inSlot` (반지름 + 12 · 높이 ± 20) 을 벗어날 때만 가운데로 되돌렸음 → 벽 (R + 0.5 ~ 2.5) 바로 밖 · 천장 위의 보스는 그대로. 고침: `pullBack` (중심 거리 > R + 1 · 발이 바닥 아래 0.5 · 머리가 천장 위 0.5 → 같은 방향의 R − 2 − 반폭 자리,
+  높이는 바닥 ~ 천장 − 키 − 1) + `contain` 을 틱마다, `repairShell` (build 를 shell(shellOnly) 로 나눔 — 바닥 y −2 ~ 0 · 벽 고리 · 천장만) 을 20틱마다, `LivingDestroyBlockEvent` 를 구역에서 취소 (explosionProof 가 켜져 있을 때).
+  시험 Test4102 (규칙 · 실제 보스전에서 벽 밖 · 천장 위 · 바닥 아래 · 안 · 구멍 메우기 · 부수기 취소). 보스가 따로 부르는 부하 · 투사체는 다루지 않음.
 - **(12-14 새벽) 4.10.1 (가지 v5-next107, 4.10.0 위) — 사용자 00:59 「종합 뽑기권의 확률을 낮춰줘.」 (고른 안 「강하게」 · 장 수 그대로)**: GachaConfig.defaultGrand 70 · 25 · 4.5 · 0.5 → 90 · 9 · 0.95 · 0.05,
   `grandVersion` (GRAND_VERSION 2) — fromJson 이 표식 없는 파일의 grand 가 옛 기본값이면 새 값으로 (grandMigrated → load(server) 가 파일을 다시 적음, CONFIG_VERSION 은 올리지 않음: 올리면 목록을 다시 만드는 길로 감).
   설명 (lang tip2) · 안내서 48판 (영어: tools/story_lang/en2/p1574.py, source2 1575줄) · README. 시험 Test4101 · Test396 의 비율.

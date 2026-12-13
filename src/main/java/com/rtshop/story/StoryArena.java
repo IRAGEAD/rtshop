@@ -755,13 +755,35 @@ public final class StoryArena {
     /** 둥근 경기장: 바닥(무늬), 낮은 담 위로 보이지 않는 벽과 천장, 빛. 물 테마는 안을 물로 채운다. */
     public static int build(ServerLevel level, BlockPos c, Spec spec) {
         Block[] pal = palette(spec.theme);
+        int R = spec.radius, H = spec.height;
+        int n = shell(level, c, spec, false);
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        decorate(level, c, spec, pal, pos);
+        // 남은 몹·물건 치우기
+        AABB box = new AABB(c).inflate(R + 4, H + 4, R + 4);
+        for (Entity e : level.getEntities((Entity) null, box, e -> !(e instanceof Player))) e.discard();
+        return n;
+    }
+
+    /**
+     * 4.10.2 (사용자 12-14 02:06 「보스들이 기억의 문 공간의 구역 너머로 탈출」): 바닥 · 벽 · 천장만 처음 모양으로 되돌린다 — 보스가 벽이나 바닥을 부숴 생긴 구멍을 메운다.
+     * 안쪽 (보스의 불 · 얼음 · 기둥) 은 건드리지 않는다. 고친 블록 수.
+     */
+    public static int repairShell(ServerLevel level, BlockPos c, Spec spec) {
+        return shell(level, c, spec, true);
+    }
+
+    private static int shell(ServerLevel level, BlockPos c, Spec spec, boolean shellOnly) {
+        Block[] pal = palette(spec.theme);
         int R = spec.radius, H = spec.height, n = 0;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int dx = -R - 3; dx <= R + 3; dx++) {
             for (int dz = -R - 3; dz <= R + 3; dz++) {
                 double d = Math.sqrt(dx * dx + dz * dz);
+                if (shellOnly && d > R + 2.5) continue;   // 벽 바깥의 빈 곳
                 level.getChunk((c.getX() + dx) >> 4, (c.getZ() + dz) >> 4);
                 for (int y = -2; y <= H + 2; y++) {
+                    if (shellOnly && d <= R + 0.5 && y >= 1 && y <= H) continue;   // 안쪽
                     pos.set(c.getX() + dx, c.getY() + y, c.getZ() + dz);
                     BlockState st;
                     if (d > R + 2.5) {
@@ -791,6 +813,11 @@ public final class StoryArena {
                 }
             }
         }
+        return n;
+    }
+
+    private static void decorate(ServerLevel level, BlockPos c, Spec spec, Block[] pal, BlockPos.MutableBlockPos pos) {
+        int R = spec.radius;
         // 기둥 여섯 개 (테마 장식)
         for (int k = 0; k < 6; k++) {
             double a = Math.PI * 2 * k / 6;
@@ -800,10 +827,73 @@ public final class StoryArena {
                 level.setBlock(pos, (y == 4 ? pal[3] : pal[4]).defaultBlockState(), 2);
             }
         }
-        // 남은 몹·물건 치우기
-        AABB box = new AABB(c).inflate(R + 4, H + 4, R + 4);
-        for (Entity e : level.getEntities((Entity) null, box, e -> !(e instanceof Player))) e.discard();
-        return n;
+    }
+
+    // ------------------------------------------------------------------ 4.10.2 보스를 구역 안에 둔다
+
+    /** 점검용: 보스를 안으로 되돌린 횟수 · 메운 블록 수. */
+    public static int pulledBackForTest, repairedForTest;
+
+    /**
+     * 보스가 있어도 되는 곳은 벽 안쪽 · 바닥 위 · 천장 아래뿐이다. 벗어났으면 되돌릴 자리 {x, y, z} (같은 방향의 벽 안쪽), 안이면 null.
+     * 전에는 벽에서 12칸 · 천장에서 20칸 넘게 멀어져야 가운데로 되돌려서, 벽 바로 밖이나 천장 위에 뜬 보스 (날아다니는 위더 · 순간이동하는 선장 카스) 는
+     * 맞지 않고 쏘기만 했다.
+     */
+    public static double[] pullBack(BlockPos c, Spec spec, double x, double y, double z, double halfWidth, double height) {
+        double cx = c.getX() + 0.5, cz = c.getZ() + 0.5;
+        double dx = x - cx, dz = z - cz, d = Math.sqrt(dx * dx + dz * dz);
+        double floor = c.getY() + 1, roof = c.getY() + spec.height + 1;   // 바닥의 윗면 · 천장의 아랫면
+        double top = Math.max(floor, roof - Math.max(1, height) - 1);
+        boolean out = d > spec.radius + 1.0, low = y < floor - 0.5, high = y + height > roof + 0.5;
+        if (!out && !low && !high) return null;
+        double nx = x, nz = z;
+        if (out) {
+            double keep = Math.max(0, spec.radius - 2 - halfWidth);
+            nx = cx + dx / d * keep;
+            nz = cz + dz / d * keep;
+        }
+        double ny = low ? floor : high ? top : Math.max(floor, Math.min(y, top));
+        return new double[]{nx, ny, nz};
+    }
+
+    /** 싸우는 동안 틱마다: 보스가 구역을 벗어났으면 곧바로 벽 안쪽으로 되돌린다. 되돌렸으면 true. */
+    static boolean contain(ServerLevel level, BlockPos c, Session s, Entity boss) {
+        double[] to = pullBack(c, s.spec, boss.getX(), boss.getY(), boss.getZ(), boss.getBbWidth() / 2, boss.getBbHeight());
+        if (to == null) return false;
+        boss.stopRiding();
+        boss.teleportTo(to[0], to[1], to[2]);
+        boss.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        boss.hurtMarked = true;
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL, to[0], to[1] + boss.getBbHeight() / 2, to[2], 24, 0.6, 0.8, 0.6, 0.05);
+        pulledBackForTest++;
+        return true;
+    }
+
+    /** 이 자리가 보스 구역 (기억의 차원, 또는 오버월드 먼 하늘의 구역) 안인가. */
+    static boolean inArena(Level lv, BlockPos at) {
+        if (lv.isClientSide()) return false;
+        if (lv.dimension() == DIM) return true;
+        if (SESSIONS.isEmpty() || !(lv instanceof ServerLevel sl) || sl != level(sl.getServer())) return false;
+        for (Session s : SESSIONS.values()) {
+            BlockPos c = center(sl.getServer(), s.slot);
+            if (Math.abs(at.getX() - c.getX()) < s.spec.radius + 16 && Math.abs(at.getZ() - c.getZ()) < s.spec.radius + 16) return true;
+        }
+        return false;
+    }
+
+    /** 보스 구역에서는 몹이 블록을 부수지 못한다 (위더가 맞을 때마다 둘레의 블록을 부숴 벽 아랫단에 구멍을 낸다). */
+    @SubscribeEvent
+    public static void onMobBreak(net.minecraftforge.event.entity.living.LivingDestroyBlockEvent event) {
+        try {
+            onMobBreak$safe(event);
+        } catch (Throwable rtshop$t) {
+            com.rtshop.util.Safe.report("StoryArena.onMobBreak", rtshop$t);
+        }
+    }
+
+    private static void onMobBreak$safe(net.minecraftforge.event.entity.living.LivingDestroyBlockEvent event) {
+        if (!explosionProof || event.getEntity() == null) return;
+        if (inArena(event.getEntity().level(), event.getPos())) event.setCanceled(true);
     }
 
     // ------------------------------------------------------------------ 진행
@@ -872,6 +962,11 @@ public final class StoryArena {
                         s.endAt = now + 20;
                     } else if (!inSlot(boss, s)) {
                         boss.teleportTo(c.getX() + 0.5, c.getY() + 2, c.getZ() + 0.5); // 경기장 밖으로 날아가면 되돌린다
+                        pulledBackForTest++;
+                    } else {
+                        // 4.10.2: 벽 바로 밖 · 천장 위 · 바닥 아래도 곧바로 되돌리고, 1초마다 부서진 바닥 · 벽 · 천장을 메운다
+                        contain(level, c, s, boss);
+                        if (explosionProof && now % 20 == 0) repairedForTest += repairShell(level, c, s.spec);
                     }
                 }
                 default -> {
