@@ -223,6 +223,12 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 - **늘 지킬 규칙 (12-09 00:52 사용자)**: 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」 — 새 능력 · 화살 · 성장은 장마다의 보스 · 몹과 견주어 보고 넣는다
   (견주기: docs/balance_growth_1209.md). 수치를 바꾸는 것은 여전히 사용자가 고른 뒤에만.
+- **(12-14 새벽) 4.10.1 (가지 v5-next107, 4.10.0 위) — 사용자 00:59 「종합 뽑기권의 확률을 낮춰줘.」 (고른 안 「강하게」 · 장 수 그대로)**: GachaConfig.defaultGrand 70 · 25 · 4.5 · 0.5 → 90 · 9 · 0.95 · 0.05,
+  `grandVersion` (GRAND_VERSION 2) — fromJson 이 표식 없는 파일의 grand 가 옛 기본값이면 새 값으로 (grandMigrated → load(server) 가 파일을 다시 적음, CONFIG_VERSION 은 올리지 않음: 올리면 목록을 다시 만드는 길로 감).
+  설명 (lang tip2) · 안내서 48판 (영어: tools/story_lang/en2/p1574.py, source2 1575줄) · README. 시험 Test4101 · Test396 의 비율.
+  함께: test/RepairAudit — 모드팩 시험이 export/repair.tsv (내구도 있는 아이템마다 isValidRepairItem 을 모든 아이템에 대어 본 수리 재료 · 재료의 구할 길) 를 냄 (사용자 12-13 22:56 「장비 별 수리 아이템 목록」),
+  정리본 docs/repair/ · 사용자에게는 Sheet 로. **열린 물음**: 신비한 정수 (보스 3종 드랍뿐) 때문에 Iron's Spells 갑옷 37종 · Misery · 마법사 사냥꾼을 사실상 못 고침 — 다른 재료 지정 (ranged.json 의 repair) / 정수를 상점에 / 그대로 를 물어 둠.
+  12-13 밤의 다른 것 (코드 변경 없음): 단계 잠금 (화살 · 장비) 은 크리에이티브에서 건너뜀 → 운영자에게만 풀려 보임 (서바이벌로 확인하라고 함, 답 기다림) / 접속 실패 「Connection reset」 — 전용 서버 접속 시험 (perf) 은 정상, 서버 로그 기다림.
 - **(12-13 낮) 4.10.0 (가지 v5-next106, 4.9.9 위) — 사용자 12:18 「방패로 막기와 가드/패링의 조작키를 분리할 수 있도록 해줘」**: client/GuardSplit + mixin/EfGuardShieldMixin (client 목록, @Pseudo ·
   @Redirect ControlEngine.maybeGuard 의 Class.isAssignableFrom 둘 · require 0) — 가드 키 (key.epicfight.guard) 가 「사용」 키와 다른 키이고 client.json guardWithShield (기본 true) 면
   「방패를 들었는가」 검사를 아님으로 답해 가드 요청이 나가게 함. 서버 쪽 GuardSkill 에는 방패 검사가 없음 (소스 20.14.16 · 20.15.2 확인 — 팩은 20.14.17, 그 꼬리표는 저장소에 없음).
