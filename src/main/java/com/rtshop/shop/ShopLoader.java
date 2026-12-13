@@ -959,6 +959,15 @@ public final class ShopLoader {
         }
         if (!exacts.isEmpty()) out.notes.add("편집기에서 값을 정한 자동 상품 " + exacts.size() + "종 (\"exact\": true — 적은 값 그대로, 장비 값 올리기를 곱하지 않음): " + String.join(", ", exacts));
 
+        // 4.9.9: 제작품의 매입가를 맨 끝의 재료 값으로 한 번 더 맞춘다 (앞에서 이미 내린 품목만). Starcatcher 5.0 의 꾸민 낚싯대 12종이
+        // 재료 (낚싯대 + 꾸밈 틀) 보다 4.17 G 비싸게 남던 것 — 재료 값이 제작품을 내린 뒤의 단계에서 더 내려갔다.
+        if (scan != null && out.solved != null && !lastCraftCapForTest.isEmpty()) {
+            try {
+                applyCraftCap(scan, pc, out, out.solved, new HashSet<>(lastCraftCapForTest.keySet()));
+            } catch (Throwable t) {
+                RtShop.LOGGER.error("[rtshop] 제작품 매입가의 마지막 맞춤 중 오류 (앞의 값 그대로)", t);
+            }
+        }
         FarmConfig fc = FarmConfig.get();
         for (Raw r : raws) {
             List<ShopData.Entry> entries = new ArrayList<>();
@@ -2692,8 +2701,16 @@ public final class ShopLoader {
     }
 
     private static void applyCraftCap(RecipeScan.Scan scan, PricingConfig pc, Loaded out, RecipeSolver.Result res) {
+        applyCraftCap(scan, pc, out, res, null);
+    }
+
+    /**
+     * only != null = 마지막 맞춤 (4.9.9): 앞에서 이미 내린 품목(only)만 다시 본다 — 기록을 지우지 않고 더한다.
+     * 재료 값은 제작품을 내린 뒤의 단계 (나눈 재료 · 성능 값 · 만들면 싼 품목의 상점가 내리기 …) 에서도 내려갈 수 있어, 맨 끝의 값으로 한 번 더 맞춘다.
+     */
+    private static void applyCraftCap(RecipeScan.Scan scan, PricingConfig pc, Loaded out, RecipeSolver.Result res, Set<String> only) {
         cheapest(() -> {
-            applyCraftCapInner(scan, pc, out, res);
+            applyCraftCapInner(scan, pc, out, res, only);
             return null;
         });
     }
@@ -2714,12 +2731,15 @@ public final class ShopLoader {
         return cheapest(() -> craftCapOverInner(l, exempt));
     }
 
-    private static void applyCraftCapInner(RecipeScan.Scan scan, PricingConfig pc, Loaded out, RecipeSolver.Result res) {
-        lastCraftCapForTest.clear();
-        lastCraftCapLines.clear();
+    private static void applyCraftCapInner(RecipeScan.Scan scan, PricingConfig pc, Loaded out, RecipeSolver.Result res, Set<String> only) {
+        if (only == null) {
+            lastCraftCapForTest.clear();
+            lastCraftCapLines.clear();
+        }
         if (scan == null || scan.env == null || !pc.craftCap) {
             return;
         }
+        double slack = only == null ? 0.01 : 0.02;   // 마지막 맞춤은 점검 (craftCapLeft) 과 같은 여유 — 이미 맞는 값은 한 푼도 건드리지 않는다
         double ratio = pc.sellRatio > 0 ? pc.sellRatio : 0.5;
         double mul = 1.0 + Math.max(0, pc.craftMargin);
         RecipeSolver.Config cfg = new RecipeSolver.Config();   // 마진 · 수고비 · 추가 원가 없이: 재료 값의 합만
@@ -2728,7 +2748,9 @@ public final class ShopLoader {
         Map<String, double[]> changed = new LinkedHashMap<>();
         Map<String, String> why = new HashMap<>();
         Map<String, Integer> times = new HashMap<>();
-        for (int pass = 0; pass < 8; pass++) {
+        // 4.9.9: 재료가 내려가면 그 재료로 만든 것은 다음 바퀴에 한 번 더 내려가야 한다 — 재료가 세 번 내려가는 사슬 (Starcatcher 5.0 의 낚싯대 → 꾸민 낚싯대,
+        // 대장간 조합법) 에서는 만든 것이 네 번 내려가야 하는데 「한 품목 세 번」 에 걸려 재료보다 4.17 G 비싸게 남았다 → 바퀴 14 · 한 품목 6번.
+        for (int pass = 0; pass < 14; pass++) {
             Map<String, Double> sell = sellSupply(out.prices, ratio);
             RecipeSolver.setRefunds(refunds(out.prices, pc));
             Map<String, Double> pcost = RecipeSolver.purchaseCosts(sell, usable, scan.env, cfg);
@@ -2738,7 +2760,10 @@ public final class ShopLoader {
                     continue;
                 }
                 String id = itemId(p.stack);
-                if (times.getOrDefault(id, 0) >= 3) {
+                if (only != null && !only.contains(id)) {
+                    continue;
+                }
+                if (times.getOrDefault(id, 0) >= 6) {
                     continue;
                 }
                 double now = p.sellUnit >= 0 ? p.sellUnit : p.price * ratio;
@@ -2749,7 +2774,7 @@ public final class ShopLoader {
                 }
                 String by = by0[0];
                 double cap = best * mul;
-                if (now <= cap + 0.01) {
+                if (now <= cap + slack) {
                     continue;
                 }
                 if (p.sellBeforeCraftCap < 0) {
@@ -2769,6 +2794,13 @@ public final class ShopLoader {
         if (changed.isEmpty()) {
             return;
         }
+        if (only != null) {
+            // 처음에 내리기 전의 값은 앞의 기록 것을 그대로 둔다
+            for (Map.Entry<String, double[]> e : changed.entrySet()) {
+                double[] first = lastCraftCapForTest.get(e.getKey());
+                if (first != null) e.setValue(new double[]{first[0], e.getValue()[1]});
+            }
+        }
         lastCraftCapForTest.putAll(changed);
         List<Map.Entry<String, double[]>> rows = new ArrayList<>(changed.entrySet());
         rows.sort((a, b) -> Double.compare(b.getValue()[0] - b.getValue()[1], a.getValue()[0] - a.getValue()[1]));
@@ -2776,8 +2808,11 @@ public final class ShopLoader {
         for (Map.Entry<String, double[]> e : rows) {
             lines.add(String.format(Locale.ROOT, "%s %.1f→%.1f (%s)", e.getKey(), e.getValue()[0], e.getValue()[1], why.get(e.getKey())));
         }
+        if (only != null) {
+            lastCraftCapLines.removeIf(ln -> changed.containsKey(ln.substring(0, Math.max(0, ln.indexOf(' ')))));
+        }
         lastCraftCapLines.addAll(lines);
-        out.notes.add("만들어 팔면 재료를 그냥 팔 때보다 많이 받던 제작품 " + lines.size() + "종의 매입가를 재료 값의 합"
+        out.notes.add((only != null ? "(마지막 맞춤) " : "") + "만들어 팔면 재료를 그냥 팔 때보다 많이 받던 제작품 " + lines.size() + "종의 매입가를 재료 값의 합"
                 + (pc.craftMargin > 0 ? "(+" + Math.round(pc.craftMargin * 100) + "%)" : "") + "으로 내렸습니다: "
                 + String.join(", ", lines.subList(0, Math.min(40, lines.size()))));
         RtShop.LOGGER.info("[rtshop] {}", out.notes.get(out.notes.size() - 1));
