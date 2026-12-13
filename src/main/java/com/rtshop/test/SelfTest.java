@@ -2007,6 +2007,7 @@ public final class SelfTest {
         } catch (Throwable t) {
             crash("4.9.9", t);
         }
+        RepairAudit.run(server);   // 12-13 22:56: 장비별 모루 수리 재료 목록 (export/repair.tsv — 점검이 아니라 내보내기)
         com.rtshop.farm.Farmland.exemptForTest = false;
         com.rtshop.land.PlotManager.oldRulesForTest = false;
         try {
