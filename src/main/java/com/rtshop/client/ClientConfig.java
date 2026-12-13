@@ -241,6 +241,11 @@ public final class ClientConfig {
      * 프레임 끝에 화면의 불투명도(알파)만 채운다 (색은 그대로 — ScreenAlpha). true = 세계가 있는 동안 매 프레임, false = RT Shop 의 연출 · 창이 있을 때만.
      */
     public boolean screenAlphaEveryFrame = true;
+    /**
+     * 4.10.0 (사용자 12-13 「방패로 막기와 가드/패링의 조작키를 분리할 수 있도록 해줘」): Epic Fight 의 가드 키를 「사용」 (오른쪽 클릭) 과 다른 키로 바꿔 두면
+     * 방패를 든 채로도 그 키로 무기 가드 · 패링이 된다 (오른쪽 클릭은 방패 막기 그대로 — GuardSplit). false = Epic Fight 그대로 (방패를 들면 가드 불가).
+     */
+    public boolean guardWithShield = true;
     public int auctionNotesSize = 0;
     public int auctionNotesSeconds = 6;
 
@@ -324,6 +329,7 @@ public final class ClientConfig {
             o.addProperty("configVersion", CONFIG_VERSION);
             o.addProperty("hudEnabled", hudEnabled);
             o.addProperty("screenAlphaEveryFrame", screenAlphaEveryFrame);
+            o.addProperty("guardWithShield", guardWithShield);
             o.addProperty("hudX", hudX);
             o.addProperty("hudY", hudY);
             o.addProperty("hudWidth", hudWidth);
@@ -434,6 +440,7 @@ public final class ClientConfig {
                 if (o.has("hudHeight")) c.hudHeight = o.get("hudHeight").getAsDouble();
                 c.clamp();
                 if (o.has("screenAlphaEveryFrame")) c.screenAlphaEveryFrame = o.get("screenAlphaEveryFrame").getAsBoolean();
+                if (o.has("guardWithShield")) c.guardWithShield = o.get("guardWithShield").getAsBoolean();
                 if (o.has("questHudEnabled")) c.questHudEnabled = o.get("questHudEnabled").getAsBoolean();
                 if (o.has("questHudX")) c.questHudX = o.get("questHudX").getAsDouble();
                 if (o.has("questHudY")) c.questHudY = o.get("questHudY").getAsDouble();

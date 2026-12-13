@@ -18,7 +18,8 @@
     "NightfallJceCameraMixin",
     "FirstFlameTipMixin",
     "EfStuckBandMixin",
-    "EfStuckResetMixin"
+    "EfStuckResetMixin",
+    "EfGuardShieldMixin"
   ],
   "injectors": {
     "defaultRequire": 0

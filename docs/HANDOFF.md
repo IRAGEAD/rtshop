@@ -223,6 +223,12 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 - **늘 지킬 규칙 (12-09 00:52 사용자)**: 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」 — 새 능력 · 화살 · 성장은 장마다의 보스 · 몹과 견주어 보고 넣는다
   (견주기: docs/balance_growth_1209.md). 수치를 바꾸는 것은 여전히 사용자가 고른 뒤에만.
+- **(12-13 낮) 4.10.0 (가지 v5-next106, 4.9.9 위) — 사용자 12:18 「방패로 막기와 가드/패링의 조작키를 분리할 수 있도록 해줘」**: client/GuardSplit + mixin/EfGuardShieldMixin (client 목록, @Pseudo ·
+  @Redirect ControlEngine.maybeGuard 의 Class.isAssignableFrom 둘 · require 0) — 가드 키 (key.epicfight.guard) 가 「사용」 키와 다른 키이고 client.json guardWithShield (기본 true) 면
+  「방패를 들었는가」 검사를 아님으로 답해 가드 요청이 나가게 함. 서버 쪽 GuardSkill 에는 방패 검사가 없음 (소스 20.14.16 · 20.15.2 확인 — 팩은 20.14.17, 그 꼬리표는 저장소에 없음).
+  assets/epicfight/lang/ko_kr.json 에 그 키 이름 (원래 한국어 번역이 없어 「Guard」 로 보임). 게임 화면 시험 (ClientSelfTest2 맨 끝, Epic Fight 가 있을 때만): 철검 + 방패 · 가드 스킬을 리플렉션으로 넣고
+  가드 키를 G 로 → 누르면 제한이 풀리고 (allowedForTest) 가드가 시작되고 방패는 안 올라감 / 키가 같으면 그대로 (blockedForTest).
+  알아 둘 것: Nightfall · WoM 등 부가 모드의 패링이 가드 키를 직접 읽거나 방패를 따로 검사하면 그 무기는 안 될 수 있음 — 사용자가 알려 주면 그 모드의 검사도 본다.
 - **(12-13 낮) 4.9.9 에 묶은 것 — 사용자 12:15 「변명자 처치 퀘스트를 이미 진행 중이던 사람들에게는 변명자와 파괴수가 나타나지 않는 것 같아」**: 원인을 하나로 확정하지 못함 (진행 기록 · 퀘스트를 받은 때에 따라
   달라지는 곳은 못 찾음 — fitProgress 가 접속 때 진행 칸을 맞추고, Vanguard 는 받은 때를 보지 않음). 아무 말 없이 건너뛰던 곳을 모두 없앰 (story/Vanguard):
   ① anyNear (곁 64칸에 **다른 사람의** 무리가 살아 있으면 안 부름 — 여럿이 모여 있으면 한 사람 몫만 나옴) 를 없애고 사람마다 제 무리, countsFor = 스스로 생긴 것 · 제 무리 · 같은 파티원 (Party.of) 의 무리만 셈

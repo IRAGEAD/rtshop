@@ -6109,4 +6109,167 @@ final class ClientSelfTest2 {
             waitTicks(5);
         });
     }
+
+    // ------------------------------------------------------------------ 4.10.0 방패 막기와 가드 · 패링의 키 나누기 (사용자 12-13 12:18)
+    // Epic Fight 는 방패를 들면 가드 요청을 보내지 않는다 → 가드 키가 「사용」 과 다른 키일 때만 RT Shop 이 그 제한을 푼다 (GuardSplit · EfGuardShieldMixin).
+    private static ItemStack gsMain = ItemStack.EMPTY, gsOff = ItemStack.EMPTY;
+    private static Object gsOldServerSkill, gsOldClientSkill;
+    private static com.mojang.blaze3d.platform.InputConstants.Key gsOldKey;
+    private static int gsAllowed0, gsBlocked0;
+    private static boolean gsReady, gsLifted, gsGuarding, gsShieldDown, gsServerGuard, gsModeOk;
+    private static String gsNote = "";
+
+    /** Epic Fight 의 그 사람 것 (서버 · 화면 어느 쪽이든) 가드 칸. 없으면 null. */
+    private static Object gsContainer(net.minecraft.world.entity.Entity player, String patchClass) throws Exception {
+        Class<?> caps = Class.forName("yesman.epicfight.world.capabilities.EpicFightCapabilities");
+        Object patch = caps.getMethod("getEntityPatch", net.minecraft.world.entity.Entity.class, Class.class).invoke(null, player, Class.forName(patchClass));
+        if (patch == null) return null;
+        Class<?> slot = Class.forName("yesman.epicfight.skill.SkillSlot");
+        @SuppressWarnings({"unchecked", "rawtypes"})
+        Object guard = Enum.valueOf((Class<Enum>) Class.forName("yesman.epicfight.skill.SkillSlots"), "GUARD");
+        return patch.getClass().getMethod("getSkill", slot).invoke(patch, guard);
+    }
+
+    private static Object gsPatch(net.minecraft.world.entity.Entity player, String patchClass) throws Exception {
+        Class<?> caps = Class.forName("yesman.epicfight.world.capabilities.EpicFightCapabilities");
+        return caps.getMethod("getEntityPatch", net.minecraft.world.entity.Entity.class, Class.class).invoke(null, player, Class.forName(patchClass));
+    }
+
+    private static Object gsSetSkill(Object container, Object skill) throws Exception {
+        Object old = container.getClass().getMethod("getSkill").invoke(container);
+        container.getClass().getMethod("setSkill", Class.forName("yesman.epicfight.skill.Skill")).invoke(container, skill);
+        return old;
+    }
+
+    private static boolean gsActivated(Object container) {
+        try {
+            return container != null && (Boolean) container.getClass().getMethod("isActivated").invoke(container);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    static {
+        add(mc -> {
+            gsReady = false;
+            if (!net.minecraftforge.fml.ModList.get().isLoaded("epicfight") || GuardSplit.guardKey() == null) return;
+            if (mc.screen != null) mc.setScreen(null);
+            onServer(mc, sp -> {
+                gsMain = sp.getMainHandItem().copy();
+                gsOff = sp.getOffhandItem().copy();
+                sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD));
+                sp.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, new ItemStack(Items.SHIELD));
+                sp.inventoryMenu.broadcastChanges();
+                try {
+                    Object c = gsContainer(sp, "yesman.epicfight.world.capabilities.entitypatch.player.ServerPlayerPatch");
+                    Object guard = Class.forName("yesman.epicfight.gameasset.EpicFightSkills").getField("GUARD").get(null);
+                    if (c != null && guard != null) gsOldServerSkill = gsSetSkill(c, guard);
+                } catch (Throwable t) {
+                    gsNote += " server skill: " + t;
+                }
+            });
+            waitTicks(20);
+        });
+        add(mc -> {
+            if (!net.minecraftforge.fml.ModList.get().isLoaded("epicfight") || GuardSplit.guardKey() == null) return;
+            try {
+                // 화면 쪽에도 손에 든 것 · 가드 스킬을 맞춘다 (모드팩은 서버의 것이 늦게 올 수 있다)
+                if (!mc.player.getMainHandItem().is(Items.IRON_SWORD)) mc.player.getInventory().items.set(mc.player.getInventory().selected, new ItemStack(Items.IRON_SWORD));
+                if (!mc.player.getOffhandItem().is(Items.SHIELD)) mc.player.getInventory().offhand.set(0, new ItemStack(Items.SHIELD));
+                Object c = gsContainer(mc.player, "yesman.epicfight.client.world.capabilites.entitypatch.player.LocalPlayerPatch");
+                Object guard = Class.forName("yesman.epicfight.gameasset.EpicFightSkills").getField("GUARD").get(null);
+                if (c != null && guard != null) gsOldClientSkill = gsSetSkill(c, guard);
+                Object patch = gsPatch(mc.player, "yesman.epicfight.client.world.capabilites.entitypatch.player.LocalPlayerPatch");
+                patch.getClass().getMethod("toEpicFightMode", boolean.class).invoke(patch, true);
+                gsModeOk = (Boolean) patch.getClass().getMethod("isEpicFightMode").invoke(patch);
+                // 가드 키를 G 로 (「사용」 = 오른쪽 클릭과 다른 키)
+                net.minecraft.client.KeyMapping g = GuardSplit.guardKey();
+                gsOldKey = g.getKey();
+                g.setKey(com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM.getOrCreate(org.lwjgl.glfw.GLFW.GLFW_KEY_G));
+                net.minecraft.client.KeyMapping.resetMapping();
+                gsAllowed0 = GuardSplit.allowedForTest;
+                gsReady = c != null && guard != null;
+                g.setDown(true);
+            } catch (Throwable t) {
+                gsNote += " client setup: " + t;
+            }
+            waitTicks(8);
+        });
+        add(mc -> {
+            if (!net.minecraftforge.fml.ModList.get().isLoaded("epicfight") || GuardSplit.guardKey() == null) return;
+            try {
+                gsLifted = GuardSplit.allowedForTest > gsAllowed0;
+                Object c = gsContainer(mc.player, "yesman.epicfight.client.world.capabilites.entitypatch.player.LocalPlayerPatch");
+                Object patch = gsPatch(mc.player, "yesman.epicfight.client.world.capabilites.entitypatch.player.LocalPlayerPatch");
+                boolean holding = (Boolean) patch.getClass().getMethod("isHoldingAny").invoke(patch);
+                gsGuarding = holding || gsActivated(c);
+                gsShieldDown = !mc.player.isUsingItem();   // 가드 키만으로는 방패를 들지 않는다
+                onServer(mc, sp -> {
+                    try {
+                        Object sc = gsContainer(sp, "yesman.epicfight.world.capabilities.entitypatch.player.ServerPlayerPatch");
+                        Object spatch = gsPatch(sp, "yesman.epicfight.world.capabilities.entitypatch.player.ServerPlayerPatch");
+                        gsServerGuard = gsActivated(sc) || (Boolean) spatch.getClass().getMethod("isHoldingAny").invoke(spatch);
+                    } catch (Throwable t) {
+                        gsNote += " server read: " + t;
+                    }
+                });
+            } catch (Throwable t) {
+                gsNote += " client read: " + t;
+            }
+            waitTicks(6);
+        });
+        add(mc -> {
+            if (!net.minecraftforge.fml.ModList.get().isLoaded("epicfight") || GuardSplit.guardKey() == null) return;
+            GuardSplit.guardKey().setDown(false);
+            check("4.10.0 with the Epic Fight guard key moved off the Use key, holding a shield no longer stops the weapon guard: the guard key alone starts the guard "
+                            + "(RT Shop lifts Epic Fight's shield check) and does not raise the shield",
+                    gsModeOk && gsLifted && gsShieldDown && (!gsReady || gsGuarding),
+                    "battle mode " + gsModeOk + " · lifted " + gsLifted + " · guarding client " + gsGuarding + " server " + gsServerGuard + " · shield stays down " + gsShieldDown
+                            + " · skill set " + gsReady + gsNote);
+            // 「사용」 키만: 방패 막기 (바닐라) — Epic Fight 가드는 아님
+            mc.options.keyUse.setDown(true);
+            waitTicks(8);
+        });
+        add(mc -> {
+            if (!net.minecraftforge.fml.ModList.get().isLoaded("epicfight") || GuardSplit.guardKey() == null) return;
+            boolean blocking = mc.player.isUsingItem() && mc.player.getUseItem().is(Items.SHIELD);
+            mc.options.keyUse.setDown(false);
+            check("(info) 4.10.0 the Use key alone still raises the shield (vanilla block) while the guard key is elsewhere", true, "blocking " + blocking);
+            // 두 키가 같으면 (기본: 둘 다 오른쪽 클릭) Epic Fight 그대로 — 방패를 들면 가드를 보내지 않는다
+            net.minecraft.client.KeyMapping g = GuardSplit.guardKey();
+            if (gsOldKey != null) g.setKey(gsOldKey);
+            g.setKey(mc.options.keyUse.getKey());
+            net.minecraft.client.KeyMapping.resetMapping();
+            gsAllowed0 = GuardSplit.allowedForTest;
+            gsBlocked0 = GuardSplit.blockedForTest;
+            g.setDown(true);
+            waitTicks(6);
+        });
+        add(mc -> {
+            if (!net.minecraftforge.fml.ModList.get().isLoaded("epicfight") || GuardSplit.guardKey() == null) return;
+            net.minecraft.client.KeyMapping g = GuardSplit.guardKey();
+            g.setDown(false);
+            boolean same = GuardSplit.allowedForTest == gsAllowed0 && GuardSplit.blockedForTest > gsBlocked0;
+            check("4.10.0 with the guard key on the same key as Use (the default) nothing changes: Epic Fight still leaves a held shield to the vanilla block",
+                    same, "lifted " + (GuardSplit.allowedForTest - gsAllowed0) + " · left to the shield " + (GuardSplit.blockedForTest - gsBlocked0));
+            if (gsOldKey != null) g.setKey(gsOldKey);
+            net.minecraft.client.KeyMapping.resetMapping();
+            try {
+                Object c = gsContainer(mc.player, "yesman.epicfight.client.world.capabilites.entitypatch.player.LocalPlayerPatch");
+                if (c != null) gsSetSkill(c, gsOldClientSkill);
+            } catch (Throwable ignored) {
+            }
+            onServer(mc, sp -> {
+                try {
+                    Object sc = gsContainer(sp, "yesman.epicfight.world.capabilities.entitypatch.player.ServerPlayerPatch");
+                    if (sc != null) gsSetSkill(sc, gsOldServerSkill);
+                } catch (Throwable ignored) {
+                }
+                sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, gsMain);
+                sp.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, gsOff);
+                sp.inventoryMenu.broadcastChanges();
+            });
+            waitTicks(10);
+        });
+    }
 }
