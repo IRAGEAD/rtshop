@@ -71,6 +71,28 @@ public final class RangedBalance {
     }
 
     /**
+     * 4.10.3 (사용자 12-14 07:38 「수리 재료는 네 추천대로」): Iron's Spells 의 마법사 갑옷 · 무기는 신비한 천 · 신비한 주괴로 고쳐지는데, 둘 다 신비한 정수 8개가 들고
+     * 정수는 이 모드팩에서 보스 3종의 드랍뿐이라 상점에서 파는 39종을 사실상 못 고쳤다 → 장비 상인이 파는 재료로도 (완전 수리 4개 ≈ 상점가의 7 ~ 18%).
+     * 마법사 (견습) 한 벌 10,450 ~ 13,550 G → 금 주괴 (300 G) · 다른 마법사 갑옷 21,700 ~ 30,100 G 와 마법사 사냥꾼 60,000 G → 다이아몬드 (1,000 G) ·
+     * 비참함 120,000 G → 네더라이트 파편 (3,000 G). 원래 재료로 고치는 길은 그대로.
+     */
+    public static final Map<String, String> REPAIR_4103;
+    /** ranged.json 의 repair 판: 2 = 4.10.3 의 줄을 한 번 더함 (그 판 아래의 파일에만, 운영자가 적은 줄은 그대로). */
+    public static final int REPAIR_VERSION = 2;
+
+    static {
+        Map<String, String> m = new LinkedHashMap<>();
+        String[] sets = {"archevoker", "cryomancer", "cultist", "electromancer", "plagued", "priest", "pyromancer", "shadowwalker"};
+        for (String set : sets) {
+            for (String part : new String[]{"helmet", "chestplate", "leggings", "boots"}) m.put("irons_spellbooks:" + set + "_" + part, "minecraft:diamond");
+        }
+        for (String part : new String[]{"hat", "helmet", "chestplate", "leggings", "boots"}) m.put("irons_spellbooks:wizard_" + part, "minecraft:gold_ingot");
+        m.put("irons_spellbooks:magehunter", "minecraft:diamond");
+        m.put("irons_spellbooks:misery", "minecraft:netherite_scrap");
+        REPAIR_4103 = java.util.Collections.unmodifiableMap(m);
+    }
+
+    /**
      * 3.94.25 (RP-2, 사용자 12-07 14:29 "루비 쇠뇌 2종의 수리 재료를 다른 재료로 바꿔줘."): 모루에서 고칠 때 받는 다른 재료.
      * Archers 의 루비 쇠뇌는 betternether:nether_ruby 로만 고쳐지는데 Better Nether 의 물건은 이 모드팩에서 얻을 길이 없다 → 캐서 얻는 Mining Master 의 화염 루비로.
      */
@@ -80,7 +102,17 @@ public final class RangedBalance {
         Map<String, String> r = new LinkedHashMap<>();
         r.put("archers:ruby_rapid_crossbow", "miningmaster:fire_ruby");
         r.put("archers:ruby_heavy_crossbow", "miningmaster:fire_ruby");
+        r.putAll(REPAIR_4103);
         REPAIR_DEFAULTS = java.util.Collections.unmodifiableMap(r);
+    }
+
+    /** 옛 판의 repair 목록에 4.10.3 의 줄을 더한다 (이미 있는 줄은 그대로). 더한 줄 수. */
+    public static int upgradeRepair(Map<String, String> repair, int fromVersion) {
+        int n = 0;
+        if (fromVersion < 2) {
+            for (Map.Entry<String, String> e : REPAIR_4103.entrySet()) if (repair.putIfAbsent(e.getKey(), e.getValue()) == null) n++;
+        }
+        return n;
     }
 
     public static final class Config {
@@ -95,7 +127,7 @@ public final class RangedBalance {
             help.add("3.94.15 (BW-1): 활 · 쇠뇌의 한 발 피해 (활 무기 API 의 '원거리 피해'). 설명과 실제로 맞힐 때가 같이 바뀝니다.");
             help.add("같은 단계끼리 맞춤: 성능 = 한 발 피해 ÷ √당기는 초 — 기본 8 · 다음 9 · 네더라이트 10 · 루비 11 · Arsenal 12. 당기는 시간 · 화살 속도는 그대로");
             help.add("damage: \"아이템 ID\": 피해. 지운 활은 모드의 원래 값. enabled: false = 모두 원래 값. 고친 뒤 /rtshop reload (상점 값도 이 피해로 다시 셉니다)");
-            help.add("repair (3.94.25): \"아이템 ID\": \"재료 ID\" — 모루에서 그 재료로도 고칩니다 (재료 하나에 내구도 1/4, 바닐라와 같은 셈). 루비 쇠뇌는 원래 재료(네더 루비)를 얻을 길이 없어 화염 루비로. enabled 와 상관없이 적용");
+            help.add("repair (3.94.25 · 4.10.3 에 Iron's Spells 마법사 장비 39종을 더함): \"아이템 ID\": \"재료 ID\" — 모루에서 그 재료로도 고칩니다 (재료 하나에 내구도 1/4, 바닐라와 같은 셈). 루비 쇠뇌는 원래 재료(네더 루비)를 얻을 길이 없어 화염 루비로. enabled 와 상관없이 적용");
             o.add("_help", help);
             o.addProperty("enabled", enabled);
             JsonObject d = new JsonObject();
@@ -104,6 +136,7 @@ public final class RangedBalance {
             JsonObject r = new JsonObject();
             repair.forEach(r::addProperty);
             o.add("repair", r);
+            o.addProperty("repairVersion", REPAIR_VERSION);
             return o;
         }
     }
@@ -158,6 +191,13 @@ public final class RangedBalance {
                             if (!v.isEmpty()) c.repair.put(e.getKey().trim(), v);
                         } catch (Exception ignored) {
                         }
+                    }
+                    // 4.10.3: 옛 판의 파일에 Iron's Spells 마법사 장비 39종의 수리 재료를 한 번 더한다
+                    int ver = o.has("repairVersion") ? o.get("repairVersion").getAsInt() : 1;
+                    if (ver < REPAIR_VERSION) {
+                        int added = upgradeRepair(c.repair, ver);
+                        Files.writeString(p, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(c.toJson()), StandardCharsets.UTF_8);
+                        RtShop.LOGGER.info("[rtshop] ranged.json: 4.10.3 의 수리 재료 {}줄을 더했습니다 (Iron's Spells 마법사 장비)", added);
                     }
                 } else {
                     // 3.94.25 (RP-2): 옛 파일에는 repair 칸이 없다 — 기본값을 적어 둔다 (다른 칸은 읽은 그대로)

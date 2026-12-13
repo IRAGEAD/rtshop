@@ -223,6 +223,10 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 - **늘 지킬 규칙 (12-09 00:52 사용자)**: 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」 — 새 능력 · 화살 · 성장은 장마다의 보스 · 몹과 견주어 보고 넣는다
   (견주기: docs/balance_growth_1209.md). 수치를 바꾸는 것은 여전히 사용자가 고른 뒤에만.
+- **(12-14 아침) 4.10.3 (가지 v5-next109, 4.10.2 위) — 사용자 07:38 「수리 재료는 네 추천대로」**: RangedBalance.REPAIR_4103 (39줄 — 마법사 갑옷 8벌 × 4 → 다이아몬드, wizard_* 5 → 금 주괴, magehunter → 다이아몬드, misery → 네더라이트 파편)
+  을 REPAIR_DEFAULTS 에 더함 (정적 블록 순서: REPAIR_4103 이 위). `repairVersion` (REPAIR_VERSION 2) — 옛 파일에는 upgradeRepair 가 4.10.3 의 줄만 putIfAbsent 로 더하고 파일을 다시 적음. 시험 Test4103 · Test39425 의 개수.
+  기준: 완전 수리 (재료 4개) ≈ 상점가의 7 ~ 18%. 아직 남은 것 (사용자에게 말함): 상점에서 파는데 수리 재료를 확인 못 한 3종 (Antitheus · 황혼의 돌풍 · Acorn Hat), 합치기로만 고치는 비싼 장비 (우치가타나 · Air Malachite Bow · Starcatcher 낚싯대).
+  같은 사용자 글: 화살 단계 잠금 · 접속 실패는 해결됐다고 함 (닫음).
 - **(12-14 새벽) 4.10.2 (가지 v5-next108, 4.10.1 위) — 사용자 02:06 「보스들이 기억의 문 공간의 구역 너머로 탈출해서 … 일방적으로 당하는 일이 빈번」**: StoryArena 의 FIGHT 틱이 보스를
   `inSlot` (반지름 + 12 · 높이 ± 20) 을 벗어날 때만 가운데로 되돌렸음 → 벽 (R + 0.5 ~ 2.5) 바로 밖 · 천장 위의 보스는 그대로. 고침: `pullBack` (중심 거리 > R + 1 · 발이 바닥 아래 0.5 · 머리가 천장 위 0.5 → 같은 방향의 R − 2 − 반폭 자리,
   높이는 바닥 ~ 천장 − 키 − 1) + `contain` 을 틱마다, `repairShell` (build 를 shell(shellOnly) 로 나눔 — 바닥 y −2 ~ 0 · 벽 고리 · 천장만) 을 20틱마다, `LivingDestroyBlockEvent` 를 구역에서 취소 (explosionProof 가 켜져 있을 때).

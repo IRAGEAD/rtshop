@@ -71,7 +71,7 @@ final class Test39425 {
         SelfTest.check("3.94.25 RP-2 the two ruby crossbows are repaired with a Mining Master fire ruby by default (the mod's own material, the nether ruby, cannot be had in this pack) "
                         + "and ranged.json carries the 'repair' list",
                 "miningmaster:fire_ruby".equals(fresh.repair.get("archers:ruby_rapid_crossbow")) && "miningmaster:fire_ruby".equals(fresh.repair.get("archers:ruby_heavy_crossbow"))
-                        && fresh.repair.size() == 2 && fresh.damage.size() == RangedBalance.DEFAULTS.size(), fresh.repair);
+                        && fresh.repair.size() == 2 + RangedBalance.REPAIR_4103.size() && fresh.damage.size() == RangedBalance.DEFAULTS.size(), fresh.repair);   // 4.10.3: + Iron's Spells 39
         RangedBalance.Config c = RangedBalance.get();
         Map<String, String> keep = new LinkedHashMap<>(c.repair);
         try {
