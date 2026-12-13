@@ -2002,6 +2002,11 @@ public final class SelfTest {
         } catch (Throwable t) {
             crash("4.9.7", t);
         }
+        try {
+            Test499.run(server, level);
+        } catch (Throwable t) {
+            crash("4.9.9", t);
+        }
         com.rtshop.farm.Farmland.exemptForTest = false;
         com.rtshop.land.PlotManager.oldRulesForTest = false;
         try {
