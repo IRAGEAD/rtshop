@@ -2388,7 +2388,7 @@
   "rtshop.traveler.sell_lock": "The traveling merchant does not buy items (buying only).",
   "item.rtshop.gacha_ticket_grand": "Grand Gacha Ticket",
   "item.rtshop.gacha_ticket_grand.tip1": "Right-click: draws a weapon, pet or accessory of Rare grade or higher.",
-  "item.rtshop.gacha_ticket_grand.tip2": "Rare 70% · Epic 25% · Legendary 4.5% · Yamato 0.5% (Yamato: weapons only)",
+  "item.rtshop.gacha_ticket_grand.tip2": "Rare 90% · Epic 9% · Legendary 0.95% · Yamato 0.05% (Yamato: weapons only)",
   "item.rtshop.gacha_ticket_grand.tip3": "Weekly ranking 1st-place reward · weapons appear after Chapter 1.",
   "rtshop.gacha.tier.grand": "Grand",
   "rtshop.rank.claim_tickets": "Claim %s G + %s Grand Ticket(s)",

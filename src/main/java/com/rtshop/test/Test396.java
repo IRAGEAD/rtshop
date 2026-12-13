@@ -162,8 +162,9 @@ final class Test396 {
             if (i < rare) below += pet[i];
         }
         boolean petNoYamato = yamato < 0 || pet[yamato] == 0;
-        SelfTest.check("3.96.0 FB-1 memo 13 the grand ticket is Rare or higher (Rare 70 · Epic 25 · Legendary 4.5 · Yamato 0.5, Yamato only for weapons)",
-                Math.abs(sum - 1) < 1e-6 && below == 0 && petNoYamato && c.grand.getOrDefault("rare", 0.0) == 70.0 && c.grand.getOrDefault("yamato", 0.0) == 0.5,
+        // 4.10.1 (사용자 12-14 「종합 뽑기권의 확률을 낮춰줘」 — 강하게): 70 · 25 · 4.5 · 0.5 → 90 · 9 · 0.95 · 0.05
+        SelfTest.check("3.96.0 FB-1 memo 13 the grand ticket is Rare or higher (4.10.1: Rare 90 · Epic 9 · Legendary 0.95 · Yamato 0.05, Yamato only for weapons)",
+                Math.abs(sum - 1) < 1e-6 && below == 0 && petNoYamato && c.grand.getOrDefault("rare", 0.0) == 90.0 && c.grand.getOrDefault("yamato", 0.0) == 0.05,
                 "pet sum " + sum + " below rare " + below + " yamato " + (yamato < 0 ? "-" : pet[yamato]) + " · " + c.grand);
         RandomSource rng = RandomSource.create(396L);
         List<String> all = Gacha.grandCategories(c, null);   // 뽑을 것이 있는 종류만 (모드가 없는 세계는 장신구가 비어 있다)

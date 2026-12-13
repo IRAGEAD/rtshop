@@ -188,11 +188,28 @@ public final class GachaConfig {
 
     private static Map<String, Double> defaultGrand() {
         Map<String, Double> m = new LinkedHashMap<>();
-        m.put("rare", 70.0);
-        m.put("epic", 25.0);
-        m.put("legendary", 4.5);
-        m.put("yamato", 0.5);
+        m.put("rare", 90.0);
+        m.put("epic", 9.0);
+        m.put("legendary", 0.95);
+        m.put("yamato", 0.05);
         return java.util.Collections.unmodifiableMap(m);
+    }
+
+    /**
+     * 4.10.1 (사용자 12-14 00:59 「종합 뽑기권의 확률을 낮춰줘.」 — 고른 안 「강하게」): 희귀 70 · 영웅 25 · 전설 4.5 · 야마토 0.5 → 90 · 9 · 0.95 · 0.05.
+     * 옛 기본값을 그대로 쓰던 서버의 gacha.json 만 한 번 옮긴다 (grandVersion — 직접 고친 비율은 그대로).
+     */
+    public static final int GRAND_VERSION = 2;
+    public int grandVersion = GRAND_VERSION;
+    /** 읽을 때 옛 기본값을 새 값으로 옮겼다 (파일을 다시 적는다). */
+    public boolean grandMigrated;
+
+    static boolean oldGrandDefault(Map<String, Double> g) {
+        return g.size() == 4 && same(g.get("rare"), 70.0) && same(g.get("epic"), 25.0) && same(g.get("legendary"), 4.5) && same(g.get("yamato"), 0.5);
+    }
+
+    private static boolean same(Double a, double b) {
+        return a != null && Math.abs(a - b) < 1e-9;
     }
     public static final int CONFIG_VERSION = 4;
     /** 자동 분류에서 뺄 모드·아이템 (보스 무기 등). */
@@ -672,7 +689,7 @@ public final class GachaConfig {
         help.add("등급: common(일반) uncommon(고급) rare(희귀) epic(영웅) legendary(전설) yamato(야마토: 무기 뽑기 전용, 맨 위 등급).");
         help.add("grades: 등급 목록(낮은 것부터). 직접 만든 등급 {id, name, color(RRGGBB), fx(연출 0 일반~5 야마토)} 을 끼워 넣거나, enabled:false 로 등급을 끌 수 있습니다. 편집 창의 [등급] 에서도 고칩니다.");
         help.add("tiers: 뽑기 단계별 등급 확률(비율). 아이템이 하나도 없는 등급은 빼고 나머지 비율로 뽑습니다.");
-        help.add("grand (3.96.0): 종합 뽑기권(주간 순위 1위 보상)의 등급 비율 — 무기 · 펫 · 장신구 가운데 하나가 고르게 나오고, 그 종류에 없는 등급(펫 · 장신구의 야마토)은 빼고 나머지 비율로.");
+        help.add("grand (3.96.0, 4.10.1 에 낮춤 — 기본 희귀 90 · 영웅 9 · 전설 0.95 · 야마토 0.05): 종합 뽑기권(주간 순위 1위 보상)의 등급 비율 — 무기 · 펫 · 장신구 가운데 하나가 고르게 나오고, 그 종류에 없는 등급(펫 · 장신구의 야마토)은 빼고 나머지 비율로.");
         help.add("pools: 뽑기 종류별 목록 {item, count, nbt} 또는 {entity} + grade, weight(같은 등급 안에서의 비율).");
         help.add("10회 뽑기의 등급 보장은 없습니다 (3.92.1 — 한 번 뽑기 열 번과 같습니다). shards.dismantle: 등급별 분해 조각 수, shards.tickets: 티켓 한 장과 바꾸는 데 드는 조각 수.");
         help.add("unbreakableFrom: 이 등급 이상으로 뽑은 장비는 내구도가 닳지 않습니다 (기본 epic = 영웅 이상, 빈 값이면 끔).");
@@ -699,6 +716,7 @@ public final class GachaConfig {
         JsonObject gr = new JsonObject();
         for (Map.Entry<String, Double> e : grand.entrySet()) gr.addProperty(e.getKey(), e.getValue());
         o.add("grand", gr);
+        o.addProperty("grandVersion", GRAND_VERSION);
         JsonObject sh = new JsonObject();
         JsonObject dm = new JsonObject();
         for (int i = 0; i < GRADES.length; i++) {
@@ -804,6 +822,16 @@ public final class GachaConfig {
             }
             if (c.grand.isEmpty()) c.grand.putAll(GRAND_DEFAULT);
         }
+        // 4.10.1: 옛 기본값 (70 · 25 · 4.5 · 0.5) 그대로면 낮춘 값으로 한 번 옮긴다
+        c.grandVersion = o.has("grandVersion") ? o.get("grandVersion").getAsInt() : 1;
+        if (c.grandVersion < GRAND_VERSION) {
+            if (oldGrandDefault(c.grand)) {
+                c.grand.clear();
+                c.grand.putAll(GRAND_DEFAULT);
+            }
+            c.grandVersion = GRAND_VERSION;
+            c.grandMigrated = true;
+        }
         if (o.has("shards")) {
             JsonObject sh = o.getAsJsonObject("shards");
             for (int i = 0; i < GRADES.length; i++) {
@@ -881,6 +909,15 @@ public final class GachaConfig {
             if (Files.exists(p)) {
                 old = fromJson(JsonParser.parseString(Files.readString(p, StandardCharsets.UTF_8)).getAsJsonObject());
                 if (old.version >= CONFIG_VERSION || server == null) {
+                    if (old.grandMigrated && server != null) {   // 4.10.1: 종합 뽑기권의 낮춘 비율을 파일에도
+                        try {
+                            old.save();
+                            old.grandMigrated = false;
+                            RtShop.LOGGER.info("[rtshop] gacha.json: 종합 뽑기권의 등급 비율을 4.10.1 의 값으로 적었습니다 ({})", old.grand);
+                        } catch (Exception e) {
+                            RtShop.LOGGER.warn("[rtshop] gacha.json 을 다시 적지 못했습니다 (낮춘 비율은 이번 실행에 그대로 쓰입니다): {}", e.getMessage());
+                        }
+                    }
                     return old;
                 }
             }

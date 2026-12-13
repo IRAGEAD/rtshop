@@ -2388,7 +2388,7 @@
   "rtshop.traveler.sell_lock": "이동 상인은 물건을 사들이지 않습니다 (사기만 할 수 있습니다).",
   "item.rtshop.gacha_ticket_grand": "종합 뽑기권",
   "item.rtshop.gacha_ticket_grand.tip1": "우클릭: 무기 · 펫 · 장신구 가운데 하나를 희귀 등급 이상으로 뽑습니다.",
-  "item.rtshop.gacha_ticket_grand.tip2": "희귀 70% · 영웅 25% · 전설 4.5% · 야마토 0.5% (야마토는 무기일 때만)",
+  "item.rtshop.gacha_ticket_grand.tip2": "희귀 90% · 영웅 9% · 전설 0.95% · 야마토 0.05% (야마토는 무기일 때만)",
   "item.rtshop.gacha_ticket_grand.tip3": "주간 순위 1위 보상 · 무기는 이야기 1장을 마친 뒤에 나옵니다.",
   "rtshop.gacha.tier.grand": "종합",
   "rtshop.rank.claim_tickets": "보상 받기 %s G + 종합 뽑기권 %s장",
