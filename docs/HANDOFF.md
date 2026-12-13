@@ -233,7 +233,9 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   ShopLoader: 제작품 매입가의 마지막 맞춤 (applyCraftCap(…, only) — 자동 값 단계가 끝난 뒤 · 편집기에서 적은 값 (exactPrice) 단계의 앞에서, 이미 내린 품목만 다시, 여유 0.02 로 점검과 같게 → 지금 모드팩 값은 그대로) ·
   사슬이 긴 경우를 위해 바퀴 8 → 14 · 한 품목 3 → 6번. (첫 시도 run 49062228525 는 맞춤을 맨 끝에 둬서 3.90.1 P-13 「적은 값은 그 물건의 매입가만 내리고 다른 것은 그대로」 가 실패 —
   네더라이트 검의 매입가가 함께 내려감 → 적은 값 단계의 앞으로 옮김.)
-  모드팩 (fullpack) 의 Starcatcher 는 고정된 판 (3.3.x) 이라 영향 없음 — **사용자가 Starcatcher 를 5.0 으로 올리면 낚싯대 값이 10000 → 62 G 로 내려가니 올리기 전에 알릴 것**.
+  마지막 맞춤 뒤에도 Starcatcher 5.0 의 낚시 상자 배 염색 조합법 (아무 배 + 염료 → 참나무 배로 적힘, +9.5 G) 이 EC-1 에 남음 → 통합 시험의 Starcatcher 를 모드팩의 판 3.3.10 으로 고정
+  (.github/scripts/integration.py PIN — 그 밖의 모드는 가장 새 판 그대로). **Starcatcher 5.0 은 아직 맞추지 않았다**: 올리려면 PIN 을 지우고 ① 낚싯대 값 (10000 → 62) 을 사용자와 정하고 ② 염색 조합법을 값 계산이 읽게.
+  모드팩 (fullpack) 의 Starcatcher 는 고정된 판 (3.3.10) 이라 영향 없음 — **사용자가 Starcatcher 를 5.0 으로 올리면 낚싯대 값이 10000 → 62 G 로 내려가니 올리기 전에 알릴 것**.
   **12:18 「방패로 막기와 가드/패링의 조작키를 분리」**: Epic Fight (팩 20.14.17, 소스 github Antikythera-Studios/epicfight 1.20.1) 의 가드 키는 조작 설정에서 바꿀 수 있지만 (key.epicfight.guard, 20.12.1 부터),
   ControlEngine.maybeGuard 가 주 손 · 보조 손에 ShieldItem 이 있으면 가드 요청을 보내지 않음 (shouldCancelGuard) → 방패를 든 채로는 가드/패링 불가. 계획 (다음 판): 가드 키가 사용 (오른쪽 클릭) 과 다른 키일 때만
   그 제한을 푸는 클라이언트 믹스인 (@Redirect isAssignableFrom, require = 0) + 모드팩 게임 화면 시험으로 실제 동작 확인.

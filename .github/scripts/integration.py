@@ -10,6 +10,12 @@ START = ["farmers-delight", "kaleidoscope-cookery", "kaleidoscopetavern", "hands
          "starcatcher", "better-farming-plus"] + sys.argv[2:]
 
 
+# 모드팩이 쓰는 판에 맞춘다 (export/diag.txt). 적지 않은 모드는 가장 새 판.
+# starcatcher: 12-13 에 5.0 이 나오며 낚싯대를 싸게 만들 수 있게 되고 (상점가 10000 → 62 G) 꾸밈 · 염색 조합법이 생겨 경제 점검이 실패 —
+# 모드팩은 3.3.10 이고, 사용자가 5.0 으로 올리기로 하면 그때 이 줄을 지우고 맞춘다 (docs/HANDOFF.md 12-13).
+PIN = {"starcatcher": "3.3.10-FORGE-1.20.1"}
+
+
 def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=180).read()
 
@@ -39,6 +45,13 @@ while queue:
             print("NOVERSION", project["slug"])
             continue
         v = versions[0]
+        want = PIN.get(project["slug"])
+        if want:
+            hit = [x for x in versions if x["version_number"] == want]
+            if hit:
+                v = hit[0]
+            else:
+                print("PIN NOT FOUND", project["slug"], want, "- using", v["version_number"])
         f = next((x for x in v["files"] if x.get("primary")), v["files"][0])
         with open(os.path.join(OUT, f["filename"]), "wb") as fh:
             fh.write(get(f["url"]))
