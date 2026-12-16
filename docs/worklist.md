@@ -2656,3 +2656,4 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   로켓 추진 화살 점화 (4.4.0) 는 이번에 통과 — 세 번째 실패는 없음, 계속 지켜봄.
 - **12-16 19:52** 「curseforge에서 모드 리스트만 따로 보내는 방법」 → 코드 변경 없음. CurseForge 앱의 프로필 내보내기 (manifest.json · modlist.html) 로 모드 목록만 뽑는 법을 안내.
 - **12-16 19:56** 「modlist.html으로 모드의 버전을 표시해 줄 수 있어?」 → 코드 변경 없음. CurseForge 의 modlist.html 에는 버전이 없음 (이름 · 만든이 · 링크뿐). 내보낸 zip (manifest.json 의 projectID · fileID) 을 받으면 버전이 붙은 목록을 만들어 주겠다고 답함.
+- **12-16 19:58** (첨부 RT1_-_2_3mods.zip) 「모드의 이름과 버전을 정리해줘.」 → manifest.json (projectID · fileID) 과 modlist.html 로 모드 이름 · 버전 (파일 이름) 목록을 시트로. 테스트용 목록 (pack_files.json) 과 다른 것도 함께 표시.
