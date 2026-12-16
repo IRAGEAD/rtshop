@@ -2657,3 +2657,7 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
 - **12-16 19:52** 「curseforge에서 모드 리스트만 따로 보내는 방법」 → 코드 변경 없음. CurseForge 앱의 프로필 내보내기 (manifest.json · modlist.html) 로 모드 목록만 뽑는 법을 안내.
 - **12-16 19:56** 「modlist.html으로 모드의 버전을 표시해 줄 수 있어?」 → 코드 변경 없음. CurseForge 의 modlist.html 에는 버전이 없음 (이름 · 만든이 · 링크뿐). 내보낸 zip (manifest.json 의 projectID · fileID) 을 받으면 버전이 붙은 목록을 만들어 주겠다고 답함.
 - **12-16 19:58** (첨부 RT1_-_2_3mods.zip) 「모드의 이름과 버전을 정리해줘.」 → manifest.json (projectID · fileID) 과 modlist.html 로 모드 이름 · 버전 (파일 이름) 목록을 시트로. 테스트용 목록 (pack_files.json) 과 다른 것도 함께 표시.
+  결과 (20:20): zip 의 manifest 에는 번호만 있어 사용자 컴퓨터의 CurseForge 팩 폴더 (C:\Users\PC\curseforge\minecraft\Instances\RT1 - 2_2 (1), 프로필 이름 RT1 - 2_3 — 읽기만 허락받음) 의 minecraftinstance.json 에서 이름 · 파일 이름을 읽음
+  (GitHub Actions 로 CurseForge 를 묻는 임시 가지는 자동 모드가 막아서 쓰지 않음). Sheet 「RT1 - 2_3 모드 목록 (이름 · 버전)」 172줄 — 모드 154 · 직접 넣은 파일 3 (Dragon Bar · RT Shop 4.10.3 · TACZ 총기 팩) · 데이터 팩 2 · 리소스 팩 3 · 셰이더 10.
+  테스트 목록 (pack_files.json) 과 견줌: 같음 158 · 팩이 더 새것 10 (VIX 1.3.7 · Diorama 0.14.0 · BetterNether 20.0.16 · FWA 1.3.14 · Diegesis beta.27 · Cloth Config 11.1.165 · Spiral Abyss 1.0.10 · BCLib 20.0.22 · EF Dual Wield 1.0.2 · TxniLib 2.1.0)
+  · 팩이 더 옛것 1 (JEI 15.56 — 테스트는 15.75) · 테스트에만 있는 것 1 (프로젝트 1689768). Starcatcher 는 3.3.10 그대로 (5.0 올릴 수 있다고 뜸 — 올리지 말라고 다시 말함). 테스트 목록을 팩에 맞추고 시험할지 사용자에게 물음.
