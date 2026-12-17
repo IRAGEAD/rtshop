@@ -337,6 +337,12 @@ public final class Ranks {
         public final Map<String, Long> life = new LinkedHashMap<>(), week = new LinkedHashMap<>();
         /** 마지막으로 본 보유 Gold (지갑 + 은행). 접속해 있지 않을 때의 순위에 쓴다. */
         public long goldSeen;
+        /**
+         * 4.10.4 (사용자 12-17 19:47 「랭킹 보상이 랭킹에 들지 못한 사람에게도 지급되고, 두번씩 지급되는 문제」): 지난 마감 뒤로 접속해 보유 Gold 를 다시 보였는가.
+         * 「보유 Gold」 종목은 주마다 비우는 기록이 아니라 마지막으로 본 값이라, 몇 주째 들어오지 않은 사람(서버의 D0UTS — 11-28 뒤로 접속 없음)도 3위에 남아
+         * 매주 보상이 쌓였다 (10,000 G × 2주). 이번 주에 들어온 사람만 순위에 넣는다.
+         */
+        public boolean goldActive;
         public final List<String> effects = new ArrayList<>();
         public String show = "";
         public long pendingGold;
@@ -351,7 +357,7 @@ public final class Ranks {
         }
 
         long week(String cat) {
-            return GOLD.equals(cat) ? goldSeen : week.getOrDefault(cat, 0L);
+            return GOLD.equals(cat) ? (goldActive ? goldSeen : 0L) : week.getOrDefault(cat, 0L);
         }
     }
 
@@ -380,6 +386,7 @@ public final class Ranks {
                 for (String k : l.getAllKeys()) r.life.put(k, l.getLong(k));
                 for (String k : w.getAllKeys()) r.week.put(k, w.getLong(k));
                 r.goldSeen = c.getLong("gold");
+                r.goldActive = c.getBoolean("gact");   // 4.10.4 (전 파일에는 없음 = 다음에 들어올 때까지 보유 Gold 순위에서 빠짐)
                 for (Tag e : c.getList("effects", Tag.TAG_STRING)) r.effects.add(e.getAsString());
                 r.show = c.getString("show");
                 r.pendingGold = c.getLong("pending");
@@ -416,6 +423,7 @@ public final class Ranks {
                 c.put("life", l);
                 c.put("weekly", w);
                 c.putLong("gold", r.goldSeen);
+                if (r.goldActive) c.putBoolean("gact", true);
                 ListTag ef = new ListTag(), notes = new ListTag(), won = new ListTag();
                 for (String s : r.effects) ef.add(StringTag.valueOf(s));
                 for (String s : r.pendingNotes) notes.add(StringTag.valueOf(s));
@@ -481,6 +489,10 @@ public final class Ranks {
         if (!real(p) || !get().enabled) return;
         Rec r = rec(p);
         long v = Economy.wallet(p) + Economy.bank(p);
+        if (!r.goldActive) {   // 4.10.4: 이번 주에 들어왔다
+            r.goldActive = true;
+            data(p.server).setDirty();
+        }
         if (v == r.goldSeen) return;
         r.goldSeen = v;
         long before = r.life(GOLD);
@@ -712,6 +724,7 @@ public final class Ranks {
         d.last.clear();
         for (Rec r : d.recs.values()) r.weekWon.clear();
         List<String> lines = new ArrayList<>();
+        StringBuilder settledLog = new StringBuilder();
         for (String cat : CATS) {
             if (!on(cat)) continue;
             List<Row> rows = ranking(server, cat);
@@ -722,6 +735,7 @@ public final class Ranks {
                 // 3.79: 그 자리 아래에 경쟁자가 있어야 보상 (혼자 오른 자리는 칭호만)
                 boolean contested = rows.size() - (i + 1) >= c.rewardNeedsOthers;
                 if (rw[i] > 0 && contested) {
+                    settledLog.append(cat).append(' ').append(i + 1).append("위 ").append(rows.get(i).name).append(' ').append(rw[i]).append(" G · ");
                     r.pendingGold += rw[i];
                     r.pendingNotes.add(cat + ":" + (i + 1) + ":" + rw[i]);
                     while (r.pendingNotes.size() > 40) r.pendingNotes.remove(0);
@@ -737,9 +751,13 @@ public final class Ranks {
         }
         for (Rec r : d.recs.values()) {
             r.week.clear();
+            r.goldActive = false;   // 4.10.4: 보유 Gold 순위는 이번 주에 다시 들어온 사람부터
             if (r.show.startsWith(WEEK) && !has(r, r.show)) r.show = "";
         }
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) touchGold(p);   // 지금 접속해 있는 사람은 새 주에도 바로 든다
         d.setDirty();
+        // 4.10.4: 마감 기록을 로그에 (보상이 두 번 나갔는지 · 누구에게 나갔는지 나중에 확인할 수 있게)
+        RtShop.LOGGER.info("[rtshop] 주간 순위 마감 (주 번호 {}): {}", d.weekId, settledLog);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             refreshName(p);
             if (lines.isEmpty()) continue;
