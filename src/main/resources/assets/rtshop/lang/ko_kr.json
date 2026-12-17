@@ -1747,6 +1747,8 @@
   "rtshop.rank.nothing": "받을 보상이 없습니다.",
   "rtshop.rank.need_npc": "순위 기록원 곁에서만 볼 수 있습니다.",
   "rtshop.rank.off": "기록·칭호가 꺼져 있습니다.",
+  "rtshop.rank.forfeit_done": "%s 의 맡겨 둔 주간 순위 보상을 지웠습니다.",
+  "rtshop.rank.forfeit_none": "주간 순위 기록에 %s 라는 사람이 없습니다.",
   "rtshop.rank.settled": "주간 순위를 지금 마감했습니다.",
   "rtshop.title.title": "칭호",
   "rtshop.title.now": "힘 쓰는 칭호 %s/%s · 내건 칭호: %s",

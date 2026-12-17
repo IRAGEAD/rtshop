@@ -226,7 +226,7 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 - **(12-17 저녁) 4.10.4 (가지 v5-next110, 4.10.3 위) — 사용자 19:47 「랭킹 보상이 랭킹에 들지 못한 사람에게도 지급되고, 두번씩 지급되는 문제」**:
   사용자 서버 (C:\RTS-Ignition_T\ForgeServer, 읽기 전용으로 허락받아 봄) 의 rtshop_ranks.dat: D0UTS (11-28 뒤로 접속 없음) notes = gold:3:10000 × 2.
   원인: Rec.week(GOLD) = goldSeen (주마다 비우지 않는 마지막 값) → 접속하지 않은 사람도 매주 보유 Gold 순위에 들어 보상. 고침: Rec.goldActive (touchGold 가 켬 · settle 이 모두 끄고
-  지금 접속한 사람만 다시 켬 · NBT "gact"), week(GOLD) 는 goldActive 일 때만. settle 이 로그에 「주간 순위 마감 (주 번호 n): 종목 순위 이름 G · …」. 맡겨 둔 D0UTS 20,000 G 는 그대로 (사용자에게 물음).
+  지금 접속한 사람만 다시 켬 · NBT "gact"), week(GOLD) 는 goldActive 일 때만. settle 이 로그에 「주간 순위 마감 (주 번호 n): 종목 순위 이름 G · …」. 20:15 「지워줘.」 → Ranks.fix4104 (Data.fix4104 "fix4104" — checkWeek 에서 한 번, 그 UUID 의 notes 가 정확히 gold:3:10000 × 2 · 20,000 G · 뽑기권 0 일 때만) + `/rtshop rank forfeit <이름>` (OP, Ranks.forfeit).
   시험 Test4104. 마감이 두 번 돈 흔적은 없음 (다른 사람들의 notes 는 종목마다 한 번씩).
 - **(12-14 아침) 4.10.3 (가지 v5-next109, 4.10.2 위) — 사용자 07:38 「수리 재료는 네 추천대로」**: RangedBalance.REPAIR_4103 (39줄 — 마법사 갑옷 8벌 × 4 → 다이아몬드, wizard_* 5 → 금 주괴, magehunter → 다이아몬드, misery → 네더라이트 파편)
   을 REPAIR_DEFAULTS 에 더함 (정적 블록 순서: REPAIR_4103 이 위). `repairVersion` (REPAIR_VERSION 2) — 옛 파일에는 upgradeRepair 가 4.10.3 의 줄만 putIfAbsent 로 더하고 파일을 다시 적음. 시험 Test4103 · Test39425 의 개수.

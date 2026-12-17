@@ -23,6 +23,7 @@ final class Test4104 {
     static void run(MinecraftServer server) {
         SelfTest.section("4.10.4 (12-17: the held-Gold weekly ranking only counts players who joined that week, so an absent player is not paid week after week)");
         Test389.step("4.10.4 held gold needs a visit this week", () -> heldGold(server));
+        Test389.step("4.10.4 removing the absent player's rewards", () -> forfeit(server));
     }
 
     private static UUID id(String s) {
@@ -83,6 +84,45 @@ final class Test4104 {
             d.recs.remove(a);
             d.recs.remove(b);
             d.recs.remove(c);
+            d.setDirty();
+        }
+    }
+
+    /** 사용자 12-17 20:15 「지워줘.」: D0UTS 의 받지 않은 20,000 G 는 서버 파일에서 본 그대로일 때만 한 번 지우고, OP 명령으로 누구든 이름으로 지운다. */
+    private static void forfeit(MinecraftServer server) {
+        Ranks.Data d = Ranks.data(server);
+        Ranks.Rec saved = d.recs.get(Ranks.FIX4104_ID);
+        UUID other = id("other");
+        try {
+            Ranks.Rec r = rec("t4104_d0uts", 21_386L, false);
+            r.pendingGold = 20_000L;
+            r.pendingNotes.add(Ranks.GOLD + ":3:10000");
+            r.pendingNotes.add(Ranks.GOLD + ":3:10000");
+            d.recs.put(Ranks.FIX4104_ID, r);
+            long removed = Ranks.fix4104ForTest(server);
+            boolean cleared = removed == 20_000L && r.pendingGold == 0 && r.pendingNotes.isEmpty();
+            // 그 사이에 달라졌으면 (예: 다른 보상이 더 붙음) 건드리지 않는다
+            Ranks.Rec changed = rec("t4104_d0uts", 21_386L, true);
+            changed.pendingGold = 70_000L;
+            changed.pendingNotes.add(Ranks.GOLD + ":3:10000");
+            changed.pendingNotes.add(Ranks.GOLD + ":3:10000");
+            changed.pendingNotes.add(Ranks.KILLS + ":1:50000");
+            d.recs.put(Ranks.FIX4104_ID, changed);
+            boolean kept = Ranks.fix4104ForTest(server) == 0 && changed.pendingGold == 70_000L && changed.pendingNotes.size() == 3;
+            // OP 명령 /rtshop rank forfeit <이름> (접속하지 않은 사람도, 이름의 대소문자 무관)
+            Ranks.Rec o = rec("T4104_Other", 5L, false);
+            o.pendingGold = 35_000L;
+            o.pendingTickets = 1;
+            o.pendingNotes.add(Ranks.KILLS + ":1:ticket1");
+            d.recs.put(other, o);
+            long f = Ranks.forfeit(server, "t4104_other");
+            boolean byName = f == 35_001L && o.pendingGold == 0 && o.pendingTickets == 0 && o.pendingNotes.isEmpty() && Ranks.forfeit(server, "t4104_nobody_here") == -1;
+            SelfTest.check("4.10.4 the absent player's unclaimed 20,000 G is removed once only when it is exactly what was on the server, and an OP can remove anyone's unclaimed rewards by name",
+                    cleared && kept && byName, "cleared=" + cleared + " kept=" + kept + " byName=" + byName + " f=" + f);
+        } finally {
+            if (saved != null) d.recs.put(Ranks.FIX4104_ID, saved);
+            else d.recs.remove(Ranks.FIX4104_ID);
+            d.recs.remove(other);
             d.setDirty();
         }
     }

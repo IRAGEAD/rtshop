@@ -367,6 +367,8 @@ public final class Ranks {
     public static class Data extends SavedData {
         public final Map<UUID, Rec> recs = new LinkedHashMap<>();
         long weekId = -1;
+        /** 4.10.4: 사용자 12-17 20:15 「지워줘.」 의 한 번만 도는 정리를 했는가. */
+        boolean fix4104;
         /** 지난주 결과: 종목 → 순위대로. */
         public final Map<String, List<Row>> last = new LinkedHashMap<>();
 
@@ -377,6 +379,7 @@ public final class Ranks {
         static Data load(CompoundTag t) {
             Data d = new Data();
             d.weekId = t.contains("week") ? t.getLong("week") : -1;
+            d.fix4104 = t.getBoolean("fix4104");
             ListTag ps = t.getList("players", Tag.TAG_COMPOUND);
             for (int i = 0; i < ps.size(); i++) {
                 CompoundTag c = ps.getCompound(i);
@@ -411,6 +414,7 @@ public final class Ranks {
         @Override
         public CompoundTag save(CompoundTag t) {
             t.putLong("week", weekId);
+            if (fix4104) t.putBoolean("fix4104", true);
             ListTag ps = new ListTag();
             for (Map.Entry<UUID, Rec> e : recs.entrySet()) {
                 Rec r = e.getValue();
@@ -704,10 +708,53 @@ public final class Ranks {
         return rows;
     }
 
+    /**
+     * 4.10.4 (사용자 12-17 20:15 「지워줘.」): 11-28 뒤로 접속하지 않았는데 「보유 Gold」 3위로 두 주 맡겨진 D0UTS 의 보상 20,000 G 를 한 번만 지운다.
+     * 서버 파일에서 본 그대로 (gold:3:10000 두 줄 · 20,000 G · 뽑기권 없음) 일 때만 — 그 사이 무엇이든 달라졌으면 건드리지 않는다.
+     */
+    public static final UUID FIX4104_ID = UUID.fromString("1baadac5-7faa-36af-b85e-730993635678");
+
+    static long fix4104(Data d) {
+        if (d.fix4104) return 0;
+        d.fix4104 = true;
+        d.setDirty();
+        Rec r = d.recs.get(FIX4104_ID);
+        if (r == null || r.pendingGold != 20_000L || r.pendingTickets != 0 || !r.pendingNotes.equals(List.of(GOLD + ":3:10000", GOLD + ":3:10000"))) return 0;
+        r.pendingGold = 0;
+        r.pendingNotes.clear();
+        RtShop.LOGGER.info("[rtshop] 4.10.4: {} 의 받지 않은 보유 Gold 순위 보상 20,000 G 를 지웠습니다 (접속하지 않은 주의 보상).", r.name);
+        return 20_000L;
+    }
+
+    /** 시험용: 한 번만 도는 정리를 다시 돌린다. */
+    public static long fix4104ForTest(MinecraftServer server) {
+        Data d = data(server);
+        d.fix4104 = false;
+        return fix4104(d);
+    }
+
+    /** 4.10.4: 이름으로 찾은 사람 (접속하지 않았어도) 의 맡겨 둔 주간 보상을 모두 지운다. 지운 Gold (없으면 0, 그런 사람이 없으면 -1). */
+    public static long forfeit(MinecraftServer server, String name) {
+        Data d = data(server);
+        for (Rec r : d.recs.values()) {
+            if (!r.name.equalsIgnoreCase(name)) continue;
+            long g = r.pendingGold;
+            int t = r.pendingTickets;
+            r.pendingGold = 0;
+            r.pendingTickets = 0;
+            r.pendingNotes.clear();
+            d.setDirty();
+            RtShop.LOGGER.info("[rtshop] {} 의 맡겨 둔 주간 순위 보상을 지웠습니다: {} G · 종합 뽑기권 {}장", r.name, g, t);
+            return g + t;
+        }
+        return -1;
+    }
+
     /** 주가 바뀌었으면 지난주를 마감한다. */
     static void checkWeek(MinecraftServer server) {
         if (!get().enabled) return;
         Data d = data(server);
+        fix4104(d);
         long now = weekNow();
         if (d.weekId == now) return;
         boolean first = d.weekId < 0;
@@ -1027,6 +1074,18 @@ public final class Ranks {
                             ctx.getSource().sendSuccess(() -> Component.translatable("rtshop.rank.settled"), true);
                             return 1;
                         }))
+                        // 4.10.4: /rtshop rank forfeit <이름> — 맡겨 둔 주간 보상을 지운다 (접속하지 않은 사람도)
+                        .then(Commands.literal("forfeit").requires(s -> s.hasPermission(2))
+                                .then(Commands.argument("name", StringArgumentType.word()).executes(ctx -> {
+                                    String name = StringArgumentType.getString(ctx, "name");
+                                    long n = forfeit(ctx.getSource().getServer(), name);
+                                    if (n < 0) {
+                                        ctx.getSource().sendFailure(Component.translatable("rtshop.rank.forfeit_none", name));
+                                        return 0;
+                                    }
+                                    ctx.getSource().sendSuccess(() -> Component.translatable("rtshop.rank.forfeit_done", name), true);
+                                    return 1;
+                                })))
                         // 3.75.0 (W-6): /rtshop rank reward <종목|all> <1위> <2위> <3위>
                         .then(Commands.literal("reward").requires(s -> s.hasPermission(2))
                                 .then(Commands.argument("cat", StringArgumentType.word())

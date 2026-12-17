@@ -1747,6 +1747,8 @@
   "rtshop.rank.nothing": "There is nothing to collect.",
   "rtshop.rank.need_npc": "You can only do this next to the ranking clerk.",
   "rtshop.rank.off": "Records and titles are turned off.",
+  "rtshop.rank.forfeit_done": "Removed the unclaimed weekly ranking rewards of %s.",
+  "rtshop.rank.forfeit_none": "No one named %s is in the weekly ranking records.",
   "rtshop.rank.settled": "The weekly ranking was settled now.",
   "rtshop.title.title": "Titles",
   "rtshop.title.now": "Active titles %s/%s · Shown: %s",
