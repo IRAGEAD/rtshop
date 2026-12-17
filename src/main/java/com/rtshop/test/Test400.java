@@ -38,7 +38,7 @@ final class Test400 {
         long[] m = EnhanceConfig.migrateV4ForTest();
         long[] v3 = EnhanceConfig.v3GoldForTest();
         SelfTest.check("4.0.0 an enhance.json from 3.99 moves each level still on the old default Gold to the new Gold and keeps a level the server changed",
-                m[5] == 3333 && m[6] == 4500 && m[11] == 26000 && m[4] == 2000 && v3[11] == 40000 && EnhanceConfig.CONFIG_VERSION == 4,
+                m[5] == 3333 && m[6] == 4500 && m[11] == 26000 && m[4] == 2000 && v3[11] == 40000 && EnhanceConfig.CONFIG_VERSION >= 4,   // 4.10.5: 5판 (방패 · 방어 한도 설정 더함)
                 m[4] + " " + m[5] + " " + m[6] + " … " + m[11]);
         ShopLoader.Price fp = ShopServer.loaded().prices.get("rtshop:enhance_guard_full");
         SelfTest.check("4.0.0 the full protection ticket costs 25,000 G (35,000 before) and an installed shop still at the old default is repriced once",

@@ -95,7 +95,8 @@ final class Test4105 {
             ai.removeModifier(EXTRA);
             ai.addTransientModifier(new AttributeModifier(EXTRA, "t4105", 60, AttributeModifier.Operation.ADDITION));
             double at60 = EnhanceRanged.armorOverflowPct(cfg, p);
-            LivingHurtEvent ev = new LivingHurtEvent(p, level.damageSources().generic(), 10F);
+            // 「generic」 은 마인크래프트에서 방어를 무시하는 피해라 선인장 (방어가 막는 피해) 으로
+            LivingHurtEvent ev = new LivingHurtEvent(p, level.damageSources().cactus(), 10F);
             EnhanceRanged.onHurtArmor(ev);
             boolean hurt = Math.abs(ev.getAmount() - 9.0F) < 0.01;
             LivingHurtEvent bypass = new LivingHurtEvent(p, level.damageSources().magic(), 10F);   // 방어를 무시하는 피해는 그대로
