@@ -223,6 +223,12 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 - **늘 지킬 규칙 (12-09 00:52 사용자)**: 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」 — 새 능력 · 화살 · 성장은 장마다의 보스 · 몹과 견주어 보고 넣는다
   (견주기: docs/balance_growth_1209.md). 수치를 바꾸는 것은 여전히 사용자가 고른 뒤에만.
+- **(12-18 아침) 4.10.7 (가지 v5-next113, 4.10.6 위) — 사용자 08:53 「지워줘.」 (이미 만들어진 땅의 건축물 안 인챈트 장비 — 사람이 그 안에 둔 것도 함께 지워진다고 알리고 받은 답)**:
+  StructureItems 「이미 있던 땅의 건축물」: ChunkEvent.Load (새 청크 아님 · 건축물 참조 있음 · Sweep 에 없음) → 틱 끝에 retroChunk — 전리품 표 없는 보관함에 인챈트가 붙은 것이 있고 (holdsEnchanted),
+  성 영역 · 토지 밖이고 (protectedSpot), 건축물 조각 안 (inPiece = StructureManager.getAllStructuresAt + fillStartsForStructure + structureHasPieceAt) 일 때만 retroSweep (ruleOverride = retroRule: 인챈트 북 · 인챈트 장비, lootKeepsEnchant 는 빼고).
+  엔티티 (액자 · 갑옷 거치대 · 수레 상자): 디스크에서 읽혀 들어온 것을 틱 끝에 retroEntity, 본 것 · 새로 놓인 것은 저장 글에 rtshop_swept. 살핀 땅은 SavedData `rtshop_structure_sweep` (세계마다, 건축물이 걸친 땅만; 새 땅도 적음).
+  ItemPolicy.sweepOldStructures (version 19). 지운 것은 로그 한 줄씩. 시험 Test4107 (폐광 조각 안 · 밖 판정 포함).
+  주의: 이 저장소는 origin/<가지> 추적 참조가 main 말고는 갱신되지 않음 → 작업 목록 병합은 `git merge v5-next90` (로컬), 시험 결과 가지는 `git fetch origin ci-fullpack-screenshots` 뒤 FETCH_HEAD.
 - **(12-18 새벽) 4.10.6 (가지 v5-next112, 4.10.5 위) — 사용자 00:56 「고대 도시나 항아리 등에서 아직도 인챈트가 적용된 장비들이 스폰돼. 나오지 않게 제대로 모든 곳을 막아줘.」**:
   서버 (4.10.3 · item_policy/mob_rules 는 기본값 그대로 켜져 있음) 의 mods 폴더 jar 50개를 읽기 전용으로 받아 전리품 표 · GLM · 조합법 · 건축물 NBT 를 훑음. 찾은 남은 길:
   ① `supplementaries:blocks/urn` → urn_loot/rare · epic 의 enchant_with_levels (철 투구 · 장화) — blocks/ 표는 규칙을 건너뜀. ② 보스 표: aquamirae 선장 코넬리아의 three_bolt_helmet (enchant_with_levels).
