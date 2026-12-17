@@ -2032,6 +2032,11 @@ public final class SelfTest {
         } catch (Throwable t) {
             crash("4.10.5", t);
         }
+        try {
+            Test4106.run(server, level);
+        } catch (Throwable t) {
+            crash("4.10.6", t);
+        }
         RepairAudit.run(server);   // 12-13 22:56: 장비별 모루 수리 재료 목록 (export/repair.tsv — 점검이 아니라 내보내기)
         com.rtshop.farm.Farmland.exemptForTest = false;
         com.rtshop.land.PlotManager.oldRulesForTest = false;

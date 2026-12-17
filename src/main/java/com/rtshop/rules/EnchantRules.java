@@ -62,6 +62,32 @@ public final class EnchantRules {
         }
     }
 
+    /**
+     * 4.10.6: 결과물에 인챈트가 붙어 나오는 조합법 (Bosses'Rise 의 크라켄 삼지창 = 충성 I, The Illusioner 의 인챈트 북 두 가지).
+     * 그대로면 r, 인챈트를 뗀 조합법으로 바꿨으면 새 조합법, 막아야 하면 (인챈트 북 · 다시 만들 수 없는 종류) null.
+     */
+    public static net.minecraft.world.item.crafting.Recipe<?> recipeWithoutEnchant(net.minecraft.world.item.crafting.Recipe<?> r, net.minecraft.core.RegistryAccess reg) {
+        try {
+            if (!cfg().enabled || !cfg().noEnchantedSources) return r;
+            ItemStack out = r.getResultItem(reg);
+            if (!enchanted(out) || ItemPolicy.lootKeepsEnchant(out)) return r;
+            if (out.is(Items.ENCHANTED_BOOK)) return null;
+            ItemStack plain = out.copy();
+            LootRules.stripEnchant(plain);
+            if (r.getClass() == net.minecraft.world.item.crafting.ShapedRecipe.class) {
+                net.minecraft.world.item.crafting.ShapedRecipe sr = (net.minecraft.world.item.crafting.ShapedRecipe) r;
+                return new net.minecraft.world.item.crafting.ShapedRecipe(sr.getId(), sr.getGroup(), sr.category(), sr.getWidth(), sr.getHeight(), sr.getIngredients(), plain, sr.showNotification());
+            }
+            if (r.getClass() == net.minecraft.world.item.crafting.ShapelessRecipe.class) {
+                net.minecraft.world.item.crafting.ShapelessRecipe sl = (net.minecraft.world.item.crafting.ShapelessRecipe) r;
+                return new net.minecraft.world.item.crafting.ShapelessRecipe(sl.getId(), sl.getGroup(), sl.category(), plain, sl.getIngredients());
+            }
+            return null;
+        } catch (Throwable t) {
+            return r;
+        }
+    }
+
     /** 인챈트 북이거나 인챈트가 붙은 물건인가. */
     public static boolean enchanted(ItemStack s) {
         return s != null && !s.isEmpty() && (s.is(Items.ENCHANTED_BOOK) || s.isEnchanted());

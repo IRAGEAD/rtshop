@@ -85,7 +85,7 @@ public final class ItemPolicy {
          *     structureLikeChest — 주민 · 떠돌이 상인이 파는 것과 건축물에 미리 놓인 물건(액자 · 갑옷 거치대 · 미리 채운 보관함)도 야생 상자와 같은 규칙. 
          *  17 (4.9.8, 사용자 12-13 09:28 「가로 하자」): tradeAllow — 야생 상자 규칙에 걸리지만 해가 없어 주민이 계속 파는 것
          *     (농작물 · 퇴비 · 비료 · 주방 도구 · 레시피 · 장식 재료 · 크루피어 고용 카드). */
-        public static final int VERSION = 17;
+        public static final int VERSION = 18;   // 18 (4.10.6, 사용자 12-18 00:56 「고대 도시나 항아리 등에서 아직도 인챈트가 적용된 장비들이 스폰돼 … 모든 곳을 막아줘」): noEnchantedSources
         /** 읽어 온 파일이 예전 판이라 고쳐 썼는가 (다시 저장한다). */
         transient boolean migrated;
         public boolean enabled = true;
@@ -172,6 +172,11 @@ public final class ItemPolicy {
         public boolean tradeLikeChest = true;
         /** 4.9.7: 건축물에 처음부터 놓인 물건 — 액자 · 갑옷 거치대 · 전리품 표 없이 미리 채운 보관함 — 도 야생 상자와 같은 규칙 (rules/StructureItems). */
         public boolean structureLikeChest = true;
+        /**
+         * 4.10.6: 인챈트가 붙은 것이 나오는 남은 길을 모두 막는다 — 모든 전리품 변경이 끝난 뒤 어떤 전리품 표에서든 (블록을 깨서 나오는 표 · 다른 모드가 뒤에 더한 것 포함)
+         * 인챈트 북과 인챈트 장비를 빼고, 보스의 것은 인챈트만 떼며, 결과물에 인챈트가 붙어 나오는 조합법은 인챈트 없이 (인챈트 북이면 막음).
+         */
+        public boolean noEnchantedSources = true;
         public boolean gatherNoEnchanted = true;
         public boolean gatherNoModGear = true;
         public boolean fishingOnlyRelated = true;
@@ -275,6 +280,9 @@ public final class ItemPolicy {
             help.add("chestNoModGear · chestBan (3.92): 야생의 상자(건축물의 보관함)에서는 모드의 무기 · 방어구 · 도구 · 장신구가 하나도 나오지 않고(보스 아이템 · keep 도), chestBan 의 물건(기본: 모든 인챈트 북 · Epic Fight 스킬북)도 나오지 않는다. 몹 · 보스의 드롭은 mob_rules.json, 낚시 · 채집은 아래 gatherBan 쪽.");
             help.add("tradeAllow (4.9.8): tradeLikeChest 에 걸려도 주민 · 떠돌이 상인이 계속 파는 아이템 (\"모드:*\" 도 됨) — 해가 없는 모드 물건을 적는다. "
                     + "tradeBan 과 인챈트 규칙 (noEnchantTrades) 이 이 목록보다 앞선다.");
+            help.add("noEnchantedSources (4.10.6): 인챈트가 붙은 것이 나오는 남은 길을 모두 막는다 — 어떤 전리품 표에서든 (블록을 깨서 나오는 것 · 예: Supplementaries 의 항아리, "
+                    + "다른 모드가 뒤에 더한 것 포함) 인챈트 북과 인챈트 장비가 빠지고, 보스가 떨어뜨리는 장비는 인챈트만 떼어 주며, 결과물에 인챈트가 붙는 조합법은 인챈트 없이 나온다 (인챈트 북을 만드는 조합법은 막힘). "
+                    + "RT Shop 의 표 · lootAllow 의 물건 · 이미 가진 인챈트 장비는 그대로.");
             help.add("tradeLikeChest · structureLikeChest (4.9.7): 주민 · 떠돌이 상인이 파는 것, 건축물에 처음부터 놓인 액자 · 갑옷 거치대의 물건과 전리품 표 없이 미리 채운 보관함의 물건도 "
                     + "야생 상자와 같은 규칙 (chestNoModGear · chestBan · chestOnlySafeModItems …) 으로 빠진다. 끄면 예전처럼 거래는 tradeBan · 인챈트 규칙만, 건축물은 그대로.");
             help.add("noEnchantTable · noEnchantTrades · noEnchantAnvil (3.94.4): 인챈트를 직접 만드는 길을 막는다 — 인챈트 테이블은 열리지 않고, 주민 · 떠돌이 상인은 인챈트 북 · 인챈트가 붙은 물건을 팔지 않으며, 모루에 인챈트 북이나 인챈트가 붙은 물건을 넣으면 결과가 나오지 않는다 (수리 · 이름 바꾸기는 됨). 이미 가진 인챈트 장비는 그대로. false 로 바꾸면 그 길이 다시 열린다.");
@@ -327,6 +335,7 @@ public final class ItemPolicy {
             o.addProperty("noEnchantAnvil", noEnchantAnvil);
             o.addProperty("tradeLikeChest", tradeLikeChest);
             o.addProperty("structureLikeChest", structureLikeChest);
+            o.addProperty("noEnchantedSources", noEnchantedSources);
             o.add("gatherBan", arr(gatherBan));
             o.addProperty("gatherNoEnchanted", gatherNoEnchanted);
             o.addProperty("gatherNoModGear", gatherNoModGear);
@@ -389,6 +398,7 @@ public final class ItemPolicy {
             c.noEnchantAnvil = bool(o, "noEnchantAnvil", true);
             c.tradeLikeChest = bool(o, "tradeLikeChest", true);
             c.structureLikeChest = bool(o, "structureLikeChest", true);
+            c.noEnchantedSources = bool(o, "noEnchantedSources", true);
             strings(o, "gatherBan", c.gatherBan, d.gatherBan);
             c.gatherNoEnchanted = bool(o, "gatherNoEnchanted", true);
             c.gatherNoModGear = bool(o, "gatherNoModGear", true);
@@ -410,6 +420,7 @@ public final class ItemPolicy {
             c.gearRaiseHighFrom = (int) num(o, "gearRaiseHighFrom", d.gearRaiseHighFrom);
             c.gearRaiseStrongDps = num(o, "gearRaiseStrongDps", d.gearRaiseStrongDps);
             int v = v0(o);
+            if (v < 18) c.migrated = true;   // 4.10.6: 남은 인챈트 길 막기의 새 칸(noEnchantedSources)을 파일에 적는다
             if (v < 17) c.migrated = true;   // 4.9.8: 계속 파는 것의 목록(tradeAllow)을 파일에 적는다
             if (v < 16) c.migrated = true;   // 4.9.7: 거래 · 건축물의 새 칸(tradeLikeChest · structureLikeChest)을 파일에 적는다
             if (v < 15) {   // 3.95.0 (EC-2): 장비 값 절반 — "따로 저장한 가격도 네 설정대로" 라서 고친 값도 덮는다
@@ -949,6 +960,13 @@ public final class ItemPolicy {
             return chestBanned(plain);
         }
         return chestBanned(stack);
+    }
+
+    /** 4.10.6: 인챈트가 붙어 있어도 전리품에 그대로 두는 것 — RT Shop 의 물건과 lootAllow 에 적은 것. */
+    public static boolean lootKeepsEnchant(ItemStack stack) {
+        State s = st();
+        ResourceLocation id = id(stack.getItem());
+        return id == null || ours(id) || s.lootAllow.hit(id);
     }
 
     /** 4.9.7: 건축물에 처음부터 놓인 이 물건(액자 · 갑옷 거치대 · 미리 채운 보관함)을 지워야 하는가 — 야생 상자와 같은 규칙 (structureLikeChest 가 꺼져 있으면 false). */

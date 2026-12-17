@@ -259,6 +259,10 @@ public class LootRules extends LootModifier {
                 loot.removeIf(ItemPolicy::blockDropBanned);   // 캐서 얻는 길도 막아 둔 것 (Create)
             }
             try {
+                enchantPass(ctx.getQueriedLootTableId(), loot, ctx);   // 4.10.6: 우리 차례가 마지막일 때 · 믹스인이 붙지 않았을 때도
+            } catch (Throwable ignored) {
+            }
+            try {
                 com.rtshop.story.SherdPity.apply(loot, ctx);   // 3.85 (M-52): 도기 조각 퀘스트 중이면 고고학 털기가 늦어도 넷째에는 도기 조각
             } catch (Throwable ignored) {
             }
@@ -274,6 +278,102 @@ public class LootRules extends LootModifier {
 
     /** 점검용: 야생의 상자 규칙으로 뺀 수. */
     public static int chestRemovedForTest;
+
+    // ------------------------------------------------------------------ 4.10.6 마지막 손질: 인챈트가 붙은 것은 어디서도 나오지 않는다
+
+    /** 점검용: 마지막 손질이 뺀 수 · 인챈트만 뗀 수 · 모든 전리품 변경 뒤에 불린 횟수 (믹스인이 붙었는지). */
+    public static volatile int enchantRemovedForTest, enchantStrippedForTest, finalHookCalls;
+
+    /**
+     * 4.10.6 (사용자 12-18 00:56 「고대 도시나 항아리 등에서 아직도 인챈트가 적용된 장비들이 스폰돼. 나오지 않게 제대로 모든 곳을 막아줘.」):
+     * Forge 가 모든 전역 전리품 변경(GLM)을 끝낸 바로 뒤에 불린다 (mixin/LootFinalPassMixin) — 우리 규칙 뒤에 다른 모드가 더한 것까지 본다.
+     */
+    public static void finalHook(ResourceLocation id, ObjectArrayList<ItemStack> loot, LootContext ctx) {
+        finalHookCalls++;
+        enchantPass(id, loot, ctx);
+    }
+
+    /**
+     * 어떤 전리품 표에서든 인챈트 북 · 인챈트가 붙은 물건을 뺀다. 그동안 빠져 있던 길:
+     * 블록을 깨서 나오는 표 (blocks/… — Supplementaries 의 항아리가 인챈트된 철 투구 · 장화를 줬다), 보스의 표 (선장 코넬리아의 인챈트된 투구), 이름에 reward · gift 가 든 표,
+     * 다른 모드가 우리 규칙 뒤에 더한 것.
+     * <ul>
+     * <li>보스의 것 (보스의 전리품표 · bossLootTables): 물건은 그대로 두고 인챈트만 뗀다. 인챈트 북은 뺀다.</li>
+     * <li>블록의 표: 표가 (따라가는 표까지) 인챈트를 붙이는 표일 때만 — 사람이 넣어 둔 물건이 표를 거쳐 나오는 블록은 건드리지 않는다.</li>
+     * <li>RT Shop 의 표 · RT Shop 의 물건 · lootAllow 는 그대로. 끄기: item_policy.json 의 noEnchantedSources.</li>
+     * </ul>
+     */
+    public static void enchantPass(ResourceLocation id, ObjectArrayList<ItemStack> loot, LootContext ctx) {
+        if (loot == null || loot.isEmpty() || id == null || ctx == null || gatherOff) return;
+        boolean any = false;
+        for (ItemStack s : loot) {
+            if (EnchantRules.enchanted(s)) {
+                any = true;
+                break;
+            }
+        }
+        if (!any) return;
+        ItemPolicy.Config c = ItemPolicy.get();
+        if (!c.enabled || !c.noEnchantedSources || id.getNamespace().startsWith(RtShop.MODID)) return;
+        if (id.getPath().startsWith("blocks/") && !enchantingTable(ctx.getLevel().getServer(), id)) return;
+        boolean boss = c.bossLootTables.contains(id.toString());
+        if (!boss) {
+            try {
+                boss = ctx.hasParam(LootContextParams.THIS_ENTITY) && MobRules.boss(ctx.getParam(LootContextParams.THIS_ENTITY));
+            } catch (Throwable ignored) {
+            }
+        }
+        for (int i = loot.size() - 1; i >= 0; i--) {
+            ItemStack s = loot.get(i);
+            if (!EnchantRules.enchanted(s) || ItemPolicy.lootKeepsEnchant(s)) continue;
+            if (boss && !(s.getItem() instanceof net.minecraft.world.item.EnchantedBookItem)) {
+                stripEnchant(s);
+                enchantStrippedForTest++;
+            } else {
+                loot.remove(i);
+                enchantRemovedForTest++;
+            }
+        }
+    }
+
+    /** 인챈트만 뗀다 (물건은 그대로). */
+    public static void stripEnchant(ItemStack s) {
+        s.removeTagKey("Enchantments");
+        s.removeTagKey("RepairCost");
+    }
+
+    private static final java.util.regex.Pattern ENCHANT_FN = java.util.regex.Pattern.compile(
+            "enchant_with_levels|enchant_randomly|set_enchantments|Enchantments:\\[|\\{Enchantments|StoredEnchantments|minecraft:enchanted_book");
+    private static final Map<ResourceLocation, Boolean> ENCHANTING = new java.util.concurrent.ConcurrentHashMap<>();
+    private static volatile Object enchantingFor;
+
+    /** 이 표 (또는 이 표가 따라가는 표) 가 인챈트를 붙이는가 — 표의 JSON 을 본다 (도구의 인챈트를 묻는 조건은 치지 않는다). 다시 읽으면 새로 셈한다. */
+    public static boolean enchantingTable(MinecraftServer server, ResourceLocation id) {
+        if (server == null) return false;
+        Object key = server.getLootData();
+        if (enchantingFor != key) {
+            ENCHANTING.clear();
+            enchantingFor = key;
+        }
+        Boolean known = ENCHANTING.get(id);
+        if (known != null) return known;
+        boolean hit = false;
+        try {
+            java.util.Set<ResourceLocation> reached = new java.util.HashSet<>();
+            possibleItems(server, id, reached);
+            reached.add(id);
+            for (ResourceLocation t : reached) {
+                JsonElement j = tableJson(server, t);
+                if (j != null && ENCHANT_FN.matcher(j.toString()).find()) {
+                    hit = true;
+                    break;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        ENCHANTING.put(id, hit);
+        return hit;
+    }
 
     /**
      * 3.92.0 (L-1): 야생의 상자(건축물의 보관함 · 통 · 수레 상자 …)의 전리품인가. 몹 · 보스의 드롭(피해 정보가 있다), 낚시 · 고고학 · 블록(도구가 있다),

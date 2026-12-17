@@ -223,6 +223,14 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 - **늘 지킬 규칙 (12-09 00:52 사용자)**: 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」 — 새 능력 · 화살 · 성장은 장마다의 보스 · 몹과 견주어 보고 넣는다
   (견주기: docs/balance_growth_1209.md). 수치를 바꾸는 것은 여전히 사용자가 고른 뒤에만.
+- **(12-18 새벽) 4.10.6 (가지 v5-next112, 4.10.5 위) — 사용자 00:56 「고대 도시나 항아리 등에서 아직도 인챈트가 적용된 장비들이 스폰돼. 나오지 않게 제대로 모든 곳을 막아줘.」**:
+  서버 (4.10.3 · item_policy/mob_rules 는 기본값 그대로 켜져 있음) 의 mods 폴더 jar 50개를 읽기 전용으로 받아 전리품 표 · GLM · 조합법 · 건축물 NBT 를 훑음. 찾은 남은 길:
+  ① `supplementaries:blocks/urn` → urn_loot/rare · epic 의 enchant_with_levels (철 투구 · 장화) — blocks/ 표는 규칙을 건너뜀. ② 보스 표: aquamirae 선장 코넬리아의 three_bolt_helmet (enchant_with_levels).
+  ③ 조합법: block_factorys_bosses:kraken_trident (충성 I) · illusioner:hallucinate_book / wingbeat_book (인챈트 북). 고대 도시 상자 자체는 바닐라 표 + 인챈트 없는 GLM 뿐이라 이미 깨끗 (Yazz's 는 중앙 조각만 바꿈).
+  고침: ItemPolicy.noEnchantedSources (version 18). LootRules.enchantPass (doApply 끝 + mixin/LootFinalPassMixin = ForgeHooks.modifyLoot RETURN 에서 한 번 더 — 차례가 뒤인 다른 모드의 GLM 이 더한 것까지):
+  인챈트 북 · 인챈트 장비를 뺌, 보스의 것 (THIS_ENTITY 가 보스 · bossLootTables) 은 인챈트만 뗌, blocks/ 는 enchantingTable (표 JSON 에 인챈트 함수가 있을 때) 만, rtshop* 표 · RT Shop 물건 · lootAllow 는 그대로.
+  MobRules.bossEnchantStrip (보스가 코드로 떨어뜨리는 것). EnchantRules.recipeWithoutEnchant + RecipeRules.apply (Shaped/Shapeless 는 결과의 인챈트를 뗀 새 조합법, 인챈트 북 · 다른 종류는 막음 = recipe 이유 "enchanted").
+  하지 않은 것: 4.9.7 전에 만들어진 청크의 건축물에 미리 놓인 인챈트 장비 (IDAS 등 — StructureItems 는 새 청크만). 시험 Test4106 (팩에서는 항아리 표를 300번 굴림).
 - **(12-17 밤) 4.10.5 (가지 v5-next111, 4.10.4 위) — 사용자 23:10 「바꾸기」 · 「방어의 한도도 검토해줘.」 (AskUserQuestion: 「받는 피해 감소 %」 · 「30 넘는 방어를 감소로」)**:
   Enhance.Kind.SHIELD (공격력 없는 방패) · Enhance.isShield (ShieldItem 또는 SHIELD_BLOCK). EnhanceConfig.shieldReduce (0.5 × 단계) · armorOverflowPerPoint 1 · armorOverflowMax 10 (CONFIG_VERSION 5).
   EnhanceRanged.onHurtArmor: 갑옷 armorReduce × 방패 shieldReducePct (보조 손 방패 / 주 손은 SHIELD 만, 큰 쪽) × 방어 넘는 몫 armorOverflowPct (플레이어만, rawArmor = 잘리기 전 속성 값, BYPASSES_ARMOR 는 뺌). 설명 창 · 강화 정보 창 줄. 시험 Test4105.

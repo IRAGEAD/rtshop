@@ -38,6 +38,7 @@
     "EfClipNanGuardMixin",
     "EfSheetNanGuardMixin",
     "WitherArmorMixin",
-    "VillagerOffersMixin"
+    "VillagerOffersMixin",
+    "LootFinalPassMixin"
   ]
 }

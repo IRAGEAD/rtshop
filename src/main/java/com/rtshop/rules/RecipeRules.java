@@ -223,6 +223,9 @@ public final class RecipeRules {
         return new ArrayList<>(original.values());
     }
 
+    /** 4.10.6 점검용: 지난 적용에서 결과물의 인챈트를 뗀 조합법 수. */
+    public static volatile int lastEnchantStripped;
+
     /** 원래 조합법(데이터팩)에서 규칙을 적용한 결과로 바꾼다. */
     public static synchronized void apply(MinecraftServer server, Rules rules) {
         RecipeManager rm = server.getRecipeManager();
@@ -232,7 +235,7 @@ public final class RecipeRules {
             lastManager = new WeakReference<>(rm);
         }
         List<Recipe<?>> out = new ArrayList<>();
-        int off = 0;
+        int off = 0, enchantStripped = 0;
         ItemPolicy.beginRecipes();
         for (Recipe<?> r : original.values()) {
             if (rules.custom.containsKey(r.getId().toString())) continue;
@@ -257,8 +260,17 @@ public final class RecipeRules {
                     continue;
                 }
             }
-            out.add(r);
+            // 4.10.6: 결과물에 인챈트가 붙어 나오는 조합법 — 인챈트 없이 나오게 바꾸고, 인챈트 북이면 막는다
+            Recipe<?> plain = EnchantRules.recipeWithoutEnchant(r, server.registryAccess());
+            if (plain == null) {
+                ItemPolicy.noteRecipe("enchanted", r.getId(), made);
+                off++;
+                continue;
+            }
+            if (plain != r) enchantStripped++;
+            out.add(plain);
         }
+        lastEnchantStripped = enchantStripped;
         lastErrors.clear();
         int made = 0;
         for (Map.Entry<String, JsonObject> e : rules.custom.entrySet()) {

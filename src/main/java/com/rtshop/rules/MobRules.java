@@ -778,6 +778,22 @@ public final class MobRules {
     /** 점검용: 보스의 드랍에서 뺀 책의 수. */
     public static int bossBooksRemovedForTest;
 
+    /** 4.10.6: 보스가 떨어뜨리는 것 가운데 인챈트가 붙은 장비는 인챈트만 뗀다 (보스가 주운 사람의 물건 · RT Shop 의 물건 · lootAllow 는 그대로). 뗀 수. */
+    public static int bossEnchantStrip(java.util.Collection<net.minecraft.world.entity.item.ItemEntity> drops, List<ItemStack> picked) {
+        ItemPolicy.Config c = ItemPolicy.get();
+        if (!c.enabled || !c.noEnchantedSources) return 0;
+        int n = 0;
+        for (net.minecraft.world.entity.item.ItemEntity d : drops) {
+            ItemStack st = d.getItem();
+            if (!st.isEnchanted() || ItemPolicy.lootKeepsEnchant(st) || picked.stream().anyMatch(h -> ItemStack.isSameItemSameTags(h, st))) continue;
+            ItemStack plain = st.copy();
+            LootRules.stripEnchant(plain);
+            d.setItem(plain);
+            n++;
+        }
+        return n;
+    }
+
     private static void dropsCleanup(LivingDropsEvent event) {
         try {
             LivingEntity e = event.getEntity();
@@ -802,6 +818,7 @@ public final class MobRules {
                 event.getDrops().removeIf(d -> bossBook(d.getItem()) && pickedNow.stream().noneMatch(h -> ItemStack.isSameItemSameTags(h, d.getItem())));
                 bossBooksRemovedForTest += before - event.getDrops().size();
             }
+            if (isBoss) bossEnchantStrip(event.getDrops(), pickedNow);   // 4.10.6: 보스가 코드로 떨어뜨리는 장비도 인챈트는 떼고 준다
             if (!get().dropsEnabled || isBoss) return;
             List<ItemStack> held;
             synchronized (PICKED) {
