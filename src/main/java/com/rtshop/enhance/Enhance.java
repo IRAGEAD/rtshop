@@ -49,7 +49,7 @@ public final class Enhance {
 
     /** WEAPON 근접(공격력 속성) · ARMOR 갑옷 · RANGED 활 · 쇠뇌 · 총(쏜 것의 피해) · MAGIC 지팡이 · 완드(주문 피해). RANGED · MAGIC 은 3.65.0 부터. */
     /** TOOL (3.90.1, P-16): 채집 도구(곡괭이 · 삽 · 괭이 등) — 공격력 대신 채굴 속도 · 내구도 절약이 오른다 (EnhanceTool). 도끼는 WEAPON 이면서 벌목 속도도 오른다. */
-    public enum Kind { NONE, WEAPON, ARMOR, RANGED, MAGIC, TOOL }
+    public enum Kind { NONE, WEAPON, ARMOR, RANGED, MAGIC, TOOL, SHIELD }
 
     /** 시험용: 정해 두면 다음 강화의 굴림값(0~1)으로 쓰인다. */
     public static volatile Double testRoll = null;
@@ -363,9 +363,19 @@ public final class Enhance {
         return false;
     }
 
-    /** 이 단계의 보너스 % (갑옷은 방어력 표, 나머지는 무기 표). */
+    /** 4.10.5: 막기를 하는 물건 (방패 · 게제츠처럼 막기도 하는 무기). */
+    public static boolean isShield(ItemStack s) {
+        if (s.isEmpty()) return false;
+        try {
+            return s.getItem() instanceof net.minecraft.world.item.ShieldItem || s.canPerformAction(net.minecraftforge.common.ToolActions.SHIELD_BLOCK);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /** 이 단계의 보너스 % (갑옷은 방어력 표, 방패는 받는 피해 감소 표, 나머지는 무기 표). */
     public static double bonusPct(EnhanceConfig cfg, Kind k, int lv) {
-        double[] arr = k == Kind.ARMOR ? cfg.armorBonus : cfg.weaponBonus;
+        double[] arr = k == Kind.ARMOR ? cfg.armorBonus : k == Kind.SHIELD ? cfg.shieldReduce : cfg.weaponBonus;
         return arr.length == 0 ? 0 : arr[Math.max(0, Math.min(lv, arr.length - 1))];
     }
 
@@ -397,6 +407,7 @@ public final class Enhance {
                     || has(it.getAttributeModifiers(EquipmentSlot.MAINHAND, s).get(Attributes.ATTACK_DAMAGE))) {
                 return Kind.WEAPON;
             }
+            if (isShield(s)) return Kind.SHIELD;   // 4.10.5: 공격력이 없는 방패 (루비 연 방패 등)
         } catch (Throwable t) {
             return Kind.NONE;
         }

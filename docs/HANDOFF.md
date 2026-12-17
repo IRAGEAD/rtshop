@@ -223,6 +223,10 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 - **늘 지킬 규칙 (12-09 00:52 사용자)**: 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」 — 새 능력 · 화살 · 성장은 장마다의 보스 · 몹과 견주어 보고 넣는다
   (견주기: docs/balance_growth_1209.md). 수치를 바꾸는 것은 여전히 사용자가 고른 뒤에만.
+- **(12-17 밤) 4.10.5 (가지 v5-next111, 4.10.4 위) — 사용자 23:10 「바꾸기」 · 「방어의 한도도 검토해줘.」 (AskUserQuestion: 「받는 피해 감소 %」 · 「30 넘는 방어를 감소로」)**:
+  Enhance.Kind.SHIELD (공격력 없는 방패) · Enhance.isShield (ShieldItem 또는 SHIELD_BLOCK). EnhanceConfig.shieldReduce (0.5 × 단계) · armorOverflowPerPoint 1 · armorOverflowMax 10 (CONFIG_VERSION 5).
+  EnhanceRanged.onHurtArmor: 갑옷 armorReduce × 방패 shieldReducePct (보조 손 방패 / 주 손은 SHIELD 만, 큰 쪽) × 방어 넘는 몫 armorOverflowPct (플레이어만, rawArmor = 잘리기 전 속성 값, BYPASSES_ARMOR 는 뺌). 설명 창 · 강화 정보 창 줄. 시험 Test4105.
+  계기: 사용자 장비 (네더라이트 +4 · 게제츠 +2) 를 서버 enhance.json 으로 계산하다 게제츠 강화가 보조 손에서 아무 효과가 없음을 찾음.
 - **(12-17 저녁) 4.10.4 (가지 v5-next110, 4.10.3 위) — 사용자 19:47 「랭킹 보상이 랭킹에 들지 못한 사람에게도 지급되고, 두번씩 지급되는 문제」**:
   사용자 서버 (C:\RTS-Ignition_T\ForgeServer, 읽기 전용으로 허락받아 봄) 의 rtshop_ranks.dat: D0UTS (11-28 뒤로 접속 없음) notes = gold:3:10000 × 2.
   원인: Rec.week(GOLD) = goldSeen (주마다 비우지 않는 마지막 값) → 접속하지 않은 사람도 매주 보유 Gold 순위에 들어 보상. 고침: Rec.goldActive (touchGold 가 켬 · settle 이 모두 끄고

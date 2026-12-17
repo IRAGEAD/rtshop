@@ -32,7 +32,7 @@ public final class EnhanceConfig {
     /** 3 (3.66.0): 성공률 조금 ↑ · +8~+11 Gold ↓ · 높은 단계 보너스 ↑ · 실패 누적. 기본값 그대로인 곳만 새 값으로.
      *  4 (4.0.0, 사용자 12-08 14:35 강화 비용표 「가 · 약 30% 내림」): +5~+11 Gold 3,500/6,000/10,000/15,000/21,000/29,000/40,000 →
      *  2,800/4,500/7,000/10,000/14,000/19,000/26,000 (확률 · 재료는 그대로). 3판 기본 Gold 그대로인 단계만. */
-    public static final int CONFIG_VERSION = 4;
+    public static final int CONFIG_VERSION = 5;   // 4.10.5: shieldReduce · armorOverflowPerPoint · armorOverflowMax
     /** 3판 기본 Gold (단계 1~11): 4판으로 올릴 때 이 값 그대로인 단계만 새 기본 Gold 로. */
     private static final long[] V3_GOLD = {0, 300, 600, 1200, 2000, 3500, 6000, 10000, 15000, 21000, 29000, 40000};
     /** 1판 기본 확률 (그대로면 2판 확률로 바꾼다). */
@@ -75,6 +75,13 @@ public final class EnhanceConfig {
      * 센 방어구에는 소용없으므로, +8 부터는 받는 피해를 따로 줄인다. 입은 조각마다 더하고 합쳐서 최대 40%.
      */
     public double[] armorReduce = {0, 0, 0, 0, 0, 0, 0, 0, 1.5, 3, 5, 7.5};
+    /**
+     * 4.10.5 (사용자 12-17 23:10 「바꾸기」 · 고른 안 「받는 피해 감소 %」): 방패를 강화하면 보조 손에 들었을 때 (방패만인 것은 주 손에서도) 받는 피해가 단계마다 0.5% 준다.
+     * 전에는 게제츠처럼 공격력이 붙은 방패는 「무기」로 강화되어 주 손에서만 공격력이 올랐고, 보조 손에서는 아무 효과가 없었다.
+     */
+    public double[] shieldReduce = {0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5};
+    /** 4.10.5 (고른 안 「30 넘는 방어를 감소로」): 방어가 30 (마인크래프트의 한도) 을 넘은 만큼 1마다 받는 피해 −armorOverflowPerPoint %, 최대 armorOverflowMax %. 플레이어만. */
+    public double armorOverflowPerPoint = 1.0, armorOverflowMax = 10.0;
     /** 실패 누적(3.66.0): 실패할 때마다 다음 성공률이 그 단계 성공률의 이 % 만큼 오른다 (최대 failStackMax 번, 성공하면 처음으로). 0 = 끔. */
     public double failBonusPct = 10;
     public int failStackMax = 5;
@@ -189,6 +196,8 @@ public final class EnhanceConfig {
         help.add("weaponBonus/armorBonus: 단계별 누적 증가율(%). 무기 = 공격력, 방어구 = 방어력. toughnessFrom 단계부터 방어 강도 +toughnessPerLevel.");
         help.add("채집 도구(곡괭이 · 삽 · 괭이)는 공격력 대신 채굴 속도가 weaponBonus % 만큼 오르고 (도끼는 공격력 + 벌목 속도), 블록을 캘 때 내구도가 닳지 않을 확률이 그 % × toolSaveRatio (0.5 = 절반).");
         help.add("armorReduce: 방어구 한 조각이 줄여 주는 받는 피해(%, 단계별). 입은 조각마다 더하고 합쳐서 최대 40%. 방어력은 30 에서 더 오르지 않으므로 높은 단계의 몫.");
+        help.add("shieldReduce (4.10.5): 강화한 방패를 보조 손에 들면 (방패만인 것은 주 손에서도) 받는 피해가 줄어드는 %, 단계별. 두 손의 방패는 더하지 않고 큰 쪽만.");
+        help.add("armorOverflowPerPoint · armorOverflowMax (4.10.5): 방어는 30 에서 더 쌓이지 않으므로, 갑옷 · 방패 · 강화로 30 을 넘은 방어 1마다 받는 피해 −armorOverflowPerPoint %, 최대 armorOverflowMax % (플레이어만, 방어를 무시하는 피해는 빼고).");
         help.add("failBonusPct / failStackMax: 실패(유지·손상)할 때마다 다음 성공률이 그 단계 성공률의 failBonusPct % 만큼 오른다. 최대 failStackMax 번 쌓이고, 성공하면 처음으로 (장비마다 따로).");
         o.add("_help", help);
         o.addProperty("configVersion", CONFIG_VERSION);
@@ -247,6 +256,11 @@ public final class EnhanceConfig {
             ar.add(v);
         }
         o.add("armorReduce", ar);
+        JsonArray sr = new JsonArray();
+        for (double v : shieldReduce) sr.add(v);
+        o.add("shieldReduce", sr);
+        o.addProperty("armorOverflowPerPoint", armorOverflowPerPoint);
+        o.addProperty("armorOverflowMax", armorOverflowMax);
         o.addProperty("failBonusPct", failBonusPct);
         o.addProperty("failStackMax", failStackMax);
         return o;
@@ -307,6 +321,9 @@ public final class EnhanceConfig {
         if (o.has("toughnessPerLevel")) c.toughnessPerLevel = o.get("toughnessPerLevel").getAsDouble();
         if (o.has("toolSaveRatio")) c.toolSaveRatio = Math.max(0, Math.min(1, o.get("toolSaveRatio").getAsDouble()));
         if (o.has("armorReduce")) c.armorReduce = doubles(o.getAsJsonArray("armorReduce"), c.armorReduce);
+        if (o.has("shieldReduce")) c.shieldReduce = doubles(o.getAsJsonArray("shieldReduce"), c.shieldReduce);
+        if (o.has("armorOverflowPerPoint")) c.armorOverflowPerPoint = Math.max(0, Math.min(10, o.get("armorOverflowPerPoint").getAsDouble()));
+        if (o.has("armorOverflowMax")) c.armorOverflowMax = Math.max(0, Math.min(50, o.get("armorOverflowMax").getAsDouble()));
         if (o.has("failBonusPct")) c.failBonusPct = Math.max(0, o.get("failBonusPct").getAsDouble());
         if (o.has("failStackMax")) c.failStackMax = Math.max(0, Math.min(50, o.get("failStackMax").getAsInt()));
         return c;

@@ -589,8 +589,14 @@ public final class EnhancePanel {
             case RANGED -> "rtshop.enhui.stat_ranged_pct";
             case MAGIC -> "rtshop.enhui.stat_magic_pct";
             case TOOL -> "rtshop.enhui.stat_gather_pct";
+            case SHIELD -> "rtshop.enhui.stat_shield_reduce";
             default -> "rtshop.enhui.stat_attack_pct";
         };
+        if (kind == Enhance.Kind.SHIELD) {   // 4.10.5: 방패 — 받는 피해 감소 한 줄
+            out.add(new Stat(Component.translatable(label).getString(), "-" + EnhanceClient.pct(Enhance.bonusPct(cfg, kind, cur)),
+                    hasNext ? arrow("-" + EnhanceClient.pct(Enhance.bonusPct(cfg, kind, cur + 1))) : ""));
+            return out;
+        }
         double rNow = armor ? reduce(cfg, cur) : 0, rNext = armor && hasNext ? reduce(cfg, cur + 1) : 0;
         if (rNow > 0 || rNext > 0) {
             // 3.66.0: +8 부터 방어구는 받는 피해가 줄어든다 — 방어력 % 줄 대신 보여 준다 (방어력은 아래 줄에 그대로, 줄 수는 같게)
@@ -622,6 +628,10 @@ public final class EnhancePanel {
             } else {
                 double d0 = total(a, EquipmentSlot.MAINHAND, Attributes.ATTACK_DAMAGE, 1), d1 = total(b, EquipmentSlot.MAINHAND, Attributes.ATTACK_DAMAGE, 1);
                 out.add(new Stat(Component.translatable("rtshop.enhui.stat_attack").getString(), num(d0), hasNext ? arrow(num(d1)) : ""));
+                if (Enhance.isShield(eq)) {   // 4.10.5: 막기도 하는 무기 (게제츠) — 보조 손의 받는 피해 감소
+                    out.add(new Stat(Component.translatable("rtshop.enhui.stat_shield_off").getString(), "-" + EnhanceClient.pct(com.rtshop.enhance.EnhanceRanged.shieldAt(cfg, cur)),
+                            hasNext ? arrow("-" + EnhanceClient.pct(com.rtshop.enhance.EnhanceRanged.shieldAt(cfg, cur + 1))) : ""));
+                }
                 if (gathers) {
                     out.add(new Stat(Component.translatable("rtshop.enhui.stat_chop_pct").getString(), "+" + EnhanceClient.pct(Enhance.bonusPct(cfg, kind, cur)),
                             hasNext ? arrow("+" + EnhanceClient.pct(Enhance.bonusPct(cfg, kind, cur + 1))) : ""));

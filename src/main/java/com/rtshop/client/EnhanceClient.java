@@ -103,6 +103,7 @@ public final class EnhanceClient {
                 case RANGED -> "rtshop.enhance.bonus_ranged";
                 case MAGIC -> "rtshop.enhance.bonus_magic";
                 case TOOL -> "rtshop.enhance.bonus_tool";
+                case SHIELD -> "rtshop.enhance.bonus_shield";   // 4.10.5
                 default -> "rtshop.enhance.bonus_weapon";
             };
             tip.add(Math.min(1, tip.size()), Component.translatable(key, lv, EnhanceConfig.MAX_LEVEL, pct(Enhance.bonusPct(cfg, k, lv)))
@@ -112,6 +113,11 @@ public final class EnhanceClient {
                 String save = pct(com.rtshop.enhance.EnhanceTool.savePct(cfg, lv));
                 tip.add(Math.min(2, tip.size()), (k == Enhance.Kind.TOOL ? Component.translatable("rtshop.enhance.bonus_tool_save", save)
                         : Component.translatable("rtshop.enhance.bonus_axe", pct(com.rtshop.enhance.EnhanceTool.speedPct(cfg, lv)), save)).withStyle(color(lv)));
+            }
+            // 4.10.5: 게제츠처럼 막기도 하는 무기 — 보조 손에 들면 받는 피해가 준다
+            if (k == Enhance.Kind.WEAPON && Enhance.isShield(s)) {
+                double sh = com.rtshop.enhance.EnhanceRanged.shieldAt(cfg, lv);
+                if (sh > 0) tip.add(Math.min(2, tip.size()), Component.translatable("rtshop.enhance.bonus_shield_off", pct(sh)).withStyle(color(lv)));
             }
             // 3.66.0: +8 이상 방어구는 받는 피해도 줄인다 (입은 조각마다 더해짐)
             double red = k == Enhance.Kind.ARMOR && cfg.armorReduce.length > 0 ? cfg.armorReduce[Math.min(lv, cfg.armorReduce.length - 1)] : 0;

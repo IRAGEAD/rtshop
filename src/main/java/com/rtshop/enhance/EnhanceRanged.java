@@ -130,7 +130,55 @@ public final class EnhanceRanged {
     private static void onHurtArmor$safe(LivingHurtEvent e) {
         if (e.getEntity().level().isClientSide || e.getAmount() <= 0) return;
         if (e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return;   // 공허 · /kill
-        double pct = armorReducePct(EnhanceConfig.get(), e.getEntity());
-        if (pct > 0) e.setAmount((float) (e.getAmount() * (1.0 - pct / 100.0)));
+        EnhanceConfig cfg = EnhanceConfig.get();
+        double pct = armorReducePct(cfg, e.getEntity());
+        double shield = shieldReducePct(cfg, e.getEntity());   // 4.10.5
+        double over = e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_ARMOR) ? 0 : armorOverflowPct(cfg, e.getEntity());   // 4.10.5
+        double mul = (1.0 - pct / 100.0) * (1.0 - shield / 100.0) * (1.0 - over / 100.0);
+        if (mul < 1.0) e.setAmount((float) (e.getAmount() * mul));
+    }
+
+    // ------------------------------------------------------------------ 4.10.5 방패 강화 · 방어 한도 넘은 몫
+
+    /** 강화한 방패가 줄여 주는 받는 피해 (%): 보조 손의 방패 (게제츠처럼 막기도 하는 무기 포함), 주 손은 방패만인 것. 두 손이면 큰 쪽. */
+    public static double shieldReducePct(EnhanceConfig cfg, net.minecraft.world.entity.LivingEntity e) {
+        if (cfg.shieldReduce.length == 0) return 0;
+        double best = 0;
+        net.minecraft.world.item.ItemStack off = e.getOffhandItem(), main = e.getMainHandItem();
+        if (Enhance.isShield(off) && !com.rtshop.quest.LoanGear.is(off)) best = Math.max(best, shieldAt(cfg, Enhance.level(off)));
+        if (Enhance.kind(main) == Enhance.Kind.SHIELD && !com.rtshop.quest.LoanGear.is(main)) best = Math.max(best, shieldAt(cfg, Enhance.level(main)));
+        return Math.max(0, Math.min(50, best));
+    }
+
+    public static double shieldAt(EnhanceConfig cfg, int lv) {
+        return lv <= 0 || cfg.shieldReduce.length == 0 ? 0 : cfg.shieldReduce[Math.min(lv, cfg.shieldReduce.length - 1)];
+    }
+
+    /** 방어의 한도(30)를 넘은 몫이 줄여 주는 받는 피해 (%). 플레이어만 (몹 · 보스는 그대로). */
+    public static double armorOverflowPct(EnhanceConfig cfg, net.minecraft.world.entity.LivingEntity e) {
+        if (!(e instanceof net.minecraft.world.entity.player.Player) || cfg.armorOverflowPerPoint <= 0 || cfg.armorOverflowMax <= 0) return 0;
+        double over = rawArmor(e) - ARMOR_CAP;
+        return over <= 0 ? 0 : Math.min(cfg.armorOverflowMax, over * cfg.armorOverflowPerPoint);
+    }
+
+    /** 마인크래프트의 방어 한도. */
+    public static final double ARMOR_CAP = 30.0;
+
+    /** 한도에 잘리기 전의 방어 (속성의 기본값 + 더하기 → 기본에 곱하기 → 전체에 곱하기, 마인크래프트와 같은 차례). */
+    public static double rawArmor(net.minecraft.world.entity.LivingEntity e) {
+        net.minecraft.world.entity.ai.attributes.AttributeInstance ai = e.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
+        if (ai == null) return 0;
+        double base = ai.getBaseValue();
+        for (net.minecraft.world.entity.ai.attributes.AttributeModifier m : ai.getModifiers()) {
+            if (m.getOperation() == net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADDITION) base += m.getAmount();
+        }
+        double v = base;
+        for (net.minecraft.world.entity.ai.attributes.AttributeModifier m : ai.getModifiers()) {
+            if (m.getOperation() == net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.MULTIPLY_BASE) v += base * m.getAmount();
+        }
+        for (net.minecraft.world.entity.ai.attributes.AttributeModifier m : ai.getModifiers()) {
+            if (m.getOperation() == net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.MULTIPLY_TOTAL) v *= 1.0 + m.getAmount();
+        }
+        return Math.max(0, v);
     }
 }
