@@ -6300,7 +6300,7 @@ final class ClientSelfTest2 {
                     patch.getClass().getMethod("toEpicFightMode", boolean.class).invoke(patch, true);
                 }
             } catch (Throwable t) {
-                RtShop.LOGGER.warn("[rtshop-clienttest] 4.10.8 Epic Fight mode: {}", t.toString());
+                com.rtshop.RtShop.LOGGER.warn("[rtshop-clienttest] 4.10.8 Epic Fight mode: {}", t.toString());
             }
             mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
             waitTicks(60);
