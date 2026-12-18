@@ -2696,3 +2696,15 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   - ① 시험 목록(.github/scripts/pack_files.json)을 지금 팩에 맞추고 나머지 5개 (Epic Fight · EF Dual Wield · Diorama · Iron's Lib · The Illusioner) 를 새 판으로 바꿔 모드팩 시험.
   - ② Starcatcher 3.3.10 → 5.x: 무엇이 깨지는지 조사, 고칠 수 있으면 고침.
   - ③ 모드 갑옷 텍스처가 보라/검정 사각형으로 보이는 문제: 원인 조사 · 수정.
+  - (21:10 진행) ① 나머지 5개를 새 판으로 넣은 모드팩 시험 (가지 v5-next114, run 50280898192): 기본 서버 1664 · 통합 1692 · 모드팩 서버 1788 (선봉대 점검 1개는 조건이 안 맞아 건너뜀) · 셰이더 30 통과,
+    모드팩 화면 519 가운데 1 실패 = 4.0.0 「최초의 불꽃」 (hurt false). Starcatcher 5.4 가지 (run 50280923770) 에서도 같은 항목 실패 → 연달아 2번이라 조사:
+    화면 시험의 세계는 돌릴 때마다 지형이 다르고, 두 번 다 서 있는 곳 앞이 나뭇잎 · 돌벽이라 화살이 돼지에 닿기 전에 블록에 맞음 (사진 400_first_flame_impact). 모드 탓이 아니라 시험의 약점 →
+    시험이 쏘는 길 (앞 8칸 · 너비 3 · 높이 3) 을 비우도록 고침.
+  - ② Starcatcher 5.4 (파일 10349601) 를 넣은 모드팩 시험 (가지 test-starcatcher54): 서버가 뜨고 1789 가운데 1 실패 = 경제 점검 16건, 모두 낚시 상자 보트 염색 조합법
+    (보이는 결과는 참나무 보트, 실제로는 넣은 보트에 색만 입혀 돌려줌 — 거짓 경보). → 4.10.9: EconomyAudit.displayOnly (실제로 만들어 보고 넣은 것을 돌려주면 점검에서 뺌), Test4109.
+    달라지는 값: 기본 낚싯대 834 → 62 G (자동 값), 꾸민 낚싯대 10,000 G 그대로 (매입 1208 → 1015), 버섯 물고기 650 → 375, 맞춤 미끼 매입 30 → 5.6. 저장 형식 · 아이템 이름은 그대로.
+    기본 낚싯대 값을 834 로 둘지는 사용자에게 물음. 시험: 가지 test-starcatcher54b (5.4 + 통합 시험 고정 풂, run 50291255612).
+  - ③ 갑옷 텍스처: 원인 = RPG Series (Paladins · Wizards 등) 의 갑옷은 Armor Model API 가 제 3D 모형으로 그리는데 Epic Fight 전투 모드는 그 모형을 몰라 없는 그림
+    (`paladins:textures/models/armor/netherite_prior_robe_layer_1.png`) 을 찾음 (사용자 클라이언트 로그에서 확인). → 4.10.8: client/GeoArmorBridge + mixin/GeoArmorHooksMixin
+    (Epic Fight 가 Forge 갈고리로 모형 · 그림을 물을 때 그 갑옷의 3D 모형과 제 그림을 돌려줌), 모드팩 화면 점검 + 사진 4108_geo_armor_epic_fight. 가지 v5-next115 (run 50284296784),
+    4.10.9 와 함께는 v5-next116 (run 50291251547).
