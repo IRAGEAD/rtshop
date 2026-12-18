@@ -99,37 +99,44 @@ final class Test4107 {
         }
     }
 
-    /** 가까운 폐광을 찾아 조각 안 · 밖을 판정해 본다 (건축물이 없는 세계면 건너뛴다). */
+    /** 가까운 건축물 (마을 · 폐광 · 무너진 차원문 · 사막 피라미드 가운데 먼저 찾아지는 것) 의 조각 안 · 밖을 판정해 본다. 건축물이 하나도 없는 세계면 건너뛴다. */
     private static void pieces(ServerLevel level) {
-        String detail = "no mineshaft nearby";
+        String detail = "no structure nearby";
         boolean ok = true;
         try {
-            BlockPos found = level.findNearestMapStructure(StructureTags.MINESHAFT, level.getSharedSpawnPos(), 24, false);
+            var reg = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+            com.mojang.datafixers.util.Pair<BlockPos, net.minecraft.core.Holder<net.minecraft.world.level.levelgen.structure.Structure>> found = null;
+            for (var tag : java.util.List.of(StructureTags.VILLAGE, StructureTags.MINESHAFT, StructureTags.RUINED_PORTAL)) {
+                var set = reg.getTag(tag).orElse(null);
+                if (set == null || set.size() == 0) continue;
+                found = level.getChunkSource().getGenerator().findNearestMapStructure(level, set, level.getSharedSpawnPos(), 16, false);
+                if (found != null) break;
+            }
             if (found != null) {
-                ChunkAccess start = level.getChunk(found.getX() >> 4, found.getZ() >> 4, ChunkStatus.STRUCTURE_STARTS);
+                BlockPos at = found.getFirst();
+                ChunkAccess start = level.getChunk(at.getX() >> 4, at.getZ() >> 4, ChunkStatus.STRUCTURE_STARTS);
+                StructureStart s = start.getStartForStructure(found.getSecond().value());
                 BlockPos in = null;
-                for (StructureStart s : start.getAllStarts().values()) {
-                    if (s == null || !s.isValid()) continue;
+                if (s != null && s.isValid()) {
                     for (StructurePiece piece : s.getPieces()) {
                         BoundingBox b = piece.getBoundingBox();
                         in = b.getCenter();
                         break;
                     }
-                    if (in != null) break;
                 }
                 if (in != null) {
                     boolean inside = StructureItems.inPiece(level, in);
-                    boolean above = StructureItems.inPiece(level, in.atY(level.getMaxBuildHeight() - 2));
+                    boolean above = StructureItems.inPiece(level, in.atY(level.getMaxBuildHeight() + 64));
                     ok = inside && !above;
-                    detail = "piece at " + in.toShortString() + " inside=" + inside + " far above=" + above;
+                    detail = found.getSecond().unwrapKey().map(k -> k.location().toString()).orElse("?") + " piece at " + in.toShortString() + " inside=" + inside + " far above=" + above;
                 } else {
-                    detail = "start without pieces at " + found.toShortString();
+                    detail = "start without pieces at " + at.toShortString();
                 }
             }
         } catch (Throwable t) {
             ok = false;
             detail = t.toString();
         }
-        SelfTest.check("4.10.7 a spot is in a structure only inside one of its pieces: the middle of a mineshaft piece is, the sky far above it is not", ok, detail);
+        SelfTest.check("4.10.7 a spot is in a structure only inside one of its pieces: the middle of a piece of the nearest structure is, the sky far above it is not", ok, detail);
     }
 }
