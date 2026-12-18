@@ -2709,3 +2709,9 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
     (`paladins:textures/models/armor/netherite_prior_robe_layer_1.png`) 을 찾음 (사용자 클라이언트 로그에서 확인). → 4.10.8: client/GeoArmorBridge + mixin/GeoArmorHooksMixin
     (Epic Fight 가 Forge 갈고리로 모형 · 그림을 물을 때 그 갑옷의 3D 모형과 제 그림을 돌려줌), 모드팩 화면 점검 + 사진 4108_geo_armor_epic_fight. 가지 v5-next115 (run 50284296784),
     4.10.9 와 함께는 v5-next116 (run 50291251547).
+  - (21:20 배포) **4.10.8** (가지 v5-next115, main/v5 b22937de): run 50284296784 전부 통과 — 기본 서버 1664 · 기본 화면 알려진 5개만 · 통합 1692 · 모드팩 서버 1789 · 모드팩 화면 520 · 셰이더 30.
+    갑옷 점검 통과 (갈고리가 GeoArmorModel + `paladins:textures/armor/…` 를 돌려줌 · Epic Fight 가 구움 · 없는 그림을 찾지 않음), 사진 4108_geo_armor_epic_fight 에서 로브가 제 그림으로 보임. jar 보냄.
+    이 판으로 ① 나머지 5개 모드 (Epic Fight 20.15.4 · EF Dual Wield 1.0.2-hotfix · Diorama 0.15.0 · Iron's Lib 2.5.0 · The Illusioner 1.5.2) 도 전부 통과로 확인됨.
+  - (22:15) **4.10.9** (가지 v5-next116): run 50291251547 전부 통과 — 기본 서버 1666 · 기본 화면 알려진 5개만 · 통합 1694 · 모드팩 서버 1791 · 모드팩 화면 520 (최초의 불꽃 통과) · 셰이더 30 → 배포.
+    Starcatcher 5.4 가지 (test-starcatcher54b, run 50291255612): 통합 (Starcatcher 5.4, 고정 없이) 1694 통과 · 경제 점검 0건 · 모드팩 서버 1791 통과 · 셰이더 30 통과,
+    모드팩 화면 520 가운데 1 실패 = 4.4.1 「날아가는 최초의 불꽃이 작은 해로 그려진다」 (sun drawn 0) — 처음 나온 실패라 그 작업만 다시 돌림.
