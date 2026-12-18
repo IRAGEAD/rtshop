@@ -223,6 +223,15 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 - **늘 지킬 규칙 (12-09 00:52 사용자)**: 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」 — 새 능력 · 화살 · 성장은 장마다의 보스 · 몹과 견주어 보고 넣는다
   (견주기: docs/balance_growth_1209.md). 수치를 바꾸는 것은 여전히 사용자가 고른 뒤에만.
+- **(12-18 밤) 4.10.9 (가지 v5-next116, 4.10.8 위) — 사용자 19:56 「…starcatcher 모드를 업데이트하는 것이 아예 안되는 건지 알아봐 주고, 문제되는 부분을 알려주거나 해결해줘.」**:
+  Starcatcher 5.4 (CurseForge 파일 10349601) 를 넣은 모드팩 시험 (가지 test-starcatcher54, run 50280923770): 서버는 뜨고 1789 가운데 1 실패 = 3.94.8 EC-1 (경제 점검 16건, 모두
+  `starcatcher:dye_tackle_box_boat_<색>` — 종류 starcatcher:tackle_box_dye, 「result is only for display, the real result is made in assemble」: 보트는 넣은 것에 색만 입혀 돌려준다).
+  고침: EconomyAudit.displayOnly(CraftingRecipe, 보이는 결과, server) — 게임에서만 읽은 조합법 가운데 보이는 결과가 재료 칸에도 들어갈 수 있는 것만, 그 결과가 아닌 재료를 3×3 에 넣어
+  matches → assemble 해 보고 만들어진 것이 다르면 점검에서 뺀다 (counts 「조합법 (보이는 결과가 안내용 — 넣은 것을 돌려줌)」, info 「G= …」). 값 계산은 이 조합법을 원래 읽지 않는다. Test4109.
+  5.4 에서 달라지는 값 (export/fisher.txt 견줌): starcatcher_rod 834 → 62 G (자동 값이 새 조합법을 따름 — **사용자에게 물어 둠**), 꾸민 낚싯대 12종 10,000 G 그대로 · 매입 1208.5 → 1015.33,
+  shroomfish 650 → 375, 새 pure_strain 650, targeted_bait 매입 30 → 5.63, 새 wood_hook 48 · fish_of_the_day_calendar (보물, 매입 16).
+  저장 형식: FishCaughtCounter · 낚시 상자 (TackleBoxBlockEntity) 의 코덱/NBT 는 그대로 (소스 견줌 741866e2 → 4a886ab8). 지워진 아이템 · 블록 없음. 의존 모드 (NeoBackports · wdUtils · tiny-multiblock-lib) 는 jar 안에 들어 있다.
+  **실제 서버 세계로 올려 본 것은 아니다** — 올리기 전에 World 폴더 백업을 권함. 시험 목록 (pack_files.json) 과 integration.py 의 PIN 은 사용자가 올린 뒤에 바꾼다 (가지 test-starcatcher54b 가 그 모양).
 - **(12-18 밤) 4.10.8 (가지 v5-next115, v5-next114 = 시험 목록 갱신 위) — 사용자 19:56 「…모드 갑옷의 텍스처가 깨져서 보라색/검은색 사각형으로 보이는 문제를 해결해줘.」**:
   원인: RPG Series 갑옷은 armor_model_api (net.rpg_foundation.armor_api) 가 HumanoidArmorLayer.renderArmorPiece 를 HEAD 에서 취소하고 제 GeoArmorModel 로 그린다. Epic Fight 의
   WearableItemLayer 는 ForgeHooksClient.getArmorModel/getArmorTexture 로만 묻기 때문에 바닐라 모형 + `<모드>:textures/models/armor/<재료>_layer_1.png` (없는 그림) 가 된다

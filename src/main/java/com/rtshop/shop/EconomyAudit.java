@@ -337,6 +337,7 @@ public final class EconomyAudit {
             out.add(r);
         }
         int extra = 0;
+        int shownOnly = 0;
         if (rm != null) {
             for (Recipe<?> rec : rm.getRecipes()) {
                 try {
@@ -344,6 +345,11 @@ public final class EconomyAudit {
                     if (ids.contains(id) || rec.isSpecial()) continue;
                     ItemStack res = rec.getResultItem(server.registryAccess());
                     if (res == null || res.isEmpty()) continue;
+                    if (rec instanceof net.minecraft.world.item.crafting.CraftingRecipe cr && displayOnly(cr, res, server)) {
+                        shownOnly++;   // 4.10.9: 보이는 결과는 안내용이고 실제로는 넣은 것을 돌려주는 조합법 (Starcatcher 5 의 낚시 상자 보트 염색)
+                        if (shownOnly <= 20) rep.info.add("G= 보이는 결과와 실제 결과가 다른 조합법 (넣은 것을 그대로 돌려줌 — 점검에서 뺌): " + id + " (보이는 결과 " + ShopLoader.itemId(res) + ")");
+                        continue;
+                    }
                     RecipeSolver.Recipe r = new RecipeSolver.Recipe();
                     r.id = id;
                     ResourceLocation type = ForgeRegistries.RECIPE_TYPES.getKey(rec.getType());
@@ -382,8 +388,64 @@ public final class EconomyAudit {
         rep.counts.put("조합법 (값 계산이 읽은 것 가운데 게임에 있는 것)", out.size() - extra);
         rep.counts.put("조합법 (게임에만 있는 것 — KubeJS · 코드)", extra);
         rep.counts.put("조합법 파일은 있으나 게임에 없는 것", notInGame);
+        rep.counts.put("조합법 (보이는 결과가 안내용 — 넣은 것을 돌려줌)", shownOnly);
         rep.counts.put("기계를 만들 수 없는 조합법 (item_policy recipeBanMods 의 종류)", noMachine);
         return out;
+    }
+
+    /**
+     * 4.10.9 (사용자 12-18 19:56 「starcatcher 모드를 업데이트하는 것이 아예 안되는 건지 알아봐 주고, 문제되는 부분을 알려주거나 해결해줘.」):
+     * 조합법이 보여 주는 결과가 안내용일 뿐이고 실제로는 넣은 물건을 돌려주는가. Starcatcher 5 의 낚시 상자 보트 염색 (starcatcher:tackle_box_dye) 은
+     * 어떤 나무의 보트를 넣든 「참나무 보트」 를 결과로 보여 주지만 실제로는 넣은 보트에 색만 입혀 돌려준다 — 보이는 결과로 셈하면 가문비 보트 + 염료 (607 G) 로
+     * 참나무 보트 (615 G) 를 만드는 돈 불리기로 보인다 (모드팩 시험 50280923770 의 16건).
+     * 보이는 결과가 재료 칸에도 들어갈 수 있는 조합법만, 그 결과가 아닌 다른 재료를 넣어 실제로 만들어 본다. 만들어진 것이 보이는 결과와 다르면 true.
+     */
+    public static boolean displayOnly(net.minecraft.world.item.crafting.CraftingRecipe cr, ItemStack shown, MinecraftServer server) {
+        try {
+            List<Ingredient> ings = new ArrayList<>();
+            for (Ingredient ing : cr.getIngredients()) if (ing != null && !ing.isEmpty()) ings.add(ing);
+            if (ings.isEmpty() || ings.size() > 9) return false;
+            boolean among = false;
+            for (Ingredient ing : ings) {
+                for (ItemStack st : ing.getItems()) {
+                    if (st.is(shown.getItem())) {
+                        among = true;
+                        break;
+                    }
+                }
+                if (among) break;
+            }
+            if (!among) return false;
+            net.minecraft.world.inventory.AbstractContainerMenu menu = new net.minecraft.world.inventory.AbstractContainerMenu(null, -1) {
+                @Override
+                public ItemStack quickMoveStack(net.minecraft.world.entity.player.Player player, int index) {
+                    return ItemStack.EMPTY;
+                }
+
+                @Override
+                public boolean stillValid(net.minecraft.world.entity.player.Player player) {
+                    return false;
+                }
+            };
+            net.minecraft.world.inventory.TransientCraftingContainer grid = new net.minecraft.world.inventory.TransientCraftingContainer(menu, 3, 3);
+            int i = 0;
+            for (Ingredient ing : ings) {
+                ItemStack pick = null;
+                for (ItemStack st : ing.getItems()) {
+                    if (!st.is(shown.getItem())) {
+                        pick = st;
+                        break;
+                    }
+                }
+                if (pick == null) pick = ing.getItems()[0];
+                grid.setItem(i++, pick.copyWithCount(1));
+            }
+            if (!cr.matches(grid, server.overworld())) return false;
+            ItemStack made = cr.assemble(grid, server.registryAccess());
+            return made != null && !made.isEmpty() && !made.is(shown.getItem());
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     static boolean machineBanned(String type) {
