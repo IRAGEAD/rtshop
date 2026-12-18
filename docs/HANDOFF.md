@@ -223,6 +223,9 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 - **늘 지킬 규칙 (12-09 00:52 사용자)**: 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」 — 새 능력 · 화살 · 성장은 장마다의 보스 · 몹과 견주어 보고 넣는다
   (견주기: docs/balance_growth_1209.md). 수치를 바꾸는 것은 여전히 사용자가 고른 뒤에만.
+- **(12-19 아침) 시험 목록 갱신 (가지 v5-next117, 코드 변경 없음 — jar 는 4.10.9 그대로)**: 사용자가 Starcatcher 를 5.4 로 올림 (CurseForge 화면 사진 08:56).
+  pack_files.json 을 그때의 minecraftinstance.json 에 맞춤 — Starcatcher 9204510 → 10349601 (5.4), Diorama 10400156 → 10414451 (사용자가 0.15.1 을 깔았음) — 그리고 새로 뜬 업데이트 4개를 넣음:
+  MezzConfig 0.7.5 (10413286) · Show the Lyrics 2.2.3 (10424179) · Hands-On Delight 1.9.1 (10422266) · Diegesis 1.0.0-beta.28 (10421989). integration.py 의 PIN 을 비움 (통합 시험도 Starcatcher 최신).
 - **(12-18 밤) 4.10.9 (가지 v5-next116, 4.10.8 위) — 사용자 19:56 「…starcatcher 모드를 업데이트하는 것이 아예 안되는 건지 알아봐 주고, 문제되는 부분을 알려주거나 해결해줘.」**:
   Starcatcher 5.4 (CurseForge 파일 10349601) 를 넣은 모드팩 시험 (가지 test-starcatcher54, run 50280923770): 서버는 뜨고 1789 가운데 1 실패 = 3.94.8 EC-1 (경제 점검 16건, 모두
   `starcatcher:dye_tackle_box_boat_<색>` — 종류 starcatcher:tackle_box_dye, 「result is only for display, the real result is made in assemble」: 보트는 넣은 것에 색만 입혀 돌려준다).

@@ -13,7 +13,7 @@ START = ["farmers-delight", "kaleidoscope-cookery", "kaleidoscopetavern", "hands
 # 모드팩이 쓰는 판에 맞춘다 (export/diag.txt). 적지 않은 모드는 가장 새 판.
 # starcatcher: 12-13 에 5.0 이 나오며 낚싯대를 싸게 만들 수 있게 되고 (상점가 10000 → 62 G) 꾸밈 · 염색 조합법이 생겨 경제 점검이 실패 —
 # 모드팩은 3.3.10 이고, 사용자가 5.0 으로 올리기로 하면 그때 이 줄을 지우고 맞춘다 (docs/HANDOFF.md 12-13).
-PIN = {"starcatcher": "3.3.10-FORGE-1.20.1"}
+PIN = {}   # 12-19: 사용자가 Starcatcher 를 5.4 로 올림 — 고정을 풂 (4.10.9 부터 5.x 와 맞음)
 
 
 def get(url):
