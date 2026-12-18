@@ -4573,6 +4573,17 @@ final class ClientSelfTest2 {
                 net.minecraft.world.phys.Vec3 look = sp.getLookAngle();
                 net.minecraft.world.phys.Vec3 flat = new net.minecraft.world.phys.Vec3(look.x, 0, look.z).normalize();
                 net.minecraft.world.phys.Vec3 at = sp.position().add(flat.scale(6));
+                // 4.10.9: 화면 시험의 세계는 돌릴 때마다 다르다 — 서 있는 곳 앞이 나뭇잎 · 돌벽이면 화살이 돼지에 닿기 전에 블록에 맞았다
+                // (run 50280898192 · 50280923770 에서 연달아 「hurt false」, 사진 400_first_flame_impact). 쏘는 길 (앞 8칸 · 너비 3 · 높이 3) 을 비운다.
+                net.minecraft.world.phys.Vec3 side = new net.minecraft.world.phys.Vec3(-flat.z, 0, flat.x);
+                for (int step = 0; step <= 8; step++) {
+                    for (int w = -1; w <= 1; w++) {
+                        for (int h = 0; h <= 2; h++) {
+                            net.minecraft.core.BlockPos lane = net.minecraft.core.BlockPos.containing(sp.getX() + flat.x * step + side.x * w, sp.getY() + h + 0.01, sp.getZ() + flat.z * step + side.z * w);
+                            if (!sp.serverLevel().getBlockState(lane).isAir()) sp.serverLevel().setBlock(lane, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+                        }
+                    }
+                }
                 net.minecraft.world.entity.animal.Pig pig = net.minecraft.world.entity.EntityType.PIG.create(sp.serverLevel());
                 if (pig != null) {
                     pig.moveTo(at.x, sp.getY(), at.z, 0, 0);
