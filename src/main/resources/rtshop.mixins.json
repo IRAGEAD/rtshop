@@ -19,7 +19,8 @@
     "FirstFlameTipMixin",
     "EfStuckBandMixin",
     "EfStuckResetMixin",
-    "EfGuardShieldMixin"
+    "EfGuardShieldMixin",
+    "GeoArmorHooksMixin"
   ],
   "injectors": {
     "defaultRequire": 0

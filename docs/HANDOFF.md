@@ -223,6 +223,16 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 - **늘 지킬 규칙 (12-09 00:52 사용자)**: 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」 — 새 능력 · 화살 · 성장은 장마다의 보스 · 몹과 견주어 보고 넣는다
   (견주기: docs/balance_growth_1209.md). 수치를 바꾸는 것은 여전히 사용자가 고른 뒤에만.
+- **(12-18 밤) 4.10.8 (가지 v5-next115, v5-next114 = 시험 목록 갱신 위) — 사용자 19:56 「…모드 갑옷의 텍스처가 깨져서 보라색/검은색 사각형으로 보이는 문제를 해결해줘.」**:
+  원인: RPG Series 갑옷은 armor_model_api (net.rpg_foundation.armor_api) 가 HumanoidArmorLayer.renderArmorPiece 를 HEAD 에서 취소하고 제 GeoArmorModel 로 그린다. Epic Fight 의
+  WearableItemLayer 는 ForgeHooksClient.getArmorModel/getArmorTexture 로만 묻기 때문에 바닐라 모형 + `<모드>:textures/models/armor/<재료>_layer_1.png` (없는 그림) 가 된다
+  (사용자 클라이언트 로그: paladins:…netherite_prior_robe_layer_1.png, wizards:…netherite_frost_robe_layer_2.png).
+  고침: client/GeoArmorBridge (리플렉션: ArmorRenderers.get(Item) → config().modelId()/texture(), GeoModelCache.get(modelId).bakeRoot() 로 **따로** 구운 GeoArmorModel + applySlotVisibility,
+  아이템마다 캐시 · GeoModelCache.generation() 이 바뀌면 버림) + mixin/GeoArmorHooksMixin (ForgeHooksClient 의 두 갈고리 RETURN, remap=false, require=0, client 목록).
+  점검: 모드팩 클라이언트 「4.10.8 an RPG Series robe…」 (갈고리의 답 · 그림 파일 있음 · Epic Fight 가 구운 모형 있음 · 없는 그림을 찾지 않음) + 화면 사진 4108_geo_armor_epic_fight.
+  한계: 모양이 맞게 구워지는지는 사진으로만 봤다. "Epic Fight Compat Suite" 는 GeckoLib/AzureLib 용이라 이 문제는 못 고친다.
+  시험 목록 (v5-next114): pack_files.json 을 12-18 의 사용자 팩 + Epic Fight 20.15.4 (10384601) · EF Dual Wield 1.0.2-hotfix (10373224) · Diorama 0.15.0 (10400156) · Iron's Lib 2.5.0 (10346675) ·
+  The Illusioner 1.5.2 (10332403) 로. Starcatcher 는 3.3.10 그대로 (5.4 는 가지 test-starcatcher54 — 배포용 아님).
 - **(12-18 아침) 4.10.7 (가지 v5-next113, 4.10.6 위) — 사용자 08:53 「지워줘.」 (이미 만들어진 땅의 건축물 안 인챈트 장비 — 사람이 그 안에 둔 것도 함께 지워진다고 알리고 받은 답)**:
   StructureItems 「이미 있던 땅의 건축물」: ChunkEvent.Load (새 청크 아님 · 건축물 참조 있음 · Sweep 에 없음) → 틱 끝에 retroChunk — 전리품 표 없는 보관함에 인챈트가 붙은 것이 있고 (holdsEnchanted),
   성 영역 · 토지 밖이고 (protectedSpot), 건축물 조각 안 (inPiece = StructureManager.getAllStructuresAt + fillStartsForStructure + structureHasPieceAt) 일 때만 retroSweep (ruleOverride = retroRule: 인챈트 북 · 인챈트 장비, lootKeepsEnchant 는 빼고).

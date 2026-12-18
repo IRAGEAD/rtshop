@@ -21,6 +21,14 @@ import static com.rtshop.client.ClientSelfTest.shot;
  * ClientSelfTest 가 순서대로 부른다.
  */
 final class ClientSelfTest2 {
+    // 4.10.8 (아래 단계들이 쓰는 것 — 단계 목록보다 먼저 선언해야 한다)
+    private static final net.minecraft.world.entity.EquipmentSlot[] GA_SLOTS = {net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
+            net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
+    private static final String[] GA_ITEMS = {"netherite_prior_robe_head", "netherite_prior_robe_chest", "netherite_prior_robe_legs", "netherite_prior_robe_feet"};
+    private static final ItemStack[] ga4108Old = new ItemStack[4];
+    private static boolean ga4108, ga4108WasFight;
+    private static int ga4108Models;
+
     /** 읽기 화면 점검에서 잠깐 끝낸 것으로 적어 두는 퀘스트 (점검이 끝나면 되돌린다). */
     private static final String[] READ_QUESTS = {"story_1_04", "story_1_30", "story_2_25", "story_3_33", "story_3_36"};
     private static final java.util.Map<String, Boolean> READ_HAD = new java.util.HashMap<>();
@@ -6271,5 +6279,84 @@ final class ClientSelfTest2 {
             });
             waitTicks(10);
         });
+        // ------------------------------------------------------------------ 4.10.8 Armor Model API 의 갑옷 (RPG Series) 을 Epic Fight 전투 모드에서
+        // 사용자 12-18 19:56 「모드 갑옷의 텍스처가 깨져서 보라색/검은색 사각형으로 보이는 문제를 해결해줘.」
+        add(mc -> {
+            ga4108 = geoArmorReady();
+            if (!ga4108) return;
+            ga4108Models = GeoArmorBridge.modelsGiven;
+            onServer(mc, sp -> {
+                for (int i = 0; i < 4; i++) {
+                    net.minecraft.world.entity.EquipmentSlot slot = GA_SLOTS[i];
+                    ga4108Old[i] = sp.getItemBySlot(slot).copy();
+                    sp.setItemSlot(slot, new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("paladins", GA_ITEMS[i]))));
+                }
+                sp.inventoryMenu.broadcastChanges();
+            });
+            try {
+                Object patch = gsPatch(mc.player, "yesman.epicfight.client.world.capabilites.entitypatch.player.LocalPlayerPatch");
+                if (patch != null) {
+                    ga4108WasFight = (Boolean) patch.getClass().getMethod("isEpicFightMode").invoke(patch);
+                    patch.getClass().getMethod("toEpicFightMode", boolean.class).invoke(patch, true);
+                }
+            } catch (Throwable t) {
+                RtShop.LOGGER.warn("[rtshop-clienttest] 4.10.8 Epic Fight mode: {}", t.toString());
+            }
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+            waitTicks(60);
+        });
+        add(mc -> {
+            if (!ga4108) return;
+            shot(mc, "4108_geo_armor_epic_fight");
+            ItemStack chest = mc.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST);
+            String model = "?", texture = "?", mesh = "?";
+            boolean modelOk = false, textureOk = false, baked = false, noVanillaPath = false;
+            try {
+                net.minecraft.client.model.HumanoidModel<net.minecraft.world.entity.LivingEntity> plain =
+                        new net.minecraft.client.model.HumanoidModel<>(mc.getEntityModels().bakeLayer(net.minecraft.client.model.geom.ModelLayers.PLAYER_INNER_ARMOR));
+                Object m = net.minecraftforge.client.ForgeHooksClient.getArmorModel(mc.player, chest, net.minecraft.world.entity.EquipmentSlot.CHEST, plain);
+                model = m == null ? "null" : m.getClass().getSimpleName();
+                modelOk = m != null && m != plain && model.equals("GeoArmorModel");
+                texture = net.minecraftforge.client.ForgeHooksClient.getArmorTexture(mc.player, chest, "paladins:textures/models/armor/netherite_prior_robe_layer_1.png",
+                        net.minecraft.world.entity.EquipmentSlot.CHEST, null);
+                textureOk = texture != null && texture.startsWith("paladins:textures/armor/")
+                        && mc.getResourceManager().getResource(new net.minecraft.resources.ResourceLocation(texture)).isPresent();
+                // Epic Fight 가 이 갑옷을 제 뼈대의 모형으로 구워 두었는가 (전투 모드로 그리는 동안)
+                Object cached = Class.forName("yesman.epicfight.client.renderer.patched.layer.WearableItemLayer").getMethod("getCachedModel", net.minecraft.world.item.Item.class)
+                        .invoke(null, chest.getItem());
+                mesh = cached == null ? "none" : cached.getClass().getSimpleName();
+                baked = cached != null;
+                // 없는 그림 (바닐라 모양의 자리) 을 아무도 찾지 않았다
+                noVanillaPath = mc.getTextureManager().getTexture(new net.minecraft.resources.ResourceLocation("paladins", "textures/models/armor/netherite_prior_robe_layer_1.png"), null) == null;
+            } catch (Throwable t) {
+                mesh = t.toString();
+            }
+            int asked = GeoArmorBridge.modelsGiven - ga4108Models;
+            check("4.10.8 an RPG Series robe (Armor Model API) worn in Epic Fight's battle mode is drawn from its own 3D model and texture: Forge's armor hooks answer with the robe's model and "
+                            + "texture, Epic Fight bakes it for its skeleton, and the missing vanilla-style texture is never asked for",
+                    modelOk && textureOk && baked && asked > 0 && noVanillaPath,
+                    "model " + model + " · texture " + texture + " · Epic Fight mesh " + mesh + " · asked " + asked + " · vanilla path untouched " + noVanillaPath);
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            try {
+                Object patch = gsPatch(mc.player, "yesman.epicfight.client.world.capabilites.entitypatch.player.LocalPlayerPatch");
+                if (patch != null && !ga4108WasFight) patch.getClass().getMethod("toVanillaMode", boolean.class).invoke(patch, true);
+            } catch (Throwable ignored) {
+            }
+            onServer(mc, sp -> {
+                for (int i = 0; i < 4; i++) sp.setItemSlot(GA_SLOTS[i], ga4108Old[i] == null ? ItemStack.EMPTY : ga4108Old[i]);
+                sp.inventoryMenu.broadcastChanges();
+            });
+            waitTicks(10);
+        });
+    }
+
+    /** Armor Model API · Paladins · Epic Fight 가 모두 있고 그 로브가 등록되어 있는가. */
+    private static boolean geoArmorReady() {
+        net.minecraftforge.fml.ModList mods = net.minecraftforge.fml.ModList.get();
+        if (!mods.isLoaded("armor_model_api") || !mods.isLoaded("paladins") || !mods.isLoaded("epicfight")) return false;
+        for (String id : GA_ITEMS) {
+            if (!net.minecraftforge.registries.ForgeRegistries.ITEMS.containsKey(new net.minecraft.resources.ResourceLocation("paladins", id))) return false;
+        }
+        return true;
     }
 }
