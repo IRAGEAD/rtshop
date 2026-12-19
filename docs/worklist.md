@@ -2724,3 +2724,5 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
     시험에 들어간 새 판: MezzConfig 0.7.5 · Hands-On Delight 1.9.1 · Diegesis 1.0.0-beta.28 · Show the Lyrics 2.2.3 · Diorama 0.15.1 · Starcatcher 5.4 (로그에서 파일 이름 확인). → 4개 올려도 됨. 시험 목록 배포.
   - **알림 (사용자에게 전함)**: 실제 서버 `C:\RTS-Ignition_T\ForgeServer\mods` 는 rtshop 4.10.9 만 새로 들어가 있고 나머지는 옛 판 그대로 — starcatcher 3.3.10 · diorama 0.14.0 · epic-fight 20.14.17 ·
     efdualwield-expansion 1.0.2 · irons_lib 2.4.0 · the-illusioner 1.5.1 · bclib 20.0.22 · better-nether 20.0.16 · hpslib 1.6.0 · modernfix 5.28.9 · VIX 1.3.7 등 (12-19 09:00 목록). 클라이언트 팩과 맞춰야 함.
+- (12-19 10:14) 사용자: 「지금 모두 업데이트 했어. 확인해 보고, 다른 사람들이 어떤 모드를 업데이트 해야 할지 정리해서 알려줘.」
+  → 클라이언트 팩 (minecraftinstance.json · mods 폴더) 과 서버 mods 폴더를 다시 읽어 맞는지 확인, 업데이트 전 팩과 견주어 바뀐 모드 목록을 정리.
