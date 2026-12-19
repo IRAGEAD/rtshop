@@ -2737,3 +2737,10 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   사용자의 글에는 내 목록의 Cubes Without Borders 5.0.1 이 빠져 있어 알림.
 - (12-19 10:23) 사용자: 「그건 일부러 뺀 게 맞아. 그리고 starcather를 업데이트 했을 때 경제가 흔들리진 않았는지 알려줘.」
   → Cubes Without Borders 는 공지에서 뺀 것이 맞음 (그대로 둠). 실제 서버의 오늘 로그 · 상점 설정으로 Starcatcher 5.4 뒤의 값 변화를 확인.
+  - (10:55 확인) ① 실제 서버의 shops/fisher.json 은 기본 파일과 같음 (주석 빼고) → 모드팩 시험의 값 표가 그대로 맞음. 같은 RT Shop 으로 3.3.10 (run 50284296784) 과 5.4 (run 50414380255) 의
+    export 를 견줌: fisher 만 바뀜 (기본 낚싯대 834 → 62, 꾸민 낚싯대 매입 1208.5 → 1015.33, shroomfish 650 → 375, 새 pure_strain 650, targeted_bait 매입 30 → 5.63, 새 wood_hook 48 · fish_of_the_day_calendar 매입 16),
+    food · general · farmer · blacksmith · magic · restaurant · trades · traveling · gacha_shop 는 0줄. 경제 점검 고칠 것 0 (실제 서버에서 /rtshop audit economy 를 돌려 본 것은 아님). 보물 목록도 같음.
+    ② Starcatcher 5.x 의 새 기능 「오늘의 물고기」 (FishOfTheDay · FishOfTheDayModifier(0.1, 5) 가 기본 잡기 수정자): 게임 속 밤마다 물고기 한 종을 뽑아, 그 종이 물릴 비중 ×5, 잡을 때마다 황금 10%.
+    황금은 원래 종마다 한 사람에 한 번뿐 (3.3.10 에도 같은 규칙, 5.4 는 설정 single_golden_catch = true) 인데 오늘의 물고기는 예외 (FishCaughtCounter.canCatchGolden) — 장비의 황금 확률도 그 종에는 매번 적용 (FishApi: anyMatch).
+    RT Shop 값: 직접 낚은 것 = 가격표 × 0.85, 황금 = 가격표 × 3 (pricing.json fishBaseMultiplier 1.7 · fishGoldenMultiplier 6.0). → 오늘의 물고기 한 마리의 평균 값이 약 28% 오름 (황금 10.9%), 전설이면 1,105 → 평균 약 1,410 G.
+    전설의 미끼에 황금 +5% 가 새로 붙음. 실제 어부 수입이 얼마나 오르는지는 재지 못함 — 사용자에게 알리고 어떻게 할지 물음 (값은 바꾸지 않음).
