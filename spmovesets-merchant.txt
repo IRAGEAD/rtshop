@@ -1,0 +1,22 @@
+== /home/runner/work/rtshop/rtshop/
+== entity-ish files
+unzip:  cannot find or open /home/runner/work/rtshop/rtshop/, /home/runner/work/rtshop/rtshop/.zip or /home/runner/work/rtshop/rtshop/.ZIP.
+== lang entity keys
+-- en_us
+-- es_es
+== biome modifiers
+unzip:  cannot find or open /home/runner/work/rtshop/rtshop/, /home/runner/work/rtshop/rtshop/.zip or /home/runner/work/rtshop/rtshop/.ZIP.
+== village structure overrides
+unzip:  cannot find or open /home/runner/work/rtshop/rtshop/, /home/runner/work/rtshop/rtshop/.zip or /home/runner/work/rtshop/rtshop/.ZIP.
+== template pools and nbt structures
+unzip:  cannot find or open /home/runner/work/rtshop/rtshop/, /home/runner/work/rtshop/rtshop/.zip or /home/runner/work/rtshop/rtshop/.ZIP.
+== classes that use merchant APIs
+== javap of those classes
+== merchant-like strings in classes
+== bytecode of the merchant arrival and its saved data
+######## spmovesets/spmovesets/survival/vendedor/VendedorAparicion.class
+Error: class not found: spmovesets/spmovesets/survival/vendedor/VendedorAparicion.class
+######## spmovesets/spmovesets/survival/vendedor/VendedorDatos.class
+Error: class not found: spmovesets/spmovesets/survival/vendedor/VendedorDatos.class
+ls: cannot access 'spmovesets/spmovesets/survival/': No such file or directory
+== registry strings near EntityType

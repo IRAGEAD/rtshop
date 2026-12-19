@@ -1,0 +1,510 @@
+jar packcache/irons_spellbooks-1.20.1-3.16.4.jar
+#### io/redspace/ironsspellbooks/api/item/IScroll.class (3 lines)
+   public interface io.redspace.ironsspellbooks.api.item.IScroll {
+#### io/redspace/ironsspellbooks/api/registry/SpellRegistry.class (133 lines)
+   public class io.redspace.ironsspellbooks.api.registry.SpellRegistry {
+     public static final net.minecraft.resources.ResourceKey<net.minecraft.core.Registry<io.redspace.ironsspellbooks.api.spells.AbstractSpell>> SPELL_REGISTRY_KEY;
+     private static final net.minecraftforge.registries.DeferredRegister<io.redspace.ironsspellbooks.api.spells.AbstractSpell> SPELLS;
+     public static final java.util.function.Supplier<net.minecraftforge.registries.IForgeRegistry<io.redspace.ironsspellbooks.api.spells.AbstractSpell>> REGISTRY;
+     private static final io.redspace.ironsspellbooks.spells.NoneSpell noneSpell;
+     private static final java.util.Map<io.redspace.ironsspellbooks.api.spells.SchoolType, java.util.List<io.redspace.ironsspellbooks.api.spells.AbstractSpell>> SCHOOLS_TO_SPELLS;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> ACUPUNCTURE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> BLOOD_NEEDLES_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> BLOOD_SLASH_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> BLOOD_STEP_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> DEVOUR_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> HEARTSTOP_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> RAISE_DEAD_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> RAY_OF_SIPHONING_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> WITHER_SKULL_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> SACRIFICE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> COUNTERSPELL_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> DRAGON_BREATH_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> EVASION_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> MAGIC_ARROW_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> MAGIC_MISSILE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> STARFALL_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> TELEPORT_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> SUMMON_ENDER_CHEST_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> RECALL_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> PORTAL_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> ECHOING_STRIKES_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> BLACK_HOLE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> SUMMON_SWORDS;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> SHADOW_SLASH;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> ARCANE_SHACKLE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> GRAVITY_FISSURE;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> CHAIN_CREEPER_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> FANG_STRIKE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> FANG_WARD_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> FIRECRACKER_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> GUST_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> INVISIBILITY_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> LOB_CREEPER_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> SHIELD_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> SPECTRAL_HAMMER_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> SUMMON_HORSE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> SUMMON_VEX_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> SLOW_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> ARROW_VOLLEY_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> WOLOLO_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> THROW_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> FANG_SWIRL_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> SCAPEGOAT_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> BLAZE_STORM_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> BURNING_DASH_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> FIREBALL_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> FIREBOLT_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> FIRE_BREATH_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> MAGMA_BOMB_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> WALL_OF_FIRE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> HEAT_SURGE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> FLAMING_STRIKE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> SCORCH_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> FLAMING_BARRAGE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> FIRE_ARROW_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> RAISE_HELL_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> ANGEL_WINGS_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> BLESSING_OF_LIFE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> CLOUD_OF_REGENERATION_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> FORTIFY_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> GREATER_HEAL_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> GUIDING_BOLT_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> HEALING_CIRCLE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> HEAL_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> SUNBEAM_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> WISP_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> DIVINE_SMITE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> HASTE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> CLEANSE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> CONE_OF_COLD_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> FROST_STEP_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> ICE_BLOCK_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> ICICLE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> SUMMON_POLAR_BEAR_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> RAY_OF_FROST_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> FROSTWAVE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> ICE_SPIKES_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> ICE_TOMB_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> SNOWBALL_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> FROSTBITE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> BLIZZARD_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> ASCENSION_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> CHAIN_LIGHTNING_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> CHARGE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> ELECTROCUTE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> LIGHTNING_BOLT_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> LIGHTNING_LANCE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> SHOCKWAVE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> THUNDERSTORM_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> BALL_LIGHTNING_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> VOLT_STRIKE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> ACID_ORB_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> BLIGHT_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> POISON_ARROW_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> POISON_BREATH_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> POISON_SPLASH_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> ROOT_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> SPIDER_ASPECT_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> FIREFLY_SWARM_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> OAKSKIN_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> EARTHQUAKE_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> STOMP_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> GLUTTONY_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> TOUCH_DIG;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> ABYSSAL_SHROUD_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> SCULK_TENTACLES_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> SONIC_BOOM_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> PLANAR_SIGHT_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> TELEKINESIS_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> ELDRITCH_BLAST_SPELL;
+     public static final net.minecraftforge.registries.RegistryObject<io.redspace.ironsspellbooks.api.spells.AbstractSpell> POCKET_DIMENSION_SPELL;
+     public io.redspace.ironsspellbooks.api.registry.SpellRegistry();
+     public static void register(net.minecraftforge.eventbus.api.IEventBus);
+     public static io.redspace.ironsspellbooks.spells.NoneSpell none();
+   ...
+#### io/redspace/ironsspellbooks/api/spells/AbstractSpell.class (82 lines)
+   public abstract class io.redspace.ironsspellbooks.api.spells.AbstractSpell {
+     public static final net.minecraft.network.chat.Style ELDRITCH_OBFUSCATED_STYLE;
+     public io.redspace.ironsspellbooks.api.spells.AbstractSpell();
+     public final java.lang.String getSpellName();
+     public final java.lang.String getSpellId();
+     public final net.minecraft.resources.ResourceLocation getSpellIconResource();
+     public int getMinRarity();
+     public int getMaxLevel();
+     public int getMinLevel();
+     public net.minecraft.network.chat.MutableComponent getDisplayName(net.minecraft.world.entity.player.Player);
+     public java.lang.String getComponentId();
+     public net.minecraft.network.chat.Component getLockedMessage();
+     public abstract net.minecraft.resources.ResourceLocation getSpellResource();
+     public abstract io.redspace.ironsspellbooks.api.config.DefaultConfig getDefaultConfig();
+     public abstract io.redspace.ironsspellbooks.api.spells.CastType getCastType();
+     public io.redspace.ironsspellbooks.api.spells.SchoolType getSchoolType();
+     public org.joml.Vector3f getTargetingColor();
+     public final int getLevelFor(int, net.minecraft.world.entity.LivingEntity);
+     public int getManaCost(int);
+     public int getSpellCooldown();
+     public int getCastTime(int);
+     public io.redspace.ironsspellbooks.api.spells.ICastDataSerializable getEmptyCastData();
+     public java.util.Optional<net.minecraft.sounds.SoundEvent> getCastStartSound();
+     public java.util.Optional<net.minecraft.sounds.SoundEvent> getCastFinishSound();
+     public io.redspace.ironsspellbooks.api.util.AnimationHolder getCastStartAnimation();
+     public io.redspace.ironsspellbooks.api.util.AnimationHolder getCastFinishAnimation();
+     public float getSpellPower(int, net.minecraft.world.entity.Entity);
+     public int getRecastCount(int, net.minecraft.world.entity.LivingEntity);
+     public float getEntityPowerMultiplier(net.minecraft.world.entity.LivingEntity);
+     public int getEffectiveCastTime(int, net.minecraft.world.entity.LivingEntity);
+     public boolean attemptInitiateCast(net.minecraft.world.item.ItemStack, int, net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, io.redspace.ironsspellbooks.api.spells.CastSource, boolean, java.lang.String);
+     public void castSpell(net.minecraft.world.level.Level, int, net.minecraft.server.level.ServerPlayer, io.redspace.ironsspellbooks.api.spells.CastSource, boolean);
+     public void onRecastFinished(net.minecraft.server.level.ServerPlayer, io.redspace.ironsspellbooks.capabilities.magic.RecastInstance, io.redspace.ironsspellbooks.capabilities.magic.RecastResult, io.redspace.ironsspellbooks.api.spells.ICastDataSerializable);
+     public void onClientCast(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.spells.ICastData);
+     public void onCast(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.spells.CastSource, io.redspace.ironsspellbooks.api.magic.MagicData);
+     public io.redspace.ironsspellbooks.api.spells.CastResult canBeCastedBy(int, io.redspace.ironsspellbooks.api.spells.CastSource, io.redspace.ironsspellbooks.api.magic.MagicData, net.minecraft.world.entity.player.Player);
+     public boolean checkPreCastConditions(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.magic.MagicData);
+     public void playSound(java.util.Optional<net.minecraft.sounds.SoundEvent>, net.minecraft.world.entity.Entity);
+     public void onServerCastComplete(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.magic.MagicData, boolean);
+     public void onClientPreCast(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, net.minecraft.world.InteractionHand, io.redspace.ironsspellbooks.api.magic.MagicData);
+     public void onServerPreCast(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.magic.MagicData);
+     public void onServerCastTick(net.minecraft.world.level.Level, int, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.magic.MagicData);
+     public boolean shouldAIStopCasting(int, net.minecraft.world.entity.Mob, net.minecraft.world.entity.LivingEntity);
+     public java.util.List<net.minecraft.network.chat.MutableComponent> getUniqueInfo(int, net.minecraft.world.entity.LivingEntity);
+     public boolean equals(java.lang.Object);
+     public int hashCode();
+     public void resetRarityWeights();
+     public io.redspace.ironsspellbooks.api.spells.SpellRarity getRarity(int);
+     public java.lang.String getDeathMessageId();
+     public final io.redspace.ironsspellbooks.damage.SpellDamageSource getDamageSource(net.minecraft.world.entity.Entity);
+     public io.redspace.ironsspellbooks.damage.SpellDamageSource getDamageSource(net.minecraft.world.entity.Entity, net.minecraft.world.entity.Entity);
+     public boolean isEnabled();
+     public int getMaxRarity();
+     public int getMinLevelForRarity(io.redspace.ironsspellbooks.api.spells.SpellRarity);
+     public boolean allowLooting();
+     public boolean canBeCraftedBy(net.minecraft.world.entity.player.Player);
+     public boolean allowCrafting();
+     public boolean obfuscateStats(net.minecraft.world.entity.player.Player);
+     public boolean isLearned(net.minecraft.world.entity.player.Player);
+     public boolean requiresLearning();
+     public boolean canBeInterrupted(net.minecraft.world.entity.player.Player);
+     public boolean stopSoundOnCancel();
+     private static java.lang.Double lambda$initializeRarityWeights$3(double, java.lang.Double);
+     private static void lambda$playSound$2(net.minecraft.world.entity.Entity, net.minecraft.sounds.SoundEvent);
+     static {};
+#### io/redspace/ironsspellbooks/api/spells/ISpellContainer.class (27 lines)
+   public interface io.redspace.ironsspellbooks.api.spells.ISpellContainer {
+     public static final java.lang.String NBT;
+     public static final java.lang.String LEGACY_NBT;
+     public abstract io.redspace.ironsspellbooks.api.spells.SpellSlot[] getAllSpells();
+     public abstract java.util.List<io.redspace.ironsspellbooks.api.spells.SpellSlot> getActiveSpells();
+     public abstract int getMaxSpellCount();
+     public abstract int getActiveSpellCount();
+     public abstract int getNextAvailableIndex();
+     public abstract boolean mustEquip();
+     public abstract boolean isImproved();
+     public abstract boolean isSpellWheel();
+     public abstract io.redspace.ironsspellbooks.api.spells.SpellData getSpellAtIndex(int);
+     public abstract int getIndexForSpell(io.redspace.ironsspellbooks.api.spells.AbstractSpell);
+     public abstract boolean isEmpty();
+     public abstract io.redspace.ironsspellbooks.api.spells.ISpellContainerMutable mutableCopy();
+     public static boolean isSpellContainer(net.minecraft.world.item.ItemStack);
+     public static io.redspace.ironsspellbooks.api.spells.ISpellContainer create(int, boolean, boolean);
+     public static io.redspace.ironsspellbooks.api.spells.ISpellContainer createScrollContainer(io.redspace.ironsspellbooks.api.spells.AbstractSpell, int, net.minecraft.world.item.ItemStack);
+     public static io.redspace.ironsspellbooks.api.spells.ISpellContainer createImbuedContainer(io.redspace.ironsspellbooks.api.spells.AbstractSpell, int, net.minecraft.world.item.ItemStack);
+     public static io.redspace.ironsspellbooks.api.spells.ISpellContainer get(net.minecraft.world.item.ItemStack);
+     public static io.redspace.ironsspellbooks.api.spells.ISpellContainer getOrCreate(net.minecraft.world.item.ItemStack);
+     public static void set(net.minecraft.world.item.ItemStack, io.redspace.ironsspellbooks.api.spells.ISpellContainer);
+     public static void remove(net.minecraft.world.item.ItemStack);
+     public abstract boolean addSpell(io.redspace.ironsspellbooks.api.spells.AbstractSpell, int, boolean, net.minecraft.world.item.ItemStack);
+     public abstract void save(net.minecraft.world.item.ItemStack);
+#### io/redspace/ironsspellbooks/api/spells/SpellData.class (30 lines)
+   public class io.redspace.ironsspellbooks.api.spells.SpellData implements java.lang.Comparable<io.redspace.ironsspellbooks.api.spells.SpellData> {
+     public static final java.lang.String SPELL_ID;
+     public static final java.lang.String SPELL_LEVEL;
+     public static final java.lang.String SPELL_LOCKED;
+     public static final com.mojang.serialization.Codec<io.redspace.ironsspellbooks.api.spells.SpellData> CODEC;
+     public static final io.redspace.ironsspellbooks.api.spells.SpellData EMPTY;
+     public io.redspace.ironsspellbooks.api.spells.SpellData(io.redspace.ironsspellbooks.api.spells.AbstractSpell, int, boolean);
+     public io.redspace.ironsspellbooks.api.spells.SpellData(io.redspace.ironsspellbooks.api.spells.AbstractSpell, int);
+     public io.redspace.ironsspellbooks.api.spells.SpellData(net.minecraft.resources.ResourceLocation, int, boolean);
+     public static void writeToBuffer(net.minecraft.network.FriendlyByteBuf, io.redspace.ironsspellbooks.api.spells.SpellData);
+     public static io.redspace.ironsspellbooks.api.spells.SpellData readFromBuffer(net.minecraft.network.FriendlyByteBuf);
+     public io.redspace.ironsspellbooks.api.spells.AbstractSpell getSpell();
+     public int getLevel();
+     public boolean isLocked();
+     public boolean canRemove();
+     public io.redspace.ironsspellbooks.api.spells.SpellRarity getRarity();
+     public net.minecraft.network.chat.Component getDisplayName();
+     public boolean equals(java.lang.Object);
+     public int hashCode();
+     public int compareTo(io.redspace.ironsspellbooks.api.spells.SpellData);
+     public int compareTo(java.lang.Object);
+     private static com.mojang.datafixers.kinds.App lambda$static$1(com.mojang.serialization.codecs.RecordCodecBuilder$Instance);
+     private static net.minecraft.resources.ResourceLocation lambda$static$0(io.redspace.ironsspellbooks.api.spells.SpellData);
+     static {};
+#### io/redspace/ironsspellbooks/api/spells/SpellRarity.class (32 lines)
+   public final class io.redspace.ironsspellbooks.api.spells.SpellRarity extends java.lang.Enum<io.redspace.ironsspellbooks.api.spells.SpellRarity> implements net.minecraft.util.StringRepresentable {
+     public static final io.redspace.ironsspellbooks.api.spells.SpellRarity COMMON;
+     public static final io.redspace.ironsspellbooks.api.spells.SpellRarity UNCOMMON;
+     public static final io.redspace.ironsspellbooks.api.spells.SpellRarity RARE;
+     public static final io.redspace.ironsspellbooks.api.spells.SpellRarity EPIC;
+     public static final io.redspace.ironsspellbooks.api.spells.SpellRarity LEGENDARY;
+     public static final com.mojang.serialization.Codec<io.redspace.ironsspellbooks.api.spells.SpellRarity> CODEC;
+     private static java.util.List<java.lang.Double> rawRarityConfig;
+     private static java.util.List<java.lang.Double> rarityConfig;
+     private static final io.redspace.ironsspellbooks.api.spells.SpellRarity[] $VALUES;
+     public static io.redspace.ironsspellbooks.api.spells.SpellRarity[] values();
+     public static io.redspace.ironsspellbooks.api.spells.SpellRarity valueOf(java.lang.String);
+     public int getValue();
+     public net.minecraft.network.chat.MutableComponent getDisplayName();
+     public static java.util.List<java.lang.Double> getRawRarityConfig();
+     private static java.util.List<java.lang.Double> getRawRarityConfigInternal();
+     public static java.util.List<java.lang.Double> getRarityConfig();
+     public int compareRarity(io.redspace.ironsspellbooks.api.spells.SpellRarity);
+     public static void rarityTest();
+     public net.minecraft.ChatFormatting getChatFormatting();
+     public java.lang.String m_7912_();
+     private static void lambda$rarityTest$3(java.lang.StringBuilder, io.redspace.ironsspellbooks.api.spells.AbstractSpell);
+     private static double lambda$rarityTest$2(java.lang.Double);
+     private static void lambda$getRarityConfig$1(com.google.common.util.concurrent.AtomicDouble, java.lang.Double);
+     private static double lambda$getRawRarityConfigInternal$0(java.lang.Double);
+     private static io.redspace.ironsspellbooks.api.spells.SpellRarity[] $values();
+     static {};
+#### io/redspace/ironsspellbooks/api/util/Utils.class (105 lines)
+   public class io.redspace.ironsspellbooks.api.util.Utils {
+     public static final net.minecraft.util.RandomSource random;
+     public static final java.util.function.Predicate<net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute>> ONLY_MAGIC_ATTRIBUTES;
+     public static final java.util.function.Predicate<net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute>> NON_BASE_ATTRIBUTES;
+     public io.redspace.ironsspellbooks.api.util.Utils();
+     public static long getServerTick();
+     public static java.lang.String getStackTraceAsString();
+     public static void spawnInWorld(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.item.ItemStack);
+     public static boolean canBeUpgraded(net.minecraft.world.item.ItemStack);
+     public static java.lang.String timeFromTicks(float, int);
+     public static boolean handleSpellTeleport(io.redspace.ironsspellbooks.api.spells.AbstractSpell, net.minecraft.world.entity.Entity, net.minecraft.world.phys.Vec3);
+     public static double softCapFormula(double);
+     public static net.minecraft.world.item.ItemStack getPlayerSpellbookStack(net.minecraft.world.entity.player.Player);
+     public static void setPlayerSpellbookStack(net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack);
+     public static java.lang.String stringTruncation(double, int);
+     public static float intPow(float, int);
+     public static double intPow(double, int);
+     public static float getAngle(net.minecraft.world.phys.Vec2, net.minecraft.world.phys.Vec2);
+     public static float getAngle(double, double, double, double);
+     public static net.minecraft.world.phys.BlockHitResult getTargetOld(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.level.ClipContext$Fluid, double);
+     public static net.minecraft.world.phys.BlockHitResult getTargetBlock(net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity, net.minecraft.world.level.ClipContext$Fluid, double);
+     public static boolean hasLineOfSight(net.minecraft.world.level.Level, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3, boolean);
+     public static boolean hasLineOfSight(net.minecraft.world.level.Level, net.minecraft.world.entity.Entity, net.minecraft.world.entity.Entity, boolean);
+     public static net.minecraft.world.phys.BlockHitResult raycastForBlock(net.minecraft.world.level.Level, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3, net.minecraft.world.level.ClipContext$Fluid);
+     public static net.minecraft.world.phys.HitResult checkEntityIntersecting(net.minecraft.world.entity.Entity, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3, float);
+     public static net.minecraft.world.phys.Vec3 getPositionFromEntityLookDirection(net.minecraft.world.entity.Entity, float);
+     public static net.minecraft.world.phys.HitResult raycastForEntity(net.minecraft.world.level.Level, net.minecraft.world.entity.Entity, float, boolean);
+     public static net.minecraft.world.phys.HitResult raycastForEntity(net.minecraft.world.level.Level, net.minecraft.world.entity.Entity, float, boolean, float);
+     public static net.minecraft.world.phys.HitResult raycastForEntity(net.minecraft.world.level.Level, net.minecraft.world.entity.Entity, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3, boolean);
+     public static net.minecraft.world.phys.HitResult raycastForEntity(net.minecraft.world.level.Level, net.minecraft.world.entity.Entity, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3, boolean, float, java.util.function.Predicate<? super net.minecraft.world.entity.Entity>);
+     public static net.minecraft.world.phys.HitResult raycastForEntityOfClass(net.minecraft.world.level.Level, net.minecraft.world.entity.Entity, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3, boolean, java.lang.Class<? extends net.minecraft.world.entity.Entity>);
+     public static void releaseUsingHelper(net.minecraft.world.entity.LivingEntity, net.minecraft.world.item.ItemStack, int);
+     public static boolean serverSideInitiateCast(net.minecraft.server.level.ServerPlayer);
+     public static double signedMin(double, double);
+     public static boolean serverSideInitiateQuickCast(net.minecraft.server.level.ServerPlayer, int);
+     public static void serverSideCancelCast(net.minecraft.server.level.ServerPlayer);
+     public static void serverSideCancelCast(net.minecraft.server.level.ServerPlayer, boolean);
+     public static float smoothstep(float, float, float);
+     public static boolean canHitWithRaycast(net.minecraft.world.entity.Entity);
+     public static int applyCooldownReduction(int, net.minecraft.world.entity.LivingEntity);
+     public static net.minecraft.world.phys.Vec2 rotationFromDirection(net.minecraft.world.phys.Vec3);
+     public static boolean doMeleeAttack(net.minecraft.world.entity.Mob, net.minecraft.world.entity.Entity, net.minecraft.world.damagesource.DamageSource);
+     public static double getRandomScaled(double);
+     public static net.minecraft.world.phys.Vec3 getRandomVec3(double);
+     public static org.joml.Vector3f getRandomVec3f(double);
+     public static org.joml.Vector3f v3f(net.minecraft.world.phys.Vec3);
+     public static net.minecraft.world.phys.Vec3 v3d(org.joml.Vector3f);
+     public static net.minecraft.world.phys.Vec3 lerp(float, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3);
+     public static boolean shouldHealEntity(net.minecraft.world.entity.Entity, net.minecraft.world.entity.Entity);
+     public static boolean canImbue(net.minecraft.world.item.ItemStack);
+     public static net.minecraft.world.item.ItemStack handleShriving(net.minecraft.world.item.ItemStack);
+     public static boolean validAntiMagicTarget(net.minecraft.world.entity.Entity);
+     public static float findRelativeGroundLevel(net.minecraft.world.level.Level, net.minecraft.world.phys.Vec3, int);
+     public static net.minecraft.world.phys.Vec3 moveToRelativeGroundLevel(net.minecraft.world.level.Level, net.minecraft.world.phys.Vec3, int);
+     public static net.minecraft.world.phys.Vec3 moveToRelativeGroundLevel(net.minecraft.world.level.Level, net.minecraft.world.phys.Vec3, int, int);
+     public static boolean checkMonsterSpawnRules(net.minecraft.world.level.ServerLevelAccessor, net.minecraft.world.entity.MobSpawnType, net.minecraft.core.BlockPos, net.minecraft.util.RandomSource);
+     public static void sendTargetedNotification(net.minecraft.server.level.ServerPlayer, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.spells.AbstractSpell);
+     public static boolean preCastTargetHelper(net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.magic.MagicData, io.redspace.ironsspellbooks.api.spells.AbstractSpell, int, float);
+     public static boolean preCastTargetHelper(net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.magic.MagicData, io.redspace.ironsspellbooks.api.spells.AbstractSpell, int, float, boolean);
+     public static boolean preCastTargetHelper(net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity, io.redspace.ironsspellbooks.api.magic.MagicData, io.redspace.ironsspellbooks.api.spells.AbstractSpell, int, float, boolean, java.util.function.Predicate<net.minecraft.world.entity.Li
+     public static void doMobBreakSuffocatingBlocks(net.minecraft.world.entity.LivingEntity);
+     public static void doMobBreakSuffocatingBlocks(net.minecraft.world.entity.LivingEntity, net.minecraft.world.phys.Vec3);
+     public static org.joml.Vector3f deconstructRGB(int);
+     public static int packRGB(org.joml.Vector3f);
+     public static net.minecraft.nbt.CompoundTag saveAllItems(net.minecraft.nbt.CompoundTag, net.minecraft.core.NonNullList<net.minecraft.world.item.ItemStack>, java.lang.String);
+     public static void loadAllItems(net.minecraft.nbt.CompoundTag, net.minecraft.core.NonNullList<net.minecraft.world.item.ItemStack>, java.lang.String);
+     public static float getWeaponDamage(net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.MobType);
+     public static float getWeaponDamage(net.minecraft.world.entity.LivingEntity);
+     public static float clampedKnockbackResistanceFactor(net.minecraft.world.entity.Entity, float, float);
+     public static int getEnchantmentLevel(net.minecraft.world.level.Level, net.minecraft.world.item.ItemStack, net.minecraft.world.item.enchantment.Enchantment);
+     public static net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment> enchantmentFromKey(net.minecraft.core.RegistryAccess, net.minecraft.resources.ResourceKey<net.minecraft.world.item.enchantment.Enchantment>);
+     public static void createTremorBlock(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, float);
+     public static void createTremorBlockWithState(net.minecraft.world.level.Level, net.minecraft.world.level.block.state.BlockState, net.minecraft.core.BlockPos, float);
+     public static net.minecraft.world.item.ItemStack setPotion(net.minecraft.world.item.ItemStack, net.minecraft.core.Holder<net.minecraft.world.item.alchemy.Potion>);
+     public static net.minecraft.world.item.ItemStack setPotion(net.minecraft.world.item.ItemStack, net.minecraft.world.item.alchemy.Potion);
+     public static java.util.function.Predicate<net.minecraft.world.entity.Entity> tauntPredicate(net.minecraft.world.entity.Entity);
+     public static void performTaunt(net.minecraft.world.entity.Entity, net.minecraft.world.entity.LivingEntity, float);
+     public static void performTaunt(net.minecraft.world.entity.LivingEntity, float, java.util.function.Predicate<net.minecraft.world.entity.Entity>);
+     public static void performTaunt(net.minecraft.world.entity.LivingEntity, java.util.List<net.minecraft.world.entity.Entity>);
+     public static void particleTrail(net.minecraft.world.level.Level, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3, net.minecraft.core.particles.ParticleOptions);
+     public static org.joml.Quaternionf rotationBetweenVectors(org.joml.Vector3f, org.joml.Vector3f);
+     public static void addFreezeTicks(net.minecraft.world.entity.LivingEntity, int);
+     public static void addFreezeTicks(net.minecraft.world.entity.LivingEntity, int, int);
+     public static net.minecraft.world.phys.Vec3 slerp(double, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3);
+     public static boolean isSameItemSameComponentsIgnoreDurability(net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemStack);
+     public static net.minecraft.world.effect.MobEffectInstance addEffectStack(net.minecraft.world.entity.LivingEntity, java.util.function.Supplier<net.minecraft.world.effect.MobEffect>, int, int);
+     public static void fudgeNoCollision(net.minecraft.world.level.Level, net.minecraft.world.entity.Entity);
+     private static void lambda$fudgeNoCollision$14(net.minecraft.world.entity.Entity, net.minecraft.world.phys.shapes.VoxelShape);
+     private static void lambda$performTaunt$13(net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.Entity);
+     private static boolean lambda$performTaunt$12(net.minecraft.world.entity.LivingEntity, float, java.util.function.Predicate, net.minecraft.world.entity.Entity);
+     private static boolean lambda$performTaunt$11(net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.Entity);
+     private static boolean lambda$tauntPredicate$10(net.minecraft.world.entity.Entity, net.minecraft.world.entity.Entity);
+     private static boolean lambda$preCastTargetHelper$9(net.minecraft.world.entity.LivingEntity);
+     private static net.minecraft.world.phys.shapes.VoxelShape lambda$moveToRelativeGroundLevel$8(net.minecraft.core.BlockPos$MutableBlockPos, net.minecraft.world.phys.shapes.VoxelShape);
+     private static net.minecraft.world.phys.shapes.VoxelShape lambda$moveToRelativeGroundLevel$7(net.minecraft.core.BlockPos$MutableBlockPos, net.minecraft.world.phys.shapes.VoxelShape);
+     private static void lambda$handleShriving$6(io.redspace.ironsspellbooks.api.spells.ISpellContainerMutable, io.redspace.ironsspellbooks.api.spells.SpellSlot);
+     private static boolean lambda$raycastForEntityOfClass$5(java.lang.Class, net.minecraft.world.entity.Entity);
+     private static boolean lambda$hasLineOfSight$4(net.minecraft.world.entity.Entity);
+     private static void lambda$setPlayerSpellbookStack$3(net.minecraft.world.item.ItemStack, top.theillusivec4.curios.api.type.capability.ICuriosItemHandler);
+     private static void lambda$getStackTraceAsString$2(java.lang.StringBuffer, java.lang.StackTraceElement);
+     private static boolean lambda$static$1(net.minecraft.core.Holder);
+     private static boolean lambda$static$0(net.minecraft.core.Holder);
+     static {};
+#### io/redspace/ironsspellbooks/capabilities/magic/SpellContainer.class (52 lines)
+   public class io.redspace.ironsspellbooks.capabilities.magic.SpellContainer implements io.redspace.ironsspellbooks.api.spells.ISpellContainer {
+     public static final java.lang.String SPELL_DATA;
+     public static final java.lang.String MAX_SLOTS;
+     public static final java.lang.String MUST_EQUIP;
+     public static final java.lang.String IMPROVED;
+     public static final java.lang.String SPELL_WHEEL;
+     public static final java.lang.String SLOT_INDEX;
+     public static final java.lang.String SPELL_ID;
+     public static final java.lang.String SPELL_LEVEL;
+     public static final java.lang.String SPELL_LOCKED;
+     public static final com.mojang.serialization.Codec<io.redspace.ironsspellbooks.api.spells.SpellSlot> SPELL_SLOT_CODEC;
+     public static final com.mojang.serialization.Codec<io.redspace.ironsspellbooks.api.spells.ISpellContainer> CODEC;
+     public static final com.mojang.serialization.Codec<io.redspace.ironsspellbooks.api.spells.ISpellContainer> LEGACY_CODEC;
+     public boolean equals(java.lang.Object);
+     public int hashCode();
+     public io.redspace.ironsspellbooks.capabilities.magic.SpellContainer();
+     public io.redspace.ironsspellbooks.capabilities.magic.SpellContainer(int, boolean, boolean);
+     public io.redspace.ironsspellbooks.capabilities.magic.SpellContainer(int, boolean, boolean, boolean);
+     public io.redspace.ironsspellbooks.capabilities.magic.SpellContainer(int, boolean, boolean, boolean, io.redspace.ironsspellbooks.api.spells.SpellSlot[]);
+     public int getMaxSpellCount();
+     public int getActiveSpellCount();
+     public boolean isEmpty();
+     public io.redspace.ironsspellbooks.api.spells.SpellSlot[] getAllSpells();
+     public java.util.List<io.redspace.ironsspellbooks.api.spells.SpellSlot> getActiveSpells();
+     public int getNextAvailableIndex();
+     public boolean mustEquip();
+     public boolean isImproved();
+     public boolean isSpellWheel();
+     public io.redspace.ironsspellbooks.api.spells.SpellData getSpellAtIndex(int);
+     public int getIndexForSpell(io.redspace.ironsspellbooks.api.spells.AbstractSpell);
+     public io.redspace.ironsspellbooks.api.spells.ISpellContainerMutable mutableCopy();
+     public boolean addSpell(io.redspace.ironsspellbooks.api.spells.AbstractSpell, int, boolean, net.minecraft.world.item.ItemStack);
+     public void save(net.minecraft.world.item.ItemStack);
+     private static boolean lambda$addSpell$9(io.redspace.ironsspellbooks.api.spells.AbstractSpell, io.redspace.ironsspellbooks.api.spells.SpellSlot);
+     private static io.redspace.ironsspellbooks.api.spells.ISpellContainer lambda$static$8(net.minecraft.nbt.Tag);
+     private static void lambda$static$7(io.redspace.ironsspellbooks.api.spells.SpellSlot[], java.util.concurrent.atomic.AtomicInteger, net.minecraft.nbt.Tag);
+     private static com.mojang.datafixers.kinds.App lambda$static$6(com.mojang.serialization.codecs.RecordCodecBuilder$Instance);
+     private static io.redspace.ironsspellbooks.api.spells.ISpellContainer lambda$static$5(java.lang.Integer, java.lang.Boolean, java.lang.Boolean, java.lang.Boolean, java.util.List);
+     private static void lambda$static$4(io.redspace.ironsspellbooks.capabilities.magic.SpellContainer, io.redspace.ironsspellbooks.api.spells.SpellSlot);
+     private static boolean lambda$static$3(java.lang.Integer, io.redspace.ironsspellbooks.api.spells.SpellSlot);
+     private static com.mojang.datafixers.kinds.App lambda$static$2(com.mojang.serialization.codecs.RecordCodecBuilder$Instance);
+     private static io.redspace.ironsspellbooks.api.spells.SpellSlot lambda$static$1(net.minecraft.resources.ResourceLocation, java.lang.Integer, java.lang.Integer, java.lang.Boolean);
+     private static net.minecraft.resources.ResourceLocation lambda$static$0(io.redspace.ironsspellbooks.api.spells.SpellSlot);
+     static {};
+#### io/redspace/ironsspellbooks/entity/mobs/abstract_spell_casting_mob/AbstractSpellCastingMob.class (69 lines)
+   public abstract class io.redspace.ironsspellbooks.entity.mobs.abstract_spell_casting_mob.AbstractSpellCastingMob extends net.minecraft.world.entity.PathfinderMob implements software.bernie.geckolib.animatable.GeoEntity,io.redspace.ironsspellbooks.api.entity.IMagicEntity {
+     public static final net.minecraft.resources.ResourceLocation modelResource;
+     public static final net.minecraft.resources.ResourceLocation textureResource;
+     public static final net.minecraft.resources.ResourceLocation animationInstantCast;
+     private static final net.minecraft.network.syncher.EntityDataAccessor<java.lang.Boolean> DATA_CANCEL_CAST;
+     private static final net.minecraft.network.syncher.EntityDataAccessor<java.lang.Boolean> DATA_DRINKING_POTION;
+     private static final net.minecraft.world.entity.ai.attributes.AttributeModifier SPEED_MODIFIER_DRINKING;
+     public boolean hasUsedSingleAttack;
+     public boolean getHasUsedSingleAttack();
+     public void setHasUsedSingleAttack(boolean);
+     public void m_6083_();
+     public io.redspace.ironsspellbooks.api.magic.MagicData getMagicData();
+     public boolean isDrinkingPotion();
+     public boolean m_6573_(net.minecraft.world.entity.player.Player);
+     public void startDrinkingPotion();
+     public void m_7350_(net.minecraft.network.syncher.EntityDataAccessor<?>);
+     public void m_7380_(net.minecraft.nbt.CompoundTag);
+     public void m_7378_(net.minecraft.nbt.CompoundTag);
+     public void cancelCast();
+     public void castComplete();
+     public void setSyncedSpellData(io.redspace.ironsspellbooks.capabilities.magic.SyncedSpellData);
+     public void initiateCastSpell(io.redspace.ironsspellbooks.api.spells.AbstractSpell, int);
+     public void notifyDangerousProjectile(net.minecraft.world.entity.projectile.Projectile);
+     public boolean isCasting();
+     public boolean setTeleportLocationBehindTarget(int);
+     public void setBurningDashDirectionData();
+     public software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache getAnimatableInstanceCache();
+     public void triggerAnim(java.lang.String, java.lang.String);
+     public double getBoneResetTime();
+     public void registerControllers(software.bernie.geckolib.core.animation.AnimatableManager$ControllerRegistrar);
+     public boolean isAnimating();
+     public boolean shouldBeExtraAnimated();
+     public boolean shouldAlwaysAnimateHead();
+     public boolean shouldAlwaysAnimateLegs();
+     public boolean shouldPointArmsWhileCasting();
+     public boolean bobBodyWhileWalking();
+     public boolean shouldSheathSword();
+     static {};
+#### io/redspace/ironsspellbooks/item/InkItem.class (10 lines)
+   public class io.redspace.ironsspellbooks.item.InkItem extends net.minecraft.world.item.Item {
+     public io.redspace.ironsspellbooks.item.InkItem(io.redspace.ironsspellbooks.api.spells.SpellRarity, java.util.function.Supplier<net.minecraft.world.level.material.Fluid>, net.minecraft.world.item.Item$Properties);
+     public io.redspace.ironsspellbooks.api.spells.SpellRarity getRarity();
+     public static io.redspace.ironsspellbooks.item.InkItem getInkForRarity(io.redspace.ironsspellbooks.api.spells.SpellRarity);
+     public java.util.function.Supplier<net.minecraft.world.level.material.Fluid> fluid();
+     public void m_7373_(net.minecraft.world.item.ItemStack, net.minecraft.world.level.Level, java.util.List<net.minecraft.network.chat.Component>, net.minecraft.world.item.TooltipFlag);
+#### io/redspace/ironsspellbooks/item/Scroll.class (12 lines)
+   public class io.redspace.ironsspellbooks.item.Scroll extends net.minecraft.world.item.Item implements io.redspace.ironsspellbooks.api.item.IScroll {
+     public io.redspace.ironsspellbooks.item.Scroll(net.minecraft.world.item.Item$Properties);
+     public static void attemptRemoveScrollAfterCast(net.minecraft.server.level.ServerPlayer);
+     public java.lang.String getCreatorModId(net.minecraft.world.item.ItemStack);
+     public net.minecraft.world.InteractionResultHolder<net.minecraft.world.item.ItemStack> m_7203_(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand);
+     public net.minecraft.network.chat.Component m_7626_(net.minecraft.world.item.ItemStack);
+     public void m_7373_(net.minecraft.world.item.ItemStack, net.minecraft.world.level.Level, java.util.List<net.minecraft.network.chat.Component>, net.minecraft.world.item.TooltipFlag);
+     private static void lambda$appendHoverText$0(java.util.List, net.minecraft.world.item.ItemStack, net.minecraft.world.entity.player.Player);
+#### io/redspace/ironsspellbooks/item/SpellBook.class (19 lines)
+   public class io.redspace.ironsspellbooks.item.SpellBook extends io.redspace.ironsspellbooks.item.curios.CurioBaseItem implements io.redspace.ironsspellbooks.api.item.ISpellbook,io.redspace.ironsspellbooks.api.spells.IPresetSpellContainer,io.redspace.ironsspellbooks.item.ILecternPlaceable {
+     public io.redspace.ironsspellbooks.item.SpellBook();
+     public io.redspace.ironsspellbooks.item.SpellBook(int);
+     public io.redspace.ironsspellbooks.item.SpellBook(int, net.minecraft.world.item.Item$Properties);
+     public io.redspace.ironsspellbooks.item.SpellBook withAttribute(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute>, double);
+     public int getMaxSpellSlots();
+     public boolean canEquipFromUse(top.theillusivec4.curios.api.SlotContext, net.minecraft.world.item.ItemStack);
+     public boolean isUnique();
+     public net.minecraft.world.InteractionResult m_6225_(net.minecraft.world.item.context.UseOnContext);
+     public void m_7373_(net.minecraft.world.item.ItemStack, net.minecraft.world.level.Level, java.util.List<net.minecraft.network.chat.Component>, net.minecraft.world.item.TooltipFlag);
+     public top.theillusivec4.curios.api.type.capability.ICurio$SoundInfo getEquipSound(top.theillusivec4.curios.api.SlotContext, net.minecraft.world.item.ItemStack);
+     public void initializeSpellContainer(net.minecraft.world.item.ItemStack);
+     public java.util.List<net.minecraft.network.chat.Component> getPages(net.minecraft.world.item.ItemStack);
+     private static net.minecraft.network.chat.Component lambda$getPages$2(net.minecraft.world.entity.player.Player, io.redspace.ironsspellbooks.api.spells.SpellSlot);
+     private static net.minecraft.network.chat.MutableComponent lambda$getPages$1(net.minecraft.network.chat.MutableComponent, net.minecraft.network.chat.MutableComponent);
+     private static net.minecraft.network.chat.MutableComponent lambda$appendHoverText$0(net.minecraft.network.chat.MutableComponent);
+#### io/redspace/ironsspellbooks/loot/RandomizeSpellFunction.class (11 lines)
+   public class io.redspace.ironsspellbooks.loot.RandomizeSpellFunction extends net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction {
+     public net.minecraft.world.level.storage.loot.functions.LootItemFunctionType m_7162_();
+     public <N extends net.minecraft.world.level.storage.loot.providers.number.NumberProvider> N getQualityRange();
+spell ids from lang (115): abyssal_shroud, acid_orb, acupuncture, angel_wing, arcane_shackle, arrow_volley, ascension, ball_lightning, black_hole, blaze_storm, blessing_of_life, blight, blizzard, blood_needles, blood_slash, blood_step, burning_dash, chain_creeper, chain_lightning, charge, cleanse, cloud_of_regeneration, cone_of_cold, counterspell, creeper_revenge, devour, divine_smite, dragon_breath, earthquake, echoing_strikes, eldritch_blast, electrocute, evasion, fang_strike, fang_swirl, fang_ward, fire_arrow, fire_breath, fireball, firebolt, firecracker, firefly_swarm, flaming_barrage, flaming_strike, fortify, frost_step, frostbite, frostwave, gluttony, gravity_fissure, greater_heal, guiding_bolt, gust, haste, heal, healing_circle, heartstop, heat_surge, ice_block, ice_spikes, ice_tomb, icicle, invisibility, lightning_bolt, lightning_lance, lob_creeper, magic_arrow, magic_missile, magma_bomb, none, oakskin, planar_sight, pocket_dimension, poison_arrow, poison_breath, poison_splash, portal, raise_dead, raise_hell, ray_of_frost, ray_of_siphoning, recall, root, sacrifice, scapegoat, scorch, sculk_tentacles, shadow_slash, shield, shockwave, slow, snowball, sonic_boom, spectral_hammer, spider_aspect, starfall, stomp, summon_ender_chest, summon_horse, summon_polar_bear, summon_swords, summon_vex, sunbeam, telekinesis, teleport, throw, thunder_step, thunderstorm, touch_dig, void_tentacles, volt_strike, wall_of_fire, wisp, wither_skull, wololo
+scroll/ink/book item models: blaze_spell_book, common_ink, copper_spell_book, copper_spell_book_model, cursed_doll_spell_book, diamond_spell_book, dragonskin_spell_book, druidic_spell_book, epic_ink, evoker_spell_book, evoker_spell_book_model, example_regular_scroll, gold_spell_book, ice_spell_book, iron_spell_book, legendary_ink, legendary_spell_book, necronomicon_spell_book, netherite_spell_book, rare_ink, rotten_spell_book, scroll, scroll_blood, scroll_eldritch, scroll_ender, scroll_evocation, scroll_fire, scroll_forge, scroll_holy, scroll_ice, scroll_lightning, scroll_nature, spell_book, template_spell_book_model, template_spell_book_model_open, uncommon_ink, villager_spell_book, wimpy_spell_book
+classes mentioning AbstractSpellCastingMob (54): HumanoidRenderer$2.class, HumanoidRenderer.class, AbstractSpellCastingMob$1.class, AbstractSpellCastingMob.class, AbstractSpellCastingMobModel.class, AbstractSpellCastingMobRenderer.class, NeutralWizard.class, DeadKingBoss.class, DeadKingCorpseEntity.class, DeadKingEmissiveLayer.class, DeadKingModel.class, DeadKingRenderer.class, DebugWizard.class, DebugWizardRenderer$1.class, DebugWizardRenderer.class, IceSpiderEntity.class, IceSpiderModel.class, GeoKeeperGhostLayer.class, KeeperEntity.class, KeeperModel.class, KeeperRenderer.class, NecromancerEntity.class, NecromancerModel.class, NecromancerRenderer.class, ApothecaristEntity.class, ApothecaristModel.class, ApothecaristRenderer.class, ArchevokerEntity.class, ArchevokerModel.class, ArchevokerRenderer.class, CryomancerEntity.class, CryomancerModel.class, CryomancerRenderer.class, CultistEntity.class, CultistModel.class, CultistRenderer.class, CursedArmorStandEntity.class, CursedArmorStandModel.class, CursedArmorStandRenderer.class, FireBossEntity.class, FireBossFireballChargeLayer.class, FireBossFlameLayer.class, FireBossModel.class, FireBossRenderer.class, FireBossSoulLayer.class, PriestEntity.class, PriestModel.class, PriestRenderer.class, PyromancerEntity.class, PyromancerModel.class, PyromancerRenderer.class, SpinAttackModel.class, FieryDaggerModel.class, SummonedWeaponEntity.class
+loot data/irons_spellbooks/loot_tables/blocks/scroll_forge.json {   "type": "minecraft:block",   "pools": [     {       "rolls": 1,       "entries": [         {           "type": "minecraft:item",           "name": "irons_spellbooks:scroll_forge"         }       ]     }   ] } 
+loot data/irons_spellbooks/loot_tables/magic_items/decent_ink.json {   "pools": [     {       "rolls": 1,       "entries": [         {           "type": "minecraft:item",           "weight": 20,           "name": "irons_spellbooks:common_ink"         },         {           "type": "minecraft:item",           "weight": 27,           "name": "irons_spell
+loot data/irons_spellbooks/loot_tables/magic_items/good_ink.json {   "pools": [     {       "rolls": 1,       "entries": [         {           "type": "minecraft:item",           "weight": 12,           "name": "irons_spellbooks:common_ink"         },         {           "type": "minecraft:item",           "weight": 20,           "name": "irons_spell
+loot data/irons_spellbooks/loot_tables/magic_items/great_ink.json {   "pools": [     {       "rolls": 1,       "entries": [         {           "type": "minecraft:item",           "weight": 5,           "name": "irons_spellbooks:uncommon_ink"         },         {           "type": "minecraft:item",           "weight": 17,           "name": "irons_spel
+loot data/irons_spellbooks/loot_tables/magic_items/poor_ink.json {   "pools": [     {       "rolls": 1,       "entries": [         {           "type": "minecraft:item",           "weight": 39,           "name": "irons_spellbooks:common_ink"         },         {           "type": "minecraft:item",           "weight": 10,           "name": "irons_spell
+loot data/irons_spellbooks/loot_tables/magic_items/reward_ink.json {   "pools": [     {       "rolls": 1,       "entries": [         {           "type": "minecraft:item",           "weight": 10,           "name": "irons_spellbooks:rare_ink"         },         {           "type": "minecraft:item",           "weight": 15,           "name": "irons_spellbo
+loot data/irons_spellbooks/loot_tables/magic_items/scroll_pouch.json {   "pools": [     {       "rolls": 3,       "entries": [         {           "type": "minecraft:item",           "name": "irons_spellbooks:scroll",           "functions": [             {               "function": "irons_spellbooks:randomize_spell",               "quality": {            
+loot data/irons_spellbooks/loot_tables/test/scroll_gen.json {   "pools": [     {       "rolls": 1,       "entries": [         {           "type": "minecraft:item",           "name": "irons_spellbooks:scroll",           "functions": [             {               "function": "irons_spellbooks:randomize_spell",               "quality": {            
+loot data/irons_spellbooks/loot_tables/test/scroll_gen_fire.json {   "pools": [     {       "rolls": 1,       "entries": [         {           "type": "minecraft:item",           "name": "irons_spellbooks:scroll",           "functions": [             {               "function": "irons_spellbooks:randomize_spell",               "quality": {            
+loot data/irons_spellbooks/loot_tables/test/scroll_gen_force_eldritch.json {   "pools": [     {       "rolls": 1,       "entries": [         {           "type": "minecraft:item",           "name": "irons_spellbooks:scroll",           "functions": [             {               "function": "irons_spellbooks:randomize_spell",               "quality": {            
+loot data/irons_spellbooks/loot_tables/test/scroll_gen_magic_missile.json {   "pools": [     {       "rolls": 1,       "entries": [         {           "type": "minecraft:item",           "name": "irons_spellbooks:scroll",           "functions": [             {               "function": "irons_spellbooks:randomize_spell",               "quality": {            
+loot data/irons_spellbooks/loot_tables/test/scroll_gen_notforce_eldritch.json {   "pools": [     {       "rolls": 1,       "entries": [         {           "type": "minecraft:item",           "name": "irons_spellbooks:scroll",           "functions": [             {               "function": "irons_spellbooks:randomize_spell",               "quality": {            

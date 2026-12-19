@@ -1,0 +1,724 @@
+KC jar packcache/kaleidoscope_immersiveEating-forge1.20.1-1.5.3.jar
+data namespaces ['food']
+recipe folders {}
+recipe types {}
+---- small cooking recipes (<= 3 ingredients)
+---- lang assets/food/lang/en_us.json 4
+---- block classes 0
+---- who gives items (block / blockentity / item / util / event)
+
+FD jar packcache/FarmersDelight-1.20.1-1.3.4.jar
+#### vectorwing/farmersdelight/common/block/entity/container/CookingPotMenu.class 493
+    Compiled from "CookingPotMenu.java"
+    public class vectorwing.farmersdelight.common.block.entity.container.CookingPotMenu extends net.minecraft.world.inventory.RecipeBookMenu<net.minecraftforge.items.wrapper.RecipeWrapper> {
+      public static final net.minecraft.resources.ResourceLocation EMPTY_CONTAINER_SLOT_BOWL;
+    
+      public static final int INDEX_MEAL;
+    
+      public static final int INDEX_CONTAINER;
+    
+      public static final int INDEX_OUTPUT;
+    
+      public final vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity blockEntity;
+    
+      public final net.minecraftforge.items.ItemStackHandler inventory;
+    
+      private final net.minecraft.world.inventory.ContainerData cookingPotData;
+    
+      private final net.minecraft.world.inventory.ContainerLevelAccess canInteractWithCallable;
+    
+      protected final net.minecraft.world.level.Level level;
+    
+      public vectorwing.farmersdelight.common.block.entity.container.CookingPotMenu(int, net.minecraft.world.entity.player.Inventory, net.minecraft.network.FriendlyByteBuf);
+        Code:
+             0: aload_0
+             1: iload_1
+             2: aload_2
+             3: aload_2
+             4: aload_3
+             5: invokestatic  #43                 // Method getBlockEntity:(Lnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/network/FriendlyByteBuf;)Lvectorwing/farmersdelight/common/block/ent
+             8: new           #45                 // class net/minecraft/world/inventory/SimpleContainerData
+            11: dup
+            12: iconst_4
+            13: invokespecial #48                 // Method net/minecraft/world/inventory/SimpleContainerData."<init>":(I)V
+            16: invokespecial #51                 // Method "<init>":(ILnet/minecraft/world/entity/player/Inventory;Lvectorwing/farmersdelight/common/block/entity/CookingPotBlockEntity;Lnet/minecraft/worl
+            19: return
+    
+      public vectorwing.farmersdelight.common.block.entity.container.CookingPotMenu(int, net.minecraft.world.entity.player.Inventory, vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity, n
+        Code:
+             0: aload_0
+             1: getstatic     #64                 // Field vectorwing/farmersdelight/common/registry/ModMenuTypes.COOKING_POT:Lnet/minecraftforge/registries/RegistryObject;
+             4: invokevirtual #70                 // Method net/minecraftforge/registries/RegistryObject.get:()Ljava/lang/Object;
+             7: checkcast     #72                 // class net/minecraft/world/inventory/MenuType
+            10: iload_1
+            11: invokespecial #75                 // Method net/minecraft/world/inventory/RecipeBookMenu."<init>":(Lnet/minecraft/world/inventory/MenuType;I)V
+            14: aload_0
+            15: aload_3
+            16: putfield      #77                 // Field blockEntity:Lvectorwing/farmersdelight/common/block/entity/CookingPotBlockEntity;
+            19: aload_0
+            20: aload_3
+            21: invokevirtual #83                 // Method vectorwing/farmersdelight/common/block/entity/CookingPotBlockEntity.getInventory:()Lnet/minecraftforge/items/ItemStackHandler;
+            24: putfield      #85                 // Field inventory:Lnet/minecraftforge/items/ItemStackHandler;
+            27: aload_0
+            28: aload         4
+            30: putfield      #87                 // Field cookingPotData:Lnet/minecraft/world/inventory/ContainerData;
+            33: aload_0
+            34: aload_2
+            35: getfield      #93                 // Field net/minecraft/world/entity/player/Inventory.f_35978_:Lnet/minecraft/world/entity/player/Player;
+            38: invokevirtual #99                 // Method net/minecraft/world/entity/player/Player.m_9236_:()Lnet/minecraft/world/level/Level;
+            41: putfield      #101                // Field level:Lnet/minecraft/world/level/Level;
+            44: aload_0
+            45: aload_3
+            46: invokevirtual #104                // Method vectorwing/farmersdelight/common/block/entity/CookingPotBlockEntity.m_58904_:()Lnet/minecraft/world/level/Level;
+            49: aload_3
+            50: invokevirtual #108                // Method vectorwing/farmersdelight/common/block/entity/CookingPotBlockEntity.m_58899_:()Lnet/minecraft/core/BlockPos;
+            53: invokestatic  #114                // InterfaceMethod net/minecraft/world/inventory/ContainerLevelAccess.m_39289_:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lnet/minecr
+            56: putfield      #116                // Field canInteractWithCallable:Lnet/minecraft/world/inventory/ContainerLevelAccess;
+            59: bipush        8
+            61: istore        5
+            63: bipush        18
+            65: istore        6
+            67: bipush        30
+            69: istore        7
+            71: bipush        17
+            73: istore        8
+            75: bipush        18
+            77: istore        9
+            79: iconst_0
+            80: istore        10
+            82: iload         10
+            84: iconst_2
+            85: if_icmpge     148
+            88: iconst_0
+            89: istore        11
+            91: iload         11
+            93: iconst_3
+            94: if_icmpge     142
+            97: aload_0
+            98: new           #120                // class net/minecraftforge/items/SlotItemHandler
+           101: dup
+           102: aload_0
+           103: getfield      #85                 // Field inventory:Lnet/minecraftforge/items/ItemStackHandler;
+           106: iload         10
+           108: iconst_3
+           109: imul
+           110: iload         11
+           112: iadd
+           113: iload         7
+           115: iload         11
+           117: iload         9
+           119: imul
+           120: iadd
+           121: iload         8
+           123: iload         10
+           125: iload         9
+           127: imul
+           128: iadd
+           129: invokespecial #123                // Method net/minecraftforge/items/SlotItemHandler."<init>":(Lnet/minecraftforge/items/IItemHandler;III)V
+           132: invokevirtual #127                // Method m_38897_:(Lnet/minecraft/world/inventory/Slot;)Lnet/minecraft/world/inventory/Slot;
+           135: pop
+           136: iinc          11, 1
+           139: goto          91
+           142: iinc          10, 1
+           145: goto          82
+           148: aload_0
+           149: new           #129                // class vectorwing/farmersdelight/common/block/entity/container/CookingPotMealSlot
+           152: dup
+           153: aload_0
+           154: getfield      #85                 // Field inventory:Lnet/minecraftforge/items/ItemStackHandler;
+           157: bipush        6
+           159: bipush        124
+           161: bipush        26
+           163: invokespecial #130                // Method vectorwing/farmersdelight/common/block/entity/container/CookingPotMealSlot."<init>":(Lnet/minecraftforge/items/IItemHandler;III)V
+           166: invokevirtual #127                // Method m_38897_:(Lnet/minecraft/world/inventory/Slot;)Lnet/minecraft/world/inventory/Slot;
+           169: pop
+           170: aload_0
+           171: new           #8                  // class vectorwing/farmersdelight/common/block/entity/container/CookingPotMenu$1
+           174: dup
+           175: aload_0
+           176: aload_0
+           177: getfield      #85                 // Field inventory:Lnet/minecraftforge/items/ItemStackHandler;
+           180: bipush        7
+           182: bipush        92
+           184: bipush        55
+           186: invokespecial #133                // Method vectorwing/farmersdelight/common/block/entity/container/CookingPotMenu$1."<init>":(Lvectorwing/farmersdelight/common/block/entity/container/Cook
+           189: invokevirtual #127                // Method m_38897_:(Lnet/minecraft/world/inventory/Slot;)Lnet/minecraft/world/inventory/Slot;
+           192: pop
+           193: aload_0
+           194: new           #135                // class vectorwing/farmersdelight/common/block/entity/container/CookingPotResultSlot
+           197: dup
+           198: aload_2
+           199: getfield      #93                 // Field net/minecraft/world/entity/player/Inventory.f_35978_:Lnet/minecraft/world/entity/player/Player;
+           202: aload_3
+           203: aload_0
+           204: getfield      #85                 // Field inventory:Lnet/minecraftforge/items/ItemStackHandler;
+           207: bipush        8
+           209: bipush        124
+           211: bipush        55
+           213: invokespecial #138                // Method vectorwing/farmersdelight/common/block/entity/container/CookingPotResultSlot."<init>":(Lnet/minecraft/world/entity/player/Player;Lvectorwing/far
+           216: invokevirtual #127                // Method m_38897_:(Lnet/minecraft/world/inventory/Slot;)Lnet/minecraft/world/inventory/Slot;
+           219: pop
+           220: iload         6
+           222: iconst_4
+           223: imul
+           224: bipush        12
+           226: iadd
+           227: istore        10
+           229: iconst_0
+           230: istore        11
+           232: iload         11
+           234: iconst_3
+           235: if_icmpge     300
+           238: iconst_0
+           239: istore        12
+           241: iload         12
+           243: bipush        9
+           245: if_icmpge     294
+           248: aload_0
+           249: new           #140                // class net/minecraft/world/inventory/Slot
+           252: dup
+           253: aload_2
+           254: bipush        9
+           256: iload         11
+           258: bipush        9
+           260: imul
+           261: iadd
+           262: iload         12
+           264: iadd
+           265: iload         5
+           267: iload         12
+           269: iload         9
+           271: imul
+           272: iadd
+           273: iload         10
+           275: iload         11
+           277: iload         9
+           279: imul
+           280: iadd
+           281: invokespecial #143                // Method net/minecraft/world/inventory/Slot."<init>":(Lnet/minecraft/world/Container;III)V
+           284: invokevirtual #127                // Method m_38897_:(Lnet/minecraft/world/inventory/Slot;)Lnet/minecraft/world/inventory/Slot;
+           287: pop
+           288: iinc          12, 1
+           291: goto          241
+           294: iinc          11, 1
+           297: goto          232
+           300: iconst_0
+           301: istore        11
+           303: iload         11
+           305: bipush        9
+           307: if_icmpge     342
+           310: aload_0
+           311: new           #140                // class net/minecraft/world/inventory/Slot
+           314: dup
+           315: aload_2
+           316: iload         11
+           318: iload         5
+           320: iload         11
+           322: iload         9
+           324: imul
+           325: iadd
+           326: sipush        142
+           329: invokespecial #143                // Method net/minecraft/world/inventory/Slot."<init>":(Lnet/minecraft/world/Container;III)V
+           332: invokevirtual #127                // Method m_38897_:(Lnet/minecraft/world/inventory/Slot;)Lnet/minecraft/world/inventory/Slot;
+           335: pop
+           336: iinc          11, 1
+           339: goto          303
+           342: aload_0
+           343: aload         4
+           345: invokevirtual #147                // Method m_38884_:(Lnet/minecraft/world/inventory/ContainerData;)V
+           348: return
+    
+      private static vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity getBlockEntity(net.minecraft.world.entity.player.Inventory, net.minecraft.network.FriendlyByteBuf);
+        Code:
+             0: aload_0
+             1: ldc           #157                // String playerInventory cannot be null
+             3: invokestatic  #163                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+             6: pop
+             7: aload_1
+             8: ldc           #165                // String data cannot be null
+            10: invokestatic  #163                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+            13: pop
+            14: aload_0
+            15: getfield      #93                 // Field net/minecraft/world/entity/player/Inventory.f_35978_:Lnet/minecraft/world/entity/player/Player;
+            18: invokevirtual #99                 // Method net/minecraft/world/entity/player/Player.m_9236_:()Lnet/minecraft/world/level/Level;
+            21: aload_1
+            22: invokevirtual #170                // Method net/minecraft/network/FriendlyByteBuf.m_130135_:()Lnet/minecraft/core/BlockPos;
+            25: invokevirtual #176                // Method net/minecraft/world/level/Level.m_7702_:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;
+            28: astore_2
+            29: aload_2
+            30: instanceof    #79                 // class vectorwing/farmersdelight/common/block/entity/CookingPotBlockEntity
+            33: ifeq          43
+            36: aload_2
+            37: checkcast     #79                 // class vectorwing/farmersdelight/common/block/entity/CookingPotBlockEntity
+            40: astore_3
+            41: aload_3
+            42: areturn
+            43: new           #180                // class java/lang/IllegalStateException
+            46: dup
+            47: aload_2
+            48: invokestatic  #186                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+            51: invokedynamic #198,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+            56: invokespecial #201                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+            59: athrow
+    
+      public boolean m_6875_(net.minecraft.world.entity.player.Player);
+        Code:
+             0: aload_0
+             1: getfield      #116                // Field canInteractWithCallable:Lnet/minecraft/world/inventory/ContainerLevelAccess;
+             4: aload_1
+             5: getstatic     #208                // Field vectorwing/farmersdelight/common/registry/ModBlocks.COOKING_POT:Lnet/minecraftforge/registries/RegistryObject;
+             8: invokevirtual #70                 // Method net/minecraftforge/registries/RegistryObject.get:()Ljava/lang/Object;
+            11: checkcast     #210                // class net/minecraft/world/level/block/Block
+            14: invokestatic  #214                // Method m_38889_:(Lnet/minecraft/world/inventory/ContainerLevelAccess;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/block/Block;)
+            17: ireturn
+    
+      public net.minecraft.world.item.ItemStack m_7648_(net.minecraft.world.entity.player.Player, int);
+        Code:
+             0: bipush        9
+             2: istore_3
+             3: iload_3
+             4: bipush        36
+             6: iadd
+             7: istore        4
+             9: getstatic     #223                // Field net/minecraft/world/item/ItemStack.f_41583_:Lnet/minecraft/world/item/ItemStack;
+            12: astore        5
+            14: aload_0
+            15: getfield      #227                // Field f_38839_:Lnet/minecraft/core/NonNullList;
+            18: iload_2
+            19: invokevirtual #232                // Method net/minecraft/core/NonNullList.get:(I)Ljava/lang/Object;
+            22: checkcast     #140                // class net/minecraft/world/inventory/Slot
+            25: astore        6
+            27: aload         6
+            29: invokevirtual #236                // Method net/minecraft/world/inventory/Slot.m_6657_:()Z
+            32: ifeq          208
+            35: aload         6
+            37: invokevirtual #240                // Method net/minecraft/world/inventory/Slot.m_7993_:()Lnet/minecraft/world/item/ItemStack;
+            40: astore        7
+            42: aload         7
+            44: invokevirtual #243                // Method net/minecraft/world/item/ItemStack.m_41777_:()Lnet/minecraft/world/item/ItemStack;
+            47: astore        5
+            49: iload_2
+            50: bipush        8
+            52: if_icmpne     72
+            55: aload_0
+            56: aload         7
+            58: iload_3
+            59: iload         4
+            61: iconst_1
+            62: invokevirtual #247                // Method m_38903_:(Lnet/minecraft/world/item/ItemStack;IIZ)Z
+            65: ifne          159
+            68: getstatic     #223                // Field net/minecraft/world/item/ItemStack.f_41583_:Lnet/minecraft/world/item/ItemStack;
+            71: areturn
+            72: iload_2
+            73: bipush        8
+            75: if_icmple     142
+            78: aload         7
+            80: getstatic     #251                // Field vectorwing/farmersdelight/common/tag/ModTags$Items.SERVING_CONTAINERS:Lnet/minecraft/tags/TagKey;
+            83: invokevirtual #255                // Method net/minecraft/world/item/ItemStack.m_204117_:(Lnet/minecraft/tags/TagKey;)Z
+            86: ifne          107
+            89: aload         7
+            91: aload_0
+            92: getfield      #77                 // Field blockEntity:Lvectorwing/farmersdelight/common/block/entity/CookingPotBlockEntity;
+            95: invokevirtual #258                // Method vectorwing/farmersdelight/common/block/entity/CookingPotBlockEntity.getContainer:()Lnet/minecraft/world/item/ItemStack;
+            98: invokevirtual #262                // Method net/minecraft/world/item/ItemStack.m_41720_:()Lnet/minecraft/world/item/Item;
+           101: invokevirtual #266                // Method net/minecraft/world/item/ItemStack.m_150930_:(Lnet/minecraft/world/item/Item;)Z
+           104: ifeq          125
+           107: aload_0
+           108: aload         7
+           110: bipush        7
+           112: bipush        8
+           114: iconst_0
+           115: invokevirtual #247                // Method m_38903_:(Lnet/minecraft/world/item/ItemStack;IIZ)Z
+           118: ifne          159
+           121: getstatic     #223                // Field net/minecraft/world/item/ItemStack.f_41583_:Lnet/minecraft/world/item/ItemStack;
+           124: areturn
+           125: aload_0
+           126: aload         7
+           128: iconst_0
+           129: bipush        6
+           131: iconst_0
+           132: invokevirtual #247                // Method m_38903_:(Lnet/minecraft/world/item/ItemStack;IIZ)Z
+           135: ifne          159
+           138: getstatic     #223                // Field net/minecraft/world/item/ItemStack.f_41583_:Lnet/minecraft/world/item/ItemStack;
+           141: areturn
+           142: aload_0
+           143: aload         7
+           145: iload_3
+           146: iload         4
+           148: iconst_0
+           149: invokevirtual #247                // Method m_38903_:(Lnet/minecraft/world/item/ItemStack;IIZ)Z
+           152: ifne          159
+           155: getstatic     #223                // Field net/minecraft/world/item/ItemStack.f_41583_:Lnet/minecraft/world/item/ItemStack;
+           158: areturn
+           159: aload         7
+           161: invokevirtual #269                // Method net/minecraft/world/item/ItemStack.m_41619_:()Z
+           164: ifeq          178
+           167: aload         6
+           169: getstatic     #223                // Field net/minecraft/world/item/ItemStack.f_41583_:Lnet/minecraft/world/item/ItemStack;
+           172: invokevirtual #273                // Method net/minecraft/world/inventory/Slot.m_5852_:(Lnet/minecraft/world/item/ItemStack;)V
+           175: goto          183
+           178: aload         6
+           180: invokevirtual #277                // Method net/minecraft/world/inventory/Slot.m_6654_:()V
+           183: aload         7
+           185: invokevirtual #281                // Method net/minecraft/world/item/ItemStack.m_41613_:()I
+           188: aload         5
+           190: invokevirtual #281                // Method net/minecraft/world/item/ItemStack.m_41613_:()I
+           193: if_icmpne     200
+           196: getstatic     #223                // Field net/minecraft/world/item/ItemStack.f_41583_:Lnet/minecraft/world/item/ItemStack;
+           199: areturn
+           200: aload         6
+           202: aload_1
+           203: aload         7
+           205: invokevirtual #285                // Method net/minecraft/world/inventory/Slot.m_142406_:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)V
+           208: aload         5
+           210: areturn
+    
+      public int getCookProgressionScaled();
+        Code:
+             0: aload_0
+             1: getfield      #87                 // Field cookingPotData:Lnet/minecraft/world/inventory/ContainerData;
+             4: iconst_0
+             5: invokeinterface #297,  2          // InterfaceMethod net/minecraft/world/inventory/ContainerData.m_6413_:(I)I
+            10: istore_1
+            11: aload_0
+            12: getfield      #87                 // Field cookingPotData:Lnet/minecraft/world/inventory/ContainerData;
+            15: iconst_1
+            16: invokeinterface #297,  2          // InterfaceMethod net/minecraft/world/inventory/ContainerData.m_6413_:(I)I
+            21: istore_2
+            22: iload_2
+            23: ifeq          39
+            26: iload_1
+            27: ifeq          39
+            30: iload_1
+            31: bipush        24
+            33: imul
+            34: iload_2
+            35: idiv
+            36: goto          40
+            39: iconst_0
+            40: ireturn
+    
+      public boolean isHeated();
+        Code:
+             0: aload_0
+             1: getfield      #77                 // Field blockEntity:Lvectorwing/farmersdelight/common/block/entity/CookingPotBlockEntity;
+             4: invokevirtual #302                // Method vectorwing/farmersdelight/common/block/entity/CookingPotBlockEntity.isHeated:()Z
+             7: ireturn
+    
+      public void m_5816_(net.minecraft.world.entity.player.StackedContents);
+        Code:
+             0: iconst_0
+             1: istore_2
+             2: iload_2
+             3: aload_0
+             4: getfield      #85                 // Field inventory:Lnet/minecraftforge/items/ItemStackHandler;
+             7: invokevirtual #309                // Method net/minecraftforge/items/ItemStackHandler.getSlots:()I
+            10: if_icmpge     31
+            13: aload_1
+            14: aload_0
+            15: getfield      #85                 // Field inventory:Lnet/minecraftforge/items/ItemStackHandler;
+            18: iload_2
+            19: invokevirtual #313                // Method net/minecraftforge/items/ItemStackHandler.getStackInSlot:(I)Lnet/minecraft/world/item/ItemStack;
+            22: invokevirtual #318                // Method net/minecraft/world/entity/player/StackedContents.m_36466_:(Lnet/minecraft/world/item/ItemStack;)V
+            25: iinc          2, 1
+            28: goto          2
+            31: return
+    
+      public void m_6650_();
+        Code:
+             0: iconst_0
+             1: istore_1
+             2: iload_1
+             3: bipush        6
+             5: if_icmpge     25
+             8: aload_0
+             9: getfield      #85                 // Field inventory:Lnet/minecraftforge/items/ItemStackHandler;
+            12: iload_1
+            13: getstatic     #223                // Field net/minecraft/world/item/ItemStack.f_41583_:Lnet/minecraft/world/item/ItemStack;
+            16: invokevirtual #325                // Method net/minecraftforge/items/ItemStackHandler.setStackInSlot:(ILnet/minecraft/world/item/ItemStack;)V
+            19: iinc          1, 1
+            22: goto          2
+            25: return
+    
+      public boolean m_6032_(net.minecraft.world.item.crafting.Recipe<? super net.minecraftforge.items.wrapper.RecipeWrapper>);
+        Code:
+             0: aload_1
+             1: new           #330                // class net/minecraftforge/items/wrapper/RecipeWrapper
+             4: dup
+             5: aload_0
+             6: getfield      #85                 // Field inventory:Lnet/minecraftforge/items/ItemStackHandler;
+             9: invokespecial #333                // Method net/minecraftforge/items/wrapper/RecipeWrapper."<init>":(Lnet/minecraftforge/items/IItemHandlerModifiable;)V
+            12: aload_0
+            13: getfield      #101                // Field level:Lnet/minecraft/world/level/Level;
+            16: invokeinterface #339,  3          // InterfaceMethod net/minecraft/world/item/crafting/Recipe.m_5818_:(Lnet/minecraft/world/Container;Lnet/minecraft/world/level/Level;)Z
+            21: ireturn
+    
+      public int m_6636_();
+        Code:
+             0: bipush        7
+             2: ireturn
+    
+      public int m_6635_();
+        Code:
+             0: iconst_3
+             1: ireturn
+    
+      public int m_6656_();
+        Code:
+             0: iconst_2
+             1: ireturn
+    
+      public int m_6653_();
+        Code:
+             0: bipush        7
+             2: ireturn
+    
+      public net.minecraft.world.inventory.RecipeBookType m_5867_();
+        Code:
+             0: getstatic     #354                // Field vectorwing/farmersdelight/FarmersDelight.RECIPE_TYPE_COOKING:Lnet/minecraft/world/inventory/RecipeBookType;
+             3: areturn
+    
+      public boolean m_142157_(int);
+        Code:
+             0: iload_1
+             1: aload_0
+             2: invokevirtual #358                // Method m_6635_:()I
+             5: aload_0
+             6: invokevirtual #360                // Method m_6656_:()I
+             9: imul
+            10: if_icmpge     17
+            13: iconst_1
+            14: goto          18
+            17: iconst_0
+            18: ireturn
+    
+      static {};
+        Code:
+             0: new           #363                // class net/minecraft/resources/ResourceLocation
+             3: dup
+             4: ldc_w         #365                // String farmersdelight
+             7: ldc_w         #367                // String item/empty_container_slot_bowl
+            10: invokespecial #370                // Method net/minecraft/resources/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+            13: putstatic     #372                // Field EMPTY_CONTAINER_SLOT_BOWL:Lnet/minecraft/resources/ResourceLocation;
+            16: return
+    }
+#### vectorwing/farmersdelight/common/block/entity/container/CookingPotResultSlot.class 102
+    Compiled from "CookingPotResultSlot.java"
+    public class vectorwing.farmersdelight.common.block.entity.container.CookingPotResultSlot extends net.minecraftforge.items.SlotItemHandler {
+      public final vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity cookingPot;
+    
+      private final net.minecraft.world.entity.player.Player player;
+    
+      private int removeCount;
+    
+      public vectorwing.farmersdelight.common.block.entity.container.CookingPotResultSlot(net.minecraft.world.entity.player.Player, vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity, net
+        Code:
+             0: aload_0
+             1: aload_3
+             2: iload         4
+             4: iload         5
+             6: iload         6
+             8: invokespecial #17                 // Method net/minecraftforge/items/SlotItemHandler."<init>":(Lnet/minecraftforge/items/IItemHandler;III)V
+            11: aload_0
+            12: aload_2
+            13: putfield      #19                 // Field cookingPot:Lvectorwing/farmersdelight/common/block/entity/CookingPotBlockEntity;
+            16: aload_0
+            17: aload_1
+            18: putfield      #21                 // Field player:Lnet/minecraft/world/entity/player/Player;
+            21: return
+    
+      public boolean m_5857_(net.minecraft.world.item.ItemStack);
+        Code:
+             0: iconst_0
+             1: ireturn
+    
+      public net.minecraft.world.item.ItemStack m_6201_(int);
+        Code:
+             0: aload_0
+             1: invokevirtual #40                 // Method m_6657_:()Z
+             4: ifeq          27
+             7: aload_0
+             8: dup
+             9: getfield      #42                 // Field removeCount:I
+            12: iload_1
+            13: aload_0
+            14: invokevirtual #46                 // Method m_7993_:()Lnet/minecraft/world/item/ItemStack;
+            17: invokevirtual #52                 // Method net/minecraft/world/item/ItemStack.m_41613_:()I
+            20: invokestatic  #58                 // Method java/lang/Math.min:(II)I
+            23: iadd
+            24: putfield      #42                 // Field removeCount:I
+            27: aload_0
+            28: iload_1
+            29: invokespecial #60                 // Method net/minecraftforge/items/SlotItemHandler.m_6201_:(I)Lnet/minecraft/world/item/ItemStack;
+            32: areturn
+    
+      public void m_142406_(net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack);
+        Code:
+             0: aload_0
+             1: aload_2
+             2: invokevirtual #67                 // Method m_5845_:(Lnet/minecraft/world/item/ItemStack;)V
+             5: aload_0
+             6: aload_1
+             7: aload_2
+             8: invokespecial #69                 // Method net/minecraftforge/items/SlotItemHandler.m_142406_:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)V
+            11: return
+    
+      protected void m_7169_(net.minecraft.world.item.ItemStack, int);
+        Code:
+             0: aload_0
+             1: dup
+             2: getfield      #42                 // Field removeCount:I
+             5: iload_2
+             6: iadd
+             7: putfield      #42                 // Field removeCount:I
+            10: aload_0
+            11: aload_1
+            12: invokevirtual #67                 // Method m_5845_:(Lnet/minecraft/world/item/ItemStack;)V
+            15: return
+    
+      protected void m_5845_(net.minecraft.world.item.ItemStack);
+        Code:
+             0: aload_1
+             1: aload_0
+             2: getfield      #21                 // Field player:Lnet/minecraft/world/entity/player/Player;
+             5: invokevirtual #77                 // Method net/minecraft/world/entity/player/Player.m_9236_:()Lnet/minecraft/world/level/Level;
+             8: aload_0
+             9: getfield      #21                 // Field player:Lnet/minecraft/world/entity/player/Player;
+            12: aload_0
+            13: getfield      #42                 // Field removeCount:I
+            16: invokevirtual #81                 // Method net/minecraft/world/item/ItemStack.m_41678_:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;I)V
+            19: aload_0
+            20: getfield      #21                 // Field player:Lnet/minecraft/world/entity/player/Player;
+            23: invokevirtual #77                 // Method net/minecraft/world/entity/player/Player.m_9236_:()Lnet/minecraft/world/level/Level;
+            26: getfield      #87                 // Field net/minecraft/world/level/Level.f_46443_:Z
+            29: ifne          50
+            32: aload_0
+            33: getfield      #19                 // Field cookingPot:Lvectorwing/farmersdelight/common/block/entity/CookingPotBlockEntity;
+            36: aload_0
+            37: getfield      #21                 // Field player:Lnet/minecraft/world/entity/player/Player;
+            40: aload_0
+            41: getfield      #19                 // Field cookingPot:Lvectorwing/farmersdelight/common/block/entity/CookingPotBlockEntity;
+            44: invokevirtual #93                 // Method vectorwing/farmersdelight/common/block/entity/CookingPotBlockEntity.getDroppableInventory:()Lnet/minecraft/core/NonNullList;
+            47: invokevirtual #97                 // Method vectorwing/farmersdelight/common/block/entity/CookingPotBlockEntity.m_58395_:(Lnet/minecraft/world/entity/player/Player;Ljava/util/List;)V
+            50: aload_0
+            51: iconst_0
+            52: putfield      #42                 // Field removeCount:I
+            55: return
+    }
+## vectorwing/farmersdelight/common/block/CookingPotBlock.class
+    public net.minecraft.world.InteractionResult m_6227_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.Block
+        143: invokevirtual #183                // Method net/minecraft/world/entity/player/Inventory.m_36054_:(Lnet/minecraft/world/item/ItemStack;)Z
+    public net.minecraft.world.InteractionResult m_6227_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.Block
+        154: invokevirtual #187                // Method net/minecraft/world/entity/player/Player.m_36176_:(Lnet/minecraft/world/item/ItemStack;Z)Lnet/minecraft/world/entity/item/ItemEntity;
+## vectorwing/farmersdelight/common/block/CuttingBoardBlock.class
+    public net.minecraft.world.InteractionResult m_6227_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.Block
+        85: invokevirtual #122                // Method net/minecraft/world/entity/player/Inventory.m_36054_:(Lnet/minecraft/world/item/ItemStack;)Z
+## vectorwing/farmersdelight/common/block/FeastBlock.class
+    protected net.minecraft.world.InteractionResult takeServing(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.
+        163: invokevirtual #238                // Method net/minecraft/world/entity/player/Inventory.m_36054_:(Lnet/minecraft/world/item/ItemStack;)Z
+    protected net.minecraft.world.InteractionResult takeServing(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.
+        174: invokevirtual #242                // Method net/minecraft/world/entity/player/Player.m_36176_:(Lnet/minecraft/world/item/ItemStack;Z)Lnet/minecraft/world/entity/item/ItemEntity;
+## vectorwing/farmersdelight/common/block/MushroomColonyBlock.class
+    public net.minecraft.world.InteractionResult m_6227_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.Block
+        94: invokestatic  #142                // Method m_49840_:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/item/ItemStack;)V
+## vectorwing/farmersdelight/common/block/RopeBlock.class
+    public net.minecraft.world.InteractionResult m_6227_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.Block
+        74: invokevirtual #143                // Method net/minecraft/world/entity/player/Inventory.m_36054_:(Lnet/minecraft/world/item/ItemStack;)Z
+## vectorwing/farmersdelight/common/block/TomatoBlock.class
+    public net.minecraft.world.InteractionResult m_6227_(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.Block
+        96: invokestatic  #155                // Method m_49840_:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/item/ItemStack;)V
+## vectorwing/farmersdelight/common/block/WildRiceBlock.class
+    public void m_214148_(net.minecraft.server.level.ServerLevel, net.minecraft.util.RandomSource, net.minecraft.core.BlockPos, net.minecraft.world.level.block.stat
+        10: invokestatic  #313                // Method m_49840_:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/item/ItemStack;)V
+## vectorwing/farmersdelight/common/item/ConsumableItem.class
+    public net.minecraft.world.item.ItemStack m_5922_(net.minecraft.world.item.ItemStack, net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity);
+        151: invokevirtual #111                // Method net/minecraft/world/entity/player/Inventory.m_36054_:(Lnet/minecraft/world/item/ItemStack;)Z
+    public net.minecraft.world.item.ItemStack m_5922_(net.minecraft.world.item.ItemStack, net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity);
+        162: invokevirtual #115                // Method net/minecraft/world/entity/player/Player.m_36176_:(Lnet/minecraft/world/item/ItemStack;Z)Lnet/minecraft/world/entity/item/ItemEntity;
+## vectorwing/farmersdelight/common/item/DogFoodItem$DogFoodEvent.class
+    public static void onDogFoodApplied(net.minecraftforge.event.entity.player.PlayerInteractEvent$EntityInteract);
+        288: invokevirtual #217                // Method net/minecraft/world/entity/player/Player.m_36356_:(Lnet/minecraft/world/item/ItemStack;)Z
+## vectorwing/farmersdelight/common/item/SkilletItem.class
+    private static void lambda$finishUsingItem$1(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack, net.
+        27: invokevirtual #739                // Method net/minecraft/world/entity/player/Inventory.m_36054_:(Lnet/minecraft/world/item/ItemStack;)Z
+    private static void lambda$finishUsingItem$1(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack, net.
+        37: invokevirtual #743                // Method net/minecraft/world/entity/player/Player.m_36176_:(Lnet/minecraft/world/item/ItemStack;Z)Lnet/minecraft/world/entity/item/ItemEntity;
+
+Irons jar packcache/irons_spellbooks-1.20.1-3.16.4.jar
+    Compiled from "MobEffectRegistry.java"
+    public class io.redspace.ironsspellbooks.registries.MobEffectRegistry {
+      public static final net.minecraftforge.registries.DeferredRegister<net.minecraft.world.effect.MobEffect> MOB_EFFECT_DEFERRED_REGISTER;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> ANGEL_WINGS;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> EVASION;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> HEARTSTOP;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> ABYSSAL_SHROUD;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> ASCENSION;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> CHARGED;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> TRUE_INVISIBILITY;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> FORTIFY;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> REND;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> SPIDER_ASPECT;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> BLIGHT;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> GUIDING_BOLT;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> AIRBORNE;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> VIGOR;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> INSTANT_MANA;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> OAKSKIN;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> PLANAR_SIGHT;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> ANTIGRAVITY;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> HASTENED;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> SLOWED;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> CHILLED;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> BURNING_DASH;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> VOLT_STRIKE;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> GLUTTONY;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> ECHOING_STRIKES;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> THUNDERSTORM;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> FROSTBITTEN_STRIKES;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> IMMOLATE;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> FALL_DAMAGE_IMMUNITY;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> SOUL_BURN;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> SACRIFICIAL_MARK;
+      public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.effect.MobEffect> TRIAL_OMEN;
+      public io.redspace.ironsspellbooks.registries.MobEffectRegistry();
+      public static void register(net.minecraftforge.eventbus.api.IEventBus);
+      private static net.minecraft.world.effect.MobEffect lambda$static$29();
+      private static net.minecraft.world.effect.MobEffect lambda$static$28();
+      private static net.minecraft.world.effect.MobEffect lambda$static$27();
+      private static net.minecraft.world.effect.MobEffect lambda$static$26();
+      private static net.minecraft.world.effect.MobEffect lambda$static$25();
+      private static net.minecraft.world.effect.MobEffect lambda$static$24();
+      private static net.minecraft.world.effect.MobEffect lambda$static$23();
+      private static net.minecraft.world.effect.MobEffect lambda$static$22();
+      private static net.minecraft.world.effect.MobEffect lambda$static$21();
+      private static net.minecraft.world.effect.MobEffect lambda$static$20();
+      private static net.minecraft.world.effect.MobEffect lambda$static$19();
+      private static net.minecraft.world.effect.MobEffect lambda$static$18();
+      private static net.minecraft.world.effect.MobEffect lambda$static$17();
+      private static net.minecraft.world.effect.MobEffect lambda$static$16();
+      private static net.minecraft.world.effect.MobEffect lambda$static$15();
+      private static net.minecraft.world.effect.MobEffect lambda$static$14();
+      private static net.minecraft.world.effect.MobEffect lambda$static$13();
+      private static net.minecraft.world.effect.MobEffect lambda$static$12();
+      private static net.minecraft.world.effect.MobEffect lambda$static$11();
+      private static net.minecraft.world.effect.MobEffect lambda$static$10();
+      private static net.minecraft.world.effect.MobEffect lambda$static$9();
+      private static net.minecraft.world.effect.MobEffect lambda$static$8();
+      private static net.minecraft.world.effect.MobEffect lambda$static$7();
+      private static net.minecraft.world.effect.MobEffect lambda$static$6();
+      private static net.minecraft.world.effect.MobEffect lambda$static$5();
+      private static net.minecraft.world.effect.MobEffect lambda$static$4();
+      private static net.minecraft.world.effect.MobEffect lambda$static$3();
+      private static net.minecraft.world.effect.MobEffect lambda$static$2();
+      private static net.minecraft.world.effect.MobEffect lambda$static$1();
+      private static net.minecraft.world.effect.MobEffect lambda$static$0();
+      static {};
+    }
+    item.irons_spellbooks.mana_upgrade_orb = Mana Upgrade Orb
+    item.irons_spellbooks.mana_ring = Ring of Mana
+    item.minecraft.potion.effect.mana = Potion of Mana
+    item.minecraft.splash_potion.effect.mana = Splash Potion of Mana
+    item.minecraft.lingering_potion.effect.mana = Lingering Potion of Mana
+    item.minecraft.tipped_arrow.effect.mana = Arrow of Mana
+    effect.irons_spellbooks.instant_mana = Instant Mana
+    effect.irons_spellbooks.instant_mana.description = Restores 25 mana + 5% of your max mana per level

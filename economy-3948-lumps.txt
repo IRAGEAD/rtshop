@@ -1,0 +1,235 @@
+######## recipe spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/advancements/recipes/charcoal.json | charcoal_lump,coal_lump
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "spelunkery:charcoal_lump"
+    ]
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:charcoal"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ]
+}
+
+######## recipe spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/advancements/recipes/charcoal_lump.json | charcoal_lump,coal_lump
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "spelunkery:charcoal_from_lump"
+    ]
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "spelunkery:charcoal_lump"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ]
+}
+
+######## recipe spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/advancements/recipes/coal.json | coal_lump
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "spelunkery:coal_lump"
+    ]
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:coal"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ]
+}
+
+######## recipe spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/advancements/recipes/coal_lump.json | coal_lump
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "spelunkery:coal_from_lump"
+    ]
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "spelunkery:coal_lump"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ]
+}
+
+######## recipe spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/charcoal_from_lump.json | charcoal_lump,coal_lump
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "spelunkery:charcoal_lump"
+    },
+    {
+      "item": "spelunkery:charcoal_lump"
+    },
+    {
+      "item": "spelunkery:charcoal_lump"
+    },
+    {
+      "item": "spelunkery:charcoal_lump"
+    },
+    {
+      "item": "spelunkery:charcoal_lump"
+    },
+    {
+      "item": "spelunkery:charcoal_lump"
+    },
+    {
+      "item": "spelunkery:charcoal_lump"
+    },
+    {
+      "item": "spelunkery:charcoal_lump"
+    }
+  ],
+  "result": {
+    "item": "minecraft:charcoal"
+  }
+}
+
+######## recipe spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/charcoal_lump.json | charcoal_lump,coal_lump
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:charcoal"
+    }
+  ],
+  "result": {
+    "item": "spelunkery:charcoal_lump",
+    "count": 8
+  }
+}
+
+######## recipe spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/charcoal_lump_from_blasting_food.json | charcoal_lump,coal_lump
+{
+  "type": "minecraft:blasting",
+  "group": "charcoal",
+  "ingredient": {
+    "tag": "spelunkery:blastable_foods"
+  },
+  "result": "spelunkery:charcoal_lump",
+  "experience": 0.35,
+  "cookingtime": 100
+}
+
+######## recipe spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/charcoal_lump_from_smelting_food.json | charcoal_lump,coal_lump
+{
+  "type": "minecraft:smelting",
+  "group": "charcoal",
+  "ingredient": {
+    "tag": "spelunkery:smeltable_foods"
+  },
+  "result": "spelunkery:charcoal_lump",
+  "experience": 0.35,
+  "cookingtime": 100
+}
+
+######## recipe spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/coal_from_lump.json | coal_lump
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "spelunkery:coal_lump"
+    },
+    {
+      "item": "spelunkery:coal_lump"
+    },
+    {
+      "item": "spelunkery:coal_lump"
+    },
+    {
+      "item": "spelunkery:coal_lump"
+    },
+    {
+      "item": "spelunkery:coal_lump"
+    },
+    {
+      "item": "spelunkery:coal_lump"
+    },
+    {
+      "item": "spelunkery:coal_lump"
+    },
+    {
+      "item": "spelunkery:coal_lump"
+    }
+  ],
+  "result": {
+    "item": "minecraft:coal"
+  }
+}
+
+######## recipe spelunkery-1.20.1-0.3.16-forge.jar | data/spelunkery/recipes/coal_lump.json | coal_lump
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:coal"
+    }
+  ],
+  "result": {
+    "item": "spelunkery:coal_lump",
+    "count": 8
+  }
+}

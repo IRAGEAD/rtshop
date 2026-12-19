@@ -1,0 +1,2002 @@
+######## packcache/archers-forge-3.1.4+1.20.1.jar
+assets/archers/models/item/spell_book/
+assets/archers/models/item/spell_book/archer.json
+assets/archers/textures/item/archer_spell_book.png
+data/archers/tags/spell/spell_book/
+data/archers/tags/spell/spell_book/archer.json
+data/rpg_series/advancements/spell_cast_archer_book.json
+net/archers/content/ArcherSpells$Book.class
+==== assets/archers/lang/en_us.json (book / binding lines)
+  "advancements.rpg_series.spell_cast_archer_book.description": "Use a skill from the Archery Manual",
+  "advancements.rpg_series.spell_cast_archer_book.title": "Archery Training",
+  "item.archers.spell_book/archer": "Archery Manual",
+  "item.archers.spell_book/archer.spell_binding.description": "Spell Book of Archers, using ranged weapons and archery skills to defeat enemies from afar\n- Strengths: Dealing high damage at range and maintaining mobility\n- Weaknesses: Heavily armored enemies\n- Equipment: Moderately armored",
+---- data/archers/tags/spell/spell_book/archer.json
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "archers:power_shot",
+      "required": false
+    },
+    {
+      "id": "archers:entangling_roots",
+      "required": false
+    },
+    {
+      "id": "archers:barrage",
+      "required": false
+    },
+    {
+      "id": "archers:rain_of_arrows",
+      "required": false
+    },
+    {
+      "id": "archers:magic_arrow",
+      "required": false
+    },
+    {
+      "id": "archers:spirit_wolf",
+      "required": false
+    }
+  ]
+}
+---- data/rpg_series/advancements/spell_cast_archer_book.json
+{
+  "parent": "rpg_series:spell_novice_archer",
+  "criteria": {
+    "cast": {
+      "conditions": {
+        "spell": "#archers:spell_book/archer"
+      },
+      "trigger": "spell_engine:spell_cast"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.rpg_series.spell_cast_archer_book.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"archers:item/spell_book/archer\"}}"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.rpg_series.spell_cast_archer_book.title"
+    }
+  },
+  "requirements": [
+    [
+      "cast"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/path_choose_archer.json
+{
+  "parent": "rpg_series:classes",
+  "criteria": {
+    "book": {
+      "conditions": {
+        "spell_pool": "archers:spell_book/archer"
+      },
+      "trigger": "spell_engine:spell_book_creation"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.path_choose_archer.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"archers:item/spell_book/archer\"}}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.path_choose_archer.title"
+    }
+  },
+  "requirements": [
+    [
+      "book"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_cast_archer_book.json
+{
+  "parent": "rpg_series:spell_novice_archer",
+  "criteria": {
+    "cast": {
+      "conditions": {
+        "spell": "#archers:spell_book/archer"
+      },
+      "trigger": "spell_engine:spell_cast"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.rpg_series.spell_cast_archer_book.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"archers:item/spell_book/archer\"}}"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.rpg_series.spell_cast_archer_book.title"
+    }
+  },
+  "requirements": [
+    [
+      "cast"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_master_archer.json
+{
+  "parent": "rpg_series:spell_novice_archer",
+  "criteria": {
+    "cast": {
+      "conditions": {
+        "complete": true,
+        "spell_pool": "archers:spell_book/archer"
+      },
+      "trigger": "spell_engine:spell_binding"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.spell_master_archer.description"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+      "item": "archers:royal_longbow",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.spell_master_archer.title"
+    }
+  },
+  "requirements": [
+    [
+      "cast"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_novice_archer.json
+{
+  "parent": "rpg_series:path_choose_archer",
+  "criteria": {
+    "bind": {
+      "conditions": {
+        "complete": false,
+        "spell_pool": "archers:spell_book/archer"
+      },
+      "trigger": "spell_engine:spell_binding"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.spell_novice_archer.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "archers:composite_longbow",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.spell_novice_archer.title"
+    }
+  },
+  "requirements": [
+    [
+      "bind"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+######## packcache/paladins-forge-3.1.3+1.20.1.jar
+assets/paladins/models/item/spell_book/
+assets/paladins/models/item/spell_book/paladin.json
+assets/paladins/models/item/spell_book/priest.json
+assets/paladins/textures/item/paladin_spell_book.png
+assets/paladins/textures/item/priest_spell_book.png
+data/paladins/tags/spell/spell_book/
+data/paladins/tags/spell/spell_book/paladin.json
+data/paladins/tags/spell/spell_book/priest.json
+data/rpg_series/advancements/spell_cast_paladin_book.json
+data/rpg_series/advancements/spell_cast_priest_book.json
+net/paladins/content/PaladinSpells$Book.class
+net/paladins/item/PaladinBooks.class
+==== assets/paladins/lang/en_us.json (book / binding lines)
+  "advancements.rpg_series.path_choose_priest.description": "Create a Holy Book",
+  "advancements.rpg_series.spell_cast_paladin_book.description": "Cast a spell from the Paladin Libram",
+  "advancements.rpg_series.spell_cast_paladin_book.title": "Paladin Training",
+  "advancements.rpg_series.spell_cast_priest_book.description": "Cast a spell from the Holy Book",
+  "advancements.rpg_series.spell_cast_priest_book.title": "Holy Empowerment",
+  "item.paladins.spell_book/paladin": "Paladin Libram",
+  "item.paladins.spell_book/paladin.spell_binding.description": "Spell Book of Paladins, using weapons and spells to attack enemies and support allies\n- Strengths: Versatile in battle, able to heal, strike, and defend\n- Weaknesses: Limited ranged attacks and mobility\n- Equipment: Heavily armored",
+  "item.paladins.spell_book/priest": "Holy Book",
+  "item.paladins.spell_book/priest.spell_binding.description": "Spell Book of Priests, using holy magic to heal allies and damage enemies\n- Strengths: Supporting and healing allies, destroying undead\n- Weaknesses: Low damage and poor physical defense\n- Equipment: Lightly armored",
+---- data/paladins/tags/spell/spell_book/paladin.json
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "paladins:flash_heal",
+      "required": false
+    },
+    {
+      "id": "paladins:blessed_strikes",
+      "required": false
+    },
+    {
+      "id": "paladins:divine_protection",
+      "required": false
+    },
+    {
+      "id": "paladins:judgement",
+      "required": false
+    },
+    {
+      "id": "paladins:battle_banner",
+      "required": false
+    },
+    {
+      "id": "paladins:immolation",
+      "required": false
+    }
+  ]
+}
+---- data/paladins/tags/spell/spell_book/priest.json
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "paladins:holy_beam",
+      "required": false
+    },
+    {
+      "id": "paladins:circle_of_healing",
+      "required": false
+    },
+    {
+      "id": "paladins:barrier",
+      "required": false
+    },
+    {
+      "id": "paladins:lightwell",
+      "required": false
+    },
+    {
+      "id": "paladins:levitate",
+      "required": false
+    },
+    {
+      "id": "paladins:penance",
+      "required": false
+    }
+  ]
+}
+---- data/rpg_series/advancements/spell_cast_paladin_book.json
+{
+  "parent": "rpg_series:spell_novice_paladin",
+  "criteria": {
+    "cast": {
+      "conditions": {
+        "spell": "#paladins:spell_book/paladin"
+      },
+      "trigger": "spell_engine:spell_cast"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.rpg_series.spell_cast_paladin_book.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"paladins:item/spell_book/paladin\"}}"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.rpg_series.spell_cast_paladin_book.title"
+    }
+  },
+  "requirements": [
+    [
+      "cast"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- data/rpg_series/advancements/spell_cast_priest_book.json
+{
+  "parent": "rpg_series:spell_novice_priest",
+  "criteria": {
+    "cast": {
+      "conditions": {
+        "spell": "#paladins:spell_book/priest"
+      },
+      "trigger": "spell_engine:spell_cast"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.rpg_series.spell_cast_priest_book.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"paladins:item/spell_book/priest\"}}"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.rpg_series.spell_cast_priest_book.title"
+    }
+  },
+  "requirements": [
+    [
+      "cast"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/path_choose_paladin.json
+{
+  "parent": "rpg_series:classes",
+  "criteria": {
+    "book": {
+      "conditions": {
+        "spell_pool": "paladins:spell_book/paladin"
+      },
+      "trigger": "spell_engine:spell_book_creation"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.path_choose_paladin.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"paladins:item/spell_book/paladin\"}}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.path_choose_paladin.title"
+    }
+  },
+  "requirements": [
+    [
+      "book"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/path_choose_priest.json
+{
+  "parent": "rpg_series:classes",
+  "criteria": {
+    "book": {
+      "conditions": {
+        "spell_pool": "paladins:spell_book/priest"
+      },
+      "trigger": "spell_engine:spell_book_creation"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.path_choose_priest.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"paladins:item/spell_book/priest\"}}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.path_choose_priest.title"
+    }
+  },
+  "requirements": [
+    [
+      "book"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_cast_paladin_book.json
+{
+  "parent": "rpg_series:spell_novice_paladin",
+  "criteria": {
+    "cast": {
+      "conditions": {
+        "spell": "#paladins:spell_book/paladin"
+      },
+      "trigger": "spell_engine:spell_cast"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.rpg_series.spell_cast_paladin_book.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"paladins:item/spell_book/paladin\"}}"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.rpg_series.spell_cast_paladin_book.title"
+    }
+  },
+  "requirements": [
+    [
+      "cast"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_cast_priest_book.json
+{
+  "parent": "rpg_series:spell_novice_priest",
+  "criteria": {
+    "cast": {
+      "conditions": {
+        "spell": "#paladins:spell_book/priest"
+      },
+      "trigger": "spell_engine:spell_cast"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.rpg_series.spell_cast_priest_book.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"paladins:item/spell_book/priest\"}}"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.rpg_series.spell_cast_priest_book.title"
+    }
+  },
+  "requirements": [
+    [
+      "cast"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_master_paladin.json
+{
+  "parent": "rpg_series:spell_novice_paladin",
+  "criteria": {
+    "cast": {
+      "conditions": {
+        "complete": true,
+        "spell_pool": "paladins:spell_book/paladin"
+      },
+      "trigger": "spell_engine:spell_binding"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.spell_master_paladin.description"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+      "item": "paladins:golden_great_hammer",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.spell_master_paladin.title"
+    }
+  },
+  "requirements": [
+    [
+      "cast"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_master_priest.json
+{
+  "parent": "rpg_series:spell_novice_priest",
+  "criteria": {
+    "cast": {
+      "conditions": {
+        "complete": true,
+        "spell_pool": "paladins:spell_book/priest"
+      },
+      "trigger": "spell_engine:spell_binding"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.spell_master_priest.description"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+      "item": "paladins:holy_staff",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.spell_master_priest.title"
+    }
+  },
+  "requirements": [
+    [
+      "cast"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_novice_paladin.json
+{
+  "parent": "rpg_series:path_choose_paladin",
+  "criteria": {
+    "bind": {
+      "conditions": {
+        "complete": false,
+        "spell_pool": "paladins:spell_book/paladin"
+      },
+      "trigger": "spell_engine:spell_binding"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.spell_novice_paladin.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "paladins:iron_mace",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.spell_novice_paladin.title"
+    }
+  },
+  "requirements": [
+    [
+      "bind"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_novice_priest.json
+{
+  "parent": "rpg_series:path_choose_priest",
+  "criteria": {
+    "bind": {
+      "conditions": {
+        "complete": false,
+        "spell_pool": "paladins:spell_book/priest"
+      },
+      "trigger": "spell_engine:spell_binding"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.spell_novice_priest.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "paladins:holy_wand",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.spell_novice_priest.title"
+    }
+  },
+  "requirements": [
+    [
+      "bind"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+######## packcache/rogues-forge-3.1.3+1.20.1.jar
+assets/rogues/models/item/spell_book/
+assets/rogues/models/item/spell_book/rogue.json
+assets/rogues/models/item/spell_book/warrior.json
+assets/rogues/textures/item/rogue_spell_book.png
+assets/rogues/textures/item/warrior_spell_book.png
+data/rogues/tags/spell/spell_book/
+data/rogues/tags/spell/spell_book/rogue.json
+data/rogues/tags/spell/spell_book/warrior.json
+data/rpg_series/advancements/spell_cast_rogue_book.json
+data/rpg_series/advancements/spell_cast_warrior_book.json
+net/rogues/util/RogueSpells$Book.class
+==== assets/rogues/lang/en_us.json (book / binding lines)
+  "advancements.rpg_series.path_choose_rogue.description": "Create a Rogue Handbook",
+  "advancements.rpg_series.spell_cast_rogue_book.description": "Use a skill from the Rogue Handbook",
+  "advancements.rpg_series.spell_cast_rogue_book.title": "Rogue Training",
+  "advancements.rpg_series.spell_cast_warrior_book.description": "Use a skill from the Warrior's Codex",
+  "advancements.rpg_series.spell_cast_warrior_book.title": "Warrior Training",
+  "item.rogues.spell_book/rogue": "Rogue Handbook",
+  "item.rogues.spell_book/rogue.spell_binding.description": "Spell Book of Rogues, using quick weapons and skills to strike enemies from the shadows\n- Strengths: High mobility and melee attack damage\n- Weaknesses: Mediocre defense and limited ranged attacks\n- Equipment: Moderately armored",
+  "item.rogues.spell_book/warrior": "Warriors' Codex",
+  "item.rogues.spell_book/warrior.spell_binding.description": "Spell Book of Warriors, using heavy weapons and skills to dominate close combat\n- Strengths: Strong melee attacks with good mobility\n- Weaknesses: Limited ranged attacks and supportive skills\n- Equipment: Heavily armored",
+---- data/rogues/tags/spell/spell_book/rogue.json
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "rogues:slice_and_dice",
+      "required": false
+    },
+    {
+      "id": "rogues:shock_powder",
+      "required": false
+    },
+    {
+      "id": "rogues:shadow_step",
+      "required": false
+    },
+    {
+      "id": "rogues:vanish",
+      "required": false
+    },
+    {
+      "id": "rogues:bear_trap",
+      "required": false
+    },
+    {
+      "id": "rogues:mutilate",
+      "required": false
+    }
+  ]
+}
+---- data/rogues/tags/spell/spell_book/warrior.json
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "rogues:throw",
+      "required": false
+    },
+    {
+      "id": "rogues:throw_net",
+      "required": false
+    },
+    {
+      "id": "rogues:charge",
+      "required": false
+    },
+    {
+      "id": "rogues:shout",
+      "required": false
+    },
+    {
+      "id": "rogues:last_stand",
+      "required": false
+    },
+    {
+      "id": "rogues:mortal_strike",
+      "required": false
+    }
+  ]
+}
+---- data/rpg_series/advancements/spell_cast_rogue_book.json
+{
+  "parent": "rpg_series:spell_novice_rogue",
+  "criteria": {
+    "cast": {
+      "conditions": {
+        "spell": "#rogues:spell_book/rogue"
+      },
+      "trigger": "spell_engine:spell_cast"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.rpg_series.spell_cast_rogue_book.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"rogues:item/spell_book/rogue\"}}"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.rpg_series.spell_cast_rogue_book.title"
+    }
+  },
+  "requirements": [
+    [
+      "cast"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- data/rpg_series/advancements/spell_cast_warrior_book.json
+{
+  "parent": "rpg_series:spell_novice_warrior",
+  "criteria": {
+    "cast": {
+      "conditions": {
+        "spell": "#rogues:spell_book/warrior"
+      },
+      "trigger": "spell_engine:spell_cast"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.rpg_series.spell_cast_warrior_book.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"rogues:item/spell_book/warrior\"}}"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.rpg_series.spell_cast_warrior_book.title"
+    }
+  },
+  "requirements": [
+    [
+      "cast"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/path_choose_rogue.json
+{
+  "parent": "rpg_series:classes",
+  "criteria": {
+    "book": {
+      "conditions": {
+        "spell_pool": "rogues:spell_book/rogue"
+      },
+      "trigger": "spell_engine:spell_book_creation"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.path_choose_rogue.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"rogues:item/spell_book/rogue\"}}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.path_choose_rogue.title"
+    }
+  },
+  "requirements": [
+    [
+      "book"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/path_choose_warrior.json
+{
+  "parent": "rpg_series:classes",
+  "criteria": {
+    "book": {
+      "conditions": {
+        "spell_pool": "rogues:spell_book/warrior"
+      },
+      "trigger": "spell_engine:spell_book_creation"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.path_choose_warrior.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"rogues:item/spell_book/warrior\"}}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.path_choose_warrior.title"
+    }
+  },
+  "requirements": [
+    [
+      "book"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_cast_rogue_book.json
+{
+  "parent": "rpg_series:spell_novice_rogue",
+  "criteria": {
+    "cast": {
+      "conditions": {
+        "spell": "#rogues:spell_book/rogue"
+      },
+      "trigger": "spell_engine:spell_cast"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.rpg_series.spell_cast_rogue_book.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"rogues:item/spell_book/rogue\"}}"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.rpg_series.spell_cast_rogue_book.title"
+    }
+  },
+  "requirements": [
+    [
+      "cast"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_cast_warrior_book.json
+{
+  "parent": "rpg_series:spell_novice_warrior",
+  "criteria": {
+    "cast": {
+      "conditions": {
+        "spell": "#rogues:spell_book/warrior"
+      },
+      "trigger": "spell_engine:spell_cast"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.rpg_series.spell_cast_warrior_book.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"rogues:item/spell_book/warrior\"}}"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.rpg_series.spell_cast_warrior_book.title"
+    }
+  },
+  "requirements": [
+    [
+      "cast"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_master_rogue.json
+{
+  "parent": "rpg_series:spell_novice_rogue",
+  "criteria": {
+    "bind": {
+      "conditions": {
+        "complete": true,
+        "spell_pool": "rogues:spell_book/rogue"
+      },
+      "trigger": "spell_engine:spell_binding"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.spell_master_rogue.description"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+      "item": "rogues:diamond_sickle",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.spell_master_rogue.title"
+    }
+  },
+  "requirements": [
+    [
+      "bind"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_master_warrior.json
+{
+  "parent": "rpg_series:spell_novice_warrior",
+  "criteria": {
+    "bind": {
+      "conditions": {
+        "complete": true,
+        "spell_pool": "rogues:spell_book/warrior"
+      },
+      "trigger": "spell_engine:spell_binding"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.spell_master_warrior.description"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+      "item": "rogues:netherite_double_axe",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.spell_master_warrior.title"
+    }
+  },
+  "requirements": [
+    [
+      "bind"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_novice_rogue.json
+{
+  "parent": "rpg_series:path_choose_rogue",
+  "criteria": {
+    "bind": {
+      "conditions": {
+        "complete": false,
+        "spell_pool": "rogues:spell_book/rogue"
+      },
+      "trigger": "spell_engine:spell_binding"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.spell_novice_rogue.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "rogues:iron_dagger",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.spell_novice_rogue.title"
+    }
+  },
+  "requirements": [
+    [
+      "bind"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_novice_warrior.json
+{
+  "parent": "rpg_series:path_choose_warrior",
+  "criteria": {
+    "bind": {
+      "conditions": {
+        "complete": false,
+        "spell_pool": "rogues:spell_book/warrior"
+      },
+      "trigger": "spell_engine:spell_binding"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.spell_novice_warrior.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "rogues:stone_double_axe",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.spell_novice_warrior.title"
+    }
+  },
+  "requirements": [
+    [
+      "bind"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+######## packcache/spell_engine-forge-1.10.10+1.20.1.jar
+assets/spell_engine/blockstates/spell_binding.json
+assets/spell_engine/models/block/spell_binding.json
+assets/spell_engine/models/item/spell_binding.json
+assets/spell_engine/models/item/spell_book.json
+assets/spell_engine/sounds/spellbook_equip.ogg
+assets/spell_engine/textures/block/spell_binding_table_bottom.png
+assets/spell_engine/textures/block/spell_binding_table_side.png
+assets/spell_engine/textures/block/spell_binding_table_top.png
+assets/spell_engine/textures/entity/spell_binding_book.png
+assets/spell_engine/textures/gui/slot/spell_book.png
+assets/spell_engine/textures/gui/spell_binding.png
+assets/spell_engine/textures/gui/trinket_slot/spell_book.png
+assets/spell_engine/textures/item/placeholder/spell_book.png
+assets/spell_engine/textures/item/spell_book.png
+assets/spell_engine/textures/slot/spell_book.png
+data/curios/tags/items/spell_book.json
+data/minecraft/tags/items/bookshelf_books.json
+data/spell_engine/curios/slots/spell_book.json
+data/spell_engine/loot_tables/blocks/spell_binding.json
+data/spell_engine/recipes/spell_binding_table.json
+data/spell_engine/tags/items/spell_book_mergeable.json
+data/spell_engine/tags/items/spell_books.json
+net/spell_engine/api/spell/event/SpellBindingEvents$SpellBound$Args.class
+net/spell_engine/api/spell/event/SpellBindingEvents$SpellBound.class
+net/spell_engine/api/spell/event/SpellBindingEvents.class
+net/spell_engine/client/gui/HudRenderHelper$SpellHotBarWidget$KeyBindingViewModel.class
+net/spell_engine/client/input/GuiKeyBinding.class
+net/spell_engine/client/input/Keybindings$Wrapped.class
+net/spell_engine/client/input/Keybindings.class
+net/spell_engine/client/input/WrappedKeybinding$Category.class
+net/spell_engine/client/input/WrappedKeybinding$Unwrapped.class
+net/spell_engine/client/input/WrappedKeybinding$VanillaAlternative.class
+net/spell_engine/client/input/WrappedKeybinding.class
+net/spell_engine/client/render/SpellBindingBlockEntityRenderer.class
+net/spell_engine/compat/SlotModCompat$SpellBookArgs.class
+net/spell_engine/compat/emi/SpellBindingEmiRecipe.class
+net/spell_engine/compat/emi/SpellBookCreationEmiRecipe.class
+net/spell_engine/forge/compat/curios/SpellBookCurioItem.class
+net/spell_engine/item/UniversalSpellBookItem.class
+net/spell_engine/mixin/client/control/KeybindingAccessor.class
+net/spell_engine/spellbinding/
+net/spell_engine/spellbinding/SpellBindRandomlyLootFunction$Serializer.class
+net/spell_engine/spellbinding/SpellBindRandomlyLootFunction.class
+net/spell_engine/spellbinding/SpellBinding$Mode.class
+net/spell_engine/spellbinding/SpellBinding$Offer.class
+net/spell_engine/spellbinding/SpellBinding$OfferResult.class
+net/spell_engine/spellbinding/SpellBinding$State$ApplyState.class
+net/spell_engine/spellbinding/SpellBinding$State$Requirements.class
+net/spell_engine/spellbinding/SpellBinding$State.class
+net/spell_engine/spellbinding/SpellBinding.class
+net/spell_engine/spellbinding/SpellBindingBlock.class
+net/spell_engine/spellbinding/SpellBindingBlockEntity.class
+net/spell_engine/spellbinding/SpellBindingCriteria$Condition.class
+net/spell_engine/spellbinding/SpellBindingCriteria.class
+net/spell_engine/spellbinding/SpellBindingScreen$1.class
+net/spell_engine/spellbinding/SpellBindingScreen$SpellData.class
+net/spell_engine/spellbinding/SpellBindingScreen$SubTexture.class
+net/spell_engine/spellbinding/SpellBindingScreen$UnbindDialog.class
+net/spell_engine/spellbinding/SpellBindingScreen.class
+net/spell_engine/spellbinding/SpellBindingScreenHandler$1.class
+net/spell_engine/spellbinding/SpellBindingScreenHandler$2.class
+net/spell_engine/spellbinding/SpellBindingScreenHandler$3.class
+net/spell_engine/spellbinding/SpellBindingScreenHandler$4.class
+net/spell_engine/spellbinding/SpellBindingScreenHandler.class
+net/spell_engine/spellbinding/SpellBindingWidgets$SpellBookViewModel.class
+net/spell_engine/spellbinding/SpellBindingWidgets$SpellIconViewModel.class
+net/spell_engine/spellbinding/SpellBindingWidgets$SpellViewModel.class
+net/spell_engine/spellbinding/SpellBindingWidgets$TierRowViewModel.class
+net/spell_engine/spellbinding/SpellBindingWidgets.class
+net/spell_engine/spellbinding/SpellBookCreationCriteria$Condition.class
+net/spell_engine/spellbinding/SpellBookCreationCriteria.class
+net/spell_engine/spellbinding/spellchoice/
+net/spell_engine/spellbinding/spellchoice/SpellChoiceFeature.class
+net/spell_engine/spellbinding/spellchoice/SpellChoiceScreen$SpellData.class
+net/spell_engine/spellbinding/spellchoice/SpellChoiceScreen$SpellIconViewModel.class
+net/spell_engine/spellbinding/spellchoice/SpellChoiceScreen$SpellViewModel.class
+net/spell_engine/spellbinding/spellchoice/SpellChoiceScreen.class
+net/spell_engine/spellbinding/spellchoice/SpellChoiceScreenHandler$1.class
+net/spell_engine/spellbinding/spellchoice/SpellChoiceScreenHandler$ReadOnlySlot.class
+net/spell_engine/spellbinding/spellchoice/SpellChoiceScreenHandler.class
+net/spell_engine/spellbinding/spellchoice/SpellChoices.class
+net/spell_engine/utils/Binding.class
+==== assets/rpg_series/lang/en_us.json (book / binding lines)
+==== assets/spell_engine/lang/en_us.json (book / binding lines)
+  "item.spell_engine.spell_book" : "Spell Book",
+  "item.spell_engine.scroll.table_hint" : "Attachable to Spell Book using Spell Binding Table",
+  "spell.tooltip.spell_binding_tip": "(Use Spell Binding Table to add spells)",
+  "keybindings.spell_engine.tooltip_details" : "Tooltip spell details",
+  "keybindings.spell_engine.bypass_spell_hotbar" : "Bypass Spell Hotbar",
+  "keybindings.spell_engine.spell_hotbar_1" : "Spell Hotbar Slot 1",
+  "keybindings.spell_engine.spell_hotbar_2" : "Spell Hotbar Slot 2",
+  "keybindings.spell_engine.spell_hotbar_3" : "Spell Hotbar Slot 3",
+  "keybindings.spell_engine.spell_hotbar_4" : "Spell Hotbar Slot 4",
+  "keybindings.spell_engine.spell_hotbar_5" : "Spell Hotbar Slot 5",
+  "keybindings.spell_engine.spell_hotbar_6" : "Spell Hotbar Slot 6",
+  "keybindings.spell_engine.spell_hotbar_7" : "Spell Hotbar Slot 7",
+  "keybindings.spell_engine.spell_hotbar_8" : "Spell Hotbar Slot 8",
+  "keybindings.spell_engine.spell_hotbar_9" : "Spell Hotbar Slot 9",
+  "trinkets.slot.spell.book": "Spell Book",
+  "curios.identifier.spell_book": "Spell Book",
+  "curios.modifiers.spell_book": "When worn as spell book:",
+  "text.autoconfig.spell_engine.option.client.showSpellBindingTooltip" : "Spell Binding hint",
+  "text.autoconfig.spell_engine.option.client.showSpellBindingTooltip.@Tooltip" : "Show Spell Binding Table hint to tooltip of empty staves",
+  "text.autoconfig.spell_engine.option.client.showSpellBookSuppportTooltip" : "Spell Book support hint",
+  "text.autoconfig.spell_engine.option.client.showSpellBookSuppportTooltip.@Tooltip" : "Weapons tooltips show `Casts spells from equipped Spell Book`",
+  "gui.spell_engine.spell_binding" : "Spell Binding",
+  "emi.category.spell_engine.spell_binding" : "Spell Binding",
+  "gui.spell_engine.spell_binding.title" : "Bind Spells",
+  "block.spell_engine.spell_binding": "Spell Binding Table",
+  "block.spell_engine.spell_binding.description": "Use it to create and fill Spell Books.",
+  "gui.spell_engine.spell_binding.already_bound" : "Spell already bound",
+  "gui.spell_engine.spell_binding.no_more_slots" : "No more spell slots",
+  "gui.spell_engine.spell_binding.tier_conflict" : "Another spell of this tier is already bound",
+  "gui.spell_engine.spell_binding.create" : "Create",
+  "gui.spell_engine.spell_binding.available" : "Bind spell",
+  "gui.spell_engine.spell_binding.level_req_fail" : "Level Requirement: %s",
+  "gui.spell_engine.spell_binding.unbind_dialog.title" : "Unbind %s",
+  "gui.spell_engine.spell_binding.unbind_dialog.subtitle" : "Are you sure?",
+  "gui.spell_engine.spell_binding.unbind_dialog.confirm" : "Unbind",
+  "gui.spell_engine.spell_binding.unbind_dialog.cancel" : "Cancel",
+  "advancements.rpg_series.classes.description": "Visit a Spell Binding Table to create your first Spell Book!",
+---- data/curios/tags/items/spell_book.json
+{
+  "values": [
+    "#spell_engine:spell_books",
+    "spell_engine:spell_scroll"
+  ]
+}
+
+---- data/minecraft/tags/items/bookshelf_books.json
+{
+  "replace": false,
+  "values": [
+    "#spell_engine:spell_books",
+    "#spell_engine:spell_book_mergeable"
+  ]
+}
+---- data/spell_engine/curios/slots/spell_book.json
+{
+  "icon": "spell_engine:slot/spell_book",
+  "order": 2,
+  "drop_rule": "ALWAYS_KEEP"
+}
+
+---- data/spell_engine/loot_tables/blocks/spell_binding.json
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:copy_name",
+              "source": "block_entity"
+            }
+          ],
+          "name": "spell_engine:spell_binding"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}
+---- data/spell_engine/recipes/spell_binding_table.json
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": {
+      "item": "minecraft:book"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "D": {
+      "item": "minecraft:polished_diorite"
+    }
+  },
+  "pattern": [
+    " B ",
+    "AGA",
+    "DDD"
+  ],
+  "result": {
+    "item": "spell_engine:spell_binding"
+  }
+}
+---- data/spell_engine/tags/items/spell_book_mergeable.json
+{
+  "values": [
+    "spell_engine:spell_scroll"
+  ]
+}
+---- data/spell_engine/tags/items/spell_books.json
+{
+  "values": [
+    "spell_engine:spell_book"
+  ]
+}
+---- (mentions spell_book) data/curios/tags/items/spell_book.json
+{
+  "values": [
+    "#spell_engine:spell_books",
+    "spell_engine:spell_scroll"
+  ]
+}
+
+---- (mentions spell_book) data/minecraft/tags/items/bookshelf_books.json
+{
+  "replace": false,
+  "values": [
+    "#spell_engine:spell_books",
+    "#spell_engine:spell_book_mergeable"
+  ]
+}
+---- (mentions spell_book) data/spell_engine/curios/entities/spell_engine.json
+{
+  "replace": false,
+  "entities": [
+    "minecraft:player"
+  ],
+  "slots": [
+    "spell_book",
+    "spell_quiver",
+    "spell_trinket"
+  ]
+}
+
+---- (mentions spell_book) data/spell_engine/curios/slots/spell_book.json
+{
+  "icon": "spell_engine:slot/spell_book",
+  "order": 2,
+  "drop_rule": "ALWAYS_KEEP"
+}
+
+---- (mentions spell_book) data/spell_engine/tags/items/spell_books.json
+{
+  "values": [
+    "spell_engine:spell_book"
+  ]
+}
+######## packcache/wizards-forge-3.1.3+1.20.1.jar
+assets/wizards/models/item/spell_book/
+assets/wizards/models/item/spell_book/arcane.json
+assets/wizards/models/item/spell_book/fire.json
+assets/wizards/models/item/spell_book/frost.json
+assets/wizards/textures/item/spell_book/
+assets/wizards/textures/item/spell_book/arcane.png
+assets/wizards/textures/item/spell_book/fire.png
+assets/wizards/textures/item/spell_book/frost.png
+data/rpg_series/advancements/spell_cast_arcane_book.json
+data/rpg_series/advancements/spell_cast_fire_book.json
+data/rpg_series/advancements/spell_cast_frost_book.json
+data/wizards/tags/spell/spell_book/
+data/wizards/tags/spell/spell_book/arcane.json
+data/wizards/tags/spell/spell_book/fire.json
+data/wizards/tags/spell/spell_book/frost.json
+net/wizards/content/WizardSpells$Book.class
+net/wizards/item/WizardBooks.class
+==== assets/wizards/lang/en_us.json (book / binding lines)
+  "advancements.rpg_series.path_choose_arcane.description": "Create a Tome of Arcane",
+  "advancements.rpg_series.path_choose_fire.description": "Create a Tome of Fire",
+  "advancements.rpg_series.path_choose_frost.description": "Create a Tome of Frost",
+  "advancements.rpg_series.spell_cast_arcane_book.description": "Cast a spell from the Arcane Tome",
+  "advancements.rpg_series.spell_cast_arcane_book.title": "Arcane Empowerment",
+  "advancements.rpg_series.spell_cast_fire_book.description": "Cast a spell from the Fire Tome",
+  "advancements.rpg_series.spell_cast_fire_book.title": "Fire Empowerment",
+  "advancements.rpg_series.spell_cast_frost_book.description": "Cast a spell from the Frost Tome",
+  "advancements.rpg_series.spell_cast_frost_book.title": "Frost Empowerment",
+  "item.wizards.spell_book/arcane": "Tome of Arcane",
+  "item.wizards.spell_book/arcane.spell_binding.description": "Spell Book of Arcane Wizards, using pure energy to focus powerful attacks on single targets\n- Strengths: Focused magical damage against individual enemies\n- Weaknesses: Very low defense\n- Equipment: Lightly armored",
+  "item.wizards.spell_book/fire": "Tome of Fire",
+  "item.wizards.spell_book/fire.spell_binding.description": "Spell Book of Fire Wizards, using fiery magic to defeat enemies both near and far\n- Strengths: Magical damage dealt at large areas\n- Weaknesses: Low defense and mobility\n- Equipment: Lightly armored",
+  "item.wizards.spell_book/frost": "Tome of Frost",
+  "item.wizards.spell_book/frost.spell_binding.description": "Spell Book of Frost Wizards, using cold magic to slow enemies and control the battlefield\n- Strengths: Magical damage that slows and freezes enemies\n- Weaknesses: Low defense and mobility\n- Equipment: Lightly armored",
+---- data/rpg_series/advancements/spell_cast_arcane_book.json
+{
+  "parent": "rpg_series:spell_novice_arcane",
+  "criteria": {
+    "cast": {
+      "conditions": {
+        "spell": "#wizards:spell_book/arcane"
+      },
+      "trigger": "spell_engine:spell_cast"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.rpg_series.spell_cast_arcane_book.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"wizards:item/spell_book/arcane\"}}"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.rpg_series.spell_cast_arcane_book.title"
+    }
+  },
+  "requirements": [
+    [
+      "cast"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- data/rpg_series/advancements/spell_cast_fire_book.json
+{
+  "parent": "rpg_series:spell_novice_fire",
+  "criteria": {
+    "cast": {
+      "conditions": {
+        "spell": "#wizards:spell_book/fire"
+      },
+      "trigger": "spell_engine:spell_cast"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.rpg_series.spell_cast_fire_book.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"wizards:item/spell_book/fire\"}}"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.rpg_series.spell_cast_fire_book.title"
+    }
+  },
+  "requirements": [
+    [
+      "cast"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- data/rpg_series/advancements/spell_cast_frost_book.json
+{
+  "parent": "rpg_series:spell_novice_frost",
+  "criteria": {
+    "cast": {
+      "conditions": {
+        "spell": "#wizards:spell_book/frost"
+      },
+      "trigger": "spell_engine:spell_cast"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.rpg_series.spell_cast_frost_book.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"wizards:item/spell_book/frost\"}}"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.rpg_series.spell_cast_frost_book.title"
+    }
+  },
+  "requirements": [
+    [
+      "cast"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- data/wizards/tags/spell/spell_book/arcane.json
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "wizards:arcane_missile",
+      "required": false
+    },
+    {
+      "id": "wizards:arcane_explosion",
+      "required": false
+    },
+    {
+      "id": "wizards:arcane_beam",
+      "required": false
+    },
+    {
+      "id": "wizards:arcane_barrage",
+      "required": false
+    },
+    {
+      "id": "wizards:arcane_blink",
+      "required": false
+    },
+    {
+      "id": "wizards:arcane_evocation",
+      "required": false
+    }
+  ]
+}
+---- data/wizards/tags/spell/spell_book/fire.json
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "wizards:fire_breath",
+      "required": false
+    },
+    {
+      "id": "wizards:fire_slash",
+      "required": false
+    },
+    {
+      "id": "wizards:fire_meteor",
+      "required": false
+    },
+    {
+      "id": "wizards:fire_storm",
+      "required": false
+    },
+    {
+      "id": "wizards:fire_wall",
+      "required": false
+    },
+    {
+      "id": "wizards:fire_hydra",
+      "required": false
+    }
+  ]
+}
+---- data/wizards/tags/spell/spell_book/frost.json
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "wizards:frost_nova",
+      "required": false
+    },
+    {
+      "id": "wizards:frost_spikes",
+      "required": false
+    },
+    {
+      "id": "wizards:frost_shield",
+      "required": false
+    },
+    {
+      "id": "wizards:frost_lance",
+      "required": false
+    },
+    {
+      "id": "wizards:frost_blizzard",
+      "required": false
+    },
+    {
+      "id": "wizards:frost_elemental",
+      "required": false
+    }
+  ]
+}
+---- (mentions spell_book) data/rpg_series/advancements/path_choose_arcane.json
+{
+  "parent": "rpg_series:classes",
+  "criteria": {
+    "book": {
+      "conditions": {
+        "spell_pool": "wizards:spell_book/arcane"
+      },
+      "trigger": "spell_engine:spell_book_creation"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.path_choose_arcane.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"wizards:item/spell_book/arcane\"}}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.path_choose_arcane.title"
+    }
+  },
+  "requirements": [
+    [
+      "book"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/path_choose_fire.json
+{
+  "parent": "rpg_series:classes",
+  "criteria": {
+    "book": {
+      "conditions": {
+        "spell_pool": "wizards:spell_book/fire"
+      },
+      "trigger": "spell_engine:spell_book_creation"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.path_choose_fire.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"wizards:item/spell_book/fire\"}}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.path_choose_fire.title"
+    }
+  },
+  "requirements": [
+    [
+      "book"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/path_choose_frost.json
+{
+  "parent": "rpg_series:classes",
+  "criteria": {
+    "book": {
+      "conditions": {
+        "spell_pool": "wizards:spell_book/frost"
+      },
+      "trigger": "spell_engine:spell_book_creation"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.path_choose_frost.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"wizards:item/spell_book/frost\"}}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.path_choose_frost.title"
+    }
+  },
+  "requirements": [
+    [
+      "book"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_cast_arcane_book.json
+{
+  "parent": "rpg_series:spell_novice_arcane",
+  "criteria": {
+    "cast": {
+      "conditions": {
+        "spell": "#wizards:spell_book/arcane"
+      },
+      "trigger": "spell_engine:spell_cast"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.rpg_series.spell_cast_arcane_book.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"wizards:item/spell_book/arcane\"}}"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.rpg_series.spell_cast_arcane_book.title"
+    }
+  },
+  "requirements": [
+    [
+      "cast"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_cast_fire_book.json
+{
+  "parent": "rpg_series:spell_novice_fire",
+  "criteria": {
+    "cast": {
+      "conditions": {
+        "spell": "#wizards:spell_book/fire"
+      },
+      "trigger": "spell_engine:spell_cast"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.rpg_series.spell_cast_fire_book.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"wizards:item/spell_book/fire\"}}"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.rpg_series.spell_cast_fire_book.title"
+    }
+  },
+  "requirements": [
+    [
+      "cast"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_cast_frost_book.json
+{
+  "parent": "rpg_series:spell_novice_frost",
+  "criteria": {
+    "cast": {
+      "conditions": {
+        "spell": "#wizards:spell_book/frost"
+      },
+      "trigger": "spell_engine:spell_cast"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.rpg_series.spell_cast_frost_book.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "spell_engine:spell_book",
+      "nbt": "{spell_engine:{item_model:\"wizards:item/spell_book/frost\"}}"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.rpg_series.spell_cast_frost_book.title"
+    }
+  },
+  "requirements": [
+    [
+      "cast"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_master_arcane.json
+{
+  "parent": "rpg_series:spell_novice_arcane",
+  "criteria": {
+    "bind": {
+      "conditions": {
+        "complete": true,
+        "spell_pool": "wizards:spell_book/arcane"
+      },
+      "trigger": "spell_engine:spell_binding"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.spell_master_arcane.description"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+      "item": "wizards:staff_netherite_arcane",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.spell_master_arcane.title"
+    }
+  },
+  "requirements": [
+    [
+      "bind"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_master_fire.json
+{
+  "parent": "rpg_series:spell_novice_fire",
+  "criteria": {
+    "bind": {
+      "conditions": {
+        "complete": true,
+        "spell_pool": "wizards:spell_book/fire"
+      },
+      "trigger": "spell_engine:spell_binding"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.spell_master_fire.description"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+      "item": "wizards:staff_netherite_fire",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.spell_master_fire.title"
+    }
+  },
+  "requirements": [
+    [
+      "bind"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_master_frost.json
+{
+  "parent": "rpg_series:spell_novice_frost",
+  "criteria": {
+    "bind": {
+      "conditions": {
+        "complete": true,
+        "spell_pool": "wizards:spell_book/frost"
+      },
+      "trigger": "spell_engine:spell_binding"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.spell_master_frost.description"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+      "item": "wizards:staff_netherite_frost",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.spell_master_frost.title"
+    }
+  },
+  "requirements": [
+    [
+      "bind"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_novice_arcane.json
+{
+  "parent": "rpg_series:path_choose_arcane",
+  "criteria": {
+    "bind": {
+      "conditions": {
+        "complete": false,
+        "spell_pool": "wizards:spell_book/arcane"
+      },
+      "trigger": "spell_engine:spell_binding"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.spell_novice_arcane.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "wizards:staff_arcane",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.spell_novice_arcane.title"
+    }
+  },
+  "requirements": [
+    [
+      "bind"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_novice_fire.json
+{
+  "parent": "rpg_series:path_choose_fire",
+  "criteria": {
+    "bind": {
+      "conditions": {
+        "complete": false,
+        "spell_pool": "wizards:spell_book/fire"
+      },
+      "trigger": "spell_engine:spell_binding"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.spell_novice_fire.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "wizards:staff_fire",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.spell_novice_fire.title"
+    }
+  },
+  "requirements": [
+    [
+      "bind"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/rpg_series/advancements/spell_novice_frost.json
+{
+  "parent": "rpg_series:path_choose_frost",
+  "criteria": {
+    "bind": {
+      "conditions": {
+        "complete": false,
+        "spell_pool": "wizards:spell_book/frost"
+      },
+      "trigger": "spell_engine:spell_binding"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.rpg_series.spell_novice_frost.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "wizards:staff_frost",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.rpg_series.spell_novice_frost.title"
+    }
+  },
+  "requirements": [
+    [
+      "bind"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
+---- (mentions spell_book) data/wizards/tags/spell/arcane.json
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#wizards:spell_book/arcane",
+      "required": false
+    },
+    {
+      "id": "#wizards:weapon/arcane_staff",
+      "required": false
+    }
+  ]
+}
+---- (mentions spell_book) data/wizards/tags/spell/fire.json
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#wizards:spell_book/fire",
+      "required": false
+    },
+    {
+      "id": "#wizards:weapon/fire_staff",
+      "required": false
+    }
+  ]
+}
+---- (mentions spell_book) data/wizards/tags/spell/frost.json
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#wizards:spell_book/frost",
+      "required": false
+    },
+    {
+      "id": "#wizards:weapon/frost_staff",
+      "required": false
+    }
+  ]
+}

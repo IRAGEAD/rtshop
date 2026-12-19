@@ -1,0 +1,16 @@
+== classes naming trade events or villager hooks
+== who names ArenaMapTrade / TradeManager
+== mixin configs
+== lang: maps and keys
+-- en_us
+-- es_es
+== item models named map / key
+unzip:  cannot find or open /home/runner/work/rtshop/rtshop/, /home/runner/work/rtshop/rtshop/.zip or /home/runner/work/rtshop/rtshop/.ZIP.
+== bytecode of the trade classes
+######## spmovesets/spmovesets/survival/world/arena/ArenaMapTrade*.class
+Error: class not found: spmovesets/spmovesets/survival/world/arena/ArenaMapTrade*.class
+######## spmovesets/spmovesets/trades/TradeManager*.class
+Error: class not found: spmovesets/spmovesets/trades/TradeManager*.class
+== signatures of the map search and the gacha keys
+######## spmovesets/spmovesets/survival/ElementMapSearch.class
+Error: class not found: spmovesets/spmovesets/survival/ElementMapSearch.class

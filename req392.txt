@@ -1,0 +1,193 @@
+== jar None
+== 4. 보스 모드의 structure_set
+== block_factorys_bosses packcache/block_factorys_bosses-2.1.2-forge-1.20.1.jar
+---- data/block_factorys_bosses/worldgen/structure_set/dragon_tower.json
+{
+  "structures": [
+    {
+      "structure": "block_factorys_bosses:dragon_tower",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 96,
+    "separation": 24,
+    "salt": 178711064
+  }
+}
+---- data/block_factorys_bosses/worldgen/structure_set/kraken_ship.json
+{
+  "structures": [
+    {
+      "structure": "block_factorys_bosses:kraken_ship",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 52,
+    "separation": 24,
+    "salt": 496078896
+  }
+}
+---- data/block_factorys_bosses/worldgen/structure_set/sandworm_nest.json
+{
+  "structures": [
+    {
+      "structure": "block_factorys_bosses:sandworm_nest",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 45,
+    "separation": 30,
+    "salt": 1779810129
+  }
+}
+---- data/block_factorys_bosses/worldgen/structure_set/underworld_arena.json
+{
+	"structures": [
+		{
+			"structure": "block_factorys_bosses:underworld_arena",
+			"weight": 1
+		}
+	],
+	"placement": {
+		"type": "minecraft:random_spread",
+		"spacing": 48,
+		"separation": 40,
+		"salt": 565960105,
+		"exclusion_zone": {
+			"chunk_count": 8,
+			"other_set": "minecraft:nether_complexes"
+		}
+	}
+}
+---- data/block_factorys_bosses/worldgen/structure_set/yeti_hideout.json
+{
+  "structures": [
+    {
+      "structure": "block_factorys_bosses:yeti_hideout",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 30,
+    "separation": 25,
+    "salt": 787478644
+  }
+}
+== fdbosses packcache/fdbosses-3.2-1.20.1.jar
+---- data/fdbosses/worldgen/structure_set/chesed_arena.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 5456445,
+    "separation": 50,
+    "spacing": 100
+  },
+  "structures": [
+    {
+      "structure": "fdbosses:chesed_arena",
+      "weight": 1
+    }
+  ]
+}
+---- data/fdbosses/worldgen/structure_set/geburah_arena.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 5456445,
+    "separation": 50,
+    "spacing": 100
+  },
+  "structures": [
+    {
+      "structure": "fdbosses:geburah_arena",
+      "weight": 1
+    }
+  ]
+}
+---- data/fdbosses/worldgen/structure_set/malkuth_arena.json
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 97896464,
+    "separation": 80,
+    "spacing": 100
+  },
+  "structures": [
+    {
+      "structure": "fdbosses:malkuth_arena",
+      "weight": 1
+    }
+  ]
+}
+== bomd packcache/BOMD-Forge-1.20.1-1.1.2.jar
+---- data/bosses_of_mass_destruction/worldgen/structure_set/gauntlet_arena.json
+{
+  "structures": [
+    {
+      "structure": "bosses_of_mass_destruction:gauntlet_arena",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 499672,
+    "spacing": 32,
+    "separation": 16,
+    "type": "minecraft:random_spread"
+  }
+}
+
+---- data/bosses_of_mass_destruction/worldgen/structure_set/lich_tower.json
+{
+  "structures": [
+    {
+      "structure": "bosses_of_mass_destruction:lich_tower",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 1230784,
+    "spacing": 100,
+    "separation": 50,
+    "type": "minecraft:random_spread"
+  }
+}
+
+---- data/bosses_of_mass_destruction/worldgen/structure_set/obsidilith_arena.json
+{
+  "structures": [
+    {
+      "structure": "bosses_of_mass_destruction:obsidilith_arena",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 499672,
+    "spacing": 64,
+    "separation": 32,
+    "type": "minecraft:random_spread"
+  }
+}
+
+---- data/bosses_of_mass_destruction/worldgen/structure_set/void_blossom.json
+{
+  "structures": [
+    {
+      "structure": "bosses_of_mass_destruction:void_blossom",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 574839,
+    "spacing": 64,
+    "separation": 24,
+    "type": "minecraft:random_spread"
+  }
+}
+

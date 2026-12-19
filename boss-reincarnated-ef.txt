@@ -1,0 +1,45 @@
+== jar: packcache/reincarnated_x_epicfight-1.0.0-forge-1.20.1.jar
+== mods.toml
+modLoader="javafml"
+loaderVersion="[47,)"
+license="Not specified"
+
+[[mods]]
+modId="reincarnated_x_epicfight"
+version="1.0.0"
+displayName="Reincarnated X EpicFight"
+displayURL="https://mcreator.net"
+credits="Created using mod maker MCreator - https://mcreator.net/about"
+authors="Mohammed-Jamoodis"
+description="Wither: Reincarnated x Epic Fight "
+
+# Start of user code block mod configuration
+# End of user code block mod configuration
+
+[[dependencies.reincarnated_x_epicfight]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1]"
+    ordering="AFTER"
+    side="BOTH"
+
+
+[[dependencies.reincarnated_x_epicfight]]
+    modId="epic_fight"
+    mandatory=false
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
+
+
+# Start of user code block dependencies configuration
+# End of user code block dependencies configuration
+== classes
+net/mcreator/reincarnatedxepicfight/ReincarnatedXEpicfightMod.class
+== data files
+data/minecraft/epicfight_mobpatch/wither.json
+== bundled config files
+./META-INF/mods.toml
+== config classes (settings: key · default · comment)
+== attributes
+== damage · heal · invulnerability lines (no client classes)
