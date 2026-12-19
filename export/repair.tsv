@@ -1,0 +1,731 @@
+id	ko	en	durability	gear	gear_shop	combinable	material_count	materials	rtshop_alt	scope
+minecraft:carrot_on_a_stick		Carrot on a Stick	25	-	-	yes	0			all
+minecraft:warped_fungus_on_a_stick		Warped Fungus on a Stick	100	-	-	yes	0			all
+minecraft:elytra		Elytra	432	-	-	yes	1	minecraft:phantom_membrane==Phantom Membrane=-		all
+minecraft:turtle_helmet		Turtle Shell	275	gear	blacksmith 600	yes	1	minecraft:scute==Scute=fisher 60		all
+minecraft:flint_and_steel		Flint and Steel	64	-	-	yes	0			all
+minecraft:bow		Bow	384	gear	blacksmith 12	yes	0			all
+minecraft:wooden_sword		Wooden Sword	59	gear	blacksmith 10	yes	52	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +42		all
+minecraft:wooden_shovel		Wooden Shovel	59	gear	blacksmith 8	yes	52	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +42		all
+minecraft:wooden_pickaxe		Wooden Pickaxe	59	gear	blacksmith 16	yes	52	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +42		all
+minecraft:wooden_axe		Wooden Axe	59	gear	blacksmith 16	yes	52	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +42		all
+minecraft:wooden_hoe		Wooden Hoe	59	gear	farmer 12	yes	52	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +42		all
+minecraft:stone_sword		Stone Sword	131	gear	blacksmith 4	yes	3	minecraft:cobbled_deepslate==Cobbled Deepslate=- ; minecraft:cobblestone==Cobblestone=general 1 ; minecraft:blackstone==Blackstone=-		all
+minecraft:stone_shovel		Stone Shovel	131	gear	blacksmith 5	yes	3	minecraft:cobbled_deepslate==Cobbled Deepslate=- ; minecraft:cobblestone==Cobblestone=general 1 ; minecraft:blackstone==Blackstone=-		all
+minecraft:stone_pickaxe		Stone Pickaxe	131	gear	blacksmith 7	yes	3	minecraft:cobbled_deepslate==Cobbled Deepslate=- ; minecraft:cobblestone==Cobblestone=general 1 ; minecraft:blackstone==Blackstone=-		all
+minecraft:stone_axe		Stone Axe	131	gear	blacksmith 7	yes	3	minecraft:cobbled_deepslate==Cobbled Deepslate=- ; minecraft:cobblestone==Cobblestone=general 1 ; minecraft:blackstone==Blackstone=-		all
+minecraft:stone_hoe		Stone Hoe	131	gear	farmer 6	yes	3	minecraft:cobbled_deepslate==Cobbled Deepslate=- ; minecraft:cobblestone==Cobblestone=general 1 ; minecraft:blackstone==Blackstone=-		all
+minecraft:golden_sword		Golden Sword	32	gear	blacksmith 1202	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+minecraft:golden_shovel		Golden Shovel	32	gear	blacksmith 604	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+minecraft:golden_pickaxe		Golden Pickaxe	32	gear	blacksmith 1804	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+minecraft:golden_axe		Golden Axe	32	gear	blacksmith 1804	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+minecraft:golden_hoe		Golden Hoe	32	gear	farmer 1204	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+minecraft:iron_sword		Iron Sword	250	gear	blacksmith 602	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+minecraft:iron_shovel		Iron Shovel	250	gear	blacksmith 650	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+minecraft:iron_pickaxe		Iron Pickaxe	250	gear	blacksmith 904	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+minecraft:iron_axe		Iron Axe	250	gear	blacksmith 1300	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+minecraft:iron_hoe		Iron Hoe	250	gear	farmer 604	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+minecraft:diamond_sword		Diamond Sword	1561	gear	blacksmith 4002	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+minecraft:diamond_shovel		Diamond Shovel	1561	gear	blacksmith 2850	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+minecraft:diamond_pickaxe		Diamond Pickaxe	1561	gear	blacksmith 6004	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+minecraft:diamond_axe		Diamond Axe	1561	gear	blacksmith 9000	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+minecraft:diamond_hoe		Diamond Hoe	1561	gear	farmer 4004	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+minecraft:netherite_sword		Netherite Sword	2031	gear	blacksmith 111000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+minecraft:netherite_shovel		Netherite Shovel	2031	gear	blacksmith 42404	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+minecraft:netherite_pickaxe		Netherite Pickaxe	2031	gear	blacksmith 46100	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+minecraft:netherite_axe		Netherite Axe	2031	gear	blacksmith 116000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+minecraft:netherite_hoe		Netherite Hoe	2031	gear	farmer 44300	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+minecraft:leather_helmet		Leather Cap	55	gear	blacksmith 10	yes	1	minecraft:leather==Leather=farmer 1		all
+minecraft:leather_chestplate		Leather Tunic	80	gear	blacksmith 16	yes	1	minecraft:leather==Leather=farmer 1		all
+minecraft:leather_leggings		Leather Pants	75	gear	blacksmith 14	yes	1	minecraft:leather==Leather=farmer 1		all
+minecraft:leather_boots		Leather Boots	65	gear	blacksmith 8	yes	1	minecraft:leather==Leather=farmer 1		all
+minecraft:chainmail_helmet		Chainmail Helmet	165	gear	blacksmith 705	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+minecraft:chainmail_chestplate		Chainmail Chestplate	240	gear	blacksmith 1650	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+minecraft:chainmail_leggings		Chainmail Leggings	225	gear	blacksmith 1400	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+minecraft:chainmail_boots		Chainmail Boots	195	gear	blacksmith 265	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+minecraft:iron_helmet		Iron Helmet	165	gear	blacksmith 1500	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+minecraft:iron_chestplate		Iron Chestplate	240	gear	blacksmith 2400	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+minecraft:iron_leggings		Iron Leggings	225	gear	blacksmith 2100	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+minecraft:iron_boots		Iron Boots	195	gear	blacksmith 1200	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+minecraft:diamond_helmet		Diamond Helmet	363	gear	blacksmith 15000	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+minecraft:diamond_chestplate		Diamond Chestplate	528	gear	blacksmith 24000	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+minecraft:diamond_leggings		Diamond Leggings	495	gear	blacksmith 21000	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+minecraft:diamond_boots		Diamond Boots	429	gear	blacksmith 12000	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+minecraft:golden_helmet		Golden Helmet	77	gear	blacksmith 3000	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+minecraft:golden_chestplate		Golden Chestplate	112	gear	blacksmith 4800	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+minecraft:golden_leggings		Golden Leggings	105	gear	blacksmith 4200	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+minecraft:golden_boots		Golden Boots	91	gear	blacksmith 2400	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+minecraft:netherite_helmet		Netherite Helmet	407	gear	blacksmith 123500	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+minecraft:netherite_chestplate		Netherite Chestplate	592	gear	blacksmith 141000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+minecraft:netherite_leggings		Netherite Leggings	555	gear	blacksmith 136000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+minecraft:netherite_boots		Netherite Boots	481	gear	blacksmith 121000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+minecraft:fishing_rod		Fishing Rod	64	gear	fisher 10	yes	0			all
+minecraft:shears		Shears	238	-	farmer 600	yes	0			all
+minecraft:shield		Shield	336	gear	blacksmith 950	yes	52	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +42		all
+minecraft:trident		Trident	250	gear	blacksmith 2400	yes	0			all
+minecraft:crossbow		Crossbow	465	gear	blacksmith 975	yes	0			all
+minecraft:brush		Brush	64	-	-	yes	0			all
+betternether:cincinnasite_chestplate	신시내사이트 흉갑	Cincinnasite Chestplate	192	gear	-	yes	1	betternether:cincinnasite_ingot=신시내사이트 주괴=Cincinnasite Ingot=no-chest|no-blockdrop|no-shop		all
+betternether:cincinnasite_shears	신시내사이트 가위	Cincinnasite Shears	384	-	-	yes	0			all
+betternether:cincinnasite_leggings	신시내사이트 레깅스	Cincinnasite Leggings	180	gear	-	yes	1	betternether:cincinnasite_ingot=신시내사이트 주괴=Cincinnasite Ingot=no-chest|no-blockdrop|no-shop		all
+betternether:cincinnasite_helmet	신시내사이트 투구	Cincinnasite Helmet	132	gear	-	yes	1	betternether:cincinnasite_ingot=신시내사이트 주괴=Cincinnasite Ingot=no-chest|no-blockdrop|no-shop		all
+betternether:cincinnasite_boots	신시내사이트 부츠	Cincinnasite Boots	156	gear	-	yes	1	betternether:cincinnasite_ingot=신시내사이트 주괴=Cincinnasite Ingot=no-chest|no-blockdrop|no-shop		all
+betternether:cincinnasite_axe	신시내사이트 도끼	Cincinnasite Axe	512	gear	-	yes	1	betternether:cincinnasite_ingot=신시내사이트 주괴=Cincinnasite Ingot=no-chest|no-blockdrop|no-shop		all
+betternether:cincinnasite_pickaxe	신시내사이트 곡괭이	Cincinnasite Pickaxe	512	gear	-	yes	1	betternether:cincinnasite_ingot=신시내사이트 주괴=Cincinnasite Ingot=no-chest|no-blockdrop|no-shop		all
+betternether:cincinnasite_shovel	신시내사이트 삽	Cincinnasite Shovel	512	gear	-	yes	1	betternether:cincinnasite_ingot=신시내사이트 주괴=Cincinnasite Ingot=no-chest|no-blockdrop|no-shop		all
+betternether:cincinnasite_hoe	신시내사이트 괭이	Cincinnasite Hoe	512	gear	-	yes	1	betternether:cincinnasite_ingot=신시내사이트 주괴=Cincinnasite Ingot=no-chest|no-blockdrop|no-shop		all
+betternether:cincinnasite_sword	신시내사이트 검	Cincinnasite Sword	512	gear	-	yes	1	betternether:cincinnasite_ingot=신시내사이트 주괴=Cincinnasite Ingot=no-chest|no-blockdrop|no-shop		all
+betternether:nether_ruby_chestplate	네더 루비 흉갑	Nether Ruby Chestplate	288	gear	-	yes	1	betternether:nether_ruby=네더 루비=Nether Ruby=no-chest|no-blockdrop|no-shop		all
+betternether:nether_ruby_leggings	네더 루비 레깅스	Nether Ruby Leggings	270	gear	-	yes	1	betternether:nether_ruby=네더 루비=Nether Ruby=no-chest|no-blockdrop|no-shop		all
+betternether:nether_ruby_helmet	네더 루비 투구	Nether Ruby Helmet	198	gear	-	yes	1	betternether:nether_ruby=네더 루비=Nether Ruby=no-chest|no-blockdrop|no-shop		all
+betternether:nether_ruby_boots	네더 루비 부츠	Nether Ruby Boots	234	gear	-	yes	1	betternether:nether_ruby=네더 루비=Nether Ruby=no-chest|no-blockdrop|no-shop		all
+betternether:nether_ruby_axe	네더 루비 도끼	Nether Ruby Axe	2561	gear	-	yes	1	betternether:nether_ruby=네더 루비=Nether Ruby=no-chest|no-blockdrop|no-shop		all
+betternether:nether_ruby_pickaxe	네더 루비 곡괭이	Nether Ruby Pickaxe	2561	gear	-	yes	1	betternether:nether_ruby=네더 루비=Nether Ruby=no-chest|no-blockdrop|no-shop		all
+betternether:nether_ruby_shovel	네더 루비 삽	Nether Ruby Shovel	2561	gear	-	yes	1	betternether:nether_ruby=네더 루비=Nether Ruby=no-chest|no-blockdrop|no-shop		all
+betternether:nether_ruby_hoe	네더 루비 괭이	Nether Ruby Hoe	2561	gear	-	yes	1	betternether:nether_ruby=네더 루비=Nether Ruby=no-chest|no-blockdrop|no-shop		all
+betternether:nether_ruby_sword	네더 루비 검	Nether Ruby Sword	2561	gear	-	yes	1	betternether:nether_ruby=네더 루비=Nether Ruby=no-chest|no-blockdrop|no-shop		all
+betternether:cincinnasite_axe_diamond	신시내사이트-다이아몬드 도끼	Cincinnasite-Diamond Axe	2061	gear	-	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+betternether:cincinnasite_pickaxe_diamond	신시내사이트-다이아몬드 곡괭이	Cincinnasite-Diamond Pickaxe	2061	gear	-	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+betternether:cincinnasite_shovel_diamond	신시내사이트-다이아몬드 삽	Cincinnasite-Diamond Shovel	2061	gear	-	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+betternether:cincinnasite_hoe_diamond	신시내사이트-다이아몬드 괭이	Cincinnasite-Diamond Hoe	2061	gear	-	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+betternether:cincinnasite_sword_diamond	신시내사이트-다이아몬드 검	Cincinnasite-Diamond Sword	2061	gear	-	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+betternether:flaming_ruby_chestplate		Fireruby Chestplate	480	gear	-	yes	1	minecraft:sculk_catalyst==Sculk Catalyst=-		all
+betternether:flaming_ruby_leggings		Fireruby Leggings	450	gear	-	yes	1	minecraft:sculk_catalyst==Sculk Catalyst=-		all
+betternether:flaming_ruby_helmet		Fireruby Helmet	330	gear	-	yes	1	minecraft:sculk_catalyst==Sculk Catalyst=-		all
+betternether:flaming_ruby_boots		Fireruby Boots	390	gear	-	yes	1	minecraft:sculk_catalyst==Sculk Catalyst=-		all
+betternether:flaming_ruby_axe		Fireruby Axe	2861	gear	-	yes	1	minecraft:sculk_catalyst==Sculk Catalyst=-		all
+betternether:flaming_ruby_pickaxe		Fireruby Pickaxe	2861	gear	-	yes	1	minecraft:sculk_catalyst==Sculk Catalyst=-		all
+betternether:flaming_ruby_shovel		Fireruby Shovel	2861	gear	-	yes	1	minecraft:sculk_catalyst==Sculk Catalyst=-		all
+betternether:flaming_ruby_hoe		Fireruby Hoe	2861	gear	-	yes	1	minecraft:sculk_catalyst==Sculk Catalyst=-		all
+betternether:flaming_ruby_sword		Fireruby Sword	2861	gear	-	yes	1	minecraft:sculk_catalyst==Sculk Catalyst=-		all
+betternether:cincinnasite_knife		Cincinnasite Knife	512	gear	-	yes	1	betternether:cincinnasite_ingot=신시내사이트 주괴=Cincinnasite Ingot=no-chest|no-blockdrop|no-shop		all
+betternether:nether_ruby_knife		Nether Ruby Knife	2561	gear	-	yes	1	betternether:nether_ruby=네더 루비=Nether Ruby=no-chest|no-blockdrop|no-shop		all
+betternether:flaming_ruby_knife		Flaming Ruby Knife	2861	gear	-	yes	1	minecraft:sculk_catalyst==Sculk Catalyst=-		all
+fdbosses:geburah_explosive_crystal		Crystal Of Sin	450	-	-	yes	0			all
+spelunkery:iron_pick_on_a_stick		Iron Pick on a Stick	1200	-	-	yes	0			all
+spelunkery:parachute		Parachute	16	-	-	yes	17	minecraft:white_wool==White Wool=farmer 3 ; minecraft:orange_wool==Orange Wool=general 3 ; minecraft:magenta_wool==Magenta Wool=general 3 ; minecraft:light_blue_wool==Light Blue Wool=general 3 ; minecraft:yellow_wool==Yellow Wool=general 3 ; minecraft:lime_wool==Lime Wool=general 3 ; minecraft:pink_wool==Pink Wool=general 3 ; minecraft:gray_wool==Gray Wool=general 3 ; minecraft:light_gray_wool==Light Gray Wool=general 3 ; minecraft:cyan_wool==Cyan Wool=general 3 ; +7		all
+spelunkery:flint_hammer_and_chisel		Flint Hammer and Chisel	128	-	-	yes	1	minecraft:flint==Flint=blacksmith 10		all
+spelunkery:obsidian_hammer_and_chisel		Obsidian Hammer and Chisel	1024	-	-	yes	1	minecraft:obsidian==Obsidian=blacksmith 20		all
+block_factorys_bosses:dragon_guard_shield		Dragon Guard Shield	750	gear	-	yes	2	minecraft:netherite_scrap==Netherite Scrap=blacksmith 3000 ; block_factorys_bosses:dragon_bone==Dragon Bone=boss|no-shop		all
+block_factorys_bosses:enhanced_shield		Enhanced Shield	450	gear	-	yes	0			all
+block_factorys_bosses:dragon_bones_chestplate		Dragon Bones Chestplate	560	gear	-	yes	1	block_factorys_bosses:dragon_bone==Dragon Bone=boss|no-shop		all
+block_factorys_bosses:dragon_bones_leggings		Dragon Bones Leggings	525	gear	-	yes	1	block_factorys_bosses:dragon_bone==Dragon Bone=boss|no-shop		all
+block_factorys_bosses:dragon_bones_boots		Dragon Bones Boots	455	gear	-	yes	1	block_factorys_bosses:dragon_bone==Dragon Bone=boss|no-shop		all
+block_factorys_bosses:ice_gauntlet		Skor Gauntlet	1200	gear	-	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+block_factorys_bosses:knight_helmet		Knight Helmet	330	gear	-	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+block_factorys_bosses:knight_chestplate		Knight Chestplate	480	gear	-	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+block_factorys_bosses:knight_leggings		Knight Leggings	450	gear	-	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+block_factorys_bosses:knight_boots		Knight Boots	390	gear	-	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+block_factorys_bosses:large_sword		Large Sword	400	gear	-	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+block_factorys_bosses:warrior_sword		Warrior Sword	300	gear	-	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+block_factorys_bosses:dagger		Dagger	200	gear	-	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+block_factorys_bosses:pirate_saber		Pirate Saber	2000	gear	-	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+block_factorys_bosses:knight_sword		Helvar's Sword	1480	gear	-	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+block_factorys_bosses:sandworm_gauntlet		Sirok Gauntlet	1000	-	-	yes	0			all
+block_factorys_bosses:kraken_trident		Kraken Trident	2500	gear	-	yes	0			all
+block_factorys_bosses:undying_tentacle		Undying Tentacle	1000	-	-	yes	0			all
+mowziesmobs:umvuthana_mask_fury	분노의 가면	Mask of Fury	55	gear	-	yes	0			all
+mowziesmobs:umvuthana_mask_fear	두려움의 가면	Mask of Fear	55	gear	-	yes	0			all
+mowziesmobs:umvuthana_mask_rage	광기의 가면	Mask of Rage	55	gear	-	yes	0			all
+mowziesmobs:umvuthana_mask_bliss	기쁨의 가면	Mask of Bliss	55	gear	-	yes	0			all
+mowziesmobs:umvuthana_mask_misery	슬픔의 가면	Mask of Misery	55	gear	-	yes	0			all
+mowziesmobs:umvuthana_mask_faith	믿음의 가면	Mask of Faith	55	gear	-	yes	0			all
+mowziesmobs:spear	창	Spear	131	gear	-	yes	3	minecraft:cobbled_deepslate==Cobbled Deepslate=- ; minecraft:cobblestone==Cobblestone=general 1 ; minecraft:blackstone==Blackstone=-		all
+mowziesmobs:blowgun	대롱	Blowgun	300	gear	-	yes	0			all
+mowziesmobs:ice_crystal	빙하수정	Ice Crystal	600	-	-	yes	0			all
+mowziesmobs:naga_fang_dagger	나가 송곳니 단검	Naga Fang Dagger	131	gear	-	yes	1	mowziesmobs:naga_fang=나가의 송곳니=Naga Fang=-		all
+mowziesmobs:earthrend_gauntlet		Earthrend Gauntlet	400	gear	-	yes	3	minecraft:cobbled_deepslate==Cobbled Deepslate=- ; minecraft:cobblestone==Cobblestone=general 1 ; minecraft:blackstone==Blackstone=-		all
+mowziesmobs:sculptor_staff		Geomancer Staff	200	gear	-	yes	1	mowziesmobs:bluff_rod==Bluff Rod=no-chest		all
+mowziesmobs:sand_rake		Sand Rake	64	-	-	yes	52	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +42		all
+mowziesmobs:geomancer_beads		Geomancer Beads	363	gear	-	yes	1	mowziesmobs:bluff_rod==Bluff Rod=no-chest		all
+mowziesmobs:geomancer_robe		Geomancer Robe	528	gear	-	yes	1	mowziesmobs:bluff_rod==Bluff Rod=no-chest		all
+mowziesmobs:geomancer_belt		Geomancer Belt	495	gear	-	yes	1	mowziesmobs:bluff_rod==Bluff Rod=no-chest		all
+mowziesmobs:geomancer_sandals		Geomancer Sandals	429	gear	-	yes	1	mowziesmobs:bluff_rod==Bluff Rod=no-chest		all
+mowziesmobs:elokosa_paw_full		Paw of the Full Moon	3	-	-	yes	0			all
+mowziesmobs:elokosa_paw_gibbous		Paw of the Gibbous Moon	3	-	-	yes	0			all
+mowziesmobs:elokosa_paw_half		Paw of the Half Moon	3	-	-	yes	0			all
+mowziesmobs:elokosa_paw_crescent		Paw of the Crescent Moon	3	-	-	yes	0			all
+mowziesmobs:elokosa_paw_new		Paw of the New Moon	3	-	-	yes	0			all
+ef_weapon_extended:iron_knuckles		Iron Knuckles	251	gear	blacksmith 485	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+ef_weapon_extended:gold_knuckles		Gold Knuckles	64	gear	blacksmith 100	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+ef_weapon_extended:diamond_knuckles		Diamond Knuckles	1561	gear	blacksmith 2800	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+ef_weapon_extended:netherite_knuckles		Netherite Knuckles	2031	gear	blacksmith 46900	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+epicfight:uchigatana	우치가타나	Uchigatana	1625	gear	blacksmith 42150	yes	0			all
+epicfight:wooden_greatsword		Wooden Greatsword	59	gear	blacksmith 750	yes	52	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +42		all
+epicfight:stone_greatsword	돌 대검	Stone Greatsword	131	gear	blacksmith 4400	yes	3	minecraft:cobbled_deepslate==Cobbled Deepslate=- ; minecraft:cobblestone==Cobblestone=general 1 ; minecraft:blackstone==Blackstone=-		all
+epicfight:iron_greatsword	철 대검	Iron Greatsword	250	gear	blacksmith 8500	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+epicfight:golden_greatsword	금 대검	Golden Greatsword	32	gear	blacksmith 3604	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+epicfight:diamond_greatsword	다이아몬드 대검	Diamond Greatsword	1561	gear	blacksmith 42500	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+epicfight:netherite_greatsword	네더라이트 대검	Netherite Greatsword	2031	gear	blacksmith 180650	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+epicfight:wooden_spear		Wooden Spear	59	gear	blacksmith 55	yes	52	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +42		all
+epicfight:stone_spear	돌 창	Stone Spear	131	gear	blacksmith 190	yes	3	minecraft:cobbled_deepslate==Cobbled Deepslate=- ; minecraft:cobblestone==Cobblestone=general 1 ; minecraft:blackstone==Blackstone=-		all
+epicfight:iron_spear	철 창	Iron Spear	250	gear	blacksmith 606	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+epicfight:golden_spear	금 창	Golden Spear	32	gear	blacksmith 114	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+epicfight:diamond_spear	다이아몬드 창	Diamond Spear	1561	gear	blacksmith 4006	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+epicfight:netherite_spear	네더라이트 창	Netherite Spear	2031	gear	blacksmith 111000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+epicfight:wooden_tachi		Wooden Tachi	59	gear	blacksmith 100	yes	52	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +42		all
+epicfight:stone_tachi		Stone Tachi	131	gear	blacksmith 300	yes	3	minecraft:cobbled_deepslate==Cobbled Deepslate=- ; minecraft:cobblestone==Cobblestone=general 1 ; minecraft:blackstone==Blackstone=-		all
+epicfight:iron_tachi	철 태도	Iron Tachi	250	gear	blacksmith 1202	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+epicfight:golden_tachi	금 태도	Golden Tachi	32	gear	blacksmith 1310	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+epicfight:diamond_tachi	다이아몬드 태도	Diamond Tachi	1561	gear	blacksmith 12000	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+epicfight:netherite_tachi	네더라이트 태도	Netherite Tachi	2031	gear	blacksmith 121000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+epicfight:wooden_longsword		Wooden Longsword	59	gear	blacksmith 100	yes	52	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +42		all
+epicfight:stone_longsword		Stone Longsword	131	gear	blacksmith 300	yes	3	minecraft:cobbled_deepslate==Cobbled Deepslate=- ; minecraft:cobblestone==Cobblestone=general 1 ; minecraft:blackstone==Blackstone=-		all
+epicfight:iron_longsword	철 장검	Iron Longsword	250	gear	blacksmith 1202	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+epicfight:golden_longsword	금 장검	Golden Longsword	32	gear	blacksmith 1310	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+epicfight:diamond_longsword	다이아몬드 장검	Diamond Longsword	1561	gear	blacksmith 12000	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+epicfight:netherite_longsword	네더라이트 장검	Netherite Longsword	2031	gear	blacksmith 121000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+epicfight:wooden_dagger		Wooden Dagger	59	gear	blacksmith 30	yes	52	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +42		all
+epicfight:stone_dagger	돌 단검	Stone Dagger	131	gear	blacksmith 60	yes	3	minecraft:cobbled_deepslate==Cobbled Deepslate=- ; minecraft:cobblestone==Cobblestone=general 1 ; minecraft:blackstone==Blackstone=-		all
+epicfight:iron_dagger	철 단검	Iron Dagger	250	gear	blacksmith 302	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+epicfight:golden_dagger	금 단검	Golden Dagger	32	gear	blacksmith 602	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+epicfight:diamond_dagger	다이아몬드 단검	Diamond Dagger	1561	gear	blacksmith 2002	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+epicfight:netherite_dagger	네더라이트 단검	Netherite Dagger	2031	gear	blacksmith 106000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+epicfight:glove	글러브	Glove	255	gear	blacksmith 100	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+epicfight:bokken	목검	Bokken	59	gear	blacksmith 215	yes	52	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +42		all
+epicfight:stray_hat	스트레이 모자	Stray Hat	44	gear	blacksmith 265	yes	1	minecraft:string==String=fisher 1		all
+epicfight:stray_robe	스트레이 로브	Stray Robe	64	gear	blacksmith 800	yes	1	minecraft:string==String=fisher 1		all
+epicfight:stray_pants	스트레이 바지	Stray Pants	60	gear	blacksmith 530	yes	1	minecraft:string==String=fisher 1		all
+wom:agony		Agony	1625	gear	blacksmith 130000	yes	1	minecraft:quartz==Nether Quartz=blacksmith 20		all
+wom:tormented_mind		Torment	1625	gear	blacksmith 160000	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+wom:ruine		Ruine	1625	gear	blacksmith 180000	yes	1	minecraft:obsidian==Obsidian=blacksmith 20		all
+wom:ender_blaster		Ender blaster	3250	gear	-	no	1	minecraft:crying_obsidian==Crying Obsidian=-		all
+wom:antitheus		Antitheus	6666	gear	blacksmith 400000	yes	1	wom:demon_seal==Demon seal=no-chest		all
+wom:satsujin		Satsujin	1666	gear	blacksmith 283250	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wom:herrscher		Herrscher	1582	gear	blacksmith 120000	yes	1	minecraft:quartz==Nether Quartz=blacksmith 20		all
+wom:gesetz		Gesetz	4157	gear	blacksmith 110000	yes	1	minecraft:quartz==Nether Quartz=blacksmith 20		all
+wom:moonless		Moonless	1625	gear	blacksmith 150000	yes	1	minecraft:quartz==Nether Quartz=blacksmith 20		all
+wom:solar		Solar	1625	gear	blacksmith 380000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wom:napoleon		Napoleon	1625	gear	blacksmith 380000	yes	1	minecraft:quartz_block==Block of Quartz=-		all
+wom:evil_tachi		Evil Ôdachi	2031	gear	blacksmith 130000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wom:hollow_longsword		Hollow Longsword	250	gear	blacksmith 60000	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+wom:jabberwocky		Clawed Gauntle	1582	gear	blacksmith 120000	yes	1	minecraft:quartz==Nether Quartz=blacksmith 20		all
+wom:nova		Nova	3856	gear	blacksmith 220000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wom:orbit		Orbit	1625	gear	blacksmith 288750	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wom:blackstar		Blackstar	3856	gear	blacksmith 260000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wom:iron_greataxe		Iron Greataxe	250	gear	blacksmith 15000	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+wom:golden_greataxe		Golden Greataxe	32	gear	blacksmith 13000	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+wom:diamond_greataxe		Diamond Greataxe	1561	gear	blacksmith 60000	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+wom:netherite_greataxe		Netherite Greataxe	2031	gear	blacksmith 250000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wom:wooden_staff		Wooden staff	147	gear	blacksmith 500	yes	52	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +42		all
+wom:stone_staff		Stone staff	327	gear	blacksmith 500	yes	3	minecraft:cobbled_deepslate==Cobbled Deepslate=- ; minecraft:cobblestone==Cobblestone=general 1 ; minecraft:blackstone==Blackstone=-		all
+wom:iron_staff		Iron staff	625	gear	blacksmith 2000	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+wom:golden_staff		Golden staff 	80	gear	blacksmith 2000	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+wom:diamond_staff		Diamond staff	3902	gear	blacksmith 12000	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+wom:netherite_staff		Netherite staff	5077	gear	blacksmith 50000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wom:netherite_mask		Netherite Mask	720	gear	blacksmith 336500	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wom:netherite_manicle		Netherite chains	720	gear	blacksmith 305000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wom:netherite_belt		Netherite Belt	720	gear	blacksmith 304500	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wom:netherite_chains		Netherite shackles	720	gear	blacksmith 308000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wom:emerald_earrings		Emerald ear rings	640	gear	blacksmith 261250	yes	1	minecraft:emerald==Emerald=-		all
+wom:emerald_chakra		Emerald back cercle	640	gear	blacksmith 274750	yes	1	minecraft:emerald==Emerald=-		all
+wom:emerald_tasset		Emerald tasset	640	gear	blacksmith 272250	yes	1	minecraft:emerald==Emerald=-		all
+wom:emerald_anklebracelet		Emerald ankle bracelet	640	gear	blacksmith 234250	yes	1	minecraft:emerald==Emerald=-		all
+wom:diamond_crown		Diamond crown	560	gear	blacksmith 186500	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+wom:diamond_armbracelet		Diamond armlet	560	gear	blacksmith 137250	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+wom:diamond_legtopseal		Diamond thigh strap	560	gear	blacksmith 176750	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+wom:diamond_legbottomseal		Diamond calf strap	560	gear	blacksmith 161500	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+wom:golden_monocle		Golden monocle	400	gear	blacksmith 86750	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+wom:golden_kit		Golden suspenders	400	gear	blacksmith 22500	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+wom:golden_chrono		Golden Pocket watch	400	gear	blacksmith 28000	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+wom:golden_mokassin		Golden moccasins	400	gear	blacksmith 86750	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+wom:cursed_mask		Cursed Mask	560	gear	blacksmith 125250	yes	1	minecraft:bone_block==Bone Block=-		all
+wom:unholy_cursed_mask		Unholy Mask	560	gear	blacksmith 233500	yes	1	minecraft:coal_block==Block of Coal=-		all
+wom:demon_bracelet		Demon bracelets	1136	gear	blacksmith 234500	yes	1	minecraft:netherite_scrap==Netherite Scrap=blacksmith 3000		all
+wom:celerity_bracelet		Celerity bracelets	1136	-	-	yes	1	minecraft:netherite_scrap==Netherite Scrap=blacksmith 3000		all
+wom:obsidian_bracelet		Obsidian bracelets	1136	-	-	yes	1	minecraft:netherite_scrap==Netherite Scrap=blacksmith 3000		all
+skill_tree_rpgs:orb_of_oblivion	망각의 구슬	Orb of Oblivion	1	-	-	yes	0			all
+paladins:stone_claymore	돌 클레이모어	Stone Claymore	131	gear	blacksmith 565	yes	1	minecraft:cobblestone==Cobblestone=general 1		all
+paladins:iron_claymore	철 클레이모어	Iron Claymore	250	gear	blacksmith 1600	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+paladins:golden_claymore	금 클레이모어	Golden Claymore	32	gear	blacksmith 185	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+paladins:diamond_claymore	다이아몬드 클레이모어	Diamond Claymore	1561	gear	blacksmith 8350	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+paladins:netherite_claymore	네더라이트 클레이모어	Netherite Claymore	2031	gear	blacksmith 50000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+paladins:wooden_great_hammer	나무 대형 망치	Wooden Great Hammer	59	gear	blacksmith 170	yes	52	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +42		all
+paladins:stone_great_hammer	돌 대형 망치	Stone Great Hammer	131	gear	blacksmith 490	yes	3	minecraft:cobbled_deepslate==Cobbled Deepslate=- ; minecraft:cobblestone==Cobblestone=general 1 ; minecraft:blackstone==Blackstone=-		all
+paladins:iron_great_hammer	철 대형 망치	Iron Great Hammer	250	gear	blacksmith 1350	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+paladins:golden_great_hammer	금 대형 망치	Golden Great Hammer	32	gear	blacksmith 170	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+paladins:diamond_great_hammer	다이아몬드 대형 망치	Diamond Great Hammer	1561	gear	blacksmith 5050	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+paladins:netherite_great_hammer	네더라이트 대형 망치	Netherite Great Hammer	2031	gear	blacksmith 50000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+paladins:iron_mace	철 메이스	Iron Mace	250	gear	blacksmith 1950	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+paladins:golden_mace	금 메이스	Golden Mace	32	gear	blacksmith 205	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+paladins:diamond_mace	다이아몬드 메이스	Diamond Mace	1561	gear	blacksmith 12250	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+paladins:netherite_mace	네더라이트 메이스	Netherite Mace	2031	gear	blacksmith 50000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+paladins:acolyte_wand	수련생 완드	Acolyte Wand	131	-	blacksmith 10	yes	1	minecraft:stick==Stick=food 1		all
+paladins:holy_wand	신성한 완드	Holy Wand	250	-	blacksmith 900	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+paladins:diamond_holy_wand	다이아몬드 신성한 완드	Diamond Holy Wand	1561	-	blacksmith 2600	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+paladins:netherite_holy_wand	네더라이트 신성한 완드	Netherite Holy Wand	2031	-	blacksmith 107500	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+paladins:holy_staff	신성한 스태프	Holy Staff	250	gear	blacksmith 2400	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+paladins:diamond_holy_staff	다이아몬드 신성한 스태프	Diamond Holy Staff	1561	gear	blacksmith 10800	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+paladins:netherite_holy_staff	네더라이트 신성한 스태프	Netherite Holy Staff	2031	gear	blacksmith 108000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+paladins:ruby_holy_staff	루비 신성한 스태프	Ruby Holy Staff	2031	gear	blacksmith 7900	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+paladins:ruby_claymore	루비 클레이모어	Ruby Claymore	2031	gear	blacksmith 73900	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+paladins:ruby_great_hammer	루비 대형 망치	Ruby Great Hammer	2031	gear	blacksmith 65400	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+paladins:ruby_mace	루비 메이스	Ruby Mace	2031	gear	blacksmith 83550	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+paladins:iron_kite_shield	철 카이트 방패	Iron Kite Shield	336	gear	blacksmith 1802	yes	53	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +43		all
+paladins:golden_kite_shield	금 카이트 방패	Golden Kite Shield	168	gear	blacksmith 3602	yes	53	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +43		all
+paladins:diamond_kite_shield	다이아몬드 카이트 방패	Diamond Kite Shield	672	gear	blacksmith 18000	yes	53	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +43		all
+paladins:netherite_kite_shield	네더라이트 카이트 방패	Netherite Kite Shield	1344	gear	blacksmith 109250	yes	53	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +43		all
+paladins:ruby_kite_shield	루비 카이트 방패	Ruby Kite Shield	2688	gear	blacksmith 20250	yes	53	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +43		all
+paladins:paladin_armor_head	팔라딘 투구	Paladin Helmet	165	gear	blacksmith 1750	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+paladins:paladin_armor_chest	팔라딘 흉갑	Paladin Chestplate	240	gear	blacksmith 3450	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+paladins:paladin_armor_legs	팔라딘 레깅스	Paladin Leggings	225	gear	blacksmith 3900	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+paladins:paladin_armor_feet	팔라딘 부츠	Paladin Boots	195	gear	blacksmith 1750	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+paladins:crusader_armor_head	성전사 투구	Crusader Helmet	275	gear	blacksmith 15400	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+paladins:crusader_armor_chest	성전사 흉갑	Crusader Chestplate	400	gear	blacksmith 12000	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+paladins:crusader_armor_legs	성전사 레깅스	Crusader Leggings	375	gear	blacksmith 11750	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+paladins:crusader_armor_feet	성전사 부츠	Crusader Boots	325	gear	blacksmith 15400	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+paladins:netherite_crusader_armor_head	네더라이트 성전사 투구	Netherite Crusader Helmet	407	gear	blacksmith 17550	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+paladins:netherite_crusader_armor_chest	네더라이트 성전사 흉갑	Netherite Crusader Chestplate	592	gear	blacksmith 15400	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+paladins:netherite_crusader_armor_legs	네더라이트 성전사 레깅스	Netherite Crusader Leggings	555	gear	blacksmith 16450	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+paladins:netherite_crusader_armor_feet	네더라이트 성전사 부츠	Netherite Crusader Boots	481	gear	blacksmith 17550	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+paladins:priest_robe_head	사제 칼라	Priest Collar	110	gear	blacksmith 10050	yes	16	minecraft:white_wool==White Wool=farmer 3 ; minecraft:orange_wool==Orange Wool=general 3 ; minecraft:magenta_wool==Magenta Wool=general 3 ; minecraft:light_blue_wool==Light Blue Wool=general 3 ; minecraft:yellow_wool==Yellow Wool=general 3 ; minecraft:lime_wool==Lime Wool=general 3 ; minecraft:pink_wool==Pink Wool=general 3 ; minecraft:gray_wool==Gray Wool=general 3 ; minecraft:light_gray_wool==Light Gray Wool=general 3 ; minecraft:cyan_wool==Cyan Wool=general 3 ; +6		all
+paladins:priest_robe_chest	사제 의복	Priest Vestment	160	gear	blacksmith 2600	yes	16	minecraft:white_wool==White Wool=farmer 3 ; minecraft:orange_wool==Orange Wool=general 3 ; minecraft:magenta_wool==Magenta Wool=general 3 ; minecraft:light_blue_wool==Light Blue Wool=general 3 ; minecraft:yellow_wool==Yellow Wool=general 3 ; minecraft:lime_wool==Lime Wool=general 3 ; minecraft:pink_wool==Pink Wool=general 3 ; minecraft:gray_wool==Gray Wool=general 3 ; minecraft:light_gray_wool==Light Gray Wool=general 3 ; minecraft:cyan_wool==Cyan Wool=general 3 ; +6		all
+paladins:priest_robe_legs	사제 바지	Priest Trousers	150	gear	blacksmith 2750	yes	16	minecraft:white_wool==White Wool=farmer 3 ; minecraft:orange_wool==Orange Wool=general 3 ; minecraft:magenta_wool==Magenta Wool=general 3 ; minecraft:light_blue_wool==Light Blue Wool=general 3 ; minecraft:yellow_wool==Yellow Wool=general 3 ; minecraft:lime_wool==Lime Wool=general 3 ; minecraft:pink_wool==Pink Wool=general 3 ; minecraft:gray_wool==Gray Wool=general 3 ; minecraft:light_gray_wool==Light Gray Wool=general 3 ; minecraft:cyan_wool==Cyan Wool=general 3 ; +6		all
+paladins:priest_robe_feet	사제 부츠	Priest Boots	130	gear	blacksmith 10050	yes	16	minecraft:white_wool==White Wool=farmer 3 ; minecraft:orange_wool==Orange Wool=general 3 ; minecraft:magenta_wool==Magenta Wool=general 3 ; minecraft:light_blue_wool==Light Blue Wool=general 3 ; minecraft:yellow_wool==Yellow Wool=general 3 ; minecraft:lime_wool==Lime Wool=general 3 ; minecraft:pink_wool==Pink Wool=general 3 ; minecraft:gray_wool==Gray Wool=general 3 ; minecraft:light_gray_wool==Light Gray Wool=general 3 ; minecraft:cyan_wool==Cyan Wool=general 3 ; +6		all
+paladins:prior_robe_head	수도사 칼라	Prior Collar	220	gear	blacksmith 19800	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+paladins:prior_robe_chest	수도사 의복	Prior Vestment	320	gear	blacksmith 4900	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+paladins:prior_robe_legs	수도사 바지	Prior Trousers	300	gear	blacksmith 6300	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+paladins:prior_robe_feet	수도사 부츠	Prior Boots	260	gear	blacksmith 19800	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+paladins:netherite_prior_robe_head	네더라이트 수도사 칼라	Netherite Prior Collar	330	gear	blacksmith 24350	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+paladins:netherite_prior_robe_chest	네더라이트 수도사 의복	Netherite Prior Vestment	480	gear	blacksmith 7650	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+paladins:netherite_prior_robe_legs	네더라이트 수도사 바지	Netherite Prior Trousers	450	gear	blacksmith 11750	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+paladins:netherite_prior_robe_feet	네더라이트 수도사 부츠	Netherite Prior Boots	390	gear	blacksmith 24350	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+epicfightx:great_tachi		item.epicfightx.great_tachi	1561	gear	blacksmith 60000	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+epicfightx:yoto		item.epicfightx.yoto	1561	gear	blacksmith 60000	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+aquamirae:terrible_sword	끔찍한 검	Terrible Sword	750	gear	-	yes	2	aquamirae:ship_graveyard_echo=무덤의 메아리=Echo of the Ship Graveyard=no-chest ; aquamirae:anglers_fang=아귀의 이빨=Angler's Fang=no-chest		all
+aquamirae:fin_cutter	지느러미 절단기	Fin Cutter	1000	gear	-	yes	2	minecraft:diamond==Diamond=blacksmith 1000 ; aquamirae:ship_graveyard_echo=무덤의 메아리=Echo of the Ship Graveyard=no-chest		all
+aquamirae:terrible_helmet	끔찍한 투구	Terrible Helmet	275	gear	-	yes	2	aquamirae:ship_graveyard_echo=무덤의 메아리=Echo of the Ship Graveyard=no-chest ; aquamirae:anglers_fang=아귀의 이빨=Angler's Fang=no-chest		all
+aquamirae:terrible_chestplate	끔찍한 흉갑	Terrible Chestplate	400	gear	-	yes	2	aquamirae:ship_graveyard_echo=무덤의 메아리=Echo of the Ship Graveyard=no-chest ; aquamirae:anglers_fang=아귀의 이빨=Angler's Fang=no-chest		all
+aquamirae:terrible_leggings	끔찍한 레깅스	Terrible Leggings	375	gear	-	yes	2	aquamirae:ship_graveyard_echo=무덤의 메아리=Echo of the Ship Graveyard=no-chest ; aquamirae:anglers_fang=아귀의 이빨=Angler's Fang=no-chest		all
+aquamirae:terrible_boots	끔찍한 부츠	Terrible Boots	325	gear	-	yes	2	aquamirae:ship_graveyard_echo=무덤의 메아리=Echo of the Ship Graveyard=no-chest ; aquamirae:anglers_fang=아귀의 이빨=Angler's Fang=no-chest		all
+aquamirae:divider	분열자	Divider	2200	gear	-	yes	2	aquamirae:ship_graveyard_echo=무덤의 메아리=Echo of the Ship Graveyard=no-chest ; aquamirae:abyssal_amethyst=심연의 자수정=Abyssal Amethyst=-		all
+aquamirae:whisper_of_the_abyss	심연의 속삭임	Whisper of the Abyss	1400	gear	-	yes	2	aquamirae:ship_graveyard_echo=무덤의 메아리=Echo of the Ship Graveyard=no-chest ; aquamirae:abyssal_amethyst=심연의 자수정=Abyssal Amethyst=-		all
+aquamirae:abyssal_heaume	눈부신 심연의 그레이트 헬름	Heaume of the Blinding Abyss	440	gear	-	yes	2	aquamirae:ship_graveyard_echo=무덤의 메아리=Echo of the Ship Graveyard=no-chest ; aquamirae:abyssal_amethyst=심연의 자수정=Abyssal Amethyst=-		all
+aquamirae:abyssal_brigantine	눈부신 심연의 브리간틴	Brigantine of the Blinding Abyss	640	gear	-	yes	2	aquamirae:ship_graveyard_echo=무덤의 메아리=Echo of the Ship Graveyard=no-chest ; aquamirae:abyssal_amethyst=심연의 자수정=Abyssal Amethyst=-		all
+aquamirae:abyssal_leggings	눈부신 심연의 레깅스	Leggings of the Blinding Abyss	600	gear	-	yes	2	aquamirae:ship_graveyard_echo=무덤의 메아리=Echo of the Ship Graveyard=no-chest ; aquamirae:abyssal_amethyst=심연의 자수정=Abyssal Amethyst=-		all
+aquamirae:abyssal_boots	눈부신 심연의 부츠	Boots of the Blinding Abyss	520	gear	-	yes	2	aquamirae:ship_graveyard_echo=무덤의 메아리=Echo of the Ship Graveyard=no-chest ; aquamirae:abyssal_amethyst=심연의 자수정=Abyssal Amethyst=-		all
+aquamirae:abyssal_tiara	눈부신 심연의 티아라	Tiara of the Blinding Abyss	440	gear	-	yes	2	aquamirae:ship_graveyard_echo=무덤의 메아리=Echo of the Ship Graveyard=no-chest ; aquamirae:abyssal_amethyst=심연의 자수정=Abyssal Amethyst=-		all
+aquamirae:remnants_saber	남은 자의 세이버	Remnant's Saber	100	gear	-	yes	2	aquamirae:ship_graveyard_echo=무덤의 메아리=Echo of the Ship Graveyard=no-chest ; aquamirae:sharp_bones=예리한 뼈=Sharp Bones=-		all
+aquamirae:poisoned_blade	독이 발린 칼날	Poisoned Blade	500	gear	-	yes	2	aquamirae:ship_graveyard_echo=무덤의 메아리=Echo of the Ship Graveyard=no-chest ; aquamirae:anglers_fang=아귀의 이빨=Angler's Fang=no-chest		all
+aquamirae:three_bolt_helmet	쓰리 볼트 헬멧	Three-Bolt Helmet	825	gear	-	yes	1	minecraft:air==Air=-		all
+aquamirae:three_bolt_suit	쓰리 볼트 슈트	Three-Bolt Suit	1200	gear	-	yes	1	minecraft:air==Air=-		all
+aquamirae:three_bolt_leggings	쓰리 볼트 레깅스	Three-Bolt Leggings	1125	gear	-	yes	1	minecraft:air==Air=-		all
+aquamirae:three_bolt_boots	쓰리 볼트 부츠	Three-Bolt Boots	975	gear	-	yes	1	minecraft:air==Air=-		all
+aquamirae:coral_lance	산호 랜스	Coral Lance	1400	gear	-	yes	1	aquamirae:ship_graveyard_echo=무덤의 메아리=Echo of the Ship Graveyard=no-chest		all
+aquamirae:dagger_of_greed	탐욕의 단검	Dagger of Greed	100	gear	-	yes	1	minecraft:air==Air=-		all
+aquamirae:sweet_lance	달콤한 랜스	Sweet Lance	1400	gear	-	yes	1	aquamirae:ship_graveyard_echo=무덤의 메아리=Echo of the Ship Graveyard=no-chest		all
+aquamirae:poisoned_chakra	독이 발린 차크람	Poisoned Chakram	1200	-	-	yes	2	aquamirae:ship_graveyard_echo=무덤의 메아리=Echo of the Ship Graveyard=no-chest ; aquamirae:anglers_fang=아귀의 이빨=Angler's Fang=no-chest		all
+aquamirae:maze_rose	미로의 장미	Maze Rose	1800	-	-	yes	2	aquamirae:ship_graveyard_echo=무덤의 메아리=Echo of the Ship Graveyard=no-chest ; aquamirae:abyssal_amethyst=심연의 자수정=Abyssal Amethyst=-		all
+invincible:debug		item.invincible.debug	59	gear	-	yes	52	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +42		all
+invincible:custom_combo_demo		item.invincible.custom_combo_demo	59	gear	-	yes	52	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +42		all
+invincible:custom_skill_demo		item.invincible.custom_skill_demo	59	gear	-	yes	52	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +42		all
+spmovesets:colmillo_salamandra		Salamander Fang	2031	gear	-	yes	1	spmovesets:orbe_pyro==Pyric Orb=no-chest|no-blockdrop|no-shop		all
+spmovesets:guadana_heraldo		Herald's Scythe	2031	gear	-	yes	1	spmovesets:orbe_darky==Shadow Orb=no-chest|no-blockdrop|no-shop		all
+spmovesets:lanza_serafin		Seraph's Lance	2031	gear	-	yes	1	spmovesets:orbe_goddy==Divine Orb=no-chest|no-blockdrop|no-shop		all
+spmovesets:lanza_glacial		Glacial Lance	2031	gear	-	yes	1	spmovesets:orbe_nowy==Frost Orb=no-chest|no-blockdrop|no-shop		all
+spmovesets:pulseras_choque		Shock Bracelets	2031	gear	-	yes	1	spmovesets:orbe_zyra==Impact Orb=no-chest|no-blockdrop|no-shop		all
+spmovesets:baston_tesla		Tesla Staff	2031	gear	-	yes	1	spmovesets:orbe_lectro==Lightning Orb=no-chest|no-blockdrop|no-shop		all
+spmovesets:katana_niebla		Mist Katana	2031	gear	-	yes	1	spmovesets:orbe_nebu==Mist Orb=no-chest|no-blockdrop|no-shop		all
+spmovesets:mazo_gravitatorio		Gravity Maul	2031	gear	-	yes	1	spmovesets:orbe_atsu==Gravity Orb=no-chest|no-blockdrop|no-shop		all
+spmovesets:nodachi_cirujano		Surgeon's Nodachi	2031	gear	-	yes	1	spmovesets:orbe_ope==Spatial Orb=no-chest|no-blockdrop|no-shop		all
+spmovesets:cuchillas_festival		Festival Cleavers	2031	gear	-	yes	1	spmovesets:orbe_sonna==Sound Orb=no-chest|no-blockdrop|no-shop		all
+spmovesets:aro_zodiacal		Zodiac Ring	2031	gear	-	yes	1	spmovesets:orbe_nita==Galactic Orb=no-chest|no-blockdrop|no-shop		all
+spmovesets:baculo_arbol		Staff of the Living Tree	2031	gear	-	yes	1	spmovesets:orbe_vita==Life Orb=no-chest|no-blockdrop|no-shop		all
+spmovesets:estoque_celuloide		Celluloid Rapier	2031	gear	-	yes	1	spmovesets:orbe_fryda==Projection Orb=no-chest|no-blockdrop|no-shop		all
+spmovesets:calavera_resonancia_1		Resonance Bowl · Needle Rhythm	3	-	-	yes	0			all
+spmovesets:calavera_resonancia_2		Resonance Bowl · Memory Echo	3	-	-	yes	0			all
+spmovesets:calavera_resonancia_3		Resonance Bowl · Serene Pulse	3	-	-	yes	0			all
+spmovesets:calavera_resonancia_4		Resonance Bowl · Divided Mind	3	-	-	yes	0			all
+rogues:flint_dagger	부싯돌 단검	Flint Dagger	131	gear	blacksmith 335	yes	1	minecraft:flint==Flint=blacksmith 10		all
+rogues:iron_dagger	철 단검	Iron Dagger	250	gear	blacksmith 870	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+rogues:golden_dagger	금 단검	Golden Dagger	32	gear	blacksmith 115	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+rogues:diamond_dagger	다이아몬드 단검	Diamond Dagger	1561	gear	blacksmith 2250	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+rogues:netherite_dagger	네더라이트 단검	Netherite Dagger	2031	gear	blacksmith 12450	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+rogues:iron_sickle	철 낫	Iron Sickle	250	gear	blacksmith 1400	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+rogues:golden_sickle	금 낫	Golden Sickle	32	gear	blacksmith 170	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+rogues:diamond_sickle	다이아몬드 낫	Diamond Sickle	1561	gear	blacksmith 6550	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+rogues:netherite_sickle	네더라이트 낫	Netherite Sickle	2031	gear	blacksmith 36250	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+rogues:stone_double_axe	돌 양날 도끼	Stone Double Axe	131	gear	blacksmith 610	yes	3	minecraft:cobbled_deepslate==Cobbled Deepslate=- ; minecraft:cobblestone==Cobblestone=general 1 ; minecraft:blackstone==Blackstone=-		all
+rogues:iron_double_axe	철 양날 도끼	Iron Double Axe	250	gear	blacksmith 1950	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+rogues:golden_double_axe	금 양날 도끼	Golden Double Axe	32	gear	blacksmith 205	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+rogues:diamond_double_axe	다이아몬드 양날 도끼	Diamond Double Axe	1561	gear	blacksmith 12250	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+rogues:netherite_double_axe	네더라이트 양날 도끼	Netherite Double Axe	2031	gear	blacksmith 50000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+rogues:iron_glaive	철 글레이브	Iron Glaive	250	gear	blacksmith 1850	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+rogues:golden_glaive	금 글레이브	Golden Glaive	32	gear	blacksmith 200	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+rogues:diamond_glaive	다이아몬드 글레이브	Diamond Glaive	1561	gear	blacksmith 13000	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+rogues:netherite_glaive	네더라이트 글레이브	Netherite Glaive	2031	gear	blacksmith 50250	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+rogues:ruby_dagger	루비 단검	Ruby Dagger	2031	gear	blacksmith 50200	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+rogues:ruby_sickle	루비 낫	Ruby Sickle	2031	gear	blacksmith 72850	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+rogues:ruby_double_axe	루비 양날 도끼	Ruby Double Axe	2031	gear	blacksmith 83550	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+rogues:ruby_glaive	루비 글레이브	Ruby Glaive	2031	gear	blacksmith 84100	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+rogues:rogue_armor_head	도적 복면	Rogue Mask	165	gear	blacksmith 1400	yes	1	minecraft:leather==Leather=farmer 1		all
+rogues:rogue_armor_chest	도적 조끼	Rogue Tunic	240	gear	blacksmith 1450	yes	1	minecraft:leather==Leather=farmer 1		all
+rogues:rogue_armor_legs	도적 바지	Rogue Pants	225	gear	blacksmith 1900	yes	1	minecraft:leather==Leather=farmer 1		all
+rogues:rogue_armor_feet	도적 부츠	Rogue Boots	195	gear	blacksmith 1400	yes	1	minecraft:leather==Leather=farmer 1		all
+rogues:assassin_armor_head	암살자 복면	Assassin Mask	275	gear	blacksmith 15500	yes	1	minecraft:rabbit_hide==Rabbit Hide=farmer 20		all
+rogues:assassin_armor_chest	암살자 조끼	Assassin Tunic	400	gear	blacksmith 3150	yes	1	minecraft:rabbit_hide==Rabbit Hide=farmer 20		all
+rogues:assassin_armor_legs	암살자 바지	Assassin Pants	375	gear	blacksmith 6350	yes	1	minecraft:rabbit_hide==Rabbit Hide=farmer 20		all
+rogues:assassin_armor_feet	암살자 부츠	Assassin Boots	325	gear	blacksmith 15500	yes	1	minecraft:rabbit_hide==Rabbit Hide=farmer 20		all
+rogues:netherite_assassin_armor_head	네더라이트 암살자 가면	Netherite Assassin Mask	407	gear	blacksmith 20250	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+rogues:netherite_assassin_armor_chest	네더라이트 암살자 튜닉	Netherite Assassin Tunic	592	gear	blacksmith 5150	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+rogues:netherite_assassin_armor_legs	네더라이트 암살자 바지	Netherite Assassin Pants	555	gear	blacksmith 12550	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+rogues:netherite_assassin_armor_feet	네더라이트 암살자 부츠	Netherite Assassin Boots	481	gear	blacksmith 20250	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+rogues:warrior_armor_head	전사 투구	Warrior Helmet	165	gear	blacksmith 2400	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+rogues:warrior_armor_chest	전사 흉갑	Warrior Chestplate	240	gear	blacksmith 2500	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+rogues:warrior_armor_legs	전사 레깅스	Warrior Leggings	225	gear	blacksmith 2550	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+rogues:warrior_armor_feet	전사 부츠	Warrior Boots	195	gear	blacksmith 760	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+rogues:berserker_armor_head	광전사 투구	Berserker Helmet	275	gear	blacksmith 18650	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+rogues:berserker_armor_chest	광전사 흉갑	Berserker Chestplate	400	gear	blacksmith 17500	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+rogues:berserker_armor_legs	광전사 레깅스	Berserker Leggings	375	gear	blacksmith 19400	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+rogues:berserker_armor_feet	광전사 부츠	Berserker Boots	325	gear	blacksmith 18650	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+rogues:netherite_berserker_armor_head	네더라이트 버서커 투구	Netherite Berserker Helmet	407	gear	blacksmith 20900	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+rogues:netherite_berserker_armor_chest	네더라이트 버서커 흉갑	Netherite Berserker Chestplate	592	gear	blacksmith 22450	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+rogues:netherite_berserker_armor_legs	네더라이트 버서커 각반	Netherite Berserker Leggings	555	gear	blacksmith 27150	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+rogues:netherite_berserker_armor_feet	네더라이트 버서커 부츠	Netherite Berserker Boots	481	gear	blacksmith 16500	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+farmersdelight:skillet	프라이팬	Skillet	250	gear	blacksmith 1201	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+farmersdelight:flint_knife	부싯돌 식칼	Flint Knife	131	gear	blacksmith 22	yes	1	minecraft:flint==Flint=blacksmith 10		all
+farmersdelight:iron_knife	철 식칼	Iron Knife	250	gear	blacksmith 302	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+farmersdelight:diamond_knife	다이아몬드 식칼	Diamond Knife	1561	gear	blacksmith 2002	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+farmersdelight:netherite_knife	네더라이트 식칼	Netherite Knife	2031	gear	blacksmith 42402	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+farmersdelight:golden_knife	금 식칼	Golden Knife	32	gear	blacksmith 602	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+starcatcher:starcatcher_rod	스타캐쳐의 낚싯대	Starcatcher's Rod	128	-	fisher 62	no	0			all
+starcatcher:naturalist_rod	자연학자 낚싯대	Naturalist Rod	128	-	fisher 10000	no	0			all
+starcatcher:iceborn_rod	아이스본 낚싯대	Iceborn Rod	128	-	fisher 10000	no	0			all
+starcatcher:magmaforged_rod	용암벼림 낚싯대	Magmaforged Rod	128	-	fisher 10000	no	0			all
+starcatcher:slimed_rod	끈적한 낚싯대	Slimed Rod	128	-	fisher 10000	no	0			all
+starcatcher:sharktooth_rod	상어이빨 낚싯대	Sharktooth Rod	128	-	fisher 10000	no	0			all
+starcatcher:azure_crystal_rod	푸른 수정 낚싯대	Azure Crystal Rod	128	-	fisher 10000	no	0			all
+starcatcher:bamboo_rod	대나무 낚싯대	Bamboo Rod	128	-	fisher 10000	no	0			all
+starcatcher:obsidian_rod	흑요석 낚싯대	Obsidian Rod	128	-	fisher 10000	no	0			all
+starcatcher:boner_rod	골때리는 낚싯대	Boner Rod	128	-	fisher 10000	no	0			all
+starcatcher:sky_rod	하늘 낚싯대	Sky Rod	128	-	fisher 10000	no	0			all
+starcatcher:lush_glowberry_rod	무성한 발광 열매 낚싯대	Lush Glowberry Rod	128	-	fisher 10000	no	0			all
+starcatcher:humble_rod	초라한 낚싯대	Humble Rod	128	-	fisher 10000	no	0			all
+cataclysm:coral_spear	산호 창	Coral Spear	110	gear	-	yes	0			all
+cataclysm:coral_bardiche	산호 바르디슈	Coral Bardiche	160	gear	-	yes	0			all
+cataclysm:athame	의식용 단검	Athame	250	gear	-	yes	1	minecraft:prismarine_shard==Prismarine Shard=fisher 4		all
+cataclysm:khopesh	코피스	Khopesh	750	gear	-	yes	1	cataclysm:ancient_metal_ingot=고대의 금속 주괴=Ancient Metal Ingot=boss|no-chest|no-shop		all
+cataclysm:black_steel_sword	흑강 검	Black Steel Sword	750	gear	-	yes	1	cataclysm:black_steel_ingot=흑강 주괴=Black Steel Ingot=boss|no-chest|no-shop		all
+cataclysm:black_steel_shovel	흑강 삽	Black Steel Shovel	750	gear	-	yes	1	cataclysm:black_steel_ingot=흑강 주괴=Black Steel Ingot=boss|no-chest|no-shop		all
+cataclysm:black_steel_pickaxe	흑강 곡괭이	Black Steel Pickaxe	750	gear	-	yes	1	cataclysm:black_steel_ingot=흑강 주괴=Black Steel Ingot=boss|no-chest|no-shop		all
+cataclysm:black_steel_axe	흑강 도끼	Black Steel Axe	750	gear	-	yes	1	cataclysm:black_steel_ingot=흑강 주괴=Black Steel Ingot=boss|no-chest|no-shop		all
+cataclysm:black_steel_hoe	흑강 괭이	Black Steel Hoe	750	gear	-	yes	1	cataclysm:black_steel_ingot=흑강 주괴=Black Steel Ingot=boss|no-chest|no-shop		all
+cataclysm:black_steel_targe	흑강 타지	Black Steel Targe	840	gear	-	yes	1	cataclysm:black_steel_ingot=흑강 주괴=Black Steel Ingot=boss|no-chest|no-shop		all
+cataclysm:azure_sea_shield	청해의 방패	Azure Sea Shield	514	gear	-	yes	1	cataclysm:lacrima=라크리마=Lacrima=boss|no-chest|no-shop		all
+cataclysm:laser_gatling	레이저 개틀링	Laser Gatling	50	-	-	yes	0			all
+cataclysm:bone_reptile_helmet	본 렙타일 투구	Bone Reptile Helmet	385	gear	-	yes	1	cataclysm:ancient_metal_ingot=고대의 금속 주괴=Ancient Metal Ingot=boss|no-chest|no-shop		all
+cataclysm:bone_reptile_chestplate	본 렙타일 흉갑	Bone Reptile Chestplate	560	gear	-	yes	1	cataclysm:ancient_metal_ingot=고대의 금속 주괴=Ancient Metal Ingot=boss|no-chest|no-shop		all
+cataclysm:monstrous_helm	괴물같은 투구	Monstrous Helm	407	gear	-	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+cataclysm:bloom_stone_pauldrons	개화의 돌 견갑	Bloom Stone Pauldrons	480	gear	-	yes	1	cataclysm:amethyst_crab_shell=자수정 게 껍데기=Amethyst Crab Shell=boss|no-chest|no-shop		all
+adorablehamsterpets:hamster_armor_acorn		Acorn Hamster Armor	120	-	-	yes	0			all
+adorablehamsterpets:hamster_armor_iron		Iron Hamster Armor	350	-	-	yes	0			all
+adorablehamsterpets:hamster_armor_gold		Gold Hamster Armor	100	-	-	yes	0			all
+adorablehamsterpets:hamster_armor_diamond		Diamond Hamster Armor	900	-	-	yes	0			all
+adorablehamsterpets:hamster_armor_netherite		Netherite Hamster Armor	1800	-	-	yes	0			all
+farm_and_charm:pitchfork	쇠스랑	Pitchfork	250	gear	farmer 450	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+farm_and_charm:compost	퇴비	Compost	10	-	-	yes	0			all
+farm_and_charm:dungarees	멜빵바지	Dungarees	75	gear	blacksmith 530	yes	1	minecraft:leather==Leather=farmer 1		all
+crittersandcompanions:grappling_hook		Grappling Hook	256	-	-	yes	1	crittersandcompanions:silk==Silk=no-chest		all
+crittersandcompanions:acorn_hat		Acorn Hat	55	gear	blacksmith 23400	yes	1	crittersandcompanions:acorn==Acorn=-		all
+wizards:wand_novice	초심자 완드	Novice Wand	131	-	blacksmith 102	yes	1	minecraft:stick==Stick=food 1		all
+wizards:wand_arcane	비전 완드	Arcane Wand	1561	-	blacksmith 612	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+wizards:wand_fire	불 완드	Fire Wand	1561	-	blacksmith 640	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+wizards:wand_frost	서리 완드	Frost Wand	1561	-	blacksmith 302	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+wizards:wand_netherite_arcane	네더라이트 비전 완드	Netherite Arcane Wand	2031	-	blacksmith 102550	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wizards:wand_netherite_fire	네더라이트 불 완드	Netherite Fire Wand	2031	-	blacksmith 102600	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wizards:wand_netherite_frost	네더라이트 서리 완드	Netherite Frost Wand	2031	-	blacksmith 101750	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wizards:staff_wizard	마법사 스태프	Wizard Staff	250	gear	blacksmith 320	yes	1	minecraft:stick==Stick=food 1		all
+wizards:staff_arcane	비전 스태프	Arcane Staff	1561	gear	blacksmith 1400	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+wizards:staff_fire	불 스태프	Fire Staff	1561	gear	blacksmith 1400	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+wizards:staff_frost	서리 스태프	Frost Staff	1561	gear	blacksmith 1400	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+wizards:staff_netherite_arcane	네더라이트 비전 스태프	Netherite Arcane Staff	2031	gear	blacksmith 102650	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wizards:staff_netherite_fire	네더라이트 불 스태프	Netherite Fire Staff	2031	gear	blacksmith 102750	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wizards:staff_netherite_frost	네더라이트 서리 스태프	Netherite Frost Staff	2031	gear	blacksmith 101800	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wizards:staff_ruby_fire	루비 불 스태프	Ruby Fire Staff	2031	gear	blacksmith 7900	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wizards:wizard_robe_head	마법사 모자	Wizard Hat	110	gear	blacksmith 20700	yes	16	minecraft:white_wool==White Wool=farmer 3 ; minecraft:orange_wool==Orange Wool=general 3 ; minecraft:magenta_wool==Magenta Wool=general 3 ; minecraft:light_blue_wool==Light Blue Wool=general 3 ; minecraft:yellow_wool==Yellow Wool=general 3 ; minecraft:lime_wool==Lime Wool=general 3 ; minecraft:pink_wool==Pink Wool=general 3 ; minecraft:gray_wool==Gray Wool=general 3 ; minecraft:light_gray_wool==Light Gray Wool=general 3 ; minecraft:cyan_wool==Cyan Wool=general 3 ; +6		all
+wizards:wizard_robe_chest	마법사 로브 상의	Wizard Robe Top	160	gear	blacksmith 5350	yes	16	minecraft:white_wool==White Wool=farmer 3 ; minecraft:orange_wool==Orange Wool=general 3 ; minecraft:magenta_wool==Magenta Wool=general 3 ; minecraft:light_blue_wool==Light Blue Wool=general 3 ; minecraft:yellow_wool==Yellow Wool=general 3 ; minecraft:lime_wool==Lime Wool=general 3 ; minecraft:pink_wool==Pink Wool=general 3 ; minecraft:gray_wool==Gray Wool=general 3 ; minecraft:light_gray_wool==Light Gray Wool=general 3 ; minecraft:cyan_wool==Cyan Wool=general 3 ; +6		all
+wizards:wizard_robe_legs	마법사 로브 하의	Wizard Robe Bottom	150	gear	blacksmith 7100	yes	16	minecraft:white_wool==White Wool=farmer 3 ; minecraft:orange_wool==Orange Wool=general 3 ; minecraft:magenta_wool==Magenta Wool=general 3 ; minecraft:light_blue_wool==Light Blue Wool=general 3 ; minecraft:yellow_wool==Yellow Wool=general 3 ; minecraft:lime_wool==Lime Wool=general 3 ; minecraft:pink_wool==Pink Wool=general 3 ; minecraft:gray_wool==Gray Wool=general 3 ; minecraft:light_gray_wool==Light Gray Wool=general 3 ; minecraft:cyan_wool==Cyan Wool=general 3 ; +6		all
+wizards:wizard_robe_feet	마법사 부츠	Wizard Boots	130	gear	blacksmith 20700	yes	16	minecraft:white_wool==White Wool=farmer 3 ; minecraft:orange_wool==Orange Wool=general 3 ; minecraft:magenta_wool==Magenta Wool=general 3 ; minecraft:light_blue_wool==Light Blue Wool=general 3 ; minecraft:yellow_wool==Yellow Wool=general 3 ; minecraft:lime_wool==Lime Wool=general 3 ; minecraft:pink_wool==Pink Wool=general 3 ; minecraft:gray_wool==Gray Wool=general 3 ; minecraft:light_gray_wool==Light Gray Wool=general 3 ; minecraft:cyan_wool==Cyan Wool=general 3 ; +6		all
+wizards:arcane_robe_head	비전 모자	Arcane Hat	220	gear	blacksmith 18900	yes	16	minecraft:white_wool==White Wool=farmer 3 ; minecraft:orange_wool==Orange Wool=general 3 ; minecraft:magenta_wool==Magenta Wool=general 3 ; minecraft:light_blue_wool==Light Blue Wool=general 3 ; minecraft:yellow_wool==Yellow Wool=general 3 ; minecraft:lime_wool==Lime Wool=general 3 ; minecraft:pink_wool==Pink Wool=general 3 ; minecraft:gray_wool==Gray Wool=general 3 ; minecraft:light_gray_wool==Light Gray Wool=general 3 ; minecraft:cyan_wool==Cyan Wool=general 3 ; +6		all
+wizards:arcane_robe_chest	비전 로브 상의	Arcane Robe Top	320	gear	blacksmith 4500	yes	16	minecraft:white_wool==White Wool=farmer 3 ; minecraft:orange_wool==Orange Wool=general 3 ; minecraft:magenta_wool==Magenta Wool=general 3 ; minecraft:light_blue_wool==Light Blue Wool=general 3 ; minecraft:yellow_wool==Yellow Wool=general 3 ; minecraft:lime_wool==Lime Wool=general 3 ; minecraft:pink_wool==Pink Wool=general 3 ; minecraft:gray_wool==Gray Wool=general 3 ; minecraft:light_gray_wool==Light Gray Wool=general 3 ; minecraft:cyan_wool==Cyan Wool=general 3 ; +6		all
+wizards:arcane_robe_legs	비전 로브 하의	Arcane Robe Bottom	300	gear	blacksmith 5600	yes	16	minecraft:white_wool==White Wool=farmer 3 ; minecraft:orange_wool==Orange Wool=general 3 ; minecraft:magenta_wool==Magenta Wool=general 3 ; minecraft:light_blue_wool==Light Blue Wool=general 3 ; minecraft:yellow_wool==Yellow Wool=general 3 ; minecraft:lime_wool==Lime Wool=general 3 ; minecraft:pink_wool==Pink Wool=general 3 ; minecraft:gray_wool==Gray Wool=general 3 ; minecraft:light_gray_wool==Light Gray Wool=general 3 ; minecraft:cyan_wool==Cyan Wool=general 3 ; +6		all
+wizards:arcane_robe_feet	비전 부츠	Arcane Boots	260	gear	blacksmith 18900	yes	16	minecraft:white_wool==White Wool=farmer 3 ; minecraft:orange_wool==Orange Wool=general 3 ; minecraft:magenta_wool==Magenta Wool=general 3 ; minecraft:light_blue_wool==Light Blue Wool=general 3 ; minecraft:yellow_wool==Yellow Wool=general 3 ; minecraft:lime_wool==Lime Wool=general 3 ; minecraft:pink_wool==Pink Wool=general 3 ; minecraft:gray_wool==Gray Wool=general 3 ; minecraft:light_gray_wool==Light Gray Wool=general 3 ; minecraft:cyan_wool==Cyan Wool=general 3 ; +6		all
+wizards:fire_robe_head	불 모자	Fire Hat	220	gear	blacksmith 18250	yes	16	minecraft:white_wool==White Wool=farmer 3 ; minecraft:orange_wool==Orange Wool=general 3 ; minecraft:magenta_wool==Magenta Wool=general 3 ; minecraft:light_blue_wool==Light Blue Wool=general 3 ; minecraft:yellow_wool==Yellow Wool=general 3 ; minecraft:lime_wool==Lime Wool=general 3 ; minecraft:pink_wool==Pink Wool=general 3 ; minecraft:gray_wool==Gray Wool=general 3 ; minecraft:light_gray_wool==Light Gray Wool=general 3 ; minecraft:cyan_wool==Cyan Wool=general 3 ; +6		all
+wizards:fire_robe_chest	불 로브 상의	Fire Robe Top	320	gear	blacksmith 4200	yes	16	minecraft:white_wool==White Wool=farmer 3 ; minecraft:orange_wool==Orange Wool=general 3 ; minecraft:magenta_wool==Magenta Wool=general 3 ; minecraft:light_blue_wool==Light Blue Wool=general 3 ; minecraft:yellow_wool==Yellow Wool=general 3 ; minecraft:lime_wool==Lime Wool=general 3 ; minecraft:pink_wool==Pink Wool=general 3 ; minecraft:gray_wool==Gray Wool=general 3 ; minecraft:light_gray_wool==Light Gray Wool=general 3 ; minecraft:cyan_wool==Cyan Wool=general 3 ; +6		all
+wizards:fire_robe_legs	불 로브 하의	Fire Robe Bottom	300	gear	blacksmith 5150	yes	16	minecraft:white_wool==White Wool=farmer 3 ; minecraft:orange_wool==Orange Wool=general 3 ; minecraft:magenta_wool==Magenta Wool=general 3 ; minecraft:light_blue_wool==Light Blue Wool=general 3 ; minecraft:yellow_wool==Yellow Wool=general 3 ; minecraft:lime_wool==Lime Wool=general 3 ; minecraft:pink_wool==Pink Wool=general 3 ; minecraft:gray_wool==Gray Wool=general 3 ; minecraft:light_gray_wool==Light Gray Wool=general 3 ; minecraft:cyan_wool==Cyan Wool=general 3 ; +6		all
+wizards:fire_robe_feet	불 부츠	Fire Boots	260	gear	blacksmith 18250	yes	16	minecraft:white_wool==White Wool=farmer 3 ; minecraft:orange_wool==Orange Wool=general 3 ; minecraft:magenta_wool==Magenta Wool=general 3 ; minecraft:light_blue_wool==Light Blue Wool=general 3 ; minecraft:yellow_wool==Yellow Wool=general 3 ; minecraft:lime_wool==Lime Wool=general 3 ; minecraft:pink_wool==Pink Wool=general 3 ; minecraft:gray_wool==Gray Wool=general 3 ; minecraft:light_gray_wool==Light Gray Wool=general 3 ; minecraft:cyan_wool==Cyan Wool=general 3 ; +6		all
+wizards:frost_robe_head	서리 모자	Frost Hat	220	gear	blacksmith 18250	yes	16	minecraft:white_wool==White Wool=farmer 3 ; minecraft:orange_wool==Orange Wool=general 3 ; minecraft:magenta_wool==Magenta Wool=general 3 ; minecraft:light_blue_wool==Light Blue Wool=general 3 ; minecraft:yellow_wool==Yellow Wool=general 3 ; minecraft:lime_wool==Lime Wool=general 3 ; minecraft:pink_wool==Pink Wool=general 3 ; minecraft:gray_wool==Gray Wool=general 3 ; minecraft:light_gray_wool==Light Gray Wool=general 3 ; minecraft:cyan_wool==Cyan Wool=general 3 ; +6		all
+wizards:frost_robe_chest	서리 로브 상의	Frost Robe Top	320	gear	blacksmith 4200	yes	16	minecraft:white_wool==White Wool=farmer 3 ; minecraft:orange_wool==Orange Wool=general 3 ; minecraft:magenta_wool==Magenta Wool=general 3 ; minecraft:light_blue_wool==Light Blue Wool=general 3 ; minecraft:yellow_wool==Yellow Wool=general 3 ; minecraft:lime_wool==Lime Wool=general 3 ; minecraft:pink_wool==Pink Wool=general 3 ; minecraft:gray_wool==Gray Wool=general 3 ; minecraft:light_gray_wool==Light Gray Wool=general 3 ; minecraft:cyan_wool==Cyan Wool=general 3 ; +6		all
+wizards:frost_robe_legs	서리 로브 하의	Frost Robe Bottom	300	gear	blacksmith 5100	yes	16	minecraft:white_wool==White Wool=farmer 3 ; minecraft:orange_wool==Orange Wool=general 3 ; minecraft:magenta_wool==Magenta Wool=general 3 ; minecraft:light_blue_wool==Light Blue Wool=general 3 ; minecraft:yellow_wool==Yellow Wool=general 3 ; minecraft:lime_wool==Lime Wool=general 3 ; minecraft:pink_wool==Pink Wool=general 3 ; minecraft:gray_wool==Gray Wool=general 3 ; minecraft:light_gray_wool==Light Gray Wool=general 3 ; minecraft:cyan_wool==Cyan Wool=general 3 ; +6		all
+wizards:frost_robe_feet	서리 부츠	Frost Boots	260	gear	blacksmith 18250	yes	16	minecraft:white_wool==White Wool=farmer 3 ; minecraft:orange_wool==Orange Wool=general 3 ; minecraft:magenta_wool==Magenta Wool=general 3 ; minecraft:light_blue_wool==Light Blue Wool=general 3 ; minecraft:yellow_wool==Yellow Wool=general 3 ; minecraft:lime_wool==Lime Wool=general 3 ; minecraft:pink_wool==Pink Wool=general 3 ; minecraft:gray_wool==Gray Wool=general 3 ; minecraft:light_gray_wool==Light Gray Wool=general 3 ; minecraft:cyan_wool==Cyan Wool=general 3 ; +6		all
+wizards:netherite_arcane_robe_head	네더라이트 비전 모자	Netherite Arcane Hat	330	gear	blacksmith 23400	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wizards:netherite_arcane_robe_chest	네더라이트 비전 로브 상의	Netherite Arcane Robe Top	480	gear	blacksmith 7000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wizards:netherite_arcane_robe_legs	네더라이트 비전 로브 하의	Netherite Arcane Robe Bottom	450	gear	blacksmith 10300	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wizards:netherite_arcane_robe_feet	네더라이트 비전 부츠	Netherite Arcane Boots	390	gear	blacksmith 23400	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wizards:netherite_fire_robe_head	네더라이트 불 모자	Netherite Fire Hat	330	gear	blacksmith 22450	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wizards:netherite_fire_robe_chest	네더라이트 불 로브 상의	Netherite Fire Robe Top	480	gear	blacksmith 6400	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wizards:netherite_fire_robe_legs	네더라이트 불 로브 하의	Netherite Fire Robe Bottom	450	gear	blacksmith 8950	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wizards:netherite_fire_robe_feet	네더라이트 불 부츠	Netherite Fire Boots	390	gear	blacksmith 22450	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wizards:netherite_frost_robe_head	네더라이트 서리 모자	Netherite Frost Hat	330	gear	blacksmith 22050	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wizards:netherite_frost_robe_chest	네더라이트 서리 로브 상의	Netherite Frost Robe Top	480	gear	blacksmith 6150	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wizards:netherite_frost_robe_legs	네더라이트 서리 로브 하의	Netherite Frost Robe Bottom	450	gear	blacksmith 8500	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+wizards:netherite_frost_robe_feet	네더라이트 서리 부츠	Netherite Frost Boots	390	gear	blacksmith 22050	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+lrtactical:flash_shield		Flash Shield	450	-	-	yes	0			all
+create:super_glue	강력 접착제	Super Glue	99	-	-	yes	0			all
+create:copper_diving_helmet	구리 다이빙 헬멧	Copper Diving Helmet	77	gear	-	yes	1	minecraft:copper_ingot==Copper Ingot=blacksmith 30		all
+create:netherite_diving_helmet	네더라이트 다이빙 헬멧	Netherite Diving Helmet	407	gear	-	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+create:copper_diving_boots	구리 다이빙 부츠	Copper Diving Boots	91	gear	-	yes	1	minecraft:copper_ingot==Copper Ingot=blacksmith 30		all
+create:netherite_diving_boots	네더라이트 다이빙 부츠	Netherite Diving Boots	481	gear	-	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+create:cardboard_helmet	골판지 투구	Cardboard Helmet	44	gear	-	yes	1	create:cardboard=골판지=Cardboard=no-chest|no-blockdrop|no-shop		all
+create:cardboard_chestplate	골판지 흉갑	Cardboard Chestplate	64	gear	-	yes	1	create:cardboard=골판지=Cardboard=no-chest|no-blockdrop|no-shop		all
+create:cardboard_leggings	골판지 레깅스	Cardboard Leggings	60	gear	-	yes	1	create:cardboard=골판지=Cardboard=no-chest|no-blockdrop|no-shop		all
+create:cardboard_boots	골판지 부츠	Cardboard Boots	52	gear	-	yes	1	create:cardboard=골판지=Cardboard=no-chest|no-blockdrop|no-shop		all
+create:sand_paper	사포	Sand Paper	8	-	-	yes	0			all
+create:red_sand_paper	붉은 사포	Red Sand Paper	8	-	-	yes	0			all
+create:potato_cannon	감자포	Potato Cannon	100	gear	-	yes	0			all
+create:extendo_grip	외장형 연장 팔	Extendo Grip	200	-	-	yes	0			all
+bosses_of_mass_destruction:earthdive_spear		Earthdive Spear	250	gear	-	yes	0			all
+miningmaster:fire_ruby_sword		Fire Ruby Sword	1851	gear	blacksmith 45000	yes	1	miningmaster:fire_ruby==Fire Ruby=blacksmith 2000		all
+miningmaster:ice_sapphire_sword		Ice Sapphire Sword	1851	gear	blacksmith 45000	yes	1	miningmaster:ice_sapphire==Ice Sapphire=blacksmith 1200		all
+miningmaster:spirit_garnet_sword		Spirit Garnet Sword	1851	gear	blacksmith 45000	yes	1	miningmaster:spirit_garnet==Spirit Garnet=blacksmith 1200		all
+miningmaster:lucky_citrine_sword		Lucky Citrine Sword	1851	gear	blacksmith 45000	yes	1	miningmaster:lucky_citrine==Lucky Citrine=blacksmith 2000		all
+miningmaster:power_pyrite_sword		Power Pyrite Sword	1851	gear	blacksmith 45000	yes	1	miningmaster:power_pyrite==Power Pyrite=blacksmith 3500		all
+miningmaster:ultima_sword		Ultima Sword	2341	gear	blacksmith 120000	yes	4	miningmaster:fire_ruby==Fire Ruby=blacksmith 2000 ; miningmaster:ice_sapphire==Ice Sapphire=blacksmith 1200 ; miningmaster:spirit_garnet==Spirit Garnet=blacksmith 1200 ; miningmaster:lucky_citrine==Lucky Citrine=blacksmith 2000		all
+miningmaster:haste_peridot_axe		Haste Peridot Axe	1851	gear	blacksmith 45000	yes	1	miningmaster:haste_peridot==Haste Peridot=blacksmith 2000		all
+miningmaster:power_pyrite_axe		Power Pyrite Axe	1851	gear	blacksmith 45000	yes	1	miningmaster:power_pyrite==Power Pyrite=blacksmith 3500		all
+miningmaster:kinetic_opal_axe		Kinetic Opal Axe	1851	gear	blacksmith 45000	yes	1	miningmaster:kinetic_opal==Kinetic Opal=blacksmith 3500		all
+miningmaster:ultima_axe		Ultima Axe	2341	gear	blacksmith 60000	yes	3	miningmaster:haste_peridot==Haste Peridot=blacksmith 2000 ; miningmaster:power_pyrite==Power Pyrite=blacksmith 3500 ; miningmaster:kinetic_opal==Kinetic Opal=blacksmith 3500		all
+miningmaster:haste_peridot_pickaxe		Haste Peridot Pickaxe	1851	gear	blacksmith 25700	yes	1	miningmaster:haste_peridot==Haste Peridot=blacksmith 2000		all
+miningmaster:lucky_citrine_pickaxe		Lucky Citrine Pickaxe	1851	gear	blacksmith 17700	yes	1	miningmaster:lucky_citrine==Lucky Citrine=blacksmith 2000		all
+miningmaster:unbreaking_iolite_pickaxe		Unbreaking Iolite Pickaxe	1851	gear	blacksmith 25700	yes	1	miningmaster:unbreaking_iolite==Unbreaking Iolite=blacksmith 2000		all
+miningmaster:ultima_pickaxe		Ultima Pickaxe	2341	gear	blacksmith 26500	yes	4	miningmaster:haste_peridot==Haste Peridot=blacksmith 2000 ; miningmaster:lucky_citrine==Lucky Citrine=blacksmith 2000 ; miningmaster:unbreaking_iolite==Unbreaking Iolite=blacksmith 2000 ; miningmaster:kinetic_opal==Kinetic Opal=blacksmith 3500		all
+miningmaster:air_malachite_bow		Air Malachite Bow	753	gear	blacksmith 150050	yes	0			all
+miningmaster:paragon_helmet		Paragon Helmet	440	gear	blacksmith 36000	yes	3	miningmaster:fire_ruby==Fire Ruby=blacksmith 2000 ; miningmaster:spirit_garnet==Spirit Garnet=blacksmith 1200 ; miningmaster:kinetic_opal==Kinetic Opal=blacksmith 3500		all
+miningmaster:paragon_chestplate		Paragon Chestplate	640	gear	blacksmith 54000	yes	2	miningmaster:dive_aquamarine==Dive Aquamarine=blacksmith 1200 ; miningmaster:heart_rhodonite==Heart Rhodonite=blacksmith 3500		all
+miningmaster:paragon_leggings		Paragon Leggings	600	gear	blacksmith 52000	yes	2	miningmaster:ice_sapphire==Ice Sapphire=blacksmith 1200 ; miningmaster:air_malachite==Air Malachite=blacksmith 6000		all
+miningmaster:paragon_boots		Paragon Boots	520	gear	blacksmith 51000	yes	3	miningmaster:ice_sapphire==Ice Sapphire=blacksmith 1200 ; miningmaster:kinetic_opal==Kinetic Opal=blacksmith 3500 ; miningmaster:air_malachite==Air Malachite=blacksmith 6000		all
+another_furniture:furniture_hammer	망치	Hammer	892	-	-	yes	0			all
+archers:flint_spear	부싯돌 창	Flint Spear	131	gear	blacksmith 325	yes	1	minecraft:flint==Flint=blacksmith 10		all
+archers:iron_spear	철 창	Iron Spear	250	gear	blacksmith 855	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+archers:golden_spear	금 창	Golden Spear	32	gear	blacksmith 120	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+archers:diamond_spear	다이아몬드 창	Diamond Spear	1561	gear	blacksmith 2250	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+archers:netherite_spear	네더라이트 창	Netherite Spear	2031	gear	blacksmith 26550	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+archers:ruby_spear	루비 창	Ruby Spear	2031	gear	blacksmith 50000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+archers:composite_longbow	복합 장궁	Composite Longbow	465	gear	blacksmith 2850	yes	1	minecraft:bone==Bone=food 5		all
+archers:mechanic_shortbow	기계식 단궁	Mechanical Shortbow	1561	gear	blacksmith 2950	yes	1	minecraft:redstone==Redstone Dust=blacksmith 40		all
+archers:royal_longbow	왕의 장궁	Royal Longbow	1561	gear	blacksmith 15850	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+archers:netherite_shortbow	네더라이트 단궁	Netherite Shortbow	2031	gear	blacksmith 44500	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+archers:netherite_longbow	네더라이트 장궁	Netherite Longbow	2031	gear	blacksmith 45000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+archers:rapid_crossbow	빠른 쇠뇌	Rapid Crossbow	1561	gear	blacksmith 2800	yes	1	minecraft:redstone==Redstone Dust=blacksmith 40		all
+archers:heavy_crossbow	무거운 쇠뇌	Heavy Crossbow	1561	gear	blacksmith 16100	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+archers:netherite_rapid_crossbow	네더라이트 빠른 쇠뇌	Netherite Rapid Crossbow	2031	gear	blacksmith 46900	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+archers:netherite_heavy_crossbow	네더라이트 무거운 쇠뇌	Netherite Heavy Crossbow	2031	gear	blacksmith 45850	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+archers:ruby_rapid_crossbow	루비 빠른 쇠뇌	Ruby Rapid Crossbow	4062	gear	blacksmith 72000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200	miningmaster:fire_ruby==Fire Ruby=blacksmith 2000	all
+archers:ruby_heavy_crossbow	루비 무거운 쇠뇌	Ruby Heavy Crossbow	4062	gear	blacksmith 73000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200	miningmaster:fire_ruby==Fire Ruby=blacksmith 2000	all
+archers:archer_armor_head	궁수 후드	Archer Hood	165	gear	blacksmith 3350	yes	1	minecraft:leather==Leather=farmer 1		all
+archers:archer_armor_chest	궁수 조끼	Archer Tunic	240	gear	blacksmith 1300	yes	1	minecraft:leather==Leather=farmer 1		all
+archers:archer_armor_legs	궁수 바지	Archer Leggings	225	gear	blacksmith 1650	yes	1	minecraft:leather==Leather=farmer 1		all
+archers:archer_armor_feet	궁수 부츠	Archer Boots	195	gear	blacksmith 3350	yes	1	minecraft:leather==Leather=farmer 1		all
+archers:ranger_armor_head	레인저 후드	Ranger Hood	275	gear	blacksmith 16100	yes	1	minecraft:rabbit_hide==Rabbit Hide=farmer 20		all
+archers:ranger_armor_chest	레인저 조끼	Ranger Tunic	400	gear	blacksmith 2200	yes	1	minecraft:rabbit_hide==Rabbit Hide=farmer 20		all
+archers:ranger_armor_legs	레인저 바지	Ranger Leggings	375	gear	blacksmith 3800	yes	1	minecraft:rabbit_hide==Rabbit Hide=farmer 20		all
+archers:ranger_armor_feet	레인저 부츠	Ranger Boots	325	gear	blacksmith 16100	yes	1	minecraft:rabbit_hide==Rabbit Hide=farmer 20		all
+archers:netherite_ranger_armor_head	네더라이트 레인저 후드	Netherite Ranger Hood	385	gear	blacksmith 18150	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+archers:netherite_ranger_armor_chest	네더라이트 레인저 튜닉	Netherite Ranger Tunic	560	gear	blacksmith 3000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+archers:netherite_ranger_armor_legs	네더라이트 레인저 바지	Netherite Ranger Leggings	525	gear	blacksmith 5050	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+archers:netherite_ranger_armor_feet	네더라이트 레인저 부츠	Netherite Ranger Boots	455	gear	blacksmith 18150	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:astral_robe_head	천상의 모자	Astral Hat	440	gear	blacksmith 27200	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:astral_robe_chest	천상의 로브	Astral Robe	640	gear	blacksmith 10050	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:astral_robe_legs	천상의 바지	Astral Breeches	600	gear	blacksmith 17550	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:astral_robe_feet	천상의 장화	Astral Boots	520	gear	blacksmith 27200	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:scarlet_robe_head	진홍색 모자	Scarlet Hat	440	gear	blacksmith 26200	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:scarlet_robe_chest	진홍색 로브	Scarlet Robe	640	gear	blacksmith 9150	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:scarlet_robe_legs	진홍색 바지	Scarlet Breeches	600	gear	blacksmith 15250	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:scarlet_robe_feet	진홍색 장화	Scarlet Boots	520	gear	blacksmith 26200	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:glacier_robe_head	빙하의 모자	Glacier Hat	440	gear	blacksmith 26250	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:glacier_robe_chest	빙하의 로브	Glacier Robe	640	gear	blacksmith 9200	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:glacier_robe_legs	빙하의 바지	Glacier Breeches	600	gear	blacksmith 15350	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:glacier_robe_feet	빙하의 장화	Glacier Boots	520	gear	blacksmith 26250	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:avatar_robe_head	아바타의 모자	Avatar Cowl	440	gear	blacksmith 29100	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:avatar_robe_chest	아바타의 로브	Avatar Vestment	640	gear	blacksmith 12000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:avatar_robe_legs	아바타의 바지	Avatar Breeches	600	gear	blacksmith 22950	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:avatar_robe_feet	아바타의 장화	Avatar Boots	520	gear	blacksmith 29100	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:justicar_armor_head	심판자의 투구	Justicar Faceguard	440	gear	blacksmith 21150	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:justicar_armor_chest	심판자의 흉갑	Justicar Chestplate	640	gear	blacksmith 23050	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:justicar_armor_legs	심판자의 각반	Justicar Legguards	600	gear	blacksmith 28050	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:justicar_armor_feet	심판자의 부츠	Justicar Boots	520	gear	blacksmith 21150	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:destroyer_armor_head	파괴자의 투구	Destroyer Greathelm	440	gear	blacksmith 22150	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:destroyer_armor_chest	파괴자의 흉갑	Destroyer Chestplate	640	gear	blacksmith 25700	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:destroyer_armor_legs	파괴자의 각반	Destroyer Greaves	600	gear	blacksmith 30500	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:destroyer_armor_feet	파괴자의 부츠	Destroyer Boots	520	gear	blacksmith 22150	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:deathmantle_armor_head	죽음의 망토 두건	Deathmantle Hood	440	gear	blacksmith 21450	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:deathmantle_armor_chest	죽음의 망토 튜닉	Deathmantle Tunic	640	gear	blacksmith 5800	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:deathmantle_armor_legs	죽음의 망토 레깅스	Deathmantle Leggings	600	gear	blacksmith 15050	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:deathmantle_armor_feet	죽음의 망토 부츠	Deathmantle Boots	520	gear	blacksmith 21450	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:strider_armor_head	추적자의 후드	Strider Hood	440	gear	blacksmith 20250	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:strider_armor_chest	추적자의 튜닉	Strider Tunic	640	gear	blacksmith 5150	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:strider_armor_legs	추적자의 레깅스	Strider Leggings	600	gear	blacksmith 12550	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:strider_armor_feet	추적자의 부츠	Strider Boots	520	gear	blacksmith 20250	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:tempest_robe_head	폭풍의 모자	Tempest Hat	440	gear	blacksmith 26250	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:tempest_robe_chest	폭풍의 로브	Tempest Robe	640	gear	blacksmith 9200	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:tempest_robe_legs	폭풍의 바지	Tempest Breeches	600	gear	blacksmith 15350	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:tempest_robe_feet	폭풍의 장화	Tempest Boots	520	gear	blacksmith 26250	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:smouldering_robe_head	그을린 모자	Smouldering Hat	440	gear	blacksmith 27200	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:smouldering_robe_chest	그을린 로브	Smouldering Robe	640	gear	blacksmith 10050	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:smouldering_robe_legs	그을린 바지	Smouldering Breeches	600	gear	blacksmith 17550	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:smouldering_robe_feet	그을린 장화	Smouldering Boots	520	gear	blacksmith 27200	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:rimeweave_robe_head	서리결의 모자	Rimeweave Hat	440	gear	blacksmith 26200	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:rimeweave_robe_chest	서리결의 로브	Rimeweave Robe	640	gear	blacksmith 9150	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:rimeweave_robe_legs	서리결의 바지	Rimeweave Breeches	600	gear	blacksmith 15250	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:rimeweave_robe_feet	서리결의 장화	Rimeweave Boots	520	gear	blacksmith 26200	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:absolution_robe_head	속죄의 모자	Absolution Cowl	440	gear	blacksmith 26200	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:absolution_robe_chest	속죄의 로브	Absolution Vestment	640	gear	blacksmith 9150	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:absolution_robe_legs	속죄의 바지	Absolution Breeches	600	gear	blacksmith 15250	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:absolution_robe_feet	속죄의 장화	Absolution Boots	520	gear	blacksmith 26200	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:lightbringer_armor_head	광명의 투구	Lightbringer Crown	440	gear	blacksmith 23000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:lightbringer_armor_chest	광명의 흉갑	Lightbringer Chestplate	640	gear	blacksmith 28300	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:lightbringer_armor_legs	광명의 각반	Lightbringer Legguards	600	gear	blacksmith 31300	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:lightbringer_armor_feet	광명의 부츠	Lightbringer Boots	520	gear	blacksmith 23000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:onslaught_armor_head	맹공의 투구	Onslaught Greathelm	440	gear	blacksmith 21200	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:onslaught_armor_chest	맹공의 흉갑	Onslaught Chestplate	640	gear	blacksmith 23250	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:onslaught_armor_legs	맹공의 각반	Onslaught Greaves	600	gear	blacksmith 28450	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:onslaught_armor_feet	맹공의 부츠	Onslaught Boots	520	gear	blacksmith 21200	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:slayer_armor_head	학살자의 후드	Slayer Hood	440	gear	blacksmith 21450	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:slayer_armor_chest	학살자의 튜닉	Slayer Tunic	640	gear	blacksmith 5800	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:slayer_armor_legs	학살자의 레깅스	Slayer Leggings	600	gear	blacksmith 15050	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:slayer_armor_feet	학살자의 부츠	Slayer Boots	520	gear	blacksmith 21450	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:riftstalker_armor_head	균열 잠행자의 후드	Riftstalker Hood	440	gear	blacksmith 20600	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:riftstalker_armor_chest	균열 잠행자의 튜닉	Riftstalker Tunic	640	gear	blacksmith 5300	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:riftstalker_armor_legs	균열 잠행자의 레깅스	Riftstalker Leggings	600	gear	blacksmith 13250	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+armory_rpgs:riftstalker_armor_feet	균열 잠행자의 부츠	Riftstalker Boots	520	gear	blacksmith 20600	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+arsenal:unique_claymore_1	대격변의 칼날	Cataclysm's Edge	2031	gear	blacksmith 180000	yes	1	minecraft:magma_block==Magma Block=-		all
+arsenal:unique_claymore_2	용사의 대검	Champion's Greatsword	2031	gear	blacksmith 180000	yes	1	minecraft:iron_block==Block of Iron=-		all
+arsenal:unique_claymore_sw	영혼 분쇄자, 아폴리온	Apolyon, the Soul-Render	2031	gear	blacksmith 180000	yes	1	minecraft:gold_block==Block of Gold=-		all
+arsenal:unique_staff_damage_1	연결 열쇠	Nexus Key	2031	gear	blacksmith 120000	yes	1	minecraft:amethyst_block==Block of Amethyst=-		all
+arsenal:unique_staff_damage_2	안토니다스의 집중의 스태프	Antonidas's Staff of Rapt Concentration	2031	gear	blacksmith 120000	yes	1	minecraft:gold_block==Block of Gold=-		all
+arsenal:unique_staff_damage_3	역린의 스태프	Draconic Battle Staff	2031	gear	blacksmith 120000	yes	1	minecraft:netherite_scrap==Netherite Scrap=blacksmith 3000		all
+arsenal:unique_staff_damage_4	가고일의 이빨	Gargoyle's Bite	2031	gear	blacksmith 120000	yes	1	minecraft:netherite_scrap==Netherite Scrap=blacksmith 3000		all
+arsenal:unique_staff_damage_5	마법 군주의 지팡이	Mage Lord Cane	2031	gear	blacksmith 120000	yes	1	minecraft:amethyst_block==Block of Amethyst=-		all
+arsenal:unique_staff_damage_6	끝없는 겨울	Endless Winter	2031	gear	blacksmith 120000	yes	1	minecraft:netherite_scrap==Netherite Scrap=blacksmith 3000		all
+arsenal:unique_staff_damage_sw	물의 대마법사 스태프	Grand Magister's Staff of Torrents	2031	gear	blacksmith 120000	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+arsenal:unique_staff_heal_1	수정 생명의 스태프	Crystalline Life-Staff	2031	gear	blacksmith 120000	yes	1	minecraft:amethyst_block==Block of Amethyst=-		all
+arsenal:unique_staff_heal_2	완벽한 회복의 스태프	Staff of Immaculate Recovery	2031	gear	blacksmith 120000	yes	1	minecraft:iron_block==Block of Iron=-		all
+arsenal:unique_staff_heal_sw	신도레이의 황금 스태프	Golden Staff of the Sin'dorei	2031	gear	blacksmith 120000	yes	1	minecraft:gold_block==Block of Gold=-		all
+arsenal:unique_spear_1	음파 창	Sonic Spear	2031	gear	blacksmith 150000	yes	1	minecraft:netherite_scrap==Netherite Scrap=blacksmith 3000		all
+arsenal:unique_spear_2	파멸자의 창	Spear of the Damned	2031	gear	blacksmith 150000	yes	1	minecraft:gold_block==Block of Gold=-		all
+arsenal:unique_spear_sw	솟구치는 복수심	Mounting Vengeance	2031	gear	blacksmith 150000	yes	1	minecraft:gold_block==Block of Gold=-		all
+arsenal:unique_dagger_1	서리 송곳니	Frost Fang	2031	gear	blacksmith 150000	yes	1	minecraft:prismarine==Prismarine=-		all
+arsenal:unique_dagger_2	악마의 단검	Demonic Shiv	2031	gear	blacksmith 150000	yes	1	minecraft:netherite_scrap==Netherite Scrap=blacksmith 3000		all
+arsenal:unique_dagger_sw	대재앙의 핵심	Crux of the Apocalypse	2031	gear	blacksmith 150000	yes	1	minecraft:gold_block==Block of Gold=-		all
+arsenal:unique_sickle_1	맹독 낫	Toxic Sickle	2031	gear	blacksmith 170000	yes	1	minecraft:netherite_scrap==Netherite Scrap=blacksmith 3000		all
+arsenal:unique_sickle_2	지옥 수확자	Infernal Harvester	2031	gear	blacksmith 170000	yes	1	minecraft:magma_block==Magma Block=-		all
+arsenal:unique_sickle_sw	탈라시안 낫	Thalassian Sickle	2031	gear	blacksmith 170000	yes	1	minecraft:gold_block==Block of Gold=-		all
+arsenal:unique_longsword_sw	용 비늘 장검	Dragonscale-Encrusted Longblade	2031	gear	blacksmith 190000	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+arsenal:unique_double_axe_1	양날 도끼 도살자	Dual-blade Butcher	2031	gear	blacksmith 190000	yes	1	minecraft:netherite_scrap==Netherite Scrap=blacksmith 3000		all
+arsenal:unique_double_axe_2	아케이나이트 낫	Arcanite Reaper	2031	gear	blacksmith 190000	yes	1	minecraft:iron_block==Block of Iron=-		all
+arsenal:unique_double_axe_sw	태양혈족 전쟁 도끼	Sunreaver War Axe	2031	gear	blacksmith 190000	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+arsenal:unique_glaive_1	지옥의 복수자	Hellreaver	2031	gear	blacksmith 190000	yes	1	minecraft:netherite_scrap==Netherite Scrap=blacksmith 3000		all
+arsenal:unique_glaive_2	수정벼림 글레이브	Crystalforge Glaive	2031	gear	blacksmith 190000	yes	1	minecraft:amethyst_block==Block of Amethyst=-		all
+arsenal:unique_glaive_sw	전율하는 지옥 등뼈	Shivering Felspine	2031	gear	blacksmith 190000	yes	1	minecraft:gold_block==Block of Gold=-		all
+arsenal:unique_hammer_1	운명의 망치	Hammer of Destiny	2031	gear	blacksmith 170000	yes	1	minecraft:amethyst_block==Block of Amethyst=-		all
+arsenal:unique_hammer_2	검은손	Blackhand	2031	gear	blacksmith 170000	yes	1	minecraft:netherite_scrap==Netherite Scrap=blacksmith 3000		all
+arsenal:unique_hammer_sw	성결의 망치	Hammer of Sanctification	2031	gear	blacksmith 170000	yes	1	minecraft:gold_block==Block of Gold=-		all
+arsenal:unique_mace_1	뼈 분쇄기	Bonecracker	2031	gear	blacksmith 190000	yes	1	minecraft:netherite_scrap==Netherite Scrap=blacksmith 3000		all
+arsenal:unique_mace_2	폭풍 전령	Stormherald	2031	gear	blacksmith 190000	yes	1	minecraft:iron_block==Block of Iron=-		all
+arsenal:unique_mace_sw	대현자의 홀	Archon's Scepter	2031	gear	blacksmith 190000	yes	1	minecraft:gold_block==Block of Gold=-		all
+arsenal:unique_longbow_1	태양불꽃 매의 활	Sunfury Hawk-Bow	4062	gear	blacksmith 200000	yes	1	minecraft:gold_block==Block of Gold=-		all
+arsenal:unique_longbow_2	배반자의 검은 활	Black Bow of the Betrayer	4062	gear	blacksmith 200000	yes	1	minecraft:netherite_scrap==Netherite Scrap=blacksmith 3000		all
+arsenal:unique_longbow_sw	쿠엘탈라스의 황금 활	Golden Bow of Quel'Thalas	4062	gear	blacksmith 200000	yes	1	minecraft:gold_block==Block of Gold=-		all
+arsenal:unique_heavy_crossbow_1	불사조의 무거운 쇠뇌	Heavy Crossbow of the Phoenix	4062	gear	blacksmith 200000	yes	1	minecraft:netherite_scrap==Netherite Scrap=blacksmith 3000		all
+arsenal:unique_heavy_crossbow_2	네크로폴리스 발리스타	Necropolis Ballista	4062	gear	blacksmith 200000	yes	1	minecraft:bone_block==Bone Block=-		all
+arsenal:unique_heavy_crossbow_sw	무자비한 일격의 쇠뇌	Crossbow of Relentless Strikes	4062	gear	blacksmith 200000	yes	1	minecraft:gold_block==Block of Gold=-		all
+arsenal:unique_shield_1	아지노스의 방벽	Bulwark of Azzinoth	4032	gear	blacksmith 120000	yes	53	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +43		all
+arsenal:unique_shield_2	빛의 요새	Bastion of Light	4032	gear	blacksmith 120000	yes	53	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +43		all
+arsenal:unique_shield_sw	검 파괴자의 방벽	Sword Breaker's Bulwark	4032	gear	blacksmith 120000	yes	53	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +43		all
+quark:forgotten_hat	포거튼 모자	Forgotten Hat	55	gear	blacksmith 265	no	1	minecraft:leather==Leather=farmer 1		all
+quark:pickarang	픽메랑	Pickarang	800	-	-	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+quark:flamerang	불꽃메랑	Flamarang	1040	-	-	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+supplementaries:rope_arrow	밧줄 화살	Rope Arrow	32	-	-	no	0			all
+supplementaries:bubble_blower	비눗방울 완구	Bubble Blower	250	-	-	no	0			all
+supplementaries:slingshot	총알총	Slingshot	192	gear	blacksmith 485	yes	0			all
+supplementaries:flute	플루트	Flute	64	-	-	yes	1	minecraft:bamboo==Bamboo=farmer 1		all
+supplementaries:wrench	렌치	Wrench	200	-	-	yes	1	minecraft:copper_ingot==Copper Ingot=blacksmith 30		all
+supplementaries:bamboo_spikes_tipped		item.supplementaries.bamboo_spikes_tipped.effect.empty	16	-	-	no	0			all
+irons_spellbooks:magehunter	마법사 사냥꾼	Magehunter	1561	gear	blacksmith 60000	yes	1	irons_spellbooks:arcane_ingot=신비한 주괴=Arcane Ingot=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:spellbreaker	주문 파괴자	Spellbreaker	2031	gear	blacksmith 184000	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+irons_spellbooks:claymore	클레이모어	Claymore	1000	gear	blacksmith 54400	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+irons_spellbooks:keeper_flamberge	오래된 플람베르주	Decrepit Flamberge	1000	gear	blacksmith 81050	yes	1	minecraft:netherite_scrap==Netherite Scrap=blacksmith 3000		all
+irons_spellbooks:legionnaire_flamberge	군단병의 플람베르주	Legionnaire Flamberge	2031	gear	blacksmith 159000	yes	1	minecraft:netherite_scrap==Netherite Scrap=blacksmith 3000		all
+irons_spellbooks:amethyst_rapier	자수정 레이피어	Amethyst Rapier	2031	gear	blacksmith 150000	yes	1	minecraft:amethyst_shard==Amethyst Shard=blacksmith 6		all
+irons_spellbooks:misery	비참함	Misery	1061	gear	blacksmith 120000	yes	1	irons_spellbooks:arcane_ingot=신비한 주괴=Arcane Ingot=no-chest	minecraft:netherite_scrap==Netherite Scrap=blacksmith 3000	all
+irons_spellbooks:autoloader_crossbow	자동 장전 석궁	Autoloader Crossbow	465	gear	blacksmith 975	yes	0			all
+irons_spellbooks:hellrazor	헬레이저	Hellrazor	2031	gear	blacksmith 268000	yes	1	minecraft:netherite_scrap==Netherite Scrap=blacksmith 3000		all
+irons_spellbooks:decrepit_scythe	낡은 대낫	Decrepit Scythe	1000	gear	-	yes	1	minecraft:netherite_scrap==Netherite Scrap=blacksmith 3000		all
+irons_spellbooks:boreal_blade	북풍의 칼날	Boreal Blade	2031	gear	blacksmith 110000	yes	1	minecraft:ice==Ice=food 2		all
+irons_spellbooks:twilight_gale	황혼의 돌풍	Twilight Gale	2031	gear	blacksmith 268000	yes	1	irons_spellbooks:lightning_bottle=번개의 병=Bottle o' Lightning=no-chest		all
+irons_spellbooks:wandering_magician_helmet	떠돌이 마법사의 모자	Wandering Magician Hood	110	gear	blacksmith 795	yes	1	minecraft:leather==Leather=farmer 1		all
+irons_spellbooks:wandering_magician_chestplate	떠돌이 마법사의 로브	Wandering Magician Robe	160	gear	blacksmith 1750	yes	1	minecraft:leather==Leather=farmer 1		all
+irons_spellbooks:wandering_magician_leggings	떠돌이 마법사의 바지	Wandering Magician Pants	150	gear	blacksmith 4750	yes	1	minecraft:leather==Leather=farmer 1		all
+irons_spellbooks:wandering_magician_boots	떠돌이 마법사의 신발	Wandering Magician Shoes	130	gear	blacksmith 795	yes	1	minecraft:leather==Leather=farmer 1		all
+irons_spellbooks:pumpkin_helmet	허수아비 모자	Scarecrow Hat	363	gear	blacksmith 3450	yes	1	minecraft:hay_block==Hay Bale=-		all
+irons_spellbooks:pumpkin_chestplate	허수아비 코트	Scarecrow Coat	528	gear	blacksmith 6950	yes	1	minecraft:hay_block==Hay Bale=-		all
+irons_spellbooks:pumpkin_leggings	허수아비 바지	Scarecrow Leggings	495	gear	blacksmith 5500	yes	1	minecraft:hay_block==Hay Bale=-		all
+irons_spellbooks:pumpkin_boots	허수아비 신발	Scarecrow Boots	429	gear	blacksmith 3450	yes	1	minecraft:hay_block==Hay Bale=-		all
+irons_spellbooks:pyromancer_helmet	화염술사의 모자	Pyromancer Hat	418	gear	blacksmith 21700	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:pyromancer_chestplate	화염술사의 로브	Pyromancer Robe	608	gear	blacksmith 24550	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:pyromancer_leggings	화염술사의 바지	Pyromancer Leggings	570	gear	blacksmith 30100	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:pyromancer_boots	화염술사의 신발	Pyromancer Boots	494	gear	blacksmith 21700	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:electromancer_helmet	전기술사의 모자	Electromancer Hat	418	gear	blacksmith 21700	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:electromancer_chestplate	전기술사의 로브	Electromancer Robe	608	gear	blacksmith 24550	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:electromancer_leggings	전기술사의 바지	Electromancer Leggings	570	gear	blacksmith 30100	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:electromancer_boots	전기술사의 신발	Electromancer Boots	494	gear	blacksmith 21700	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:archevoker_helmet	고대 소환사의 모자	Archevoker Hat	418	gear	blacksmith 21700	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:archevoker_chestplate	고대 소환사의 코트	Archevoker Coat	608	gear	blacksmith 24550	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:archevoker_leggings	고대 소환사의 바지	Archevoker Leggings	570	gear	blacksmith 30100	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:archevoker_boots	고대 소환사의 신발	Archevoker Boots	494	gear	blacksmith 21700	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:cultist_helmet	이교도의 후드	Cultist Hood	418	gear	blacksmith 21700	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:cultist_chestplate	이교도의 갑옷	Cultist Armor	608	gear	blacksmith 24550	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:cultist_leggings	이교도의 바지	Cultist Leggings	570	gear	blacksmith 30100	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:cultist_boots	이교도의 신발	Cultist Boots	494	gear	blacksmith 21700	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:cryomancer_helmet	냉기술사의 후드	Cryomancer Hood	418	gear	blacksmith 21700	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:cryomancer_chestplate	냉기술사의 코트	Cryomancer Coat	608	gear	blacksmith 24550	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:cryomancer_leggings	냉기술사의 바지	Cryomancer Leggings	570	gear	blacksmith 30100	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:cryomancer_boots	냉기술사의 신발	Cryomancer Boots	494	gear	blacksmith 21700	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:shadowwalker_helmet	그림자 행인의 가면	Shadow-Walker Mask	418	gear	blacksmith 21700	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:shadowwalker_chestplate	그림자 행인의 갑옷	Shadow-Walker Armor	608	gear	blacksmith 24550	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:shadowwalker_leggings	그림자 행인의 바지	Shadow-Walker Leggings	570	gear	blacksmith 30100	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:shadowwalker_boots	그림자 행인의 신발	Shadow-Walker Boots	494	gear	blacksmith 21700	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:priest_helmet	사제의 가면	Priest Mask	418	gear	blacksmith 21700	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:priest_chestplate	사제의 로브	Priest Robes	608	gear	blacksmith 24550	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:priest_leggings	사제의 바지	Priest Leggings	570	gear	blacksmith 30100	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:priest_boots	사제의 신발	Priest Boots	494	gear	blacksmith 21700	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:plagued_helmet	역병 가면	Plagued Mask	418	gear	blacksmith 21700	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:plagued_chestplate	역병 코트	Plagued Coat	608	gear	blacksmith 24550	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:plagued_leggings	역병 바지	Plagued Leggings	570	gear	blacksmith 30100	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:plagued_boots	역병 신발	Plagued Boots	494	gear	blacksmith 21700	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:diamond==Diamond=blacksmith 1000	all
+irons_spellbooks:netherite_mage_helmet	네더라이트 전투 마법사 모자	Netherite Battlemage Hat	418	gear	blacksmith 50000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+irons_spellbooks:netherite_mage_chestplate	네더라이트 전투 마법사 로브	Netherite Battlemage Robes	608	gear	blacksmith 60000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+irons_spellbooks:netherite_mage_leggings	네더라이트 전투 마법사 바지	Netherite Battlemage Leggings	570	gear	blacksmith 55000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+irons_spellbooks:netherite_mage_boots	네더라이트 전투 마법사 신발	Netherite Battlemage Boots	494	gear	blacksmith 50000	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+irons_spellbooks:wizard_helmet	마법사의 두건	Wizard Hood	418	gear	blacksmith 13550	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:gold_ingot==Gold Ingot=blacksmith 300	all
+irons_spellbooks:wizard_hat	마법사의 모자	Wizard Hat	418	gear	blacksmith 13550	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:gold_ingot==Gold Ingot=blacksmith 300	all
+irons_spellbooks:wizard_chestplate	마법사의 로브	Wizard Robes	608	gear	blacksmith 11100	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:gold_ingot==Gold Ingot=blacksmith 300	all
+irons_spellbooks:wizard_leggings	마법사의 하의	Wizard Leggings	570	gear	blacksmith 10450	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:gold_ingot==Gold Ingot=blacksmith 300	all
+irons_spellbooks:wizard_boots	마법사의 장화	Wizard Boots	494	gear	blacksmith 13550	yes	1	irons_spellbooks:magic_cloth=신비한 천=Arcane Cloth=no-chest	minecraft:gold_ingot==Gold Ingot=blacksmith 300	all
+irons_spellbooks:paladin_chestplate	광휘의 흉갑	Lightbringer Chestplate	640	gear	-	yes	1	irons_spellbooks:mithril_ingot=미스릴 주괴=Mithril Ingot=no-chest		all
+irons_spellbooks:speed_boots	신속의 신발	Boots of Speed	520	gear	-	yes	1	irons_spellbooks:mithril_ingot=미스릴 주괴=Mithril Ingot=no-chest		all
+irons_spellbooks:infernal_sorcerer_chestplate	지옥불 마법사 흉갑	Infernal Sorcerer Chestplate	640	gear	-	yes	1	irons_spellbooks:mithril_ingot=미스릴 주괴=Mithril Ingot=no-chest		all
+irons_spellbooks:tarnished_helmet	더러워진 왕관	Tarnished Crown	275	gear	blacksmith 210	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+irons_spellbooks:gold_crown	아이언의 왕관	Iron's Crown	275	gear	blacksmith 17150	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+kaleidoscope_cookery:stockpot_lid	냄비 뚜껑	Stockpot Lid	120	gear	blacksmith 901	yes	52	minecraft:oak_planks==Oak Planks=general 2 ; minecraft:spruce_planks==Spruce Planks=general 2 ; minecraft:birch_planks==Birch Planks=general 2 ; minecraft:jungle_planks==Jungle Planks=general 2 ; minecraft:acacia_planks==Acacia Planks=general 2 ; minecraft:cherry_planks==Cherry Planks=general 2 ; minecraft:dark_oak_planks==Dark Oak Planks=general 2 ; minecraft:mangrove_planks==Mangrove Planks=general 2 ; minecraft:bamboo_planks==Bamboo Planks=general 2 ; minecraft:crimson_planks==Crimson Planks=general 2 ; +42		all
+kaleidoscope_cookery:iron_kitchen_knife	철 중식도	Iron Kitchen Knife	250	gear	blacksmith 902	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+kaleidoscope_cookery:gold_kitchen_knife	금 중식도	Gold Kitchen Knife	32	gear	blacksmith 1802	yes	1	minecraft:gold_ingot==Gold Ingot=blacksmith 300		all
+kaleidoscope_cookery:diamond_kitchen_knife	다이아몬드 중식도	Diamond Kitchen Knife	1561	gear	blacksmith 9000	yes	1	minecraft:diamond==Diamond=blacksmith 1000		all
+kaleidoscope_cookery:netherite_kitchen_knife	네더라이트 중식도	Netherite Kitchen Knife	2031	gear	blacksmith 51150	yes	1	minecraft:netherite_ingot==Netherite Ingot=blacksmith 13200		all
+kaleidoscope_cookery:kitchen_shovel	뒤집개	Kitchen Shovel	250	gear	blacksmith 336	yes	1	minecraft:iron_ingot==Iron Ingot=blacksmith 150		all
+kaleidoscope_cookery:sickle		Sickle	2000	gear	blacksmith 66	yes	1	minecraft:flint==Flint=blacksmith 10		all
+kaleidoscope_cookery:straw_hat	밀짚모자	Straw Hat	165	gear	blacksmith 2200	yes	1	minecraft:leather==Leather=farmer 1		all
+kaleidoscope_cookery:straw_hat_flower	꽃무늬 밀짚모자	Flowery Straw Hat	165	gear	blacksmith 2200	yes	1	minecraft:leather==Leather=farmer 1		all
+kaleidoscope_cookery:farmer_chest_plate	농부 앞치마	Farmer's Overalls	240	gear	blacksmith 1150	yes	1	minecraft:leather==Leather=farmer 1		all
+kaleidoscope_cookery:farmer_leggings	농부 바지	Farmer's Work Pants	225	gear	blacksmith 2400	yes	1	minecraft:leather==Leather=farmer 1		all
+kaleidoscope_cookery:farmer_boots	농부 부츠	Farmer's Boots	195	gear	blacksmith 705	yes	1	minecraft:leather==Leather=farmer 1		all

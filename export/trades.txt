@@ -1,0 +1,142 @@
+# 직업 20 · 거래 틀 532 · 파는 물건 (단계마다 다른 것) 남음 351 · 뺌 99 — 4.9.7 이 새로 빼는 모드: {archers=5, farm_and_charm=2, irons_spellbooks=4, jewelry=17, paladins=10, quark=1, rogues=14, supplementaries=2, wizards=9}
+# 주민 · 떠돌이 상인의 거래 (RT Shop 4.9.7 점검) — 거래 틀마다 6번씩 만들어 본 결과
+# 「남음」 = 지금 판에서 그대로 파는 것 · 「… 뺌」 = 그 규칙으로 만들어지지 않거나 이미 있던 것도 빠짐. 지도 거래는 세계를 뒤져서 건너뜀.
+
+## minecraft:armorer
+- 1단계: minecraft:emerald [남음], minecraft:iron_leggings [남음], minecraft:iron_boots [남음], minecraft:iron_helmet [남음], minecraft:iron_chestplate [남음]
+- 2단계: minecraft:emerald [남음], minecraft:bell [남음], minecraft:chainmail_boots [남음], minecraft:chainmail_leggings [남음]
+- 3단계: minecraft:emerald [남음], minecraft:chainmail_helmet [남음], minecraft:chainmail_chestplate [남음], minecraft:shield [남음]
+- 4단계: minecraft:diamond_leggings (인챈트) [인챈트 (3.94.4 부터 뺌)], minecraft:diamond_boots (인챈트) [인챈트 (3.94.4 부터 뺌)]
+- 5단계: minecraft:diamond_helmet (인챈트) [인챈트 (3.94.4 부터 뺌)], minecraft:diamond_chestplate (인챈트) [인챈트 (3.94.4 부터 뺌)]
+
+## minecraft:butcher
+- 1단계: minecraft:emerald [남음], minecraft:rabbit_stew [남음]
+- 2단계: minecraft:emerald [남음], minecraft:cooked_porkchop [남음], minecraft:cooked_chicken [남음]
+- 3단계: minecraft:emerald [남음]
+- 4단계: minecraft:emerald [남음]
+- 5단계: minecraft:emerald [남음]
+
+## minecraft:cartographer
+- 1단계: minecraft:emerald [남음], minecraft:map [남음], (지도 거래 TreasureMapForEmeralds) [건너뜀]
+- 2단계: minecraft:emerald [남음], (지도 거래 TreasureMapForEmeralds) [건너뜀], (지도 거래 RandomAdventurerMapListing) [건너뜀]
+- 3단계: minecraft:emerald [남음], (지도 거래 TreasureMapForEmeralds) [건너뜀]
+- 4단계: minecraft:item_frame [남음], minecraft:white_banner [남음], minecraft:blue_banner [남음], minecraft:light_blue_banner [남음], minecraft:red_banner [남음], minecraft:pink_banner [남음], minecraft:green_banner [남음], minecraft:lime_banner [남음], minecraft:gray_banner [남음], minecraft:black_banner [남음], minecraft:purple_banner [남음], minecraft:magenta_banner [남음], minecraft:cyan_banner [남음], minecraft:brown_banner [남음], minecraft:yellow_banner [남음], minecraft:orange_banner [남음], minecraft:light_gray_banner [남음], (지도 거래 PathfinderQuillTrade) [건너뜀]
+- 5단계: minecraft:globe_banner_pattern [남음], supplementaries:antique_ink [남음], (지도 거래 PathfinderQuillTrade) [건너뜀]
+
+## minecraft:cleric
+- 1단계: minecraft:emerald [남음], minecraft:redstone [남음]
+- 2단계: minecraft:emerald [남음], minecraft:lapis_lazuli [남음]
+- 3단계: minecraft:emerald [남음], minecraft:glowstone [남음]
+- 4단계: minecraft:emerald [남음], minecraft:ender_pearl [남음]
+- 5단계: minecraft:emerald [남음], minecraft:experience_bottle [남음]
+
+## minecraft:farmer
+- 1단계: minecraft:emerald [남음], minecraft:bread [남음], farm_and_charm:pitchfork [4.9.7 부터 뺌], farm_and_charm:dungarees [4.9.7 부터 뺌], farm_and_charm:barley [남음], farm_and_charm:oat [남음]
+- 2단계: minecraft:emerald [남음], minecraft:pumpkin_pie [남음], minecraft:apple [남음], farm_and_charm:farmer_salad [남음]
+- 3단계: minecraft:cookie [남음], minecraft:emerald [남음]
+- 4단계: minecraft:cake [남음], minecraft:suspicious_stew [남음], farm_and_charm:compost [남음]
+- 5단계: minecraft:golden_carrot [남음], minecraft:glistering_melon_slice [남음], farm_and_charm:fertilizer [남음]
+
+## minecraft:fisherman
+- 1단계: minecraft:emerald [남음], minecraft:cooked_cod [남음], minecraft:cod_bucket [남음]
+- 2단계: minecraft:emerald [남음], minecraft:cooked_salmon [남음], minecraft:campfire [남음]
+- 3단계: minecraft:emerald [남음], minecraft:fishing_rod (인챈트) [인챈트 (3.94.4 부터 뺌)]
+- 4단계: minecraft:emerald [남음]
+- 5단계: minecraft:emerald [남음]
+
+## minecraft:fletcher
+- 1단계: minecraft:emerald [남음], minecraft:arrow [남음], minecraft:flint [남음]
+- 2단계: minecraft:emerald [남음], minecraft:bow [남음]
+- 3단계: minecraft:emerald [남음], minecraft:crossbow [남음]
+- 4단계: minecraft:emerald [남음], minecraft:bow (인챈트) [인챈트 (3.94.4 부터 뺌)]
+- 5단계: minecraft:emerald [남음], minecraft:crossbow (인챈트) [인챈트 (3.94.4 부터 뺌)], minecraft:tipped_arrow [남음]
+
+## minecraft:leatherworker
+- 1단계: minecraft:emerald [남음], minecraft:leather_leggings [남음], minecraft:leather_chestplate [남음]
+- 2단계: minecraft:emerald [남음], minecraft:leather_helmet [남음], minecraft:leather_boots [남음]
+- 3단계: minecraft:emerald [남음], minecraft:leather_chestplate [남음]
+- 4단계: minecraft:emerald [남음], minecraft:leather_horse_armor [남음]
+- 5단계: minecraft:saddle [남음], minecraft:leather_helmet [남음]
+
+## minecraft:librarian
+- 1단계: minecraft:emerald [남음], minecraft:enchanted_book [인챈트 (3.94.4 부터 뺌)], minecraft:bookshelf [남음]
+- 2단계: minecraft:emerald [남음], minecraft:enchanted_book [인챈트 (3.94.4 부터 뺌)], minecraft:lantern [남음]
+- 3단계: minecraft:emerald [남음], minecraft:enchanted_book [인챈트 (3.94.4 부터 뺌)], minecraft:glass [남음]
+- 4단계: minecraft:emerald [남음], minecraft:enchanted_book [인챈트 (3.94.4 부터 뺌)], minecraft:clock [남음], minecraft:compass [남음]
+- 5단계: minecraft:name_tag [남음], quark:ancient_tome [4.9.7 부터 뺌]
+
+## minecraft:mason
+- 1단계: minecraft:emerald [남음], minecraft:brick [남음], supplementaries:ash_brick [남음]
+- 2단계: minecraft:emerald [남음], minecraft:chiseled_stone_bricks [남음]
+- 3단계: minecraft:emerald [남음], minecraft:dripstone_block [남음], minecraft:polished_andesite [남음], minecraft:polished_diorite [남음], minecraft:polished_granite [남음], quark:limestone [남음], quark:jasper [남음], quark:shale [남음]
+- 4단계: minecraft:emerald [남음], minecraft:orange_terracotta [남음], minecraft:white_terracotta [남음], minecraft:blue_terracotta [남음], minecraft:light_blue_terracotta [남음], minecraft:gray_terracotta [남음], minecraft:light_gray_terracotta [남음], minecraft:black_terracotta [남음], minecraft:red_terracotta [남음], minecraft:pink_terracotta [남음], minecraft:magenta_terracotta [남음], minecraft:lime_terracotta [남음], minecraft:green_terracotta [남음], minecraft:cyan_terracotta [남음], minecraft:purple_terracotta [남음], minecraft:yellow_terracotta [남음], minecraft:brown_terracotta [남음], minecraft:orange_glazed_terracotta [남음], minecraft:white_glazed_terracotta [남음], minecraft:blue_glazed_terracotta [남음], minecraft:light_blue_glazed_terracotta [남음], minecraft:gray_glazed_terracotta [남음], minecraft:light_gray_glazed_terracotta [남음], minecraft:black_glazed_terracotta [남음], minecraft:red_glazed_terracotta [남음], minecraft:pink_glazed_terracotta [남음], minecraft:magenta_glazed_terracotta [남음], minecraft:lime_glazed_terracotta [남음], minecraft:green_glazed_terracotta [남음], minecraft:cyan_glazed_terracotta [남음], minecraft:purple_glazed_terracotta [남음], minecraft:yellow_glazed_terracotta [남음], minecraft:brown_glazed_terracotta [남음]
+- 5단계: minecraft:quartz_pillar [남음], minecraft:quartz_block [남음]
+
+## minecraft:shepherd
+- 1단계: minecraft:emerald [남음], minecraft:shears [남음]
+- 2단계: minecraft:emerald [남음], minecraft:white_wool [남음], minecraft:orange_wool [남음], minecraft:magenta_wool [남음], minecraft:light_blue_wool [남음], minecraft:yellow_wool [남음], minecraft:lime_wool [남음], minecraft:pink_wool [남음], minecraft:gray_wool [남음], minecraft:light_gray_wool [남음], minecraft:cyan_wool [남음], minecraft:purple_wool [남음], minecraft:blue_wool [남음], minecraft:brown_wool [남음], minecraft:green_wool [남음], minecraft:red_wool [남음], minecraft:black_wool [남음], minecraft:white_carpet [남음], minecraft:orange_carpet [남음], minecraft:magenta_carpet [남음], minecraft:light_blue_carpet [남음], minecraft:yellow_carpet [남음], minecraft:lime_carpet [남음], minecraft:pink_carpet [남음], minecraft:gray_carpet [남음], minecraft:light_gray_carpet [남음], minecraft:cyan_carpet [남음], minecraft:purple_carpet [남음], minecraft:blue_carpet [남음], minecraft:brown_carpet [남음], minecraft:green_carpet [남음], minecraft:red_carpet [남음], minecraft:black_carpet [남음]
+- 3단계: minecraft:emerald [남음], minecraft:white_bed [남음], minecraft:yellow_bed [남음], minecraft:red_bed [남음], minecraft:black_bed [남음], minecraft:blue_bed [남음], minecraft:brown_bed [남음], minecraft:cyan_bed [남음], minecraft:gray_bed [남음], minecraft:green_bed [남음], minecraft:light_blue_bed [남음], minecraft:light_gray_bed [남음], minecraft:lime_bed [남음], minecraft:magenta_bed [남음], minecraft:orange_bed [남음], minecraft:pink_bed [남음], minecraft:purple_bed [남음]
+- 4단계: minecraft:emerald [남음], minecraft:white_banner [남음], minecraft:blue_banner [남음], minecraft:light_blue_banner [남음], minecraft:red_banner [남음], minecraft:pink_banner [남음], minecraft:green_banner [남음], minecraft:lime_banner [남음], minecraft:gray_banner [남음], minecraft:black_banner [남음], minecraft:purple_banner [남음], minecraft:magenta_banner [남음], minecraft:cyan_banner [남음], minecraft:brown_banner [남음], minecraft:yellow_banner [남음], minecraft:orange_banner [남음], minecraft:light_gray_banner [남음]
+- 5단계: minecraft:painting [남음]
+
+## minecraft:toolsmith
+- 1단계: minecraft:emerald [남음], minecraft:stone_axe [남음], minecraft:stone_shovel [남음], minecraft:stone_pickaxe [남음], minecraft:stone_hoe [남음]
+- 2단계: minecraft:emerald [남음], minecraft:bell [남음]
+- 3단계: minecraft:emerald [남음], minecraft:iron_axe (인챈트) [인챈트 (3.94.4 부터 뺌)], minecraft:iron_shovel (인챈트) [인챈트 (3.94.4 부터 뺌)], minecraft:iron_pickaxe (인챈트) [인챈트 (3.94.4 부터 뺌)], minecraft:diamond_hoe [남음]
+- 4단계: minecraft:emerald [남음], minecraft:diamond_axe (인챈트) [인챈트 (3.94.4 부터 뺌)], minecraft:diamond_shovel (인챈트) [인챈트 (3.94.4 부터 뺌)]
+- 5단계: minecraft:diamond_pickaxe (인챈트) [인챈트 (3.94.4 부터 뺌)]
+
+## minecraft:weaponsmith
+- 1단계: minecraft:emerald [남음], minecraft:iron_axe [남음], minecraft:iron_sword (인챈트) [인챈트 (3.94.4 부터 뺌)]
+- 2단계: minecraft:emerald [남음], minecraft:bell [남음]
+- 3단계: minecraft:emerald [남음]
+- 4단계: minecraft:emerald [남음], minecraft:diamond_axe (인챈트) [인챈트 (3.94.4 부터 뺌)]
+- 5단계: minecraft:diamond_sword (인챈트) [인챈트 (3.94.4 부터 뺌)]
+
+## roulettecasino:croupier
+- 1단계: roulettecasino:croupier_hiring_card [남음]
+
+## paladins:monk
+- 1단계: paladins:acolyte_wand [4.9.7 부터 뺌], paladins:wooden_great_hammer [4.9.7 부터 뺌]
+- 2단계: minecraft:emerald [남음]
+- 3단계: paladins:paladin_armor_head [4.9.7 부터 뺌], paladins:paladin_armor_feet [4.9.7 부터 뺌], paladins:priest_robe_head [4.9.7 부터 뺌], paladins:priest_robe_feet [4.9.7 부터 뺌]
+- 4단계: paladins:paladin_armor_chest [4.9.7 부터 뺌], paladins:paladin_armor_legs [4.9.7 부터 뺌], paladins:priest_robe_chest [4.9.7 부터 뺌], paladins:priest_robe_legs [4.9.7 부터 뺌]
+- 5단계: paladins:diamond_holy_staff (인챈트) [인챈트 (3.94.4 부터 뺌)], paladins:diamond_claymore (인챈트) [인챈트 (3.94.4 부터 뺌)], paladins:diamond_great_hammer (인챈트) [인챈트 (3.94.4 부터 뺌)]
+
+## rogues:arms_merchant
+- 1단계: minecraft:emerald [남음], rogues:flint_dagger [4.9.7 부터 뺌], rogues:stone_double_axe [4.9.7 부터 뺌]
+- 2단계: minecraft:emerald [남음], rogues:iron_sickle [4.9.7 부터 뺌], rogues:iron_glaive [4.9.7 부터 뺌], rogues:rogue_armor_head [4.9.7 부터 뺌], rogues:warrior_armor_head [4.9.7 부터 뺌]
+- 3단계: rogues:iron_dagger [4.9.7 부터 뺌], rogues:iron_double_axe [4.9.7 부터 뺌], rogues:rogue_armor_feet [4.9.7 부터 뺌], rogues:warrior_armor_feet [4.9.7 부터 뺌], rogues:rogue_armor_legs [4.9.7 부터 뺌], rogues:warrior_armor_legs [4.9.7 부터 뺌]
+- 4단계: rogues:rogue_armor_chest [4.9.7 부터 뺌], rogues:warrior_armor_chest [4.9.7 부터 뺌], minecraft:goat_horn [남음]
+- 5단계: rogues:diamond_dagger (인챈트) [인챈트 (3.94.4 부터 뺌)], rogues:diamond_sickle (인챈트) [인챈트 (3.94.4 부터 뺌)], rogues:diamond_double_axe (인챈트) [인챈트 (3.94.4 부터 뺌)], rogues:diamond_glaive (인챈트) [인챈트 (3.94.4 부터 뺌)]
+
+## wizards:wizard_merchant
+- 2단계: wizards:staff_wizard [4.9.7 부터 뺌], wizards:wand_novice [4.9.7 부터 뺌], wizards:wand_arcane [4.9.7 부터 뺌], wizards:wand_fire [4.9.7 부터 뺌], wizards:wand_frost [4.9.7 부터 뺌], minecraft:emerald [남음]
+- 3단계: wizards:wizard_robe_head [4.9.7 부터 뺌], wizards:wizard_robe_feet [4.9.7 부터 뺌]
+- 4단계: wizards:wizard_robe_chest [4.9.7 부터 뺌], wizards:wizard_robe_legs [4.9.7 부터 뺌]
+- 5단계: wizards:staff_arcane (인챈트) [인챈트 (3.94.4 부터 뺌)], wizards:staff_fire (인챈트) [인챈트 (3.94.4 부터 뺌)], wizards:staff_frost (인챈트) [인챈트 (3.94.4 부터 뺌)]
+
+## archers:archery_artisan
+- 1단계: minecraft:arrow [남음], minecraft:emerald [남음]
+- 2단계: archers:composite_longbow [4.9.7 부터 뺌], archers:archer_armor_head [4.9.7 부터 뺌], minecraft:emerald [남음]
+- 3단계: archers:archer_armor_feet [4.9.7 부터 뺌], minecraft:emerald [남음], archers:archer_armor_legs [4.9.7 부터 뺌]
+- 4단계: archers:archer_armor_chest [4.9.7 부터 뺌], minecraft:scute [남음]
+- 5단계: archers:royal_longbow (인챈트) [인챈트 (3.94.4 부터 뺌)], archers:mechanic_shortbow (인챈트) [인챈트 (3.94.4 부터 뺌)], archers:rapid_crossbow (인챈트) [인챈트 (3.94.4 부터 뺌)], archers:heavy_crossbow (인챈트) [인챈트 (3.94.4 부터 뺌)]
+
+## jewelry:jeweler
+- 1단계: minecraft:emerald [남음], jewelry:copper_ring [4.9.7 부터 뺌]
+- 2단계: minecraft:emerald [남음], jewelry:iron_ring [4.9.7 부터 뺌], jewelry:gold_ring [4.9.7 부터 뺌]
+- 3단계: minecraft:emerald [남음], jewelry:emerald_necklace [4.9.7 부터 뺌], jewelry:diamond_necklace [4.9.7 부터 뺌]
+- 4단계: jewelry:ruby_ring [4.9.7 부터 뺌], jewelry:topaz_ring [4.9.7 부터 뺌], jewelry:citrine_ring [4.9.7 부터 뺌], jewelry:jade_ring [4.9.7 부터 뺌], jewelry:sapphire_ring [4.9.7 부터 뺌], jewelry:tanzanite_ring [4.9.7 부터 뺌]
+- 5단계: jewelry:ruby_necklace [4.9.7 부터 뺌], jewelry:topaz_necklace [4.9.7 부터 뺌], jewelry:citrine_necklace [4.9.7 부터 뺌], jewelry:jade_necklace [4.9.7 부터 뺌], jewelry:sapphire_necklace [4.9.7 부터 뺌], jewelry:tanzanite_necklace [4.9.7 부터 뺌]
+
+## kaleidoscope_cookery:chef
+- 1단계: minecraft:emerald [남음]
+- 2단계: kaleidoscope_cookery:kitchen_shovel [남음], kaleidoscope_cookery:iron_kitchen_knife [남음], kaleidoscope_cookery:stockpot_lid [남음], kaleidoscope_cookery:recipe_item [남음]
+- 3단계: minecraft:emerald [남음], kaleidoscope_cookery:recipe_item [남음]
+- 4단계: minecraft:emerald [남음], kaleidoscope_cookery:recipe_item [남음]
+- 5단계: kaleidoscope_cookery:diamond_kitchen_knife (인챈트) [인챈트 (3.94.4 부터 뺌)]
+
+## 떠돌이 상인
+- 보통 거래: minecraft:sea_pickle, minecraft:slime_ball, minecraft:glowstone, minecraft:nautilus_shell, minecraft:fern, minecraft:sugar_cane, minecraft:pumpkin, minecraft:kelp, minecraft:cactus, minecraft:dandelion, minecraft:poppy, minecraft:blue_orchid, minecraft:allium, minecraft:azure_bluet, minecraft:red_tulip, minecraft:orange_tulip, minecraft:white_tulip, minecraft:pink_tulip, minecraft:oxeye_daisy, minecraft:cornflower, minecraft:lily_of_the_valley, minecraft:wheat_seeds, minecraft:beetroot_seeds, minecraft:pumpkin_seeds, minecraft:melon_seeds, minecraft:acacia_sapling, minecraft:birch_sapling, minecraft:dark_oak_sapling, minecraft:jungle_sapling, minecraft:oak_sapling, minecraft:spruce_sapling, minecraft:cherry_sapling, minecraft:mangrove_propagule, minecraft:red_dye, minecraft:white_dye, minecraft:blue_dye, minecraft:pink_dye, minecraft:black_dye, minecraft:green_dye, minecraft:light_gray_dye, minecraft:magenta_dye, minecraft:yellow_dye, minecraft:gray_dye, minecraft:purple_dye, minecraft:light_blue_dye, minecraft:lime_dye, minecraft:orange_dye, minecraft:brown_dye, minecraft:cyan_dye, minecraft:brain_coral_block, minecraft:bubble_coral_block, minecraft:fire_coral_block, minecraft:horn_coral_block, minecraft:tube_coral_block, minecraft:vine, minecraft:brown_mushroom, minecraft:red_mushroom, minecraft:lily_pad, minecraft:small_dripleaf, minecraft:sand, minecraft:red_sand, minecraft:pointed_dripstone, minecraft:rooted_dirt, minecraft:moss_block, supplementaries:globe [4.9.7 부터 뺌], supplementaries:flax_seeds, supplementaries:globe_sepia [4.9.7 부터 뺌], farmersdelight:cabbage_seeds, farmersdelight:tomato_seeds, farmersdelight:rice, farmersdelight:onion, irons_spellbooks:scroll [4.9.7 부터 뺌], irons_spellbooks:arcane_essence [4.9.7 부터 뺌], minecraft:emerald, irons_spellbooks:common_ink, irons_spellbooks:uncommon_ink, irons_spellbooks:rare_ink, irons_spellbooks:epic_ink, irons_spellbooks:legendary_ink
+- 드문 거래: minecraft:tropical_fish_bucket, minecraft:pufferfish_bucket, minecraft:packed_ice, minecraft:blue_ice, minecraft:gunpowder, minecraft:podzol, irons_spellbooks:ancient_knowledge_fragment [4.9.7 부터 뺌], irons_spellbooks:hither_thither_wand [4.9.7 부터 뺌], minecraft:air, minecraft:bundle

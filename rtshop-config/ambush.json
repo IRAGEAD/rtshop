@@ -1,0 +1,62 @@
+{
+  "_help": "기습 습격 (4.5.0). 다음 습격까지 minMinutes ~ maxMinutes 분 사이 무작위 (서버에 사람이 있는 동안만 셈) · townChance = 마을 습격의 몫 (나머지는 들판 기습). 세 파 (약탈자 → 변명자 · 약탈자 → 잿빛 무리 대장 + 호위), 첫 파부터 timeLimitSeconds 안에 대장을 쓰러뜨리면 막음. 판돈 = poolPerPlayer × 함께 싸운 사람 수 × chapterMul (1장 ~ 종장) — 기여도 (피해 + 처치 × killPoints (대장 captainKillPoints) + 지킴 + 살림 × healWeight) 대로 나눔, 조금이라도 싸운 사람은 평균 몫의 minShareOfAverage 이상. chests = 1 · 2 · 3위의 습격 전리품 상자 수. captainHp = 대장 체력 (한 사람 기준, 한 명마다 +captainHpPerExtra). mobHealthMul · mobDamageMul = 일반 몹의 장마다 배율 (1 = 그대로). townRadius = 습격에서 마을로 보는 반지름 (칸). /rtshop ambush start [town|field] (OP) 로 바로 열고, /rtshop ambush optout 으로 내 곁 들판 기습을 끔.",
+  "enabled": true,
+  "minMinutes": 90.0,
+  "maxMinutes": 210.0,
+  "townChance": 0.5,
+  "minPlayers": 1,
+  "timeLimitSeconds": 360,
+  "townWarnSeconds": 45,
+  "fieldWarnSeconds": 5,
+  "poolPerPlayer": 3000,
+  "chapterMul": [
+    0.7,
+    0.85,
+    1.0,
+    1.2,
+    1.4
+  ],
+  "captainHp": [
+    80.0,
+    160.0,
+    170.0,
+    230.0,
+    260.0
+  ],
+  "captainHpPerExtra": 0.6,
+  "mobHealthMul": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "mobDamageMul": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "killPoints": 60.0,
+  "captainKillPoints": 600.0,
+  "healWeight": 1.5,
+  "tankWeight": 0.5,
+  "bellPerSecond": 2.0,
+  "bellRadius": 10.0,
+  "minShareOfAverage": 0.1,
+  "chests": [
+    2,
+    1,
+    1
+  ],
+  "chest": {
+    "midTicket": 40.0,
+    "gems": 30.0,
+    "bossMaterial": 20.0,
+    "guard": 8.0,
+    "highTicket": 2.0
+  },
+  "otherRaidMinutes": 30,
+  "townRadius": 80.0
+}

@@ -1,0 +1,1027 @@
+# 건축물 설계도 안에 처음부터 놓인 물건 (RT Shop 4.9.7 점검)
+# 설계도 3311개 (읽지 못함 0) · 물건이 놓인 설계도 468 · 전리품 표가 걸린 보관함 3253개 (열 때 전리품 규칙이 적용됨)
+# 4.9.7 부터 새 땅이 만들어질 때 지우는 것 (야생 상자 규칙 — 미리 채운 보관함 · 액자 · 갑옷 거치대 · 수레 상자): 1200곳
+# 그대로 두는 것 — 몹이 든 장비 · 소환기의 몹 설정 · 장치의 거름망: 330곳 (몹을 잡으면 드랍 규칙으로 빠지고, 장치의 것은 꺼낼 수 없는 표시)
+
+## 지우는 물건 (아이템 → 곳 수)
+- archers:mechanic_shortbow × 2
+- artifacts:bunny_hoppers × 1
+- artifacts:golden_hook × 3
+- artifacts:obsidian_skull × 2
+- artifacts:power_glove × 1
+- artifacts:villager_hat × 1
+- create:andesite_alloy × 36
+- create:attribute_filter × 1
+- create:blaze_cake × 2
+- create:blaze_cake_base × 1
+- create:brass_hand × 2
+- create:brass_ingot × 4
+- create:builders_tea × 2
+- create:cardboard_sword × 3
+- create:chocolate_bucket × 2
+- create:chromatic_compound × 1
+- create:clipboard × 6
+- create:cogwheel × 48
+- create:copper_nugget × 11
+- create:copper_sheet × 3
+- create:crafter_slot_cover × 2
+- create:crafting_blueprint × 6
+- create:crushed_raw_copper × 6
+- create:crushed_raw_gold × 11
+- create:crushed_raw_iron × 5
+- create:crushed_raw_zinc × 8
+- create:dough × 6
+- create:electron_tube × 1
+- create:experience_nugget × 217
+- create:extendo_grip × 2
+- create:filter × 1
+- create:fluid_pipe × 8
+- create:gearbox × 2
+- create:goggles × 9
+- create:golden_sheet × 1
+- create:hand_crank × 11
+- create:iron_sheet × 6
+- create:large_cogwheel × 25
+- create:large_water_wheel × 2
+- create:linked_controller × 1
+- create:mechanical_drill × 1
+- create:mechanical_piston × 1
+- create:mechanical_pump × 2
+- create:mechanical_saw × 6
+- create:minecart_contraption × 1
+- create:minecart_coupling × 2
+- create:netherite_backtank × 1
+- create:netherite_diving_boots × 1
+- create:netherite_diving_helmet × 1
+- create:polished_rose_quartz × 5
+- create:portable_fluid_interface × 2
+- create:potato_cannon × 2
+- create:powdered_obsidian × 7
+- create:precision_mechanism × 1
+- create:propeller × 4
+- create:pulp × 2
+- create:raw_zinc × 30
+- create:red_sand_paper × 6
+- create:redstone_link × 1
+- create:rose_quartz × 23
+- create:sand_paper × 12
+- create:schedule × 1
+- create:shadow_steel × 2
+- create:shaft × 15
+- create:sturdy_sheet × 3
+- create:super_glue × 6
+- create:tree_fertilizer × 3
+- create:wand_of_symmetry × 1
+- create:water_wheel × 7
+- create:whisk × 4
+- create:wrench × 4
+- create:zinc_ingot × 25
+- create:zinc_nugget × 3
+- farmersdelight:apple_cider × 16
+- farmersdelight:cake_slice × 1
+- farmersdelight:canvas × 12
+- farmersdelight:chocolate_pie_slice × 5
+- farmersdelight:cooked_rice × 6
+- farmersdelight:cooking_pot × 2
+- farmersdelight:diamond_knife × 6
+- farmersdelight:fish_stew × 9
+- farmersdelight:flint_knife × 7
+- farmersdelight:fried_rice × 2
+- farmersdelight:fruit_salad × 3
+- farmersdelight:glow_berry_custard × 2
+- farmersdelight:golden_knife × 2
+- farmersdelight:golden_knife (인챈트) × 2
+- farmersdelight:honey_glazed_ham × 4
+- farmersdelight:horse_feed × 1
+- farmersdelight:hot_cocoa × 12
+- farmersdelight:iron_knife × 19
+- farmersdelight:melon_juice × 10
+- farmersdelight:milk_bottle × 13
+- farmersdelight:roast_chicken × 2
+- farmersdelight:shepherds_pie × 2
+- farmersdelight:squid_ink_pasta × 1
+- farmersdelight:straw × 17
+- farmersdelight:sweet_berry_cheesecake_slice × 2
+- farmersdelight:wheat_dough × 6
+- irons_spellbooks:archevoker_logbook_untranslated × 1
+- irons_spellbooks:unchained_book × 1
+- irons_spellbooks:wandering_magician_chestplate × 1
+- jewelry:copper_ring × 5
+- jewelry:gold_ring × 5
+- jewelry:iron_ring × 5
+- minecraft:chainmail_boots (인챈트) × 1
+- minecraft:chainmail_chestplate (인챈트) × 1
+- minecraft:chainmail_helmet (인챈트) × 1
+- minecraft:chainmail_leggings (인챈트) × 1
+- minecraft:diamond_axe (인챈트) × 1
+- minecraft:enchanted_book × 105
+- minecraft:golden_axe (인챈트) × 3
+- minecraft:golden_chestplate (인챈트) × 1
+- minecraft:golden_hoe (인챈트) × 1
+- minecraft:golden_leggings (인챈트) × 1
+- minecraft:golden_sword (인챈트) × 4
+- minecraft:iron_axe (인챈트) × 1
+- minecraft:iron_boots (인챈트) × 2
+- minecraft:iron_chestplate (인챈트) × 4
+- minecraft:iron_helmet (인챈트) × 1
+- minecraft:iron_leggings (인챈트) × 4
+- minecraft:iron_sword (인챈트) × 5
+- mowziesmobs:sculptor_staff × 2
+- paladins:acolyte_wand × 13
+- quark:abacus × 1
+- quark:ancient_tome × 10
+- quark:black_shard × 6
+- quark:bottled_cloud × 3
+- quark:clear_shard × 7
+- quark:crab_shell × 2
+- quark:crate × 1
+- quark:diamond_heart × 1
+- quark:dirty_shard × 36
+- quark:egg_parrot_green × 1
+- quark:ender_watcher × 1
+- quark:light_blue_shard × 2
+- quark:moss_paste × 11
+- quark:music_disc_clock × 2
+- quark:pathfinders_quill × 4
+- quark:purple_shard × 2
+- quark:seed_pouch × 1
+- quark:slime_in_a_bucket × 2
+- quark:soul_bead × 2
+- rogues:flint_dagger × 2
+- rogues:stone_double_axe × 3
+- supplementaries:antique_ink × 4
+- supplementaries:bomb × 23
+- supplementaries:bomb_blue × 1
+- supplementaries:bubble_blower × 1
+- supplementaries:bunting × 2
+- supplementaries:flax × 14
+- supplementaries:flute × 2
+- supplementaries:goblet × 3
+- supplementaries:item_shelf × 1
+- supplementaries:key × 3
+- supplementaries:pancake × 8
+- supplementaries:quiver × 2
+- supplementaries:rope_arrow × 3
+- supplementaries:sign_post_jungle × 2
+- supplementaries:slingshot × 6
+- supplementaries:soap × 21
+- supplementaries:statue × 6
+- supplementaries:urn × 1
+- wizards:wand_novice × 16
+
+## 어디에 놓였나 (블록 · 엔티티 → 곳 수)
+- block create:chute × 2
+- block create:clipboard × 4
+- block create:deployer × 12
+- block create:depot × 2
+- block create:placard × 1
+- block create:toolbox × 164
+- block farmersdelight:cabinet × 70
+- block farmersdelight:cutting_board × 18
+- block minecraft:barrel × 299
+- block minecraft:blast_furnace × 1
+- block minecraft:chest × 6
+- block minecraft:chiseled_bookshelf × 12
+- block minecraft:dispenser × 1
+- block minecraft:lectern × 2
+- block quark:variant_chest × 202
+- block quark:variant_trapped_chest × 42
+- block supplementaries:book_pile × 82
+- block supplementaries:item_shelf × 49
+- block supplementaries:pedestal × 6
+- block supplementaries:rope_buntings × 2
+- block supplementaries:sack × 100
+- block supplementaries:safe × 1
+- block supplementaries:statue × 1
+- block supplementaries:trapped_present × 10
+- block supplementaries:urn × 12
+- entity minecraft:armor_stand × 11
+- entity minecraft:chest_minecart × 4
+- entity minecraft:glow_item_frame × 3
+- entity minecraft:item × 4
+- entity minecraft:item_frame × 54
+- entity quark:glass_frame × 23
+
+## 그대로 두는 것: 몹 · 소환기 · 장치 (아이템 → 곳 수)
+- aquamirae:shell_horn × 1
+- betternether:cincinnasite_boots × 16
+- betternether:cincinnasite_chestplate × 16
+- betternether:cincinnasite_helmet × 16
+- betternether:cincinnasite_leggings × 16
+- betternether:cincinnasite_sword_diamond × 16
+- cataclysm:black_steel_axe × 2
+- cataclysm:black_steel_sword × 2
+- cataclysm:black_steel_targe × 2
+- create:attribute_filter × 8
+- create:cogwheel × 5
+- create:encased_fan × 12
+- create:experience_nugget × 5
+- create:filter × 1
+- create:large_cogwheel × 5
+- create:mechanical_drill × 6
+- create:mechanical_harvester × 1
+- create:placard × 2
+- create:zinc_ingot × 3
+- create:zinc_nugget × 1
+- farmersdelight:skillet × 7
+- irons_spellbooks:arcane_essence × 1
+- irons_spellbooks:archevoker_chestplate × 1
+- irons_spellbooks:archevoker_helmet × 1
+- irons_spellbooks:archevoker_logbook_translated × 1
+- irons_spellbooks:archevoker_logbook_untranslated × 1
+- irons_spellbooks:blank_rune × 1
+- irons_spellbooks:bone_key × 2
+- irons_spellbooks:cryomancer_chestplate × 1
+- irons_spellbooks:cryomancer_helmet × 1
+- irons_spellbooks:decrepit_key × 1
+- irons_spellbooks:greater_healing_potion × 1
+- irons_spellbooks:keeper_flamberge × 4
+- irons_spellbooks:lightning_bottle × 1
+- irons_spellbooks:plagued_chestplate × 1
+- irons_spellbooks:priest_chestplate × 13
+- irons_spellbooks:priest_helmet × 13
+- irons_spellbooks:villager_spell_book × 1
+- irons_spellbooks:wandering_magician_chestplate × 1
+- minecraft:bow (인챈트) × 15
+- minecraft:chainmail_boots (인챈트) × 4
+- minecraft:chainmail_chestplate (인챈트) × 4
+- minecraft:chainmail_helmet (인챈트) × 4
+- minecraft:chainmail_leggings (인챈트) × 4
+- minecraft:crossbow (인챈트) × 28
+- minecraft:diamond_axe (인챈트) × 4
+- minecraft:enchanted_book × 1
+- minecraft:iron_sword (인챈트) × 15
+- minecraft:netherite_boots (인챈트) × 3
+- minecraft:netherite_chestplate (인챈트) × 3
+- minecraft:netherite_helmet (인챈트) × 3
+- minecraft:netherite_leggings (인챈트) × 3
+- minecraft:stone_sword (인챈트) × 4
+- quark:ender_watcher × 30
+- quark:forgotten_hat × 15
+- supplementaries:ash_brick × 1
+
+## 설계도마다 (지우는 것)
+- idas:abandoned_lighthouse/abandoned_lighthouse: create:water_wheel @block create:toolbox, farmersdelight:cooking_pot @block create:toolbox, create:water_wheel @block create:toolbox, farmersdelight:cooking_pot @block create:toolbox, supplementaries:goblet @block supplementaries:item_shelf
+- idas:abandoned_vineyard/abandoned_vineyard: supplementaries:flax @block supplementaries:urn, farmersdelight:sweet_berry_cheesecake_slice @block supplementaries:sack
+- idas:abandoned_vineyard/abandoned_vineyard_bottom: create:clipboard @block create:clipboard
+- idas:abandonedhouse/abandonedhouse: create:raw_zinc @block minecraft:barrel, create:raw_zinc @block minecraft:barrel, create:raw_zinc @block minecraft:barrel, create:raw_zinc @block minecraft:barrel, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile
+- idas:abandonedhouse/abandonedhouse2: create:andesite_alloy @block supplementaries:sack, create:andesite_alloy @block supplementaries:sack, create:andesite_alloy @block supplementaries:sack, create:andesite_alloy @block supplementaries:sack, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel
+- idas:ancient_mines/ancient_mines_hall1: create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, quark:dirty_shard @entity quark:glass_frame, quark:dirty_shard @entity quark:glass_frame
+- idas:ancient_mines/ancient_mines_hall2: minecraft:iron_leggings (인챈트) @block minecraft:barrel, minecraft:enchanted_book @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:zinc_ingot @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:goggles @block minecraft:barrel, create:shaft @block minecraft:barrel, create:shaft @block minecraft:barrel, create:shaft @block minecraft:barrel, create:raw_zinc @block quark:variant_chest, create:raw_zinc @block quark:variant_chest, create:raw_zinc @block quark:variant_chest, create:raw_zinc @block quark:variant_chest, create:raw_zinc @block quark:variant_chest, create:raw_zinc @block quark:variant_chest, quark:dirty_shard @entity quark:glass_frame
+- idas:ancient_mines/ancient_mines_hall3: create:cogwheel @block minecraft:barrel, create:cogwheel @block minecraft:barrel, create:cogwheel @block minecraft:barrel, create:cogwheel @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel, create:rose_quartz @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel, create:cogwheel @block minecraft:barrel, create:goggles @block minecraft:barrel, create:cogwheel @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:rose_quartz @block minecraft:barrel, create:rose_quartz @block minecraft:barrel, create:rose_quartz @block minecraft:barrel, create:rose_quartz @block minecraft:barrel, create:cogwheel @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:cogwheel @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, quark:dirty_shard @entity quark:glass_frame
+- idas:ancient_mines/ancient_mines_hall4: create:andesite_alloy @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel
+- idas:ancient_mines/ancient_mines_room4: minecraft:enchanted_book @block quark:variant_trapped_chest
+- idas:ancient_mines/ancient_mines_room6: create:raw_zinc @entity quark:glass_frame, create:raw_zinc @entity quark:glass_frame, create:raw_zinc @entity quark:glass_frame
+- idas:ancient_mines/ancient_mines_room7: minecraft:enchanted_book @block quark:variant_chest
+- idas:ancient_mines/ancient_mines_room9: minecraft:golden_axe (인챈트) @entity minecraft:chest_minecart, minecraft:golden_leggings (인챈트) @entity minecraft:chest_minecart, minecraft:golden_hoe (인챈트) @entity minecraft:chest_minecart, minecraft:golden_chestplate (인챈트) @entity minecraft:chest_minecart
+- idas:apothecary_abode/apothecary_abode1: quark:moss_paste @block minecraft:barrel, quark:moss_paste @block minecraft:barrel, quark:moss_paste @block minecraft:barrel, quark:moss_paste @block minecraft:barrel, quark:moss_paste @block minecraft:barrel, quark:moss_paste @block minecraft:barrel, quark:moss_paste @block minecraft:barrel, quark:moss_paste @block minecraft:barrel, quark:moss_paste @block minecraft:barrel, quark:moss_paste @block minecraft:barrel, quark:moss_paste @block minecraft:barrel, minecraft:enchanted_book @block supplementaries:book_pile, create:fluid_pipe @block quark:variant_chest, create:fluid_pipe @block quark:variant_chest, create:fluid_pipe @block quark:variant_chest, quark:soul_bead @block supplementaries:sack
+- idas:apothecary_abode/apothecary_abode2: create:crushed_raw_zinc @block minecraft:barrel, create:crushed_raw_zinc @block minecraft:barrel, create:crushed_raw_zinc @block minecraft:barrel, create:crushed_raw_zinc @block minecraft:barrel, create:crushed_raw_zinc @block minecraft:barrel, create:crushed_raw_zinc @block minecraft:barrel
+- idas:bazaar/bazaar1: supplementaries:flax @block supplementaries:sack, supplementaries:flax @block supplementaries:sack
+- idas:bazaar/bazaar2: quark:dirty_shard @block supplementaries:sack
+- idas:bazaar/bazaar3: quark:dirty_shard @block supplementaries:sack, quark:dirty_shard @block supplementaries:sack, create:rose_quartz @block quark:variant_chest, create:experience_nugget @block quark:variant_chest
+- idas:bazaar/bazaar4: supplementaries:flax @block supplementaries:sack
+- idas:bazaar/bazaar5: create:rose_quartz @block quark:variant_chest, create:builders_tea @block quark:variant_chest, create:experience_nugget @block quark:variant_chest
+- idas:bazaar/bazaar7: create:rose_quartz @block quark:variant_chest, create:experience_nugget @block quark:variant_chest
+- idas:bazaar/bazaar8: supplementaries:flax @entity minecraft:item_frame
+- idas:bazaar/bazaar9: quark:dirty_shard @block minecraft:barrel, quark:dirty_shard @block minecraft:barrel, quark:dirty_shard @block minecraft:barrel, quark:dirty_shard @block minecraft:barrel, quark:dirty_shard @block minecraft:barrel, supplementaries:flax @block minecraft:barrel, farmersdelight:cake_slice @block minecraft:barrel, farmersdelight:golden_knife @block minecraft:barrel, farmersdelight:sweet_berry_cheesecake_slice @block minecraft:barrel, supplementaries:flax @block minecraft:barrel, create:dough @block minecraft:barrel, create:dough @block minecraft:barrel, farmersdelight:straw @block minecraft:barrel, farmersdelight:milk_bottle @block minecraft:barrel, farmersdelight:milk_bottle @block minecraft:barrel, create:dough @block minecraft:barrel, farmersdelight:roast_chicken @block minecraft:barrel, create:dough @block minecraft:barrel
+- idas:bearclaw_inn/bearclaw_inn_lodge: create:crushed_raw_gold @block quark:variant_chest, create:crushed_raw_gold @block quark:variant_chest, create:crushed_raw_gold @block quark:variant_chest, create:crushed_raw_gold @block quark:variant_chest, create:crushed_raw_gold @block quark:variant_chest, create:crushed_raw_gold @block quark:variant_chest, create:crushed_raw_gold @block quark:variant_chest, create:crushed_raw_gold @block quark:variant_chest, quark:clear_shard @block quark:variant_chest, quark:clear_shard @block quark:variant_chest, quark:dirty_shard @block quark:variant_chest, quark:clear_shard @block quark:variant_chest, quark:clear_shard @block quark:variant_chest, quark:dirty_shard @block quark:variant_chest, quark:clear_shard @block quark:variant_chest, quark:dirty_shard @block quark:variant_chest, quark:dirty_shard @block quark:variant_chest, quark:clear_shard @block quark:variant_chest, quark:clear_shard @block quark:variant_chest, quark:dirty_shard @block quark:variant_chest, create:sand_paper @block quark:variant_chest, create:sand_paper @block quark:variant_chest
+- idas:beekeepers_house/beekeepers_house: farmersdelight:fish_stew @block minecraft:barrel, farmersdelight:fish_stew @block minecraft:barrel, farmersdelight:fish_stew @block minecraft:barrel, farmersdelight:fish_stew @block minecraft:barrel, farmersdelight:fish_stew @block minecraft:barrel, farmersdelight:diamond_knife @block minecraft:chest, farmersdelight:honey_glazed_ham @block minecraft:barrel, farmersdelight:honey_glazed_ham @block minecraft:barrel, farmersdelight:honey_glazed_ham @block minecraft:barrel, farmersdelight:honey_glazed_ham @block minecraft:barrel, supplementaries:soap @block supplementaries:sack, supplementaries:soap @block supplementaries:sack, supplementaries:soap @block quark:variant_chest, supplementaries:soap @block quark:variant_chest, supplementaries:soap @block quark:variant_chest, supplementaries:slingshot @block create:toolbox, supplementaries:slingshot @block create:toolbox, create:attribute_filter @entity quark:glass_frame, create:filter @entity quark:glass_frame
+- idas:botanist/botanist: create:experience_nugget @block supplementaries:sack, create:experience_nugget @block supplementaries:sack, create:experience_nugget @block supplementaries:sack, create:experience_nugget @block supplementaries:sack, create:experience_nugget @block supplementaries:sack, farmersdelight:flint_knife @block farmersdelight:cutting_board, farmersdelight:flint_knife @block farmersdelight:cutting_board
+- idas:brickhouse/brickhouse: create:sand_paper @block quark:variant_chest, create:sand_paper @block quark:variant_chest
+- idas:brickhouse/brickhouse_windmill: create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel
+- idas:castle/castle1: create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:rose_quartz @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:rose_quartz @block quark:variant_chest, create:rose_quartz @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, supplementaries:pancake @block supplementaries:sack, supplementaries:pancake @block supplementaries:sack, supplementaries:pancake @block supplementaries:sack, supplementaries:pancake @block supplementaries:sack
+- idas:castle/castle2: quark:crate @block supplementaries:item_shelf, create:dough @block supplementaries:item_shelf, supplementaries:flax @block supplementaries:item_shelf, quark:seed_pouch @block quark:variant_chest, supplementaries:pancake @block supplementaries:sack, supplementaries:pancake @block supplementaries:sack, supplementaries:pancake @block supplementaries:sack, supplementaries:pancake @block supplementaries:sack, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, minecraft:iron_chestplate (인챈트) @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest
+- idas:castle/castle3: create:experience_nugget @block supplementaries:sack, create:experience_nugget @block supplementaries:sack, create:experience_nugget @block supplementaries:sack, create:experience_nugget @block supplementaries:sack, create:experience_nugget @block supplementaries:sack, create:rose_quartz @block supplementaries:sack, create:rose_quartz @block supplementaries:sack, farmersdelight:iron_knife @block farmersdelight:cutting_board, farmersdelight:iron_knife @block farmersdelight:cutting_board, farmersdelight:iron_knife @block farmersdelight:cutting_board, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, minecraft:iron_chestplate (인챈트) @block quark:variant_chest
+- irons_spellbooks:catacombs/hallway/hallway_stairway: irons_spellbooks:wandering_magician_chestplate @entity minecraft:armor_stand
+- idas:collectors_museum/collectors_museum1: create:red_sand_paper @block quark:variant_chest, create:red_sand_paper @block quark:variant_chest, create:red_sand_paper @block quark:variant_chest, create:red_sand_paper @block quark:variant_chest, create:red_sand_paper @block quark:variant_chest, create:experience_nugget @block supplementaries:urn, create:experience_nugget @block supplementaries:urn, create:experience_nugget @block supplementaries:urn, create:experience_nugget @block supplementaries:urn, create:experience_nugget @block supplementaries:urn, create:experience_nugget @block supplementaries:urn, farmersdelight:flint_knife @block create:toolbox, farmersdelight:flint_knife @block create:toolbox, supplementaries:flute @block create:toolbox, farmersdelight:flint_knife @block create:toolbox, supplementaries:flute @block create:toolbox, create:experience_nugget @block supplementaries:urn, quark:pathfinders_quill @block quark:variant_chest, supplementaries:soap @block quark:variant_chest, supplementaries:bubble_blower @block quark:variant_chest, supplementaries:soap @block quark:variant_chest, supplementaries:soap @block quark:variant_chest, supplementaries:antique_ink @block quark:variant_chest, farmersdelight:canvas @block minecraft:barrel, farmersdelight:canvas @block minecraft:barrel, farmersdelight:canvas @block minecraft:barrel, farmersdelight:canvas @block minecraft:barrel, farmersdelight:canvas @block minecraft:barrel, farmersdelight:canvas @block minecraft:barrel, farmersdelight:canvas @block minecraft:barrel, farmersdelight:canvas @block minecraft:barrel, supplementaries:soap @block minecraft:barrel, supplementaries:soap @block minecraft:barrel, supplementaries:soap @block minecraft:barrel, supplementaries:soap @block minecraft:barrel, supplementaries:soap @block minecraft:barrel, supplementaries:soap @block minecraft:barrel, supplementaries:soap @block minecraft:barrel, supplementaries:soap @block minecraft:barrel, supplementaries:soap @block minecraft:barrel, supplementaries:antique_ink @block supplementaries:trapped_present, farmersdelight:iron_knife @block farmersdelight:cutting_board, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, farmersdelight:flint_knife @block farmersdelight:cutting_board, farmersdelight:roast_chicken @block farmersdelight:cutting_board, farmersdelight:flint_knife @block farmersdelight:cutting_board, farmersdelight:shepherds_pie @block farmersdelight:cutting_board, farmersdelight:straw @block farmersdelight:cabinet, farmersdelight:straw @block farmersdelight:cabinet, farmersdelight:shepherds_pie @block farmersdelight:cabinet, farmersdelight:straw @block farmersdelight:cabinet, farmersdelight:straw @block farmersdelight:cabinet, supplementaries:quiver @block supplementaries:item_shelf, farmersdelight:fried_rice @block farmersdelight:cabinet, farmersdelight:glow_berry_custard @block farmersdelight:cabinet, farmersdelight:fried_rice @block farmersdelight:cabinet, farmersdelight:glow_berry_custard @block farmersdelight:cabinet, farmersdelight:horse_feed @block farmersdelight:cabinet, supplementaries:key @block supplementaries:item_shelf, farmersdelight:straw @block farmersdelight:cabinet, farmersdelight:straw @block farmersdelight:cabinet, farmersdelight:canvas @block farmersdelight:cabinet, farmersdelight:iron_knife @block farmersdelight:cabinet, farmersdelight:straw @block farmersdelight:cabinet, farmersdelight:straw @block farmersdelight:cabinet, farmersdelight:canvas @block farmersdelight:cabinet, farmersdelight:straw @block farmersdelight:cabinet, farmersdelight:straw @block farmersdelight:cabinet, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, create:fluid_pipe @block supplementaries:item_shelf, create:portable_fluid_interface @block supplementaries:item_shelf, quark:bottled_cloud @block create:toolbox, quark:bottled_cloud @block create:toolbox, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, quark:diamond_heart @block supplementaries:statue, create:large_cogwheel @block supplementaries:item_shelf, create:fluid_pipe @block supplementaries:item_shelf, minecraft:enchanted_book @block supplementaries:book_pile, create:propeller @block supplementaries:item_shelf, create:iron_sheet @block supplementaries:item_shelf, create:large_cogwheel @block supplementaries:item_shelf, create:iron_sheet @block supplementaries:item_shelf, create:cogwheel @block supplementaries:item_shelf, create:clipboard @block create:clipboard, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, create:fluid_pipe @block supplementaries:item_shelf, minecraft:enchanted_book @block supplementaries:safe, minecraft:enchanted_book @block supplementaries:book_pile, create:large_cogwheel @block supplementaries:item_shelf, create:minecart_coupling @block supplementaries:item_shelf, create:iron_sheet @block supplementaries:item_shelf, create:electron_tube @block supplementaries:item_shelf, minecraft:enchanted_book @block supplementaries:book_pile, create:large_cogwheel @block supplementaries:item_shelf, create:linked_controller @block supplementaries:item_shelf, create:cogwheel @block supplementaries:item_shelf, create:minecart_coupling @block supplementaries:item_shelf, create:precision_mechanism @block supplementaries:item_shelf, create:portable_fluid_interface @block supplementaries:item_shelf, create:propeller @block supplementaries:item_shelf, create:iron_sheet @block supplementaries:item_shelf, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, supplementaries:bunting @block supplementaries:rope_buntings, supplementaries:key @block supplementaries:item_shelf, supplementaries:bunting @block supplementaries:rope_buntings, quark:black_shard @entity quark:glass_frame, quark:light_blue_shard @entity quark:glass_frame, quark:black_shard @entity quark:glass_frame, quark:light_blue_shard @entity quark:glass_frame, quark:black_shard @entity quark:glass_frame, quark:black_shard @entity quark:glass_frame, quark:black_shard @entity quark:glass_frame, quark:black_shard @entity quark:glass_frame
+- idas:collectors_museum/collectors_museum2: supplementaries:rope_arrow @block supplementaries:sack, create:mechanical_pump @block supplementaries:sack, create:crafting_blueprint @block supplementaries:sack, create:fluid_pipe @block supplementaries:sack, create:fluid_pipe @block supplementaries:sack, create:rose_quartz @block supplementaries:sack, create:crafting_blueprint @block supplementaries:sack, create:mechanical_pump @block supplementaries:sack, create:goggles @block supplementaries:sack, quark:dirty_shard @block create:toolbox, quark:dirty_shard @block create:toolbox, quark:dirty_shard @block create:toolbox, quark:dirty_shard @block create:toolbox, quark:dirty_shard @block create:toolbox, quark:dirty_shard @block create:toolbox, create:crushed_raw_copper @block supplementaries:sack, create:crushed_raw_copper @block supplementaries:sack, create:crushed_raw_copper @block supplementaries:sack, create:crushed_raw_gold @block supplementaries:sack, create:crushed_raw_iron @block supplementaries:sack, create:crushed_raw_copper @block supplementaries:sack, create:crushed_raw_zinc @block supplementaries:sack, create:crushed_raw_iron @block supplementaries:sack, create:crushed_raw_iron @block supplementaries:sack, create:crushed_raw_iron @block supplementaries:sack, create:crushed_raw_zinc @block supplementaries:sack, create:crushed_raw_copper @block supplementaries:sack, supplementaries:bomb @block quark:variant_chest, supplementaries:bomb @block quark:variant_chest, supplementaries:bomb_blue @block quark:variant_chest, supplementaries:bomb @block quark:variant_chest, supplementaries:bomb @block quark:variant_chest, supplementaries:bomb @block quark:variant_chest, supplementaries:quiver @block quark:variant_chest, supplementaries:bomb @block quark:variant_chest
+- cataclysm:cursed_pyramid_lower1: minecraft:enchanted_book @block minecraft:chiseled_bookshelf, minecraft:enchanted_book @block minecraft:chiseled_bookshelf
+- cataclysm:cursed_pyramid_lower2: minecraft:enchanted_book @block minecraft:chiseled_bookshelf, minecraft:enchanted_book @block minecraft:chiseled_bookshelf, minecraft:enchanted_book @block minecraft:chiseled_bookshelf, minecraft:enchanted_book @block minecraft:chiseled_bookshelf
+- cataclysm:cursed_pyramid_lower4: minecraft:enchanted_book @block minecraft:chiseled_bookshelf, minecraft:enchanted_book @block minecraft:chiseled_bookshelf
+- cataclysm:cursed_pyramid_upper1: minecraft:enchanted_book @block minecraft:chiseled_bookshelf
+- cataclysm:cursed_pyramid_upper2: minecraft:enchanted_book @block minecraft:chiseled_bookshelf, minecraft:enchanted_book @block minecraft:chiseled_bookshelf
+- cataclysm:cursed_pyramid_upper3: minecraft:enchanted_book @block minecraft:chiseled_bookshelf
+- idas:desert_camp/desert_camp: create:sand_paper @block supplementaries:sack
+- idas:desert_camp/desert_camp_black: create:raw_zinc @block supplementaries:sack, create:raw_zinc @block supplementaries:sack
+- idas:desert_camp/desert_camp_bygwindswept: create:raw_zinc @block supplementaries:sack
+- idas:desert_camp/desert_camp_red: create:red_sand_paper @block supplementaries:sack
+- idas:desert_market/desert_market: quark:dirty_shard @block minecraft:barrel, quark:dirty_shard @block minecraft:barrel, quark:dirty_shard @block minecraft:barrel
+- idas:desert_market/desert_market_orange: quark:dirty_shard @block minecraft:barrel, quark:dirty_shard @block minecraft:barrel, quark:dirty_shard @block minecraft:barrel
+- idas:desert_market/desert_market_red: quark:dirty_shard @block minecraft:barrel, quark:dirty_shard @block minecraft:barrel, quark:dirty_shard @block minecraft:barrel
+- idas:desert_ruins/desert_ruins: create:cogwheel @block supplementaries:sack, create:large_cogwheel @block supplementaries:sack, create:hand_crank @block supplementaries:sack, create:cogwheel @block supplementaries:sack, create:shaft @block supplementaries:sack, create:cogwheel @block supplementaries:sack, create:shaft @block supplementaries:sack, create:large_cogwheel @block supplementaries:sack
+- idas:desert_ruins/desert_ruins_bottom: supplementaries:rope_arrow @block create:toolbox, quark:pathfinders_quill @block create:toolbox, supplementaries:rope_arrow @block create:toolbox, quark:pathfinders_quill @block create:toolbox, quark:pathfinders_quill @block create:toolbox
+- idas:dig_site/dig_site: create:clipboard @block create:clipboard
+- idas:dig_site/dig_site_bottom: supplementaries:statue @block create:toolbox, create:copper_nugget @block create:toolbox, supplementaries:statue @block create:toolbox, create:copper_nugget @block create:toolbox, create:copper_nugget @block create:toolbox, supplementaries:statue @block create:toolbox, create:copper_nugget @block create:toolbox, supplementaries:statue @block create:toolbox, create:goggles @block create:toolbox, supplementaries:bomb @block create:toolbox, create:crafting_blueprint @block create:toolbox, supplementaries:bomb @block create:toolbox, create:crafting_blueprint @block create:toolbox
+- idas:dig_site/dig_site_desert: farmersdelight:iron_knife @block farmersdelight:cutting_board, farmersdelight:iron_knife @block farmersdelight:cutting_board
+- idas:dread_citadel/dread_citadel: create:shadow_steel @block create:toolbox, create:zinc_ingot @block create:toolbox, create:brass_ingot @block create:toolbox, create:shadow_steel @block create:toolbox, create:chromatic_compound @block create:toolbox, create:zinc_ingot @block create:toolbox, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile
+- idas:enchantingtowers/ars_blueenchantingtower: minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile
+- idas:enchantingtowers/ars_redenchantingtower: minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile
+- irons_spellbooks:evoker_fort/tower: irons_spellbooks:archevoker_logbook_untranslated @block minecraft:lectern
+- idas:farmhouse/farmhouse: create:tree_fertilizer @block supplementaries:sack, artifacts:villager_hat @entity quark:glass_frame
+- idas:fishermans_lodge/fishermans_lodge: create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, minecraft:enchanted_book @block minecraft:barrel, farmersdelight:fish_stew @block supplementaries:sack, farmersdelight:fish_stew @block supplementaries:sack, farmersdelight:squid_ink_pasta @block supplementaries:sack, farmersdelight:fish_stew @block supplementaries:sack, farmersdelight:fish_stew @block supplementaries:sack, quark:crab_shell @block supplementaries:sack, quark:crab_shell @block supplementaries:sack, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, minecraft:enchanted_book @block quark:variant_chest, minecraft:enchanted_book @block quark:variant_chest
+- create:gametest/contraptions/train_observer: create:schedule @block minecraft:barrel
+- create:gametest/items/andesite_tunnel_split: create:brass_ingot @block minecraft:barrel
+- create:gametest/items/attribute_filters: minecraft:enchanted_book @block minecraft:chest
+- create:gametest/items/brass_tunnel_filtering: create:zinc_ingot @block minecraft:chest
+- create:gametest/misc/netherite_backtank: create:netherite_diving_boots @entity minecraft:armor_stand, create:netherite_backtank @entity minecraft:armor_stand, create:netherite_diving_helmet @entity minecraft:armor_stand
+- create:gametest/processing/brass_mixing_2: create:zinc_ingot @block create:depot
+- create:gametest/processing/crushing_wheel_crafting: create:andesite_alloy @block minecraft:chest
+- create:gametest/processing/precision_mechanism_crafting: create:golden_sheet @block minecraft:chest, create:cogwheel @block create:deployer, create:large_cogwheel @block create:deployer, create:large_cogwheel @block create:deployer, create:cogwheel @block create:deployer, create:cogwheel @block create:deployer, create:cogwheel @block create:deployer, create:large_cogwheel @block create:deployer, create:large_cogwheel @block create:deployer, create:large_cogwheel @block create:deployer, create:cogwheel @block create:deployer
+- create:gametest/processing/track_crafting: create:zinc_nugget @block create:deployer, create:zinc_nugget @block create:deployer, create:zinc_nugget @block create:chute
+- idas:haunted_manor/haunted_manor1: create:copper_nugget @block create:toolbox, create:copper_nugget @block create:toolbox, supplementaries:slingshot @block create:toolbox
+- idas:haunted_manor/if_haunted_manor1: create:copper_nugget @block create:toolbox, create:copper_nugget @block create:toolbox, supplementaries:slingshot @block create:toolbox
+- idas:hermits_hollow/hermits_hollow: create:dough @block create:chute, create:zinc_ingot @block quark:variant_chest, create:zinc_ingot @block quark:variant_chest, create:zinc_ingot @block quark:variant_chest, create:zinc_ingot @block quark:variant_chest, create:zinc_ingot @block quark:variant_chest, create:zinc_ingot @block quark:variant_chest, minecraft:iron_sword (인챈트) @block quark:variant_chest, minecraft:enchanted_book @entity minecraft:glow_item_frame, create:goggles @entity minecraft:armor_stand
+- idas:hunters_cabin/hunters_cabin: create:experience_nugget @block quark:variant_trapped_chest, create:experience_nugget @block quark:variant_trapped_chest, create:experience_nugget @block quark:variant_trapped_chest, create:experience_nugget @block quark:variant_trapped_chest, supplementaries:slingshot @block quark:variant_trapped_chest, create:experience_nugget @block quark:variant_trapped_chest
+- idas:labyrinth/floor1: minecraft:golden_axe (인챈트) @block quark:variant_chest, minecraft:golden_sword (인챈트) @block quark:variant_chest, minecraft:golden_sword (인챈트) @block quark:variant_chest, farmersdelight:golden_knife (인챈트) @block quark:variant_chest, create:redstone_link @entity minecraft:item
+- idas:labyrinth/if_floor1: minecraft:golden_axe (인챈트) @block quark:variant_chest, minecraft:golden_sword (인챈트) @block quark:variant_chest, minecraft:golden_sword (인챈트) @block quark:variant_chest, farmersdelight:golden_knife (인챈트) @block quark:variant_chest
+- idas:labyrinth/if_tomb: quark:ancient_tome @block supplementaries:pedestal, quark:ancient_tome @block supplementaries:pedestal
+- idas:labyrinth/tomb: quark:ancient_tome @block supplementaries:pedestal, quark:ancient_tome @block supplementaries:pedestal
+- idas:lumber_camp/lumber_camp_birch: create:hand_crank @block create:toolbox, create:hand_crank @block create:toolbox, create:mechanical_saw @block create:toolbox
+- idas:lumber_camp/lumber_camp_bopredwood: create:hand_crank @block create:toolbox, create:mechanical_saw @block create:toolbox, create:hand_crank @block create:toolbox
+- idas:lumber_camp/lumber_camp_dark_oak: create:hand_crank @block create:toolbox, create:mechanical_saw @block create:toolbox, create:hand_crank @block create:toolbox
+- idas:lumber_camp/lumber_camp_jungle: supplementaries:sign_post_jungle @block create:toolbox, supplementaries:sign_post_jungle @block create:toolbox, create:mechanical_saw @block create:toolbox
+- idas:lumber_camp/lumber_camp_oak: create:hand_crank @block create:toolbox
+- idas:lumber_camp/lumber_camp_spruce: create:mechanical_saw @block create:toolbox, create:hand_crank @block create:toolbox
+- idas:mason_house/mason_house: farmersdelight:iron_knife @block supplementaries:item_shelf, farmersdelight:straw @block farmersdelight:cabinet, farmersdelight:straw @block farmersdelight:cabinet, farmersdelight:straw @block farmersdelight:cabinet, farmersdelight:straw @block farmersdelight:cabinet, farmersdelight:golden_knife @block farmersdelight:cabinet, farmersdelight:straw @block farmersdelight:cabinet, farmersdelight:straw @block farmersdelight:cabinet
+- mowziesmobs:monastery/interior/monastery_shrine: mowziesmobs:sculptor_staff @entity minecraft:item_frame
+- mowziesmobs:monastery/interior/monastery_weapons: mowziesmobs:sculptor_staff @entity minecraft:item_frame
+- idas:necromancers_spire/necromancers_spire1: supplementaries:statue @block create:toolbox, supplementaries:statue @block create:toolbox
+- idas:necromancers_spire/necromancers_spire2: supplementaries:bomb @block supplementaries:trapped_present
+- idas:necromancers_spire/necromancers_spire3: quark:soul_bead @block supplementaries:trapped_present, artifacts:obsidian_skull @block create:toolbox, supplementaries:bomb @block create:toolbox, artifacts:obsidian_skull @block create:toolbox, create:experience_nugget @block create:toolbox, supplementaries:bomb @block create:toolbox, create:powdered_obsidian @block create:toolbox, create:sturdy_sheet @block create:toolbox, create:rose_quartz @block supplementaries:trapped_present
+- idas:pillager_fortress/pillager_fortress1: supplementaries:soap @block quark:variant_chest, supplementaries:soap @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:polished_rose_quartz @block quark:variant_chest, minecraft:enchanted_book @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:polished_rose_quartz @block quark:variant_chest, quark:ancient_tome @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, minecraft:enchanted_book @block quark:variant_trapped_chest, farmersdelight:diamond_knife @block quark:variant_trapped_chest, create:powdered_obsidian @block quark:variant_trapped_chest, create:powdered_obsidian @block quark:variant_trapped_chest, create:powdered_obsidian @block quark:variant_trapped_chest, create:sand_paper @block minecraft:barrel, create:sand_paper @block minecraft:barrel, create:sand_paper @block minecraft:barrel, create:sand_paper @block minecraft:barrel, create:sand_paper @block minecraft:barrel, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:zinc_ingot @block quark:variant_chest, create:zinc_ingot @block quark:variant_chest, create:zinc_ingot @block quark:variant_chest, create:zinc_ingot @block quark:variant_chest, create:zinc_ingot @block quark:variant_chest, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, quark:slime_in_a_bucket @entity quark:glass_frame
+- idas:pillager_fortress/pillager_fortress2: create:polished_rose_quartz @block quark:variant_chest, create:polished_rose_quartz @block quark:variant_chest, quark:ancient_tome @block quark:variant_chest, create:polished_rose_quartz @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, minecraft:enchanted_book @block quark:variant_chest, quark:music_disc_clock @block quark:variant_chest, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:zinc_ingot @block quark:variant_chest, create:zinc_ingot @block quark:variant_chest, create:zinc_ingot @block quark:variant_chest, create:zinc_ingot @block quark:variant_chest, create:zinc_ingot @block quark:variant_chest, create:zinc_ingot @block quark:variant_chest, minecraft:chainmail_boots (인챈트) @entity minecraft:armor_stand, minecraft:chainmail_helmet (인챈트) @entity minecraft:armor_stand, minecraft:iron_boots (인챈트) @entity minecraft:armor_stand, minecraft:chainmail_leggings (인챈트) @entity minecraft:armor_stand, minecraft:chainmail_chestplate (인챈트) @entity minecraft:armor_stand
+- idas:pillager_fortress/pillager_fortress3: create:shaft @block quark:variant_trapped_chest, create:shaft @block quark:variant_trapped_chest, create:mechanical_piston @block quark:variant_trapped_chest, create:cogwheel @block quark:variant_trapped_chest, create:large_cogwheel @block quark:variant_trapped_chest, create:shaft @block quark:variant_trapped_chest, create:cogwheel @block quark:variant_trapped_chest, create:cogwheel @block quark:variant_trapped_chest, create:large_cogwheel @block quark:variant_trapped_chest, create:shaft @block quark:variant_trapped_chest, create:large_cogwheel @block quark:variant_trapped_chest, create:cogwheel @block quark:variant_trapped_chest, quark:music_disc_clock @block quark:variant_trapped_chest, create:shaft @block quark:variant_trapped_chest, create:cogwheel @block quark:variant_trapped_chest, create:cogwheel @block quark:variant_trapped_chest, create:shaft @block quark:variant_trapped_chest, create:large_cogwheel @block quark:variant_trapped_chest, create:shaft @block quark:variant_trapped_chest, create:cogwheel @block quark:variant_trapped_chest, create:cogwheel @block quark:variant_trapped_chest, create:large_cogwheel @block quark:variant_trapped_chest, create:chocolate_bucket @block quark:variant_trapped_chest, create:chocolate_bucket @block quark:variant_trapped_chest, quark:abacus @block quark:variant_chest, create:rose_quartz @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel, create:andesite_alloy @block minecraft:barrel, quark:bottled_cloud @entity quark:glass_frame
+- idas:pillager_fortress/pillager_fortress4: minecraft:iron_helmet (인챈트) @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, minecraft:iron_leggings (인챈트) @block quark:variant_chest, minecraft:iron_sword (인챈트) @block quark:variant_chest, minecraft:iron_chestplate (인챈트) @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:rose_quartz @block quark:variant_chest, minecraft:iron_boots (인챈트) @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, minecraft:iron_leggings (인챈트) @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest
+- idas:pillager_fortress/pillager_fortress6: minecraft:enchanted_book @block quark:variant_chest, create:rose_quartz @block quark:variant_trapped_chest, create:rose_quartz @block quark:variant_trapped_chest
+- idas:pillager_fortress/pillager_fortress7: minecraft:iron_chestplate (인챈트) @block quark:variant_chest, minecraft:iron_leggings (인챈트) @block quark:variant_chest
+- irons_spellbooks:pyromancer_tower/cellar_dungeon/research: irons_spellbooks:unchained_book @block minecraft:lectern
+- idas:redhorn_guild/redhorn_guild: create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, supplementaries:flax @block minecraft:barrel, supplementaries:flax @block minecraft:barrel, supplementaries:flax @block minecraft:barrel, supplementaries:flax @block minecraft:barrel, supplementaries:flax @block minecraft:barrel, supplementaries:urn @block supplementaries:urn
+- idas:ruined_church/ruined_church: supplementaries:flax @block supplementaries:sack
+- idas:ruined_fort/ruined_fort: supplementaries:antique_ink @block supplementaries:urn
+- idas:ruined_well/ruined_well_bottom: artifacts:power_glove @block supplementaries:pedestal
+- idas:ruins_of_the_deep/ruins_of_the_deep1: create:experience_nugget @block supplementaries:sack, create:experience_nugget @block supplementaries:sack, create:experience_nugget @block supplementaries:sack, create:rose_quartz @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:rose_quartz @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:rose_quartz @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:blaze_cake @entity quark:glass_frame, create:blaze_cake_base @entity quark:glass_frame, create:blaze_cake @entity minecraft:armor_stand
+- idas:sunken_ship/sunken_ship: artifacts:golden_hook @block minecraft:barrel, supplementaries:bomb @block minecraft:barrel, create:raw_zinc @block minecraft:barrel, minecraft:iron_sword (인챈트) @block minecraft:barrel, create:raw_zinc @block minecraft:barrel, supplementaries:bomb @block minecraft:barrel, supplementaries:bomb @block minecraft:barrel, supplementaries:bomb @block minecraft:barrel, create:raw_zinc @block minecraft:barrel
+- idas:sunken_ship/sunken_ship2: artifacts:golden_hook @block minecraft:barrel, supplementaries:bomb @block minecraft:barrel, create:raw_zinc @block minecraft:barrel, minecraft:iron_sword (인챈트) @block minecraft:barrel, create:raw_zinc @block minecraft:barrel, supplementaries:bomb @block minecraft:barrel, supplementaries:bomb @block minecraft:barrel, supplementaries:bomb @block minecraft:barrel, create:raw_zinc @block minecraft:barrel
+- idas:sunken_ship/sunken_ship_coral: artifacts:golden_hook @block minecraft:barrel, supplementaries:bomb @block minecraft:barrel, create:raw_zinc @block minecraft:barrel, minecraft:iron_sword (인챈트) @block minecraft:barrel, create:raw_zinc @block minecraft:barrel, supplementaries:bomb @block minecraft:barrel, supplementaries:bomb @block minecraft:barrel, supplementaries:bomb @block minecraft:barrel, create:raw_zinc @block minecraft:barrel
+- idas:the_log/the_log: farmersdelight:wheat_dough @block farmersdelight:cabinet, farmersdelight:wheat_dough @block farmersdelight:cabinet, farmersdelight:wheat_dough @block farmersdelight:cabinet, farmersdelight:wheat_dough @block farmersdelight:cabinet, farmersdelight:wheat_dough @block farmersdelight:cabinet, farmersdelight:wheat_dough @block farmersdelight:cabinet, farmersdelight:hot_cocoa @block supplementaries:urn, farmersdelight:iron_knife @block farmersdelight:cutting_board, create:potato_cannon @block supplementaries:item_shelf
+- idas:tinkers_citadel/tinkers_citadel1: quark:ancient_tome @block supplementaries:book_pile, supplementaries:goblet @block supplementaries:item_shelf, supplementaries:goblet @block supplementaries:item_shelf, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block supplementaries:book_pile, minecraft:enchanted_book @block create:toolbox, minecraft:enchanted_book @block create:toolbox, quark:ancient_tome @block supplementaries:book_pile, quark:ancient_tome @block supplementaries:book_pile, create:large_cogwheel @block create:placard, quark:ancient_tome @block supplementaries:book_pile, create:large_water_wheel @block create:toolbox, create:extendo_grip @block create:toolbox, create:wrench @block create:toolbox, create:wrench @block create:toolbox, create:cogwheel @block create:toolbox, create:large_cogwheel @block create:toolbox, create:water_wheel @block create:toolbox, create:large_water_wheel @block create:toolbox, create:potato_cannon @block create:toolbox, create:extendo_grip @block create:toolbox, create:wand_of_symmetry @block create:toolbox, create:wrench @block create:toolbox, create:cogwheel @block create:toolbox, create:large_cogwheel @block create:toolbox, create:water_wheel @block create:toolbox, create:powdered_obsidian @block create:depot, create:super_glue @block create:toolbox, create:super_glue @block create:toolbox, create:super_glue @block create:toolbox, create:powdered_obsidian @block create:toolbox, create:sturdy_sheet @block create:toolbox, create:propeller @block create:toolbox, create:whisk @block create:toolbox, create:crafter_slot_cover @block create:toolbox, create:tree_fertilizer @block create:toolbox, create:goggles @block create:toolbox, create:goggles @block create:toolbox, create:super_glue @block create:toolbox, create:powdered_obsidian @block create:toolbox, create:sturdy_sheet @block create:toolbox, create:propeller @block create:toolbox, create:whisk @block create:toolbox, create:crafter_slot_cover @block create:toolbox, create:tree_fertilizer @block create:toolbox, create:goggles @block create:toolbox, create:andesite_alloy @block create:toolbox, create:iron_sheet @block create:toolbox, create:copper_sheet @block create:toolbox, create:zinc_ingot @block create:toolbox, create:brass_hand @block create:toolbox, create:brass_ingot @block create:toolbox, create:andesite_alloy @block create:toolbox, create:iron_sheet @block create:toolbox, create:copper_sheet @block create:toolbox, create:zinc_ingot @block create:toolbox, create:brass_hand @block create:toolbox, create:brass_ingot @block create:toolbox
+- idas:tinkers_citadel/tinkers_citadel3: create:wrench @block supplementaries:pedestal
+- idas:tinkers_citadel/tinkers_citadel4: farmersdelight:iron_knife @block farmersdelight:cutting_board, farmersdelight:iron_knife @block create:toolbox, farmersdelight:iron_knife @block create:toolbox, farmersdelight:hot_cocoa @block create:toolbox, farmersdelight:apple_cider @block create:toolbox, farmersdelight:melon_juice @block create:toolbox, farmersdelight:milk_bottle @block create:toolbox, farmersdelight:iron_knife @block create:toolbox, farmersdelight:hot_cocoa @block create:toolbox, farmersdelight:apple_cider @block create:toolbox, farmersdelight:melon_juice @block create:toolbox, farmersdelight:milk_bottle @block create:toolbox, farmersdelight:iron_knife @block farmersdelight:cutting_board, farmersdelight:iron_knife @block farmersdelight:cutting_board, farmersdelight:diamond_knife @block create:toolbox, farmersdelight:diamond_knife @block create:toolbox, farmersdelight:diamond_knife @block create:toolbox, farmersdelight:iron_knife @block farmersdelight:cutting_board, farmersdelight:iron_knife @block farmersdelight:cutting_board
+- idas:tinkers_workshop/tinkers_workshop1: create:sand_paper @block minecraft:barrel, create:large_cogwheel @block minecraft:barrel, create:large_cogwheel @block minecraft:barrel, create:crushed_raw_gold @block minecraft:barrel, farmersdelight:canvas @block minecraft:barrel, farmersdelight:canvas @block minecraft:barrel, create:zinc_ingot @block minecraft:barrel, farmersdelight:iron_knife @block minecraft:barrel, create:crushed_raw_gold @block minecraft:barrel, farmersdelight:iron_knife @block minecraft:barrel, create:cogwheel @block minecraft:barrel, create:cogwheel @block minecraft:barrel, create:cogwheel @block minecraft:barrel, create:cogwheel @block minecraft:barrel, create:cogwheel @block minecraft:barrel
+- idas:tinkers_workshop/tinkers_workshop2: create:water_wheel @entity minecraft:item
+- idas:tinkers_workshop/tinkers_workshop3: create:crushed_raw_iron @block minecraft:barrel
+- idas:tinkers_workshop/tinkers_workshop_entrance: create:large_cogwheel @block supplementaries:item_shelf, create:crafting_blueprint @block create:toolbox, create:shaft @block create:toolbox, create:cogwheel @block create:toolbox, create:crafting_blueprint @block create:toolbox, create:rose_quartz @block create:toolbox, create:shaft @block create:toolbox, create:cogwheel @block create:toolbox, create:copper_nugget @block supplementaries:item_shelf, create:cogwheel @block supplementaries:item_shelf, create:cogwheel @block supplementaries:item_shelf, create:copper_sheet @block supplementaries:item_shelf, supplementaries:item_shelf @block supplementaries:trapped_present, supplementaries:antique_ink @block supplementaries:trapped_present, create:crushed_raw_copper @block supplementaries:item_shelf, create:cogwheel @block supplementaries:item_shelf, create:large_cogwheel @block supplementaries:item_shelf, create:cogwheel @block supplementaries:item_shelf, create:copper_nugget @block supplementaries:item_shelf, create:gearbox @block supplementaries:item_shelf, create:copper_nugget @block supplementaries:item_shelf, create:gearbox @block supplementaries:item_shelf, create:shaft @block supplementaries:item_shelf, create:sand_paper @block supplementaries:item_shelf, supplementaries:key @entity quark:glass_frame
+- idas:train_ruins/train_ruins: create:raw_zinc @block supplementaries:sack, create:raw_zinc @block supplementaries:sack, create:clipboard @block create:clipboard, create:cogwheel @block minecraft:barrel, create:cogwheel @block minecraft:barrel, create:cogwheel @block minecraft:barrel, create:cogwheel @block minecraft:barrel, create:cogwheel @block minecraft:barrel, create:cogwheel @block minecraft:barrel, create:cogwheel @block minecraft:barrel, create:cogwheel @block minecraft:barrel, create:andesite_alloy @block supplementaries:sack, create:andesite_alloy @block supplementaries:sack, create:andesite_alloy @block supplementaries:sack, create:andesite_alloy @block supplementaries:sack, create:water_wheel @block supplementaries:sack, create:water_wheel @block supplementaries:sack, create:andesite_alloy @entity minecraft:item, create:cogwheel @entity minecraft:item
+- idas:treetop_tavern/treetop_tavern1: quark:dirty_shard @block quark:variant_trapped_chest, quark:dirty_shard @block quark:variant_trapped_chest, create:large_cogwheel @entity minecraft:glow_item_frame
+- idas:treetop_tavern/treetop_tavern2: create:experience_nugget @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, create:builders_tea @block quark:variant_chest, create:experience_nugget @block quark:variant_chest, farmersdelight:melon_juice @block supplementaries:sack, farmersdelight:melon_juice @block supplementaries:sack, farmersdelight:melon_juice @block supplementaries:sack, farmersdelight:melon_juice @block supplementaries:sack, farmersdelight:fruit_salad @block minecraft:barrel, farmersdelight:fruit_salad @block minecraft:barrel, farmersdelight:melon_juice @block minecraft:barrel, farmersdelight:fruit_salad @block minecraft:barrel, farmersdelight:melon_juice @block minecraft:barrel, create:large_cogwheel @entity minecraft:glow_item_frame
+- idas:treetop_tavern/treetop_tavern3: farmersdelight:chocolate_pie_slice @block supplementaries:sack, farmersdelight:hot_cocoa @block supplementaries:sack, farmersdelight:chocolate_pie_slice @block supplementaries:sack, farmersdelight:chocolate_pie_slice @block supplementaries:sack, farmersdelight:hot_cocoa @block supplementaries:sack, farmersdelight:chocolate_pie_slice @block supplementaries:sack, farmersdelight:chocolate_pie_slice @block supplementaries:sack, quark:purple_shard @block create:toolbox, quark:dirty_shard @block create:toolbox, quark:purple_shard @block create:toolbox, quark:dirty_shard @block create:toolbox, supplementaries:soap @block quark:variant_chest, supplementaries:soap @block quark:variant_chest, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel, create:experience_nugget @block minecraft:barrel
+- idas:treetop_tavern/treetop_tavern4: create:experience_nugget @block quark:variant_trapped_chest, create:experience_nugget @block quark:variant_trapped_chest
+- idas:tudor_pub/tudor_pub: farmersdelight:apple_cider @block farmersdelight:cabinet, farmersdelight:apple_cider @block farmersdelight:cabinet, farmersdelight:apple_cider @block farmersdelight:cabinet, farmersdelight:apple_cider @block farmersdelight:cabinet, farmersdelight:apple_cider @block farmersdelight:cabinet, farmersdelight:apple_cider @block farmersdelight:cabinet, farmersdelight:hot_cocoa @block farmersdelight:cabinet, farmersdelight:hot_cocoa @block farmersdelight:cabinet, farmersdelight:hot_cocoa @block farmersdelight:cabinet, farmersdelight:hot_cocoa @block farmersdelight:cabinet, farmersdelight:hot_cocoa @block farmersdelight:cabinet, farmersdelight:hot_cocoa @block farmersdelight:cabinet, farmersdelight:hot_cocoa @block farmersdelight:cabinet, farmersdelight:milk_bottle @block farmersdelight:cabinet, farmersdelight:milk_bottle @block farmersdelight:cabinet, farmersdelight:milk_bottle @block farmersdelight:cabinet, farmersdelight:cooked_rice @block farmersdelight:cabinet, farmersdelight:cooked_rice @block farmersdelight:cabinet, farmersdelight:cooked_rice @block farmersdelight:cabinet, farmersdelight:cooked_rice @block farmersdelight:cabinet, farmersdelight:cooked_rice @block farmersdelight:cabinet, farmersdelight:cooked_rice @block farmersdelight:cabinet, artifacts:bunny_hoppers @block supplementaries:item_shelf, create:cardboard_sword @block create:toolbox, create:cardboard_sword @block create:toolbox, create:super_glue @block create:toolbox, create:clipboard @block create:toolbox, create:cardboard_sword @block create:toolbox, create:super_glue @block create:toolbox, create:goggles @block create:toolbox, create:clipboard @block create:toolbox
+- idas:underground_camp/underground_camp1: create:hand_crank @block create:toolbox, create:hand_crank @block create:toolbox, create:mechanical_saw @block create:toolbox
+- idas:underground_camp/underground_camp2: create:experience_nugget @block supplementaries:sack, create:mechanical_drill @block create:toolbox
+- idas:underground_camp/underground_camp_deep1: create:raw_zinc @block create:toolbox, create:raw_zinc @block create:toolbox, supplementaries:slingshot @block create:toolbox
+- rogues:village/desert/barracks: rogues:flint_dagger @entity minecraft:item_frame
+- jewelry:village/desert/jewelry_shop: jewelry:copper_ring @entity minecraft:item_frame, jewelry:iron_ring @entity minecraft:item_frame, jewelry:gold_ring @entity minecraft:item_frame
+- wizards:village/desert/wizard_tower_2: wizards:wand_novice @entity minecraft:item_frame
+- rogues:village/plains/barracks: rogues:stone_double_axe @entity minecraft:item_frame
+- jewelry:village/plains/jewelry_shop: jewelry:gold_ring @entity minecraft:item_frame, jewelry:iron_ring @entity minecraft:item_frame, jewelry:copper_ring @entity minecraft:item_frame
+- paladins:village/plains/sanctuary: paladins:acolyte_wand @entity minecraft:item_frame
+- wizards:village/plains/wizard_tower: wizards:wand_novice @entity minecraft:item_frame
+- archers:village/savanna/archery_range_large: archers:mechanic_shortbow @entity minecraft:item_frame
+- archers:village/savanna/archery_range_small: archers:mechanic_shortbow @entity minecraft:item_frame
+- rogues:village/savanna/barracks: rogues:stone_double_axe @entity minecraft:item_frame
+- jewelry:village/savanna/jewelry_shop: jewelry:iron_ring @entity minecraft:item_frame, jewelry:copper_ring @entity minecraft:item_frame, jewelry:gold_ring @entity minecraft:item_frame
+- paladins:village/savanna/sanctuary: paladins:acolyte_wand @entity minecraft:item_frame
+- wizards:village/savanna/wizard_tower: wizards:wand_novice @entity minecraft:item_frame
+- rogues:village/snowy/barracks: rogues:stone_double_axe @entity minecraft:item_frame
+- jewelry:village/snowy/jewelry_shop: jewelry:iron_ring @entity minecraft:item_frame, jewelry:copper_ring @entity minecraft:item_frame, jewelry:gold_ring @entity minecraft:item_frame
+- wizards:village/snowy/wizard_tower_2: wizards:wand_novice @entity minecraft:item_frame
+- rogues:village/taiga/barracks: rogues:flint_dagger @entity minecraft:item_frame
+- jewelry:village/taiga/jewelry_shop: jewelry:iron_ring @entity minecraft:item_frame, jewelry:copper_ring @entity minecraft:item_frame, jewelry:gold_ring @entity minecraft:item_frame
+- paladins:village/taiga/sanctuary: paladins:acolyte_wand @entity minecraft:item_frame
+- wizards:villages/badlands/wizard_tower_2: wizards:wand_novice @entity minecraft:item_frame
+- paladins:villages/bamboo/sanctuary: paladins:acolyte_wand @entity minecraft:item_frame
+- wizards:villages/bamboo/wizard_tower: wizards:wand_novice @entity minecraft:item_frame
+- paladins:villages/birch/sanctuary: paladins:acolyte_wand @entity minecraft:item_frame
+- wizards:villages/birch/wizard_tower: wizards:wand_novice @entity minecraft:item_frame
+- paladins:villages/cherry/sanctuary: paladins:acolyte_wand @entity minecraft:item_frame
+- wizards:villages/cherry/wizard_tower: wizards:wand_novice @entity minecraft:item_frame
+- paladins:villages/dark_forest/sanctuary: paladins:acolyte_wand @entity minecraft:item_frame
+- wizards:villages/dark_forest/wizard_tower: wizards:wand_novice @entity minecraft:item_frame
+- paladins:villages/giant_taiga/sanctuary: paladins:acolyte_wand @entity minecraft:item_frame
+- wizards:villages/giant_taiga/wizard_tower: wizards:wand_novice @entity minecraft:item_frame
+- paladins:villages/jungle/sanctuary: paladins:acolyte_wand @entity minecraft:item_frame
+- wizards:villages/jungle/wizard_tower: wizards:wand_novice @entity minecraft:item_frame
+- paladins:villages/mountains/sanctuary: paladins:acolyte_wand @entity minecraft:item_frame
+- wizards:villages/mountains/wizard_tower: wizards:wand_novice @entity minecraft:item_frame
+- paladins:villages/mushroom/sanctuary: paladins:acolyte_wand @entity minecraft:item_frame
+- wizards:villages/mushroom/wizard_tower: wizards:wand_novice @entity minecraft:item_frame
+- paladins:villages/oak/sanctuary: paladins:acolyte_wand @entity minecraft:item_frame
+- wizards:villages/oak/wizard_tower: wizards:wand_novice @entity minecraft:item_frame
+- paladins:villages/ocean/sanctuary: paladins:acolyte_wand @entity minecraft:item_frame
+- wizards:villages/ocean/wizard_tower: wizards:wand_novice @entity minecraft:item_frame
+- wizards:villages/swamp/wizard_tower_2: wizards:wand_novice @entity minecraft:item_frame
+- idas:wacky_wares/wacky_wares_general_store: create:pulp @block minecraft:barrel, create:pulp @block supplementaries:trapped_present, create:whisk @block create:toolbox, create:whisk @block create:toolbox, quark:egg_parrot_green @block create:toolbox, farmersdelight:diamond_knife @block supplementaries:urn, quark:ender_watcher @block supplementaries:trapped_present, farmersdelight:melon_juice @block farmersdelight:cabinet, farmersdelight:melon_juice @block farmersdelight:cabinet, farmersdelight:milk_bottle @block farmersdelight:cabinet, farmersdelight:milk_bottle @block farmersdelight:cabinet, farmersdelight:milk_bottle @block farmersdelight:cabinet, farmersdelight:milk_bottle @block farmersdelight:cabinet, farmersdelight:milk_bottle @block farmersdelight:cabinet, farmersdelight:milk_bottle @block farmersdelight:cabinet, farmersdelight:apple_cider @block farmersdelight:cabinet, farmersdelight:apple_cider @block farmersdelight:cabinet, farmersdelight:apple_cider @block farmersdelight:cabinet, farmersdelight:apple_cider @block farmersdelight:cabinet, farmersdelight:apple_cider @block farmersdelight:cabinet, farmersdelight:apple_cider @block farmersdelight:cabinet, farmersdelight:apple_cider @block farmersdelight:cabinet, farmersdelight:apple_cider @block farmersdelight:cabinet
+- idas:windswept_shrine/windswept_shrine1_bottom: create:minecart_contraption @block minecraft:dispenser
+- idas:winter_wagon/winter_wagon: create:raw_zinc @block minecraft:blast_furnace, minecraft:diamond_axe (인챈트) @block supplementaries:trapped_present, quark:slime_in_a_bucket @block supplementaries:trapped_present
+- minecraft:woodland_mansion/1x2_a6: minecraft:iron_axe (인챈트) @block minecraft:chest
+
+## 남는 물건 (아이템 → 곳 수 — 바닐라 · 해가 없는 모드 아이템)
+- betternether:wall_moss × 1
+- create:andesite_alloy_block × 40
+- create:andesite_bars × 79
+- create:andesite_casing × 68
+- create:birch_window × 6
+- create:brass_block × 2
+- create:brass_casing × 263
+- create:chocolate_glazed_berries × 9
+- create:copper_bars × 20
+- create:copper_casing × 5
+- create:copper_ladder × 4
+- create:cut_andesite × 1
+- create:cut_andesite_bricks × 19
+- create:cut_calcite × 1
+- create:cut_deepslate × 6
+- create:cut_dripstone × 4
+- create:cut_granite × 2
+- create:cut_ochrum × 99
+- create:cut_ochrum_bricks × 125
+- create:cut_tuff_bricks × 1
+- create:cut_veridium × 257
+- create:deepslate_pillar × 20
+- create:deepslate_zinc_ore × 6
+- create:framed_glass × 45
+- create:honeyed_apple × 11
+- create:industrial_iron_block × 308
+- create:limestone × 12
+- create:mechanical_plough × 1
+- create:ochrum × 37
+- create:piston_extension_pole × 1
+- create:polished_cut_andesite × 1
+- create:polished_cut_deepslate × 56
+- create:polished_cut_diorite × 4
+- create:polished_cut_ochrum × 188
+- create:polished_cut_tuff × 425
+- create:polished_cut_tuff_slab × 4
+- create:railway_casing × 26
+- create:raw_zinc_block × 7
+- create:red_seat × 3
+- create:scoria_pillar × 1
+- create:small_granite_bricks × 25
+- create:small_ochrum_bricks × 137
+- create:white_sail × 2
+- farmersdelight:cabbage × 19
+- farmersdelight:cabbage_seeds × 13
+- farmersdelight:cod_slice × 18
+- farmersdelight:cooked_mutton_chops × 2
+- farmersdelight:dumplings × 1
+- farmersdelight:ham × 9
+- farmersdelight:honey_cookie × 10
+- farmersdelight:honey_glazed_ham_block × 1
+- farmersdelight:melon_popsicle × 4
+- farmersdelight:mutton_chops × 5
+- farmersdelight:onion × 21
+- farmersdelight:onion_crate × 4
+- farmersdelight:organic_compost × 2
+- farmersdelight:potato_crate × 1
+- farmersdelight:rice × 5
+- farmersdelight:rich_soil × 1
+- farmersdelight:salmon_slice × 7
+- farmersdelight:smoked_ham × 4
+- farmersdelight:sweet_berry_cheesecake × 1
+- farmersdelight:sweet_berry_cookie × 10
+- farmersdelight:tomato × 27
+- farmersdelight:tomato_sauce × 1
+- farmersdelight:tomato_seeds × 3
+- farmersdelight:wild_rice × 2
+- minecraft:acacia_leaves × 2
+- minecraft:acacia_log × 2
+- minecraft:acacia_planks × 2
+- minecraft:acacia_sapling × 5
+- minecraft:acacia_slab × 3
+- minecraft:acacia_wood × 4
+- minecraft:allium × 17
+- minecraft:amethyst_block × 11
+- minecraft:amethyst_cluster × 5
+- minecraft:amethyst_shard × 14
+- minecraft:andesite × 34
+- minecraft:andesite_slab × 1
+- minecraft:angler_pottery_sherd × 1
+- minecraft:apple × 92
+- minecraft:arrow × 243
+- minecraft:axolotl_bucket × 5
+- minecraft:azalea_leaves × 95
+- minecraft:azure_bluet × 33
+- minecraft:baked_potato × 1
+- minecraft:bamboo_planks × 1
+- minecraft:barrel × 24
+- minecraft:barrier × 14
+- minecraft:bedrock × 7
+- minecraft:beef × 19
+- minecraft:beetroot × 8
+- minecraft:beetroot_seeds × 5
+- minecraft:beetroot_soup × 9
+- minecraft:birch_log × 2
+- minecraft:birch_sapling × 2
+- minecraft:birch_slab × 2
+- minecraft:birch_wood × 1
+- minecraft:black_candle × 3
+- minecraft:black_dye × 1
+- minecraft:black_wool × 1
+- minecraft:blackstone × 2
+- minecraft:blue_dye × 1
+- minecraft:blue_ice × 11
+- minecraft:blue_orchid × 10
+- minecraft:blue_wool × 4
+- minecraft:bone × 167
+- minecraft:bone_block × 11
+- minecraft:bone_meal × 8
+- minecraft:book × 1038
+- minecraft:bookshelf × 1
+- minecraft:bow × 36
+- minecraft:bowl × 10
+- minecraft:brain_coral_block × 1
+- minecraft:bread × 122
+- minecraft:brick × 22
+- minecraft:bricks × 12
+- minecraft:brown_dye × 3
+- minecraft:brown_glazed_terracotta × 8
+- minecraft:brown_mushroom × 18
+- minecraft:brown_mushroom_block × 7
+- minecraft:brush × 17
+- minecraft:bucket × 12
+- minecraft:cactus × 3
+- minecraft:calcite × 3
+- minecraft:campfire × 1
+- minecraft:candle × 2
+- minecraft:carrot × 35
+- minecraft:carrot_on_a_stick × 2
+- minecraft:carved_pumpkin × 5
+- minecraft:chain × 36
+- minecraft:chainmail_boots × 23
+- minecraft:chainmail_chestplate × 36
+- minecraft:chainmail_helmet × 16
+- minecraft:chainmail_leggings × 17
+- minecraft:charcoal × 45
+- minecraft:cherry_leaves × 12
+- minecraft:cherry_sapling × 1
+- minecraft:cherry_wood × 7
+- minecraft:chicken × 17
+- minecraft:chiseled_sandstone × 3
+- minecraft:chorus_fruit × 5
+- minecraft:clay × 5
+- minecraft:clay_ball × 18
+- minecraft:clock × 15
+- minecraft:coal × 93
+- minecraft:coal_block × 12
+- minecraft:coal_ore × 1
+- minecraft:coarse_dirt × 3
+- minecraft:cobbled_deepslate × 98
+- minecraft:cobbled_deepslate_slab × 16
+- minecraft:cobbled_deepslate_stairs × 14
+- minecraft:cobblestone × 40
+- minecraft:cobblestone_slab × 3
+- minecraft:cobblestone_stairs × 3
+- minecraft:cobweb × 76
+- minecraft:cocoa_beans × 24
+- minecraft:cod × 81
+- minecraft:cod_bucket × 20
+- minecraft:compass × 7
+- minecraft:conduit × 1
+- minecraft:cooked_beef × 5
+- minecraft:cooked_chicken × 1
+- minecraft:cooked_cod × 23
+- minecraft:cooked_mutton × 1
+- minecraft:cookie × 43
+- minecraft:copper_ingot × 53
+- minecraft:cornflower × 36
+- minecraft:cracked_deepslate_tiles × 2
+- minecraft:cracked_stone_bricks × 12
+- minecraft:creeper_head × 2
+- minecraft:crimson_fungus × 3
+- minecraft:crimson_nylium × 19
+- minecraft:crimson_stem × 2
+- minecraft:crossbow × 121
+- minecraft:cut_sandstone × 2
+- minecraft:cyan_dye × 3
+- minecraft:cyan_glazed_terracotta × 4
+- minecraft:cyan_terracotta × 2
+- minecraft:cyan_wool × 39
+- minecraft:dandelion × 20
+- minecraft:dark_oak_leaves × 36
+- minecraft:dark_oak_log × 68
+- minecraft:dark_oak_planks × 8
+- minecraft:dark_oak_sapling × 3
+- minecraft:dark_oak_slab × 4
+- minecraft:dark_oak_wood × 48
+- minecraft:dark_prismarine × 283
+- minecraft:dead_bush × 23
+- minecraft:debug_stick × 6
+- minecraft:decorated_pot × 1
+- minecraft:deepslate × 1
+- minecraft:deepslate_coal_ore × 1
+- minecraft:deepslate_gold_ore × 1
+- minecraft:diamond × 174
+- minecraft:diamond_axe × 3
+- minecraft:diamond_block × 8
+- minecraft:diamond_helmet × 3
+- minecraft:diamond_hoe × 2
+- minecraft:diamond_ore × 3
+- minecraft:diamond_pickaxe × 3
+- minecraft:diamond_shovel × 2
+- minecraft:diamond_sword × 7
+- minecraft:diorite × 3
+- minecraft:dirt × 6
+- minecraft:dispenser × 1
+- minecraft:dried_kelp_block × 3
+- minecraft:dripstone_block × 4
+- minecraft:egg × 6
+- minecraft:elytra × 1
+- minecraft:emerald × 445
+- minecraft:emerald_block × 1
+- minecraft:emerald_ore × 2
+- minecraft:enchanted_golden_apple × 1
+- minecraft:end_stone × 17
+- minecraft:ender_eye × 1
+- minecraft:ender_pearl × 6
+- minecraft:experience_bottle × 50
+- minecraft:feather × 11
+- minecraft:fermented_spider_eye × 3
+- minecraft:fern × 25
+- minecraft:fire_charge × 13
+- minecraft:fire_coral_block × 2
+- minecraft:firework_rocket × 4
+- minecraft:fishing_rod × 4
+- minecraft:flint × 27
+- minecraft:flint_and_steel × 17
+- minecraft:flower_pot × 9
+- minecraft:flowering_azalea × 7
+- minecraft:flowering_azalea_leaves × 3
+- minecraft:gilded_blackstone × 28
+- minecraft:glass × 19
+- minecraft:glass_bottle × 121
+- minecraft:glistering_melon_slice × 2
+- minecraft:glow_berries × 37
+- minecraft:glow_ink_sac × 9
+- minecraft:glowstone × 1
+- minecraft:glowstone_dust × 5
+- minecraft:gold_block × 6
+- minecraft:gold_ingot × 133
+- minecraft:gold_nugget × 34
+- minecraft:gold_ore × 7
+- minecraft:golden_apple × 28
+- minecraft:golden_boots × 5
+- minecraft:golden_carrot × 27
+- minecraft:golden_chestplate × 5
+- minecraft:golden_helmet × 9
+- minecraft:golden_horse_armor × 1
+- minecraft:golden_leggings × 5
+- minecraft:golden_pickaxe × 5
+- minecraft:golden_sword × 3
+- minecraft:granite × 10
+- minecraft:grass × 19
+- minecraft:gravel × 11
+- minecraft:gray_dye × 1
+- minecraft:gray_wool × 6
+- minecraft:green_bed × 1
+- minecraft:green_carpet × 3
+- minecraft:green_concrete_powder × 7
+- minecraft:green_dye × 1
+- minecraft:green_wool × 4
+- minecraft:gunpowder × 29
+- minecraft:hay_block × 34
+- minecraft:honey_bottle × 26
+- minecraft:honeycomb × 41
+- minecraft:horn_coral_block × 2
+- minecraft:ice × 4
+- minecraft:ink_sac × 8
+- minecraft:iron_axe × 92
+- minecraft:iron_bars × 43
+- minecraft:iron_block × 26
+- minecraft:iron_boots × 4
+- minecraft:iron_chestplate × 8
+- minecraft:iron_helmet × 13
+- minecraft:iron_hoe × 6
+- minecraft:iron_horse_armor × 5
+- minecraft:iron_ingot × 117
+- minecraft:iron_leggings × 6
+- minecraft:iron_nugget × 41
+- minecraft:iron_ore × 1
+- minecraft:iron_pickaxe × 17
+- minecraft:iron_shovel × 13
+- minecraft:iron_sword × 113
+- minecraft:jungle_leaves × 84
+- minecraft:jungle_log × 5
+- minecraft:jungle_planks × 2
+- minecraft:jungle_sapling × 6
+- minecraft:jungle_slab × 2
+- minecraft:jungle_wood × 107
+- minecraft:kelp × 9
+- minecraft:ladder × 3
+- minecraft:lantern × 12
+- minecraft:lapis_block × 13
+- minecraft:lapis_lazuli × 49
+- minecraft:lava_bucket × 18
+- minecraft:lead × 4
+- minecraft:leather × 57
+- minecraft:leather_boots × 16
+- minecraft:leather_chestplate × 17
+- minecraft:leather_helmet × 25
+- minecraft:leather_horse_armor × 7
+- minecraft:leather_leggings × 15
+- minecraft:light_blue_bed × 4
+- minecraft:light_blue_dye × 3
+- minecraft:light_gray_wool × 7
+- minecraft:lightning_rod × 5
+- minecraft:lilac × 22
+- minecraft:lily_of_the_valley × 5
+- minecraft:lily_pad × 1
+- minecraft:lime_dye × 1
+- minecraft:lime_wool × 26
+- minecraft:lingering_potion × 9
+- minecraft:magenta_dye × 1
+- minecraft:magma_block × 2
+- minecraft:mangrove_leaves × 25
+- minecraft:mangrove_roots × 27
+- minecraft:map × 9
+- minecraft:melon_seeds × 23
+- minecraft:melon_slice × 37
+- minecraft:milk_bucket × 15
+- minecraft:minecart × 1
+- minecraft:moss_block × 60
+- minecraft:moss_carpet × 6
+- minecraft:mossy_cobblestone × 69
+- minecraft:mossy_stone_bricks × 1
+- minecraft:mud × 1
+- minecraft:mushroom_stew × 2
+- minecraft:music_disc_11 × 2
+- minecraft:music_disc_mellohi × 2
+- minecraft:mutton × 28
+- minecraft:name_tag × 1
+- minecraft:nautilus_shell × 8
+- minecraft:nether_brick × 15
+- minecraft:nether_wart × 21
+- minecraft:nether_wart_block × 17
+- minecraft:netherite_block × 1
+- minecraft:netherite_boots × 4
+- minecraft:netherite_chestplate × 12
+- minecraft:netherite_helmet × 12
+- minecraft:netherite_ingot × 2
+- minecraft:netherite_leggings × 5
+- minecraft:netherite_sword × 11
+- minecraft:oak_leaves × 78
+- minecraft:oak_log × 4
+- minecraft:oak_planks × 23
+- minecraft:oak_pressure_plate × 1
+- minecraft:oak_sapling × 27
+- minecraft:oak_slab × 4
+- minecraft:oak_stairs × 1
+- minecraft:oak_wood × 122
+- minecraft:obsidian × 6
+- minecraft:ochre_froglight × 4
+- minecraft:orange_bed × 2
+- minecraft:orange_carpet × 5
+- minecraft:orange_dye × 2
+- minecraft:orange_terracotta × 3
+- minecraft:orange_tulip × 89
+- minecraft:orange_wool × 6
+- minecraft:oxeye_daisy × 55
+- minecraft:packed_ice × 20
+- minecraft:packed_mud × 4
+- minecraft:paper × 170
+- minecraft:peony × 2
+- minecraft:pink_stained_glass × 4
+- minecraft:pink_tulip × 19
+- minecraft:piston × 2
+- minecraft:pitcher_plant × 1
+- minecraft:player_head × 7
+- minecraft:podzol × 8
+- minecraft:pointed_dripstone × 1
+- minecraft:poisonous_potato × 2
+- minecraft:polished_andesite × 5
+- minecraft:polished_blackstone × 15
+- minecraft:polished_deepslate × 60
+- minecraft:popped_chorus_fruit × 2
+- minecraft:poppy × 54
+- minecraft:porkchop × 39
+- minecraft:potato × 42
+- minecraft:potion × 123
+- minecraft:powder_snow_bucket × 1
+- minecraft:prismarine_crystals × 6
+- minecraft:prismarine_shard × 5
+- minecraft:pufferfish × 2
+- minecraft:pufferfish_bucket × 5
+- minecraft:pumpkin × 1
+- minecraft:pumpkin_pie × 5
+- minecraft:pumpkin_seeds × 27
+- minecraft:quartz × 25
+- minecraft:rabbit × 18
+- minecraft:rabbit_stew × 3
+- minecraft:rail × 8
+- minecraft:raw_copper × 47
+- minecraft:raw_copper_block × 2
+- minecraft:raw_gold × 107
+- minecraft:raw_gold_block × 2
+- minecraft:raw_iron × 97
+- minecraft:raw_iron_block × 1
+- minecraft:red_candle × 4
+- minecraft:red_concrete_powder × 4
+- minecraft:red_glazed_terracotta × 23
+- minecraft:red_mushroom × 14
+- minecraft:red_mushroom_block × 4
+- minecraft:red_sand × 7
+- minecraft:red_sandstone × 2
+- minecraft:red_tulip × 20
+- minecraft:red_wool × 8
+- minecraft:redstone × 59
+- minecraft:redstone_block × 6
+- minecraft:redstone_ore × 4
+- minecraft:repeater × 2
+- minecraft:rooted_dirt × 3
+- minecraft:rose_bush × 18
+- minecraft:rotten_flesh × 61
+- minecraft:saddle × 20
+- minecraft:salmon × 49
+- minecraft:sand × 114
+- minecraft:sandstone × 20
+- minecraft:scaffolding × 2
+- minecraft:sculk_sensor × 6
+- minecraft:scute × 2
+- minecraft:sea_pickle × 1
+- minecraft:shears × 3
+- minecraft:shield × 58
+- minecraft:shroomlight × 3
+- minecraft:silence_armor_trim_smithing_template × 1
+- minecraft:skeleton_skull × 6
+- minecraft:slime_ball × 1
+- minecraft:small_dripleaf × 2
+- minecraft:smooth_red_sandstone × 2
+- minecraft:smooth_sandstone × 2
+- minecraft:smooth_stone × 25
+- minecraft:smooth_stone_slab × 1
+- minecraft:sniffer_egg × 3
+- minecraft:snow_block × 85
+- minecraft:snowball × 32
+- minecraft:soul_sand × 1
+- minecraft:spawner × 82
+- minecraft:spectral_arrow × 44
+- minecraft:splash_potion × 119
+- minecraft:spore_blossom × 1
+- minecraft:spruce_door × 1
+- minecraft:spruce_leaves × 27
+- minecraft:spruce_log × 16
+- minecraft:spruce_planks × 116
+- minecraft:spruce_sapling × 3
+- minecraft:spruce_slab × 2
+- minecraft:spruce_stairs × 5
+- minecraft:spruce_trapdoor × 110
+- minecraft:spruce_wood × 30
+- minecraft:spyglass × 26
+- minecraft:stick × 88
+- minecraft:stone × 231
+- minecraft:stone_axe × 15
+- minecraft:stone_bricks × 20
+- minecraft:stone_hoe × 16
+- minecraft:stone_pickaxe × 16
+- minecraft:stone_shovel × 25
+- minecraft:stone_slab × 1
+- minecraft:stone_sword × 23
+- minecraft:string × 94
+- minecraft:stripped_acacia_log × 1
+- minecraft:stripped_bamboo_block × 5
+- minecraft:stripped_birch_log × 2
+- minecraft:stripped_birch_wood × 11
+- minecraft:stripped_crimson_stem × 1
+- minecraft:stripped_dark_oak_log × 2
+- minecraft:stripped_dark_oak_wood × 8
+- minecraft:stripped_jungle_wood × 12
+- minecraft:stripped_mangrove_log × 6
+- minecraft:stripped_oak_log × 68
+- minecraft:stripped_oak_wood × 8
+- minecraft:stripped_spruce_log × 52
+- minecraft:stripped_spruce_wood × 220
+- minecraft:structure_void × 3
+- minecraft:sunflower × 3
+- minecraft:suspicious_sand × 14
+- minecraft:sweet_berries × 88
+- minecraft:tadpole_bucket × 2
+- minecraft:terracotta × 51
+- minecraft:tide_armor_trim_smithing_template × 1
+- minecraft:tipped_arrow × 106
+- minecraft:torch × 12
+- minecraft:torchflower × 2
+- minecraft:totem_of_undying × 7
+- minecraft:tripwire_hook × 10
+- minecraft:tropical_fish × 4
+- minecraft:tropical_fish_bucket × 2
+- minecraft:tube_coral_block × 1
+- minecraft:tuff × 107
+- minecraft:turtle_helmet × 1
+- minecraft:warped_fungus × 32
+- minecraft:warped_nylium × 2
+- minecraft:warped_wart_block × 15
+- minecraft:water_bucket × 222
+- minecraft:waxed_cut_copper_stairs × 1
+- minecraft:wheat × 62
+- minecraft:wheat_seeds × 69
+- minecraft:white_banner × 14
+- minecraft:white_concrete_powder × 17
+- minecraft:white_dye × 1
+- minecraft:white_terracotta × 7
+- minecraft:white_tulip × 32
+- minecraft:white_wool × 13
+- minecraft:wooden_axe × 12
+- minecraft:wooden_hoe × 2
+- minecraft:wooden_shovel × 9
+- minecraft:wooden_sword × 1
+- minecraft:writable_book × 127
+- minecraft:written_book × 86
+- minecraft:yellow_bed × 8
+- minecraft:yellow_concrete_powder × 7
+- minecraft:yellow_glazed_terracotta × 19
+- minecraft:yellow_wool × 16
+- quark:acacia_vertical_slab × 2
+- quark:ancient_fruit × 2
+- quark:ancient_sapling × 1
+- quark:andesite_bricks × 4
+- quark:azalea_wood × 18
+- quark:birch_ladder × 2
+- quark:birch_vertical_slab × 2
+- quark:black_framed_glass × 2
+- quark:blossom_log × 11
+- quark:blossom_planks × 4
+- quark:blue_blossom_sapling × 1
+- quark:blue_nether_bricks × 9
+- quark:charcoal_block × 1
+- quark:cherry_hedge × 1
+- quark:chiseled_tuff_bricks × 12
+- quark:cobblestone_bricks × 16
+- quark:crab_leg × 7
+- quark:dripstone_bricks × 2
+- quark:flowering_azalea_hedge × 1
+- quark:glow_shroom × 8
+- quark:glow_shroom_block × 6
+- quark:glow_shroom_ring × 7
+- quark:glow_shroom_stem × 6
+- quark:gravisand × 1
+- quark:iron_pillar × 2
+- quark:iron_plate × 13
+- quark:iron_rod × 6
+- quark:lavender_blossom_sapling × 1
+- quark:limestone × 13
+- quark:limestone_bricks × 30
+- quark:mud_brick_lattice × 4
+- quark:nether_wart_sack × 12
+- quark:oak_post × 2
+- quark:orange_blossom_hedge × 2
+- quark:orange_blossom_sapling × 2
+- quark:orange_corundum × 2
+- quark:orange_shingles × 3
+- quark:polished_dripstone × 3
+- quark:polished_tuff × 282
+- quark:raw_gold_bricks × 5
+- quark:red_blossom_leaves × 9
+- quark:red_blossom_sapling × 1
+- quark:red_corundum × 17
+- quark:red_corundum_cluster × 26
+- quark:red_corundum_pane × 4
+- quark:red_framed_glass × 1
+- quark:redstone_randomizer × 2
+- quark:rope × 6
+- quark:rusty_iron_plate × 11
+- quark:rusty_iron_plate_slab × 6
+- quark:sandstone_bricks × 17
+- quark:shale × 10
+- quark:spruce_ladder × 2
+- quark:spruce_leaf_carpet × 39
+- quark:spruce_post × 1
+- quark:stick_block × 6
+- quark:stripped_blossom_log × 14
+- quark:thatch × 9
+- quark:tuff_bricks × 799
+- quark:vertical_birch_planks × 4
+- quark:violet_corundum × 7
+- quark:violet_corundum_cluster × 8
+- quark:violet_corundum_pane × 4
+- quark:white_corundum_cluster × 2
+- quark:yellow_blossom_sapling × 2
+- quark:yellow_corundum × 4
+- quark:yellow_corundum_cluster × 9
+- quark:yellow_corundum_pane × 4
+- quark:yellow_shingles × 3
+- supplementaries:ash × 16
+- supplementaries:ash_bricks × 5
+- supplementaries:candle_holder × 3
+- supplementaries:candy × 12
+- supplementaries:cannonball × 1
+- supplementaries:daub × 1
+- supplementaries:end_stone_lamp × 2
+- supplementaries:flax_block × 2
+- supplementaries:flax_seeds × 28
+- supplementaries:redstone_illuminator × 10
+- supplementaries:rope × 72
+- supplementaries:sconce × 1
+- supplementaries:sconce_soul × 36
+- supplementaries:spring_launcher × 1
+- supplementaries:stone_tile × 61
+- supplementaries:wild_flax × 1

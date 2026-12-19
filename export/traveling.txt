@@ -1,0 +1,19 @@
+# 상점: 이동 상인 (traveling)
+# 아이템 | 구매가 | 기본 매입가 | 구분 | 원가 | 가격 근거(레시피)
+minecraft:bread | 112 | - | food | 42.00 | farmersdelight:bread_from_smelting
+minecraft:baked_potato | 48 | - | food | 20.00 | minecraft:baked_potato
+minecraft:cooked_beef | 192 | - | food | 80.00 | minecraft:cooked_beef
+minecraft:cooked_porkchop | 120 | - | food | 50.00 | minecraft:cooked_porkchop
+minecraft:cooked_chicken | 96 | - | food | 40.00 | minecraft:cooked_chicken
+minecraft:cooked_mutton | 192 | - | food | 80.00 | minecraft:cooked_mutton
+minecraft:golden_carrot | 345 | - | food | 260.00 | minecraft:golden_carrot
+minecraft:apple | 60 | - | food | 50.00 | 
+minecraft:cookie | 17 | - | food | 12.50 | minecraft:cookie
+minecraft:pumpkin_pie | 16 | - | food | 12.00 | minecraft:pumpkin_pie
+minecraft:arrow | 6 | - | arrows | 3.75 | 
+minecraft:spectral_arrow | 18 | - | arrows | 41.88 | 
+minecraft:firework_rocket | 6 | - | arrows | 7.33 | 
+minecraft:torch | 36 | - | supplies | 5.25 | minecraft:torch
+minecraft:milk_bucket | 543 | - | supplies | - | 
+minecraft:ender_pearl | 24 | - | supplies | - | 
+rtshop:revival_remedy | 6000 | - | supplies | - | 

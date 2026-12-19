@@ -1,0 +1,6 @@
+ls: cannot access 'server/crash-reports': No such file or directory
+ls: cannot access 'client/crash-reports': No such file or directory
+  11859 server/server.log
+   2289 server/uuid.log
+  10704 client/logs/latest.log
+  24852 total

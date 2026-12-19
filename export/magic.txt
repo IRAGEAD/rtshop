@@ -1,0 +1,123 @@
+# 상점: 마법 상점 (magic)
+# 아이템 | 구매가 | 기본 매입가 | 구분 | 원가 | 가격 근거(레시피)
+irons_spellbooks:common_ink | 1500 | - | ink | 1.00 | 
+irons_spellbooks:uncommon_ink | 4000 | - | ink | 1.00 | 
+irons_spellbooks:rare_ink | 12000 | - | ink | 1.00 | 
+irons_spellbooks:epic_ink | 60000 | - | ink | 1.00 | 
+irons_spellbooks:legendary_ink | 300000 | - | ink | 1.00 | 
+irons_spellbooks:copper_spell_book {"irons_spellbooks:spell_container":{data:[],maxSpells:5,mustEquip:1b,spellWheel:1b}} | 600 | - | book | - | 
+irons_spellbooks:iron_spell_book {"irons_spellbooks:spell_container":{data:[],maxSpells:6,mustEquip:1b,spellWheel:1b}} | 1650 | - | book | 558.00 | irons_spellbooks:iron_spell_book
+irons_spellbooks:gold_spell_book {"irons_spellbooks:spell_container":{data:[],maxSpells:8,mustEquip:1b,spellWheel:1b}} | 3600 | - | book | 1200.00 | irons_spellbooks:gold_spell_book
+irons_spellbooks:diamond_spell_book {"irons_spellbooks:spell_container":{data:[],maxSpells:10,mustEquip:1b,spellWheel:1b}} | 14200 | - | book | 3141.00 | irons_spellbooks:diamond_spell_book
+irons_spellbooks:netherite_spell_book {"irons_spellbooks:spell_container":{data:[],maxSpells:12,mustEquip:1b,spellWheel:1b}} | 68550 | - | book | 15214.00 | irons_spellbooks:netherite_spell_book
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:abyssal_shroud",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:acid_orb",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:acupuncture",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:angel_wing",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:arcane_shackle",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:arrow_volley",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:ascension",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:ball_lightning",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:black_hole",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:blaze_storm",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:blessing_of_life",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:blight",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:blizzard",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:blood_needles",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:blood_slash",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:blood_step",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:burning_dash",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:chain_creeper",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:chain_lightning",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:charge",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:cleanse",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:cloud_of_regeneration",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:cone_of_cold",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:counterspell",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:devour",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:divine_smite",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:dragon_breath",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:earthquake",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:echoing_strikes",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:eldritch_blast",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:electrocute",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:evasion",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:fang_strike",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:fang_swirl",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:fang_ward",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:fire_arrow",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:fire_breath",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:fireball",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:firebolt",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:firecracker",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:firefly_swarm",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:flaming_barrage",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:flaming_strike",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:fortify",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:frost_step",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:frostbite",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:frostwave",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:gluttony",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:gravity_fissure",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:greater_heal",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:guiding_bolt",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:gust",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:haste",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:heal",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:healing_circle",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:heartstop",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:heat_surge",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:ice_block",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:ice_spikes",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:ice_tomb",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:icicle",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:invisibility",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:lightning_bolt",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:lightning_lance",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:lob_creeper",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:magic_arrow",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:magic_missile",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:magma_bomb",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:oakskin",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:planar_sight",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:pocket_dimension",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:poison_arrow",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:poison_breath",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:poison_splash",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:portal",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:raise_dead",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:raise_hell",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:ray_of_frost",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:ray_of_siphoning",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:recall",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:root",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:sacrifice",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:scapegoat",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:scorch",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:sculk_tentacles",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:shadow_slash",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:shield",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:shockwave",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:slow",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:snowball",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:sonic_boom",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:spectral_hammer",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:spider_aspect",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:starfall",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:stomp",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:summon_ender_chest",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:summon_horse",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:summon_polar_bear",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:summon_swords",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:summon_vex",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:sunbeam",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:telekinesis",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:teleport",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:throw",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:thunderstorm",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:touch_dig",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:volt_strike",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:wall_of_fire",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:wisp",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:wither_skull",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 
+irons_spellbooks:scroll {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:wololo",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}} | 2500 | - | scroll | - | 

@@ -1,0 +1,673 @@
+# 상점: 장비 상점 (blacksmith)
+# 아이템 | 구매가 | 기본 매입가 | 구분 | 원가 | 가격 근거(레시피)
+minecraft:arrow | 5 | 0.88 | ammo | 3.75 | 
+minecraft:spectral_arrow | 15 | 7.50 | ammo | 41.88 | 
+minecraft:firework_rocket | 5 | 0.67 | ammo | 7.33 | 
+minecraft:coal | 50 | 25.00 | mineral | 50.00 | 
+minecraft:charcoal | 20 | 0.80 | mineral | 20.00 | 
+minecraft:raw_copper | 30 | 15.00 | mineral | 30.00 | 
+minecraft:copper_ingot | 30 | 15.00 | mineral | 30.00 | 
+minecraft:raw_iron | 150 | 75.00 | mineral | 150.00 | 
+minecraft:iron_ingot | 150 | 75.00 | mineral | 150.00 | 
+minecraft:raw_gold | 300 | 150.00 | mineral | 300.00 | 
+minecraft:gold_ingot | 300 | 150.00 | mineral | 300.00 | 
+minecraft:redstone | 40 | 20.00 | mineral | 40.00 | 
+minecraft:lapis_lazuli | 60 | 30.00 | mineral | 60.00 | 
+minecraft:quartz | 20 | 10.00 | mineral | 20.00 | 
+minecraft:amethyst_shard | 6 | 3.00 | mineral | 6.00 | 
+minecraft:diamond | 1000 | 500.00 | mineral | 1000.00 | 
+minecraft:netherite_scrap | 3000 | 1500.00 | mineral | 3000.00 | 
+minecraft:netherite_ingot | 13200 | 6600.00 | mineral | 13200.00 | 
+minecraft:netherite_upgrade_smithing_template | 7000 | 3500.00 | mineral | 7000.00 | 
+minecraft:flint | 10 | 1.00 | mineral | - | 
+minecraft:gunpowder | 20 | 1.00 | mineral | - | 
+minecraft:obsidian | 20 | 10.00 | mineral | 20.00 | 
+minecraft:glowstone_dust | 20 | 10.00 | mineral | 20.00 | 
+minecraft:emerald | - | 3.00 | mineral | - | 
+minecraft:coal_ore | - | 75.00 | mineral | 150.00 | 
+minecraft:deepslate_coal_ore | - | 75.00 | mineral | 150.00 | 
+minecraft:copper_ore | - | 90.00 | mineral | 180.00 | 
+minecraft:deepslate_copper_ore | - | 90.00 | mineral | 180.00 | 
+minecraft:iron_ore | - | 225.00 | mineral | 450.00 | 
+minecraft:deepslate_iron_ore | - | 225.00 | mineral | 450.00 | 
+minecraft:gold_ore | - | 450.00 | mineral | 900.00 | 
+minecraft:deepslate_gold_ore | - | 450.00 | mineral | 900.00 | 
+minecraft:nether_gold_ore | - | 150.00 | mineral | 300.00 | 
+minecraft:redstone_ore | - | 140.00 | mineral | 280.00 | 
+minecraft:deepslate_redstone_ore | - | 140.00 | mineral | 280.00 | 
+minecraft:lapis_ore | - | 210.00 | mineral | 420.00 | 
+minecraft:deepslate_lapis_ore | - | 210.00 | mineral | 420.00 | 
+minecraft:diamond_ore | - | 1000.00 | mineral | 2000.00 | 
+minecraft:deepslate_diamond_ore | - | 1000.00 | mineral | 2000.00 | 
+minecraft:nether_quartz_ore | - | 30.00 | mineral | 60.00 | 
+minecraft:ancient_debris | - | 1500.00 | mineral | 3000.00 | 
+minecraft:emerald_ore | - | 400.00 | mineral | - | 
+minecraft:deepslate_emerald_ore | - | 400.00 | mineral | - | 
+rtshop:enhance_guard_damage | 15000 | - | enhance | - | 
+rtshop:enhance_guard_destroy | 4000 | - | enhance | - | 
+rtshop:enhance_guard_full | 25000 | - | enhance | - | 
+miningmaster:ice_sapphire | 1200 | 600.00 | enhance | 1200.00 | 
+miningmaster:spirit_garnet | 1200 | 600.00 | enhance | 1200.00 | 
+miningmaster:dive_aquamarine | 1200 | 600.00 | enhance | 1200.00 | 
+miningmaster:spider_kunzite | 1200 | 600.00 | enhance | 1200.00 | 
+miningmaster:fire_ruby | 2000 | 1000.00 | enhance | 2000.00 | 
+miningmaster:haste_peridot | 2000 | 1000.00 | enhance | 2000.00 | 
+miningmaster:lucky_citrine | 2000 | 1000.00 | enhance | 2000.00 | 
+miningmaster:unbreaking_iolite | 2000 | 1000.00 | enhance | 2000.00 | 
+miningmaster:heart_rhodonite | 3500 | 1750.00 | enhance | 3500.00 | 
+miningmaster:power_pyrite | 3500 | 1750.00 | enhance | 3500.00 | 
+miningmaster:kinetic_opal | 3500 | 1750.00 | enhance | 3500.00 | 
+miningmaster:divine_beryl | 6000 | 3000.00 | enhance | 6000.00 | 
+miningmaster:air_malachite | 6000 | 3000.00 | enhance | 6000.00 | 
+spelunkery:salt | 40 | 20.00 | enhance | 40.00 | 
+spelunkery:raw_magnetite | 150 | 75.00 | enhance | 150.00 | 
+spelunkery:cinnabar | 300 | 150.00 | enhance | 300.00 | 
+spelunkery:sulfur | 250 | 125.00 | enhance | 250.00 | 
+spelunkery:rough_emerald | 600 | 300.00 | enhance | 600.00 | 
+spelunkery:rough_diamond | 800 | 400.00 | enhance | 800.00 | 
+spelunkery:rough_cinnabar | 240 | 120.00 | mineral | - | 
+spelunkery:rough_lazurite | 48 | 24.00 | mineral | - | 
+rtshop:torch_arrow | 10 | - | ammo | 9.00 | 
+rtshop:gust_arrow | 12 | - | ammo | 7.75 | 
+rtshop:fire_arrow | 12 | - | ammo | 16.25 | 
+rtshop:frost_arrow | 12 | - | ammo | 4.75 | 
+rtshop:douse_arrow | 18 | - | ammo | 3.75 | 
+rtshop:holy_arrow | 18 | - | ammo | 11.25 | 
+rtshop:pierce_arrow | 20 | - | ammo | 12.08 | 
+rtshop:smoke_arrow | 20 | - | ammo | 9.75 | 
+rtshop:snare_arrow | 25 | - | ammo | 5.75 | 
+rtshop:venom_arrow | 25 | - | ammo | 5.75 | 
+rtshop:split_arrow | 35 | - | ammo | 25.25 | 
+rtshop:mark_arrow | 30 | - | ammo | 16.25 | 
+rtshop:leech_arrow | 35 | - | ammo | 14.75 | 
+rtshop:blast_arrow | 40 | - | ammo | 24.25 | 
+rtshop:volley_arrow | 85 | - | ammo | 17.00 | 
+rtshop:storm_arrow | 60 | - | ammo | 48.75 | 
+rtshop:ricochet_arrow | 25 | - | ammo | 13.08 | 
+rtshop:scatter_arrow | 50 | - | ammo | 52.08 | 
+rtshop:mine_arrow | 55 | - | ammo | 23.08 | 
+rtshop:rocket_arrow | 80 | - | ammo | 79.08 | 
+minecraft:tipped_arrow {Potion:"minecraft:poison"} | 12 | - | ammo | - | 
+minecraft:tipped_arrow {Potion:"minecraft:slowness"} | 10 | - | ammo | - | 
+minecraft:tipped_arrow {Potion:"minecraft:weakness"} | 12 | - | ammo | - | 
+minecraft:tipped_arrow {Potion:"minecraft:healing"} | 18 | - | ammo | - | 
+minecraft:tipped_arrow {Potion:"minecraft:harming"} | 30 | - | ammo | - | 
+irons_spellbooks:misery {Damage:0,"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:wither_skull",index:0,level:8,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:1b}} | 120000 | 60000.00 |  | - | 
+irons_spellbooks:amethyst_rapier {Damage:0,"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:echoing_strikes",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:1b}} | 150000 | 75000.00 |  | - | 
+irons_spellbooks:boreal_blade {Damage:0,"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:frostbite",index:0,level:3,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:1b}} | 110000 | 55000.00 |  | - | 
+irons_spellbooks:staff_of_the_nines | 80000 | 40000.00 |  | - | 
+irons_spellbooks:hither_thither_wand {"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:portal",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:1b}} | 60000 | 30000.00 |  | - | 
+irons_spellbooks:netherite_mage_chestplate {Damage:0,"irons_spellbooks:spell_container":{data:[],maxSpells:1,mustEquip:1b,spellWheel:1b}} | 60000 | 30000.00 |  | - | 
+archers:archer_armor_chest | 1300 | 260.00 | armor | 372.67 | archers:archer_armor_chest
+archers:archer_armor_feet | 3350 | 670.00 | armor | 368.67 | archers:archer_armor_feet
+archers:archer_armor_head | 3350 | 670.00 | armor | 369.67 | archers:archer_armor_head
+archers:archer_armor_legs | 1650 | 330.00 | armor | 554.00 | archers:archer_armor_legs
+archers:netherite_ranger_armor_chest | 3000 | 1500.00 | armor | 20287.00 | archers:netherite_ranger_armor_chest_smithing
+archers:netherite_ranger_armor_feet | 18150 | 3630.00 | armor | 20242.00 | archers:netherite_ranger_armor_feet_smithing
+archers:netherite_ranger_armor_head | 18150 | 3630.00 | armor | 20306.00 | archers:netherite_ranger_armor_head_smithing
+archers:netherite_ranger_armor_legs | 5050 | 1500.00 | armor | 20308.00 | archers:netherite_ranger_armor_legs_smithing
+archers:ranger_armor_chest | 2200 | 440.00 | armor | 87.00 | archers:ranger_armor_chest
+archers:ranger_armor_feet | 16100 | 3220.00 | armor | 42.00 | archers:ranger_armor_feet
+archers:ranger_armor_head | 16100 | 3220.00 | armor | 106.00 | archers:ranger_armor_head
+archers:ranger_armor_legs | 3800 | 760.00 | armor | 108.00 | archers:ranger_armor_legs
+armory_rpgs:absolution_robe_chest | 9150 | 1830.00 | armor | - | 
+armory_rpgs:absolution_robe_feet | 26200 | 5240.00 | armor | - | 
+armory_rpgs:absolution_robe_head | 26200 | 5240.00 | armor | - | 
+armory_rpgs:absolution_robe_legs | 15250 | 3050.00 | armor | - | 
+armory_rpgs:astral_robe_chest | 10050 | 2010.00 | armor | - | 
+armory_rpgs:astral_robe_feet | 27200 | 5440.00 | armor | - | 
+armory_rpgs:astral_robe_head | 27200 | 5440.00 | armor | - | 
+armory_rpgs:astral_robe_legs | 17550 | 3510.00 | armor | - | 
+armory_rpgs:avatar_robe_chest | 12000 | 2400.00 | armor | - | 
+armory_rpgs:avatar_robe_feet | 29100 | 5820.00 | armor | - | 
+armory_rpgs:avatar_robe_head | 29100 | 5820.00 | armor | - | 
+armory_rpgs:avatar_robe_legs | 22950 | 4590.00 | armor | - | 
+armory_rpgs:deathmantle_armor_chest | 5800 | 1160.00 | armor | - | 
+armory_rpgs:deathmantle_armor_feet | 21450 | 4290.00 | armor | - | 
+armory_rpgs:deathmantle_armor_head | 21450 | 4290.00 | armor | - | 
+armory_rpgs:deathmantle_armor_legs | 15050 | 3010.00 | armor | - | 
+armory_rpgs:destroyer_armor_chest | 25700 | 5140.00 | armor | - | 
+armory_rpgs:destroyer_armor_feet | 22150 | 4430.00 | armor | - | 
+armory_rpgs:destroyer_armor_head | 22150 | 4430.00 | armor | - | 
+armory_rpgs:destroyer_armor_legs | 30500 | 6100.00 | armor | - | 
+armory_rpgs:glacier_robe_chest | 9200 | 1840.00 | armor | - | 
+armory_rpgs:glacier_robe_feet | 26250 | 5250.00 | armor | - | 
+armory_rpgs:glacier_robe_head | 26250 | 5250.00 | armor | - | 
+armory_rpgs:glacier_robe_legs | 15350 | 3070.00 | armor | - | 
+armory_rpgs:justicar_armor_chest | 23050 | 4610.00 | armor | - | 
+armory_rpgs:justicar_armor_feet | 21150 | 4230.00 | armor | - | 
+armory_rpgs:justicar_armor_head | 21150 | 4230.00 | armor | - | 
+armory_rpgs:justicar_armor_legs | 28050 | 5610.00 | armor | - | 
+armory_rpgs:lightbringer_armor_chest | 28300 | 5660.00 | armor | - | 
+armory_rpgs:lightbringer_armor_feet | 23000 | 4600.00 | armor | - | 
+armory_rpgs:lightbringer_armor_head | 23000 | 4600.00 | armor | - | 
+armory_rpgs:lightbringer_armor_legs | 31300 | 6260.00 | armor | - | 
+armory_rpgs:onslaught_armor_chest | 23250 | 4650.00 | armor | - | 
+armory_rpgs:onslaught_armor_feet | 21200 | 4240.00 | armor | - | 
+armory_rpgs:onslaught_armor_head | 21200 | 4240.00 | armor | - | 
+armory_rpgs:onslaught_armor_legs | 28450 | 5690.00 | armor | - | 
+armory_rpgs:riftstalker_armor_chest | 5300 | 1060.00 | armor | - | 
+armory_rpgs:riftstalker_armor_feet | 20600 | 4120.00 | armor | - | 
+armory_rpgs:riftstalker_armor_head | 20600 | 4120.00 | armor | - | 
+armory_rpgs:riftstalker_armor_legs | 13250 | 2650.00 | armor | - | 
+armory_rpgs:rimeweave_robe_chest | 9150 | 1830.00 | armor | - | 
+armory_rpgs:rimeweave_robe_feet | 26200 | 5240.00 | armor | - | 
+armory_rpgs:rimeweave_robe_head | 26200 | 5240.00 | armor | - | 
+armory_rpgs:rimeweave_robe_legs | 15250 | 3050.00 | armor | - | 
+armory_rpgs:scarlet_robe_chest | 9150 | 1830.00 | armor | - | 
+armory_rpgs:scarlet_robe_feet | 26200 | 5240.00 | armor | - | 
+armory_rpgs:scarlet_robe_head | 26200 | 5240.00 | armor | - | 
+armory_rpgs:scarlet_robe_legs | 15250 | 3050.00 | armor | - | 
+armory_rpgs:slayer_armor_chest | 5800 | 1160.00 | armor | - | 
+armory_rpgs:slayer_armor_feet | 21450 | 4290.00 | armor | - | 
+armory_rpgs:slayer_armor_head | 21450 | 4290.00 | armor | - | 
+armory_rpgs:slayer_armor_legs | 15050 | 3010.00 | armor | - | 
+armory_rpgs:smouldering_robe_chest | 10050 | 2010.00 | armor | - | 
+armory_rpgs:smouldering_robe_feet | 27200 | 5440.00 | armor | - | 
+armory_rpgs:smouldering_robe_head | 27200 | 5440.00 | armor | - | 
+armory_rpgs:smouldering_robe_legs | 17550 | 3510.00 | armor | - | 
+armory_rpgs:strider_armor_chest | 5150 | 1030.00 | armor | - | 
+armory_rpgs:strider_armor_feet | 20250 | 4050.00 | armor | - | 
+armory_rpgs:strider_armor_head | 20250 | 4050.00 | armor | - | 
+armory_rpgs:strider_armor_legs | 12550 | 2510.00 | armor | - | 
+armory_rpgs:tempest_robe_chest | 9200 | 1840.00 | armor | - | 
+armory_rpgs:tempest_robe_feet | 26250 | 5250.00 | armor | - | 
+armory_rpgs:tempest_robe_head | 26250 | 5250.00 | armor | - | 
+armory_rpgs:tempest_robe_legs | 15350 | 3070.00 | armor | - | 
+crittersandcompanions:acorn_hat | 23400 | 4680.00 | armor | - | 
+epicfight:stray_hat | 265 | 53.00 | armor | - | 
+epicfight:stray_pants | 530 | 106.00 | armor | - | 
+epicfight:stray_robe | 800 | 160.00 | armor | - | 
+farm_and_charm:dungarees | 530 | 106.00 | armor | - | 
+irons_spellbooks:archevoker_boots | 21700 | 4340.00 | armor | - | 
+irons_spellbooks:archevoker_chestplate {Damage:0,"irons_spellbooks:spell_container":{data:[],maxSpells:1,mustEquip:1b,spellWheel:1b}} | 24550 | 4910.00 | armor | - | 
+irons_spellbooks:archevoker_helmet | 21700 | 4340.00 | armor | - | 
+irons_spellbooks:archevoker_leggings | 30100 | 6020.00 | armor | - | 
+irons_spellbooks:cryomancer_boots | 21700 | 4340.00 | armor | - | 
+irons_spellbooks:cryomancer_chestplate {Damage:0,"irons_spellbooks:spell_container":{data:[],maxSpells:1,mustEquip:1b,spellWheel:1b}} | 24550 | 4910.00 | armor | - | 
+irons_spellbooks:cryomancer_helmet | 21700 | 4340.00 | armor | - | 
+irons_spellbooks:cryomancer_leggings | 30100 | 6020.00 | armor | - | 
+irons_spellbooks:cultist_boots | 21700 | 4340.00 | armor | - | 
+irons_spellbooks:cultist_chestplate {Damage:0,"irons_spellbooks:spell_container":{data:[],maxSpells:1,mustEquip:1b,spellWheel:1b}} | 24550 | 4910.00 | armor | - | 
+irons_spellbooks:cultist_helmet | 21700 | 4340.00 | armor | - | 
+irons_spellbooks:cultist_leggings | 30100 | 6020.00 | armor | - | 
+irons_spellbooks:electromancer_boots | 21700 | 4340.00 | armor | - | 
+irons_spellbooks:electromancer_chestplate {Damage:0,"irons_spellbooks:spell_container":{data:[],maxSpells:1,mustEquip:1b,spellWheel:1b}} | 24550 | 4910.00 | armor | - | 
+irons_spellbooks:electromancer_helmet | 21700 | 4340.00 | armor | - | 
+irons_spellbooks:electromancer_leggings | 30100 | 6020.00 | armor | - | 
+irons_spellbooks:gold_crown | 17150 | 3430.00 | armor | - | 
+irons_spellbooks:netherite_mage_boots | 50000 | 4250.00 | armor | 21650.00 | irons_spellbooks:netherite_mage_boots
+irons_spellbooks:netherite_mage_helmet | 50000 | 4250.00 | armor | 21450.00 | irons_spellbooks:netherite_mage_helmet
+irons_spellbooks:netherite_mage_leggings | 55000 | 5710.00 | armor | 23021.00 | irons_spellbooks:netherite_mage_leggings
+irons_spellbooks:plagued_boots | 21700 | 4340.00 | armor | - | 
+irons_spellbooks:plagued_chestplate {Damage:0,"irons_spellbooks:spell_container":{data:[],maxSpells:1,mustEquip:1b,spellWheel:1b}} | 24550 | 4910.00 | armor | - | 
+irons_spellbooks:plagued_helmet | 21700 | 4340.00 | armor | - | 
+irons_spellbooks:plagued_leggings | 30100 | 6020.00 | armor | - | 
+irons_spellbooks:priest_boots | 21700 | 4340.00 | armor | - | 
+irons_spellbooks:priest_chestplate {Damage:0,"irons_spellbooks:spell_container":{data:[],maxSpells:1,mustEquip:1b,spellWheel:1b}} | 24550 | 4910.00 | armor | - | 
+irons_spellbooks:priest_helmet | 21700 | 4340.00 | armor | - | 
+irons_spellbooks:priest_leggings | 30100 | 6020.00 | armor | - | 
+irons_spellbooks:pumpkin_boots | 3450 | 690.00 | armor | 1526.00 | irons_spellbooks:pumpkin_boots
+irons_spellbooks:pumpkin_chestplate | 6950 | 1390.00 | armor | 2334.00 | irons_spellbooks:pumpkin_chestplate
+irons_spellbooks:pumpkin_helmet | 3450 | 690.00 | armor | 1218.00 | irons_spellbooks:pumpkin_helmet
+irons_spellbooks:pumpkin_leggings | 5500 | 1100.00 | armor | 1529.00 | irons_spellbooks:pumpkin_leggings
+irons_spellbooks:pyromancer_boots | 21700 | 4340.00 | armor | - | 
+irons_spellbooks:pyromancer_chestplate {Damage:0,"irons_spellbooks:spell_container":{data:[],maxSpells:1,mustEquip:1b,spellWheel:1b}} | 24550 | 4910.00 | armor | - | 
+irons_spellbooks:pyromancer_helmet | 21700 | 4340.00 | armor | - | 
+irons_spellbooks:pyromancer_leggings | 30100 | 6020.00 | armor | - | 
+irons_spellbooks:shadowwalker_boots | 21700 | 4340.00 | armor | - | 
+irons_spellbooks:shadowwalker_chestplate {Damage:0,"irons_spellbooks:spell_container":{data:[],maxSpells:1,mustEquip:1b,spellWheel:1b}} | 24550 | 4910.00 | armor | - | 
+irons_spellbooks:shadowwalker_helmet | 21700 | 4340.00 | armor | - | 
+irons_spellbooks:shadowwalker_leggings | 30100 | 6020.00 | armor | - | 
+irons_spellbooks:tarnished_helmet {Damage:0,"irons_spellbooks:spell_container":{data:[],maxSpells:1,mustEquip:1b,spellWheel:1b}} | 210 | 42.00 | armor | - | 
+irons_spellbooks:wandering_magician_boots | 795 | 159.00 | armor | 54.00 | irons_spellbooks:wandering_magician_boots
+irons_spellbooks:wandering_magician_chestplate | 1750 | 350.00 | armor | 58.00 | irons_spellbooks:wandering_magician_chestplate
+irons_spellbooks:wandering_magician_helmet | 795 | 159.00 | armor | 55.00 | irons_spellbooks:wandering_magician_helmet
+irons_spellbooks:wandering_magician_leggings | 4750 | 950.00 | armor | 57.00 | irons_spellbooks:wandering_magician_leggings
+irons_spellbooks:wizard_boots | 13550 | 2710.00 | armor | 1612.00 | irons_spellbooks:wizard_boots
+irons_spellbooks:wizard_chestplate {Damage:0,"irons_spellbooks:spell_container":{data:[],maxSpells:1,mustEquip:1b,spellWheel:1b}} | 11100 | 2220.00 | armor | - | 
+irons_spellbooks:wizard_hat {Damage:0,"irons_spellbooks:clothing_variant":"hat"} | 13550 | 2710.00 | armor | - | 
+irons_spellbooks:wizard_helmet | 13550 | 2710.00 | armor | 2015.00 | irons_spellbooks:wizard_helmet_hood
+irons_spellbooks:wizard_leggings | 10450 | 2090.00 | armor | 2821.00 | irons_spellbooks:wizard_leggings
+kaleidoscope_cookery:farmer_boots | 705 | 141.00 | armor | 302.00 | kaleidoscope_cookery:farmer_boots
+kaleidoscope_cookery:farmer_chest_plate | 1150 | 230.00 | armor | 306.00 | kaleidoscope_cookery:farmer_chest_plate
+kaleidoscope_cookery:farmer_leggings | 2400 | 480.00 | armor | 156.00 | kaleidoscope_cookery:farmer_leggings
+kaleidoscope_cookery:straw_hat | 2200 | 440.00 | armor | 161.00 | kaleidoscope_cookery:straw_hat
+kaleidoscope_cookery:straw_hat_flower | 2200 | 440.00 | armor | 561.00 | kaleidoscope_cookery:straw_hat_flower
+minecraft:chainmail_boots | 265 | 53.00 | armor | - | 
+minecraft:chainmail_chestplate | 1650 | 330.00 | armor | - | 
+minecraft:chainmail_helmet | 705 | 141.00 | armor | - | 
+minecraft:chainmail_leggings | 1400 | 280.00 | armor | - | 
+minecraft:diamond_boots | 12000 | 2000.00 | armor | 4000.00 | minecraft:diamond_boots
+minecraft:diamond_chestplate | 24000 | 4000.00 | armor | 8000.00 | minecraft:diamond_chestplate
+minecraft:diamond_helmet | 15000 | 2500.00 | armor | 5000.00 | minecraft:diamond_helmet
+minecraft:diamond_leggings | 21000 | 3500.00 | armor | 7000.00 | minecraft:diamond_leggings
+minecraft:golden_boots | 2400 | 600.00 | armor | 1200.00 | minecraft:golden_boots
+minecraft:golden_chestplate | 4800 | 1200.00 | armor | 2400.00 | minecraft:golden_chestplate
+minecraft:golden_helmet | 3000 | 750.00 | armor | 1500.00 | minecraft:golden_helmet
+minecraft:golden_leggings | 4200 | 1050.00 | armor | 2100.00 | minecraft:golden_leggings
+minecraft:iron_boots | 1200 | 300.00 | armor | 600.00 | minecraft:iron_boots
+minecraft:iron_chestplate | 2400 | 600.00 | armor | 1200.00 | minecraft:iron_chestplate
+minecraft:iron_helmet | 1500 | 375.00 | armor | 750.00 | minecraft:iron_helmet
+minecraft:iron_leggings | 2100 | 525.00 | armor | 1050.00 | minecraft:iron_leggings
+minecraft:leather_boots | 8 | 2.00 | armor | 4.00 | minecraft:leather_boots
+minecraft:leather_chestplate | 16 | 4.00 | armor | 8.00 | minecraft:leather_chestplate
+minecraft:leather_helmet | 10 | 2.50 | armor | 5.00 | minecraft:leather_helmet
+minecraft:leather_leggings | 14 | 3.50 | armor | 7.00 | minecraft:leather_leggings
+minecraft:netherite_boots | 121000 | 12100.00 | armor | 24200.00 | minecraft:netherite_boots_smithing
+minecraft:netherite_chestplate | 141000 | 14100.00 | armor | 28200.00 | minecraft:netherite_chestplate_smithing
+minecraft:netherite_helmet | 123500 | 12600.00 | armor | 24700.00 | minecraft:netherite_helmet_smithing
+minecraft:netherite_leggings | 136000 | 13600.00 | armor | 27200.00 | minecraft:netherite_leggings_smithing
+minecraft:shulker_shell | 1200 | 240.00 | armor | - | 
+minecraft:turtle_helmet | 600 | 105.00 | armor | 210.00 | minecraft:turtle_helmet
+miningmaster:paragon_boots | 51000 | 3430.00 | armor | 25400.00 | miningmaster:forging/paragon_boots
+miningmaster:paragon_chestplate | 54000 | 2930.00 | armor | 26800.00 | miningmaster:forging/paragon_chestplate
+miningmaster:paragon_helmet | 36000 | 3430.00 | armor | 17900.00 | miningmaster:forging/paragon_helmet
+miningmaster:paragon_leggings | 52000 | 3070.00 | armor | 26200.00 | miningmaster:forging/paragon_leggings
+mowziesmobs:umvuthana_mask_bliss | - | 42.50 | armor | - | 
+mowziesmobs:umvuthana_mask_faith | - | 42.50 | armor | - | 
+mowziesmobs:umvuthana_mask_fear | - | 42.50 | armor | - | 
+mowziesmobs:umvuthana_mask_fury | - | 42.50 | armor | - | 
+mowziesmobs:umvuthana_mask_misery | - | 42.50 | armor | - | 
+mowziesmobs:umvuthana_mask_rage | - | 42.50 | armor | - | 
+paladins:crusader_armor_chest | 12000 | 2400.00 | armor | 1800.00 | paladins:crusader_armor_chest
+paladins:crusader_armor_feet | 15400 | 3080.00 | armor | 900.00 | paladins:crusader_armor_feet
+paladins:crusader_armor_head | 15400 | 3080.00 | armor | 1650.00 | paladins:crusader_armor_head
+paladins:crusader_armor_legs | 11750 | 2350.00 | armor | 1800.00 | paladins:crusader_armor_legs
+paladins:netherite_crusader_armor_chest | 15400 | 3080.00 | armor | 22000.00 | paladins:netherite_crusader_armor_chest_smithing
+paladins:netherite_crusader_armor_feet | 17550 | 3510.00 | armor | 21100.00 | paladins:netherite_crusader_armor_feet_smithing
+paladins:netherite_crusader_armor_head | 17550 | 3510.00 | armor | 21100.00 | paladins:netherite_crusader_armor_head_smithing
+paladins:netherite_crusader_armor_legs | 16450 | 3290.00 | armor | 22000.00 | paladins:netherite_crusader_armor_legs_smithing
+paladins:netherite_prior_robe_chest | 7650 | 1530.00 | armor | 21115.00 | paladins:netherite_prior_robe_chest_smithing
+paladins:netherite_prior_robe_feet | 24350 | 4870.00 | armor | 20485.00 | paladins:netherite_prior_robe_feet_smithing
+paladins:netherite_prior_robe_head | 24350 | 4870.00 | armor | 20450.00 | paladins:netherite_prior_robe_head_smithing
+paladins:netherite_prior_robe_legs | 11750 | 2350.00 | armor | 20825.00 | paladins:netherite_prior_robe_legs_smithing
+paladins:paladin_armor_chest | 3450 | 690.00 | armor | 1080.00 | paladins:paladin_armor_chest
+paladins:paladin_armor_feet | 1750 | 350.00 | armor | 360.00 | paladins:paladin_armor_feet
+paladins:paladin_armor_head | 1750 | 350.00 | armor | 630.00 | paladins:paladin_armor_head
+paladins:paladin_armor_legs | 3900 | 780.00 | armor | 690.00 | paladins:paladin_armor_legs
+paladins:priest_robe_chest | 2600 | 520.00 | armor | 384.67 | paladins:priest_robe_chest
+paladins:priest_robe_feet | 10050 | 2010.00 | armor | 372.67 | paladins:priest_robe_feet
+paladins:priest_robe_head | 10050 | 2010.00 | armor | 195.33 | paladins:priest_robe_head
+paladins:priest_robe_legs | 2750 | 550.00 | armor | 562.00 | paladins:priest_robe_legs
+paladins:prior_robe_chest | 4900 | 980.00 | armor | 915.00 | paladins:prior_robe_chest
+paladins:prior_robe_feet | 19800 | 3960.00 | armor | 606.00 | paladins:prior_robe_feet
+paladins:prior_robe_head | 19800 | 3960.00 | armor | 906.00 | paladins:prior_robe_head
+paladins:prior_robe_legs | 6300 | 1260.00 | armor | 912.00 | paladins:prior_robe_legs
+quark:backpack | 825 | 412.50 | armor | - | 
+quark:forgotten_hat | 265 | 53.00 | armor | - | 
+rogues:assassin_armor_chest | 3150 | 630.00 | armor | 408.00 | rogues:assassin_armor_chest
+rogues:assassin_armor_feet | 15500 | 3100.00 | armor | 644.00 | rogues:assassin_armor_feet
+rogues:assassin_armor_head | 15500 | 3100.00 | armor | 348.00 | rogues:assassin_armor_head
+rogues:assassin_armor_legs | 6350 | 1270.00 | armor | 388.00 | rogues:assassin_armor_legs
+rogues:berserker_armor_chest | 17500 | 3500.00 | armor | 6553.00 | rogues:berserker_armor_chest
+rogues:berserker_armor_feet | 18650 | 3730.00 | armor | 6366.67 | rogues:berserker_armor_feet
+rogues:berserker_armor_head | 18650 | 3730.00 | armor | 4366.67 | rogues:berserker_armor_head
+rogues:berserker_armor_legs | 19400 | 3880.00 | armor | 6916.67 | rogues:berserker_armor_legs
+rogues:netherite_assassin_armor_chest | 5150 | 1500.00 | armor | 20608.00 | rogues:netherite_assassin_armor_chest_smithing
+rogues:netherite_assassin_armor_feet | 20250 | 4050.00 | armor | 20844.00 | rogues:netherite_assassin_armor_feet_smithing
+rogues:netherite_assassin_armor_head | 20250 | 4050.00 | armor | 20548.00 | rogues:netherite_assassin_armor_head_smithing
+rogues:netherite_assassin_armor_legs | 12550 | 2510.00 | armor | 20588.00 | rogues:netherite_assassin_armor_legs_smithing
+rogues:netherite_berserker_armor_chest | 22450 | 4490.00 | armor | 23400.00 | rogues:netherite_berserker_armor_chest_smithing
+rogues:netherite_berserker_armor_feet | 16500 | 3300.00 | armor | 20875.00 | rogues:netherite_berserker_armor_feet_smithing
+rogues:netherite_berserker_armor_head | 20900 | 4180.00 | armor | 21100.00 | rogues:netherite_berserker_armor_head_smithing
+rogues:netherite_berserker_armor_legs | 27150 | 5430.00 | armor | 22500.00 | rogues:netherite_berserker_armor_legs_smithing
+rogues:rogue_armor_chest | 1450 | 290.00 | armor | 14.00 | rogues:rogue_armor_chest
+rogues:rogue_armor_feet | 1400 | 280.00 | armor | 8.00 | rogues:rogue_armor_feet
+rogues:rogue_armor_head | 1400 | 280.00 | armor | 13.00 | rogues:rogue_armor_head
+rogues:rogue_armor_legs | 1900 | 380.00 | armor | 17.00 | rogues:rogue_armor_legs
+rogues:warrior_armor_chest | 2500 | 500.00 | armor | 455.00 | rogues:warrior_armor_chest
+rogues:warrior_armor_feet | 760 | 152.00 | armor | 302.00 | rogues:warrior_armor_feet
+rogues:warrior_armor_head | 2400 | 480.00 | armor | 601.00 | rogues:warrior_armor_head
+rogues:warrior_armor_legs | 2550 | 510.00 | armor | 752.00 | rogues:warrior_armor_legs
+wizards:arcane_robe_chest | 4500 | 900.00 | armor | 75.00 | wizards:arcane_robe_chest
+wizards:arcane_robe_feet | 18900 | 3780.00 | armor | 46.00 | wizards:arcane_robe_feet
+wizards:arcane_robe_head | 18900 | 3780.00 | armor | 32.00 | wizards:arcane_robe_head
+wizards:arcane_robe_legs | 5600 | 1120.00 | armor | 72.00 | wizards:arcane_robe_legs
+wizards:fire_robe_chest | 4200 | 840.00 | armor | 165.00 | wizards:fire_robe_chest
+wizards:fire_robe_feet | 18250 | 3650.00 | armor | 106.00 | wizards:fire_robe_feet
+wizards:fire_robe_head | 18250 | 3650.00 | armor | 62.00 | wizards:fire_robe_head
+wizards:fire_robe_legs | 5150 | 1030.00 | armor | 162.00 | wizards:fire_robe_legs
+wizards:frost_robe_chest | 4200 | 840.00 | armor | 27.00 | wizards:frost_robe_chest
+wizards:frost_robe_feet | 18250 | 3650.00 | armor | 14.00 | wizards:frost_robe_feet
+wizards:frost_robe_head | 18250 | 3650.00 | armor | 16.00 | wizards:frost_robe_head
+wizards:frost_robe_legs | 5100 | 1020.00 | armor | 24.00 | wizards:frost_robe_legs
+wizards:netherite_arcane_robe_chest | 7000 | 1500.00 | armor | 20275.00 | wizards:netherite_arcane_robe_chest_smithing
+wizards:netherite_arcane_robe_feet | 23400 | 4680.00 | armor | 20246.00 | wizards:netherite_arcane_robe_feet_smithing
+wizards:netherite_arcane_robe_head | 23400 | 4680.00 | armor | 20232.00 | wizards:netherite_arcane_robe_head_smithing
+wizards:netherite_arcane_robe_legs | 10300 | 2060.00 | armor | 20272.00 | wizards:netherite_arcane_robe_legs_smithing
+wizards:netherite_fire_robe_chest | 6400 | 1500.00 | armor | 20365.00 | wizards:netherite_fire_robe_chest_smithing
+wizards:netherite_fire_robe_feet | 22450 | 4490.00 | armor | 20306.00 | wizards:netherite_fire_robe_feet_smithing
+wizards:netherite_fire_robe_head | 22450 | 4490.00 | armor | 20262.00 | wizards:netherite_fire_robe_head_smithing
+wizards:netherite_fire_robe_legs | 8950 | 1790.00 | armor | 20362.00 | wizards:netherite_fire_robe_legs_smithing
+wizards:netherite_frost_robe_chest | 6150 | 1500.00 | armor | 20227.00 | wizards:netherite_frost_robe_chest_smithing
+wizards:netherite_frost_robe_feet | 22050 | 4410.00 | armor | 20214.00 | wizards:netherite_frost_robe_feet_smithing
+wizards:netherite_frost_robe_head | 22050 | 4410.00 | armor | 20216.00 | wizards:netherite_frost_robe_head_smithing
+wizards:netherite_frost_robe_legs | 8500 | 1700.00 | armor | 20224.00 | wizards:netherite_frost_robe_legs_smithing
+wizards:wizard_robe_chest | 5350 | 1070.00 | armor | 195.00 | wizards:wizard_robe_chest
+wizards:wizard_robe_feet | 20700 | 4140.00 | armor | 126.00 | wizards:wizard_robe_feet
+wizards:wizard_robe_head | 20700 | 4140.00 | armor | 72.00 | wizards:wizard_robe_head
+wizards:wizard_robe_legs | 7100 | 1420.00 | armor | 192.00 | wizards:wizard_robe_legs
+wom:cursed_mask | 125250 | 25050.00 | armor | - | 
+wom:diamond_armbracelet | 137250 | 27450.00 | armor | 15300.00 | wom:diamond_armbracelet
+wom:diamond_crown | 186500 | 37300.00 | armor | 11800.00 | wom:diamond_crown
+wom:diamond_legbottomseal | 161500 | 32300.00 | armor | 11300.00 | wom:diamond_legbottomseal
+wom:diamond_legtopseal | 176750 | 35350.00 | armor | 14300.00 | wom:diamond_legtopseal
+wom:emerald_anklebracelet | 234250 | 46850.00 | armor | 312.00 | wom:emerald_anklebracelet
+wom:emerald_chakra | 274750 | 54950.00 | armor | 324.00 | wom:emerald_chakra
+wom:emerald_earrings | 261250 | 52250.00 | armor | 315.00 | wom:emerald_earrings
+wom:emerald_tasset | 272250 | 54450.00 | armor | 321.00 | wom:emerald_tasset
+wom:golden_chrono | 28000 | 5600.00 | armor | 2400.00 | wom:golden_chrono
+wom:golden_kit | 22500 | 4500.00 | armor | 2700.00 | wom:golden_kit
+wom:golden_mokassin | 86750 | 17350.00 | armor | 1500.00 | wom:golden_mokassin
+wom:golden_monocle | 86750 | 17350.00 | armor | 1800.00 | wom:golden_monocle
+wom:netherite_belt | 304500 | 60900.00 | armor | 24150.00 | wom:netherite_belt_smithing
+wom:netherite_chains | 308000 | 61600.00 | armor | 23100.00 | wom:netherite_chains_smithing
+wom:netherite_manicle | 305000 | 61000.00 | armor | 24700.00 | wom:netherite_manicle_smithing
+wom:netherite_mask | 336500 | 67300.00 | armor | 23650.00 | wom:netherite_mask
+wom:unholy_cursed_mask | 233500 | 46700.00 | armor | - | 
+arsenal:unique_shield_1 | 120000 | 16875.00 | shield | - | 
+arsenal:unique_shield_2 | 120000 | 16875.00 | shield | - | 
+arsenal:unique_shield_sw | 120000 | 16875.00 | shield | - | 
+kaleidoscope_cookery:stockpot_lid | 901 | 450.25 | shield | 450.25 | kaleidoscope_cookery:stockpot_lid
+minecraft:shield | 950 | 81.00 | shield | 162.00 | minecraft:shield
+paladins:diamond_kite_shield | 18000 | 3000.50 | shield | 6001.00 | paladins:diamond_kite_shield
+paladins:golden_kite_shield | 3602 | 900.50 | shield | 1801.00 | paladins:golden_kite_shield
+paladins:iron_kite_shield | 1802 | 450.50 | shield | 901.00 | paladins:iron_kite_shield
+paladins:netherite_kite_shield | 109250 | 10925.00 | shield | 21850.00 | paladins:netherite_kite_shield_smithing
+paladins:ruby_kite_shield | 20250 | 6750.00 | shield | - | 
+wom:gesetz | 110000 | 5625.00 | shield | - | 
+archers:composite_longbow | 2850 | 570.00 | ranged | 10.00 | archers:composite_longbow
+archers:heavy_crossbow | 16100 | 3220.00 | ranged | 1528.50 | archers:heavy_crossbow
+archers:mechanic_shortbow | 2950 | 590.00 | ranged | 343.00 | archers:mechanic_shortbow
+archers:netherite_heavy_crossbow | 45850 | 9170.00 | ranged | 21728.50 | archers:netherite_heavy_crossbow_smithing
+archers:netherite_longbow | 45000 | 9000.00 | ranged | 21803.00 | archers:netherite_longbow_smithing
+archers:netherite_rapid_crossbow | 46900 | 9380.00 | ranged | 20768.50 | archers:netherite_rapid_crossbow_smithing
+archers:netherite_shortbow | 44500 | 8900.00 | ranged | 20543.00 | archers:netherite_shortbow_smithing
+archers:rapid_crossbow | 2800 | 560.00 | ranged | 568.50 | archers:rapid_crossbow
+archers:royal_longbow | 15850 | 3170.00 | ranged | 1603.00 | archers:royal_longbow
+archers:ruby_heavy_crossbow | 73000 | 14600.00 | ranged | - | 
+archers:ruby_rapid_crossbow | 72000 | 14400.00 | ranged | - | 
+arsenal:unique_heavy_crossbow_1 | 200000 | 21400.00 | ranged | - | 
+arsenal:unique_heavy_crossbow_2 | 200000 | 21400.00 | ranged | - | 
+arsenal:unique_heavy_crossbow_sw | 200000 | 21400.00 | ranged | - | 
+arsenal:unique_longbow_1 | 200000 | 21200.00 | ranged | - | 
+arsenal:unique_longbow_2 | 200000 | 21200.00 | ranged | - | 
+arsenal:unique_longbow_sw | 200000 | 21200.00 | ranged | - | 
+irons_spellbooks:autoloader_crossbow | 975 | 487.50 | ranged | - | 
+minecraft:bow | 12 | 3.00 | ranged | 6.00 | minecraft:bow
+minecraft:crossbow | 975 | 115.75 | ranged | 231.50 | minecraft:crossbow
+miningmaster:air_malachite_bow | 150050 | 15003.00 | ranged | 30006.00 | miningmaster:forging/air_malachite_bow
+supplementaries:slingshot | 485 | 14.50 | ranged | 29.00 | supplementaries:slingshot
+archers:diamond_spear | 2250 | 450.00 | weapon | 1002.00 | archers:diamond_spear
+archers:flint_spear | 325 | 65.00 | weapon | 12.00 | archers:flint_spear
+archers:golden_spear | 120 | 24.00 | weapon | 302.00 | archers:golden_spear
+archers:iron_spear | 855 | 171.00 | weapon | 152.00 | archers:iron_spear
+archers:netherite_spear | 26550 | 5310.00 | weapon | 21202.00 | archers:netherite_spear_smithing
+archers:ruby_spear | 50000 | 10000.00 | weapon | - | 
+arsenal:unique_claymore_1 | 180000 | 14780.00 | weapon | - | 
+arsenal:unique_claymore_2 | 180000 | 14780.00 | weapon | - | 
+arsenal:unique_claymore_sw | 180000 | 14780.00 | weapon | - | 
+arsenal:unique_dagger_1 | 150000 | 10040.00 | weapon | - | 
+arsenal:unique_dagger_2 | 150000 | 10040.00 | weapon | - | 
+arsenal:unique_dagger_sw | 150000 | 10040.00 | weapon | - | 
+arsenal:unique_double_axe_1 | 190000 | 16710.00 | weapon | - | 
+arsenal:unique_double_axe_2 | 190000 | 16710.00 | weapon | - | 
+arsenal:unique_double_axe_sw | 190000 | 16710.00 | weapon | - | 
+arsenal:unique_glaive_1 | 190000 | 16820.00 | weapon | - | 
+arsenal:unique_glaive_2 | 190000 | 16820.00 | weapon | - | 
+arsenal:unique_glaive_sw | 190000 | 16820.00 | weapon | - | 
+arsenal:unique_hammer_1 | 170000 | 13080.00 | weapon | - | 
+arsenal:unique_hammer_2 | 170000 | 13080.00 | weapon | - | 
+arsenal:unique_hammer_sw | 170000 | 13080.00 | weapon | - | 
+arsenal:unique_longsword_sw | 190000 | 16710.00 | weapon | - | 
+arsenal:unique_mace_1 | 190000 | 16710.00 | weapon | - | 
+arsenal:unique_mace_2 | 190000 | 16710.00 | weapon | - | 
+arsenal:unique_mace_sw | 190000 | 16710.00 | weapon | - | 
+arsenal:unique_sickle_1 | 170000 | 14570.00 | weapon | - | 
+arsenal:unique_sickle_2 | 170000 | 14570.00 | weapon | - | 
+arsenal:unique_sickle_sw | 170000 | 14570.00 | weapon | - | 
+arsenal:unique_spear_1 | 150000 | 9000.00 | weapon | - | 
+arsenal:unique_spear_2 | 150000 | 9000.00 | weapon | - | 
+arsenal:unique_spear_sw | 150000 | 9000.00 | weapon | - | 
+arsenal:unique_staff_damage_1 | 120000 | 6375.00 | weapon | - | 
+arsenal:unique_staff_damage_2 | 120000 | 6375.00 | weapon | - | 
+arsenal:unique_staff_damage_3 | 120000 | 6375.00 | weapon | - | 
+arsenal:unique_staff_damage_4 | 120000 | 6375.00 | weapon | - | 
+arsenal:unique_staff_damage_5 | 120000 | 6375.00 | weapon | - | 
+arsenal:unique_staff_damage_6 | 120000 | 6375.00 | weapon | - | 
+arsenal:unique_staff_damage_sw | 120000 | 6375.00 | weapon | - | 
+arsenal:unique_staff_heal_1 | 120000 | 6375.00 | weapon | - | 
+arsenal:unique_staff_heal_2 | 120000 | 6375.00 | weapon | - | 
+arsenal:unique_staff_heal_sw | 120000 | 6375.00 | weapon | - | 
+ef_weapon_extended:diamond_knuckles | 2800 | 560.00 | weapon | 1002.00 | ef_weapon_extended:diamondknucklesrecipe
+ef_weapon_extended:gold_knuckles | 100 | 20.00 | weapon | 302.00 | ef_weapon_extended:goldknucklesrecipe
+ef_weapon_extended:iron_knuckles | 485 | 97.00 | weapon | 152.00 | ef_weapon_extended:ironknucklesrecipe
+ef_weapon_extended:netherite_knuckles | 46900 | 9380.00 | weapon | 20975.00 | ef_weapon_extended:netheriteknucklesrecipe
+epicfight:bokken | 215 | 43.00 | weapon | - | 
+epicfight:diamond_dagger | 2002 | 500.50 | weapon | 1001.00 | epicfight:diamond_dagger
+epicfight:diamond_greatsword | 42500 | 3001.00 | weapon | 6002.00 | epicfight:diamond_greatsword
+epicfight:diamond_longsword | 12000 | 2000.50 | weapon | 4001.00 | epicfight:diamond_longsword
+epicfight:diamond_spear | 4006 | 1001.50 | weapon | 2003.00 | epicfight:diamond_spear
+epicfight:diamond_tachi | 12000 | 2000.50 | weapon | 4001.00 | epicfight:diamond_tachi
+epicfight:glove | 100 | 17.67 | weapon | 35.33 | epicfight:glove
+epicfight:golden_dagger | 602 | 150.50 | weapon | 301.00 | epicfight:golden_dagger
+epicfight:golden_greatsword | 3604 | 901.00 | weapon | 1802.00 | epicfight:golden_greatsword
+epicfight:golden_longsword | 1310 | 327.50 | weapon | 655.00 | epicfight:golden_longsword
+epicfight:golden_spear | 114 | 28.50 | weapon | 57.00 | epicfight:golden_spear
+epicfight:golden_tachi | 1310 | 327.50 | weapon | 655.00 | epicfight:golden_tachi
+epicfight:iron_dagger | 302 | 75.50 | weapon | 151.00 | epicfight:iron_dagger
+epicfight:iron_greatsword | 8500 | 451.00 | weapon | 902.00 | epicfight:iron_greatsword
+epicfight:iron_longsword | 1202 | 300.50 | weapon | 601.00 | epicfight:iron_longsword
+epicfight:iron_spear | 606 | 151.50 | weapon | 303.00 | epicfight:iron_spear
+epicfight:iron_tachi | 1202 | 300.50 | weapon | 601.00 | epicfight:iron_tachi
+epicfight:netherite_dagger | 106000 | 10600.50 | weapon | 21201.00 | epicfight:netherite_dagger
+epicfight:netherite_greatsword | 180650 | 13101.00 | weapon | 26202.00 | epicfight:netherite_greatsword
+epicfight:netherite_longsword | 121000 | 12100.50 | weapon | 24201.00 | epicfight:netherite_longsword
+epicfight:netherite_spear | 111000 | 11101.50 | weapon | 22203.00 | epicfight:netherite_spear
+epicfight:netherite_tachi | 121000 | 12100.50 | weapon | 24201.00 | epicfight:netherite_tachi
+epicfight:stone_dagger | 60 | 0.75 | weapon | 1.50 | epicfight:stone_dagger
+epicfight:stone_greatsword | 4400 | 2.50 | weapon | 5.00 | epicfight:stone_greatsword
+epicfight:stone_longsword | 300 | 1.50 | weapon | 3.00 | epicfight:stone_longsword
+epicfight:stone_spear | 190 | 2.00 | weapon | 4.00 | epicfight:stone_spear
+epicfight:stone_tachi | 300 | 1.50 | weapon | 3.00 | epicfight:stone_tachi
+epicfight:uchigatana | 42150 | 8430.00 | weapon | - | 
+epicfight:wooden_dagger | 30 | 1.50 | weapon | 3.00 | epicfight:wooden_dagger
+epicfight:wooden_greatsword | 750 | 7.00 | weapon | 14.00 | epicfight:wooden_greatsword
+epicfight:wooden_longsword | 100 | 4.50 | weapon | 9.00 | epicfight:wooden_longsword
+epicfight:wooden_spear | 55 | 3.50 | weapon | 7.00 | epicfight:wooden_spear
+epicfight:wooden_tachi | 100 | 4.50 | weapon | 9.00 | epicfight:wooden_tachi
+epicfightx:efx_uchigatana | 42150 | 8430.00 | weapon | - | 
+epicfightx:eternal_night_scythe | 150000 | 10880.00 | weapon | - | 
+epicfightx:great_tachi | 60000 | 390.00 | weapon | - | 
+epicfightx:yoto | 60000 | 390.00 | weapon | - | 
+farmersdelight:skillet | 1201 | 600.25 | weapon | 600.25 | farmersdelight:skillet
+irons_spellbooks:claymore | 54400 | 10880.00 | weapon | - | 
+irons_spellbooks:hellrazor {Damage:0,"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:raise_hell",index:0,level:3,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:1b}} | 268000 | 53600.00 | weapon | - | 
+irons_spellbooks:ice_staff | 30000 | 995.00 | weapon | 1990.00 | irons_spellbooks:ice_staff
+irons_spellbooks:keeper_flamberge | 81050 | 16210.00 | weapon | - | 
+irons_spellbooks:legionnaire_flamberge | 159000 | 31800.00 | weapon | 30251.00 | irons_spellbooks:legionnaire_flamberge_repair
+irons_spellbooks:lightning_rod | 40000 | 2875.00 | weapon | - | 
+irons_spellbooks:magehunter | 60000 | 2600.00 | weapon | - | 
+irons_spellbooks:pyrium_staff | 58800 | 9801.50 | weapon | 19603.00 | irons_spellbooks:pyrium_staff
+irons_spellbooks:spellbreaker {Damage:0,"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:counterspell",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:1b}} | 184000 | 36800.00 | weapon | - | 
+irons_spellbooks:twilight_gale {Damage:0,"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:volt_strike",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:1b}} | 268000 | 53600.00 | weapon | - | 
+kaleidoscope_cookery:diamond_kitchen_knife | 9000 | 3001.00 | weapon | 3001.00 | kaleidoscope_cookery:diamond_kitchen_knife
+kaleidoscope_cookery:gold_kitchen_knife | 1802 | 901.00 | weapon | 901.00 | kaleidoscope_cookery:gold_kitchen_knife
+kaleidoscope_cookery:iron_kitchen_knife | 902 | 451.00 | weapon | 451.00 | kaleidoscope_cookery:iron_kitchen_knife
+kaleidoscope_cookery:netherite_kitchen_knife | 51150 | 10230.00 | weapon | 23201.00 | minecraft:netherite_kitchen_knife_smithing
+kaleidoscope_cookery:sickle | 66 | 33.00 | weapon | 33.00 | kaleidoscope_cookery:sickle
+minecraft:diamond_axe | 9000 | 1501.00 | weapon | 3002.00 | minecraft:diamond_axe
+minecraft:diamond_sword | 4002 | 1000.50 | weapon | 2001.00 | minecraft:diamond_sword
+minecraft:golden_axe | 1804 | 451.00 | weapon | 902.00 | minecraft:golden_axe
+minecraft:golden_sword | 1202 | 300.50 | weapon | 601.00 | minecraft:golden_sword
+minecraft:iron_axe | 1300 | 226.00 | weapon | 452.00 | minecraft:iron_axe
+minecraft:iron_sword | 602 | 150.50 | weapon | 301.00 | minecraft:iron_sword
+minecraft:netherite_axe | 116000 | 11601.00 | weapon | 23202.00 | minecraft:netherite_axe_smithing
+minecraft:netherite_sword | 111000 | 11100.50 | weapon | 22201.00 | minecraft:netherite_sword_smithing
+minecraft:stone_axe | 7 | 2.50 | weapon | 3.50 | quark:tweaks/crafting/utility/tools/stone_axe
+minecraft:stone_sword | 4 | 1.50 | weapon | 2.00 | quark:tweaks/crafting/utility/tools/stone_sword
+minecraft:trident | 2400 | 480.00 | weapon | - | 
+minecraft:wooden_axe | 16 | 4.00 | weapon | 8.00 | minecraft:wooden_axe
+minecraft:wooden_sword | 10 | 2.50 | weapon | 5.00 | minecraft:wooden_sword
+miningmaster:fire_ruby_sword | 45000 | 5430.00 | weapon | 8001.00 | miningmaster:forging/fire_ruby_sword
+miningmaster:haste_peridot_axe | 45000 | 370.00 | weapon | 13002.00 | miningmaster:forging/haste_peridot_axe
+miningmaster:ice_sapphire_sword | 45000 | 5430.00 | weapon | 5601.00 | miningmaster:forging/ice_sapphire_sword
+miningmaster:kinetic_opal_axe | 45000 | 370.00 | weapon | 13502.00 | miningmaster:forging/kinetic_opal_axe
+miningmaster:lucky_citrine_sword | 45000 | 5430.00 | weapon | 8001.00 | miningmaster:forging/lucky_citrine_sword
+miningmaster:power_pyrite_axe | 45000 | 370.00 | weapon | 20502.00 | miningmaster:forging/power_pyrite_axe
+miningmaster:power_pyrite_sword | 45000 | 5430.00 | weapon | 19501.00 | miningmaster:forging/power_pyrite_sword
+miningmaster:spirit_garnet_sword | 45000 | 5430.00 | weapon | 5601.00 | miningmaster:forging/spirit_garnet_sword
+miningmaster:ultima_axe | 60000 | 920.00 | weapon | 20250.00 | miningmaster:forging/ultima_axe_2
+miningmaster:ultima_sword | 120000 | 13080.00 | weapon | 12200.00 | miningmaster:forging/ultima_sword_2
+paladins:diamond_claymore | 8350 | 1670.00 | weapon | 4001.00 | paladins:diamond_claymore
+paladins:diamond_great_hammer | 5050 | 1010.00 | weapon | 4001.00 | paladins:diamond_great_hammer
+paladins:diamond_holy_staff | 10800 | 1800.00 | weapon | 3600.00 | paladins:diamond_holy_staff
+paladins:diamond_mace | 12250 | 2450.00 | weapon | 2001.00 | paladins:diamond_mace
+paladins:golden_claymore | 185 | 37.00 | weapon | 1201.00 | paladins:golden_claymore
+paladins:golden_great_hammer | 170 | 34.00 | weapon | 1201.00 | paladins:golden_great_hammer
+paladins:golden_mace | 205 | 41.00 | weapon | 601.00 | paladins:golden_mace
+paladins:holy_staff | 2400 | 600.00 | weapon | 1200.00 | paladins:holy_staff
+paladins:iron_claymore | 1600 | 320.00 | weapon | 601.00 | paladins:iron_claymore
+paladins:iron_great_hammer | 1350 | 270.00 | weapon | 601.00 | paladins:iron_great_hammer
+paladins:iron_mace | 1950 | 390.00 | weapon | 301.00 | paladins:iron_mace
+paladins:netherite_claymore | 50000 | 10000.00 | weapon | 24201.00 | paladins:netherite_claymore_smithing
+paladins:netherite_great_hammer | 50000 | 10000.00 | weapon | 24201.00 | paladins:netherite_great_hammer_smithing
+paladins:netherite_holy_staff | 108000 | 10800.00 | weapon | 21600.00 | paladins:netherite_holy_staff_smithing
+paladins:netherite_mace | 50000 | 10000.00 | weapon | 22201.00 | paladins:netherite_mace_smithing
+paladins:ruby_claymore | 73900 | 14780.00 | weapon | - | 
+paladins:ruby_great_hammer | 65400 | 13080.00 | weapon | - | 
+paladins:ruby_holy_staff | 7900 | 2625.00 | weapon | - | 
+paladins:ruby_mace | 83550 | 16710.00 | weapon | - | 
+paladins:stone_claymore | 565 | 113.00 | weapon | 3.00 | paladins:stone_claymore
+paladins:stone_great_hammer | 490 | 98.00 | weapon | 3.00 | paladins:stone_great_hammer
+paladins:wooden_great_hammer | 170 | 34.00 | weapon | 77.00 | paladins:wooden_great_hammer
+rogues:diamond_dagger | 2250 | 450.00 | weapon | 1001.00 | rogues:diamond_dagger
+rogues:diamond_double_axe | 12250 | 2450.00 | weapon | 4003.00 | rogues:diamond_double_axe
+rogues:diamond_glaive | 13000 | 2600.00 | weapon | 3002.00 | rogues:diamond_glaive
+rogues:diamond_sickle | 6550 | 1310.00 | weapon | 2001.00 | rogues:diamond_sickle
+rogues:flint_dagger | 335 | 67.00 | weapon | 11.00 | rogues:flint_dagger
+rogues:golden_dagger | 115 | 23.00 | weapon | 301.00 | rogues:golden_dagger
+rogues:golden_double_axe | 205 | 41.00 | weapon | 1203.00 | rogues:golden_double_axe
+rogues:golden_glaive | 200 | 40.00 | weapon | 902.00 | rogues:golden_glaive
+rogues:golden_sickle | 170 | 34.00 | weapon | 601.00 | rogues:golden_sickle
+rogues:iron_dagger | 870 | 174.00 | weapon | 151.00 | rogues:iron_dagger
+rogues:iron_double_axe | 1950 | 390.00 | weapon | 603.00 | rogues:iron_double_axe
+rogues:iron_glaive | 1850 | 370.00 | weapon | 452.00 | rogues:iron_glaive
+rogues:iron_sickle | 1400 | 280.00 | weapon | 301.00 | rogues:iron_sickle
+rogues:netherite_dagger | 12450 | 2490.00 | weapon | 21201.00 | rogues:netherite_dagger_smithing
+rogues:netherite_double_axe | 50000 | 10000.00 | weapon | 24203.00 | rogues:netherite_double_axe_smithing
+rogues:netherite_glaive | 50250 | 10050.00 | weapon | 23202.00 | rogues:netherite_glaive_smithing
+rogues:netherite_sickle | 36250 | 7250.00 | weapon | 22201.00 | rogues:netherite_sickle_smithing
+rogues:ruby_dagger | 50200 | 10040.00 | weapon | - | 
+rogues:ruby_double_axe | 83550 | 16710.00 | weapon | - | 
+rogues:ruby_glaive | 84100 | 16820.00 | weapon | - | 
+rogues:ruby_sickle | 72850 | 14570.00 | weapon | - | 
+rogues:stone_double_axe | 610 | 122.00 | weapon | 5.00 | rogues:stone_double_axe
+wizards:staff_arcane | 1400 | 166.50 | weapon | 333.00 | wizards:staff_arcane
+wizards:staff_fire | 1400 | 176.50 | weapon | 353.00 | wizards:staff_fire
+wizards:staff_frost | 1400 | 80.50 | weapon | 161.00 | wizards:staff_frost
+wizards:staff_netherite_arcane | 102650 | 10266.50 | weapon | 20533.00 | wizards:staff_netherite_arcane_smithing
+wizards:staff_netherite_fire | 102750 | 10276.50 | weapon | 20553.00 | wizards:staff_netherite_fire_smithing
+wizards:staff_netherite_frost | 101800 | 10180.50 | weapon | 20361.00 | wizards:staff_netherite_frost_smithing
+wizards:staff_ruby_fire | 7900 | 2625.00 | weapon | - | 
+wizards:staff_wizard | 320 | 11.00 | weapon | 22.00 | wizards:staff_wizard
+wom:agony | 130000 | 6550.00 | weapon | - | 
+wom:antitheus | 400000 | 72750.00 | weapon | 30000.00 | wom:antitheus
+wom:blackstar | 260000 | 21100.00 | weapon | - | 
+wom:demon_bracelet | 234500 | 46900.00 | weapon | - | 
+wom:diamond_greataxe | 60000 | 12000.00 | weapon | 6004.00 | wom:diamond_greataxe
+wom:diamond_staff | 12000 | 840.00 | weapon | 2001.00 | wom:diamond_staff
+wom:evil_tachi | 130000 | 1950.00 | weapon | - | 
+wom:golden_greataxe | 13000 | 2600.00 | weapon | 1117.00 | wom:golden_greataxe
+wom:golden_staff | 2000 | 100.00 | weapon | 601.00 | wom:golden_staff
+wom:herrscher | 120000 | 2650.00 | weapon | - | 
+wom:hollow_longsword | 60000 | 2250.00 | weapon | - | 
+wom:iron_greataxe | 15000 | 3000.00 | weapon | 904.00 | wom:iron_greataxe
+wom:iron_staff | 2000 | 105.00 | weapon | 301.00 | wom:iron_staff
+wom:jabberwocky | 120000 | 24000.00 | weapon | 800.00 | wom:jabberwocky
+wom:moonless | 150000 | 18500.00 | weapon | - | 
+wom:napoleon | 380000 | 4600.00 | weapon | 69500.00 | wom:napoleon
+wom:netherite_greataxe | 250000 | 50000.00 | weapon | 26204.00 | wom:netherite_greataxe
+wom:netherite_staff | 50000 | 1950.00 | weapon | 22150.00 | wom:netherite_staff
+wom:nova | 220000 | 650.00 | weapon | - | 
+wom:orbit | 288750 | 57750.00 | weapon | - | 
+wom:ruine | 180000 | 7750.00 | weapon | - | 
+wom:satsujin | 283250 | 56650.00 | weapon | 18000.00 | wom:satsujin
+wom:solar | 380000 | 2400.00 | weapon | 69000.00 | wom:solar
+wom:stone_staff | 500 | 100.00 | weapon | 2.00 | wom:stone_staff
+wom:tormented_mind | 160000 | 21100.00 | weapon | - | 
+wom:wooden_staff | 500 | 100.00 | weapon | 3.00 | wom:wooden_staff
+farmersdelight:diamond_knife | 2002 | 1001.00 | tool | 1001.00 | farmersdelight:diamond_knife
+farmersdelight:flint_knife | 22 | 11.00 | tool | 11.00 | farmersdelight:flint_knife
+farmersdelight:golden_knife | 602 | 301.00 | tool | 301.00 | farmersdelight:golden_knife
+farmersdelight:iron_knife | 302 | 151.00 | tool | 151.00 | farmersdelight:iron_knife
+farmersdelight:netherite_knife | 42402 | 10600.50 | tool | 21201.00 | farmersdelight:netherite_knife_smithing
+kaleidoscope_cookery:kitchen_shovel | 336 | 167.67 | tool | 167.67 | kaleidoscope_cookery:kitchen_shovel
+minecraft:diamond_pickaxe | 6004 | 1501.00 | tool | 3002.00 | minecraft:diamond_pickaxe
+minecraft:diamond_shovel | 2850 | 501.00 | tool | 1002.00 | minecraft:diamond_shovel
+minecraft:golden_pickaxe | 1804 | 451.00 | tool | 902.00 | minecraft:golden_pickaxe
+minecraft:golden_shovel | 604 | 151.00 | tool | 302.00 | minecraft:golden_shovel
+minecraft:iron_pickaxe | 904 | 226.00 | tool | 452.00 | minecraft:iron_pickaxe
+minecraft:iron_shovel | 650 | 76.00 | tool | 152.00 | minecraft:iron_shovel
+minecraft:netherite_pickaxe | 46100 | 11601.00 | tool | 23050.00 | minecraft:netherite_pickaxe_smithing
+minecraft:netherite_shovel | 42404 | 10601.00 | tool | 21202.00 | minecraft:netherite_shovel_smithing
+minecraft:stone_pickaxe | 7 | 2.50 | tool | 3.50 | quark:tweaks/crafting/utility/tools/stone_pickaxe
+minecraft:stone_shovel | 5 | 1.50 | tool | 2.50 | quark:tweaks/crafting/utility/tools/stone_shovel
+minecraft:wooden_pickaxe | 16 | 4.00 | tool | 8.00 | minecraft:wooden_pickaxe
+minecraft:wooden_shovel | 8 | 2.00 | tool | 4.00 | minecraft:wooden_shovel
+miningmaster:haste_peridot_pickaxe | 25700 | 6425.00 | tool | 12850.00 | miningmaster:forging/haste_peridot_pickaxe
+miningmaster:lucky_citrine_pickaxe | 17700 | 4425.00 | tool | 8850.00 | miningmaster:forging/lucky_citrine_pickaxe
+miningmaster:ultima_pickaxe | 26500 | 6625.00 | tool | 13250.00 | miningmaster:forging/ultima_pickaxe_3
+miningmaster:unbreaking_iolite_pickaxe | 25700 | 6425.00 | tool | 12850.00 | miningmaster:forging/unbreaking_iolite_pickaxe
+mowziesmobs:earthrend_gauntlet | - | 1200.00 | tool | - | 
+mowziesmobs:naga_fang_dagger | - | 325.50 | tool | 651.00 | mowziesmobs:naga_fang_dagger
+mowziesmobs:spear | - | 8.00 | tool | 16.00 | mowziesmobs:spear
+irons_spellbooks:artificer_cane | 1224 | 306.00 | weapon | 612.00 | irons_spellbooks:artificer_cane
+irons_spellbooks:graybeard_staff | 408 | 102.00 | weapon | 204.00 | irons_spellbooks:graybeard_staff
+paladins:acolyte_wand | 10 | 2.50 | weapon | 5.00 | paladins:acolyte_wand
+paladins:diamond_holy_wand | 2600 | 650.00 | weapon | 1300.00 | paladins:diamond_holy_wand
+paladins:holy_wand | 900 | 225.00 | weapon | 450.00 | paladins:holy_wand
+paladins:netherite_holy_wand | 107500 | 10750.00 | weapon | 21500.00 | paladins:netherite_holy_wand_smithing
+wizards:wand_arcane | 612 | 153.00 | weapon | 306.00 | wizards:wand_arcane
+wizards:wand_fire | 640 | 160.00 | weapon | 320.00 | wizards:wand_fire
+wizards:wand_frost | 302 | 75.50 | weapon | 151.00 | wizards:wand_frost
+wizards:wand_netherite_arcane | 102550 | 10253.00 | weapon | 20506.00 | wizards:wand_netherite_arcane_smithing
+wizards:wand_netherite_fire | 102600 | 10260.00 | weapon | 20520.00 | wizards:wand_netherite_fire_smithing
+wizards:wand_netherite_frost | 101750 | 10175.50 | weapon | 20351.00 | wizards:wand_netherite_frost_smithing
+wizards:wand_novice | 102 | 25.50 | weapon | 51.00 | wizards:wand_novice
+spelunkery:andesite_coal_ore | - | 75.00 | mineral | - | 
+spelunkery:andesite_copper_ore | - | 90.00 | mineral | - | 
+spelunkery:andesite_diamond_ore | - | 1000.00 | mineral | - | 
+spelunkery:andesite_emerald_ore | - | 400.00 | mineral | - | 
+spelunkery:andesite_gold_ore | - | 450.00 | mineral | - | 
+spelunkery:andesite_iron_ore | - | 225.00 | mineral | - | 
+spelunkery:andesite_lapis_ore | - | 210.00 | mineral | - | 
+spelunkery:andesite_redstone_ore | - | 140.00 | mineral | - | 
+spelunkery:calcite_redstone_ore | - | 140.00 | mineral | - | 
+spelunkery:diorite_coal_ore | - | 75.00 | mineral | - | 
+spelunkery:diorite_copper_ore | - | 90.00 | mineral | - | 
+spelunkery:diorite_diamond_ore | - | 1000.00 | mineral | - | 
+spelunkery:diorite_emerald_ore | - | 400.00 | mineral | - | 
+spelunkery:diorite_gold_ore | - | 450.00 | mineral | - | 
+spelunkery:diorite_iron_ore | - | 225.00 | mineral | - | 
+spelunkery:diorite_lapis_ore | - | 210.00 | mineral | - | 
+spelunkery:diorite_redstone_ore | - | 140.00 | mineral | - | 
+spelunkery:granite_coal_ore | - | 75.00 | mineral | - | 
+spelunkery:granite_copper_ore | - | 90.00 | mineral | - | 
+spelunkery:granite_diamond_ore | - | 1000.00 | mineral | - | 
+spelunkery:granite_emerald_ore | - | 400.00 | mineral | - | 
+spelunkery:granite_gold_ore | - | 450.00 | mineral | - | 
+spelunkery:granite_iron_ore | - | 225.00 | mineral | - | 
+spelunkery:granite_lapis_ore | - | 210.00 | mineral | - | 
+spelunkery:granite_redstone_ore | - | 140.00 | mineral | - | 
+spelunkery:sandstone_lapis_ore | - | 210.00 | mineral | - | 
+spelunkery:smooth_basalt_diamond_ore | - | 1000.00 | mineral | - | 
+spelunkery:tuff_coal_ore | - | 75.00 | mineral | - | 
+spelunkery:tuff_copper_ore | - | 90.00 | mineral | - | 
+spelunkery:tuff_diamond_ore | - | 1000.00 | mineral | - | 
+spelunkery:tuff_emerald_ore | - | 400.00 | mineral | - | 
+spelunkery:tuff_gold_ore | - | 450.00 | mineral | - | 
+spelunkery:tuff_iron_ore | - | 225.00 | mineral | - | 
+spelunkery:tuff_lapis_ore | - | 210.00 | mineral | - | 
+spelunkery:tuff_redstone_ore | - | 140.00 | mineral | - | 
