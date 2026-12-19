@@ -29,7 +29,14 @@ public final class ItemNoteTips {
 
     public static void receive(JsonObject o) {
         Map<String, List<String[]>> m = new HashMap<>();
+        boolean fish = false;
         for (Map.Entry<String, JsonElement> e : o.entrySet()) {
+            if (e.getKey().equals(com.rtshop.rules.ItemNotes.FISH_KEY)) {
+                // 4.10.10: 물고기 매입가 표 (아이템 쓰임새가 아니다)
+                FishPriceTips.receive(e.getValue().getAsJsonArray());
+                fish = true;
+                continue;
+            }
             List<String[]> lines = new ArrayList<>();
             for (JsonElement le : e.getValue().getAsJsonArray()) {
                 JsonArray a = le.getAsJsonArray();
@@ -40,6 +47,7 @@ public final class ItemNoteTips {
             m.put(e.getKey(), lines);
         }
         notes = m;
+        if (!fish) FishPriceTips.receive(null);
     }
 
     public static int countForTest() {

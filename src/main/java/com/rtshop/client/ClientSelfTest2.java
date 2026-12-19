@@ -6359,6 +6359,44 @@ final class ClientSelfTest2 {
             });
             waitTicks(10);
         });
+        // ------------------------------------------------------------------ 4.10.10 물고기 설명의 「상점 매입가」 (G)
+        // 사용자 12-19 18:45 「starcatcher 물고기의 가격을 에메랄드뿐만 아니라 G로도 표시되도록 해줘.」
+        add(mc -> {
+            String id = FishPriceTips.countForTest() > 0 ? (net.minecraftforge.fml.ModList.get().isLoaded("starcatcher") ? fishOf("starcatcher") : null) : null;
+            if (id == null) id = FishPriceTips.countForTest() > 0 ? "minecraft:cod" : null;
+            net.minecraft.world.item.Item item = id == null ? null : net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(id));
+            if (item == null || item == net.minecraft.world.item.Items.AIR) {
+                check("4.10.10 a fish's tooltip shows what the shop pays for it in G", false, "no fish price table arrived (" + FishPriceTips.countForTest() + ")");
+                return;
+            }
+            ItemStack plain = new ItemStack(item);
+            ItemStack gold = new ItemStack(item, 3);
+            net.minecraft.nbt.CompoundTag info = new net.minecraft.nbt.CompoundTag();
+            info.putFloat("percentile", 50f);
+            info.putString("rarity", "golden");
+            gold.getOrCreateTag().put(com.rtshop.shop.ShopData.FISH_INFO_TAG, info);
+            double uPlain = FishPriceTips.unit(plain), uGold = FishPriceTips.unit(gold);
+            String wantPlain = net.minecraft.network.chat.Component.translatable("rtshop.tip.fish_shop_price", Ui.num(uPlain)).getString();
+            String wantGold = net.minecraft.network.chat.Component.translatable("rtshop.tip.fish_shop_price_stack", Ui.num(uGold), 3, Ui.num(com.rtshop.shop.ShopData.revenue(uGold, 3))).getString();
+            boolean hasPlain = false, hasGold = false, stoneClean = true;
+            for (net.minecraft.network.chat.Component c : plain.getTooltipLines(mc.player, net.minecraft.world.item.TooltipFlag.Default.NORMAL)) if (c.getString().equals(wantPlain)) hasPlain = true;
+            for (net.minecraft.network.chat.Component c : gold.getTooltipLines(mc.player, net.minecraft.world.item.TooltipFlag.Default.NORMAL)) if (c.getString().equals(wantGold)) hasGold = true;
+            for (net.minecraft.network.chat.Component c : new ItemStack(net.minecraft.world.item.Items.STONE).getTooltipLines(mc.player, net.minecraft.world.item.TooltipFlag.Default.NORMAL)) {
+                if (c.getString().contains(" G") && c.getString().startsWith(wantPlain.substring(0, Math.min(4, wantPlain.length())))) stoneClean = false;
+            }
+            check("4.10.10 a fish's tooltip shows what the shop pays for it in G — a plain one, and a stack of three golden ones with the total — and other items do not get the line",
+                    uPlain > 0 && uGold > uPlain && hasPlain && hasGold && stoneClean && FishPriceTips.unit(new ItemStack(net.minecraft.world.item.Items.STONE)) < 0,
+                    id + " · \"" + wantPlain + "\" " + hasPlain + " · \"" + wantGold + "\" " + hasGold + " · table " + FishPriceTips.countForTest());
+        });
+    }
+
+    /** 4.10.10: 물고기 값 표에 있는 그 모드의 물고기 하나 (없으면 null). */
+    private static String fishOf(String mod) {
+        for (net.minecraft.world.item.Item it : net.minecraftforge.registries.ForgeRegistries.ITEMS) {
+            net.minecraft.resources.ResourceLocation rl = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(it);
+            if (rl != null && rl.getNamespace().equals(mod) && FishPriceTips.unit(new ItemStack(it)) > 0) return rl.toString();
+        }
+        return null;
     }
 
     /** Armor Model API · Paladins · Epic Fight 가 모두 있고 그 로브가 등록되어 있는가. */

@@ -85,7 +85,7 @@ public final class ItemPolicy {
          *     structureLikeChest — 주민 · 떠돌이 상인이 파는 것과 건축물에 미리 놓인 물건(액자 · 갑옷 거치대 · 미리 채운 보관함)도 야생 상자와 같은 규칙. 
          *  17 (4.9.8, 사용자 12-13 09:28 「가로 하자」): tradeAllow — 야생 상자 규칙에 걸리지만 해가 없어 주민이 계속 파는 것
          *     (농작물 · 퇴비 · 비료 · 주방 도구 · 레시피 · 장식 재료 · 크루피어 고용 카드). */
-        public static final int VERSION = 19;   // 19 (4.10.7, 사용자 12-18 08:53 「지워줘.」): sweepOldStructures  ·  18 = 4.10.6 noEnchantedSources:   // 18 (4.10.6, 사용자 12-18 00:56 「고대 도시나 항아리 등에서 아직도 인챈트가 적용된 장비들이 스폰돼 … 모든 곳을 막아줘」): noEnchantedSources
+        public static final int VERSION = 20;   // 20 (4.10.10, 사용자 12-19 18:45 「값은 60000, 방법은 2번으로 해줘.」): shopAllowBossItems  ·  19 (4.10.7, 사용자 12-18 08:53 「지워줘.」): sweepOldStructures  ·  18 = 4.10.6 noEnchantedSources:   // 18 (4.10.6, 사용자 12-18 00:56 「고대 도시나 항아리 등에서 아직도 인챈트가 적용된 장비들이 스폰돼 … 모든 곳을 막아줘」): noEnchantedSources
         /** 읽어 온 파일이 예전 판이라 고쳐 썼는가 (다시 저장한다). */
         transient boolean migrated;
         public boolean enabled = true;
@@ -97,6 +97,11 @@ public final class ItemPolicy {
         public final Set<String> bossMods = new LinkedHashSet<>();
         public final Set<String> bossItems = new LinkedHashSet<>();
         public final Set<String> notBossItems = new LinkedHashSet<>();
+        /**
+         * 4.10.10 (사용자 12-19 18:45 「값은 60000, 방법은 2번으로 해줘.」): 보스 아이템이지만 NPC 상점에는 올리는 것 — 보스 아이템 취급 (표시 · 전리품 규칙) 은 그대로 두고
+         * shopBanBossItems 에서만 뺀다. 기본: 네더의 별 (잡화점 60,000 G · 사기만).
+         */
+        public final Set<String> shopAllowBossItems = new LinkedHashSet<>();
         /**
          * 3.94.11 (사용자 12-03 「보스 전용으로」): 보스의 전리품으로 치는 다른 전리품표 — 보스 건물의 보상 상자 등. 여기 든 그 모드의 아이템은 보스 아이템이 되고,
          * '같은 모드의 다른 상자에서도 나오면 보스 전용이 아니다' 규칙에서 이 표는 빠진다. 기본: 조각가의 수도원 상자 (지오맨서 갑옷 · 조각가 지팡이).
@@ -232,6 +237,7 @@ public final class ItemPolicy {
             c.priceFactor.put("wom:*", 5.0);
             c.bossMods.addAll(List.of("cataclysm", "fdbosses", "block_factorys_bosses", "witherreincarnated", "enderdragonplus"));
             c.bossItems.addAll(List.of("minecraft:nether_star", "minecraft:dragon_egg", "minecraft:dragon_head"));
+            c.shopAllowBossItems.add("minecraft:nether_star");
             c.bossLootTables.add("mowziesmobs:chests/monastery_chest");
             c.lootBan.addAll(List.of("spmovesets:*", "artifacts:*", "relics_rpgs:*", "jewelry:*", "simplehats:*",
                     "adorablehamsterpets:*", "crittersandcompanions:*", "rpg_companions_tiny_dragons:*", "fantasymounts:*",
@@ -270,6 +276,7 @@ public final class ItemPolicy {
             help.add("아이템을 어디서 얻는가의 규칙. 적는 법: \"모드:아이템\", \"모드:*\", * 가 낀 무늬(\"irons_spellbooks:*_ink\"). 고친 뒤 /rtshop reload.");
             help.add("shopBan: NPC 상점에 오르지 않는 아이템 (플레이어 상점은 제한 없음). shopBanBossItems: 보스와 얽힌 아이템도 팔지 않음. shopBanGuns + gunWords: 이름에 이 낱말이 든 무기(총)는 팔지 않음.");
             help.add("priceFactor: 이 묶음의 상점가에 곱하는 수 (예: \"wom:*\": 5).");
+            help.add("shopAllowBossItems (4.10.10): 보스 아이템이지만 NPC 상점에는 올리는 것 (기본: 네더의 별). 보스 아이템 취급은 그대로이고 shopBanBossItems 에서만 빠진다. 값은 상점 파일에 적고, 그것으로 만드는 물건의 원가는 상점가가 아니라 pricing.json 의 ingredientValues 값으로 셈한다 (보스를 잡아 만든 물건을 팔아 버는 돈이 부풀지 않게).");
             help.add("보스 아이템 = bossMods 의 모든 아이템 + bossItems + 보스가 떨어뜨리는 그 모드의 아이템(sampleBossDrops) + 그것으로만 만드는 물건. notBossItems 는 뺀다.");
             help.add("bossLootTables = 보스의 전리품으로 치는 다른 표(보스 건물의 보상 상자 — 예: mowziesmobs:chests/monastery_chest). 그 모드의 아이템은 보스 아이템, '다른 상자에서도 나오면 보스 전용 아님' 규칙에서 빠짐.");
             help.add("lootBan: 상자·몹·낚시 전리품에서 빠지는 아이템. lootAllow: 그래도 나오는 것 (잉크). mobDrops: 몬스터를 잡으면 따로 굴리는 드랍(확률 0~1), 보스는 bossDropFactor 배.");
@@ -315,6 +322,7 @@ public final class ItemPolicy {
             o.add("bossMods", arr(bossMods));
             o.add("bossItems", arr(bossItems));
             o.add("notBossItems", arr(notBossItems));
+            o.add("shopAllowBossItems", arr(shopAllowBossItems));
             o.add("bossLootTables", arr(bossLootTables));
             o.addProperty("sampleBossDrops", sampleBossDrops);
             o.add("lootBan", arr(lootBan));
@@ -382,6 +390,7 @@ public final class ItemPolicy {
             strings(o, "bossMods", c.bossMods, d.bossMods);
             strings(o, "bossItems", c.bossItems, d.bossItems);
             strings(o, "notBossItems", c.notBossItems, d.notBossItems);
+            strings(o, "shopAllowBossItems", c.shopAllowBossItems, d.shopAllowBossItems);
             strings(o, "bossLootTables", c.bossLootTables, d.bossLootTables);
             c.sampleBossDrops = bool(o, "sampleBossDrops", true);
             strings(o, "lootBan", c.lootBan, d.lootBan);
@@ -430,6 +439,7 @@ public final class ItemPolicy {
             c.gearRaiseHighFrom = (int) num(o, "gearRaiseHighFrom", d.gearRaiseHighFrom);
             c.gearRaiseStrongDps = num(o, "gearRaiseStrongDps", d.gearRaiseStrongDps);
             int v = v0(o);
+            if (v < 20) c.migrated = true;   // 4.10.10: 보스 아이템이지만 상점에 올리는 것의 목록(shopAllowBossItems)을 파일에 적는다
             if (v < 19) c.migrated = true;   // 4.10.7: 이미 있던 땅의 건축물 정리 칸(sweepOldStructures)을 파일에 적는다
             if (v < 18) c.migrated = true;   // 4.10.6: 남은 인챈트 길 막기의 새 칸(noEnchantedSources)을 파일에 적는다
             if (v < 17) c.migrated = true;   // 4.9.8: 계속 파는 것의 목록(tradeAllow)을 파일에 적는다
@@ -587,7 +597,7 @@ public final class ItemPolicy {
     /** 한 번 읽은 규칙과 거기서 셈한 것. 바꿀 때는 통째로 갈아 끼운다 (전리품은 다른 스레드에서도 묻는다). */
     private static final class State {
         final Config c;
-        final Pat shopBan, bossItems, notBoss, lootBan, lootAllow, recipeBan, keep, blockDropBan, gachaBan, tradeBan, tradeAllow, chestBan, gatherBan, fishingKeep;
+        final Pat shopBan, bossItems, notBoss, shopAllowBoss, lootBan, lootAllow, recipeBan, keep, blockDropBan, gachaBan, tradeBan, tradeAllow, chestBan, gatherBan, fishingKeep;
         /** tradeBan 의 "모드:*" 에서 뽑은 "모드:" 와 ".모드." (번역 키) — NBT 글에 들어 있으면 그 모드의 물건으로 본다. */
         final List<String> tradeBanTags = new ArrayList<>();
         final List<Map.Entry<Pat, Double>> factors = new ArrayList<>();
@@ -603,6 +613,7 @@ public final class ItemPolicy {
             shopBan = new Pat(c.shopBan);
             bossItems = new Pat(c.bossItems);
             notBoss = new Pat(c.notBossItems);
+            shopAllowBoss = new Pat(c.shopAllowBossItems);
             lootBan = new Pat(c.lootBan);
             lootAllow = new Pat(c.lootAllow);
             blockDropBan = new Pat(c.blockDropBan);
@@ -778,6 +789,13 @@ public final class ItemPolicy {
         return st().boss.contains(item);
     }
 
+    /** 4.10.10: 보스 아이템이지만 NPC 상점에는 올리는 것인가 (item_policy.json 의 shopAllowBossItems). */
+    public static boolean shopAllowedBoss(String itemId) {
+        ResourceLocation rl = itemId == null ? null : ResourceLocation.tryParse(itemId);
+        State s = st();
+        return rl != null && s.c.enabled && s.shopAllowBoss.hit(rl);
+    }
+
     /** 상점·뽑기에 올라 있어 조합법이 막힌 장비인가 (아이템 쓰임새 설명에 쓴다). */
     public static boolean shopOnly(Item item) {
         State s = st();
@@ -805,7 +823,7 @@ public final class ItemPolicy {
         if (s.shopBan.hit(id)) return true;
         if (ours(id)) return false;
         if (s.c.shopBanGearMods.contains(id.getNamespace()) && gear(item)) return true;   // 3.84: Aquamirae 의 장비
-        if (s.c.shopBanBossItems && s.boss.contains(item)) return true;
+        if (s.c.shopBanBossItems && s.boss.contains(item) && !s.shopAllowBoss.hit(id)) return true;   // 4.10.10: 상점에 올리기로 한 보스 아이템 (네더의 별) 은 뺀다
         return s.c.shopBanGuns && gun(item);
     }
 

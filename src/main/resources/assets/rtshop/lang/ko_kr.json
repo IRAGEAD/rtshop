@@ -3163,5 +3163,8 @@
   "rtshop.recap.short.c3": "3장",
   "rtshop.recap.short.c4": "4장",
   "rtshop.recap.short.c5": "종장",
-  "rtshop.arrow.shop_from_mid": "장비 상인: 1장 중반부터 판매 (만들기는 언제나)"
+  "rtshop.arrow.shop_from_mid": "장비 상인: 1장 중반부터 판매 (만들기는 언제나)",
+  "rtshop.tip.fish_shop_price": "상점 매입가: %s G",
+  "rtshop.tip.fish_shop_price_stack": "상점 매입가: 1개 %s G · %s개 %s G",
+  "rtshop.note.boss_listed": "보스 전리품 · 상점에서 살 수 있음"
 }

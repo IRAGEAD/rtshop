@@ -1,0 +1,21 @@
+{
+ "_설명": [
+  "4.10.10 (사용자 12-19 18:45 「값은 60000, 방법은 2번으로 해줘.」): 잡화점의 「재료」 에 덧붙이는 보스 재료. 이미 있는 품목은 건너뜁니다.",
+  "네더의 별은 보스 아이템이지만 item_policy.json 의 shopAllowBossItems 에 적혀 있어 상점에 오릅니다. 사 주지는 않습니다 (sell false) — 위더 사냥이 돈벌이가 되지 않게."
+ ],
+ "categories": [
+  {
+   "id": "material",
+   "name": "재료",
+   "icon": "minecraft:string"
+  }
+ ],
+ "items": [
+  {
+   "item": "minecraft:nether_star",
+   "price": 60000,
+   "category": "material",
+   "sell": false
+  }
+ ]
+}

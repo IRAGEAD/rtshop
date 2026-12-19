@@ -276,7 +276,8 @@ public final class ShopLoader {
             "food+food_bnc@2",   // 3.94.13 (아래 줄 설명)
             "blacksmith+blacksmith_arrows@1",   // 4.0.0 (사용자 12-08 메모 46): 장비 상인의 효과 화살 열 가지 · 물약 화살 다섯 가지 (사 주지 않음, 장으로 잠금은 StoryGates)
             "blacksmith+blacksmith_arrows@2",   // 4.4.0 (사용자 12-09): 도탄 25 · 산탄 50 · 지뢰 55 · 로켓 추진 80 G (이미 있는 화살은 그대로)
-            "blacksmith+blacksmith_special@1"};   // 4.9.6 (사용자 12-12 20:33): 고유 스킬 · 능력이 있는 모드 장비의 사는 값 ("exact") · 개발용 시험 아이템 빼기 (exclude)
+            "blacksmith+blacksmith_special@1",
+            "general+general_boss@1"};   // 4.10.10 (사용자 12-19 18:45 「값은 60000, 방법은 2번으로 해줘.」): 잡화점 「재료」 에 네더의 별 60,000 G (사기만)   // 4.9.6 (사용자 12-12 20:33): 고유 스킬 · 능력이 있는 모드 장비의 사는 값 ("exact") · 개발용 시험 아이템 빼기 (exclude)
     // 3.94.13 (BC-2, 사용자 12-04 11:36 "brewin' and chewin' 모드의 음식들이 상인들에게서 구매와 판매가 모두 막혀"): 술통에서 익히는 음식 · 퐁뒤 냄비 · 그 밖의 B&C 음식
 
     /** 한 번만 하는 상점 파일 고치기 (3.74.0 부터): 이름 → 할 일. 기록(added_shops.txt)에 이름이 없을 때 한 번. */
@@ -1429,6 +1430,16 @@ public final class ShopLoader {
         return null;
     }
 
+    /**
+     * 4.10.10 (사용자 12-19 18:45 「값은 60000, 방법은 2번으로 해줘.」): 상점에 올린 보스 아이템 (item_policy.json 의 shopAllowBossItems — 네더의 별) 으로 만드는 물건의
+     * 원가에 쓸 값. 상점가 (60,000) 가 아니라 pricing.json 의 ingredientValues (20,000). 그런 아이템이 아니거나 값이 없으면 null (평소대로 상점가).
+     */
+    public static Double bossCostValue(String id, boolean buyableSomewhere, PricingConfig pc) {
+        if (!buyableSomewhere || pc == null || !com.rtshop.rules.ItemPolicy.shopAllowedBoss(id)) return null;
+        Double v = pc.ingredientValues.get(id);
+        return v != null && v > 0 ? v : null;
+    }
+
     private static void applyRecipePricing(RecipeScan.Scan scan, PricingConfig pc, Loaded out) {
         Map<String, Price> prices = out.prices;
         applySameAsAndFailed(prices, pc);   // 3.94.13 (CK-7 ②): 애벌레 = 상추 · 실패한 요리 1 G (조합법 값 셈 전에 — 그것으로 만드는 요리의 원가도 따라옴)
@@ -1446,7 +1457,12 @@ public final class ShopLoader {
             if (p.dynamicFood && craftable.contains(id)) {
                 continue; // 레시피 원가로 값이 정해질 품목: 상점 파일의 임시 가격을 기준표에 넣지 않는다
             }
-            if (p.buyableSomewhere) {
+            Double bossValue = bossCostValue(id, p.buyableSomewhere, pc);
+            if (bossValue != null) {
+                // 4.10.10: 상점에 올린 보스 아이템 (네더의 별 60,000 G) 은 그것으로 만드는 물건의 원가를 상점가가 아니라 재료 값 (20,000) 으로 셈한다 —
+                // 상점가로 셈하면 신호기 같은 물건의 값 · 매입가가 세 배가 되어, 위더를 잡아 만든 물건을 파는 돈이 부푼다.
+                hints.put(id, bossValue);
+            } else if (p.buyableSomewhere) {
                 base.merge(id, (double) p.price, Math::min);
             } else if (isPlain(p.stack)) {
                 // 상점에서 살 수 없는 재료의 값: 매입가를 직접 정한 품목은 그 매입가(직접 길러서 쓰는 재료의 기회비용)

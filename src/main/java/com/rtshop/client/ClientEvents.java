@@ -493,6 +493,10 @@ public final class ClientEvents {
             ItemNoteTips.onTooltip(event);
         } catch (Throwable ignored) {
         }
+        try {
+            FishPriceTips.onTooltip(event);   // 4.10.10: 물고기의 상점 매입가 (G)
+        } catch (Throwable ignored) {
+        }
     }
 
     /** 주문 물건의 설명 줄 (지팡이 · 주문서 · 두루마리): 지팡이의 위력 규칙과 지금 직업으로 쓰면 어떤지. 넣은 줄 수를 돌려준다. */

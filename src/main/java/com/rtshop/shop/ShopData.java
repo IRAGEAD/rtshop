@@ -210,16 +210,24 @@ public final class ShopData {
         if (star > 0) {
             return starMult[Math.min(2, star - 1)];
         }
-        CompoundTag tag = s.getTag();
-        if (tag != null && tag.contains(FISH_INFO_TAG, 10)) {
-            CompoundTag info = tag.getCompound(FISH_INFO_TAG);
-            if ("golden".equals(info.getString("rarity"))) {
-                return fishGolden;
-            }
-            double p = Math.max(0, Math.min(100, info.getFloat("percentile")));
-            return fishBase * (1.0 + fishBonus * (50.0 - p) / 50.0); // 백분위 0 = 가장 무거움
-        }
+        double q = fishQuality(s, fishBase, fishBonus, fishGolden);
+        if (q >= 0) return q;
         return e.fish ? fishNoInfo : 1.0;
+    }
+
+    /**
+     * 직접 낚은 물고기 (Starcatcher 의 무게 정보가 있는 것) 의 품질 배율: 황금이면 golden, 아니면 base × (1 ± bonus) — 백분위 0 이 가장 무겁다. 정보가 없으면 -1.
+     * 4.10.10: 아이템 설명의 「상점 매입가」 줄 (client/FishPriceTips) 도 같은 셈을 쓴다.
+     */
+    public static double fishQuality(ItemStack s, double base, double bonus, double golden) {
+        CompoundTag tag = s == null ? null : s.getTag();
+        if (tag == null || !tag.contains(FISH_INFO_TAG, 10)) return -1;
+        CompoundTag info = tag.getCompound(FISH_INFO_TAG);
+        if ("golden".equals(info.getString("rarity"))) {
+            return golden;
+        }
+        double p = Math.max(0, Math.min(100, info.getFloat("percentile")));
+        return base * (1.0 + bonus * (50.0 - p) / 50.0); // 백분위 0 = 가장 무거움
     }
 
     /** Kaleidoscope Cookery 가 자유 조리법으로 만든 요리에 붙이는 품질 꼬리표 (정수: 0 최상급 · 1 우수 · 2 보통 · 3 미흡). */

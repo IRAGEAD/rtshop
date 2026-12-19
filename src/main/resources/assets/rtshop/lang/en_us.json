@@ -3163,5 +3163,8 @@
   "rtshop.recap.short.c3": "Chapter 3",
   "rtshop.recap.short.c4": "Chapter 4",
   "rtshop.recap.short.c5": "Finale",
-  "rtshop.arrow.shop_from_mid": "Blacksmith: sold from mid Chapter 1 (crafting any time)"
+  "rtshop.arrow.shop_from_mid": "Blacksmith: sold from mid Chapter 1 (crafting any time)",
+  "rtshop.tip.fish_shop_price": "Shop buys for: %s G",
+  "rtshop.tip.fish_shop_price_stack": "Shop buys for: %s G each · %s for %s G",
+  "rtshop.note.boss_listed": "Boss loot · sold in a shop"
 }

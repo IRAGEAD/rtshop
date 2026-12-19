@@ -223,6 +223,15 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 - **늘 지킬 규칙 (12-09 00:52 사용자)**: 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」 — 새 능력 · 화살 · 성장은 장마다의 보스 · 몹과 견주어 보고 넣는다
   (견주기: docs/balance_growth_1209.md). 수치를 바꾸는 것은 여전히 사용자가 고른 뒤에만.
+- **(12-19 저녁) 4.10.10 (가지 v5-next118) — 사용자 18:45 「값은 60000, 방법은 2번으로 해줘. 그리고 starcatcher 물고기의 가격을 에메랄드뿐만 아니라 G로도 표시되도록 해줘.」**:
+  ① 네더의 별: ItemPolicy.Config.shopAllowBossItems (기본 ["minecraft:nether_star"], VERSION 20, 옛 파일에는 칸을 적어 넣음) — shopBanned 의 보스 아이템 줄에서만 빠진다 (bossItem 은 그대로 true).
+  상점 품목은 조각 파일 rtshop_defaults/general_boss.json 을 APPENDED "general+general_boss@1" 로 서버의 general.json 에 한 번 덧붙임 (60,000 G · sell false · 구분 material).
+  원가: ShopLoader.bossCostValue — 상점에 올린 보스 아이템은 그것으로 만드는 물건의 원가를 상점가가 아니라 pricing.json 의 ingredientValues (20,000) 로 셈 (applyRecipePricing 에서 base 가 아니라 hints 에 넣음).
+  상점가로 셈하면 신호기 등의 값 · 매입가가 세 배가 되어 위더 사냥 수입이 부푼다. 쓰임새 줄: rtshop.note.boss_listed. **사용자가 직접 넣은 드래곤의 숨결 1,500 G 는 보스 아이템이 아니라 이 규칙과 무관** (상점가로 원가를 셈).
+  ② 물고기의 G 값: Selling Bin (selling_bin 2.0) 이 RenderTooltipEvent.GatherComponents 로 이름 아래에 에메랄드 값 (CurrencyTooltip) 을 그린다. RT Shop 은 rules/ItemNotes 의 꾸러미 (StoryPacket.ITEM_NOTES) 에
+  "#fishprice" 표 (첫 줄 배율, 그 뒤 [아이템, 기본 매입가] — fish: true 이고 사 주는 품목) 를 함께 싣고, client/FishPriceTips 가 ItemTooltipEvent 에서 「상점 매입가」 줄을 넣는다 (ShopData.fishQuality 로 상점과 같은 셈, ShopScreen 안에서는 생략).
+  Test4110 (서버) · 화면 점검 「4.10.10 a fish's tooltip…」.
+  참고 (12-19 조사): Starcatcher 5.x 의 「오늘의 물고기」 는 황금 한 번 제한의 예외 (물릴 비중 ×5 · 황금 10%) — 사용자에게 알렸고 답을 기다리는 중 (값은 손대지 않음).
 - **(12-19 아침) 시험 목록 갱신 (가지 v5-next117, 코드 변경 없음 — jar 는 4.10.9 그대로)**: 사용자가 Starcatcher 를 5.4 로 올림 (CurseForge 화면 사진 08:56).
   pack_files.json 을 그때의 minecraftinstance.json 에 맞춤 — Starcatcher 9204510 → 10349601 (5.4), Diorama 10400156 → 10414451 (사용자가 0.15.1 을 깔았음) — 그리고 새로 뜬 업데이트 4개를 넣음:
   MezzConfig 0.7.5 (10413286) · Show the Lyrics 2.2.3 (10424179) · Hands-On Delight 1.9.1 (10422266) · Diegesis 1.0.0-beta.28 (10421989). integration.py 의 PIN 을 비움 (통합 시험도 Starcatcher 최신).

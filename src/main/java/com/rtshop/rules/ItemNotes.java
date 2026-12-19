@@ -123,8 +123,50 @@ public final class ItemNotes {
             }
             o.add(e.getKey(), lines);
         }
+        try {
+            JsonArray fish = fishPrices();
+            if (fish.size() > 1) o.add(FISH_KEY, fish);
+        } catch (Throwable t) {
+            RtShop.LOGGER.warn("[rtshop] 물고기 매입가 표를 만들지 못했습니다: {}", t.toString());
+        }
         payload = o.toString();
         if (server != null) for (ServerPlayer p : server.getPlayerList().getPlayers()) send(p);
+    }
+
+    /** 4.10.10: 쓰임새 꾸러미에 함께 싣는 물고기 매입가 표의 열쇠 (아이템 ID 가 될 수 없는 이름). */
+    public static final String FISH_KEY = "#fishprice";
+
+    /**
+     * 4.10.10 (사용자 12-19 18:45 「starcatcher 물고기의 가격을 에메랄드뿐만 아니라 G로도 표시되도록 해줘.」): 상점이 사 주는 물고기 (fish: true 인 품목) 의 기본 매입가와
+     * 무게 · 황금 배율. 첫 줄 = ["@", 기본 배율, 무게 폭, 황금 배율, 정보 없음 배율], 그 뒤 = [아이템 ID, 1개당 기본 매입가]. 클라이언트가 아이템 설명에 「상점 매입가」 를 적는다.
+     */
+    public static JsonArray fishPrices() {
+        JsonArray rows = new JsonArray();
+        Map<String, Double> units = new LinkedHashMap<>();
+        ShopData from = null;
+        for (ShopData d : ShopServer.shops().values()) {
+            for (ShopData.Entry e : d.entries) {
+                if (!e.fish || !e.sellable || e.sellUnit <= 0 || e.stack.hasTag()) continue;
+                String item = id(e.stack.getItem());
+                if (item.isEmpty()) continue;
+                units.merge(item, e.sellUnit, Math::max);
+                if (from == null) from = d;
+            }
+        }
+        JsonArray head = new JsonArray();
+        head.add("@");
+        head.add(String.valueOf(from == null ? 1.0 : from.fishBase));
+        head.add(String.valueOf(from == null ? 0.0 : from.fishBonus));
+        head.add(String.valueOf(from == null ? 1.0 : from.fishGolden));
+        head.add(String.valueOf(from == null ? 1.0 : from.fishNoInfo));
+        rows.add(head);
+        units.forEach((k, v) -> {
+            JsonArray a = new JsonArray();
+            a.add(k);
+            a.add(String.valueOf(v));
+            rows.add(a);
+        });
+        return rows;
     }
 
     private static void auto(Map<String, List<String[]>> out) {
@@ -181,7 +223,7 @@ public final class ItemNotes {
         for (Item item : ForgeRegistries.ITEMS) {
             String iid = id(item);
             if (iid.isEmpty()) continue;
-            if (ItemPolicy.bossItem(item)) add(out, iid, "rtshop.note.boss");
+            if (ItemPolicy.bossItem(item)) add(out, iid, ItemPolicy.shopAllowedBoss(iid) ? "rtshop.note.boss_listed" : "rtshop.note.boss");   // 4.10.10: 상점에 올린 보스 아이템
             else if (ItemPolicy.shopOnly(item)) add(out, iid, "rtshop.note.no_recipe");
         }
     }
