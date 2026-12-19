@@ -748,6 +748,7 @@ public final class ShopLoader {
 
         versionCounter++;
         PricingConfig pc = PricingConfig.get();
+        ShopData.fishDay = Math.max(1.0, pc.fishOfTheDayMultiplier);   // 4.10.10: 오늘의 물고기 배율 (ShopData.fishDayFactor)
         Map<String, Price> prices = out.prices;
 
         // 레시피를 먼저 모은다: "이 조리법으로 만들어지는 아이템" 규칙과 원가 계산에 쓴다

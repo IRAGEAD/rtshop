@@ -27,9 +27,11 @@ final class Test4110 {
         SelfTest.section("4.10.10 (12-19: the nether star is sold in the general shop for 60,000 G while staying a boss item; fish show the shop's price in G)");
         Test389.step("4.10.10 nether star", () -> netherStar(server));
         Test389.step("4.10.10 fish prices", () -> fishPrices(server));
+        Test389.step("4.10.10 fish of the day", () -> fishOfTheDay(server));
     }
 
     private static void netherStar(MinecraftServer server) {
+        ItemPolicy.prepare(server);   // 앞의 점검들이 설정을 바꿔 가며 셈해 둔 보스 아이템 묶음을 지금 설정으로 다시 셈한다
         ItemPolicy.Config c = ItemPolicy.get();
         boolean listed = c.shopAllowBossItems.contains("minecraft:nether_star");
         boolean boss = ItemPolicy.bossItem(Items.NETHER_STAR);
@@ -72,6 +74,62 @@ final class Test4110 {
                 sold && bossListed && !bossPlain && eggPlain, "sold_by " + sold + " · boss_listed " + bossListed + " · boss " + bossPlain + " · egg " + eggPlain);
     }
 
+    /** 사용자 12-19 19:00 「starcatcher의 오늘의 물고기 시스템을 상점가에도 적용해줘.」 · 고른 「2배」 */
+    private static void fishOfTheDay(MinecraftServer server) {
+        PricingConfig pc = PricingConfig.get();
+        ShopData fisher = null;
+        ShopData.Entry cod = null, salmon = null;
+        for (ShopData d : ShopServer.shops().values()) {
+            for (ShopData.Entry e : d.entries) {
+                if (!e.fish || !e.sellable || e.stack.hasTag()) continue;
+                if (e.stack.is(Items.COD)) {
+                    fisher = d;
+                    cod = e;
+                }
+                if (e.stack.is(Items.SALMON)) salmon = e;
+            }
+        }
+        boolean starcatcher = net.minecraftforge.fml.ModList.get().isLoaded("starcatcher");
+        boolean available = com.rtshop.compat.FishDay.available();
+        SelfTest.check("4.10.10 the fish-of-the-day multiplier is a pricing setting (2x by default) and RT Shop can ask Starcatcher 5 which fish it is (without Starcatcher it is simply never the day's fish)",
+                PricingConfig.FILE_VERSION >= 13 && pc.fishOfTheDayMultiplier == 2.0 && ShopData.fishDay == 2.0 && (!starcatcher || available)
+                        && !com.rtshop.compat.FishDay.is(new ItemStack(Items.STONE)),
+                "setting " + pc.fishOfTheDayMultiplier + " · in use " + ShopData.fishDay + " · starcatcher " + starcatcher + " · available " + available
+                        + " · today " + com.rtshop.compat.FishDay.key());
+        if (cod == null || salmon == null || fisher == null) {
+            SelfTest.check("4.10.10 a caught fish of the day sells for twice the price", false, "no cod / salmon in a fish shop");
+            return;
+        }
+        ItemStack caught = new ItemStack(Items.COD);
+        CompoundTag info = new CompoundTag();
+        info.putFloat("percentile", 50f);
+        info.putString("rarity", "common");
+        caught.getOrCreateTag().put(ShopData.FISH_INFO_TAG, info);
+        ItemStack bought = new ItemStack(Items.COD);
+        ItemStack other = new ItemStack(Items.SALMON);
+        other.getOrCreateTag().put(ShopData.FISH_INFO_TAG, info.copy());
+        double before = fisher.sellUnitFor(cod, caught), beforeBought = fisher.sellUnitFor(cod, bought), beforeOther = fisher.sellUnitFor(salmon, other);
+        double day, dayBought, dayOther, off;
+        double keep = ShopData.fishDay;
+        try {
+            com.rtshop.compat.FishDay.forTest = new net.minecraft.resources.ResourceLocation("minecraft", "cod");
+            day = fisher.sellUnitFor(cod, caught);
+            dayBought = fisher.sellUnitFor(cod, bought);
+            dayOther = fisher.sellUnitFor(salmon, other);
+            ShopData.fishDay = 1.0;
+            off = fisher.sellUnitFor(cod, caught);
+        } finally {
+            ShopData.fishDay = keep;
+            com.rtshop.compat.FishDay.forTest = null;
+        }
+        SelfTest.check("4.10.10 a caught fish that is the fish of the day sells for twice its price; the same fish bought from a shop (no catch info) and other fish do not, "
+                        + "and with the multiplier at 1 nothing changes",
+                Math.abs(day - before * 2.0) < 1.0e-6 && Math.abs(dayBought - beforeBought) < 1.0e-9 && Math.abs(dayOther - beforeOther) < 1.0e-9 && Math.abs(off - before) < 1.0e-9
+                        && dayBought < cod.price,
+                "caught " + before + " -> " + day + " · bought " + beforeBought + " -> " + dayBought + " (shop sells at " + cod.price + ") · salmon " + beforeOther + " -> " + dayOther
+                        + " · off " + off);
+    }
+
     private static void fishPrices(MinecraftServer server) {
         JsonArray rows = ItemNotes.fishPrices();
         ShopData fisher = null;
@@ -90,7 +148,8 @@ final class Test4110 {
             JsonArray a = le.getAsJsonArray();
             if (a.size() >= 2 && a.get(0).getAsString().equals("minecraft:cod")) sent = Double.parseDouble(a.get(1).getAsString());
         }
-        boolean headOk = fisher != null && rows.size() > 1 && rows.get(0).getAsJsonArray().size() == 5
+        boolean headOk = fisher != null && rows.size() > 1 && rows.get(0).getAsJsonArray().size() == 6
+                && Double.parseDouble(rows.get(0).getAsJsonArray().get(5).getAsString()) == ShopData.fishDay
                 && Double.parseDouble(rows.get(0).getAsJsonArray().get(1).getAsString()) == fisher.fishBase
                 && Double.parseDouble(rows.get(0).getAsJsonArray().get(3).getAsString()) == fisher.fishGolden;
         SelfTest.check("4.10.10 the server sends the fish price table with the item notes: the weight and golden multipliers and each fish's base sell price (raw cod as the sample)",

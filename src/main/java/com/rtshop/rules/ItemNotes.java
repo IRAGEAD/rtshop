@@ -138,7 +138,7 @@ public final class ItemNotes {
 
     /**
      * 4.10.10 (사용자 12-19 18:45 「starcatcher 물고기의 가격을 에메랄드뿐만 아니라 G로도 표시되도록 해줘.」): 상점이 사 주는 물고기 (fish: true 인 품목) 의 기본 매입가와
-     * 무게 · 황금 배율. 첫 줄 = ["@", 기본 배율, 무게 폭, 황금 배율, 정보 없음 배율], 그 뒤 = [아이템 ID, 1개당 기본 매입가]. 클라이언트가 아이템 설명에 「상점 매입가」 를 적는다.
+     * 무게 · 황금 배율. 첫 줄 = ["@", 기본 배율, 무게 폭, 황금 배율, 정보 없음 배율, 오늘의 물고기 배율], 그 뒤 = [아이템 ID, 1개당 기본 매입가]. 클라이언트가 아이템 설명에 「상점 매입가」 를 적는다.
      */
     public static JsonArray fishPrices() {
         JsonArray rows = new JsonArray();
@@ -159,6 +159,7 @@ public final class ItemNotes {
         head.add(String.valueOf(from == null ? 0.0 : from.fishBonus));
         head.add(String.valueOf(from == null ? 1.0 : from.fishGolden));
         head.add(String.valueOf(from == null ? 1.0 : from.fishNoInfo));
+        head.add(String.valueOf(ShopData.fishDay));   // 오늘의 물고기 배율
         rows.add(head);
         units.forEach((k, v) -> {
             JsonArray a = new JsonArray();

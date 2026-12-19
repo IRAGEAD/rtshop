@@ -44,6 +44,8 @@ public final class FishPriceTips {
                             golden = Double.parseDouble(a.get(3).getAsString());
                             noInfo = Double.parseDouble(a.get(4).getAsString());
                         }
+                        // 오늘의 물고기 배율 (상점 화면의 셈도 이 값을 쓴다)
+                        if (a.size() >= 6) ShopData.fishDay = Double.parseDouble(a.get(5).getAsString());
                     } else {
                         m.put(key, Double.parseDouble(a.get(1).getAsString()));
                     }
@@ -72,7 +74,7 @@ public final class FishPriceTips {
         Double u = rl == null ? null : units.get(rl.toString());
         if (u == null) return -1;
         double q = ShopData.fishQuality(stack, base, bonus, golden);
-        return u * (q >= 0 ? q : noInfo);
+        return u * (q >= 0 ? q * ShopData.fishDayFactor(stack) : noInfo);
     }
 
     public static void onTooltip(ItemTooltipEvent event) {
@@ -87,5 +89,7 @@ public final class FishPriceTips {
                 ? Component.translatable("rtshop.tip.fish_shop_price_stack", Ui.num(u), n, Ui.num(ShopData.revenue(u, n)))
                 : Component.translatable("rtshop.tip.fish_shop_price", Ui.num(u));
         tips.add(at, line.copy().withStyle(ChatFormatting.GOLD));
+        double day = ShopData.fishDayFactor(stack);
+        if (day > 1.0) tips.add(at + 1, Component.translatable("rtshop.tip.fish_day", Ui.num(day)).withStyle(ChatFormatting.YELLOW));
     }
 }

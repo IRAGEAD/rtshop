@@ -3166,5 +3166,6 @@
   "rtshop.arrow.shop_from_mid": "Blacksmith: sold from mid Chapter 1 (crafting any time)",
   "rtshop.tip.fish_shop_price": "Shop buys for: %s G",
   "rtshop.tip.fish_shop_price_stack": "Shop buys for: %s G each · %s for %s G",
-  "rtshop.note.boss_listed": "Boss loot · sold in a shop"
+  "rtshop.note.boss_listed": "Boss loot · sold in a shop",
+  "rtshop.tip.fish_day": "Fish of the day: sells for ×%s"
 }

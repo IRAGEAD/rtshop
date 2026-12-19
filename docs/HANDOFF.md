@@ -231,6 +231,11 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
   ② 물고기의 G 값: Selling Bin (selling_bin 2.0) 이 RenderTooltipEvent.GatherComponents 로 이름 아래에 에메랄드 값 (CurrencyTooltip) 을 그린다. RT Shop 은 rules/ItemNotes 의 꾸러미 (StoryPacket.ITEM_NOTES) 에
   "#fishprice" 표 (첫 줄 배율, 그 뒤 [아이템, 기본 매입가] — fish: true 이고 사 주는 품목) 를 함께 싣고, client/FishPriceTips 가 ItemTooltipEvent 에서 「상점 매입가」 줄을 넣는다 (ShopData.fishQuality 로 상점과 같은 셈, ShopScreen 안에서는 생략).
   Test4110 (서버) · 화면 점검 「4.10.10 a fish's tooltip…」.
+  ③ (사용자 19:00 「starcatcher의 오늘의 물고기 시스템을 상점가에도 적용해줘. 비슷한 형식의 빠진 부분이 있으면 알려줘.」 · 고른 「2배」): PricingConfig.fishOfTheDayMultiplier = 2.0 (FILE_VERSION 13, 파일에 적어 넣음),
+  compat/FishDay (리플렉션: com.wdiscute.starcatcher.fish.FishOfTheDay.is(null, stack) — level null 이면 클라이언트는 받은 값 · 서버는 돌고 있는 서버 값, 5.x 에만 있음), ShopData.fishDay (static) · fishDayFactor:
+  **무게 정보가 있는 (직접 낚은) 것에만** 곱한다 — 상점에서 산 물고기에 곱하면 사서 되파는 돈벌이 (판매가 P · 매입 0.5P × 2 = P). 배율은 물고기 값 표의 첫 줄 6번째 칸으로 클라이언트에 감.
+  Starcatcher 의 Selling Bin 셈 (sellingbin/FishProcessor, 데이터: 황금 ×10 · 위쪽 절반 크기 보너스 최대 ×2 · 오늘의 물고기 ×10 · Quality Food 등급) 과 견줌 — RT Shop: 황금 = 가격표 3배 (보통의 3.53배) · 무게 ±25% (아래쪽 절반은 깎임) · 오늘의 물고기 ×2.
+  물고기에 잡은 날짜가 없어 쌓아 두었다 파는 것은 못 막는다 (사용자에게 알림).
   참고 (12-19 조사): Starcatcher 5.x 의 「오늘의 물고기」 는 황금 한 번 제한의 예외 (물릴 비중 ×5 · 황금 10%) — 사용자에게 알렸고 답을 기다리는 중 (값은 손대지 않음).
 - **(12-19 아침) 시험 목록 갱신 (가지 v5-next117, 코드 변경 없음 — jar 는 4.10.9 그대로)**: 사용자가 Starcatcher 를 5.4 로 올림 (CurseForge 화면 사진 08:56).
   pack_files.json 을 그때의 minecraftinstance.json 에 맞춤 — Starcatcher 9204510 → 10349601 (5.4), Diorama 10400156 → 10414451 (사용자가 0.15.1 을 깔았음) — 그리고 새로 뜬 업데이트 4개를 넣음:

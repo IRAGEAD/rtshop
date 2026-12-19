@@ -211,8 +211,23 @@ public final class ShopData {
             return starMult[Math.min(2, star - 1)];
         }
         double q = fishQuality(s, fishBase, fishBonus, fishGolden);
-        if (q >= 0) return q;
+        if (q >= 0) return e.fish ? q * fishDayFactor(s) : q;
         return e.fish ? fishNoInfo : 1.0;
+    }
+
+    /**
+     * 4.10.10 (사용자 12-19 19:00 「starcatcher의 오늘의 물고기 시스템을 상점가에도 적용해줘.」 · 고른 「2배」): 「오늘의 물고기」 를 팔 때 매입가에 곱하는 수.
+     * 서버는 pricing.json 의 fishOfTheDayMultiplier 를 읽을 때, 클라이언트는 서버가 보낸 물고기 값 표의 첫 줄에서 받는다.
+     */
+    public static volatile double fishDay = 1.0;
+
+    /** 이 물고기에 곱할 오늘의 물고기 배율: 직접 낚은 것 (무게 정보가 있는 것) 이고 오늘의 물고기일 때만 fishDay, 아니면 1. */
+    public static double fishDayFactor(ItemStack s) {
+        double m = fishDay;
+        if (m <= 1.0 || s == null || s.isEmpty()) return 1.0;
+        CompoundTag tag = s.getTag();
+        if (tag == null || !tag.contains(FISH_INFO_TAG, 10)) return 1.0;   // 상점에서 산 것 · 몹이 떨어뜨린 것에는 곱하지 않는다 (사서 되팔기)
+        return com.rtshop.compat.FishDay.is(s) ? m : 1.0;
     }
 
     /**

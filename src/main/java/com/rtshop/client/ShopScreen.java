@@ -1095,6 +1095,11 @@ public class ShopScreen extends Screen implements NpcButtons.Host {
             if (Math.abs(r.mult - 1.0) > 0.004) {
                 tip.add(qualityLine(r));
             }
+            double fishDay = r.entry.fish ? ShopData.fishDayFactor(r.shown) : 1.0;
+            if (fishDay > 1.0) {
+                // 4.10.10: 오늘의 물고기 — 매입가에 이미 곱해져 있다
+                tip.add(Component.translatable("rtshop.tip.fish_day", Ui.num(fishDay)).withStyle(ChatFormatting.YELLOW));
+            }
             tip.add(Component.translatable("rtshop.tip.owned", r.owned).withStyle(ChatFormatting.GRAY));
             if (!r.sellable) {
                 tip.add(Component.translatable("rtshop.tip.sell_zero").withStyle(ChatFormatting.RED));

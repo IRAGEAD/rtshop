@@ -166,7 +166,8 @@ public final class PricingConfig {
      * 11 (3.94.25 CK-6): 통 · 술통 발효의 수고비 20 → 30 G (옛 기본값일 때만).
      * 12 (3.95.0 EC-2, 사용자 12-07 "시장 경제도 다시 검토, 수정하고 내가 따로 저장한 가격도 네 설정대로" · 고른 「가. 모두 절반」):
      *    장비 단계 값 철 6,000 → 3,000 · 다이아 30,000 → 15,000 · 네더라이트 100,000 → 50,000 — 파일에 고친 값이 있어도 덮는다. */
-    public static final int FILE_VERSION = 12;
+    /** 13 (4.10.10, 사용자 12-19 19:00 「오늘의 물고기 시스템을 상점가에도 적용해줘」 · 고른 「2배」): fishOfTheDayMultiplier 를 적음. */
+    public static final int FILE_VERSION = 13;
     /** 3.95.0 (EC-2) 앞의 장비 단계 값 (철 · 다이아 · 네더라이트). */
     public static final double[] GEAR_TIERS_OLD = {6000, 30000, 100000};
     /** 3.94.10 (BC-1): Brewin' And Chewin' 의 술통 발효 조합법 종류. */
@@ -181,6 +182,11 @@ public final class PricingConfig {
     public double fishGoldenMultiplier = 6.0;
     /** 무게 정보가 없는 물고기(상점에서 산 것, 몹 드롭 등)의 배율. 1.0 = 상점 판매가의 50%. */
     public double fishNoInfoMultiplier = 1.0;
+    /**
+     * 4.10.10 (사용자 12-19 19:00 「starcatcher의 오늘의 물고기 시스템을 상점가에도 적용해줘.」 · 고른 「2배」): Starcatcher 5 의 「오늘의 물고기」 를 팔 때 매입가에 곱하는 수.
+     * 직접 낚은 것 (무게 정보가 있는 것) 에만 — 상점에서 산 물고기에 곱하면 사서 되파는 돈벌이가 된다. 1 = 끔. Starcatcher 의 Selling Bin 은 10배.
+     */
+    public double fishOfTheDayMultiplier = 2.0;
 
     private static PricingConfig instance;
 
@@ -505,6 +511,7 @@ public final class PricingConfig {
                 if (o.has("fishWeightBonus")) c.fishWeightBonus = Math.max(0, Math.min(0.9, o.get("fishWeightBonus").getAsDouble()));
                 if (o.has("fishGoldenMultiplier")) c.fishGoldenMultiplier = Math.max(1, o.get("fishGoldenMultiplier").getAsDouble());
                 if (o.has("fishNoInfoMultiplier")) c.fishNoInfoMultiplier = Math.max(0, o.get("fishNoInfoMultiplier").getAsDouble());
+                if (o.has("fishOfTheDayMultiplier")) c.fishOfTheDayMultiplier = Math.max(1, o.get("fishOfTheDayMultiplier").getAsDouble());
                 int fileVer = o.has("version") && o.get("version").isJsonPrimitive() ? o.get("version").getAsInt() : 1;
                 if (fileVer < FILE_VERSION) {
                     // 3.67.0: 물고기 매입가 100% → 85% — 옛 기본값(2.0) 그대로일 때만 바꾸고, 판 번호를 적어 한 번만
@@ -536,6 +543,8 @@ public final class PricingConfig {
                     // 3.95.0 (EC-2): 장비 단계 값을 절반으로 — 사용자가 "따로 저장한 가격도 네 설정대로" 라고 해 고친 값도 덮는다
                     if (fileVer < 12) migrateGearHalf(o, c);
                     // 3.88: 새 설정 (경제 A · B · C) 을 파일에 적어 둔다 (이미 있으면 그대로)
+                    // 4.10.10: 오늘의 물고기 배율 — 파일에 없을 때만 적는다
+                    if (!o.has("fishOfTheDayMultiplier")) o.addProperty("fishOfTheDayMultiplier", c.fishOfTheDayMultiplier);
                     if (!o.has("trueIntermediateCost")) o.addProperty("trueIntermediateCost", c.trueIntermediateCost);
                     if (!o.has("dishBonusCap")) o.addProperty("dishBonusCap", c.dishBonusCap);
                     if (!o.has("instantAtCost")) o.addProperty("instantAtCost", c.instantAtCost);
@@ -594,6 +603,7 @@ public final class PricingConfig {
                 help.add("fluidCosts: 레시피에 쓰이는 액체 1회분을 '아이템ID*개수'로 환산 · typeExtras: 레시피 파일에 없지만 실제로 드는 재료");
                 help.add("물고기 매입가 = 기준 매입가(상점 판매가×sellRatio) × fishBaseMultiplier × (1 ± fishWeightBonus). 무거울수록 비쌈");
                 help.add("fishGoldenMultiplier: 황금 물고기 배율 · fishNoInfoMultiplier: 무게 정보가 없는 물고기(상점에서 산 것 등) 배율");
+                help.add("fishOfTheDayMultiplier (4.10.10): Starcatcher 5 의 「오늘의 물고기」 를 팔 때 매입가에 곱하는 수 — 직접 낚은 것에만. 1 = 끔 (Starcatcher 의 Selling Bin 은 10).");
                 o.add("_설명", help);
                 o.addProperty("sellRatio", c.sellRatio);
                 o.addProperty("recipePricing", c.recipePricing);
@@ -625,6 +635,7 @@ public final class PricingConfig {
                 o.addProperty("fishWeightBonus", c.fishWeightBonus);
                 o.addProperty("fishGoldenMultiplier", c.fishGoldenMultiplier);
                 o.addProperty("fishNoInfoMultiplier", c.fishNoInfoMultiplier);
+                o.addProperty("fishOfTheDayMultiplier", c.fishOfTheDayMultiplier);
                 o.add("margins", doubles(c.margins));
                 o.add("labor", doubles(c.labor));
                 o.add("flatExtra", doubles(c.flatExtra));

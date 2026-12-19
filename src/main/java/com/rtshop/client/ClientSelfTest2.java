@@ -6384,6 +6384,21 @@ final class ClientSelfTest2 {
             for (net.minecraft.network.chat.Component c : new ItemStack(net.minecraft.world.item.Items.STONE).getTooltipLines(mc.player, net.minecraft.world.item.TooltipFlag.Default.NORMAL)) {
                 if (c.getString().contains(" G") && c.getString().startsWith(wantPlain.substring(0, Math.min(4, wantPlain.length())))) stoneClean = false;
             }
+            // 오늘의 물고기 (사용자 12-19 19:00, 고른 「2배」): 낚은 것만 두 배, 설명에 그 줄이 붙는다
+            double uDay, uDayPlain;
+            boolean dayLine = false;
+            String wantDay = net.minecraft.network.chat.Component.translatable("rtshop.tip.fish_day", Ui.num(com.rtshop.shop.ShopData.fishDay)).getString();
+            try {
+                com.rtshop.compat.FishDay.forTest = new net.minecraft.resources.ResourceLocation(id);
+                uDay = FishPriceTips.unit(gold);
+                uDayPlain = FishPriceTips.unit(plain);
+                for (net.minecraft.network.chat.Component c : gold.getTooltipLines(mc.player, net.minecraft.world.item.TooltipFlag.Default.NORMAL)) if (c.getString().equals(wantDay)) dayLine = true;
+            } finally {
+                com.rtshop.compat.FishDay.forTest = null;
+            }
+            check("4.10.10 a caught fish of the day shows twice the shop price and a line saying so; one without catch info does not",
+                    com.rtshop.shop.ShopData.fishDay == 2.0 && Math.abs(uDay - uGold * 2.0) < 1.0e-6 && Math.abs(uDayPlain - uPlain) < 1.0e-9 && dayLine,
+                    id + " · golden " + uGold + " -> " + uDay + " · plain " + uPlain + " -> " + uDayPlain + " · \"" + wantDay + "\" " + dayLine + " · multiplier " + com.rtshop.shop.ShopData.fishDay);
             check("4.10.10 a fish's tooltip shows what the shop pays for it in G — a plain one, and a stack of three golden ones with the total — and other items do not get the line",
                     uPlain > 0 && uGold > uPlain && hasPlain && hasGold && stoneClean && FishPriceTips.unit(new ItemStack(net.minecraft.world.item.Items.STONE)) < 0,
                     id + " · \"" + wantPlain + "\" " + hasPlain + " · \"" + wantGold + "\" " + hasGold + " · table " + FishPriceTips.countForTest());
