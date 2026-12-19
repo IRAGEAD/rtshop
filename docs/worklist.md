@@ -2767,3 +2767,7 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
     참고: 경매장 기본 설정은 네더의 별을 10,000 G 부터 올린다 (AuctionConfig) — 상점 60,000 G 보다 싼 길. 사용자에게 알림.
 - (12-19 19:00) 사용자: 「starcatcher의 오늘의 물고기 시스템을 상점가에도 적용해줘. 비슷한 형식의 빠진 부분이 있으면 알려줘.」
   → Starcatcher 가 Selling Bin 값에 쓰는 물고기 값 셈 (FishProcessor: 백분위 · 황금 · 오늘의 물고기 배율) 을 읽고, RT Shop 의 물고기 매입가에 「오늘의 물고기」 배율을 넣음. 그 밖에 빠진 것이 있으면 알림. 4.10.10 에 함께.
+  - (20:10) 사용자가 배율을 고름: **2배**. Starcatcher 의 Selling Bin 셈 (FishProcessor): 황금 ×10 (크기 보너스 대신) · 위쪽 절반 크기 보너스 최대 ×2 (아래쪽은 깎지 않음) · 오늘의 물고기 ×10 (무게 정보 없는 것에도) · Quality Food 등급 (팩에 없는 모드).
+    4.10.10 에 넣음: pricing.json fishOfTheDayMultiplier 2.0 (FILE_VERSION 13) · compat/FishDay · ShopData.fishDayFactor (직접 낚은 것에만) · 설명과 판매 화면의 「오늘의 물고기: 매입가 ×2」 줄 · Test4110 · 화면 점검.
+    첫 시험 (run 50473334338) 은 기본 서버 1개 실패 = 내 새 점검이 앞 점검이 남긴 보스 아이템 묶음을 봄 → 점검이 ItemPolicy.prepare 를 먼저 부르게 고침. 다시 돌림.
+    빠진 부분 답: 오늘의 물고기 말고는 「빠진」 것은 없고 셈이 다른 것 2가지 (황금 배율 · 크기 보너스의 모양) — 사용자에게 알림.
