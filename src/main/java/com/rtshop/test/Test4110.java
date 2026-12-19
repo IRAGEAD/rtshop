@@ -28,6 +28,7 @@ final class Test4110 {
         Test389.step("4.10.10 nether star", () -> netherStar(server));
         Test389.step("4.10.10 fish prices", () -> fishPrices(server));
         Test389.step("4.10.10 fish of the day", () -> fishOfTheDay(server));
+        Test389.step("4.10.10 fish of the day with Starcatcher", () -> realFishOfTheDay(server, level));
     }
 
     private static void netherStar(MinecraftServer server) {
@@ -128,6 +129,71 @@ final class Test4110 {
                         && dayBought < cod.price,
                 "caught " + before + " -> " + day + " · bought " + beforeBought + " -> " + dayBought + " (shop sells at " + cod.price + ") · salmon " + beforeOther + " -> " + dayOther
                         + " · off " + off);
+    }
+
+    /**
+     * 진짜 Starcatcher 로: 그 모드의 「오늘의 물고기」 를 한 종으로 정해 놓고 (FishOfTheDay.set) RT Shop 이 그 종을 알아보는지, 낚은 그 물고기의 매입가가 두 배가 되는지 본다.
+     * 끝나면 원래 것으로 되돌린다. Starcatcher 5 가 없으면 건너뛴다.
+     */
+    private static void realFishOfTheDay(MinecraftServer server, ServerLevel level) {
+        if (!com.rtshop.compat.FishDay.available()) {
+            SelfTest.check("4.10.10 with Starcatcher 5: the fish Starcatcher names as fish of the day is the one that sells for twice (skipped: no Starcatcher 5 here)", true, "skipped");
+            return;
+        }
+        ShopData shop = null;
+        ShopData.Entry a = null, b = null;
+        for (ShopData d : ShopServer.shops().values()) {
+            for (ShopData.Entry e : d.entries) {
+                if (!e.fish || !e.sellable || e.stack.hasTag()) continue;
+                net.minecraft.resources.ResourceLocation rl = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(e.stack.getItem());
+                if (rl == null || !rl.getNamespace().equals("starcatcher")) continue;
+                if (a == null) {
+                    a = e;
+                    shop = d;
+                } else if (b == null && d == shop) {
+                    b = e;
+                }
+            }
+        }
+        if (a == null || b == null) {
+            SelfTest.check("4.10.10 with Starcatcher 5: the fish Starcatcher names as fish of the day is the one that sells for twice", false, "no two Starcatcher fish in a fish shop");
+            return;
+        }
+        net.minecraft.resources.ResourceLocation idA = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(a.stack.getItem());
+        CompoundTag info = new CompoundTag();
+        info.putFloat("percentile", 50f);
+        info.putString("rarity", "common");
+        ItemStack caughtA = new ItemStack(a.stack.getItem());
+        caughtA.getOrCreateTag().put(ShopData.FISH_INFO_TAG, info);
+        ItemStack caughtB = new ItemStack(b.stack.getItem());
+        caughtB.getOrCreateTag().put(ShopData.FISH_INFO_TAG, info.copy());
+        String before = com.rtshop.compat.FishDay.key();
+        String trace = "";
+        boolean isA = false, isB = true;
+        double plainA = 0, dayA = 0, dayB = 0, plainB = 0;
+        String now = "";
+        try {
+            java.lang.reflect.Method set = Class.forName("com.wdiscute.starcatcher.fish.FishOfTheDay").getMethod("set", ServerLevel.class, net.minecraft.resources.ResourceLocation.class);
+            ServerLevel overworld = server.overworld();
+            // 먼저 다른 종 (b) 으로: a 는 제값
+            set.invoke(null, overworld, net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(b.stack.getItem()));
+            plainA = shop.sellUnitFor(a, caughtA);
+            dayB = shop.sellUnitFor(b, caughtB);
+            // 이제 a 로
+            set.invoke(null, overworld, idA);
+            now = com.rtshop.compat.FishDay.key();
+            isA = com.rtshop.compat.FishDay.is(caughtA);
+            isB = com.rtshop.compat.FishDay.is(caughtB);
+            dayA = shop.sellUnitFor(a, caughtA);
+            plainB = shop.sellUnitFor(b, caughtB);
+            if (!before.isEmpty()) set.invoke(null, overworld, new net.minecraft.resources.ResourceLocation(before));
+        } catch (Throwable t) {
+            trace = " · " + (t.getCause() == null ? t : t.getCause());
+        }
+        SelfTest.check("4.10.10 with Starcatcher 5: the fish Starcatcher names as fish of the day is the one that sells for twice — set to one species it doubles that one only, and changes when the day's fish changes",
+                isA && !isB && plainA > 0 && Math.abs(dayA - plainA * ShopData.fishDay) < 1.0e-6 && Math.abs(dayB - plainB * ShopData.fishDay) < 1.0e-6 && ShopData.fishDay == 2.0
+                        && idA != null && idA.toString().equals(now),
+                idA + ": " + plainA + " -> " + dayA + " · other: " + plainB + " -> " + dayB + " · today " + now + " (was " + before + ") · is " + isA + "/" + isB + trace);
     }
 
     private static void fishPrices(MinecraftServer server) {

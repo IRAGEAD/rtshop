@@ -22,6 +22,8 @@ import static com.rtshop.client.ClientSelfTest.shot;
  */
 final class ClientSelfTest2 {
     // 4.10.8 (아래 단계들이 쓰는 것 — 단계 목록보다 먼저 선언해야 한다)
+    private static String day41010Before = "";   // 4.10.10
+    private static String day41010Fish;
     private static final net.minecraft.world.entity.EquipmentSlot[] GA_SLOTS = {net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
             net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
     private static final String[] GA_ITEMS = {"netherite_prior_robe_head", "netherite_prior_robe_chest", "netherite_prior_robe_legs", "netherite_prior_robe_feet"};
@@ -6402,6 +6404,54 @@ final class ClientSelfTest2 {
             check("4.10.10 a fish's tooltip shows what the shop pays for it in G — a plain one, and a stack of three golden ones with the total — and other items do not get the line",
                     uPlain > 0 && uGold > uPlain && hasPlain && hasGold && stoneClean && FishPriceTips.unit(new ItemStack(net.minecraft.world.item.Items.STONE)) < 0,
                     id + " · \"" + wantPlain + "\" " + hasPlain + " · \"" + wantGold + "\" " + hasGold + " · table " + FishPriceTips.countForTest());
+        });
+        // 진짜 Starcatcher 로: 서버에서 오늘의 물고기를 한 종으로 정하면 화면 쪽도 그 종을 알아보고 설명의 값이 두 배가 된다
+        add(mc -> {
+            day41010Fish = com.rtshop.compat.FishDay.available() ? fishOf("starcatcher") : null;
+            if (day41010Fish == null) return;
+            day41010Before = com.rtshop.compat.FishDay.key();
+            onServer(mc, sp -> {
+                try {
+                    Class.forName("com.wdiscute.starcatcher.fish.FishOfTheDay").getMethod("set", net.minecraft.server.level.ServerLevel.class, net.minecraft.resources.ResourceLocation.class)
+                            .invoke(null, sp.server.overworld(), new net.minecraft.resources.ResourceLocation(day41010Fish));
+                } catch (Throwable t) {
+                    com.rtshop.RtShop.LOGGER.warn("[rtshop-clienttest] 4.10.10 fish of the day: {}", String.valueOf(t.getCause() == null ? t : t.getCause()));
+                }
+            });
+            waitTicks(20);
+        });
+        add(mc -> {
+            if (day41010Fish == null) return;
+            net.minecraft.world.item.Item item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(day41010Fish));
+            ItemStack caught = new ItemStack(item);
+            net.minecraft.nbt.CompoundTag info = new net.minecraft.nbt.CompoundTag();
+            info.putFloat("percentile", 50f);
+            info.putString("rarity", "common");
+            caught.getOrCreateTag().put(com.rtshop.shop.ShopData.FISH_INFO_TAG, info);
+            boolean is = com.rtshop.compat.FishDay.is(caught);
+            double u = FishPriceTips.unit(caught);
+            String wantDay = net.minecraft.network.chat.Component.translatable("rtshop.tip.fish_day", Ui.num(com.rtshop.shop.ShopData.fishDay)).getString();
+            String wantPrice = net.minecraft.network.chat.Component.translatable("rtshop.tip.fish_shop_price", Ui.num(u)).getString();
+            boolean dayLine = false, priceLine = false;
+            for (net.minecraft.network.chat.Component c : caught.getTooltipLines(mc.player, net.minecraft.world.item.TooltipFlag.Default.NORMAL)) {
+                if (c.getString().equals(wantDay)) dayLine = true;
+                if (c.getString().equals(wantPrice)) priceLine = true;
+            }
+            String today = com.rtshop.compat.FishDay.key();
+            check("4.10.10 with Starcatcher 5: once the server names a fish of the day, the client knows it too — the caught fish's tooltip shows the doubled shop price and the fish-of-the-day line",
+                    is && dayLine && priceLine && day41010Fish.equals(today),
+                    day41010Fish + " · today " + today + " · is " + is + " · \"" + wantPrice + "\" " + priceLine + " · \"" + wantDay + "\" " + dayLine);
+            shot(mc, "41010_fish_of_the_day_tooltip_data");
+            if (!day41010Before.isEmpty()) {
+                onServer(mc, sp -> {
+                    try {
+                        Class.forName("com.wdiscute.starcatcher.fish.FishOfTheDay").getMethod("set", net.minecraft.server.level.ServerLevel.class, net.minecraft.resources.ResourceLocation.class)
+                                .invoke(null, sp.server.overworld(), new net.minecraft.resources.ResourceLocation(day41010Before));
+                    } catch (Throwable ignored) {
+                    }
+                });
+            }
+            waitTicks(5);
         });
     }
 
