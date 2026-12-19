@@ -6410,10 +6410,22 @@ final class ClientSelfTest2 {
             day41010Fish = com.rtshop.compat.FishDay.available() ? fishOf("starcatcher") : null;
             if (day41010Fish == null) return;
             day41010Before = com.rtshop.compat.FishDay.key();
+            day41010Fish = null;
             onServer(mc, sp -> {
                 try {
-                    Class.forName("com.wdiscute.starcatcher.fish.FishOfTheDay").getMethod("set", net.minecraft.server.level.ServerLevel.class, net.minecraft.resources.ResourceLocation.class)
-                            .invoke(null, sp.server.overworld(), new net.minecraft.resources.ResourceLocation(day41010Fish));
+                    // 물고기의 등록 이름이 아이템 ID 와 다른 종도 있다 (그런 이름으로 정하면 Starcatcher 가 곧 다시 뽑는다) — 정한 뒤 서버가 그 아이템을 오늘의 물고기로 알아보는 종을 고른다
+                    Class<?> fotd = Class.forName("com.wdiscute.starcatcher.fish.FishOfTheDay");
+                    java.lang.reflect.Method set = fotd.getMethod("set", net.minecraft.server.level.ServerLevel.class, net.minecraft.resources.ResourceLocation.class);
+                    java.lang.reflect.Method is = fotd.getMethod("is", net.minecraft.world.level.Level.class, ItemStack.class);
+                    for (net.minecraft.world.item.Item it : net.minecraftforge.registries.ForgeRegistries.ITEMS) {
+                        net.minecraft.resources.ResourceLocation rl = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(it);
+                        if (rl == null || !rl.getNamespace().equals("starcatcher") || FishPriceTips.unit(new ItemStack(it)) <= 0) continue;
+                        set.invoke(null, sp.server.overworld(), rl);
+                        if (Boolean.TRUE.equals(is.invoke(null, sp.server.overworld(), new ItemStack(it)))) {
+                            day41010Fish = rl.toString();
+                            break;
+                        }
+                    }
                 } catch (Throwable t) {
                     com.rtshop.RtShop.LOGGER.warn("[rtshop-clienttest] 4.10.10 fish of the day: {}", String.valueOf(t.getCause() == null ? t : t.getCause()));
                 }
@@ -6421,7 +6433,12 @@ final class ClientSelfTest2 {
             waitTicks(20);
         });
         add(mc -> {
-            if (day41010Fish == null) return;
+            if (!com.rtshop.compat.FishDay.available()) return;
+            if (day41010Fish == null) {
+                check("4.10.10 with Starcatcher 5: once the server names a fish of the day, the client knows it too — the caught fish's tooltip shows the doubled shop price and the fish-of-the-day line",
+                        false, "no Starcatcher fish could be set as the fish of the day");
+                return;
+            }
             net.minecraft.world.item.Item item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(day41010Fish));
             ItemStack caught = new ItemStack(item);
             net.minecraft.nbt.CompoundTag info = new net.minecraft.nbt.CompoundTag();

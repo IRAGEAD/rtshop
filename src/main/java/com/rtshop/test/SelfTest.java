@@ -4526,7 +4526,8 @@ public final class SelfTest {
                     if (rl.getNamespace().equals("efn") || rl.getNamespace().equals("arcanevortex") || rl.getNamespace().equals("betternether")) { banned++; sample = rl.toString(); }
                     if (rl.getNamespace().equals("wom")) womListed++;
                     if (com.rtshop.rules.ItemPolicy.gun(en.stack.getItem())) { gunsListed++; sample = rl.toString(); }
-                    if (com.rtshop.rules.ItemPolicy.bossItem(en.stack.getItem())) { bossListed++; sample = rl.toString(); }
+                    // 4.10.10: 상점에 올리기로 한 보스 아이템 (shopAllowBossItems — 네더의 별) 은 세지 않는다
+                    if (com.rtshop.rules.ItemPolicy.bossItem(en.stack.getItem()) && !com.rtshop.rules.ItemPolicy.shopAllowedBoss(rl.toString())) { bossListed++; sample = rl.toString(); }
                 }
             }
             for (net.minecraft.world.item.crafting.Recipe<?> rec : server.getRecipeManager().getRecipes()) {
@@ -4616,7 +4617,7 @@ public final class SelfTest {
                         names + " ready " + com.rtshop.compat.ChunkyReady.now() + " probe " + com.rtshop.compat.ChunkyReady.probeForTest()
                                 + " deferred " + com.rtshop.compat.ChunkyReady.wasDeferred());
             }
-            check("mod pack: no Nightfall or Arcane Vortex item, no gun and no boss item is listed in an NPC shop; no gun recipe and no recipe of shop-only gear is left",
+            check("mod pack: no Nightfall or Arcane Vortex item, no gun and no boss item (other than the ones on the shop list — the nether star) is listed in an NPC shop; no gun recipe and no recipe of shop-only gear is left",
                     banned == 0 && gunsListed == 0 && bossListed == 0 && tacz == 0 && craftableListed == 0,
                     "banned " + banned + " guns " + gunsListed + " boss " + bossListed + " tacz recipes " + tacz + " craftable " + craftableListed + " " + sample);
             if (net.minecraftforge.fml.ModList.get().isLoaded("irons_spellbooks")) {
