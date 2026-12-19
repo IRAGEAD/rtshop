@@ -4155,9 +4155,9 @@ public final class SelfTest {
             check("/rtshop shop defaults puts a shop back on the bundled defaults and keeps the operator's file; /rtshop shop mine brings that file back, as often as wanted",
                     sdOk, sdTrace);
         }
-        check("by default the NPC shops never list the enhance anvil or a boss item (nether star); ordinary goods are untouched, and nothing vanilla loses its recipe",
+        check("by default the NPC shops never list the enhance anvil or a boss item (dragon egg — since 4.10.10 the nether star is on the list shops may sell); ordinary goods are untouched, and nothing vanilla loses its recipe",
                 com.rtshop.rules.ItemPolicy.shopBanned(new ItemStack(com.rtshop.item.ModItems.ENHANCE_ANVIL.get())) && com.rtshop.rules.ItemPolicy.bossItem(Items.NETHER_STAR)
-                        && com.rtshop.rules.ItemPolicy.shopBanned(new ItemStack(Items.NETHER_STAR)) && !com.rtshop.rules.ItemPolicy.shopBanned(new ItemStack(Items.IRON_SWORD))
+                        && com.rtshop.rules.ItemPolicy.bossItem(Items.DRAGON_EGG) && com.rtshop.rules.ItemPolicy.shopBanned(new ItemStack(Items.DRAGON_EGG)) && !com.rtshop.rules.ItemPolicy.shopBanned(new ItemStack(Items.IRON_SWORD))
                         && !com.rtshop.rules.ItemPolicy.shopBanned(new ItemStack(Items.GUNPOWDER))
                         && com.rtshop.rules.ItemPolicy.recipeReason(new ResourceLocation("minecraft:iron_sword"), new ResourceLocation("minecraft:iron_sword")) == null
                         && !com.rtshop.rules.ItemPolicy.lootBanned(new ItemStack(Items.IRON_SWORD), false) && com.rtshop.rules.ItemPolicy.priceFactor(new ItemStack(Items.IRON_SWORD)) == 1,
@@ -6037,7 +6037,7 @@ public final class SelfTest {
                 sold |= ln[0].equals("rtshop.note.sold_by");
                 bought |= ln[0].equals("rtshop.note.bought_by") && Long.parseLong(ln[2]) >= 1;
             }
-            boolean bossNote = com.rtshop.rules.ItemNotes.of("minecraft:nether_star").stream().anyMatch(ln -> ln[0].equals("rtshop.note.boss"));
+            boolean bossNote = com.rtshop.rules.ItemNotes.of("minecraft:dragon_egg").stream().anyMatch(ln -> ln[0].equals("rtshop.note.boss"));   // 4.10.10: 네더의 별은 상점에 오른다 (boss_listed)
             check("item notes: an item says who buys it (wheat), boss loot says shops do not trade it, and things with no use have no note",
                     bought && bossNote && com.rtshop.rules.ItemNotes.of("minecraft:bedrock").isEmpty() && com.rtshop.rules.ItemNotes.countForTest() > 50,
                     com.rtshop.rules.ItemNotes.countForTest() + " items, wheat " + wheat.size() + " sold " + sold + " bought " + bought + " boss " + bossNote);
