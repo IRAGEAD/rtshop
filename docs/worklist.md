@@ -2715,3 +2715,13 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
   - (22:15) **4.10.9** (가지 v5-next116): run 50291251547 전부 통과 — 기본 서버 1666 · 기본 화면 알려진 5개만 · 통합 1694 · 모드팩 서버 1791 · 모드팩 화면 520 (최초의 불꽃 통과) · 셰이더 30 → 배포.
     Starcatcher 5.4 가지 (test-starcatcher54b, run 50291255612): 통합 (Starcatcher 5.4, 고정 없이) 1694 통과 · 경제 점검 0건 · 모드팩 서버 1791 통과 · 셰이더 30 통과,
     모드팩 화면 520 가운데 1 실패 = 4.4.1 「날아가는 최초의 불꽃이 작은 해로 그려진다」 (sun drawn 0) — 처음 나온 실패라 그 작업만 다시 돌림.
+  - (22:20 배포) **4.10.9** (main/v5 2c7f0835) jar 보냄. (22:45) Starcatcher 5.4 가지의 모드팩 작업을 다시 돌려 전부 통과 — 모드팩 서버 1791 · 화면 520 · 셰이더 30 (4.4.1 은 한 번뿐인 흔들림).
+    결론: 4.10.9 를 넣은 뒤라면 Starcatcher 5.4 로 올려도 된다 (실제 서버 세계로 올려 본 것은 아님 — World 백업 권함). **사용자가 올리면**: pack_files.json 의 [1357603, 9204510] → 10349601,
+    integration.py 의 PIN 을 비움 (가지 test-starcatcher54b 가 그 모양 — 배포하지 않음). **물어 둔 것**: 기본 낚싯대 834 → 62 G 를 그대로 둘지.
+- (12-19 08:56) 사용자: (글 없이 CurseForge 화면 사진) — Starcatcher 가 5.4 로 올라가 있고 (Recently Updated), 새 업데이트 4개가 떠 있음: MezzConfig (지금 0.7.4) · Hands-On Delight (1.9.0) ·
+  Diegesis (1.0.0-beta.27) · Show the Lyrics (2.2.2). Mods 156 · Content 171.
+  → 할 일: ① 시험 목록 (pack_files.json) 을 지금 팩으로 (Starcatcher 9204510 → 10349601), integration.py 의 PIN 비움. ② 새 업데이트 4개를 넣어 모드팩 시험. ③ 전부 통과하면 알리고 시험 목록 배포.
+  - (10:40) 가지 v5-next117 (c4d7d464, 코드 변경 없음), run 50414380255 전부 통과 — 기본 서버 1666 · 기본 화면 알려진 5개만 · 통합 1694 (Starcatcher 5.4, 고정 없이) · 모드팩 서버 1791 · 모드팩 화면 520 · 셰이더 30.
+    시험에 들어간 새 판: MezzConfig 0.7.5 · Hands-On Delight 1.9.1 · Diegesis 1.0.0-beta.28 · Show the Lyrics 2.2.3 · Diorama 0.15.1 · Starcatcher 5.4 (로그에서 파일 이름 확인). → 4개 올려도 됨. 시험 목록 배포.
+  - **알림 (사용자에게 전함)**: 실제 서버 `C:\RTS-Ignition_T\ForgeServer\mods` 는 rtshop 4.10.9 만 새로 들어가 있고 나머지는 옛 판 그대로 — starcatcher 3.3.10 · diorama 0.14.0 · epic-fight 20.14.17 ·
+    efdualwield-expansion 1.0.2 · irons_lib 2.4.0 · the-illusioner 1.5.1 · bclib 20.0.22 · better-nether 20.0.16 · hpslib 1.6.0 · modernfix 5.28.9 · VIX 1.3.7 등 (12-19 09:00 목록). 클라이언트 팩과 맞춰야 함.
