@@ -2771,3 +2771,7 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
     4.10.10 에 넣음: pricing.json fishOfTheDayMultiplier 2.0 (FILE_VERSION 13) · compat/FishDay · ShopData.fishDayFactor (직접 낚은 것에만) · 설명과 판매 화면의 「오늘의 물고기: 매입가 ×2」 줄 · Test4110 · 화면 점검.
     첫 시험 (run 50473334338) 은 기본 서버 1개 실패 = 내 새 점검이 앞 점검이 남긴 보스 아이템 묶음을 봄 → 점검이 ItemPolicy.prepare 를 먼저 부르게 고침. 다시 돌림.
     빠진 부분 답: 오늘의 물고기 말고는 「빠진」 것은 없고 셈이 다른 것 2가지 (황금 배율 · 크기 보너스의 모양) — 사용자에게 알림.
+- (12-19 19:43) 사용자: 「출석 보상 없이 일수만 인정해주는 명령어가 있어?」
+  → 답: `/rtshop attendance set <플레이어> <일수>` (Attendance.setStreak — 연속 출석을 그 값으로 정하고 보상은 주지 않음, lastDay = 어제로 맞춤 → 오늘 이미 출석한 사람은 한 번 더 출석 가능, 되살리기 기록은 지워짐).
+    보상과 함께는 `/rtshop attendance credit <플레이어> [일수]`. 코드 변경 없음.
+  - (20:55) 4.10.10 에 진짜 Starcatcher 로 오늘의 물고기를 정해 보는 점검 (서버 · 화면) 을 더해 다시 돌림 (run 50476786461). 앞 run 50474758168 은 기본 서버 1674 · 기본 화면 알려진 5개만 · 통합 1702 통과 뒤 내가 멈춤.
