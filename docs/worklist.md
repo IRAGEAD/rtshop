@@ -2725,3 +2725,61 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
     시험에 들어간 새 판: MezzConfig 0.7.5 · Hands-On Delight 1.9.1 · Diegesis 1.0.0-beta.28 · Show the Lyrics 2.2.3 · Diorama 0.15.1 · Starcatcher 5.4 (로그에서 파일 이름 확인). → 4개 올려도 됨. 시험 목록 배포.
   - **알림 (사용자에게 전함)**: 실제 서버 `C:\RTS-Ignition_T\ForgeServer\mods` 는 rtshop 4.10.9 만 새로 들어가 있고 나머지는 옛 판 그대로 — starcatcher 3.3.10 · diorama 0.14.0 · epic-fight 20.14.17 ·
     efdualwield-expansion 1.0.2 · irons_lib 2.4.0 · the-illusioner 1.5.1 · bclib 20.0.22 · better-nether 20.0.16 · hpslib 1.6.0 · modernfix 5.28.9 · VIX 1.3.7 등 (12-19 09:00 목록). 클라이언트 팩과 맞춰야 함.
+- (12-19 10:14) 사용자: 「지금 모두 업데이트 했어. 확인해 보고, 다른 사람들이 어떤 모드를 업데이트 해야 할지 정리해서 알려줘.」
+  → 클라이언트 팩 (minecraftinstance.json · mods 폴더) 과 서버 mods 폴더를 다시 읽어 맞는지 확인, 업데이트 전 팩과 견주어 바뀐 모드 목록을 정리.
+  - (10:35 확인) 클라이언트 팩 (minecraftinstance.json 10:12) = 171개, 남은 업데이트 없음, 시험 목록 (pack_files.json) 과 같음. 서버 mods 폴더도 같은 판으로 바뀜 —
+    남은 차이 2개 (오늘 이전부터): punchy 서버 3.2b / 클라이언트 3.2c, entity_texture_features 서버 7.2.9 / 클라이언트 7.2.10.
+    서버 로그 (09:10–09:30, Starcatcher 5.4 + RT Shop 4.10.9, 사용자 접속): 새 오류 없음. Starcatcher 「Not a map: null」 1번 = 옛 저장에 5.x 의 새 칸 (대회 기록의 unseen) 이 없어 빈 값으로 읽은 것
+    (TournamentSavedData.load — 소스로 읽은 해석). starcatcher-server.toml 은 자동으로 고쳐짐. 클라이언트 로그: 「Failed to load texture」 0번. efn 애니메이션 오류는 업데이트 전부터 있던 것.
+    Hands-On Delight · Diegesis · Show the Lyrics · MezzConfig 는 10:12 에 바꿈 — 그 뒤로 서버를 켠 기록은 아직 없음.
+    다른 사람용 목록: 12-18 18:43 의 팩 내보내기 (RT1 - 2_20, RT Shop 4.10.7) 와 견주어 바뀐 21개 + 새로 넣은 MezzConfig + RT Shop 4.10.9 를 정리해 전함.
+- (12-19 10:21) 사용자: (자기가 쓴 디스코드 공지 글을 붙임) 「앞으로 모드 교체/업데이트 항목이 생길 때마다 이런 형식으로 정리해서 알려줘.」
+  → 상시 규칙으로 docs/HANDOFF.md 의 요청 목록에 적음 (형식: @everyone / [공지] / 1. RTShop 파일 교체 - 링크 / 2. 모드 업데이트 / 탭 - 이름 탭 이전 → 새 판).
+  사용자의 글에는 내 목록의 Cubes Without Borders 5.0.1 이 빠져 있어 알림.
+- (12-19 10:23) 사용자: 「그건 일부러 뺀 게 맞아. 그리고 starcather를 업데이트 했을 때 경제가 흔들리진 않았는지 알려줘.」
+  → Cubes Without Borders 는 공지에서 뺀 것이 맞음 (그대로 둠). 실제 서버의 오늘 로그 · 상점 설정으로 Starcatcher 5.4 뒤의 값 변화를 확인.
+  - (10:55 확인) ① 실제 서버의 shops/fisher.json 은 기본 파일과 같음 (주석 빼고) → 모드팩 시험의 값 표가 그대로 맞음. 같은 RT Shop 으로 3.3.10 (run 50284296784) 과 5.4 (run 50414380255) 의
+    export 를 견줌: fisher 만 바뀜 (기본 낚싯대 834 → 62, 꾸민 낚싯대 매입 1208.5 → 1015.33, shroomfish 650 → 375, 새 pure_strain 650, targeted_bait 매입 30 → 5.63, 새 wood_hook 48 · fish_of_the_day_calendar 매입 16),
+    food · general · farmer · blacksmith · magic · restaurant · trades · traveling · gacha_shop 는 0줄. 경제 점검 고칠 것 0 (실제 서버에서 /rtshop audit economy 를 돌려 본 것은 아님). 보물 목록도 같음.
+    ② Starcatcher 5.x 의 새 기능 「오늘의 물고기」 (FishOfTheDay · FishOfTheDayModifier(0.1, 5) 가 기본 잡기 수정자): 게임 속 밤마다 물고기 한 종을 뽑아, 그 종이 물릴 비중 ×5, 잡을 때마다 황금 10%.
+    황금은 원래 종마다 한 사람에 한 번뿐 (3.3.10 에도 같은 규칙, 5.4 는 설정 single_golden_catch = true) 인데 오늘의 물고기는 예외 (FishCaughtCounter.canCatchGolden) — 장비의 황금 확률도 그 종에는 매번 적용 (FishApi: anyMatch).
+    RT Shop 값: 직접 낚은 것 = 가격표 × 0.85, 황금 = 가격표 × 3 (pricing.json fishBaseMultiplier 1.7 · fishGoldenMultiplier 6.0). → 오늘의 물고기 한 마리의 평균 값이 약 28% 오름 (황금 10.9%), 전설이면 1,105 → 평균 약 1,410 G.
+    전설의 미끼에 황금 +5% 가 새로 붙음. 실제 어부 수입이 얼마나 오르는지는 재지 못함 — 사용자에게 알리고 어떻게 할지 물음 (값은 바꾸지 않음).
+- (12-19 16:22) 사용자: 「엔더 수정을 만들 때 필요한 드래곤의 숨결을 상점에 추가하면 얼마가 적절해?」
+  → 엔더 수정 조합법 · 관련 재료 값 · 드래곤의 숨결을 얻는 길을 확인하고 값을 제안 (값은 사용자가 고른 뒤에만 넣음).
+  - (16:35 답) 조합법: enderdragonplus:ending_crystal = 튀긴 후렴과 4 + 드래곤의 숨결 1 + 셜커 껍데기 2 + 엔드 수정 1 + 네더의 별 1 (강화된 엔더 드래곤 소환 의식용 · 이야기 퀘스트가 1개 납품을 요구).
+    숨결의 다른 쓰임: 숨은 이야기 「최초의 불꽃 2/4」 3병, BOMD brimstone_nectar, amendments dragon_charge, Iron's 상급 회피 영약, 잔류형 물약. 얻는 길은 드래곤의 숨결 공격뿐 (전리품 표 · 몹 드롭에 없음).
+    RT Shop 안의 재료 값: 숨결 300 · 가스트의 눈물 300 · 네더의 별 20,000. 실제 서버 상점의 견줄 값: 블레이즈 막대 100 · 경험치 병 300 · 앵무조개 껍데기 1,000 · 네더라이트 파편 3,000 · 바다의 심장 10,000.
+    제안: 1,500 G · 사기만 가능 (되팔기 끔 — 드래곤 한 판에 수십 병을 담을 수 있어 되팔기를 열면 돈벌이가 됨). 대안 600 G (안의 값 × 2) · 3,000 G (네더라이트 파편과 같은 급). 사용자가 고르면 넣음.
+- (12-19 16:30) 사용자: 「잡화 상점에 1500g으로 직접 넣었어.」 → 서버의 shops/general.json 을 읽어 항목이 맞게 들어갔는지 (JSON · 되팔기) 확인.
+  - 확인: general.json 이 올바른 JSON (91개 품목), `{"item":"minecraft:dragon_breath","price":1500.0,"category":"material","sell":false}` — 재료 구분 · 되팔기 끔. 저장소의 기본 파일은 바꾸지 않음 (사용자의 서버 설정).
+- (12-19 18:40) 사용자: 「네더의 별도 책정해줘.」 → 네더의 별을 얻는 길 · 쓰임 · 서버의 규칙 (bossItems) 과 견줄 값을 확인하고 상점 값을 제안 (값은 사용자가 고른 뒤에만).
+  - (18:55 답) 네더의 별: 얻는 길 = 위더 처치뿐 (전리품 표에 없음). 쓰임 (확인한 범위): 신호기 · 엔딩 수정 · 숨은 이야기 「최초의 불꽃 2/4」 1개 · WOM antitheus · archers large_quiver.
+    RT Shop 안의 재료 값 20,000 (위더 해골 2,000). 서버 상점의 견줄 값: 바다의 심장 10,000 · 네더라이트 주괴 13,200 · 네더라이트급 장비 50,000 · 게제츠 110,000.
+    **걸림**: 서버 item_policy.json 의 bossItems 에 네더의 별이 있고 shopBanBossItems = true → 상점 파일에 넣어도 NPC 상점에 뜨지 않는다 (ItemPolicy.shopBanned). 띄우려면 notBossItems 에 넣거나 (보스 아이템 표시 등도 함께 빠짐),
+    RT Shop 에 「보스 아이템이지만 상점에는 올리는 목록」 을 새로 만들어야 함 (코드 · 배포).
+    제안: 40,000 G · 사기만 가능. 대안 30,000 · 60,000. 사용자가 값과 방법을 고르면 진행.
+- (12-19 18:45) 사용자: 「값은 60000, 방법은 2번으로 해줘. 그리고 starcatcher 물고기의 가격을 에메랄드뿐만 아니라 G로도 표시되도록 해줘.」
+  → ① 네더의 별 60,000 G · 사기만 가능, 방법 2 = 「보스 아이템이지만 상점에는 올리는 목록」 을 RT Shop 에 새로 만듦 (보스 아이템 취급은 그대로). ② Starcatcher 물고기의 에메랄드 값이 표시되는 자리를 찾아 G 값도 함께 표시.
+  - (19:40 진행) 조사: 물고기의 에메랄드 값은 Selling Bin 모드 (selling_bin 2.0) 가 설명의 이름 아래에 그리는 것 (Starcatcher 의 compat 데이터팩이 물고기 값 · 에메랄드 화폐를 줌 — 3.3.10 에도 있던 것, RT Shop 의 경제 점검이 이미 봄 · 에메랄드 매입 3 G).
+    → **4.10.10** (가지 v5-next118): ① item_policy.json 의 새 목록 shopAllowBossItems (기본 네더의 별, VERSION 20) — 보스 아이템 취급은 그대로, 상점 금지에서만 뺌. 잡화점 「재료」 에 60,000 G · 사기만 (조각 general_boss, 서버 파일에 한 번 덧붙임).
+    네더의 별로 만드는 물건의 원가는 상점가가 아니라 재료 값 20,000 으로 (ShopLoader.bossCostValue) — 상점가로 셈하면 신호기 등의 값 · 매입가가 세 배가 됨. 쓰임새 줄 「보스 전리품 · 상점에서 살 수 있음」.
+    ② 물고기 설명에 「상점 매입가: N G」 (client/FishPriceTips, 값 표는 ItemNotes 꾸러미의 "#fishprice", 무게 · 황금 배율 포함 · 직업 보너스 제외 · 상점 화면 안에서는 생략). Test4110 + 화면 점검. 옛 점검 2개 (네더의 별 = 상점 금지 · 쓰임새 줄) 는 드래곤 알로 바꿈.
+    참고: 경매장 기본 설정은 네더의 별을 10,000 G 부터 올린다 (AuctionConfig) — 상점 60,000 G 보다 싼 길. 사용자에게 알림.
+- (12-19 19:00) 사용자: 「starcatcher의 오늘의 물고기 시스템을 상점가에도 적용해줘. 비슷한 형식의 빠진 부분이 있으면 알려줘.」
+  → Starcatcher 가 Selling Bin 값에 쓰는 물고기 값 셈 (FishProcessor: 백분위 · 황금 · 오늘의 물고기 배율) 을 읽고, RT Shop 의 물고기 매입가에 「오늘의 물고기」 배율을 넣음. 그 밖에 빠진 것이 있으면 알림. 4.10.10 에 함께.
+  - (20:10) 사용자가 배율을 고름: **2배**. Starcatcher 의 Selling Bin 셈 (FishProcessor): 황금 ×10 (크기 보너스 대신) · 위쪽 절반 크기 보너스 최대 ×2 (아래쪽은 깎지 않음) · 오늘의 물고기 ×10 (무게 정보 없는 것에도) · Quality Food 등급 (팩에 없는 모드).
+    4.10.10 에 넣음: pricing.json fishOfTheDayMultiplier 2.0 (FILE_VERSION 13) · compat/FishDay · ShopData.fishDayFactor (직접 낚은 것에만) · 설명과 판매 화면의 「오늘의 물고기: 매입가 ×2」 줄 · Test4110 · 화면 점검.
+    첫 시험 (run 50473334338) 은 기본 서버 1개 실패 = 내 새 점검이 앞 점검이 남긴 보스 아이템 묶음을 봄 → 점검이 ItemPolicy.prepare 를 먼저 부르게 고침. 다시 돌림.
+    빠진 부분 답: 오늘의 물고기 말고는 「빠진」 것은 없고 셈이 다른 것 2가지 (황금 배율 · 크기 보너스의 모양) — 사용자에게 알림.
+- (12-19 19:43) 사용자: 「출석 보상 없이 일수만 인정해주는 명령어가 있어?」
+  → 답: `/rtshop attendance set <플레이어> <일수>` (Attendance.setStreak — 연속 출석을 그 값으로 정하고 보상은 주지 않음, lastDay = 어제로 맞춤 → 오늘 이미 출석한 사람은 한 번 더 출석 가능, 되살리기 기록은 지워짐).
+    보상과 함께는 `/rtshop attendance credit <플레이어> [일수]`. 코드 변경 없음.
+  - (20:55) 4.10.10 에 진짜 Starcatcher 로 오늘의 물고기를 정해 보는 점검 (서버 · 화면) 을 더해 다시 돌림 (run 50476786461). 앞 run 50474758168 은 기본 서버 1674 · 기본 화면 알려진 5개만 · 통합 1702 통과 뒤 내가 멈춤.
+- (12-19 21:02) 사용자: 「서버 경매 창을 중간에 닫을 수 있게 해줘.」 → 4.10.10 배포 뒤 4.10.11 로: 서버 경매 (ServerAuction) 화면이 진행 중에 닫히지 않는 까닭을 찾아 닫을 수 있게.
+  - (22:10) 4.10.10 세 번째 시험 (run 50476786461): 기본 · 통합 통과, 모드팩 서버 1 실패 = 옛 점검 「보스 아이템은 상점에 없다」 (네더의 별이 오름 → 목록에 있는 것은 빼도록 고침),
+    모드팩 화면 1 실패 = 내 새 점검이 물고기의 등록 이름이 아이템 ID 와 다른 종 (eel_dynamo) 을 오늘의 물고기로 정함 → Starcatcher 가 60틱 안에 다시 뽑음 (점검이 서버가 받아들이는 종을 고르게 고침).
+    통합 (Starcatcher 5.4) 의 진짜 점검: aurora 를 오늘의 물고기로 정하면 1,105 → 2,210 G ✓. 값 표 견줌 (4.10.9 → 4.10.10): general 에 네더의 별 한 줄만, 다른 상점 0줄, 경제 점검 고칠 것 0. 네 번째 run 50481376246.
+  - (21:40) **4.10.10** run 50481376246 (58047272) 전부 통과 — 기본 서버 1675 · 기본 화면 알려진 5개만 · 통합 1703 · 모드팩 서버 1800 · 모드팩 화면 523 · 셰이더 30 → 배포.
+    진짜 Starcatcher 점검: 서버 aurora 1,105 → 2,210 G · 화면 obidontiee 「상점 매입가: 204 G」 「오늘의 물고기: 매입가 ×2」.
+  - **4.10.11** (가지 v5-next119): 서버 경매 창 닫기 — ServerAuction.unwatch · `/rtshop auction leave` · AuctionStageScreen.onClose (직접 닫을 때만 알림) · 닫은 뒤 2.5초 가드 · 다른 화면 위로 끼어들지 않음 · x 단추. run 50485420356.
