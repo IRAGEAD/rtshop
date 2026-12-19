@@ -2726,3 +2726,9 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
     efdualwield-expansion 1.0.2 · irons_lib 2.4.0 · the-illusioner 1.5.1 · bclib 20.0.22 · better-nether 20.0.16 · hpslib 1.6.0 · modernfix 5.28.9 · VIX 1.3.7 등 (12-19 09:00 목록). 클라이언트 팩과 맞춰야 함.
 - (12-19 10:14) 사용자: 「지금 모두 업데이트 했어. 확인해 보고, 다른 사람들이 어떤 모드를 업데이트 해야 할지 정리해서 알려줘.」
   → 클라이언트 팩 (minecraftinstance.json · mods 폴더) 과 서버 mods 폴더를 다시 읽어 맞는지 확인, 업데이트 전 팩과 견주어 바뀐 모드 목록을 정리.
+  - (10:35 확인) 클라이언트 팩 (minecraftinstance.json 10:12) = 171개, 남은 업데이트 없음, 시험 목록 (pack_files.json) 과 같음. 서버 mods 폴더도 같은 판으로 바뀜 —
+    남은 차이 2개 (오늘 이전부터): punchy 서버 3.2b / 클라이언트 3.2c, entity_texture_features 서버 7.2.9 / 클라이언트 7.2.10.
+    서버 로그 (09:10–09:30, Starcatcher 5.4 + RT Shop 4.10.9, 사용자 접속): 새 오류 없음. Starcatcher 「Not a map: null」 1번 = 옛 저장에 5.x 의 새 칸 (대회 기록의 unseen) 이 없어 빈 값으로 읽은 것
+    (TournamentSavedData.load — 소스로 읽은 해석). starcatcher-server.toml 은 자동으로 고쳐짐. 클라이언트 로그: 「Failed to load texture」 0번. efn 애니메이션 오류는 업데이트 전부터 있던 것.
+    Hands-On Delight · Diegesis · Show the Lyrics · MezzConfig 는 10:12 에 바꿈 — 그 뒤로 서버를 켠 기록은 아직 없음.
+    다른 사람용 목록: 12-18 18:43 의 팩 내보내기 (RT1 - 2_20, RT Shop 4.10.7) 와 견주어 바뀐 21개 + 새로 넣은 MezzConfig + RT Shop 4.10.9 를 정리해 전함.
