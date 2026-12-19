@@ -2732,3 +2732,6 @@ Rpg series의 마법을 시전할 때 룬 대신 iron's spells의 마나를 소�
     (TournamentSavedData.load — 소스로 읽은 해석). starcatcher-server.toml 은 자동으로 고쳐짐. 클라이언트 로그: 「Failed to load texture」 0번. efn 애니메이션 오류는 업데이트 전부터 있던 것.
     Hands-On Delight · Diegesis · Show the Lyrics · MezzConfig 는 10:12 에 바꿈 — 그 뒤로 서버를 켠 기록은 아직 없음.
     다른 사람용 목록: 12-18 18:43 의 팩 내보내기 (RT1 - 2_20, RT Shop 4.10.7) 와 견주어 바뀐 21개 + 새로 넣은 MezzConfig + RT Shop 4.10.9 를 정리해 전함.
+- (12-19 10:21) 사용자: (자기가 쓴 디스코드 공지 글을 붙임) 「앞으로 모드 교체/업데이트 항목이 생길 때마다 이런 형식으로 정리해서 알려줘.」
+  → 상시 규칙으로 docs/HANDOFF.md 의 요청 목록에 적음 (형식: @everyone / [공지] / 1. RTShop 파일 교체 - 링크 / 2. 모드 업데이트 / 탭 - 이름 탭 이전 → 새 판).
+  사용자의 글에는 내 목록의 Cubes Without Borders 5.0.1 이 빠져 있어 알림.
