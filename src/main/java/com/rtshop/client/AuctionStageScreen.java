@@ -29,6 +29,14 @@ public class AuctionStageScreen extends Screen {
     private EditBox custom;
     private final Map<String, ItemStack> stacks = new HashMap<>();
     public static volatile int opensForTest, rendersForTest;
+    /**
+     * 4.10.11 (사용자 12-19 21:02 「서버 경매 창을 중간에 닫을 수 있게 해줘.」): 직접 닫은 때 (ms). 서버가 그만 보내기 전에 오고 있던 상태가 창을 다시 열지 않게,
+     * 닫고 잠깐 (CLOSE_GUARD_MS) 은 받은 것으로 창을 열지 않는다.
+     */
+    private static volatile long closedAt;
+    public static final long CLOSE_GUARD_MS = 2500;
+    /** 서버가 경매를 끝내 닫는 중인가 (그때는 「나간다」 를 보내지 않는다). */
+    private boolean byServer;
     public static volatile String lastCommandForTest = "";
 
     public AuctionStageScreen(JsonObject o) {
@@ -43,12 +51,16 @@ public class AuctionStageScreen extends Screen {
             Minecraft mc = Minecraft.getInstance();
             boolean on = o.has("on") && o.get("on").getAsBoolean();
             if (mc.screen instanceof AuctionStageScreen s) {
-                if (!on) s.onClose();
-                else {
+                if (!on) {
+                    s.byServer = true;
+                    s.onClose();
+                } else {
                     s.data = o;
                     s.gotAt = System.currentTimeMillis();
                 }
             } else if (on) {
+                // 4.10.11: 방금 직접 닫았으면 열지 않는다 (서버가 그만 보내기 전의 상태). 다른 화면을 보고 있을 때도 끼어들지 않는다 — 그 화면을 닫으면 다음 상태에 열린다.
+                if (System.currentTimeMillis() - closedAt < CLOSE_GUARD_MS || mc.screen != null) return;
                 opensForTest++;
                 mc.setScreen(new AuctionStageScreen(o));
             }
@@ -104,6 +116,10 @@ public class AuctionStageScreen extends Screen {
         }
         String title = tr("rtshop.auction.stage_title", data.get("idx").getAsInt(), data.get("total").getAsInt());
         CleanFont.drawCentered(g, font, title, fx + W / 2F, fy + 12, 0xFFFAD678, CleanFont.Size.BODY, true, 0xAA000000);
+        // 4.10.11: 닫기 (✕) — Esc 와 같다
+        boolean overClose = Ui.inside(mx, my, fx + W - 17, fy + 3, 14, 14);
+        g.fill(fx + W - 16, fy + 4, fx + W - 4, fy + 16, overClose ? 0xFFB03030 : 0xCC2A1410);
+        g.drawString(font, "x", fx + W - 12, fy + 6, overClose ? 0xFFFFFFFF : 0xFFFAD678, false);
         // 경매인
         int ax = fx + 34, ay = fy + 72;
         g.fill(ax + 6, ay, ax + 18, ay + 10, 0xFFE0B890);        // 얼굴
@@ -198,6 +214,12 @@ public class AuctionStageScreen extends Screen {
     public boolean mouseClicked(double mx, double my, int button) {
         if (super.mouseClicked(mx, my, button)) return true;
         if (button != 0 || data == null) return false;
+        if (Ui.inside(mx, my, fx + W - 17, fy + 3, 14, 14)) {
+            // 4.10.11: ✕ — 창을 닫는다
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+            onClose();
+            return true;
+        }
         int cx = fx + W / 2, by = fy + 176;
         long base = Math.max(data.get("price").getAsLong(), data.get("start").getAsLong());
         long min = data.get("min").getAsLong();
@@ -227,6 +249,25 @@ public class AuctionStageScreen extends Screen {
     @Override
     public boolean isPauseScreen() {
         return false;
+    }
+
+    /**
+     * 4.10.11: Esc 나 ✕ 로 닫으면 서버에 「그만 본다」 고 알린다 (`/rtshop auction leave`) — 알리지 않으면 1초 뒤의 상태가 창을 다시 열었다.
+     * 경매는 계속되고 낸 입찰도 그대로다. 채팅의 [다시 보기] 나 `/rtshop auction live` 로 다시 연다.
+     */
+    @Override
+    public void onClose() {
+        if (!byServer) {
+            closedAt = System.currentTimeMillis();
+            lastCommandForTest = "rtshop auction leave";
+            ClientCmd.send(lastCommandForTest);
+        }
+        super.onClose();
+    }
+
+    /** 점검용: 「방금 닫음」 을 잊는다. */
+    public static void forgetCloseForTest() {
+        closedAt = 0;
     }
 
     /** 점검용: +1,000 단추를 누른다. */

@@ -3167,5 +3167,7 @@
   "rtshop.tip.fish_shop_price": "Shop buys for: %s G",
   "rtshop.tip.fish_shop_price_stack": "Shop buys for: %s G each · %s for %s G",
   "rtshop.note.boss_listed": "Boss loot · sold in a shop",
-  "rtshop.tip.fish_day": "Fish of the day: sells for ×%s"
+  "rtshop.tip.fish_day": "Fish of the day: sells for ×%s",
+  "rtshop.auction.left_live": "You closed the server auction window. The auction goes on.",
+  "rtshop.auction.join_live_again": "Watch again"
 }

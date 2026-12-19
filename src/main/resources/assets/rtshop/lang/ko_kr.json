@@ -3167,5 +3167,7 @@
   "rtshop.tip.fish_shop_price": "상점 매입가: %s G",
   "rtshop.tip.fish_shop_price_stack": "상점 매입가: 1개 %s G · %s개 %s G",
   "rtshop.note.boss_listed": "보스 전리품 · 상점에서 살 수 있음",
-  "rtshop.tip.fish_day": "오늘의 물고기: 매입가 ×%s"
+  "rtshop.tip.fish_day": "오늘의 물고기: 매입가 ×%s",
+  "rtshop.auction.left_live": "서버 경매 창을 닫았습니다. 경매는 계속됩니다.",
+  "rtshop.auction.join_live_again": "다시 보기"
 }

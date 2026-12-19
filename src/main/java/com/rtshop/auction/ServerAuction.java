@@ -301,6 +301,24 @@ public final class ServerAuction {
         Auction.send(p, StoryPacket.AUCTION_LIVE, state(p));
     }
 
+    /**
+     * 4.10.11 (사용자 12-19 21:02 「서버 경매 창을 중간에 닫을 수 있게 해줘.」): 보는 사람에서 뺀다 — 화면을 닫으면 클라이언트가 `/rtshop auction leave` 를 보낸다.
+     * 보는 사람에게는 1초마다 상태를 보내고 클라이언트는 그것을 받으면 창을 열기 때문에, 빼지 않으면 닫아도 1초 뒤에 다시 열렸다.
+     * 낸 입찰은 그대로 남고, `/rtshop auction live` (안내 줄의 [다시 보기]) 나 새 입찰로 다시 들어온다.
+     */
+    public static void unwatch(ServerPlayer p) {
+        Live l = live;
+        if (l == null || !l.watchers.remove(p.getUUID()) || p instanceof FakePlayer) return;
+        Notice.send(p, Auction.tag().append(Component.translatable("rtshop.auction.left_live").withStyle(ChatFormatting.WHITE))
+                .append(" ").append(Auction.link("rtshop.auction.join_live_again", "/rtshop auction live")));
+    }
+
+    /** 점검용: 이 사람이 지금 서버 경매를 보고 있는가. */
+    public static boolean watchingForTest(UUID id) {
+        Live l = live;
+        return l != null && l.watchers.contains(id);
+    }
+
     static JsonObject state(ServerPlayer p) {
         Live l = live;
         JsonObject o = new JsonObject();

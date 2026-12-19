@@ -24,6 +24,7 @@ final class ClientSelfTest2 {
     // 4.10.8 (아래 단계들이 쓰는 것 — 단계 목록보다 먼저 선언해야 한다)
     private static String day41010Before = "";   // 4.10.10
     private static String day41010Fish;
+    private static String live450 = "";   // 4.10.11: 서버 경매 화면의 시험 상태
     private static final net.minecraft.world.entity.EquipmentSlot[] GA_SLOTS = {net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
             net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
     private static final String[] GA_ITEMS = {"netherite_prior_robe_head", "netherite_prior_robe_chest", "netherite_prior_robe_legs", "netherite_prior_robe_feet"};
@@ -5906,7 +5907,10 @@ final class ClientSelfTest2 {
                     + "\"start\":10000,\"price\":48000,\"top\":\"Rowan\",\"topMe\":false,\"left\":18.0,\"lotSecs\":30,\"min\":50400,\"wallet\":58200,"
                     + "\"next\":[\"{id:\\\"minecraft:netherite_ingot\\\",Count:2b}\",\"{id:\\\"rtshop:gacha_ticket_high\\\",Count:1b}\"],"
                     + "\"log\":[[\"Rowan\",48000],[\"Aria_K\",47000],[\"" + mc.player.getGameProfile().getName() + "\",45000]]}").getAsJsonObject();
-            AuctionStageScreen.receive(live.toString());
+            mc.setScreen(null);
+            AuctionStageScreen.forgetCloseForTest();
+            live450 = live.toString();
+            AuctionStageScreen.receive(live450);
             waitTicks(4);
         });
         add(mc -> {
@@ -5915,6 +5919,29 @@ final class ClientSelfTest2 {
             check("4.5.0 the server auction stage: curtain, auctioneer, the lot on its stand, price and top bidder, the countdown ring, [+1,000] [+5,000] [Custom], "
                     + "next lots and the bid log ([+1,000] never bids under the least next bid)", st != null && AuctionStageScreen.lastCommandForTest.equals("rtshop auction livebid 50400"), AuctionStageScreen.lastCommandForTest);
             shot(mc, "450m_server_auction");
+            // 4.10.11 (사용자 12-19 21:02 「서버 경매 창을 중간에 닫을 수 있게 해줘.」): 닫으면 서버에 알리고, 오고 있던 상태로 다시 열리지 않는다
+            int opens = AuctionStageScreen.opensForTest;
+            if (st != null) st.onClose();
+            boolean closed = !(mc.screen instanceof AuctionStageScreen);
+            boolean told = AuctionStageScreen.lastCommandForTest.equals("rtshop auction leave");
+            AuctionStageScreen.receive(live450);          // 닫은 직후에 온 상태
+            boolean stays = !(mc.screen instanceof AuctionStageScreen) && AuctionStageScreen.opensForTest == opens;
+            AuctionStageScreen.forgetCloseForTest();
+            mc.setScreen(new net.minecraft.client.gui.screens.ChatScreen(""));
+            AuctionStageScreen.receive(live450);          // 다른 화면을 보는 중
+            boolean polite = mc.screen instanceof net.minecraft.client.gui.screens.ChatScreen;
+            mc.setScreen(null);
+            AuctionStageScreen.receive(live450);          // 다시 보기 (서버가 다시 보내 줌)
+            boolean reopens = mc.screen instanceof AuctionStageScreen;
+            // 서버가 경매를 끝내 닫을 때는 「나간다」 를 보내지 않는다
+            AuctionStageScreen.lastCommandForTest = "";
+            AuctionStageScreen.receive("{\"on\":false}");
+            boolean ended = !(mc.screen instanceof AuctionStageScreen) && AuctionStageScreen.lastCommandForTest.isEmpty();
+            check("4.10.11 the server auction window can be closed (Esc or the x): the client tells the server it left, an update already on its way does not reopen it, "
+                            + "it never replaces another open screen, [Watch again] opens it again, and the server ending the auction closes it without a leave message",
+                    st != null && closed && told && stays && polite && reopens && ended,
+                    "closed " + closed + " · told " + told + " · stays " + stays + " · polite " + polite + " · reopens " + reopens + " · ended " + ended);
+            AuctionStageScreen.forgetCloseForTest();
             mc.setScreen(null);
             waitTicks(3);
         });

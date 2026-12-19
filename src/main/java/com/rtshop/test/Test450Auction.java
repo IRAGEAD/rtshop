@@ -320,6 +320,16 @@ final class Test450Auction {
         Component ra = ServerAuction.bid(a, min);
         long next = ServerAuction.min();
         Component rb = ServerAuction.bid(b, next + 4000);
+        // 4.10.11 (사용자 12-19 21:02 「서버 경매 창을 중간에 닫을 수 있게 해줘.」): 창을 닫으면 보는 사람에서 빠지고 (상태를 더 보내지 않음), 다시 보기 · 새 입찰로 돌아온다
+        boolean both = ServerAuction.watchingForTest(a.getUUID()) && ServerAuction.watchingForTest(b.getUUID());
+        ServerAuction.unwatch(a);
+        boolean left = !ServerAuction.watchingForTest(a.getUUID()) && ServerAuction.watchingForTest(b.getUUID());
+        ServerAuction.watch(a);
+        boolean back = ServerAuction.watchingForTest(a.getUUID());
+        ServerAuction.unwatch(a);
+        SelfTest.check("4.10.11 closing the server auction window takes the player off the watch list (no more updates reopen it); [Watch again] puts them back, and the auction and their bid go on",
+                both && left && back && !ServerAuction.watchingForTest(a.getUUID()) && ServerAuction.running(),
+                "both " + both + " · left " + left + " · back " + back + " · running " + ServerAuction.running());
         boolean bidding = ra == null && rb == null && wallet(a) == 1_000_000 && wallet(b) == 1_000_000 - next - 4000 && next > min;
         Auction.testNow = ServerAuction.endsAtForTest() - 4000;
         ServerAuction.bid(a, ServerAuction.min());

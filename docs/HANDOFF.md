@@ -223,6 +223,10 @@ git checkout -q tools/story_lang/__pycache__                      # (추적되�
 
 - **늘 지킬 규칙 (12-09 00:52 사용자)**: 「모든 시스템이 보스와 몹 등의 밸런스와 너무 어긋나지 않도록 해줘.」 — 새 능력 · 화살 · 성장은 장마다의 보스 · 몹과 견주어 보고 넣는다
   (견주기: docs/balance_growth_1209.md). 수치를 바꾸는 것은 여전히 사용자가 고른 뒤에만.
+- **(12-19 밤) 4.10.11 (가지 v5-next119, 4.10.10 위) — 사용자 21:02 「서버 경매 창을 중간에 닫을 수 있게 해줘.」**:
+  원인: ServerAuction 이 watchers (`/rtshop auction live` · 입찰로 들어옴) 에게 1초마다 AUCTION_LIVE 를 보내고, client/AuctionStageScreen.receive 는 on 이면 창이 없을 때 새로 열었다 — Esc 로 닫아도 1초 뒤에 다시 열림 (다른 화면도 밀어냄).
+  고침: ServerAuction.unwatch + `/rtshop auction leave` (보는 사람에서 뺌, 안내 줄 + [다시 보기] 링크), AuctionStageScreen.onClose 가 직접 닫을 때 그 명령을 보냄 (서버가 끝내 닫을 때는 byServer 로 구분해 안 보냄),
+  닫은 뒤 2.5초 (CLOSE_GUARD_MS) 는 오고 있던 상태로 열지 않음, 다른 화면이 떠 있으면 열지 않음, 오른쪽 위 x 단추. 점검: Test450Auction 의 「4.10.11 closing…」 · 화면 「4.10.11 the server auction window can be closed…」.
 - **(12-19 저녁) 4.10.10 (가지 v5-next118) — 사용자 18:45 「값은 60000, 방법은 2번으로 해줘. 그리고 starcatcher 물고기의 가격을 에메랄드뿐만 아니라 G로도 표시되도록 해줘.」**:
   ① 네더의 별: ItemPolicy.Config.shopAllowBossItems (기본 ["minecraft:nether_star"], VERSION 20, 옛 파일에는 칸을 적어 넣음) — shopBanned 의 보스 아이템 줄에서만 빠진다 (bossItem 은 그대로 true).
   상점 품목은 조각 파일 rtshop_defaults/general_boss.json 을 APPENDED "general+general_boss@1" 로 서버의 general.json 에 한 번 덧붙임 (60,000 G · sell false · 구분 material).

@@ -611,6 +611,10 @@ public final class Auction {
                     ServerAuction.watch(ctx.getSource().getPlayerOrException());
                     return 1;
                 }))
+                .then(Commands.literal("leave").executes(ctx -> {   // 4.10.11: 서버 경매 창을 닫았다 (더는 상태를 보내지 않는다)
+                    ServerAuction.unwatch(ctx.getSource().getPlayerOrException());
+                    return 1;
+                }))
                 .then(Commands.literal("livebid").then(Commands.argument("amount", LongArgumentType.longArg(1)).executes(ctx -> {
                     ServerPlayer p = ctx.getSource().getPlayerOrException();
                     Component no = ServerAuction.bid(p, LongArgumentType.getLong(ctx, "amount"));
